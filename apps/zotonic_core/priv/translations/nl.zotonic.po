@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 22:39\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: Dutch\n"
 "MIME-Version: 1.0\n"
@@ -1118,7 +1118,7 @@ msgstr "bekijken"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "gratis"
+msgstr "vrij"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -1955,15 +1955,15 @@ msgstr "Download de media van de oorspronkelijke website."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:23
 msgid "Drag a file anywhere into this panel to replace the current media file."
-msgstr "Sleep een bestand naar een willekeurige plek in dit venster om het huidige mediabestand te vervangen."
+msgstr "Sleep een bestand ergens in dit paneel om het huidige mediabestand te vervangen."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:11
 msgid "Drag a file anywhere into this tab or choose a file below. Then use the Upload file button to upload it."
-msgstr "Sleep een bestand naar een willekeurige plek op dit tabblad of kies hieronder een bestand. Gebruik vervolgens de knop ‘Bestand uploaden’ om het te uploaden."
+msgstr "Sleep een bestand ergens in dit tabblad of kies hieronder een bestand. Gebruik daarna de knop ‘Upload bestand’ om het te uploaden."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:19
 msgid "Drag files anywhere into this panel to upload and attach them to this page."
-msgstr "Sleep bestanden naar een willekeurige plek in dit venster om ze te uploaden en aan deze pagina toe te voegen."
+msgstr "Sleep bestanden ergens in dit paneel om ze te uploaden en aan deze pagina te koppelen."
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:114
 msgid "Drag files anywhere onto this page to upload them as new media items."
@@ -1976,7 +1976,7 @@ msgstr "Sleep om de positie te wijzigen"
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:118
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:10
 msgid "Drop files to add them to Media"
-msgstr "Sleep bestanden naar de map ‘Media’ om ze toe te voegen"
+msgstr "Laat bestanden los om ze aan Media toe te voegen"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:33
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:38
@@ -2952,7 +2952,7 @@ msgstr "In gebruik zijnd OS-geheugen"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:25
 msgid "OS memory unavailable"
-msgstr "Er is geen OS-geheugen beschikbaar"
+msgstr "Niet-beschikbaar OS-geheugen"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:129
 msgid "Ongoing"
@@ -3880,7 +3880,7 @@ msgstr "De adressen 0.0.0.0 en :: verwijzen respectievelijk naar alle lokale IPv
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:26
 msgid "The bar shows memory not available for allocation. Available memory includes reclaimable memory reported by the operating system."
-msgstr "De balk geeft aan dat er geen geheugen beschikbaar is voor toewijzing. Het beschikbare geheugen omvat ook het door het besturingssysteem gerapporteerde vrij te maken geheugen."
+msgstr "De balk toont het geheugen dat niet beschikbaar is voor toewijzing. Beschikbaar geheugen omvat ook het geheugen dat volgens het besturingssysteem kan worden vrijgemaakt."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:201
 msgid "The billing address is only visible for people who can edit this page."
@@ -4592,11 +4592,11 @@ msgstr "zonder"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "gratis"
+msgstr "vrij"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr "gratis. Het gebruikte geheugen kan ook caches omvatten; een hoog geheugengebruik op zich duidt niet op geheugendruk."
+msgstr "vrij. Gebruikt geheugen kan caches bevatten; een hoog gebruik alleen duidt niet op geheugendruk."
 
 #: zotonic_mod_admin/priv/templates/_action_unlink_undo.tpl:15
 msgid "has been disconnected."
@@ -7126,7 +7126,7 @@ msgstr "Omvat onvolledige of niet-geregistreerde intervallen"
 
 #: zotonic_mod_analytics/src/models/m_analytics.erl:351
 msgid "Invalid resource reference"
-msgstr "Ongeldige verwijzing naar een bron"
+msgstr "Ongeldige resourceverwijzing"
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_dimension_options.tpl:7
 msgid "Language — language code, e.g. en or nl"
@@ -7243,11 +7243,11 @@ msgstr "Pagina — ID van openbare bron"
 
 #: zotonic_mod_analytics/src/models/m_analytics.erl:338
 msgid "Pages without a resource ID"
-msgstr "Pagina's zonder bron-ID"
+msgstr "Pagina’s zonder resource-ID"
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_panel.tpl:27
 msgid "Pages without a resource ID are grouped by dispatch rule, such as template-only pages. The label “Pages without a resource ID” includes older counts and requests without a known dispatch rule; these cannot be split further. Unavailable content refers to resources that were deleted or that you cannot view. Invalid resource reference means the recorded page value is not a valid resource ID."
-msgstr "Pagina’s zonder resource-ID worden gegroepeerd op basis van een verzendregel, zoals pagina’s die uitsluitend uit sjablonen bestaan. Het label ‘Pagina’s zonder resource-ID’ omvat oudere tellingen en verzoeken zonder bekende verzendregel; deze kunnen niet verder worden uitgesplitst. Onder ‘niet-beschikbare inhoud’ wordt verstaan: resources die zijn verwijderd of die u niet kunt bekijken. Een ongeldige bronverwijzing betekent dat de geregistreerde paginawaarde geen geldige bron-ID is."
+msgstr "Pagina’s zonder resource-ID worden gegroepeerd per dispatchregel, zoals pagina’s die alleen een template gebruiken. Het label ‘Pagina’s zonder resource-ID’ omvat oudere tellingen en verzoeken zonder bekende dispatchregel; deze kunnen niet verder worden uitgesplitst. Niet-beschikbare inhoud verwijst naar resources die zijn verwijderd of die je niet kunt bekijken. Een ongeldige resourceverwijzing betekent dat de geregistreerde paginawaarde geen geldige resource-ID is."
 
 #: zotonic_mod_analytics/priv/templates/admin_analytics.tpl:13
 msgid "Past 30 days"
@@ -11188,7 +11188,7 @@ msgstr "Van rechts naar links"
 
 #: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:61
 msgid "Save & view"
-msgstr "Opslaan en bekijken"
+msgstr "Bewaar & bekijk"
 
 #: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
 msgid "Split cell"
@@ -12119,7 +12119,7 @@ msgstr "Zotonic kan geüploade bestanden en verkleinde versies in de cloud opsla
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:12
 msgid "Cancel remaining uploads"
-msgstr "Resterende uploads annuleren"
+msgstr "Annuleer resterende uploads"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
 msgid "Cancelled"
@@ -12148,7 +12148,7 @@ msgstr "Mappen kunnen niet worden geüpload. Selecteer in plaats daarvan de best
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:190
 msgid "Please choose one file only."
-msgstr "Kies alstublieft slechts één bestand."
+msgstr "Kies slechts één bestand."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
 msgid "Processing…"
@@ -12156,11 +12156,11 @@ msgstr "Verwerking…"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgid "Ready to upload. Choose Upload file to save your selected file."
-msgstr "Klaar om te uploaden. Kies ‘Bestand uploaden’ om het geselecteerde bestand op te slaan."
+msgstr "Klaar om te uploaden. Kies ‘Upload bestand’ om het geselecteerde bestand te bewaren."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
 msgid "Refresh media list"
-msgstr "Mediatabel vernieuwen"
+msgstr "Ververs medialijst"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgid "Remaining uploads were cancelled. Files already saved have been kept."
@@ -12168,11 +12168,11 @@ msgstr "De overige uploads zijn geannuleerd. De bestanden die al waren opgeslage
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:23
 msgid "Retry failed files"
-msgstr "Mislukte bestanden opnieuw proberen"
+msgstr "Probeer mislukte bestanden opnieuw"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
 msgid "Save this page before dropping media into the editor."
-msgstr "Sla deze pagina op voordat je mediabestanden in de editor plaatst."
+msgstr "Bewaar deze pagina voordat je media in de editor sleept."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
 #: zotonic_mod_survey/priv/templates/_survey_end_edit.tpl:1
@@ -12181,11 +12181,11 @@ msgstr "Opgeslagen"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:22
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
-msgstr "Opgeslagen in ‘Media’, maar kon niet worden bijgevoegd. Gebruik ‘Media-item toevoegen’ om het te koppelen."
+msgstr "Bewaard in Media, maar kon niet worden gekoppeld. Gebruik ‘Voeg media-item toe’ om het te koppelen."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
 msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
-msgstr "Opgeslagen in ‘Media’, maar de invoegpositie is niet meer beschikbaar. Gebruik ‘Media invoegen’ om het toe te voegen."
+msgstr "Bewaard in Media, maar de invoegpositie is niet meer beschikbaar. Gebruik ‘Voeg media in’ om het toe te voegen."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
 msgid "Some files could not be processed. See the error messages."
@@ -12201,11 +12201,11 @@ msgstr "Dit bestand overschrijdt de maximale uploadgrootte voor je account. Kies
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
 msgid "This file type or size is not allowed for your account."
-msgstr "Dit bestandstype of deze bestandsgrootte is niet toegestaan voor uw account."
+msgstr "Dit bestandstype of deze bestandsgrootte is niet toegestaan voor je account."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
-msgstr "Het uploaden is voltooid. De media zijn in je tekst ingevoegd. Sla de pagina op om je wijzigingen te bewaren."
+msgstr "Upload voltooid. De media zijn in je tekst ingevoegd. Bewaar de pagina om je wijzigingen te behouden."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
 msgid "Upload complete. Your files have been saved."
@@ -12225,7 +12225,7 @@ msgstr "Het uploaden begint direct. Elk bestand wordt een nieuw, gepubliceerd me
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "Geüpload, maar er kon geen verbinding worden gemaakt"
+msgstr "Geüpload, maar kon niet worden gekoppeld"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12233,7 +12233,7 @@ msgstr "Uploaden"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
 msgid "Uploading and processing your files… Please keep this page open."
-msgstr "Het uploaden en verwerken van uw bestanden… Houd deze pagina alstublieft geopend."
+msgstr "Je bestanden worden geüpload en verwerkt… Houd deze pagina open."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgid "Uploading media to insert into your text… You can continue editing."
@@ -12264,7 +12264,7 @@ msgstr "{filename} is te groot. De maximale bestandsgrootte is {size}."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} van de opgeslagen bestanden van {total}."
+msgstr "{saved} van {total} bestanden bewaard."
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
