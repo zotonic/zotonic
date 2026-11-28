@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 22:39\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: Italian\n"
 "MIME-Version: 1.0\n"
@@ -1118,7 +1118,7 @@ msgstr "visualizzare"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "gratis"
+msgstr "libero"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -3877,7 +3877,7 @@ msgstr "Gli indirizzi 0.0.0.0 e :: indicano rispettivamente tutte le interfacce 
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:26
 msgid "The bar shows memory not available for allocation. Available memory includes reclaimable memory reported by the operating system."
-msgstr "La barra indica che non c'è memoria disponibile per l'allocazione. La memoria disponibile include la memoria recuperabile segnalata dal sistema operativo."
+msgstr "La barra mostra la memoria non disponibile per l’allocazione. La memoria disponibile include la memoria recuperabile segnalata dal sistema operativo."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:201
 msgid "The billing address is only visible for people who can edit this page."
@@ -4589,7 +4589,7 @@ msgstr "escluso"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "gratis"
+msgstr "libero"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
@@ -12222,7 +12222,7 @@ msgstr "Il caricamento inizia immediatamente. Ogni file diventa un nuovo element
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "Caricato, ma impossibile connettersi"
+msgstr "Caricato, ma non è stato possibile collegarlo"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12249,7 +12249,7 @@ msgstr "Puoi trovare e modificare i tuoi file caricati nella sezione \"Media\"."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} Il tipo di file non è supportato in questa sede. Scegli un altro file."
+msgstr "Il tipo di file di {filename} non è supportato qui. Scegli un altro file."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
