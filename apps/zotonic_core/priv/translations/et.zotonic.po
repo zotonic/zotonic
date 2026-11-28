@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 22:40\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: Estonian\n"
 "MIME-Version: 1.0\n"
@@ -1118,7 +1118,7 @@ msgstr "vaade (acl-toiming)"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "tasuta"
+msgstr "vaba"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -2700,7 +2700,7 @@ msgstr "Meediatöötluse käivitajad"
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:42
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:43
 msgid "Media title (optional)"
-msgstr "Meediaväljaande pealkiri (valikuline)"
+msgstr "Meedia pealkiri (valikuline)"
 
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:151
 msgid "Media updated."
@@ -3809,7 +3809,7 @@ msgstr "Saaleala"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:44
 msgid "Swap in use"
-msgstr "Kasutusel olev vahetus"
+msgstr "Kasutusel olev saalemälu"
 
 #: zotonic_mod_admin/src/mod_admin.erl:572
 msgid "System"
@@ -4526,7 +4526,7 @@ msgstr "poolt"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgid "capacity"
-msgstr "võimsus"
+msgstr "maht"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:52
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:53
@@ -4589,7 +4589,7 @@ msgstr "välja arvatud"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "tasuta"
+msgstr "vaba"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
@@ -12169,7 +12169,7 @@ msgstr "Ebaõnnestunud failide uuesti proovimine"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
 msgid "Save this page before dropping media into the editor."
-msgstr "Salvesta see lehekülg enne meediafailide redaktorisse lisamist."
+msgstr "Salvestage see leht enne meediafailide redaktorisse lohistamist."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
 #: zotonic_mod_survey/priv/templates/_survey_end_edit.tpl:1
@@ -12178,15 +12178,15 @@ msgstr "Salvestatud"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:22
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
-msgstr "Salvestatud meedia alla, kuid lisada ei õnnestunud. Kasuta funktsiooni „Lisa meediaelement”, et see lisada."
+msgstr "Salvestatud jaotisesse „Meedia“, kuid lisamine ebaõnnestus. Sidumiseks kasutage käsku „Lisa meediaelement“."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
 msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
-msgstr "Salvestatud meediasse, kuid sisestuskoht ei ole enam saadaval. Kasuta funktsiooni „Meedia sisestamine”, et seda lisada."
+msgstr "Salvestatud jaotisesse „Meedia“, kuid sisestuskoht pole enam saadaval. Lisamiseks kasutage käsku „Meedia sisestamine“."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
 msgid "Some files could not be processed. See the error messages."
-msgstr "Mõnda faili ei õnnestunud töödelda. Vaata veateateid."
+msgstr "Mõnda faili ei õnnestunud töödelda. Vaadake veateateid."
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:297
 msgid "The file upload is incomplete."
@@ -12202,7 +12202,7 @@ msgstr "Sellist failitüüpi või -suurust ei ole teie kontol lubatud."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
-msgstr "Üleslaadimine on lõppenud. Meedia on sinu teksti lisatud. Salvesta leht, et muudatused jääksid alles."
+msgstr "Üleslaadimine on lõppenud. Meedia on teie teksti lisatud. Salvestage leht, et muudatused säiliksid."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
 msgid "Upload complete. Your files have been saved."
@@ -12214,7 +12214,7 @@ msgstr "Üleslaadimine ebaõnnestus"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgid "Upload failed. Please try again."
-msgstr "Üleslaadimine ebaõnnestus. Palun proovi uuesti."
+msgstr "Üleslaadimine ebaõnnestus. Palun proovige uuesti."
 
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:11
 msgid "Upload starts immediately. Each file becomes a new, published media item."
@@ -12222,7 +12222,7 @@ msgstr "Üleslaadimine algab kohe. Iga failist saab uus, avaldatud meediaobjekt.
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "Üles laaditud, kuid ühendust ei õnnestunud luua"
+msgstr "Üles laaditud, kuid sidumine ebaõnnestus"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12245,11 +12245,11 @@ msgstr "Ootan"
 
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
 msgid "You can find and edit your uploads in Media."
-msgstr "Oma üleslaaditud faile saad leida ja muuta rubriigis „Meedia”."
+msgstr "Oma üleslaaditud faile saate leida ja muuta jaotises „Meedia“."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} Selle faili tüüp ei ole siin toetatud. Valige mõni muu fail."
+msgstr "Faili {filename} tüüp pole siin toetatud. Valige muu fail."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
@@ -12261,7 +12261,7 @@ msgstr "{filename} on liiga suur. Faili maksimaalne suurus on {size}."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} {total} -faili on salvestatud."
+msgstr "Salvestatud {saved} faili {total}-st."
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
