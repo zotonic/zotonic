@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 21:21\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: Romanian\n"
 "MIME-Version: 1.0\n"
@@ -1136,7 +1136,7 @@ msgstr "vizualizare"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "gratuit"
+msgstr "liber"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -3831,7 +3831,7 @@ msgstr "Memorie swap"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:44
 msgid "Swap in use"
-msgstr "Schimb în curs de desfășurare"
+msgstr "Spațiu swap utilizat"
 
 #: zotonic_mod_admin/src/mod_admin.erl:572
 msgid "System"
@@ -4611,11 +4611,11 @@ msgstr "excluzând"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "gratuit"
+msgstr "liber"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr "gratuit. Memoria utilizată poate include cache-urile; un nivel ridicat de utilizare nu indică, în sine, o suprasolicitare a memoriei."
+msgstr "liberă. Memoria utilizată poate include cache-uri; utilizarea ridicată nu indică, în sine, o presiune asupra memoriei."
 
 #: zotonic_mod_admin/priv/templates/_action_unlink_undo.tpl:15
 msgid "has been disconnected."
@@ -12226,7 +12226,7 @@ msgstr "Acest tip sau această dimensiune de fișier nu este permis(ă) pentru c
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
-msgstr "Încărcarea s-a încheiat. Elementul media a fost inserat în textul tău. Salvează pagina pentru a păstra modificările."
+msgstr "Încărcarea s-a încheiat. Elementele media au fost inserate în textul dumneavoastră. Salvați pagina pentru a păstra modificările."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
 msgid "Upload complete. Your files have been saved."
@@ -12246,7 +12246,7 @@ msgstr "Încărcarea începe imediat. Fiecare fișier devine un element media no
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "S-a încărcat, dar nu s-a putut stabili conexiunea"
+msgstr "Încărcat, dar nu a putut fi asociat"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12269,7 +12269,7 @@ msgstr "În așteptare"
 
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
 msgid "You can find and edit your uploads in Media."
-msgstr "Poți găsi și edita fișierele încărcate în secțiunea „Media”."
+msgstr "Puteți găsi și edita fișierele încărcate în secțiunea „Media”."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
@@ -12285,7 +12285,7 @@ msgstr "{filename} este prea mare. Dimensiunea maximă a fișierului este {size}
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} din fișierele de pe {total} au fost salvate."
+msgstr "{saved} din {total} fișiere salvate."
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
