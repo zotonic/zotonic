@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 22:40\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: Thai\n"
 "MIME-Version: 1.0\n"
@@ -1100,7 +1100,7 @@ msgstr "ดู"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "ฟรี"
+msgstr "ว่าง"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -2927,7 +2927,7 @@ msgstr "หน่วยความจำระบบปฏิบัติกา
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:25
 msgid "OS memory unavailable"
-msgstr "ไม่มีหน่วยความจำระบบปฏิบัติการ"
+msgstr "หน่วยความจำระบบปฏิบัติการที่ไม่พร้อมให้จัดสรร"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:129
 msgid "Ongoing"
@@ -4428,7 +4428,7 @@ msgstr "คุณไม่ได้รับอนุญาตให้แก้
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:7
 msgid "You can add a title to make the file easier to find and share."
-msgstr "คุณสามารถเพิ่มชื่อไฟล์เพื่อให้ค้นหาและแบ่งปันได้ง่ายขึ้น"
+msgstr "คุณสามารถเพิ่มชื่อเรื่องเพื่อให้ค้นหาและแชร์ไฟล์ได้ง่ายขึ้น"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:239
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:166
@@ -4567,11 +4567,11 @@ msgstr "ไม่รวม"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "ฟรี"
+msgstr "ว่าง"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr "ฟรี. หน่วยความจำที่ใช้แล้วอาจรวมถึงแคช; การใช้หน่วยความจำสูงเพียงอย่างเดียวไม่ได้บ่งชี้ว่าหน่วยความจำกำลังถูกกดดัน"
+msgstr "ว่าง หน่วยความจำที่ใช้อาจรวมแคชไว้ด้วย การใช้งานสูงเพียงอย่างเดียวไม่ได้บ่งชี้ว่าหน่วยความจำไม่เพียงพอ"
 
 #: zotonic_mod_admin/priv/templates/_action_unlink_undo.tpl:15
 msgid "has been disconnected."
@@ -7218,11 +7218,11 @@ msgstr "หน้า — รหัสทรัพยากรสาธารณ�
 
 #: zotonic_mod_analytics/src/models/m_analytics.erl:338
 msgid "Pages without a resource ID"
-msgstr "หน้าที่มี ID ทรัพยากร"
+msgstr "หน้าที่ไม่มี ID ทรัพยากร"
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_panel.tpl:27
 msgid "Pages without a resource ID are grouped by dispatch rule, such as template-only pages. The label “Pages without a resource ID” includes older counts and requests without a known dispatch rule; these cannot be split further. Unavailable content refers to resources that were deleted or that you cannot view. Invalid resource reference means the recorded page value is not a valid resource ID."
-msgstr "หน้าที่มี ID ทรัพยากรไม่ถูกจัดกลุ่มตามกฎการส่ง เช่น หน้าที่มีเพียงเทมเพลตเท่านั้น ป้ายกำกับ “หน้าที่มี ID ทรัพยากรไม่ถูกจัดกลุ่ม” รวมถึงจำนวนและคำขอเก่าที่ไม่มีกฎการส่งที่ทราบได้ ซึ่งไม่สามารถแบ่งแยกได้อีก เนื้อหาที่ไม่สามารถเข้าถึงได้ หมายถึงทรัพยากรที่ถูกลบไปแล้ว หรือที่คุณไม่สามารถดูได้ การอ้างอิงทรัพยากรที่ไม่ถูกต้อง หมายความว่า ค่าหน้าเว็บที่บันทึกไว้ไม่ใช่ ID ทรัพยากรที่ถูกต้อง"
+msgstr "หน้าที่ไม่มี ID ทรัพยากรจะถูกจัดกลุ่มตามกฎการส่งคำขอ เช่น หน้าที่ใช้เพียงเทมเพลต ป้ายกำกับ “หน้าที่ไม่มี ID ทรัพยากร” รวมจำนวนที่นับไว้ก่อนหน้านี้และคำขอที่ไม่ทราบกฎการส่งคำขอ ซึ่งไม่สามารถแยกย่อยได้อีก เนื้อหาที่ไม่พร้อมใช้งานหมายถึงทรัพยากรที่ถูกลบหรือที่คุณไม่สามารถดูได้ การอ้างอิงทรัพยากรไม่ถูกต้องหมายความว่าค่าหน้าที่บันทึกไว้ไม่ใช่ ID ทรัพยากรที่ถูกต้อง"
 
 #: zotonic_mod_analytics/priv/templates/admin_analytics.tpl:13
 msgid "Past 30 days"
@@ -12200,7 +12200,7 @@ msgstr "การอัปโหลดจะเริ่มทันที ไ�
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "ได้อัปโหลดแล้ว แต่ไม่สามารถเชื่อมต่อได้"
+msgstr "อัปโหลดแล้ว แต่ไม่สามารถเชื่อมโยงได้"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12208,7 +12208,7 @@ msgstr "กำลังอัปโหลด"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
 msgid "Uploading and processing your files… Please keep this page open."
-msgstr "การอัปโหลดและประมวลผลไฟล์ของคุณ… โปรดไว้หน้านี้เปิดไว้"
+msgstr "กำลังอัปโหลดและประมวลผลไฟล์ของคุณ… โปรดเปิดหน้านี้ไว้"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgid "Uploading media to insert into your text… You can continue editing."
@@ -12227,7 +12227,7 @@ msgstr "คุณสามารถค้นหาและแก้ไขไฟ
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} ไฟล์นี้มีประเภทที่ระบบนี้ไม่รองรับ โปรดเลือกไฟล์อื่น"
+msgstr "ประเภทไฟล์ของ {filename} ไม่รองรับที่นี่ โปรดเลือกไฟล์อื่น"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
@@ -12239,7 +12239,7 @@ msgstr "{filename} ใหญ่เกินไป ขนาดไฟล์สู
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} ได้บันทึกไฟล์ {total} แล้ว"
+msgstr "บันทึกแล้ว {saved} จากทั้งหมด {total} ไฟล์"
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
