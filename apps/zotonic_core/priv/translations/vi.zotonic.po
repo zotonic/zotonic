@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 22:40\n"
+"PO-Revision-Date: 2026-11-28 21:33\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "MIME-Version: 1.0\n"
@@ -1100,7 +1100,7 @@ msgstr "xem"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "miễn phí"
+msgstr "trống"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -4504,7 +4504,7 @@ msgstr "bởi"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgid "capacity"
-msgstr "công suất"
+msgstr "dung lượng"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:52
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:53
@@ -4567,11 +4567,11 @@ msgstr "không bao gồm"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "miễn phí"
+msgstr "trống"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr "miễn phí. Bộ nhớ đã sử dụng có thể bao gồm bộ nhớ đệm; việc sử dụng nhiều bộ nhớ không tự nó cho thấy tình trạng quá tải bộ nhớ."
+msgstr "trống. Bộ nhớ đang sử dụng có thể bao gồm bộ nhớ đệm; mức sử dụng cao không tự nó cho thấy áp lực bộ nhớ."
 
 #: zotonic_mod_admin/priv/templates/_action_unlink_undo.tpl:15
 msgid "has been disconnected."
@@ -4657,7 +4657,7 @@ msgstr "được tải lên vào"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
 msgid "used"
-msgstr "đã qua sử dụng"
+msgstr "đang sử dụng"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:57
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:136
@@ -12194,7 +12194,7 @@ msgstr "Quá trình tải lên sẽ bắt đầu ngay lập tức. Mỗi tệp s
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "Đã tải lên, nhưng không thể kết nối"
+msgstr "Đã tải lên, nhưng không thể liên kết"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12221,11 +12221,11 @@ msgstr "Bạn có thể tìm và chỉnh sửa các tệp đã tải lên của 
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} Tệp này có định dạng không được hỗ trợ tại đây. Vui lòng chọn một tệp khác."
+msgstr "Loại tệp của {filename} không được hỗ trợ tại đây. Vui lòng chọn tệp khác."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
-msgstr "{filename} Trống. Vui lòng chọn một tệp có nội dung. Không thể tải lên thư mục."
+msgstr "{filename} trống. Vui lòng chọn tệp có nội dung. Không thể tải lên thư mục."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgid "{filename} is too large. The maximum file size is {size}."
@@ -12233,7 +12233,7 @@ msgstr "{filename} quá lớn. Kích thước tệp tối đa là {size}."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} trong số các tệp từ trang {total} đã được lưu."
+msgstr "Đã lưu {saved} trong tổng số {total} tệp."
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
