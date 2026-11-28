@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 22:40\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: Ukrainian\n"
 "MIME-Version: 1.0\n"
@@ -1154,7 +1154,7 @@ msgstr "перегляд (дія acl)"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "безкоштовно"
+msgstr "вільно"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -2744,7 +2744,7 @@ msgstr "Виконавці обробки медіафайлів"
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:42
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:43
 msgid "Media title (optional)"
-msgstr "Назва ЗМІ (не обов’язково)"
+msgstr "Назва медіафайлу (необов’язково)"
 
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:151
 msgid "Media updated."
@@ -2993,7 +2993,7 @@ msgstr "Обсяг пам'яті ОС, що використовується"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:25
 msgid "OS memory unavailable"
-msgstr "Недостатньо пам'яті в оперативній системі"
+msgstr "Пам’ять ОС, недоступна для виділення"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:129
 msgid "Ongoing"
@@ -4556,7 +4556,7 @@ msgstr "виділено"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:22
 msgid "available"
-msgstr "доступний"
+msgstr "доступно"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:7
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:14
@@ -4570,7 +4570,7 @@ msgstr "користувач:"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgid "capacity"
-msgstr "потужність"
+msgstr "місткість"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:52
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:53
@@ -4633,11 +4633,11 @@ msgstr "виключаючи"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "безкоштовно"
+msgstr "вільно"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr "безкоштовно. До обсягу використаної пам’яті можуть входити кеші; сам по собі високий рівень використання не свідчить про перевантаження пам’яті."
+msgstr "вільно. Використана пам’ять може включати кеші; саме по собі високе використання не свідчить про нестачу пам’яті."
 
 #: zotonic_mod_admin/priv/templates/_action_unlink_undo.tpl:15
 msgid "has been disconnected."
@@ -4723,7 +4723,7 @@ msgstr "завантажено"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
 msgid "used"
-msgstr "використаний"
+msgstr "використано"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:57
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:136
@@ -12262,7 +12262,7 @@ msgstr "Завантаження розпочнеться негайно. Кож
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "Завантажено, але не вдалося встановити з’єднання"
+msgstr "Завантажено, але не вдалося прив’язати"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12289,11 +12289,11 @@ msgstr "Ви можете переглянути та редагувати св�
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} Тип цього файлу тут не підтримується. Оберіть інший файл."
+msgstr "Тип файлу {filename} тут не підтримується. Виберіть інший файл."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
-msgstr "{filename} поле порожнє. Оберіть файл із вмістом. Папки завантажувати не можна."
+msgstr "Файл {filename} порожній. Виберіть файл із вмістом. Папки завантажувати не можна."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgid "{filename} is too large. The maximum file size is {size}."
@@ -12301,7 +12301,7 @@ msgstr "{filename} занадто великий. Максимальний ро�
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} З файлів сайту {total} збережено."
+msgstr "Збережено {saved} із {total} файлів."
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
