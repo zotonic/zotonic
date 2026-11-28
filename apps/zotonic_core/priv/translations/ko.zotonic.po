@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 21:21\n"
+"PO-Revision-Date: 2026-11-28 21:33\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "MIME-Version: 1.0\n"
@@ -1100,7 +1100,7 @@ msgstr "보기(ACL 작업)"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "무료"
+msgstr "여유"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -2345,7 +2345,7 @@ msgstr "검색 결과에서 페이지를 숨깁니다(검색어에 따라 다름
 
 #: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:6
 msgid "High usage"
-msgstr "사용 빈도가 높음"
+msgstr "높은 사용률"
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:61
 msgid "Home directory"
@@ -2927,7 +2927,7 @@ msgstr "사용 중인 OS 메모리"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:25
 msgid "OS memory unavailable"
-msgstr "OS 메모리 부족"
+msgstr "할당에 사용할 수 없는 OS 메모리"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:129
 msgid "Ongoing"
@@ -4567,11 +4567,11 @@ msgstr "...을 제외한"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "무료"
+msgstr "여유"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr "무료. 사용 중인 메모리에는 캐시가 포함될 수 있으며, 사용량이 많다고 해서 반드시 메모리 부하가 발생한다는 의미는 아닙니다."
+msgstr "여유. 사용 중인 메모리에는 캐시가 포함될 수 있으며, 높은 사용률만으로 메모리 부족을 의미하지는 않습니다."
 
 #: zotonic_mod_admin/priv/templates/_action_unlink_undo.tpl:15
 msgid "has been disconnected."
@@ -4657,7 +4657,7 @@ msgstr "업로드일"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
 msgid "used"
-msgstr "중고"
+msgstr "사용 중"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:57
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:136
@@ -12126,7 +12126,7 @@ msgstr "파일은 하나만 선택해 주세요."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
 msgid "Processing…"
-msgstr "… 처리 중"
+msgstr "처리 중…"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgid "Ready to upload. Choose Upload file to save your selected file."
@@ -12199,7 +12199,7 @@ msgstr "업로드가 즉시 시작됩니다. 각 파일은 새로 게시된 미�
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "업로드되었으나 연결할 수 없습니다"
+msgstr "업로드되었으나 연결 관계를 만들 수 없습니다"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12211,7 +12211,7 @@ msgstr "파일 업로드 및 처리… 이 페이지를 계속 열어 두시기 
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgid "Uploading media to insert into your text… You can continue editing."
-msgstr "텍스트에 삽입할 미디어 파일 업로드하기… 편집을 계속할 수 있습니다."
+msgstr "텍스트에 삽입할 미디어를 업로드하는 중… 편집을 계속할 수 있습니다."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
 #: zotonic_mod_mailinglist/priv/templates/_mailing_recipient_status.tpl:1
@@ -12226,11 +12226,11 @@ msgstr "‘미디어’에서 업로드한 파일을 확인하고 편집할 수 
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} 이곳에서 지원되지 않는 파일 형식입니다. 다른 파일을 선택해 주세요."
+msgstr "{filename}의 파일 형식은 여기에서 지원되지 않습니다. 다른 파일을 선택해 주세요."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
-msgstr "{filename} 비어 있습니다. 내용이 포함된 파일을 선택하세요. 폴더는 업로드할 수 없습니다."
+msgstr "{filename} 파일이 비어 있습니다. 내용이 있는 파일을 선택하세요. 폴더는 업로드할 수 없습니다."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgid "{filename} is too large. The maximum file size is {size}."
@@ -12238,7 +12238,7 @@ msgstr "{filename} 크기가 너무 큽니다. 최대 파일 크기는 {size} �
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} {total} 개의 파일이 저장되었습니다."
+msgstr "총 {total}개 파일 중 {saved}개를 저장했습니다."
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
