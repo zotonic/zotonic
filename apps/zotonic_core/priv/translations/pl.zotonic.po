@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 22:39\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: Polish\n"
 "MIME-Version: 1.0\n"
@@ -1154,7 +1154,7 @@ msgstr "zobacz (akcja ACL)"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "bezpłatny"
+msgstr "wolne"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -2744,7 +2744,7 @@ msgstr "Moduły wykonawcze przetwarzania multimediów"
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:42
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:43
 msgid "Media title (optional)"
-msgstr "Nazwa tytułu (opcjonalnie)"
+msgstr "Tytuł multimediów (opcjonalnie)"
 
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:151
 msgid "Media updated."
@@ -3853,7 +3853,7 @@ msgstr "Pamięć wymiany"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:44
 msgid "Swap in use"
-msgstr "Wykorzystywana zamiana"
+msgstr "Używana przestrzeń wymiany"
 
 #: zotonic_mod_admin/src/mod_admin.erl:572
 msgid "System"
@@ -3921,7 +3921,7 @@ msgstr "Adresy 0.0.0.0 i :: oznaczają odpowiednio wszystkie lokalne interfejsy 
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:26
 msgid "The bar shows memory not available for allocation. Available memory includes reclaimable memory reported by the operating system."
-msgstr "Pasek wskazuje, że nie ma pamięci dostępnej do przydzielenia. Pamięć dostępna obejmuje pamięć, którą można odzyskać, zgłoszoną przez system operacyjny."
+msgstr "Pasek pokazuje pamięć niedostępną do przydzielenia. Dostępna pamięć obejmuje pamięć możliwą do odzyskania, zgłoszoną przez system operacyjny."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:201
 msgid "The billing address is only visible for people who can edit this page."
@@ -4633,11 +4633,11 @@ msgstr "z wyłączeniem"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "bezpłatny"
+msgstr "wolne"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr "bezpłatne. Pamięć zajęta może obejmować pamięć podręczną; samo wysokie zużycie nie oznacza jeszcze obciążenia pamięci."
+msgstr "wolne. Używana pamięć może obejmować pamięć podręczną; samo wysokie zużycie nie oznacza niedoboru pamięci."
 
 #: zotonic_mod_admin/priv/templates/_action_unlink_undo.tpl:15
 msgid "has been disconnected."
@@ -12162,7 +12162,7 @@ msgstr "Anuluj pozostałe operacje przesyłania"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
 msgid "Cancelled"
-msgstr "Odwołane"
+msgstr "Anulowano"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
 msgid "Choose one file at a time for this upload. No files were uploaded."
@@ -12207,7 +12207,7 @@ msgstr "Pozostałe operacje przesyłania zostały anulowane. Pliki, które zosta
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:23
 msgid "Retry failed files"
-msgstr "Ponów próbę pobrania plików, których pobieranie się nie powiodło"
+msgstr "Ponów przesyłanie plików z błędami"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
 msgid "Save this page before dropping media into the editor."
@@ -12264,7 +12264,7 @@ msgstr "Przesyłanie rozpocznie się natychmiast. Każdy plik stanie się nowym,
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "Plik został przesłany, ale nie udało się nawiązać połączenia"
+msgstr "Przesłano, ale nie udało się powiązać"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12291,7 +12291,7 @@ msgstr "W sekcji „Multimedia” możesz znaleźć i edytować przesłane przez
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} Ten typ pliku nie jest tutaj obsługiwany. Wybierz inny plik."
+msgstr "Typ pliku {filename} nie jest tutaj obsługiwany. Wybierz inny plik."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
@@ -12303,7 +12303,7 @@ msgstr "{filename} jest zbyt duży. Maksymalny rozmiar pliku wynosi {size}."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} z {total} zapisanych plików."
+msgstr "Zapisano {saved} z {total} plików."
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
