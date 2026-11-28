@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 21:21\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
 "MIME-Version: 1.0\n"
@@ -1100,7 +1100,7 @@ msgstr "閲覧（ACLアクション）"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "無料"
+msgstr "空き"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -2345,7 +2345,7 @@ msgstr "検索結果からページを非表示にする（検索クエリによ
 
 #: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:6
 msgid "High usage"
-msgstr "利用頻度が高い"
+msgstr "使用率が高い"
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:61
 msgid "Home directory"
@@ -2927,7 +2927,7 @@ msgstr "使用中のOSメモリ"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:25
 msgid "OS memory unavailable"
-msgstr "OSメモリが不足しています"
+msgstr "割り当てに利用できないOSメモリ"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:129
 msgid "Ongoing"
@@ -4567,11 +4567,11 @@ msgstr "除外"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "無料"
+msgstr "空き"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr "無料。使用済みメモリにはキャッシュが含まれる場合があります。使用量が高いというだけでは、メモリの負荷が高いことを示すものではありません。"
+msgstr "空き。使用中のメモリにはキャッシュが含まれる場合があります。使用率が高いだけでは、メモリの逼迫を意味しません。"
 
 #: zotonic_mod_admin/priv/templates/_action_unlink_undo.tpl:15
 msgid "has been disconnected."
@@ -4657,7 +4657,7 @@ msgstr "アップロード日"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
 msgid "used"
-msgstr "中古"
+msgstr "使用中"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:57
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:136
@@ -12123,7 +12123,7 @@ msgstr "ファイルは1つだけお選びください。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
 msgid "Processing…"
-msgstr "… の処理中"
+msgstr "処理中…"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgid "Ready to upload. Choose Upload file to save your selected file."
@@ -12196,7 +12196,7 @@ msgstr "アップロードがすぐに開始されます。各ファイルは、
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "アップロードは完了しましたが、接続できませんでした"
+msgstr "アップロード済みですが、関連付けできませんでした"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12208,7 +12208,7 @@ msgstr "ファイルのアップロードと処理… このページは開い�
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgid "Uploading media to insert into your text… You can continue editing."
-msgstr "テキストに挿入するメディアをアップロードする… 編集を続行できます。"
+msgstr "テキストに挿入するメディアをアップロード中… 編集を続けられます。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
 #: zotonic_mod_mailinglist/priv/templates/_mailing_recipient_status.tpl:1
@@ -12223,19 +12223,19 @@ msgstr "「メディア」で、自分がアップロードしたファイルを
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} このサイトではサポートされていないファイル形式です。別のファイルを選択してください。"
+msgstr "{filename} のファイル形式はここではサポートされていません。別のファイルを選択してください。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
-msgstr "{filename} 空です。内容のあるファイルを選択してください。フォルダはアップロードできません。"
+msgstr "{filename} は空です。内容のあるファイルを選択してください。フォルダはアップロードできません。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgid "{filename} is too large. The maximum file size is {size}."
-msgstr "{filename} 大きすぎます。ファイルの最大サイズは {size} です。"
+msgstr "{filename} は大きすぎます。ファイルの最大サイズは {size} です。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} {total} のファイルが保存されました。"
+msgstr "{total} 個中 {saved} 個のファイルを保存しました。"
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
