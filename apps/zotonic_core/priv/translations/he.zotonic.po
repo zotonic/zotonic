@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 22:39\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: Hebrew\n"
 "MIME-Version: 1.0\n"
@@ -1136,7 +1136,7 @@ msgstr "צפייה"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "חינם"
+msgstr "פנוי"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -1986,7 +1986,7 @@ msgstr "גרור קבצים לכל מקום בחלונית זו כדי להעל�
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:114
 msgid "Drag files anywhere onto this page to upload them as new media items."
-msgstr "גררו קבצים לכל מקום בדף זה כדי להעלות אותם כפריטי מדיה חדשים."
+msgstr "גרור קבצים לכל מקום בדף זה כדי להעלות אותם כפריטי מדיה חדשים."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_li.tpl:11
 msgid "Drag to change position"
@@ -3831,7 +3831,7 @@ msgstr "שטח החלפה"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:44
 msgid "Swap in use"
-msgstr "החלפה בשימוש"
+msgstr "שטח החלפה בשימוש"
 
 #: zotonic_mod_admin/src/mod_admin.erl:572
 msgid "System"
@@ -3899,7 +3899,7 @@ msgstr "הכתובות 0.0.0.0 ו-:: מייצגות את כל ממשקי ה-IPv4
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:26
 msgid "The bar shows memory not available for allocation. Available memory includes reclaimable memory reported by the operating system."
-msgstr "הפס מציין כי אין זיכרון פנוי להקצאה. הזיכרון הפנוי כולל זיכרון שניתן לשחזר, כפי שדווח על ידי מערכת ההפעלה."
+msgstr "הפס מציג את הזיכרון שאינו זמין להקצאה. הזיכרון הזמין כולל זיכרון שניתן לפנות, לפי דיווח מערכת ההפעלה."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:201
 msgid "The billing address is only visible for people who can edit this page."
@@ -4611,7 +4611,7 @@ msgstr "לְמַעֵט"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "חינם"
+msgstr "פנוי"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
@@ -4701,7 +4701,7 @@ msgstr "הועלה בתאריך"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
 msgid "used"
-msgstr "משומש"
+msgstr "בשימוש"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:57
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:136
@@ -12244,7 +12244,7 @@ msgstr "ההעלאה מתחילה מיד. כל קובץ הופך לפריט מד
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "הועלה, אך לא ניתן היה להתחבר"
+msgstr "הועלה, אך לא ניתן היה לשייך"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12271,11 +12271,11 @@ msgstr "תוכל למצוא ולערוך את הקבצים שהעלית תחת \
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} סוג הקובץ אינו נתמך כאן. בחר קובץ אחר."
+msgstr "סוג הקובץ {filename} אינו נתמך כאן. בחר קובץ אחר."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
-msgstr "{filename} התיבה ריקה. בחר קובץ עם תוכן. לא ניתן להעלות תיקיות."
+msgstr "הקובץ {filename} ריק. בחר קובץ עם תוכן. לא ניתן להעלות תיקיות."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgid "{filename} is too large. The maximum file size is {size}."
@@ -12283,7 +12283,7 @@ msgstr "{filename} גדול מדי. גודל הקובץ המרבי הוא {size}
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} מתוך {total} קובצים שנשמרו."
+msgstr "נשמרו {saved} מתוך {total} קבצים."
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
