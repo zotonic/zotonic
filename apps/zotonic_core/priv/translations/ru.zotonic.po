@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 22:39\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: Russian\n"
 "MIME-Version: 1.0\n"
@@ -1154,7 +1154,7 @@ msgstr "просматривать (действие в acl)"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "бесплатно"
+msgstr "свободно"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -2744,7 +2744,7 @@ msgstr "Исполнители обработки медиафайлов"
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:42
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:43
 msgid "Media title (optional)"
-msgstr "Название СМИ (необязательно)"
+msgstr "Название медиафайла (необязательно)"
 
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:151
 msgid "Media updated."
@@ -4552,7 +4552,7 @@ msgstr "добавить материал"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:7
 msgid "allocated"
-msgstr "выделенный"
+msgstr "выделено"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:22
 msgid "available"
@@ -4570,7 +4570,7 @@ msgstr "пользователем"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgid "capacity"
-msgstr "мощность"
+msgstr "ёмкость"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:52
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:53
@@ -4633,11 +4633,11 @@ msgstr "за исключением"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "бесплатно"
+msgstr "свободно"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr "бесплатно. В объем используемой памяти могут входить кэши; сам по себе высокий уровень использования не свидетельствует о нехватке памяти."
+msgstr "свободно. Используемая память может включать кэши; само по себе высокое использование не свидетельствует о нехватке памяти."
 
 #: zotonic_mod_admin/priv/templates/_action_unlink_undo.tpl:15
 msgid "has been disconnected."
@@ -4723,7 +4723,7 @@ msgstr "загружено"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
 msgid "used"
-msgstr "использованный"
+msgstr "использовано"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:57
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:136
@@ -12177,7 +12177,7 @@ msgstr "Перетащите файлы сюда или выберите их."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
 msgid "Drop files inside the text where you want to insert them."
-msgstr "Перетащите файлы в текст в то место, где вы хотите их вставить."
+msgstr "Перетащите файлы в то место текста, куда Вы хотите их вставить."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
@@ -12234,11 +12234,11 @@ msgstr "Загрузка файла не завершена."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
-msgstr "Размер этого файла превышает максимальный размер файла для загрузки, установленный для вашей учетной записи. Выберите файл меньшего размера."
+msgstr "Размер этого файла превышает максимальный размер загрузки для Вашей учётной записи. Выберите файл меньшего размера."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
 msgid "This file type or size is not allowed for your account."
-msgstr "Данный тип или размер файла не допускается для вашей учетной записи."
+msgstr "Этот тип или размер файла не разрешён для Вашей учётной записи."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
@@ -12262,7 +12262,7 @@ msgstr "Загрузка начнется сразу. Каждый файл ст
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "Файл загружен, но подключение не удалось установить"
+msgstr "Загружено, но не удалось привязать"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12270,7 +12270,7 @@ msgstr "Загрузка"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
 msgid "Uploading and processing your files… Please keep this page open."
-msgstr "Загрузка и обработка ваших файлов… Пожалуйста, оставьте эту страницу открытой."
+msgstr "Загрузка и обработка Ваших файлов… Пожалуйста, оставьте эту страницу открытой."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgid "Uploading media to insert into your text… You can continue editing."
@@ -12289,11 +12289,11 @@ msgstr "Вы можете найти и отредактировать свои 
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} Тип этого файла здесь не поддерживается. Выберите другой файл."
+msgstr "Тип файла {filename} здесь не поддерживается. Выберите другой файл."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
-msgstr "{filename} пусто. Выберите файл с содержимым. Папки загружать нельзя."
+msgstr "Файл {filename} пуст. Выберите файл с содержимым. Папки загружать нельзя."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgid "{filename} is too large. The maximum file size is {size}."
@@ -12301,7 +12301,7 @@ msgstr "{filename} слишком велик. Максимальный разм�
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} из {total} сохраненных файлов."
+msgstr "Сохранено {saved} из {total} файлов."
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
