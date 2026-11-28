@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 22:40\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "MIME-Version: 1.0\n"
@@ -1100,7 +1100,7 @@ msgstr "查看"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "免费"
+msgstr "空闲"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -2345,7 +2345,7 @@ msgstr "从搜索中隐藏页面（取决于搜索查询）"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:6
 msgid "High usage"
-msgstr "使用频率高"
+msgstr "使用率高"
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:61
 msgid "Home directory"
@@ -2927,7 +2927,7 @@ msgstr "操作系统已用内存"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:25
 msgid "OS memory unavailable"
-msgstr "操作系统内存不足"
+msgstr "不可用于分配的操作系统内存"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:129
 msgid "Ongoing"
@@ -3855,7 +3855,7 @@ msgstr "地址 0.0.0.0 和 :: 分别表示所有本地 IPv4 和 IPv6 接口。�
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:26
 msgid "The bar shows memory not available for allocation. Available memory includes reclaimable memory reported by the operating system."
-msgstr "该条形图显示没有可用内存可供分配。可用内存包括操作系统报告的可回收内存。"
+msgstr "该条形图显示不可用于分配的内存。可用内存包括操作系统报告的可回收内存。"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:201
 msgid "The billing address is only visible for people who can edit this page."
@@ -4428,7 +4428,7 @@ msgstr "你没有权限编辑此页面。"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:7
 msgid "You can add a title to make the file easier to find and share."
-msgstr "您可以添加一个标题，以便更轻松地查找和分享该文件。"
+msgstr "你可以添加一个标题，以便更轻松地查找和分享该文件。"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:239
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:166
@@ -4490,7 +4490,7 @@ msgstr "已分配"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:22
 msgid "available"
-msgstr "有货"
+msgstr "可用"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:7
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:14
@@ -4567,7 +4567,7 @@ msgstr "不包括"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "免费"
+msgstr "空闲"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
@@ -12115,7 +12115,7 @@ msgstr "将文件拖放到此处或选择文件。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
 msgid "Drop files inside the text where you want to insert them."
-msgstr "将文件拖放到文本中您希望插入的位置。"
+msgstr "将文件拖放到文本中你希望插入的位置。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
@@ -12131,7 +12131,7 @@ msgstr "正在处理…"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgid "Ready to upload. Choose Upload file to save your selected file."
-msgstr "已准备好上传。请选择“上传文件”以保存您选定的文件。"
+msgstr "已准备好上传。请选择“上传文件”以保存你选定的文件。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
 msgid "Refresh media list"
@@ -12172,19 +12172,19 @@ msgstr "文件上传未完成。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
-msgstr "该文件超出了您账户的最大上传大小限制。请选择一个较小的文件。"
+msgstr "该文件超出了你账户的最大上传大小限制。请选择一个较小的文件。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
 msgid "This file type or size is not allowed for your account."
-msgstr "您的账户不允许上传此文件类型或此大小的文件。"
+msgstr "你的账户不允许上传此文件类型或此大小的文件。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
-msgstr "上传完成。媒体文件已插入到您的文本中。请保存页面以保留您的更改。"
+msgstr "上传完成。媒体文件已插入到你的文本中。请保存页面以保留你的更改。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
 msgid "Upload complete. Your files have been saved."
-msgstr "上传完成。您的文件已保存。"
+msgstr "上传完成。你的文件已保存。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
 msgid "Upload failed"
@@ -12200,7 +12200,7 @@ msgstr "上传将立即开始。每个文件都会成为一个新的、已发布
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "已上传，但无法连接"
+msgstr "已上传，但无法关联"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12208,11 +12208,11 @@ msgstr "正在上传"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
 msgid "Uploading and processing your files… Please keep this page open."
-msgstr "上传和处理您的文件… 请保持此页面打开。"
+msgstr "上传和处理你的文件… 请保持此页面打开。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgid "Uploading media to insert into your text… You can continue editing."
-msgstr "上传媒体文件以插入到文本中… 您可以继续编辑。"
+msgstr "上传媒体文件以插入到文本中… 你可以继续编辑。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
 #: zotonic_mod_mailinglist/priv/templates/_mailing_recipient_status.tpl:1
@@ -12223,11 +12223,11 @@ msgstr "等待"
 
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
 msgid "You can find and edit your uploads in Media."
-msgstr "您可以在“媒体”中查找和编辑已上传的内容。"
+msgstr "你可以在“媒体”中查找和编辑已上传的内容。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} 该文件的类型在此处不受支持。请选择其他文件。"
+msgstr "{filename} 的文件类型在此处不受支持。请选择其他文件。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
@@ -12239,7 +12239,7 @@ msgstr "{filename} 文件太大。最大文件大小为 {size}。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} 已保存 {total} 个文件。"
+msgstr "已保存 {saved} 个文件，共 {total} 个。"
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
