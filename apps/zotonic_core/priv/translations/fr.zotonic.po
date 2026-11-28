@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 22:39\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "MIME-Version: 1.0\n"
@@ -1118,7 +1118,7 @@ msgstr "consulter"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "gratuit"
+msgstr "libre"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -4589,7 +4589,7 @@ msgstr "sauf"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "gratuit"
+msgstr "libre"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
@@ -4679,7 +4679,7 @@ msgstr "téléversé le"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
 msgid "used"
-msgstr "d'occasion"
+msgstr "utilisé"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:57
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:136
@@ -12114,7 +12114,7 @@ msgstr "Zotonic peut stocker les fichiers téléversés et redimensionnés dans 
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:12
 msgid "Cancel remaining uploads"
-msgstr "Annuler les téléchargements en cours"
+msgstr "Annuler les téléchargements restants"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
 msgid "Cancelled"
@@ -12147,7 +12147,7 @@ msgstr "Veuillez ne sélectionner qu'un seul fichier."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
 msgid "Processing…"
-msgstr "… de traitement"
+msgstr "Traitement en cours…"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgid "Ready to upload. Choose Upload file to save your selected file."
@@ -12220,7 +12220,7 @@ msgstr "Le téléchargement commence immédiatement. Chaque fichier devient un n
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "Fichier envoyé, mais connexion impossible"
+msgstr "Fichier envoyé, mais association impossible"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12247,7 +12247,7 @@ msgstr "Vous pouvez consulter et modifier vos fichiers mis en ligne dans la rubr
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} Ce type de fichier n'est pas pris en charge ici. Veuillez choisir un autre fichier."
+msgstr "Le type de fichier de {filename} n’est pas pris en charge ici. Choisissez un autre fichier."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
@@ -12259,7 +12259,7 @@ msgstr "{filename} est trop volumineux. La taille maximale autorisée pour les f
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} {total} fichiers enregistrés."
+msgstr "{saved} fichiers enregistrés sur {total}."
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
