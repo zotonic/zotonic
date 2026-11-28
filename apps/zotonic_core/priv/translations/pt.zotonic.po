@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 22:39\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: Portuguese\n"
 "MIME-Version: 1.0\n"
@@ -1118,7 +1118,7 @@ msgstr "ver"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "grátis"
+msgstr "livre"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -1956,7 +1956,7 @@ msgstr "Arraste um ficheiro para qualquer ponto deste painel para substituir o f
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:11
 msgid "Drag a file anywhere into this tab or choose a file below. Then use the Upload file button to upload it."
-msgstr "Arraste um ficheiro para qualquer lugar nesta separador ou selecione um ficheiro abaixo. Em seguida, utilize o botão «Carregar ficheiro» para o carregar."
+msgstr "Arraste um ficheiro para qualquer ponto deste separador ou selecione um ficheiro abaixo. Em seguida, utilize o botão «Carregar ficheiro» para o carregar."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:19
 msgid "Drag files anywhere into this panel to upload and attach them to this page."
@@ -2700,7 +2700,7 @@ msgstr "Executores de multimédia"
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:42
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:43
 msgid "Media title (optional)"
-msgstr "Título do meio de comunicação (opcional)"
+msgstr "Título do item multimédia (opcional)"
 
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:151
 msgid "Media updated."
@@ -3877,7 +3877,7 @@ msgstr "Os endereços 0.0.0.0 e :: referem-se a todas as interfaces IPv4 e IPv6 
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:26
 msgid "The bar shows memory not available for allocation. Available memory includes reclaimable memory reported by the operating system."
-msgstr "A barra indica que não há memória disponível para alocação. A memória disponível inclui a memória recuperável indicada pelo sistema operativo."
+msgstr "A barra mostra a memória que não está disponível para alocação. A memória disponível inclui a memória recuperável indicada pelo sistema operativo."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:201
 msgid "The billing address is only visible for people who can edit this page."
@@ -4589,7 +4589,7 @@ msgstr "excluindo"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "grátis"
+msgstr "livre"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
@@ -12153,7 +12153,7 @@ msgstr "Pronto para carregar. Selecione «Carregar ficheiro» para guardar o fic
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
 msgid "Refresh media list"
-msgstr "Atualizar a lista de meios de comunicação"
+msgstr "Atualizar a lista de multimédia"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgid "Remaining uploads were cancelled. Files already saved have been kept."
@@ -12210,7 +12210,7 @@ msgstr "Falha no envio"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgid "Upload failed. Please try again."
-msgstr "A publicação falhou. Por favor, tente novamente."
+msgstr "O carregamento falhou. Tente novamente."
 
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:11
 msgid "Upload starts immediately. Each file becomes a new, published media item."
@@ -12218,7 +12218,7 @@ msgstr "O carregamento começa imediatamente. Cada ficheiro torna-se um novo ite
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "Foi carregado, mas não foi possível estabelecer ligação"
+msgstr "Carregado, mas não foi possível associar"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12245,7 +12245,7 @@ msgstr "Pode encontrar e editar os seus ficheiros carregados na secção «Multi
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} Este ficheiro tem um tipo que não é suportado aqui. Escolha um ficheiro diferente."
+msgstr "O tipo de ficheiro de {filename} não é suportado aqui. Escolha outro ficheiro."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
@@ -12257,7 +12257,7 @@ msgstr "{filename} é demasiado grande. O tamanho máximo do ficheiro é {size}.
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} dos ficheiros « {total} » guardados."
+msgstr "{saved} de {total} ficheiros guardados."
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
