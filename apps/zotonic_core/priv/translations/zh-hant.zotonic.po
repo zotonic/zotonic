@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 22:40\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Traditional\n"
 "MIME-Version: 1.0\n"
@@ -1100,7 +1100,7 @@ msgstr "檢視"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "免費"
+msgstr "可用"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -2927,7 +2927,7 @@ msgstr "作業系統已使用記憶體"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:25
 msgid "OS memory unavailable"
-msgstr "作業系統記憶體不足"
+msgstr "無法用於配置的作業系統記憶體"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:129
 msgid "Ongoing"
@@ -3855,7 +3855,7 @@ msgstr "位址 0.0.0.0 和 :: 分別代表所有本機 IPv4 和 IPv6 介面。�
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:26
 msgid "The bar shows memory not available for allocation. Available memory includes reclaimable memory reported by the operating system."
-msgstr "該條形圖顯示可用於分配的記憶體不足。可用記憶體包含作業系統回報的可回收記憶體。"
+msgstr "長條圖顯示無法用於配置的記憶體。可用記憶體包含作業系統回報的可回收記憶體。"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:201
 msgid "The billing address is only visible for people who can edit this page."
@@ -4428,7 +4428,7 @@ msgstr "你沒有權限編輯此頁面。"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:7
 msgid "You can add a title to make the file easier to find and share."
-msgstr "您可以為檔案加上標題，以便日後更容易找到和分享該檔案。"
+msgstr "你可以為檔案加上標題，以便日後更容易找到和分享該檔案。"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:239
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:166
@@ -4490,7 +4490,7 @@ msgstr "已分配"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:22
 msgid "available"
-msgstr "有貨"
+msgstr "可用"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:7
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:14
@@ -4567,7 +4567,7 @@ msgstr "除去"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "免費"
+msgstr "可用"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
@@ -12115,7 +12115,7 @@ msgstr "請將檔案拖放至此處，或選擇檔案。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
 msgid "Drop files inside the text where you want to insert them."
-msgstr "請將檔案拖曳至文字中您想要插入的位置。"
+msgstr "請將檔案拖曳至文字中你想要插入的位置。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
@@ -12131,7 +12131,7 @@ msgstr "處理中…"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgid "Ready to upload. Choose Upload file to save your selected file."
-msgstr "已準備好上傳。請選擇「上傳檔案」以儲存您選取的檔案。"
+msgstr "已準備好上傳。請選擇「上傳檔案」以儲存你選取的檔案。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
 msgid "Refresh media list"
@@ -12172,19 +12172,19 @@ msgstr "檔案上傳尚未完成。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
-msgstr "此檔案超過您帳戶的最大上傳大小限制。請選擇較小的檔案。"
+msgstr "此檔案超過你帳戶的最大上傳大小限制。請選擇較小的檔案。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
 msgid "This file type or size is not allowed for your account."
-msgstr "您的帳戶不允許上傳此類型的檔案或此大小的檔案。"
+msgstr "你的帳戶不允許上傳此類型的檔案或此大小的檔案。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
-msgstr "上傳完成。媒體已插入您的文字中。請儲存頁面以保留您的變更。"
+msgstr "上傳完成。媒體已插入你的文字中。請儲存頁面以保留你的變更。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
 msgid "Upload complete. Your files have been saved."
-msgstr "上傳完成。您的檔案已儲存。"
+msgstr "上傳完成。你的檔案已儲存。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
 msgid "Upload failed"
@@ -12200,7 +12200,7 @@ msgstr "上傳將立即開始。每個檔案都會成為一個新的、已發佈
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "已上傳，但無法連線"
+msgstr "已上傳，但無法建立關聯"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12208,11 +12208,11 @@ msgstr "上傳中"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
 msgid "Uploading and processing your files… Please keep this page open."
-msgstr "上傳及處理您的檔案… 請保持此頁面開啟。"
+msgstr "上傳及處理你的檔案… 請保持此頁面開啟。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgid "Uploading media to insert into your text… You can continue editing."
-msgstr "上傳媒體以插入至您的文字中… 您可以繼續編輯。"
+msgstr "上傳媒體以插入至你的文字中… 你可以繼續編輯。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
 #: zotonic_mod_mailinglist/priv/templates/_mailing_recipient_status.tpl:1
@@ -12223,11 +12223,11 @@ msgstr "等待"
 
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
 msgid "You can find and edit your uploads in Media."
-msgstr "您可以在「媒體」中找到並編輯您上傳的檔案。"
+msgstr "你可以在「媒體」中找到並編輯你上傳的檔案。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} 此處不支援此檔案類型。請選擇其他檔案。"
+msgstr "{filename} 的檔案類型在此處不受支援。請選擇其他檔案。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
@@ -12239,7 +12239,7 @@ msgstr "{filename} 檔案過大。最大檔案大小為 {size}。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} 已儲存 {total} 個檔案。"
+msgstr "已儲存 {saved} 個檔案，共 {total} 個。"
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
