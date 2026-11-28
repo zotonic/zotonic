@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 22:40\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: Indonesian\n"
 "MIME-Version: 1.0\n"
@@ -1100,7 +1100,7 @@ msgstr "lihat"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "gratis"
+msgstr "kosong"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -3855,7 +3855,7 @@ msgstr "Alamat 0.0.0.0 dan :: masing-masing merujuk pada semua antarmuka IPv4 da
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:26
 msgid "The bar shows memory not available for allocation. Available memory includes reclaimable memory reported by the operating system."
-msgstr "Bilah tersebut menunjukkan bahwa memori tidak tersedia untuk alokasi. Memori yang tersedia mencakup memori yang dapat direklamasi sebagaimana dilaporkan oleh sistem operasi."
+msgstr "Bilah menunjukkan memori yang tidak tersedia untuk alokasi. Memori yang tersedia mencakup memori yang dapat digunakan kembali sebagaimana dilaporkan oleh sistem operasi."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:201
 msgid "The billing address is only visible for people who can edit this page."
@@ -4567,11 +4567,11 @@ msgstr "tidak termasuk"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "gratis"
+msgstr "kosong"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr "gratis. Memori yang digunakan dapat mencakup cache; penggunaan yang tinggi saja tidak menandakan adanya tekanan memori."
+msgstr "kosong. Memori yang digunakan dapat mencakup cache; penggunaan yang tinggi saja tidak menandakan tekanan memori."
 
 #: zotonic_mod_admin/priv/templates/_action_unlink_undo.tpl:15
 msgid "has been disconnected."
@@ -4657,7 +4657,7 @@ msgstr "diunggah pada"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
 msgid "used"
-msgstr "bekas"
+msgstr "digunakan"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:57
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:136
@@ -12198,7 +12198,7 @@ msgstr "Pengunggahan akan segera dimulai. Setiap berkas akan menjadi item media 
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "Sudah diunggah, tetapi tidak dapat terhubung"
+msgstr "Sudah diunggah, tetapi tidak dapat dikaitkan"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12225,11 +12225,11 @@ msgstr "Anda dapat menemukan dan mengedit unggahan Anda di bagian Media."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} Tipe berkas ini tidak didukung di sini. Silakan pilih berkas lain."
+msgstr "Jenis file {filename} tidak didukung di sini. Pilih file lain."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
-msgstr "{filename} Kosong. Silakan pilih berkas yang berisi data. Folder tidak dapat diunggah."
+msgstr "{filename} kosong. Pilih file yang berisi data. Folder tidak dapat diunggah."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgid "{filename} is too large. The maximum file size is {size}."
@@ -12237,7 +12237,7 @@ msgstr "{filename} terlalu besar. Ukuran file maksimum adalah {size}."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} dari berkas-berkas di {total} telah disimpan."
+msgstr "{saved} dari {total} file telah disimpan."
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
