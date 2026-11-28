@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-27 22:39\n"
+"PO-Revision-Date: 2026-11-28 21:32\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
 "MIME-Version: 1.0\n"
@@ -1118,7 +1118,7 @@ msgstr "Ansehen"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
 msgctxt "disk space"
 msgid "free"
-msgstr "kostenlos"
+msgstr "frei"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -1973,7 +1973,7 @@ msgstr "Ziehen, um die Position zu ändern"
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:118
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:10
 msgid "Drop files to add them to Media"
-msgstr "Zieh die Dateien per Drag & Drop in den Medienordner, um sie hinzuzufügen"
+msgstr "Dateien ablegen, um sie zu Medien hinzuzufügen"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:33
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:38
@@ -2949,7 +2949,7 @@ msgstr "Vom Betriebssystem belegter Speicher"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:25
 msgid "OS memory unavailable"
-msgstr "OS-Speicher nicht verfügbar"
+msgstr "Nicht verfügbarer Betriebssystemspeicher"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:129
 msgid "Ongoing"
@@ -4589,7 +4589,7 @@ msgstr "ohne"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgid "free"
-msgstr "kostenlos"
+msgstr "frei"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
@@ -4679,7 +4679,7 @@ msgstr "hochgeladen am"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
 msgid "used"
-msgstr "gebraucht"
+msgstr "belegt"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:57
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:136
@@ -12118,7 +12118,7 @@ msgstr "Verbleibende Uploads abbrechen"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
 msgid "Cancelled"
-msgstr "Abgesagt"
+msgstr "Abgebrochen"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
 msgid "Choose one file at a time for this upload. No files were uploaded."
@@ -12147,7 +12147,7 @@ msgstr "Bitte wählen Sie nur eine Datei aus."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
 msgid "Processing…"
-msgstr "Verarbeitungs-…"
+msgstr "Wird verarbeitet…"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgid "Ready to upload. Choose Upload file to save your selected file."
@@ -12212,7 +12212,7 @@ msgstr "Der Upload ist fehlgeschlagen"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgid "Upload failed. Please try again."
-msgstr "Der Upload ist fehlgeschlagen. Bitte versuche es erneut."
+msgstr "Der Upload ist fehlgeschlagen. Bitte versuchen Sie es erneut."
 
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:11
 msgid "Upload starts immediately. Each file becomes a new, published media item."
@@ -12220,7 +12220,7 @@ msgstr "Der Upload beginnt sofort. Jede Datei wird zu einem neuen, veröffentlic
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
-msgstr "Hochgeladen, aber keine Verbindung hergestellt"
+msgstr "Hochgeladen, aber Verknüpfung fehlgeschlagen"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgid "Uploading"
@@ -12228,7 +12228,7 @@ msgstr "Hochladen"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
 msgid "Uploading and processing your files… Please keep this page open."
-msgstr "Hochladen und Bearbeiten Ihrer Dateien… Bitte lassen Sie diese Seite geöffnet."
+msgstr "Ihre Dateien werden hochgeladen und verarbeitet… Bitte lassen Sie diese Seite geöffnet."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgid "Uploading media to insert into your text… You can continue editing."
@@ -12247,7 +12247,7 @@ msgstr "Unter „Medien“ können Sie Ihre hochgeladenen Dateien finden und bea
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename} Der Dateityp wird hier nicht unterstützt. Wählen Sie eine andere Datei aus."
+msgstr "Der Dateityp von {filename} wird hier nicht unterstützt. Wählen Sie eine andere Datei aus."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
@@ -12259,7 +12259,7 @@ msgstr "{filename} ist zu groß. Die maximale Dateigröße beträgt {size}."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgid "{saved} of {total} files saved."
-msgstr "{saved} von {total} gespeicherte Dateien."
+msgstr "{saved} von {total} Dateien gespeichert."
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
