@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-30 10:38\n"
+"PO-Revision-Date: 2026-11-30 10:59\n"
 "Last-Translator: \n"
 "Language-Team: Thai\n"
 "MIME-Version: 1.0\n"
@@ -1119,33 +1119,33 @@ msgstr "ลบหากไม่ได้เชื่อมต่ออีกต
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:24
 msgctxt "media management"
 msgid "Drag a file anywhere into this panel to replace the current media file."
-msgstr ""
+msgstr "ลากไฟล์มาวางที่ใดก็ได้ในแผงนี้เพื่อแทนที่ไฟล์สื่อปัจจุบัน"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:12
 msgctxt "media management"
 msgid "Drag a file anywhere into this tab or choose a file below. Then use the Upload file button to upload it."
-msgstr ""
+msgstr "ลากไฟล์มาวางที่ใดก็ได้ในแท็บนี้ หรือเลือกไฟล์จากด้านล่าง แล้วใช้ปุ่ม \"อัปโหลดไฟล์\" เพื่ออัปโหลดไฟล์นั้น"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:20
 msgctxt "media management"
 msgid "Drag files anywhere into this panel to upload and attach them to this page."
-msgstr ""
+msgstr "ลากไฟล์มาวางที่ใดก็ได้ในแผงนี้เพื่ออัปโหลดและแนบไฟล์ไปยังหน้านี้"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:115
 msgctxt "media management"
 msgid "Drag files anywhere onto this page to upload them as new media items."
-msgstr ""
+msgstr "ลากไฟล์มาวางที่ใดก็ได้บนหน้านี้เพื่ออัปโหลดเป็นสื่อใหม่"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:119
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:11
 msgctxt "media management"
 msgid "Drop files to add them to Media"
-msgstr ""
+msgstr "ลากไฟล์มาวางเพื่อเพิ่มลงใน Media"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:7
 msgctxt "media management"
 msgid "File / media content"
-msgstr ""
+msgstr "ไฟล์ / เนื้อหาสื่อ"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:36
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:37
@@ -1157,7 +1157,7 @@ msgstr "ไฟล์สื่อ"
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:44
 msgctxt "media management"
 msgid "Media title (optional)"
-msgstr ""
+msgstr "ชื่อสื่อ (ไม่บังคับ)"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:70
 msgctxt "media management"
@@ -1168,12 +1168,12 @@ msgstr "เผยแพร่แล้ว"
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:6
 msgctxt "media management"
 msgid "Replace the current media file?"
-msgstr ""
+msgstr "จะแทนที่ไฟล์สื่อปัจจุบันหรือไม่?"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:6
 msgctxt "media management"
 msgid "Upload a file from your computer."
-msgstr ""
+msgstr "อัปโหลดไฟล์จากคอมพิวเตอร์ของคุณ"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:81
 msgctxt "media management"
@@ -1183,17 +1183,17 @@ msgstr "อัปโหลดไฟล์"
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:120
 msgctxt "media management"
 msgid "Upload starts immediately. Each file becomes a new media item."
-msgstr ""
+msgstr "การอัปโหลดจะเริ่มทันที ไฟล์แต่ละไฟล์จะกลายเป็นรายการสื่อใหม่"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:8
 msgctxt "media management"
 msgid "You can add a title to make the file easier to find and share."
-msgstr ""
+msgstr "คุณสามารถเพิ่มชื่อเรื่องเพื่อให้ค้นหาและแชร์ไฟล์ได้ง่ายขึ้น"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:30
 msgctxt "media management"
 msgid "add media item"
-msgstr ""
+msgstr "เพิ่มสื่อ"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
 msgctxt "resource usage"
@@ -1208,22 +1208,22 @@ msgstr "มีอยู่"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:114
 msgctxt "resource usage"
 msgid "Bars show disk space in use. Refreshed every 30 minutes."
-msgstr ""
+msgstr "แถบแสดงพื้นที่ดิสก์ที่กำลังถูกใช้งาน อัปเดตทุก 30 นาที"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:62
 msgctxt "resource usage"
 msgid "Buffered"
-msgstr ""
+msgstr "มีบัฟเฟอร์"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:63
 msgctxt "resource usage"
 msgid "Cached"
-msgstr ""
+msgstr "เก็บไว้ในแคช"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:53
 msgctxt "resource usage"
 msgid "Detailed memory figures"
-msgstr ""
+msgstr "ข้อมูลรายละเอียดเกี่ยวกับหน่วยความจำ"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:48
 msgctxt "resource usage"
@@ -1233,32 +1233,32 @@ msgstr "ปิดใช้งาน"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:111
 msgctxt "resource usage"
 msgid "Disk information unavailable."
-msgstr ""
+msgstr "ไม่มีข้อมูลเกี่ยวกับดิสก์"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:96
 msgctxt "resource usage"
 msgid "Disks"
-msgstr ""
+msgstr "ดิสก์"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
 msgctxt "resource usage"
 msgid "Erlang memory"
-msgstr ""
+msgstr "หน่วยความจำของ Erlang"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:10
 msgctxt "resource usage"
 msgid "Erlang memory in use"
-msgstr ""
+msgstr "หน่วยความจำ Erlang ที่กำลังใช้งานอยู่"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:61
 msgctxt "resource usage"
 msgid "Free"
-msgstr ""
+msgstr "ว่าง"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:7
 msgctxt "resource usage"
 msgid "High usage"
-msgstr ""
+msgstr "การใช้งานสูง"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:17
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:96
@@ -1269,48 +1269,48 @@ msgstr "โฮสต์"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:105
 msgctxt "resource usage"
 msgid "Less than 5% free disk space"
-msgstr ""
+msgstr "พื้นที่ว่างบนดิสก์น้อยกว่า 5%"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:69
 msgctxt "resource usage"
 msgid "Memory"
-msgstr ""
+msgstr "ความจำ"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:37
 msgctxt "resource usage"
 msgid "Memory information unavailable."
-msgstr ""
+msgstr "ข้อมูลความจำไม่สามารถเข้าถึงได้"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:17
 msgctxt "resource usage"
 msgid "OS memory"
-msgstr ""
+msgstr "หน่วยความจำระบบปฏิบัติการ"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgctxt "resource usage"
 msgid "OS memory in use"
-msgstr ""
+msgstr "หน่วยความจำระบบปฏิบัติการที่กำลังใช้งานอยู่"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:26
 msgctxt "resource usage"
 msgid "OS memory unavailable"
-msgstr ""
+msgstr "หน่วยความจำระบบปฏิบัติการที่ไม่พร้อมให้จัดสรร"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:79
 msgctxt "resource usage"
 msgid "Swap"
-msgstr ""
+msgstr "พื้นที่สลับหน่วยความจำ"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgctxt "resource usage"
 msgid "Swap in use"
-msgstr ""
+msgstr "Swap ที่กำลังใช้งานอยู่"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:27
 msgctxt "resource usage"
 msgid "The bar shows memory not available for allocation. Available memory includes reclaimable memory reported by the operating system."
-msgstr ""
+msgstr "แถบนี้แสดงปริมาณหน่วยความจำที่ยังไม่สามารถจัดสรรได้ หน่วยความจำที่มีอยู่รวมถึงหน่วยความจำที่สามารถกู้คืนได้ ซึ่งระบบปฏิบัติการได้รายงานไว้"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:59
 msgctxt "resource usage"
@@ -1320,57 +1320,57 @@ msgstr "ทั้งหมด"
 #: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:10
 msgctxt "resource usage"
 msgid "Usage information unavailable."
-msgstr ""
+msgstr "ไม่มีข้อมูลการใช้งาน"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:60
 msgctxt "resource usage"
 msgid "Used"
-msgstr ""
+msgstr "ใช้แล้ว"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:8
 msgctxt "resource usage"
 msgid "allocated"
-msgstr ""
+msgstr "จัดสรร"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:23
 msgctxt "resource usage"
 msgid "available"
-msgstr ""
+msgstr "มีอยู่"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:103
 msgctxt "resource usage"
 msgid "capacity"
-msgstr ""
+msgstr "ความจุ"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:46
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:103
 msgctxt "resource usage"
 msgid "free"
-msgstr ""
+msgstr "ว่าง"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:34
 msgctxt "resource usage"
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr ""
+msgstr "ว่าง หน่วยความจำที่ใช้อาจรวมแคชไว้ด้วย การใช้งานสูงเพียงอย่างเดียวไม่ได้บ่งชี้ว่าหน่วยความจำไม่เพียงพอ"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:24
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:31
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:42
 msgctxt "resource usage"
 msgid "total"
-msgstr ""
+msgstr "รวม"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:11
 msgctxt "resource usage"
 msgid "unused allocation, available for reuse by Erlang. This is not free host memory."
-msgstr ""
+msgstr "พื้นที่จัดสรรที่ยังไม่ได้ใช้ ซึ่ง Erlang สามารถนำกลับมาใช้ใหม่ได้ นี่ไม่ใช่หน่วยความจำของโฮสต์ที่ว่าง"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:7
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:30
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:42
 msgctxt "resource usage"
 msgid "used"
-msgstr ""
+msgstr "ใช้แล้ว"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -12167,62 +12167,62 @@ msgstr "Zotonic สามารถจัดเก็บไฟล์ที่อ�
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
 msgctxt "media management"
 msgid "Cancel remaining uploads"
-msgstr ""
+msgstr "ยกเลิกการอัปโหลดที่เหลือ"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
 msgid "Cancelled"
-msgstr ""
+msgstr "ถูกยกเลิก"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
 msgctxt "media management"
 msgid "Choose one file at a time for this upload. No files were uploaded."
-msgstr ""
+msgstr "เลือกไฟล์หนึ่งไฟล์ต่อครั้งสำหรับการอัปโหลดนี้ ยังไม่มีไฟล์ใดถูกอัปโหลด"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
 msgid "Drop files here or choose files."
-msgstr ""
+msgstr "วางไฟล์ที่นี่ หรือเลือกไฟล์"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
 msgctxt "media management"
 msgid "Drop files inside the text where you want to insert them."
-msgstr ""
+msgstr "ลากและวางไฟล์ลงในส่วนข้อความที่คุณต้องการแทรก"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgctxt "media management"
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
-msgstr ""
+msgstr "ไม่สามารถอัปโหลดโฟลเดอร์ได้ โปรดเลือกไฟล์ภายในโฟลเดอร์แทน"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
 msgctxt "media management"
 msgid "Processing…"
-msgstr ""
+msgstr "กำลังประมวลผล…"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
 msgctxt "media management"
 msgid "Ready to upload. Choose Upload file to save your selected file."
-msgstr ""
+msgstr "พร้อมที่จะอัปโหลดแล้ว เลือก \"อัปโหลดไฟล์\" เพื่อบันทึกไฟล์ที่คุณเลือก"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgctxt "media management"
 msgid "Refresh media list"
-msgstr ""
+msgstr "อัปเดตรายชื่อสื่อ"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgctxt "media management"
 msgid "Remaining uploads were cancelled. Files already saved have been kept."
-msgstr ""
+msgstr "การอัปโหลดที่เหลือถูกยกเลิกแล้ว ส่วนไฟล์ที่บันทึกไว้แล้วได้ถูกเก็บไว้"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
 msgctxt "media management"
 msgid "Retry failed files"
-msgstr ""
+msgstr "ลองอีกครั้งกับไฟล์ที่ล้มเหลว"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
 msgctxt "media management"
 msgid "Save this page before dropping media into the editor."
-msgstr ""
+msgstr "โปรดบันทึกหน้านี้ก่อนที่จะลากสื่อเข้าสู่ตัวแก้ไข"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
 msgctxt "media management"
@@ -12232,67 +12232,67 @@ msgstr "บันทึกแล้ว"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:23
 msgctxt "media management"
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
-msgstr ""
+msgstr "ถูกบันทึกไว้ในส่วนสื่อ แต่ไม่สามารถแนบได้ ใช้ตัวเลือก “เพิ่มสื่อ” เพื่อแนบมัน"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
 msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
-msgstr ""
+msgstr "ถูกบันทึกไว้ในส่วน Media แต่ตำแหน่งการแทรกไม่ปรากฏอีกต่อไป ให้ใช้ตัวเลือก Insert media เพื่อเพิ่มมันเข้าไป"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
 msgctxt "media management"
 msgid "Some files could not be processed. See the error messages."
-msgstr ""
+msgstr "ไม่สามารถประมวลผลไฟล์บางไฟล์ได้ โปรดดูข้อความข้อผิดพลาด"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
 msgctxt "media management"
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
-msgstr ""
+msgstr "ไฟล์นี้มีขนาดเกินขีดจำกัดการอัปโหลดสูงสุดของบัญชีของคุณ โปรดเลือกไฟล์ที่มีขนาดเล็กกว่า"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
 msgctxt "media management"
 msgid "This file type or size is not allowed for your account."
-msgstr ""
+msgstr "ประเภทหรือขนาดไฟล์นี้ไม่ได้รับอนุญาตสำหรับบัญชีของคุณ"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
 msgctxt "media management"
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
-msgstr ""
+msgstr "การอัปโหลดเสร็จสิ้นแล้ว สื่อได้ถูกแทรกเข้าไปในข้อความของคุณแล้ว บันทึกหน้าเพื่อเก็บการเปลี่ยนแปลงของคุณ"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
 msgctxt "media management"
 msgid "Upload complete. Your files have been saved."
-msgstr ""
+msgstr "การอัปโหลดเสร็จสิ้นแล้ว ไฟล์ของคุณได้ถูกบันทึกแล้ว"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:22
 msgctxt "media management"
 msgid "Upload failed"
-msgstr ""
+msgstr "การอัปโหลดไม่สำเร็จ"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
 msgctxt "media management"
 msgid "Upload failed. Please try again."
-msgstr ""
+msgstr "การอัปโหลดไม่สำเร็จ โปรดลองอีกครั้ง"
 
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
 msgctxt "media management"
 msgid "Upload starts immediately. Each file becomes a new, published media item."
-msgstr ""
+msgstr "การอัปโหลดจะเริ่มทันที ไฟล์แต่ละไฟล์จะกลายเป็นสื่อใหม่ที่ได้รับการเผยแพร่"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgctxt "media management"
 msgid "Uploading"
-msgstr ""
+msgstr "กำลังอัปโหลด"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
 msgid "Uploading and processing your files… Please keep this page open."
-msgstr ""
+msgstr "กำลังอัปโหลดและประมวลผลไฟล์ของคุณ… โปรดเปิดหน้านี้ไว้"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgctxt "media management"
 msgid "Uploading media to insert into your text… You can continue editing."
-msgstr ""
+msgstr "การอัปโหลดสื่อเพื่อแทรกเข้าไปในข้อความของคุณ… คุณสามารถดำเนินการแก้ไขต่อได้"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
 msgctxt "media management"
@@ -12302,7 +12302,7 @@ msgstr "ที่รอคอย"
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:13
 msgctxt "media management"
 msgid "You can find and edit your uploads in Media."
-msgstr ""
+msgstr "คุณสามารถค้นหาและแก้ไขไฟล์ที่คุณอัปโหลดได้ในส่วน Media"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
 msgctxt "media management"
@@ -12312,22 +12312,22 @@ msgstr "ไบต์"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr ""
+msgstr "ประเภทไฟล์ของ {filename} ไม่รองรับที่นี่ โปรดเลือกไฟล์อื่น"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgctxt "media management"
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
-msgstr ""
+msgstr "{filename} ว่างเปล่า โปรดเลือกไฟล์ที่มีเนื้อหา ไม่สามารถอัปโหลดโฟลเดอร์ได้"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
 msgctxt "media management"
 msgid "{filename} is too large. The maximum file size is {size}."
-msgstr ""
+msgstr "{filename} ใหญ่เกินไป ขนาดไฟล์สูงสุดคือ {size}."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
 msgctxt "media management"
 msgid "{saved} of {total} files saved."
-msgstr ""
+msgstr "บันทึกแล้ว {saved} จากทั้งหมด {total} ไฟล์"
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:248
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:284
