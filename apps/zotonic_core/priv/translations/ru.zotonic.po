@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-30 10:37\n"
+"PO-Revision-Date: 2026-11-30 10:59\n"
 "Last-Translator: \n"
 "Language-Team: Russian\n"
 "MIME-Version: 1.0\n"
@@ -1173,33 +1173,33 @@ msgstr "Удалить, если больше не подключен"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:24
 msgctxt "media management"
 msgid "Drag a file anywhere into this panel to replace the current media file."
-msgstr ""
+msgstr "Перетащите файл в любую точку этой панели, чтобы заменить текущий медиафайл."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:12
 msgctxt "media management"
 msgid "Drag a file anywhere into this tab or choose a file below. Then use the Upload file button to upload it."
-msgstr ""
+msgstr "Перетащите файл в любую область этой вкладки или выберите файл ниже. Затем нажмите кнопку «Загрузить файл», чтобы загрузить его."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:20
 msgctxt "media management"
 msgid "Drag files anywhere into this panel to upload and attach them to this page."
-msgstr ""
+msgstr "Перетащите файлы в любую точку этой панели, чтобы загрузить их и прикрепить к этой странице."
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:115
 msgctxt "media management"
 msgid "Drag files anywhere onto this page to upload them as new media items."
-msgstr ""
+msgstr "Перетащите файлы в любое место на этой странице, чтобы загрузить их в качестве новых медиафайлов."
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:119
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:11
 msgctxt "media management"
 msgid "Drop files to add them to Media"
-msgstr ""
+msgstr "Перетащите файлы, чтобы добавить их в раздел «Медиа»"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:7
 msgctxt "media management"
 msgid "File / media content"
-msgstr ""
+msgstr "Содержимое файла / материала"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:36
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:37
@@ -1211,7 +1211,7 @@ msgstr "Файл с материалом"
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:44
 msgctxt "media management"
 msgid "Media title (optional)"
-msgstr ""
+msgstr "Название медиафайла (необязательно)"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:70
 msgctxt "media management"
@@ -1222,12 +1222,12 @@ msgstr "Опубликовано"
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:6
 msgctxt "media management"
 msgid "Replace the current media file?"
-msgstr ""
+msgstr "Заменить текущий медиафайл?"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:6
 msgctxt "media management"
 msgid "Upload a file from your computer."
-msgstr ""
+msgstr "Загрузить файл с Вашего компьютера."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:81
 msgctxt "media management"
@@ -1237,17 +1237,17 @@ msgstr "Закачать файл"
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:120
 msgctxt "media management"
 msgid "Upload starts immediately. Each file becomes a new media item."
-msgstr ""
+msgstr "Загрузка начнется сразу. Каждый файл становится новым медиаэлементом."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:8
 msgctxt "media management"
 msgid "You can add a title to make the file easier to find and share."
-msgstr ""
+msgstr "Вы можете добавить название, чтобы файл было проще найти и поделиться им."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:30
 msgctxt "media management"
 msgid "add media item"
-msgstr ""
+msgstr "добавить материал"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
 msgctxt "resource usage"
@@ -1262,22 +1262,22 @@ msgstr "Доступный"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:114
 msgctxt "resource usage"
 msgid "Bars show disk space in use. Refreshed every 30 minutes."
-msgstr ""
+msgstr "Полоски отображают занятое место на диске. Данные обновляются каждые 30 минут."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:62
 msgctxt "resource usage"
 msgid "Buffered"
-msgstr ""
+msgstr "Буферизованный"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:63
 msgctxt "resource usage"
 msgid "Cached"
-msgstr ""
+msgstr "В кэше"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:53
 msgctxt "resource usage"
 msgid "Detailed memory figures"
-msgstr ""
+msgstr "Подробные данные о памяти"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:48
 msgctxt "resource usage"
@@ -1287,32 +1287,32 @@ msgstr "Отключено"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:111
 msgctxt "resource usage"
 msgid "Disk information unavailable."
-msgstr ""
+msgstr "Информация о диске отсутствует."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:96
 msgctxt "resource usage"
 msgid "Disks"
-msgstr ""
+msgstr "Диски"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
 msgctxt "resource usage"
 msgid "Erlang memory"
-msgstr ""
+msgstr "Память Erlang"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:10
 msgctxt "resource usage"
 msgid "Erlang memory in use"
-msgstr ""
+msgstr "Объем используемой памяти в Erlang"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:61
 msgctxt "resource usage"
 msgid "Free"
-msgstr ""
+msgstr "Свободно"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:7
 msgctxt "resource usage"
 msgid "High usage"
-msgstr ""
+msgstr "Интенсивное использование"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:17
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:96
@@ -1323,48 +1323,48 @@ msgstr "Хост"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:105
 msgctxt "resource usage"
 msgid "Less than 5% free disk space"
-msgstr ""
+msgstr "Свободного места на диске менее 5 %"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:69
 msgctxt "resource usage"
 msgid "Memory"
-msgstr ""
+msgstr "Память"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:37
 msgctxt "resource usage"
 msgid "Memory information unavailable."
-msgstr ""
+msgstr "Информация о памяти отсутствует."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:17
 msgctxt "resource usage"
 msgid "OS memory"
-msgstr ""
+msgstr "Память ОС"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgctxt "resource usage"
 msgid "OS memory in use"
-msgstr ""
+msgstr "Объём используемой памяти ОС"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:26
 msgctxt "resource usage"
 msgid "OS memory unavailable"
-msgstr ""
+msgstr "Память ОС недоступна"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:79
 msgctxt "resource usage"
 msgid "Swap"
-msgstr ""
+msgstr "Память подкачки"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgctxt "resource usage"
 msgid "Swap in use"
-msgstr ""
+msgstr "Используемый своп"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:27
 msgctxt "resource usage"
 msgid "The bar shows memory not available for allocation. Available memory includes reclaimable memory reported by the operating system."
-msgstr ""
+msgstr "Эта полоса отображает объем памяти, недоступный для выделения. Доступная память включает в себя освобождаемую память, данные о которой предоставляются операционной системой."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:59
 msgctxt "resource usage"
@@ -1374,57 +1374,57 @@ msgstr "Общий"
 #: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:10
 msgctxt "resource usage"
 msgid "Usage information unavailable."
-msgstr ""
+msgstr "Информация об использовании отсутствует."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:60
 msgctxt "resource usage"
 msgid "Used"
-msgstr ""
+msgstr "Используемый"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:8
 msgctxt "resource usage"
 msgid "allocated"
-msgstr ""
+msgstr "выделено"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:23
 msgctxt "resource usage"
 msgid "available"
-msgstr ""
+msgstr "доступно"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:103
 msgctxt "resource usage"
 msgid "capacity"
-msgstr ""
+msgstr "ёмкость"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:46
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:103
 msgctxt "resource usage"
 msgid "free"
-msgstr ""
+msgstr "свободно"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:34
 msgctxt "resource usage"
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr ""
+msgstr "свободно. Используемая память может включать кэши; само по себе высокое использование не свидетельствует о нехватке памяти."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:24
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:31
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:42
 msgctxt "resource usage"
 msgid "total"
-msgstr ""
+msgstr "всего"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:11
 msgctxt "resource usage"
 msgid "unused allocation, available for reuse by Erlang. This is not free host memory."
-msgstr ""
+msgstr "неиспользованный блок памяти, доступный для повторного использования системой Erlang. Это не свободная память хоста."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:7
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:30
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:42
 msgctxt "resource usage"
 msgid "used"
-msgstr ""
+msgstr "использовано"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -12229,62 +12229,62 @@ msgstr "Zotonic может хранить загруженные файлы и �
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
 msgctxt "media management"
 msgid "Cancel remaining uploads"
-msgstr ""
+msgstr "Отменить оставшиеся загрузки"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
 msgid "Cancelled"
-msgstr ""
+msgstr "Отменено"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
 msgctxt "media management"
 msgid "Choose one file at a time for this upload. No files were uploaded."
-msgstr ""
+msgstr "Для этой загрузки выбирайте по одному файлу за раз. Файлы не были загружены."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
 msgid "Drop files here or choose files."
-msgstr ""
+msgstr "Перетащите файлы сюда или выберите их."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
 msgctxt "media management"
 msgid "Drop files inside the text where you want to insert them."
-msgstr ""
+msgstr "Перетащите файлы в то место текста, куда Вы хотите их вставить."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgctxt "media management"
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
-msgstr ""
+msgstr "Папки загрузить нельзя. Вместо этого выберите файлы, находящиеся внутри папки."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
 msgctxt "media management"
 msgid "Processing…"
-msgstr ""
+msgstr "Обработка…"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
 msgctxt "media management"
 msgid "Ready to upload. Choose Upload file to save your selected file."
-msgstr ""
+msgstr "Готово к загрузке. Выберите «Загрузить файл», чтобы сохранить выбранный файл."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgctxt "media management"
 msgid "Refresh media list"
-msgstr ""
+msgstr "Обновить список медиафайлов"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgctxt "media management"
 msgid "Remaining uploads were cancelled. Files already saved have been kept."
-msgstr ""
+msgstr "Остальные загрузки были отменены. Уже сохраненные файлы остались на месте."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
 msgctxt "media management"
 msgid "Retry failed files"
-msgstr ""
+msgstr "Повторить попытку загрузки файлов, загрузка которых не удалась"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
 msgctxt "media management"
 msgid "Save this page before dropping media into the editor."
-msgstr ""
+msgstr "Сохраните эту страницу, прежде чем перетаскивать медиафайлы в редактор."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
 msgctxt "media management"
@@ -12294,67 +12294,67 @@ msgstr "Сохранен"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:23
 msgctxt "media management"
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
-msgstr ""
+msgstr "Файл сохранен в разделе «Медиа», но его не удалось вложить. Воспользуйтесь функцией «Добавить медиафайл», чтобы вложить его."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
 msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
-msgstr ""
+msgstr "Сохранено в разделе «Медиа», но позиция вставки больше недоступна. Воспользуйтесь функцией «Вставить медиа», чтобы добавить его."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
 msgctxt "media management"
 msgid "Some files could not be processed. See the error messages."
-msgstr ""
+msgstr "Некоторые файлы не удалось обработать. См. сообщения об ошибках."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
 msgctxt "media management"
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
-msgstr ""
+msgstr "Размер этого файла превышает максимальный размер загрузки для Вашей учётной записи. Выберите файл меньшего размера."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
 msgctxt "media management"
 msgid "This file type or size is not allowed for your account."
-msgstr ""
+msgstr "Этот тип или размер файла не разрешён для Вашей учётной записи."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
 msgctxt "media management"
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
-msgstr ""
+msgstr "Загрузка завершена. Медиафайл вставлен в текст. Сохраните страницу, чтобы сохранить изменения."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
 msgctxt "media management"
 msgid "Upload complete. Your files have been saved."
-msgstr ""
+msgstr "Загрузка завершена. Ваши файлы сохранены."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:22
 msgctxt "media management"
 msgid "Upload failed"
-msgstr ""
+msgstr "Загрузка не удалась"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
 msgctxt "media management"
 msgid "Upload failed. Please try again."
-msgstr ""
+msgstr "Загрузка не удалась. Пожалуйста, попробуйте ещё раз."
 
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
 msgctxt "media management"
 msgid "Upload starts immediately. Each file becomes a new, published media item."
-msgstr ""
+msgstr "Загрузка начнется сразу. Каждый файл становится новым опубликованным медиафайлом."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgctxt "media management"
 msgid "Uploading"
-msgstr ""
+msgstr "Загрузка"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
 msgid "Uploading and processing your files… Please keep this page open."
-msgstr ""
+msgstr "Загрузка и обработка Ваших файлов… Пожалуйста, оставьте эту страницу открытой."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgctxt "media management"
 msgid "Uploading media to insert into your text… You can continue editing."
-msgstr ""
+msgstr "Загрузка медиафайлов для вставки в текст… Вы можете продолжить редактирование."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
 msgctxt "media management"
@@ -12364,7 +12364,7 @@ msgstr "Жду"
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:13
 msgctxt "media management"
 msgid "You can find and edit your uploads in Media."
-msgstr ""
+msgstr "Вы можете найти и отредактировать свои загруженные файлы в разделе «Медиа»."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
 msgctxt "media management"
@@ -12374,22 +12374,22 @@ msgstr "байт"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr ""
+msgstr "Тип файла {filename} здесь не поддерживается. Выберите другой файл."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgctxt "media management"
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
-msgstr ""
+msgstr "Файл {filename} пуст. Выберите файл с содержимым. Папки загружать нельзя."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
 msgctxt "media management"
 msgid "{filename} is too large. The maximum file size is {size}."
-msgstr ""
+msgstr "{filename} слишком велик. Максимальный размер файла составляет {size}."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
 msgctxt "media management"
 msgid "{saved} of {total} files saved."
-msgstr ""
+msgstr "Сохранено {saved} из {total} файлов."
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:248
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:284
