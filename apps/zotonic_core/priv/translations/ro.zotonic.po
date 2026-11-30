@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-30 10:59\n"
+"PO-Revision-Date: 2026-11-30 11:50\n"
 "Last-Translator: \n"
 "Language-Team: Romanian\n"
 "MIME-Version: 1.0\n"
@@ -1239,7 +1239,7 @@ msgstr "Toate site-urile de pe acest nod"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:64
 msgctxt "resource usage"
 msgid "Available"
-msgstr "Disponibil"
+msgstr "Disponibilă"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:114
 msgctxt "resource usage"
@@ -1361,7 +1361,7 @@ msgstr "Informații privind utilizarea nu sunt disponibile."
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:60
 msgctxt "resource usage"
 msgid "Used"
-msgstr "Folosit"
+msgstr "Utilizată"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:8
 msgctxt "resource usage"
