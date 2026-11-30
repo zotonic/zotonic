@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-30 10:37\n"
+"PO-Revision-Date: 2026-11-30 10:59\n"
 "Last-Translator: \n"
 "Language-Team: Turkish\n"
 "MIME-Version: 1.0\n"
@@ -1137,33 +1137,33 @@ msgstr "Artık bağlı değilse silin"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:24
 msgctxt "media management"
 msgid "Drag a file anywhere into this panel to replace the current media file."
-msgstr ""
+msgstr "Mevcut medya dosyasını değiştirmek için bir dosyayı bu panelin herhangi bir yerine sürükleyin."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:12
 msgctxt "media management"
 msgid "Drag a file anywhere into this tab or choose a file below. Then use the Upload file button to upload it."
-msgstr ""
+msgstr "Bir dosyayı bu sekmenin herhangi bir yerine sürükleyin veya aşağıdan bir dosya seçin. Ardından, dosyayı yüklemek için “Dosya yükle” düğmesini kullanın."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:20
 msgctxt "media management"
 msgid "Drag files anywhere into this panel to upload and attach them to this page."
-msgstr ""
+msgstr "Dosyaları bu panele herhangi bir yere sürükleyerek yükleyebilir ve bu sayfaya ekleyebilirsiniz."
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:115
 msgctxt "media management"
 msgid "Drag files anywhere onto this page to upload them as new media items."
-msgstr ""
+msgstr "Dosyaları bu sayfaya herhangi bir yere sürükleyerek yeni medya öğeleri olarak yükleyebilirsiniz."
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:119
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:11
 msgctxt "media management"
 msgid "Drop files to add them to Media"
-msgstr ""
+msgstr "Dosyaları Medya'ya eklemek için buraya sürükleyip bırakın"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:7
 msgctxt "media management"
 msgid "File / media content"
-msgstr ""
+msgstr "Dosya / medya içeriği"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:36
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:37
@@ -1175,7 +1175,7 @@ msgstr "Medya dosyası"
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:44
 msgctxt "media management"
 msgid "Media title (optional)"
-msgstr ""
+msgstr "Medya başlığı (isteğe bağlı)"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:70
 msgctxt "media management"
@@ -1186,12 +1186,12 @@ msgstr "Yayınlandı"
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:6
 msgctxt "media management"
 msgid "Replace the current media file?"
-msgstr ""
+msgstr "Mevcut medya dosyasını değiştirmek ister misiniz?"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:6
 msgctxt "media management"
 msgid "Upload a file from your computer."
-msgstr ""
+msgstr "Bilgisayarınızdan bir dosya yükleyin."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:81
 msgctxt "media management"
@@ -1201,17 +1201,17 @@ msgstr "Dosya yükle"
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:120
 msgctxt "media management"
 msgid "Upload starts immediately. Each file becomes a new media item."
-msgstr ""
+msgstr "Yükleme hemen başlar. Her dosya yeni bir medya öğesi haline gelir."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:8
 msgctxt "media management"
 msgid "You can add a title to make the file easier to find and share."
-msgstr ""
+msgstr "Dosyayı daha kolay bulabilmek ve paylaşabilmek için bir başlık ekleyebilirsiniz."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:30
 msgctxt "media management"
 msgid "add media item"
-msgstr ""
+msgstr "medya öğesi ekle"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
 msgctxt "resource usage"
@@ -1226,22 +1226,22 @@ msgstr "Mevcut"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:114
 msgctxt "resource usage"
 msgid "Bars show disk space in use. Refreshed every 30 minutes."
-msgstr ""
+msgstr "Çubuklar, kullanılmakta olan disk alanını gösterir. Her 30 dakikada bir güncellenir."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:62
 msgctxt "resource usage"
 msgid "Buffered"
-msgstr ""
+msgstr "Tamponlanmış"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:63
 msgctxt "resource usage"
 msgid "Cached"
-msgstr ""
+msgstr "Önbelleğe alınmış"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:53
 msgctxt "resource usage"
 msgid "Detailed memory figures"
-msgstr ""
+msgstr "Ayrıntılı bellek rakamları"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:48
 msgctxt "resource usage"
@@ -1251,32 +1251,32 @@ msgstr "Devre dışı"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:111
 msgctxt "resource usage"
 msgid "Disk information unavailable."
-msgstr ""
+msgstr "Disk bilgisi mevcut değil."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:96
 msgctxt "resource usage"
 msgid "Disks"
-msgstr ""
+msgstr "Diskler"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
 msgctxt "resource usage"
 msgid "Erlang memory"
-msgstr ""
+msgstr "Erlang belleği"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:10
 msgctxt "resource usage"
 msgid "Erlang memory in use"
-msgstr ""
+msgstr "Kullanımdaki Erlang belleği"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:61
 msgctxt "resource usage"
 msgid "Free"
-msgstr ""
+msgstr "Boş"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:7
 msgctxt "resource usage"
 msgid "High usage"
-msgstr ""
+msgstr "Yoğun kullanım"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:17
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:96
@@ -1287,48 +1287,48 @@ msgstr "Ana bilgisayar"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:105
 msgctxt "resource usage"
 msgid "Less than 5% free disk space"
-msgstr ""
+msgstr "Boş disk alanı %5'ten az"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:69
 msgctxt "resource usage"
 msgid "Memory"
-msgstr ""
+msgstr "Bellek"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:37
 msgctxt "resource usage"
 msgid "Memory information unavailable."
-msgstr ""
+msgstr "Bellek bilgisi mevcut değil."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:17
 msgctxt "resource usage"
 msgid "OS memory"
-msgstr ""
+msgstr "İşletim sistemi belleği"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgctxt "resource usage"
 msgid "OS memory in use"
-msgstr ""
+msgstr "Kullanımdaki işletim sistemi belleği"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:26
 msgctxt "resource usage"
 msgid "OS memory unavailable"
-msgstr ""
+msgstr "İşletim sistemi belleği kullanılamıyor"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:79
 msgctxt "resource usage"
 msgid "Swap"
-msgstr ""
+msgstr "Değiştir"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgctxt "resource usage"
 msgid "Swap in use"
-msgstr ""
+msgstr "Kullanımdaki takas"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:27
 msgctxt "resource usage"
 msgid "The bar shows memory not available for allocation. Available memory includes reclaimable memory reported by the operating system."
-msgstr ""
+msgstr "Çubuk, tahsis edilemeyecek belleği gösterir. Kullanılabilir bellek, işletim sistemi tarafından bildirilen geri kazanılabilir belleği de içerir."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:59
 msgctxt "resource usage"
@@ -1338,57 +1338,57 @@ msgstr "Toplam"
 #: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:10
 msgctxt "resource usage"
 msgid "Usage information unavailable."
-msgstr ""
+msgstr "Kullanım bilgileri mevcut değil."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:60
 msgctxt "resource usage"
 msgid "Used"
-msgstr ""
+msgstr "İkinci el"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:8
 msgctxt "resource usage"
 msgid "allocated"
-msgstr ""
+msgstr "ayrılmış"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:23
 msgctxt "resource usage"
 msgid "available"
-msgstr ""
+msgstr "mevcut"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:103
 msgctxt "resource usage"
 msgid "capacity"
-msgstr ""
+msgstr "kapasite"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:46
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:103
 msgctxt "resource usage"
 msgid "free"
-msgstr ""
+msgstr "boş"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:34
 msgctxt "resource usage"
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr ""
+msgstr "boş. Kullanılan bellek önbellekleri içerebilir; yüksek kullanım tek başına bellek baskısı olduğunu göstermez."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:24
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:31
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:42
 msgctxt "resource usage"
 msgid "total"
-msgstr ""
+msgstr "toplam"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:11
 msgctxt "resource usage"
 msgid "unused allocation, available for reuse by Erlang. This is not free host memory."
-msgstr ""
+msgstr "kullanılmamış bellek tahsisi; Erlang tarafından yeniden kullanılabilir. Bu, serbest ana bilgisayar belleği değildir."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:7
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:30
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:42
 msgctxt "resource usage"
 msgid "used"
-msgstr ""
+msgstr "kullanılmış"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -12188,62 +12188,62 @@ msgstr "Zotonic bulut içerisinde yüklenmiş ve yeniden boyutlandırılmış do
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
 msgctxt "media management"
 msgid "Cancel remaining uploads"
-msgstr ""
+msgstr "Kalan yüklemeleri iptal et"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
 msgid "Cancelled"
-msgstr ""
+msgstr "İptal edildi"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
 msgctxt "media management"
 msgid "Choose one file at a time for this upload. No files were uploaded."
-msgstr ""
+msgstr "Bu yükleme işlemi için her seferinde tek bir dosya seçin. Hiçbir dosya yüklenmedi."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
 msgid "Drop files here or choose files."
-msgstr ""
+msgstr "Dosyaları buraya bırakın veya dosyaları seçin."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
 msgctxt "media management"
 msgid "Drop files inside the text where you want to insert them."
-msgstr ""
+msgstr "Dosyaları, metnin içine eklemek istediğiniz yere sürükleyip bırakın."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgctxt "media management"
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
-msgstr ""
+msgstr "Klasörler yüklenemez. Bunun yerine, klasörün içindeki dosyaları seçin."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
 msgctxt "media management"
 msgid "Processing…"
-msgstr ""
+msgstr "İşleniyor…"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
 msgctxt "media management"
 msgid "Ready to upload. Choose Upload file to save your selected file."
-msgstr ""
+msgstr "Yüklemeye hazır. Seçtiğiniz dosyayı kaydetmek için “Dosya yükle” seçeneğini seçin."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgctxt "media management"
 msgid "Refresh media list"
-msgstr ""
+msgstr "Medya listesini yenile"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgctxt "media management"
 msgid "Remaining uploads were cancelled. Files already saved have been kept."
-msgstr ""
+msgstr "Kalan yüklemeler iptal edildi. Daha önce kaydedilmiş dosyalar korunmuştur."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
 msgctxt "media management"
 msgid "Retry failed files"
-msgstr ""
+msgstr "Başarısız olan dosyaları yeniden dene"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
 msgctxt "media management"
 msgid "Save this page before dropping media into the editor."
-msgstr ""
+msgstr "Medya dosyalarını düzenleyiciye eklemeden önce bu sayfayı kaydedin."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
 msgctxt "media management"
@@ -12253,67 +12253,67 @@ msgstr "Kaydedilmiş"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:23
 msgctxt "media management"
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
-msgstr ""
+msgstr "“Medya” bölümüne kaydedildi, ancak eklenemedi. Ekleme yapmak için “Medya öğesi ekle” seçeneğini kullanın."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
 msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
-msgstr ""
+msgstr "“Medya” bölümüne kaydedildi, ancak yerleştirme konumu artık mevcut değil. Eklemek için “Medya Ekle” seçeneğini kullanın."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
 msgctxt "media management"
 msgid "Some files could not be processed. See the error messages."
-msgstr ""
+msgstr "Bazı dosyalar işlenemedi. Hata mesajlarına bakınız."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
 msgctxt "media management"
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
-msgstr ""
+msgstr "Bu dosya, hesabınız için belirlenen maksimum yükleme boyutunu aşıyor. Daha küçük bir dosya seçin."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
 msgctxt "media management"
 msgid "This file type or size is not allowed for your account."
-msgstr ""
+msgstr "Hesabınızda bu dosya türüne veya boyutuna izin verilmiyor."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
 msgctxt "media management"
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
-msgstr ""
+msgstr "Yükleme tamamlandı. Metninize medya eklenmiştir. Değişikliklerinizi kaydetmek için sayfayı kaydedin."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
 msgctxt "media management"
 msgid "Upload complete. Your files have been saved."
-msgstr ""
+msgstr "Yükleme tamamlandı. Dosyalarınız kaydedildi."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:22
 msgctxt "media management"
 msgid "Upload failed"
-msgstr ""
+msgstr "Yükleme başarısız oldu"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
 msgctxt "media management"
 msgid "Upload failed. Please try again."
-msgstr ""
+msgstr "Yükleme başarısız oldu. Lütfen tekrar deneyin."
 
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
 msgctxt "media management"
 msgid "Upload starts immediately. Each file becomes a new, published media item."
-msgstr ""
+msgstr "Yükleme hemen başlar. Her dosya, yeni ve yayınlanmış bir medya öğesi haline gelir."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgctxt "media management"
 msgid "Uploading"
-msgstr ""
+msgstr "Yükleme"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
 msgid "Uploading and processing your files… Please keep this page open."
-msgstr ""
+msgstr "Dosyalarınızı yükleme ve işleme… Lütfen bu sayfayı açık tutun."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgctxt "media management"
 msgid "Uploading media to insert into your text… You can continue editing."
-msgstr ""
+msgstr "Metninize eklemek üzere medya dosyası yükleme… Düzenlemeye devam edebilirsiniz."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
 msgctxt "media management"
@@ -12323,7 +12323,7 @@ msgstr "Bekleniyor"
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:13
 msgctxt "media management"
 msgid "You can find and edit your uploads in Media."
-msgstr ""
+msgstr "Yüklemelerinizi “Medya” bölümünde bulabilir ve düzenleyebilirsiniz."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
 msgctxt "media management"
@@ -12333,22 +12333,22 @@ msgstr "bayt"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr ""
+msgstr "{filename} dosyasının türü burada desteklenmiyor. Başka bir dosya seçin."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgctxt "media management"
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
-msgstr ""
+msgstr "{filename} boş. İçeriği olan bir dosya seçin. Klasörler yüklenemez."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
 msgctxt "media management"
 msgid "{filename} is too large. The maximum file size is {size}."
-msgstr ""
+msgstr "{filename} çok büyük. Maksimum dosya boyutu {size} 'dir."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
 msgctxt "media management"
 msgid "{saved} of {total} files saved."
-msgstr ""
+msgstr "{total} dosyadan {saved} tanesi kaydedildi."
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:248
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:284
