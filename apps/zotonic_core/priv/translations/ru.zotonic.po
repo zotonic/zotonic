@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-30 10:59\n"
+"PO-Revision-Date: 2026-11-30 11:49\n"
 "Last-Translator: \n"
 "Language-Team: Russian\n"
 "MIME-Version: 1.0\n"
@@ -1232,7 +1232,7 @@ msgstr "Загрузить файл с Вашего компьютера."
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:81
 msgctxt "media management"
 msgid "Upload file"
-msgstr "Закачать файл"
+msgstr "Загрузить файл"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:120
 msgctxt "media management"
@@ -1257,7 +1257,7 @@ msgstr "Все сайты на этом узле"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:64
 msgctxt "resource usage"
 msgid "Available"
-msgstr "Доступный"
+msgstr "Доступно"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:114
 msgctxt "resource usage"
@@ -1267,7 +1267,7 @@ msgstr "Полоски отображают занятое место на ди�
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:62
 msgctxt "resource usage"
 msgid "Buffered"
-msgstr "Буферизованный"
+msgstr "В буферах"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:63
 msgctxt "resource usage"
@@ -1369,7 +1369,7 @@ msgstr "Эта полоса отображает объем памяти, нед
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:59
 msgctxt "resource usage"
 msgid "Total"
-msgstr "Общий"
+msgstr "Всего"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:10
 msgctxt "resource usage"
@@ -1379,7 +1379,7 @@ msgstr "Информация об использовании отсутству�
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:60
 msgctxt "resource usage"
 msgid "Used"
-msgstr "Используемый"
+msgstr "Использовано"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:8
 msgctxt "resource usage"
@@ -12359,7 +12359,7 @@ msgstr "Загрузка медиафайлов для вставки в тек�
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
 msgctxt "media management"
 msgid "Waiting"
-msgstr "Жду"
+msgstr "Ожидание"
 
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:13
 msgctxt "media management"
