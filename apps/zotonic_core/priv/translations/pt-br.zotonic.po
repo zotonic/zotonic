@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-30 10:59\n"
+"PO-Revision-Date: 2026-11-30 11:49\n"
 "Last-Translator: \n"
 "Language-Team: Portuguese, Brazilian\n"
 "MIME-Version: 1.0\n"
@@ -1180,7 +1180,7 @@ msgstr "Título da mídia (opcional)"
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:70
 msgctxt "media management"
 msgid "Published"
-msgstr "Publicados"
+msgstr "Publicado"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:18
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:6
@@ -1196,7 +1196,7 @@ msgstr "Envie um arquivo do seu computador."
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:81
 msgctxt "media management"
 msgid "Upload file"
-msgstr "Subir arquivo"
+msgstr "Enviar arquivo"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:120
 msgctxt "media management"
@@ -1231,7 +1231,7 @@ msgstr "As barras mostram o espaço em disco em uso. Atualizado a cada 30 minuto
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:62
 msgctxt "resource usage"
 msgid "Buffered"
-msgstr "Amortecido"
+msgstr "Em buffer"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:63
 msgctxt "resource usage"
