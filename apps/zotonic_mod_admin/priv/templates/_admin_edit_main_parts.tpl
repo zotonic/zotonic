@@ -3,6 +3,10 @@
 
 {% catinclude "_admin_edit_basics.tpl" id show_header=false %}
 
+{% if id.is_a.collection %}
+    {% include "_admin_edit_content_contains.tpl" %}
+{% endif %}
+
 {% all catinclude "_admin_edit_content.tpl" id show_header %}
 
 {% if id.category_id.is_feature_show_address|if_undefined:true %}

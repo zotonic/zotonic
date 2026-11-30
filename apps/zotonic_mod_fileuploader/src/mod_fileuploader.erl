@@ -112,6 +112,39 @@ The worker also calls `m_fileuploader`'s `validate` endpoint before hashing or
 transferring files, so current account MIME and size restrictions are checked
 on the server. These checks do not replace the ACL checks when saving media.
 
+Folder imports
+--------------
+
+The dashboard and Media overview accept folders. The dashboard also offers a Choose folder picker.
+Discovery is cancellable and reads every directory page before showing a confirmation
+with file, folder, size and skipped-entry counts. Nothing is saved before confirmation.
+The default imports files into Media; Import as nested collections creates collection
+resources joined by `haspart`, preserving the directory hierarchy. Dragged empty folders
+are included; the browser folder picker cannot expose empty folders.
+
+The optional `collection_category` import argument accepts a category name or id and
+defaults to `collection`. It must be `collection` or one of its subcategories; normal
+category insert permissions apply. For uploads into an existing collection, its category takes precedence over this
+argument and is used for every imported folder. Destinations in the `query` category
+hierarchy instead use `collection`. Existing resources are reused without recategorizing them.
+When `mod_admin.rsc_dialog_is_dependent` is enabled, new files and collections added
+via `haspart` to a collection are dependent. This includes nested imported folders;
+standalone top-level imports remain independent. Retries do not change existing resources.
+
+Folder results show relative paths, expandable groups and overall progress. Housekeeping
+files, unreadable entries and files rejected by local validation are reported as skipped.
+Discovery is limited to 10,000 entries and 32 path segments. Paths are validated metadata,
+never server filesystem destinations. Normal media, resource and edge ACLs still apply.
+
+Retries use a stable identity per user, import and path, so a lost response does not
+duplicate saved resources. Failed connections retry only the connection. Separate imports
+do not merge collections by title. Cancelling keeps saved files and collections; retry
+state lasts for the current page only. Collection links in the results open the collection edit page. Its Contains list
+accepts files and folders, connecting imported root collections to the edited collection.
+Other outgoing connection lists accept files using their own predicate. Their live lists
+refresh independently of upload feedback. Editors, replacement panels and attachment dialogs
+continue to accept individual files only.
+
 Editor file drops
 -----------------
 
@@ -268,7 +301,7 @@ do_upload({ok, #{ is_complete := true } = Status}, Data, Context) ->
         <<"is_dependent">> => z_convert:to_bool( maybe_get(<<"is_dependent">>, Data, false) )
     },
     RscProps1 = rsc_props_from_data(RscProps, Data, Context),
-    Context1 = case m_media:insert_file(TmpFile, RscProps1, [], Context) of
+    Context1 = case m_fileuploader_import:insert_file(TmpFile, RscProps1, Data, Context) of
         {ok, RscId} ->
             F = z_html:escape(Filename),
             SavedContext = z_context:set(fileuploader_media_id, RscId, Context),
@@ -318,6 +351,8 @@ rsc_props_from_data(RscProps, #{ <<"object_id">> := Id }, Context) ->
     RscProps#{
         <<"content_group_id">> => m_rsc:p(Id, content_group_id, Context)
     };
+rsc_props_from_data(RscProps, #{ <<"content_group_id">> := Id }, _Context) when is_integer(Id) ->
+    RscProps#{<<"content_group_id">> => Id};
 rsc_props_from_data(RscProps, _Data, _Context) ->
     RscProps.
 

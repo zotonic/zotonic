@@ -26,7 +26,7 @@
         const zone = target.closest?.(selector);
         const modal = Array.from(document.querySelectorAll('.modal')).reverse().find(el => el.getClientRects().length);
         // A dialog owns the interaction, even when it has no upload field.
-        if (!zone || (modal && !modal.contains(zone))) return null;
+        if (document.getElementById('fileuploader-folder-dialog')?.open || !zone || (modal && !modal.contains(zone))) return null;
         return zone;
     }
 
@@ -110,6 +110,39 @@
         startBatch(batch);
     }
 
+    async function selectFolders(zone, roots) {
+        if (zone.getAttribute('aria-busy') === 'true') return;
+        zone.setAttribute('aria-busy', 'true');
+        try {
+            const selection = await window.z_fileuploader_folders.review(roots, {message,
+                validate: file => file.size === 0 ? message('folderEmpty').replace('{filename}', file.name) : validationError(zone, [file])});
+            if (!selection) return;
+            if (!zone.id) zone.id = 'fileuploader-' + crypto.randomUUID();
+            const options = JSON.parse(zone.getAttribute('data-fileuploader') || '{}');
+            const directories = selection.records.filter(r => r.directory)
+                .sort((a,b) => a.path.split('/').length - b.path.split('/').length);
+            const files = selection.records.filter(r => !r.directory);
+            const batch = {zone, refresh: !options.subject_id, folderImport: true,
+                options: {...options, refresh: false, import_id: crypto.randomUUID(),
+                    nested: selection.nested, is_published: selection.is_published},
+                collections: new Map(),
+                items: [...(selection.nested ? directories : []), ...files].map(r =>
+                    ({...r, file: r.file || {name: r.path}, percentage: 0}))};
+            batches.set(zone.id, batch);
+            renderBatch(batch);
+            startBatch(batch);
+        } finally {
+            if (!pending.has(zone.id)) zone.removeAttribute('aria-busy');
+        }
+    }
+
+    async function importCall(operation, data) {
+        const response = await cotonic.broker.call('bridge/origin/model/fileuploader_import/post/' + operation,
+            data, {timeout: 60000});
+        if (response.payload.status !== 'ok') throw new Error(response.payload.error);
+        return response.payload.result;
+    }
+
     // Editor adapters reserve their own insertion positions, but share the batch lifecycle.
     window.z_fileuploader = {
         clearDragState: reset,
@@ -136,24 +169,46 @@
         batch.zone.querySelector('.fileuploader-results')?.remove();
         const results = document.createElement('div');
         results.className = 'fileuploader-results';
+        const groups = new Map();
+        if (batch.folderImport) {
+            batch.overall = document.createElement('progress');
+            batch.overall.max = batch.items.length;
+            results.append(batch.overall);
+        }
         batch.items.forEach(item => {
             const row = document.createElement('div');
             row.className = 'fileuploader-result';
             const name = document.createElement('strong');
-            name.textContent = item.file.name;
+            name.textContent = item.path || item.file.name;
             const state = document.createElement('span');
             state.className = 'fileuploader-result-state';
             const progress = document.createElement('progress');
             progress.max = 100;
             progress.setAttribute('aria-label', item.file.name);
-            row.append(state, name, progress);
-            results.append(row);
-            Object.assign(item, {row, label: state, progress});
+            const feedback = document.createElement('div');
+            feedback.className = 'fileuploader-result-feedback';
+            const detail = document.createElement('span');
+            feedback.append(progress, detail);
+            row.append(state, name, feedback);
+            if (batch.folderImport) {
+                const folder = item.directory ? item.path : item.path.split('/').slice(0,-1).join('/');
+                if (!groups.has(folder)) {
+                    const group = document.createElement('details');
+                    group.open = true;
+                    const summary = document.createElement('summary');
+                    summary.textContent = folder || '/';
+                    group.append(summary);
+                    results.append(group);
+                    groups.set(folder, group);
+                }
+                groups.get(folder).append(row);
+            } else results.append(row);
+            Object.assign(item, {row, label: state, progress, detail});
         });
         const retry = document.createElement('button');
         retry.type = 'button';
         retry.className = 'btn btn-default';
-        retry.textContent = message('retry');
+        retry.textContent = message(batch.folderImport ? 'folderRetry' : 'retry');
         retry.hidden = true;
         retry.addEventListener('click', () => {
             if (pending.has(batch.zone.id)) return;
@@ -162,7 +217,7 @@
                 return;
             }
             if (batch.zone.dataset.fileuploaderConfirm && !window.confirm(batch.zone.dataset.fileuploaderConfirm)) return;
-            batch.items.filter(item => item.state === 'failed').forEach(item => {
+            batch.items.filter(item => item.state === 'failed' || (batch.folderImport && item.state === 'unattached')).forEach(item => {
                 item.state = 'queued';
                 item.error = '';
                 item.percentage = 0;
@@ -176,6 +231,7 @@
         cancel.textContent = message('cancel');
         cancel.addEventListener('click', () => {
             batch.items.filter(item => item.state === 'queued').forEach(item => item.state = 'cancelled');
+            batch.cancelling = true;
             if (batch.current.state === 'uploading') {
                 batch.cancelling = true;
                 cotonic.broker.publish('model/fileuploader/post/cancel', {target: batch.zone.id, upload_id: batch.attempt});
@@ -200,14 +256,23 @@
     function updateBatch(batch) {
         batch.items.forEach(item => {
             if (!item.label) return;
-            item.label.textContent = message(item.state === 'uploading' ? 'transferring' : item.state) + (item.state === 'uploading' ? ' ' + item.percentage + '%' : '') + (item.error ? ': ' + item.error : '');
+            const needsAction = ['unattached', 'notInserted'].includes(item.state);
+            item.label.textContent = message(item.directory && item.state === 'saved' ? 'folderCreated'
+                : item.state === 'uploading' ? 'transferring' : needsAction ? 'saved' : item.state);
+            item.detail.textContent = item.error || (needsAction ? message(item.state)
+                : item.state === 'uploading' ? item.percentage + '%' : '');
             item.row.dataset.state = item.state;
             item.progress.value = item.percentage;
             item.progress.hidden = !['queued', 'uploading', 'processing'].includes(item.state);
         });
         if (batch.cancel) batch.cancel.hidden = !pending.has(batch.zone.id) || batch.cancelling
             || !batch.items.some(item => ['queued', 'uploading'].includes(item.state));
-        if (batch.retry) batch.retry.hidden = pending.has(batch.zone.id) || !batch.items.some(item => item.state === 'failed');
+        if (batch.retry) batch.retry.hidden = pending.has(batch.zone.id) || !batch.items.some(item => item.state === 'failed' || (batch.folderImport && item.state === 'unattached'));
+        if (batch.overall) {
+            const done = batch.items.filter(item => !['queued', 'uploading', 'processing'].includes(item.state)).length;
+            batch.overall.value = done;
+            batch.overall.setAttribute('aria-label', message('folderOverall').replace('{done}', done).replace('{total}', batch.items.length));
+        }
         if (batch.refreshButton) batch.refreshButton.hidden = pending.has(batch.zone.id);
     }
 
@@ -232,7 +297,7 @@
                 .replace('{saved}', batch.items.filter(item => ['saved', 'unattached', 'notInserted'].includes(item.state)).length)
                 .replace('{total}', batch.items.length);
             const cancelled = batch.items.some(item => item.state === 'cancelled');
-            report(zone, summary + ' ' + message(failed ? 'processingFailure' : cancelled ? 'cancelledSummary' : batch.editor ? 'editorFinished' : 'finished'), failed ? 'error' : cancelled ? 'info' : 'success');
+            report(zone, (batch.folderImport ? '' : summary + ' ') + message(failed ? 'processingFailure' : cancelled ? 'cancelledSummary' : batch.editor ? 'editorFinished' : batch.folderImport ? 'folderFinished' : 'finished'), failed ? 'error' : cancelled ? 'info' : 'success');
             // Release successful File objects; retries retain only failed files.
             batch.items.filter(item => item.state !== 'failed').forEach(item => item.file = {name: item.file.name});
             if (!batch.items.some(item => item.state === 'failed')) batch.dispose?.();
@@ -251,10 +316,43 @@
                 nextFile(batch);
                 return;
             }
+            const data = {...batch.options};
+            if (batch.folderImport) {
+                data.relative_path = item.path;
+                if (item.directory) {
+                    item.state = 'processing';
+                    updateBatch(batch);
+                    const collection = await importCall('collection', data);
+                    batch.collections.set(item.path, collection.id);
+                    if (!item.link) {
+                        const link = document.createElement('a');
+                        link.href = collection.url;
+                        link.textContent = item.path;
+                        item.row.querySelector('strong').replaceWith(link);
+                        item.link = link;
+                    }
+                    finish(zone.id, false, batch.attempt);
+                    return;
+                }
+                if (item.mediaId) {
+                    item.state = 'processing';
+                    updateBatch(batch);
+                    await importCall('link', data);
+                    finish(zone.id, false, batch.attempt, true, undefined, item.mediaId);
+                    return;
+                }
+                const parent = item.path.split('/').slice(0,-1).join('/');
+                if (data.nested && parent) {
+                    const id = batch.collections.get(parent);
+                    if (!id) throw new Error('missing_parent');
+                    data.subject_id = id;
+                    data.predicate = 'haspart';
+                }
+            }
             cotonic.broker.publish('model/fileuploader/post/new', {
                 files: [{name: '0000000000', file: item.file}],
                 ready_topic: 'bridge/origin/zotonic-transport/mod_fileuploader',
-                ready_msg: {cmd: 'drop', target: zone.id, upload_id: batch.attempt, data: batch.options},
+                ready_msg: {cmd: 'drop', target: zone.id, upload_id: batch.attempt, data},
                 progress_topic: 'model/fileuploader/event/admin-progress',
                 progress_msg: {target: zone.id, upload_id: batch.attempt},
                 failure_topic: 'model/fileuploader/event/admin-failure',
@@ -268,8 +366,10 @@
     function finish(target, failed, uploadId, saved = false, error, mediaId) {
         const batch = batches.get(target);
         if (!pending.has(target) || !batch || (uploadId && uploadId !== batch.attempt)) return;
-        batch.current.error = uploadError(error);
-        batch.current.state = failed ? (saved ? 'unattached' : 'failed') : 'saved';
+        batch.current.mediaId = mediaId || batch.current.mediaId;
+        batch.current.error = batch.folderImport && failed
+            ? message(batch.current.directory ? 'folderFailed' : batch.current.mediaId ? 'folderLinkFailed' : 'failure') : uploadError(error);
+        batch.current.state = failed ? (saved || batch.current.mediaId ? 'unattached' : 'failed') : 'saved';
         if (!failed && batch.editor) {
             try {
                 if (!Number.isSafeInteger(mediaId) || !batch.insert(mediaId, batch.current.index)) batch.current.state = 'notInserted';
@@ -378,6 +478,13 @@
     document.addEventListener('change', event => {
         if (!event.target.matches('input[type="file"]')) return;
         const zone = zoneFor(event.target);
+        if (event.target.hasAttribute('data-fileuploader-folder-picker') && zone?.hasAttribute('data-fileuploader-folders')) {
+            event.stopPropagation();
+            try { selectFolders(zone, window.z_fileuploader_folders.fromFiles(Array.from(event.target.files))); }
+            catch (_) { report(zone, message('folderPath'), 'error'); }
+            event.target.value = '';
+            return;
+        }
         if (zone && zone !== document.body) {
             // Independent uploads must not dirty or submit the surrounding edit form.
             if (!zone.hasAttribute('data-fileuploader-input')) event.stopPropagation();
@@ -406,8 +513,13 @@
         const zone = zoneFor(event.target);
         reset();
         if (!zone) return;
-        const items = Array.from(event.dataTransfer.items || []);
-        if (items.some(item => item.webkitGetAsEntry?.()?.isDirectory)) {
+        const items = Array.from(event.dataTransfer.items || []).filter(item => item.kind === 'file');
+        const entries = items.map(item => item.webkitGetAsEntry?.());
+        if (entries.some(entry => entry?.isDirectory)) {
+            if (zone.hasAttribute('data-fileuploader-folders') && entries.every(Boolean)) {
+                selectFolders(zone, entries);
+                return;
+            }
             report(zone, message('folder'), 'error');
             return;
         }

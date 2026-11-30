@@ -1,6 +1,21 @@
 {% msgctxt "media management" %}
-{% lib "css/fileuploader-admin.css" "js/z.fileuploader-admin.js" "js/z.fileuploader-editor.js" %}
+{% lib "css/fileuploader-admin.css" "js/z.fileuploader-folders.js" "js/z.fileuploader-admin.js" "js/z.fileuploader-editor.js" %}
 <div id="fileuploader-messages" hidden
+     data-folder-empty="{_ {filename} is empty and will be skipped. _}"
+     data-folder-reading="{_ Reading folders… You can cancel before anything is uploaded. _}"
+     data-folder-summary="{_ {files} files in {folders} folders · {size} · {skipped} skipped _}"
+     data-folder-limit="{_ This folder import is too large. Choose fewer than 10,000 entries at a time. _}"
+     data-folder-path="{_ A folder path is invalid or too deep. Use at most 32 levels. _}"
+     data-folder-duplicate="{_ Two dropped entries have the same relative path. Import them separately. _}"
+     data-folder-housekeeping="{_ Housekeeping file or folder _}"
+     data-folder-unreadable="{_ Could not read this file or folder _}"
+     data-skipped="{_ Skipped _}"
+     data-folder-created="{_ Collection ready _}"
+     data-folder-failed="{_ Could not create or connect this collection. Retry to continue. _}"
+     data-folder-link-failed="{_ Saved in Media, but could not add to the collection. Retry to connect it. _}"
+     data-folder-retry="{_ Retry failed imports _}"
+     data-folder-finished="{_ Import finished. Saved files and collections have been kept. _}"
+     data-folder-overall="{_ {done} of {total} import entries completed _}"
      data-editor-dependent="{% if m.fileuploader.editor_is_dependent %}true{% else %}false{% endif %}"
      data-editor-published="{% if m.admin.rsc_dialog_is_published %}true{% else %}false{% endif %}"
      data-not-inserted="{_ Saved in Media, but the insertion position is no longer available. Use Insert media to add it. _}"
@@ -34,3 +49,5 @@
      data-finished="{_ Upload complete. Your files have been saved. _}"
      data-uploading="{_ Uploading and processing your files… Please keep this page open. _}"
      data-selected="{_ Ready to upload. Choose Upload file to save your selected file. _}"></div>
+
+{% include "_fileuploader_folder_dialog.tpl" %}

@@ -7,7 +7,7 @@ page_test_() ->
     z_test_support:isolated({foreach, fun setup/0, fun cleanup/1,
         [fun bounded_query/0, fun filtered_candidates/0, fun validation/0,
          fun private_root/0, fun model_path/0, fun unpaged_paths/0,
-         fun partial_options/0, fun removed_paths/0]}).
+         fun partial_options/0, fun removed_paths/0, fun edge_counts/0]}).
 
 setup() ->
     Modules = [m_rsc, m_predicate, z_acl, z_db, z_depcache],
@@ -123,3 +123,29 @@ methods() ->
      {<<"s">>, "object_id", "subject_id", q, [{10, 101}]},
      {<<"o_props">>, "subject_id", "object_id", assoc, Props},
      {<<"s_props">>, "object_id", "subject_id", assoc, Props}].
+
+
+edge_counts() ->
+    lists:foreach(fun({Method, Column}) ->
+        meck:reset(z_db),
+        meck:expect(m_predicate, name_to_id, fun(Pred, _) -> {ok, Pred} end),
+        meck:expect(z_db, q1, fun(Sql, Params, _) ->
+            ?assertEqual(iolist_to_binary(["select count(*) from edge where ", Column,
+                " = $1 and predicate_id = $2"]), iolist_to_binary(Sql)),
+            ?assertEqual([1, 7], Params),
+            1250
+        end),
+        meck:expect(z_depcache, memo, fun(F, Key, _, Dependencies, _) ->
+            ?assertEqual({edge_count, Method, 1, 7}, Key),
+            ?assertEqual([1], Dependencies),
+            F()
+        end),
+        ?assertEqual({ok, {1250, [<<"tail">>]}},
+            m_edge:m_get([Method, 1, 7, <<"tail">>], undefined, #context{})),
+        ?assertEqual({error, eacces},
+            m_edge:m_get([Method, 99, 7], undefined, #context{})),
+        meck:expect(m_predicate, name_to_id, fun(_, _) -> {error, {unknown_predicate, 7}} end),
+        ?assertEqual({ok, {0, []}},
+            m_edge:m_get([Method, 1, 7], undefined, #context{})),
+        ?assertEqual(1, meck:num_calls(z_db, q1, '_'))
+    end, [{<<"o_count">>, "subject_id"}, {<<"s_count">>, "object_id"}]).

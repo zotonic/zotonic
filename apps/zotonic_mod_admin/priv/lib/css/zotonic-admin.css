@@ -2400,6 +2400,81 @@ ul.tree-list.connections-list li.menu-item-alert {
   text-align: center;
 }
 
+ul.tree-list.connections-list-detailed li.menu-item + li.menu-item {
+  margin-top: 8px;
+}
+ul.tree-list.connections-list-detailed li.menu-item .menu-wrapper {
+  border-radius: 6px;
+  align-items: center;
+}
+ul.tree-list.connections-list-detailed li.menu-item .menu-wrapper .menu-drag {
+  align-self: stretch;
+  opacity: 0.55;
+}
+ul.tree-list.connections-list-detailed li.menu-item .menu-wrapper > a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 8px;
+  min-width: 0;
+  line-height: 1.5;
+}
+ul.tree-list.connections-list-detailed .connection-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 4px;
+  background: var(--z-admin-tree-list-item-hover-bg);
+  color: var(--z-admin-text-muted, #777);
+  font-size: 24px;
+  overflow: hidden;
+}
+ul.tree-list.connections-list-detailed .connection-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+}
+ul.tree-list.connections-list-detailed .connection-description {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+ul.tree-list.connections-list-detailed .connection-title {
+  font-weight: 600;
+}
+ul.tree-list.connections-list-detailed .connection-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 0.85em;
+  color: var(--z-admin-text-muted, #777);
+}
+ul.tree-list.connections-list-detailed .connection-category {
+  font-weight: 500;
+}
+ul.tree-list.connections-list-detailed .connection-unpublished {
+  border: 1px solid var(--z-admin-border, #aaa);
+  border-radius: 3px;
+  padding: 0 5px;
+}
+ul.tree-list.connections-list-detailed .connection-detail {
+  font-size: 0.9em;
+  color: var(--z-admin-text-muted, #777);
+}
+
+.admin-parent-collections {
+  margin-bottom: 12px;
+}
+.admin-parent-collections:empty {
+  display: none;
+}
+
 .nav-tabs + .widget {
   border-top-left-radius: 0;
   border-top-right-radius: 0;

@@ -17,7 +17,11 @@ Params:
            <div class="menu-drag"></div>
         {% endif %}
         <a id="{{ #edit }}" href="{% url admin_edit_rsc id=object_id %}" title="{_ Edit _}">
-            {% catinclude "_rsc_edge_item.tpl" object_id %}
+            {% if detailed %}
+                {% include "_rsc_edge_item_detailed.tpl" id=object_id %}
+            {% else %}
+                {% catinclude "_rsc_edge_item.tpl" object_id %}
+            {% endif %}
            </a>
         <button type="button" id="{{ #unlink }}" title="{_ Disconnect _}" class="z-btn-remove"></button>
     </div>
@@ -31,9 +35,18 @@ Params:
         action=unlink_action
     }
 %}
-{% wire id=#edit
-    target=#unlink_wrapper
-    action={dialog_edit_basics
-        edge_id=edge_id
-    }
-%}
+{% if detailed %}
+    {% wire id=#edit
+        action={dialog_edit_basics
+            edge_id=edge_id
+            update_element=#edit
+            is_update
+            template="_rsc_edge_item_detailed.tpl"
+        }
+    %}
+{% else %}
+    {% wire id=#edit
+        target=#unlink_wrapper
+        action={dialog_edit_basics edge_id=edge_id}
+    %}
+{% endif %}
