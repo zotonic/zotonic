@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-30 10:59\n"
+"PO-Revision-Date: 2026-11-30 11:49\n"
 "Last-Translator: \n"
 "Language-Team: Estonian\n"
 "MIME-Version: 1.0\n"
@@ -1122,7 +1122,7 @@ msgstr "Ühenduse lisamine:"
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:5
 msgctxt "media management"
 msgid "Attached media"
-msgstr "Lisatud meediafail"
+msgstr "Lisatud meedia"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:80
 msgctxt "media management"
@@ -12319,7 +12319,7 @@ msgstr "Meediafailide üleslaadimine teksti lisamiseks… Võite redigeerimist j
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
 msgctxt "media management"
 msgid "Waiting"
-msgstr "Ootan"
+msgstr "Ootel"
 
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:13
 msgctxt "media management"
@@ -12329,7 +12329,7 @@ msgstr "Oma üleslaaditud faile saate leida ja muuta jaotises „Meedia“."
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
 msgctxt "media management"
 msgid "bytes"
-msgstr "baitid"
+msgstr "baidid"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
