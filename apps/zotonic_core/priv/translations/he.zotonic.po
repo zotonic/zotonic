@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-30 10:58\n"
+"PO-Revision-Date: 2026-11-30 11:49\n"
 "Last-Translator: \n"
 "Language-Team: Hebrew\n"
 "MIME-Version: 1.0\n"
@@ -1361,7 +1361,7 @@ msgstr "אין מידע זמין על השימוש."
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:60
 msgctxt "resource usage"
 msgid "Used"
-msgstr "משומש"
+msgstr "בשימוש"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:8
 msgctxt "resource usage"
@@ -12276,7 +12276,7 @@ msgstr "נשמר"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:23
 msgctxt "media management"
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
-msgstr "הקובץ נשמר בתיקיית \"מדיה\", אך לא ניתן לצרף אותו. השתמש באפשרות \"הוסף פריט מדיה\" כדי לצרף אותו."
+msgstr "הקובץ נשמר ב\"מדיה\", אך לא ניתן לצרף אותו. השתמש באפשרות \"הוסף פריט מדיה\" כדי לצרף אותו."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
