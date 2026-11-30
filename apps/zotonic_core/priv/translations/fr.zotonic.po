@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-30 10:58\n"
+"PO-Revision-Date: 2026-11-30 11:49\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "MIME-Version: 1.0\n"
@@ -1142,7 +1142,7 @@ msgstr "Faites glisser un fichier n'importe où dans ce panneau pour remplacer l
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:12
 msgctxt "media management"
 msgid "Drag a file anywhere into this tab or choose a file below. Then use the Upload file button to upload it."
-msgstr "Faites glisser un fichier n'importe où dans cet onglet ou sélectionnez un fichier ci-dessous. Cliquez ensuite sur le bouton « Télécharger le fichier » pour le mettre en ligne."
+msgstr "Faites glisser un fichier n’importe où dans cet onglet ou sélectionnez un fichier ci-dessous. Cliquez ensuite sur « Téléverser un fichier » pour le téléverser."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:20
 msgctxt "media management"
@@ -1343,7 +1343,7 @@ msgstr "Informations d'utilisation indisponibles."
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:60
 msgctxt "resource usage"
 msgid "Used"
-msgstr "D'occasion"
+msgstr "Utilisé"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:8
 msgctxt "resource usage"
@@ -12222,7 +12222,7 @@ msgstr "Traitement en cours…"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
 msgctxt "media management"
 msgid "Ready to upload. Choose Upload file to save your selected file."
-msgstr "Prêt à effectuer le téléchargement. Sélectionnez « Télécharger le fichier » pour enregistrer le fichier choisi."
+msgstr "Prêt pour le téléversement. Sélectionnez « Téléverser un fichier » pour enregistrer le fichier choisi."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgctxt "media management"
