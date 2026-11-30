@@ -1,3 +1,4 @@
+{% msgctxt "resource usage" %}
 <div class="widget">
     <div class="widget-header">{_ Erlang memory _} <small>{_ All sites on this node _}</small></div>
     <div class="widget-content">
@@ -99,7 +100,7 @@
                 <div class="admin-capacity-disk">
                     <div class="admin-capacity-summary">
                         <strong>{{ d.disk|escape }}</strong>
-                        <span class="text-muted">{{ (d.size * 1024)|filesizeformat }} {_ capacity _} / <small>{{ (d.size * 1024 * (100 - d.percent_used) / 100)|round|filesizeformat }} {% trans "free" msgctxt="disk space" %}</small></span>
+                        <span class="text-muted">{{ (d.size * 1024)|filesizeformat }} {_ capacity _} / <small>{{ (d.size * 1024 * (100 - d.percent_used) / 100)|round|filesizeformat }} {_ free _}</small></span>
                         {% if d.percent_used > 95 %}
                             <span class="label label-danger">{_ Less than 5% free disk space _}</span>
                         {% endif %}

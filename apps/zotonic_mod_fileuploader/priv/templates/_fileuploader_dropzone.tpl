@@ -1,3 +1,4 @@
+{% msgctxt "media management" %}
 {# Optional admin integration. The native picker and drops share the same handler. #}
 <div id="{{ #dropzone }}" class="fileuploader-dropzone"
      data-fileuploader="{{ upload_options|escape }}"

@@ -58,7 +58,7 @@
             apply: "{{ _"Apply changes"|escapejs }}", cancel: "{{ _"Cancel"|escapejs }}",
             required: "{{ _"This field is required."|escapejs }}",
             save: "{{ _"Save"|escapejs }}",
-            saveAndView: "{{ _"Save & view"|escapejs }}",
+            saveAndView: "{{ _"Save &amp; view"|unescape|escapejs }}",
             close: "{{ _"Close"|escapejs }}"
         }
     });

@@ -80,6 +80,7 @@ For translation wording and audits, follow [Zotonic Translations](../zotonic-tra
 - In HTML attributes, embed normal translation tags, for example `placeholder="{_ Search _}"`.
 - Use `z_language` for the current language. For language-specific resource URLs, use `{{ id.page_url with z_language = code }}`.
 - Translation strings are extracted to POT files under `priv/translations/template/`, for example `priv/translations/template/sitename.pot`.
+- Message contexts are short, stable lookup-key labels, such as `{% msgctxt "media management" %}` or `{% trans "free" msgctxt="resource usage" %}`. Use `with_msgctxt` for a section of a mixed-purpose template. Do not put translator instructions or workflow descriptions in `msgctxt`; use translator metadata for those. See the Zotonic Translations skill’s “Message Context vs Translator Guidance” section and `doc/template-tags/msgctxt.md` / `with_msgctxt.md`.
 - Do not regenerate or commit POT files during normal feature work. POT files are generated on the `master` branch with `bin/zotonic pot zotonic`; if a feature/test command creates POT diffs, restore or leave them out unless the user explicitly asks to update POT files.
 - Never update Zotonic core `.po` files directly; they are managed through Crowdin at `crowdin.com`.
 - Merge site/user-module PO files with `msgmerge --backup=none --update priv/translations/nl.po priv/translations/template/sitename.pot` and validate with `msgfmt --check --output-file=/dev/null priv/translations/nl.po`.

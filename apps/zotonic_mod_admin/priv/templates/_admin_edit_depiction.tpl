@@ -1,4 +1,5 @@
 {% extends "admin_edit_widget_std.tpl" %}
+{% msgctxt "media management" %}
 
 {% block widget_title %}
 {_ Attached media _}

@@ -1,4 +1,5 @@
 {% extends "admin_edit_widget_std.tpl" %}
+{% msgctxt "media management" %}
 
 {# Widget for viewing/editing media/file content #}
 

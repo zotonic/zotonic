@@ -110,6 +110,7 @@
                 {% all include "_admin_extra_buttons.tpl" %}
             </div>
 
+            {% with_msgctxt "media management" %}
             {% if m.modules.active.mod_fileuploader %}
                 <p class="help-block fileuploader-drag-help">{_ Drag files anywhere onto this page to upload them as new media items. _}</p>
                 <p class="fileuploader-status" role="status" aria-live="polite"></p>
@@ -119,6 +120,7 @@
                     <p>{_ Upload starts immediately. Each file becomes a new media item. _}</p>
                 </div>
             {% endif %}
+            {% endwith_msgctxt %}
 
             <div id="filter-panel" class="well" style="display:none">
                 {% include "_admin_overview_filter_panel.tpl"

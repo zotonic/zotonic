@@ -1,3 +1,4 @@
+{% msgctxt "media management" %}
 {% block upload_form %}
 <div class="tab-pane {% if is_active %}active{% endif %}" id="{{ tab }}-upload"
      {% if m.modules.active.mod_fileuploader %}data-fileuploader-input data-fileuploader-single{% endif %}>

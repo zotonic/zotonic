@@ -1,4 +1,5 @@
 {% overrules %}
+{% msgctxt "media management" %}
 
 {% block bodyattr %} {% inherit %} data-fileuploader="{}" {% endblock %}
 

@@ -1,3 +1,4 @@
+{% msgctxt "media management" %}
 {% lib "css/fileuploader-admin.css" "js/z.fileuploader-admin.js" "js/z.fileuploader-editor.js" %}
 <div id="fileuploader-messages" hidden
      data-editor-dependent="{% if m.fileuploader.editor_is_dependent %}true{% else %}false{% endif %}"

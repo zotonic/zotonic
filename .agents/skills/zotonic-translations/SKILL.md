@@ -97,6 +97,35 @@ These references establish observed Apple usage, not a claim of an exhaustive pu
 - Read glossary definitions and notes, and associate language variants by concept ID. Source-only entries do not establish a preferred target-language translation. For example, the glossary currently maps “passcode” to Dutch “eenmalige code”, distinguishes dependency graphs from charts, and identifies `Content-Security-Policy` as a literal HTTP header. Recheck live entries rather than treating these examples as a fixed glossary snapshot.
 - If glossary access is unavailable or an entry conflicts with the intended meaning or explicit project preferences, report the limitation or conflict. Apply terms within the requested scope; glossary consultation does not authorize glossary edits or unrelated translation changes.
 
+## Message Context vs Translator Guidance
+
+Gettext `msgctxt` is part of the translation lookup key, not a field for explanatory prose. Use a short, stable semantic label such as `media management` or `resource usage`. Do not put instructions, placeholder explanations, or a description of the whole workflow in it. Changing the context creates a new catalog identity even when the English text is unchanged.
+
+- Use message context to distinguish meanings that need different translations. For example, `free` with `resource usage` means unused capacity; it must not share the price meaning of `free`.
+- Put explanatory sentences in translator metadata, such as Crowdin `ai_context`, or extracted translator comments when the project's extraction pipeline supports them. Ordinary Zotonic template comments are not automatically extracted; verify extraction before claiming notes will reach translators.
+- For example: `msgctxt="resource usage"` is a suitable key. “Shown after a byte count; free means unused capacity, not free of charge” is translator guidance, not a suitable key.
+- A request to “add context” can mean either mechanism. Choose based on whether the task needs semantic disambiguation or explanation; do not turn translator notes into new message identities simply to expose them in Crowdin.
+- In Zotonic templates, use `{% msgctxt "media management" %}` for a coherent template, `{% with_msgctxt "media management" %}...{% endwith_msgctxt %}` for a section, or `{% trans "free" msgctxt="resource usage" %}` for one message. Keep unrelated meanings outside a broad template context. Read `doc/template-tags/msgctxt.md` and `with_msgctxt.md` in the checkout for placement, scope and fallback behavior.
+- Zotonic falls back to contextless translations while new contextual entries await translation. This does not make context changes metadata-only. Validate template compilation and extracted keys, source text and placeholders; leave POT regeneration and Crowdin updates within the user's requested scope.
+
+### Used Message Contexts
+
+Reuse these exact contexts for matching meanings across Zotonic core modules and screens:
+
+| Context | Scope |
+|---|---|
+| `media management` | Uploading, attaching, replacing and managing media, including upload progress, errors and retry actions. Connecting or attaching means a content relationship between media and a page. |
+| `resource usage` | System memory, disk, swap and other system resource usage. `free` means unused capacity, `used` means occupied capacity, and `usage` is consumption rather than frequency. This context does not mean Zotonic content resources/pages. |
+| `relative time: past` | Time-unit plural forms used in elapsed-time expressions, such as “2 minutes ago”. |
+| `relative time: future` | Time-unit plural forms used in future-time expressions, such as “in 2 minutes”. |
+| `relative time: duration` | Time-unit plural forms used in standalone durations, such as “2 minutes”. |
+
+The three relative-time contexts stay separate because their grammatical forms can differ by language. Do not split media contexts merely by screen or operation, or resource-usage contexts merely by resource type. Add another context only when the translation meaning or grammar needs a distinction the existing contexts cannot express.
+
+The earlier labels `media upload`, `media attachment` and `media replacement` were merged into `media management`; `memory and disk usage`, `system resource usage` and `disk space` were merged into `resource usage`. Do not reintroduce them for these same uses.
+
+Shared page actions do not need an `editor action` context. Use the contextless `Save &amp; view` source consistently; in a JavaScript string, decode HTML entities before JavaScript escaping: `{{ _"Save &amp; view"|unescape|escapejs }}`. For actual JSON serialization, use JSON encoding/escaping instead of JavaScript escaping.
+
 ## Contextual Translation Review
 
 - Read the actual template or Erlang usage before proposing a translation. Determine whether the string is a button, field label, heading, instruction, or notification. For example, “First” on a `name_first` field means “Voornaam”.
