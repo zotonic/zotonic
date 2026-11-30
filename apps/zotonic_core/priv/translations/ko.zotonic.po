@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-28 21:33\n"
+"PO-Revision-Date: 2026-11-30 10:38\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "MIME-Version: 1.0\n"
@@ -325,7 +325,6 @@ msgstr "모든 ACL 규칙을 현재 게시된 버전으로 복원하시겠습니
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:9
 #: zotonic_mod_admin/priv/templates/_action_dialog_duplicate_rsc.tpl:7
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:76
-#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:79
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:35
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:259
 #: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:50
@@ -566,7 +565,7 @@ msgstr "협업 그룹으로 이동할 수 없습니다."
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_delete.tpl:18
 #: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:21
 #: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:25
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:135
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:137
 #: zotonic_mod_admin_category/priv/templates/_action_dialog_delete_rsc.category.tpl:53
 #: zotonic_mod_admin_config/priv/templates/_action_dialog_config_delete.tpl:8
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:78
@@ -1097,10 +1096,281 @@ msgstr "다른 브라우저를 사용하십시오(예: 현재 Firefox를 사용 
 msgid "view (acl action)"
 msgstr "보기(ACL 작업)"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
-msgctxt "disk space"
+#: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:35
+msgctxt "media management"
+msgid "Add a connection:"
+msgstr "연결 추가:"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:5
+msgctxt "media management"
+msgid "Attached media"
+msgstr "첨부 미디어"
+
+#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:80
+msgctxt "media management"
+msgid "Cancel"
+msgstr "취소"
+
+#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:58
+msgctxt "media management"
+msgid "Delete if not connected anymore"
+msgstr "더 이상 연결되지 않으면 삭제"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:24
+msgctxt "media management"
+msgid "Drag a file anywhere into this panel to replace the current media file."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:12
+msgctxt "media management"
+msgid "Drag a file anywhere into this tab or choose a file below. Then use the Upload file button to upload it."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:20
+msgctxt "media management"
+msgid "Drag files anywhere into this panel to upload and attach them to this page."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:115
+msgctxt "media management"
+msgid "Drag files anywhere onto this page to upload them as new media items."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:119
+#: zotonic_mod_fileuploader/priv/templates/admin.tpl:11
+msgctxt "media management"
+msgid "Drop files to add them to Media"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:7
+msgctxt "media management"
+msgid "File / media content"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:36
+#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:37
+msgctxt "media management"
+msgid "Media file"
+msgstr "미디어 파일"
+
+#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:43
+#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:44
+msgctxt "media management"
+msgid "Media title (optional)"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:70
+msgctxt "media management"
+msgid "Published"
+msgstr "게시됨"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:18
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:6
+msgctxt "media management"
+msgid "Replace the current media file?"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:6
+msgctxt "media management"
+msgid "Upload a file from your computer."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:81
+msgctxt "media management"
+msgid "Upload file"
+msgstr "파일 업로드"
+
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:120
+msgctxt "media management"
+msgid "Upload starts immediately. Each file becomes a new media item."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:8
+msgctxt "media management"
+msgid "You can add a title to make the file easier to find and share."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:30
+msgctxt "media management"
+msgid "add media item"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
+msgctxt "resource usage"
+msgid "All sites on this node"
+msgstr "이 노드에 속한 모든 사이트"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:64
+msgctxt "resource usage"
+msgid "Available"
+msgstr "사용 가능"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:114
+msgctxt "resource usage"
+msgid "Bars show disk space in use. Refreshed every 30 minutes."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:62
+msgctxt "resource usage"
+msgid "Buffered"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:63
+msgctxt "resource usage"
+msgid "Cached"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:53
+msgctxt "resource usage"
+msgid "Detailed memory figures"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:48
+msgctxt "resource usage"
+msgid "Disabled"
+msgstr "비활성화됨"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:111
+msgctxt "resource usage"
+msgid "Disk information unavailable."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:96
+msgctxt "resource usage"
+msgid "Disks"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
+msgctxt "resource usage"
+msgid "Erlang memory"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:10
+msgctxt "resource usage"
+msgid "Erlang memory in use"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:61
+msgctxt "resource usage"
+msgid "Free"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:7
+msgctxt "resource usage"
+msgid "High usage"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:17
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:96
+msgctxt "resource usage"
+msgid "Host"
+msgstr "호스트"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:105
+msgctxt "resource usage"
+msgid "Less than 5% free disk space"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:69
+msgctxt "resource usage"
+msgid "Memory"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:37
+msgctxt "resource usage"
+msgid "Memory information unavailable."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:17
+msgctxt "resource usage"
+msgid "OS memory"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
+msgctxt "resource usage"
+msgid "OS memory in use"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:26
+msgctxt "resource usage"
+msgid "OS memory unavailable"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:79
+msgctxt "resource usage"
+msgid "Swap"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
+msgctxt "resource usage"
+msgid "Swap in use"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:27
+msgctxt "resource usage"
+msgid "The bar shows memory not available for allocation. Available memory includes reclaimable memory reported by the operating system."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:59
+msgctxt "resource usage"
+msgid "Total"
+msgstr "총"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:10
+msgctxt "resource usage"
+msgid "Usage information unavailable."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:60
+msgctxt "resource usage"
+msgid "Used"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:8
+msgctxt "resource usage"
+msgid "allocated"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:23
+msgctxt "resource usage"
+msgid "available"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:103
+msgctxt "resource usage"
+msgid "capacity"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:46
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:103
+msgctxt "resource usage"
 msgid "free"
-msgstr "여유"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:34
+msgctxt "resource usage"
+msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:24
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:42
+msgctxt "resource usage"
+msgid "total"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:11
+msgctxt "resource usage"
+msgid "unused allocation, available for reuse by Erlang. This is not free host memory."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:7
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:30
+#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:42
+msgctxt "resource usage"
+msgid "used"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -1164,7 +1434,7 @@ msgid "About categories"
 msgstr "카테고리 소개"
 
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:24
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:217
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:219
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:140
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:56
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:97
@@ -1200,7 +1470,6 @@ msgid "Add a connection"
 msgstr "연결 추가"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections_list.tpl:53
-#: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:34
 msgid "Add a connection:"
 msgstr "연결 추가:"
 
@@ -1312,7 +1581,6 @@ msgid "All sites have been flushed."
 msgstr "모든 사이트의 캐시를 비웠습니다."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_connections.tpl:36
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:2
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:50
 msgid "All sites on this node"
 msgstr "이 노드에 속한 모든 사이트"
@@ -1400,7 +1668,6 @@ msgid "Aside"
 msgstr "보충 내용"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect.tpl:70
-#: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:4
 msgid "Attached media"
 msgstr "첨부 미디어"
 
@@ -1429,7 +1696,6 @@ msgid "Automatically fetch updates from the original website."
 msgstr "원본 웹사이트에서 업데이트를 자동으로 가져옵니다."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:62
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:63
 msgid "Available"
 msgstr "사용 가능"
 
@@ -1454,10 +1720,6 @@ msgstr "뒤로"
 msgid "Background work"
 msgstr "백그라운드 작업"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:113
-msgid "Bars show disk space in use. Refreshed every 30 minutes."
-msgstr "막대는 사용 중인 디스크 공간을 나타냅니다. 30분마다 새로 고침됩니다."
-
 #: zotonic_mod_admin/priv/templates/_admin_edit_basics.tpl:4
 msgid "Basic"
 msgstr "기본"
@@ -1477,14 +1739,6 @@ msgstr "블록 이름"
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_show_as.tpl:10
 msgid "Block quote"
 msgstr "인용문"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:61
-msgid "Buffered"
-msgstr "버퍼링됨"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:62
-msgid "Cached"
-msgstr "캐시됨"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:10
 msgid "Caches"
@@ -1820,7 +2074,6 @@ msgstr "생성된 미리보기 삭제"
 msgid "Delete if no other page is connected to this page."
 msgstr "다른 페이지가 이 페이지에 연결되어 있지 않으면 삭제합니다."
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:57
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:239
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:90
 msgid "Delete if not connected anymore"
@@ -1860,16 +2113,11 @@ msgstr "삭제한 내용은 되돌릴 수 없습니다."
 msgid "Dependent"
 msgstr "종속"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:52
-msgid "Detailed memory figures"
-msgstr "상세한 메모리 수치"
-
 #: zotonic_mod_admin/priv/templates/_admin_edit_media_metadata.tpl:9
 msgid "Dimensions"
 msgstr "치수"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:33
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:47
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:61
 msgid "Disabled"
 msgstr "비활성화됨"
@@ -1893,14 +2141,6 @@ msgstr "이 노드의 모든 사이트에서 열린 소켓이 합계 250개를 �
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:36
 msgid "Discover media"
 msgstr "미디어 찾기"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:110
-msgid "Disk information unavailable."
-msgstr "디스크 정보를 확인할 수 없습니다."
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:95
-msgid "Disks"
-msgstr "디스크"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.media.tpl:27
 msgid "Display size"
@@ -1928,30 +2168,9 @@ msgstr "다운로드"
 msgid "Download media from the original website."
 msgstr "원본 웹사이트에서 미디어를 다운로드합니다."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:23
-msgid "Drag a file anywhere into this panel to replace the current media file."
-msgstr "현재 미디어 파일을 교체하려면 파일을 이 패널 내의 아무 곳이나 드래그하세요."
-
-#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:11
-msgid "Drag a file anywhere into this tab or choose a file below. Then use the Upload file button to upload it."
-msgstr "파일을 이 탭 내의 아무 곳이나 드래그하거나 아래에서 파일을 선택하세요. 그런 다음 ‘파일 업로드’ 버튼을 사용하여 파일을 업로드하세요."
-
-#: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:19
-msgid "Drag files anywhere into this panel to upload and attach them to this page."
-msgstr "파일을 이 패널의 아무 곳이나 드래그하여 업로드하고 이 페이지에 첨부하세요."
-
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:114
-msgid "Drag files anywhere onto this page to upload them as new media items."
-msgstr "파일을 이 페이지의 아무 곳이나 드래그하여 새로운 미디어 항목으로 업로드하세요."
-
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_li.tpl:11
 msgid "Drag to change position"
 msgstr "드래그하여 위치 변경"
-
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:118
-#: zotonic_mod_fileuploader/priv/templates/admin.tpl:10
-msgid "Drop files to add them to Media"
-msgstr "파일을 드래그 앤 드롭하여 미디어에 추가하세요"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:33
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:38
@@ -2080,14 +2299,6 @@ msgstr "URL 또는 임베드 코드를 입력하십시오. 분석이 끝나면 �
 msgid "Erlang installation root"
 msgstr "Erlang 설치 루트 디렉터리"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:2
-msgid "Erlang memory"
-msgstr "Erlang 메모리"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:9
-msgid "Erlang memory in use"
-msgstr "사용 중인 Erlang 메모리"
-
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:18
 msgid "Erlang/OTP"
 msgstr "Erlang/OTP"
@@ -2178,10 +2389,6 @@ msgstr "새 버전 가져오기"
 #: zotonic_mod_admin/priv/templates/_dialog_rsc_import_options.tpl:5
 msgid "Fetch the latest version from the original website using these import options."
 msgstr "이 가져오기 옵션으로 원본 웹사이트에서 최신 버전을 가져옵니다."
-
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:6
-msgid "File / media content"
-msgstr "파일/미디어 콘텐츠"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.media.tpl:35
 #: zotonic_mod_admin/priv/templates/_admin_edit_media_metadata.tpl:48
@@ -2280,10 +2487,6 @@ msgstr "캐시 비우기"
 msgid "Follow connections and import all (deep copy)."
 msgstr "연결을 따라가서 모두 가져오기(심층 복사)."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:60
-msgid "Free"
-msgstr "여유"
-
 #: zotonic_mod_admin/priv/templates/_admin_status_task_queue.tpl:7
 msgid "Function"
 msgstr "함수"
@@ -2343,19 +2546,9 @@ msgstr "여기에서 검색 쿼리의 인수를 편집할 수 있습니다. 각 
 msgid "Hide page from searches (depends on the search query)"
 msgstr "검색 결과에서 페이지를 숨깁니다(검색어에 따라 다름)."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:6
-msgid "High usage"
-msgstr "높은 사용률"
-
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:61
 msgid "Home directory"
 msgstr "홈 디렉터리"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:16
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:95
-#: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:158
-msgid "Host"
-msgstr "호스트"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_connections.tpl:14
 #: zotonic_mod_authentication/priv/templates/sessions.tpl:48
@@ -2427,7 +2620,7 @@ msgstr "검색 엔진에 의해 색인화됨"
 msgid "Individual modules can be reinstalled from the Modules list."
 msgstr "개별 모듈은 ‘모듈’ 목록에서 다시 설치할 수 있습니다."
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:150
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:152
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:23
 #: zotonic_mod_development/priv/templates/admin_development_observers.tpl:21
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:145
@@ -2488,10 +2681,6 @@ msgstr "최근 수정된 인물"
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_texts.tpl:2
 msgid "Latest modified texts"
 msgstr "최근 수정된 텍스트"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:104
-msgid "Less than 5% free disk space"
-msgstr "사용 가능한 디스크 공간이 5% 미만입니다."
 
 #: zotonic_mod_admin/priv/templates/_admin_menu.tpl:64
 msgid "Light"
@@ -2640,8 +2829,6 @@ msgstr "미디어 세부 정보"
 msgid "Media encompasses all uploaded images, movies and documents. Media can be attached to pages."
 msgstr "미디어에는 업로드된 모든 이미지, 동영상 및 문서가 포함됩니다. 미디어는 페이지에 첨부할 수 있습니다."
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:35
-#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:36
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:43
 msgid "Media file"
 msgstr "미디어 파일"
@@ -2675,22 +2862,9 @@ msgstr "미디어 처리"
 msgid "Media runners"
 msgstr "미디어 러너"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:42
-#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:43
-msgid "Media title (optional)"
-msgstr "미디어 제목 (선택 사항)"
-
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:151
 msgid "Media updated."
 msgstr "미디어 업데이트 완료."
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:68
-msgid "Memory"
-msgstr "메모리"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:36
-msgid "Memory information unavailable."
-msgstr "메모리 정보를 확인할 수 없습니다."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:32
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:33
@@ -2730,7 +2904,7 @@ msgstr "수정일자 (최신순)"
 msgid "Modification date, oldest first"
 msgstr "수정일자 (가장 오래된 날짜부터)"
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:151
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:153
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:35
 msgid "Modified"
 msgstr "수정일"
@@ -2853,7 +3027,7 @@ msgstr "항목 없음"
 msgid "No media content."
 msgstr "미디어 콘텐츠가 없습니다."
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:209
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:211
 msgid "No media found."
 msgstr "미디어를 찾을 수 없습니다."
 
@@ -2916,18 +3090,6 @@ msgstr "보호되지 않음"
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:35
 msgid "Not running"
 msgstr "실행 중이 아님"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:16
-msgid "OS memory"
-msgstr "OS 메모리"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:32
-msgid "OS memory in use"
-msgstr "사용 중인 OS 메모리"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:25
-msgid "OS memory unavailable"
-msgstr "할당에 사용할 수 없는 OS 메모리"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:129
 msgid "Ongoing"
@@ -3072,7 +3234,7 @@ msgid "Predicate"
 msgstr "술어"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_preview.tpl:28
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:148
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:150
 msgid "Preview"
 msgstr "미리보기"
 
@@ -3125,7 +3287,6 @@ msgid "Publish this page"
 msgstr "이 페이지 게시"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:50
-#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:69
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:248
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:47
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:102
@@ -3286,11 +3447,6 @@ msgstr "대체"
 msgid "Replace current medium"
 msgstr "현재 미디어 대체"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:17
-#: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:5
-msgid "Replace the current media file?"
-msgstr "현재 미디어 파일을 교체하시겠습니까?"
-
 #: zotonic_mod_admin/priv/templates/_admin_edit_preview.tpl:4
 msgid "Resize Live view"
 msgstr "실시간 보기 크기 조절"
@@ -3383,6 +3539,7 @@ msgstr "이 시스템에서는 샌드박스 격리가 지원되지 않습니다.
 #: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:61
 msgid "Save &amp; view"
 msgstr "저장 &amp; 보기"
 
@@ -3492,7 +3649,7 @@ msgid "Select both a visible page and a valid predicate for each connection."
 msgstr "각 연결에 대해 볼 수 있는 페이지와 유효한 술어를 모두 선택하십시오."
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:80
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:132
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:134
 msgid "Selected"
 msgstr "선택된"
 
@@ -3780,15 +3937,6 @@ msgstr "성씨 접두사"
 msgid "Suspended"
 msgstr "정지된"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:40
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:78
-msgid "Swap"
-msgstr "스왑"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:44
-msgid "Swap in use"
-msgstr "사용 중인 스왑"
-
 #: zotonic_mod_admin/src/mod_admin.erl:572
 msgid "System"
 msgstr "시스템"
@@ -3852,10 +4000,6 @@ msgstr "Zotonic 데이터 모델을 다시 설치하는 중입니다. 콘솔에�
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:58
 msgid "The addresses 0.0.0.0 and :: mean all local IPv4 and IPv6 interfaces respectively. Configured bindings are shown when a listener is absent."
 msgstr "주소 0.0.0.0과 ::는 각각 모든 로컬 IPv4 및 IPv6 인터페이스를 의미합니다. 리스너가 없는 경우 구성된 바인딩이 표시됩니다."
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:26
-msgid "The bar shows memory not available for allocation. Available memory includes reclaimable memory reported by the operating system."
-msgstr "이 막대는 할당에 사용할 수 없는 메모리를 나타냅니다. 사용 가능한 메모리에는 운영 체제가 보고한 회수 가능한 메모리가 포함됩니다."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:201
 msgid "The billing address is only visible for people who can edit this page."
@@ -4073,7 +4217,7 @@ msgstr "웹사이트에서 데이터를 가져오는 동안 시간 초과가 발
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:36
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:20
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:93
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:149
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:151
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:21
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_predicate_new.tpl:9
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_predicate_new.tpl:11
@@ -4100,7 +4244,6 @@ msgid "Too many connections, only the first and last are shown."
 msgstr "연결 수가 너무 많아 첫 번째와 마지막 연결만 표시됩니다."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:13
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:58
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:21
 msgid "Total"
 msgstr "총"
@@ -4208,7 +4351,7 @@ msgstr "다가오는"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:82
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:112
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:134
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:136
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer.tpl:16
 msgid "Update"
 msgstr "업데이트"
@@ -4237,29 +4380,15 @@ msgstr "업로드"
 msgid "Upload File"
 msgstr "파일 업로드"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:5
-msgid "Upload a file from your computer."
-msgstr "컴퓨터에서 파일을 업로드하십시오."
-
-#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:80
-#: zotonic_mod_mailinglist/priv/templates/_dialog_mailinglist_recipients_upload.tpl:31
-#: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:36
-msgid "Upload file"
-msgstr "파일 업로드"
-
 #: zotonic_mod_admin/priv/templates/admin_imports.tpl:6
 msgid "Upload files for background processing or use a module's import tool."
 msgstr "백그라운드 처리를 위해 파일을 업로드하거나 모듈의 가져오기 도구를 사용하십시오."
-
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:119
-msgid "Upload starts immediately. Each file becomes a new media item."
-msgstr "업로드가 즉시 시작됩니다. 각 파일은 새로운 미디어 항목으로 생성됩니다."
 
 #: zotonic_mod_admin/priv/templates/admin_imports.tpl:9
 msgid "Upload to drop folder"
 msgstr "드롭 폴더에 업로드"
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:152
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:154
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:245
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:280
 msgid "Uploaded"
@@ -4269,10 +4398,6 @@ msgstr "업로드됨"
 #: zotonic_mod_admin/priv/templates/_admin_edit_media_metadata.tpl:60
 msgid "Uploaded on"
 msgstr "업로드 날짜"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:9
-msgid "Usage information unavailable."
-msgstr "사용 정보가 없습니다."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_zmedia_choose.tpl:39
 msgid "Use the autocompleter to search the media in this site."
@@ -4285,10 +4410,6 @@ msgstr "이 사람의 표시 이름으로 기본 콘텐츠의 제목을 사용�
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:61
 msgid "Use these operations to repair installation data, not for routine maintenance."
 msgstr "이 작업들은 설치 데이터를 복구하는 데 사용해야 하며, 일상적인 유지 관리 용도로는 사용하지 마십시오."
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:59
-msgid "Used"
-msgstr "사용된"
 
 #: zotonic_mod_admin/priv/templates/_admin_menu.tpl:54
 msgid "User page"
@@ -4426,10 +4547,6 @@ msgstr "이 페이지는 삭제할 수 없습니다."
 msgid "You are not allowed to edit this page."
 msgstr "이 페이지는 수정할 수 없습니다."
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:7
-msgid "You can add a title to make the file easier to find and share."
-msgstr "파일을 더 쉽게 찾고 공유할 수 있도록 제목을 추가할 수 있습니다."
-
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:239
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:166
 msgid "You don't have permission to change this media item."
@@ -4480,18 +4597,6 @@ msgstr "Zotonic 초기화 파일"
 msgid "active filters"
 msgstr "활성 필터"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:29
-msgid "add media item"
-msgstr "미디어 항목 추가"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:7
-msgid "allocated"
-msgstr "할당된"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:22
-msgid "available"
-msgstr "이용 가능"
-
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:7
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:14
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:19
@@ -4502,17 +4607,13 @@ msgstr "이용 가능"
 msgid "by"
 msgstr "사용자:"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:102
-msgid "capacity"
-msgstr "용량"
-
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:52
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:53
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:130
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:131
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:132
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:182
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:185
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:184
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:187
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:35
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:81
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:32
@@ -4532,7 +4633,7 @@ msgstr "용량"
 msgid "d M Y, H:i"
 msgstr "d M Y, H:i"
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:189
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:191
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:43
 #: zotonic_mod_comment/priv/templates/admin_comments.tpl:39
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:99
@@ -4545,7 +4646,7 @@ msgstr "예를 들면 바뀔 수도 있습니다"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:58
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:137
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:200
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:202
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:40
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:69
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:77
@@ -4564,14 +4665,6 @@ msgstr "이 페이지 편집"
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:84
 msgid "excluding"
 msgstr "...을 제외한"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
-msgid "free"
-msgstr "여유"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
-msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr "여유. 사용 중인 메모리에는 캐시가 포함될 수 있으며, 높은 사용률만으로 메모리 부족을 의미하지는 않습니다."
 
 #: zotonic_mod_admin/priv/templates/_action_unlink_undo.tpl:15
 msgid "has been disconnected."
@@ -4626,12 +4719,6 @@ msgstr "모두 표시"
 msgid "system content"
 msgstr "시스템 콘텐츠"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:23
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:30
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
-msgid "total"
-msgstr "합계"
-
 #: zotonic_mod_admin/priv/templates/_action_unlink_undo.tpl:3
 msgid "undo"
 msgstr "실행 취소"
@@ -4645,19 +4732,9 @@ msgstr "실행 취소"
 msgid "untitled"
 msgstr "제목 없음"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:10
-msgid "unused allocation, available for reuse by Erlang. This is not free host memory."
-msgstr "사용되지 않은 할당 공간으로, Erlang에서 재사용할 수 있습니다. 이는 호스트 메모리의 여유 공간이 아닙니다."
-
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.media.tpl:51
 msgid "uploaded on"
 msgstr "업로드일"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:6
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:29
-#: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
-msgid "used"
-msgstr "사용 중"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:57
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:136
@@ -4676,7 +4753,7 @@ msgid "visit site"
 msgstr "사이트 방문하기"
 
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:25
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:218
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:220
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:141
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:57
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:98
@@ -7415,7 +7492,6 @@ msgid "analytics measurements"
 msgstr "분석 지표"
 
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:20
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
 msgid "bytes"
 msgstr "바이트"
 
@@ -11160,10 +11236,6 @@ msgstr "링크 제거"
 msgid "Right to left"
 msgstr "오른쪽에서 왼쪽으로"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:61
-msgid "Save & view"
-msgstr "저장 및 보기"
-
 #: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
 msgid "Split cell"
 msgstr "셀 분할"
@@ -12091,154 +12163,187 @@ msgstr "이 기능을 사용할 권한이 없습니다."
 msgid "Zotonic can store uploaded and resized files in the cloud. Here you can configure the location and access keys for the cloud service."
 msgstr "Zotonic은 업로드 및 크기 조정된 파일을 클라우드에 저장할 수 있습니다. 여기에서 클라우드 서비스의 위치와 액세스 키를 구성할 수 있습니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:12
-msgid "Cancel remaining uploads"
-msgstr "나머지 업로드를 취소합니다"
-
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
+msgctxt "media management"
+msgid "Cancel remaining uploads"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
+msgctxt "media management"
 msgid "Cancelled"
-msgstr "취소됨"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
+msgctxt "media management"
+msgid "Choose one file at a time for this upload. No files were uploaded."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
+msgctxt "media management"
+msgid "Drop files here or choose files."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
+msgctxt "media management"
+msgid "Drop files inside the text where you want to insert them."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
+msgctxt "media management"
+msgid "Folders cannot be uploaded. Select the files inside the folder instead."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
+msgctxt "media management"
+msgid "Processing…"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
+msgctxt "media management"
+msgid "Ready to upload. Choose Upload file to save your selected file."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
+msgctxt "media management"
+msgid "Refresh media list"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
+msgctxt "media management"
+msgid "Remaining uploads were cancelled. Files already saved have been kept."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
+msgctxt "media management"
+msgid "Retry failed files"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
+msgctxt "media management"
+msgid "Save this page before dropping media into the editor."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
+msgctxt "media management"
+msgid "Saved"
+msgstr "저장됨"
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:23
+msgctxt "media management"
+msgid "Saved in Media, but could not attach. Use Add media item to connect it."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
+msgctxt "media management"
+msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
+msgctxt "media management"
+msgid "Some files could not be processed. See the error messages."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
+msgctxt "media management"
+msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
+msgctxt "media management"
+msgid "This file type or size is not allowed for your account."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
+msgctxt "media management"
+msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
+msgctxt "media management"
+msgid "Upload complete. Your files have been saved."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:22
+msgctxt "media management"
+msgid "Upload failed"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
+msgctxt "media management"
+msgid "Upload failed. Please try again."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
+msgctxt "media management"
+msgid "Upload starts immediately. Each file becomes a new, published media item."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
+msgctxt "media management"
+msgid "Uploading"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
+msgctxt "media management"
+msgid "Uploading and processing your files… Please keep this page open."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
+msgctxt "media management"
+msgid "Uploading media to insert into your text… You can continue editing."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
+msgctxt "media management"
+msgid "Waiting"
+msgstr "대기 중"
+
+#: zotonic_mod_fileuploader/priv/templates/admin.tpl:13
+msgctxt "media management"
+msgid "You can find and edit your uploads in Media."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
+msgctxt "media management"
+msgid "bytes"
+msgstr "바이트"
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
+msgctxt "media management"
+msgid "{filename} has a file type that is not supported here. Choose a different file."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
+msgctxt "media management"
+msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
+msgctxt "media management"
+msgid "{filename} is too large. The maximum file size is {size}."
+msgstr ""
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
-msgid "Choose one file at a time for this upload. No files were uploaded."
-msgstr "이번 업로드에서는 한 번에 하나의 파일만 선택해 주세요. 업로드된 파일이 없습니다."
+msgctxt "media management"
+msgid "{saved} of {total} files saved."
+msgstr ""
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:248
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:284
 msgid "Could not upload"
 msgstr "업로드할 수 없습니다"
 
-#: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:8
-msgid "Drop files here or choose files."
-msgstr "파일을 여기에 드래그하거나 파일을 선택하세요."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
-msgid "Drop files inside the text where you want to insert them."
-msgstr "삽입하고자 하는 텍스트 내의 해당 위치에 파일을 드래그하여 놓으세요."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
-msgid "Folders cannot be uploaded. Select the files inside the folder instead."
-msgstr "폴더는 업로드할 수 없습니다. 대신 폴더 안에 있는 파일을 선택해 주세요."
-
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:190
 msgid "Please choose one file only."
 msgstr "파일은 하나만 선택해 주세요."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
-msgid "Processing…"
-msgstr "처리 중…"
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
-msgid "Ready to upload. Choose Upload file to save your selected file."
-msgstr "업로드할 준비가 되었습니다. ‘파일 업로드’를 선택하여 선택한 파일을 저장하세요."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
-msgid "Refresh media list"
-msgstr "미디어 목록 새로 고침"
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
-msgid "Remaining uploads were cancelled. Files already saved have been kept."
-msgstr "나머지 업로드는 취소되었습니다. 이미 저장된 파일은 그대로 유지되었습니다."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:23
-msgid "Retry failed files"
-msgstr "실패한 파일 다시 시도하기"
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
-msgid "Save this page before dropping media into the editor."
-msgstr "에디터에 미디어 파일을 드래그하기 전에 이 페이지를 저장하세요."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
-#: zotonic_mod_survey/priv/templates/_survey_end_edit.tpl:1
-msgid "Saved"
-msgstr "저장됨"
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:22
-msgid "Saved in Media, but could not attach. Use Add media item to connect it."
-msgstr "‘미디어’에 저장되었지만 첨부할 수 없습니다. ‘미디어 항목 추가’를 사용하여 연결하세요."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
-msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
-msgstr "'미디어'에 저장되었지만, 삽입 위치를 더 이상 찾을 수 없습니다. '미디어 삽입'을 사용하여 추가하십시오."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
-msgid "Some files could not be processed. See the error messages."
-msgstr "일부 파일을 처리할 수 없었습니다. 오류 메시지를 확인하십시오."
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:297
 msgid "The file upload is incomplete."
 msgstr "파일 업로드가 완료되지 않았습니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
-msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
-msgstr "이 파일은 귀하의 계정에서 허용되는 최대 업로드 용량을 초과합니다. 용량이 더 작은 파일을 선택해 주세요."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
-msgid "This file type or size is not allowed for your account."
-msgstr "귀하의 계정에서는 이 파일 형식이나 크기를 사용할 수 없습니다."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
-msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
-msgstr "업로드가 완료되었습니다. 텍스트에 미디어가 삽입되었습니다. 변경 사항을 저장하려면 페이지를 저장하세요."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
-msgid "Upload complete. Your files have been saved."
-msgstr "업로드가 완료되었습니다. 파일이 저장되었습니다."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
-msgid "Upload failed"
-msgstr "업로드에 실패했습니다."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
-msgid "Upload failed. Please try again."
-msgstr "업로드에 실패했습니다. 다시 시도해 주세요."
-
-#: zotonic_mod_fileuploader/priv/templates/admin.tpl:11
-msgid "Upload starts immediately. Each file becomes a new, published media item."
-msgstr "업로드가 즉시 시작됩니다. 각 파일은 새로 게시된 미디어 항목이 됩니다."
-
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
 msgid "Uploaded, but could not connect"
 msgstr "업로드되었으나 연결 관계를 만들 수 없습니다"
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
-msgid "Uploading"
-msgstr "업로드 중"
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
-msgid "Uploading and processing your files… Please keep this page open."
-msgstr "파일 업로드 및 처리… 이 페이지를 계속 열어 두시기 바랍니다."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
-msgid "Uploading media to insert into your text… You can continue editing."
-msgstr "텍스트에 삽입할 미디어를 업로드하는 중… 편집을 계속할 수 있습니다."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
-#: zotonic_mod_mailinglist/priv/templates/_mailing_recipient_status.tpl:1
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_summary.tpl:3
-#: zotonic_site_status/priv/templates/_sites.tpl:14
-msgid "Waiting"
-msgstr "대기 중"
-
-#: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
-msgid "You can find and edit your uploads in Media."
-msgstr "‘미디어’에서 업로드한 파일을 확인하고 편집할 수 있습니다."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
-msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr "{filename}의 파일 형식은 여기에서 지원되지 않습니다. 다른 파일을 선택해 주세요."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
-msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
-msgstr "{filename} 파일이 비어 있습니다. 내용이 있는 파일을 선택하세요. 폴더는 업로드할 수 없습니다."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
-msgid "{filename} is too large. The maximum file size is {size}."
-msgstr "{filename} 크기가 너무 큽니다. 최대 파일 크기는 {size} 입니다."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
-msgid "{saved} of {total} files saved."
-msgstr "총 {total}개 파일 중 {saved}개를 저장했습니다."
 
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:93
 msgid "Brightness"
@@ -15228,6 +15333,11 @@ msgstr "수신자 목록 파일을 업로드하십시오. 한 줄에 이메일 �
 msgid "Upload a list of recipients."
 msgstr "수신자 목록을 업로드하십시오."
 
+#: zotonic_mod_mailinglist/priv/templates/_dialog_mailinglist_recipients_upload.tpl:31
+#: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:36
+msgid "Upload file"
+msgstr "파일 업로드"
+
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_review.tpl:32
 msgid "Use each recipient’s preferred language."
 msgstr "수신자가 선호하는 언어를 사용하십시오."
@@ -15283,6 +15393,12 @@ msgstr "로그인하지 않은 방문자도 이 목록을 볼 수 있습니다. 
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:13
 msgid "Wait for sending to start"
 msgstr "전송이 시작될 때까지 기다리십시오"
+
+#: zotonic_mod_mailinglist/priv/templates/_mailing_recipient_status.tpl:1
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_summary.tpl:3
+#: zotonic_site_status/priv/templates/_sites.tpl:14
+msgid "Waiting"
+msgstr "대기 중"
 
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_status.tpl:2
 msgid "Waiting for publication"
@@ -18245,6 +18361,10 @@ msgstr "저장 &amp; 이메일 보내기"
 msgid "Save your answers without submitting them yet so you can continue later."
 msgstr "나중에 계속 작성할 수 있도록 답변을 제출하지 않고 저장합니다."
 
+#: zotonic_mod_survey/priv/templates/_survey_end_edit.tpl:1
+msgid "Saved"
+msgstr "저장됨"
+
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person.tpl:78
 msgid "Search for a person"
 msgstr "사람 검색"
@@ -20067,6 +20187,10 @@ msgstr "Git 체크아웃..."
 #: zotonic_mod_zotonic_site_management/priv/templates/_addsite_success.tpl:11
 msgid "Go to the admin interface at"
 msgstr "관리자 인터페이스 주소:"
+
+#: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:158
+msgid "Host"
+msgstr "호스트"
 
 #: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:39
 msgid "Host name"
