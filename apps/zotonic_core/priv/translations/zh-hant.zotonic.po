@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-30 10:38\n"
+"PO-Revision-Date: 2026-11-30 10:59\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Traditional\n"
 "MIME-Version: 1.0\n"
@@ -1119,33 +1119,33 @@ msgstr "如果不再連接，則刪除"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:24
 msgctxt "media management"
 msgid "Drag a file anywhere into this panel to replace the current media file."
-msgstr ""
+msgstr "將檔案拖曳至此面板的任何位置，即可替換目前的媒體檔案。"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:12
 msgctxt "media management"
 msgid "Drag a file anywhere into this tab or choose a file below. Then use the Upload file button to upload it."
-msgstr ""
+msgstr "將檔案拖曳至此分頁的任意位置，或從下方選擇檔案。接著點擊「上傳檔案」按鈕進行上傳。"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:20
 msgctxt "media management"
 msgid "Drag files anywhere into this panel to upload and attach them to this page."
-msgstr ""
+msgstr "將檔案拖曳至此面板的任何位置，即可上傳並將其附加至此頁面。"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:115
 msgctxt "media management"
 msgid "Drag files anywhere onto this page to upload them as new media items."
-msgstr ""
+msgstr "將檔案拖曳至本頁面的任何位置，即可將其上傳為新的媒體項目。"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:119
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:11
 msgctxt "media management"
 msgid "Drop files to add them to Media"
-msgstr ""
+msgstr "將檔案拖放至此處以新增至「媒體」"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:7
 msgctxt "media management"
 msgid "File / media content"
-msgstr ""
+msgstr "檔案／媒體內容"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:36
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:37
@@ -1157,7 +1157,7 @@ msgstr "媒體檔案"
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:44
 msgctxt "media management"
 msgid "Media title (optional)"
-msgstr ""
+msgstr "媒體標題（可選）"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:70
 msgctxt "media management"
@@ -1168,12 +1168,12 @@ msgstr "已發佈"
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:6
 msgctxt "media management"
 msgid "Replace the current media file?"
-msgstr ""
+msgstr "要替換目前的媒體檔案嗎？"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:6
 msgctxt "media management"
 msgid "Upload a file from your computer."
-msgstr ""
+msgstr "從你的電腦上傳檔案。"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:81
 msgctxt "media management"
@@ -1183,17 +1183,17 @@ msgstr "上傳檔案"
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:120
 msgctxt "media management"
 msgid "Upload starts immediately. Each file becomes a new media item."
-msgstr ""
+msgstr "上傳將立即開始。每個檔案都會成為一個新的媒體項目。"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:8
 msgctxt "media management"
 msgid "You can add a title to make the file easier to find and share."
-msgstr ""
+msgstr "你可以為檔案加上標題，以便日後更容易找到和分享該檔案。"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:30
 msgctxt "media management"
 msgid "add media item"
-msgstr ""
+msgstr "新增媒體項目"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
 msgctxt "resource usage"
@@ -1208,22 +1208,22 @@ msgstr "可用的"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:114
 msgctxt "resource usage"
 msgid "Bars show disk space in use. Refreshed every 30 minutes."
-msgstr ""
+msgstr "條形圖顯示已使用的磁碟空間。每 30 分鐘更新一次。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:62
 msgctxt "resource usage"
 msgid "Buffered"
-msgstr ""
+msgstr "緩衝"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:63
 msgctxt "resource usage"
 msgid "Cached"
-msgstr ""
+msgstr "快取"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:53
 msgctxt "resource usage"
 msgid "Detailed memory figures"
-msgstr ""
+msgstr "詳細的記憶體數據"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:48
 msgctxt "resource usage"
@@ -1233,32 +1233,32 @@ msgstr "已停用"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:111
 msgctxt "resource usage"
 msgid "Disk information unavailable."
-msgstr ""
+msgstr "無法取得磁碟資訊。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:96
 msgctxt "resource usage"
 msgid "Disks"
-msgstr ""
+msgstr "磁碟"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
 msgctxt "resource usage"
 msgid "Erlang memory"
-msgstr ""
+msgstr "Erlang 記憶體"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:10
 msgctxt "resource usage"
 msgid "Erlang memory in use"
-msgstr ""
+msgstr "Erlang 正在使用的記憶體"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:61
 msgctxt "resource usage"
 msgid "Free"
-msgstr ""
+msgstr "空閒"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:7
 msgctxt "resource usage"
 msgid "High usage"
-msgstr ""
+msgstr "使用率很高"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:17
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:96
@@ -1269,48 +1269,48 @@ msgstr "主機"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:105
 msgctxt "resource usage"
 msgid "Less than 5% free disk space"
-msgstr ""
+msgstr "可用磁碟空間少於 5%"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:69
 msgctxt "resource usage"
 msgid "Memory"
-msgstr ""
+msgstr "記憶體"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:37
 msgctxt "resource usage"
 msgid "Memory information unavailable."
-msgstr ""
+msgstr "無法取得記憶體資訊。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:17
 msgctxt "resource usage"
 msgid "OS memory"
-msgstr ""
+msgstr "作業系統記憶體"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgctxt "resource usage"
 msgid "OS memory in use"
-msgstr ""
+msgstr "作業系統已使用記憶體"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:26
 msgctxt "resource usage"
 msgid "OS memory unavailable"
-msgstr ""
+msgstr "無法用於配置的作業系統記憶體"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:79
 msgctxt "resource usage"
 msgid "Swap"
-msgstr ""
+msgstr "交換空間"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgctxt "resource usage"
 msgid "Swap in use"
-msgstr ""
+msgstr "正在使用的交換區"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:27
 msgctxt "resource usage"
 msgid "The bar shows memory not available for allocation. Available memory includes reclaimable memory reported by the operating system."
-msgstr ""
+msgstr "長條圖顯示無法用於配置的記憶體。可用記憶體包含作業系統回報的可回收記憶體。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:59
 msgctxt "resource usage"
@@ -1320,57 +1320,57 @@ msgstr "總計"
 #: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:10
 msgctxt "resource usage"
 msgid "Usage information unavailable."
-msgstr ""
+msgstr "無法取得使用資訊。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:60
 msgctxt "resource usage"
 msgid "Used"
-msgstr ""
+msgstr "已使用"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:8
 msgctxt "resource usage"
 msgid "allocated"
-msgstr ""
+msgstr "已分配"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:23
 msgctxt "resource usage"
 msgid "available"
-msgstr ""
+msgstr "可用"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:103
 msgctxt "resource usage"
 msgid "capacity"
-msgstr ""
+msgstr "容量"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:46
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:103
 msgctxt "resource usage"
 msgid "free"
-msgstr ""
+msgstr "可用"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:34
 msgctxt "resource usage"
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr ""
+msgstr "可用。已使用的記憶體可能包含快取；僅憑使用量高，並不能表示存在記憶體壓力。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:24
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:31
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:42
 msgctxt "resource usage"
 msgid "total"
-msgstr ""
+msgstr "總計"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:11
 msgctxt "resource usage"
 msgid "unused allocation, available for reuse by Erlang. This is not free host memory."
-msgstr ""
+msgstr "未使用的記憶體區塊，可供 Erlang 重新使用。這並非可自由使用的主機記憶體。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:7
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:30
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:42
 msgctxt "resource usage"
 msgid "used"
-msgstr ""
+msgstr "已使用"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -12167,62 +12167,62 @@ msgstr "Zotonic 可以將上傳的檔案和調整大小後的檔案儲存在雲�
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
 msgctxt "media management"
 msgid "Cancel remaining uploads"
-msgstr ""
+msgstr "取消剩餘的上傳任務"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
 msgid "Cancelled"
-msgstr ""
+msgstr "已取消"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
 msgctxt "media management"
 msgid "Choose one file at a time for this upload. No files were uploaded."
-msgstr ""
+msgstr "本次上傳請一次僅選擇一個檔案。尚未上傳任何檔案。"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
 msgid "Drop files here or choose files."
-msgstr ""
+msgstr "請將檔案拖放至此處，或選擇檔案。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
 msgctxt "media management"
 msgid "Drop files inside the text where you want to insert them."
-msgstr ""
+msgstr "請將檔案拖曳至文字中你想要插入的位置。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgctxt "media management"
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
-msgstr ""
+msgstr "無法上傳資料夾。請改為選取資料夾內的檔案。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
 msgctxt "media management"
 msgid "Processing…"
-msgstr ""
+msgstr "處理中…"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
 msgctxt "media management"
 msgid "Ready to upload. Choose Upload file to save your selected file."
-msgstr ""
+msgstr "已準備好上傳。請選擇「上傳檔案」以儲存你選取的檔案。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgctxt "media management"
 msgid "Refresh media list"
-msgstr ""
+msgstr "重新整理媒體清單"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgctxt "media management"
 msgid "Remaining uploads were cancelled. Files already saved have been kept."
-msgstr ""
+msgstr "其餘的上傳作業已取消。已儲存的檔案則已保留。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
 msgctxt "media management"
 msgid "Retry failed files"
-msgstr ""
+msgstr "重新嘗試處理失敗的檔案"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
 msgctxt "media management"
 msgid "Save this page before dropping media into the editor."
-msgstr ""
+msgstr "在將媒體檔案拖放至編輯器之前，請先儲存此頁面。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
 msgctxt "media management"
@@ -12232,67 +12232,67 @@ msgstr "已儲存"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:23
 msgctxt "media management"
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
-msgstr ""
+msgstr "已儲存至「媒體」中，但無法附加。請使用「新增媒體項目」來連結它。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
 msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
-msgstr ""
+msgstr "已儲存至「媒體」中，但插入位置已不存在。請使用「插入媒體」來新增該媒體。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
 msgctxt "media management"
 msgid "Some files could not be processed. See the error messages."
-msgstr ""
+msgstr "部分檔案無法處理。請參閱錯誤訊息。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
 msgctxt "media management"
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
-msgstr ""
+msgstr "此檔案超過你帳戶的最大上傳大小限制。請選擇較小的檔案。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
 msgctxt "media management"
 msgid "This file type or size is not allowed for your account."
-msgstr ""
+msgstr "你的帳戶不允許上傳此類型的檔案或此大小的檔案。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
 msgctxt "media management"
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
-msgstr ""
+msgstr "上傳完成。媒體已插入你的文字中。請儲存頁面以保留你的變更。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
 msgctxt "media management"
 msgid "Upload complete. Your files have been saved."
-msgstr ""
+msgstr "上傳完成。你的檔案已儲存。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:22
 msgctxt "media management"
 msgid "Upload failed"
-msgstr ""
+msgstr "上傳失敗"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
 msgctxt "media management"
 msgid "Upload failed. Please try again."
-msgstr ""
+msgstr "上傳失敗。請重試。"
 
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
 msgctxt "media management"
 msgid "Upload starts immediately. Each file becomes a new, published media item."
-msgstr ""
+msgstr "上傳將立即開始。每個檔案都會成為一個新的、已發佈的媒體項目。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgctxt "media management"
 msgid "Uploading"
-msgstr ""
+msgstr "上傳中"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
 msgid "Uploading and processing your files… Please keep this page open."
-msgstr ""
+msgstr "上傳及處理你的檔案… 請保持此頁面開啟。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgctxt "media management"
 msgid "Uploading media to insert into your text… You can continue editing."
-msgstr ""
+msgstr "上傳媒體以插入至你的文字中… 你可以繼續編輯。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
 msgctxt "media management"
@@ -12302,7 +12302,7 @@ msgstr "等待"
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:13
 msgctxt "media management"
 msgid "You can find and edit your uploads in Media."
-msgstr ""
+msgstr "你可以在「媒體」中找到並編輯你上傳的檔案。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
 msgctxt "media management"
@@ -12312,22 +12312,22 @@ msgstr "位元組"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr ""
+msgstr "{filename} 的檔案類型在此處不受支援。請選擇其他檔案。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgctxt "media management"
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
-msgstr ""
+msgstr "{filename} 此檔案為空。請選擇一個含有內容的檔案。無法上傳資料夾。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
 msgctxt "media management"
 msgid "{filename} is too large. The maximum file size is {size}."
-msgstr ""
+msgstr "{filename} 檔案過大。最大檔案大小為 {size}。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
 msgctxt "media management"
 msgid "{saved} of {total} files saved."
-msgstr ""
+msgstr "已儲存 {saved} 個檔案，共 {total} 個。"
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:248
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:284
