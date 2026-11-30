@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-30 10:38\n"
+"PO-Revision-Date: 2026-11-30 11:00\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "MIME-Version: 1.0\n"
@@ -1119,33 +1119,33 @@ msgstr "Xóa khi không còn kết nối"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:24
 msgctxt "media management"
 msgid "Drag a file anywhere into this panel to replace the current media file."
-msgstr ""
+msgstr "Kéo một tệp vào bất kỳ vị trí nào trong bảng điều khiển này để thay thế tệp phương tiện hiện tại."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:12
 msgctxt "media management"
 msgid "Drag a file anywhere into this tab or choose a file below. Then use the Upload file button to upload it."
-msgstr ""
+msgstr "Kéo một tệp vào bất kỳ vị trí nào trong tab này hoặc chọn một tệp ở bên dưới. Sau đó, nhấp vào nút “Tải lên tệp” để tải tệp lên."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:20
 msgctxt "media management"
 msgid "Drag files anywhere into this panel to upload and attach them to this page."
-msgstr ""
+msgstr "Kéo các tệp vào bất kỳ vị trí nào trong bảng điều khiển này để tải lên và đính kèm chúng vào trang này."
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:115
 msgctxt "media management"
 msgid "Drag files anywhere onto this page to upload them as new media items."
-msgstr ""
+msgstr "Kéo các tệp từ bất kỳ đâu vào trang này để tải chúng lên dưới dạng các mục phương tiện mới."
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:119
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:11
 msgctxt "media management"
 msgid "Drop files to add them to Media"
-msgstr ""
+msgstr "Kéo và thả các tệp để thêm chúng vào Thư viện phương tiện"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_media.tpl:7
 msgctxt "media management"
 msgid "File / media content"
-msgstr ""
+msgstr "Tệp / nội dung đa phương tiện"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:36
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:37
@@ -1157,7 +1157,7 @@ msgstr "Tệp đa phương tiện"
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:44
 msgctxt "media management"
 msgid "Media title (optional)"
-msgstr ""
+msgstr "Tên phương tiện truyền thông (không bắt buộc)"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:70
 msgctxt "media management"
@@ -1168,12 +1168,12 @@ msgstr "Đã công bố"
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:6
 msgctxt "media management"
 msgid "Replace the current media file?"
-msgstr ""
+msgstr "Có muốn thay thế tệp phương tiện hiện tại không?"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:6
 msgctxt "media management"
 msgid "Upload a file from your computer."
-msgstr ""
+msgstr "Tải tệp lên từ máy tính của bạn."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:81
 msgctxt "media management"
@@ -1183,17 +1183,17 @@ msgstr "Tải tệp lên"
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:120
 msgctxt "media management"
 msgid "Upload starts immediately. Each file becomes a new media item."
-msgstr ""
+msgstr "Quá trình tải lên sẽ bắt đầu ngay lập tức. Mỗi tệp sẽ trở thành một mục phương tiện mới."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:8
 msgctxt "media management"
 msgid "You can add a title to make the file easier to find and share."
-msgstr ""
+msgstr "Bạn có thể thêm tiêu đề để dễ dàng tìm kiếm và chia sẻ tệp hơn."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:30
 msgctxt "media management"
 msgid "add media item"
-msgstr ""
+msgstr "thêm mục đa phương tiện"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
 msgctxt "resource usage"
@@ -1208,22 +1208,22 @@ msgstr "Khả dụng"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:114
 msgctxt "resource usage"
 msgid "Bars show disk space in use. Refreshed every 30 minutes."
-msgstr ""
+msgstr "Các thanh biểu thị dung lượng đĩa đang được sử dụng. Cập nhật mỗi 30 phút."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:62
 msgctxt "resource usage"
 msgid "Buffered"
-msgstr ""
+msgstr "Trong bộ đệm"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:63
 msgctxt "resource usage"
 msgid "Cached"
-msgstr ""
+msgstr "Trong bộ nhớ đệm"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:53
 msgctxt "resource usage"
 msgid "Detailed memory figures"
-msgstr ""
+msgstr "Các số liệu chi tiết về bộ nhớ"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:48
 msgctxt "resource usage"
@@ -1233,32 +1233,32 @@ msgstr "Đã tắt"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:111
 msgctxt "resource usage"
 msgid "Disk information unavailable."
-msgstr ""
+msgstr "Không có thông tin về đĩa."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:96
 msgctxt "resource usage"
 msgid "Disks"
-msgstr ""
+msgstr "Ổ đĩa"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
 msgctxt "resource usage"
 msgid "Erlang memory"
-msgstr ""
+msgstr "Bộ nhớ Erlang"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:10
 msgctxt "resource usage"
 msgid "Erlang memory in use"
-msgstr ""
+msgstr "Bộ nhớ Erlang đang được sử dụng"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:61
 msgctxt "resource usage"
 msgid "Free"
-msgstr ""
+msgstr "Còn trống"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:7
 msgctxt "resource usage"
 msgid "High usage"
-msgstr ""
+msgstr "Mức sử dụng cao"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:17
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:96
@@ -1269,48 +1269,48 @@ msgstr "Máy chủ"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:105
 msgctxt "resource usage"
 msgid "Less than 5% free disk space"
-msgstr ""
+msgstr "Dung lượng đĩa trống dưới 5%"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:69
 msgctxt "resource usage"
 msgid "Memory"
-msgstr ""
+msgstr "Bộ nhớ"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:37
 msgctxt "resource usage"
 msgid "Memory information unavailable."
-msgstr ""
+msgstr "Không có thông tin về bộ nhớ."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:17
 msgctxt "resource usage"
 msgid "OS memory"
-msgstr ""
+msgstr "Bộ nhớ hệ điều hành"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:33
 msgctxt "resource usage"
 msgid "OS memory in use"
-msgstr ""
+msgstr "Bộ nhớ hệ điều hành đang được sử dụng"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:26
 msgctxt "resource usage"
 msgid "OS memory unavailable"
-msgstr ""
+msgstr "Không có bộ nhớ hệ điều hành khả dụng"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:41
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:79
 msgctxt "resource usage"
 msgid "Swap"
-msgstr ""
+msgstr "Bộ nhớ hoán đổi"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:45
 msgctxt "resource usage"
 msgid "Swap in use"
-msgstr ""
+msgstr "Hoán đổi đang được sử dụng"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:27
 msgctxt "resource usage"
 msgid "The bar shows memory not available for allocation. Available memory includes reclaimable memory reported by the operating system."
-msgstr ""
+msgstr "Thanh này cho thấy bộ nhớ không khả dụng để phân bổ. Bộ nhớ khả dụng bao gồm cả bộ nhớ có thể thu hồi được mà hệ điều hành báo cáo."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:59
 msgctxt "resource usage"
@@ -1320,57 +1320,57 @@ msgstr "Tổng"
 #: zotonic_mod_admin/priv/templates/_admin_status_capacity.tpl:10
 msgctxt "resource usage"
 msgid "Usage information unavailable."
-msgstr ""
+msgstr "Không có thông tin về cách sử dụng."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:60
 msgctxt "resource usage"
 msgid "Used"
-msgstr ""
+msgstr "Đã sử dụng"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:8
 msgctxt "resource usage"
 msgid "allocated"
-msgstr ""
+msgstr "được phân bổ"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:23
 msgctxt "resource usage"
 msgid "available"
-msgstr ""
+msgstr "có sẵn"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:103
 msgctxt "resource usage"
 msgid "capacity"
-msgstr ""
+msgstr "dung lượng"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:46
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:103
 msgctxt "resource usage"
 msgid "free"
-msgstr ""
+msgstr "trống"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:34
 msgctxt "resource usage"
 msgid "free. Used memory can include caches; high usage alone does not indicate memory pressure."
-msgstr ""
+msgstr "trống. Bộ nhớ đang sử dụng có thể bao gồm bộ nhớ đệm; mức sử dụng cao không tự nó cho thấy áp lực bộ nhớ."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:24
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:31
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:42
 msgctxt "resource usage"
 msgid "total"
-msgstr ""
+msgstr "tổng cộng"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:11
 msgctxt "resource usage"
 msgid "unused allocation, available for reuse by Erlang. This is not free host memory."
-msgstr ""
+msgstr "khu vực bộ nhớ chưa được sử dụng, có thể được Erlang tái sử dụng. Đây không phải là bộ nhớ máy chủ trống."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:7
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:30
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:42
 msgctxt "resource usage"
 msgid "used"
-msgstr ""
+msgstr "đang sử dụng"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -12161,62 +12161,62 @@ msgstr "Zotonic có thể lưu các tệp đã tải lên và tệp đã đổi 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
 msgctxt "media management"
 msgid "Cancel remaining uploads"
-msgstr ""
+msgstr "Hủy các tác vụ tải lên còn lại"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
 msgid "Cancelled"
-msgstr ""
+msgstr "Đã hủy"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
 msgctxt "media management"
 msgid "Choose one file at a time for this upload. No files were uploaded."
-msgstr ""
+msgstr "Vui lòng chọn từng tệp một để tải lên. Chưa có tệp nào được tải lên."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
 msgid "Drop files here or choose files."
-msgstr ""
+msgstr "Kéo thả tệp vào đây hoặc chọn tệp."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
 msgctxt "media management"
 msgid "Drop files inside the text where you want to insert them."
-msgstr ""
+msgstr "Kéo và thả các tệp vào vị trí trong văn bản mà bạn muốn chèn chúng."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgctxt "media management"
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
-msgstr ""
+msgstr "Không thể tải lên các thư mục. Thay vào đó, hãy chọn các tệp bên trong thư mục."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
 msgctxt "media management"
 msgid "Processing…"
-msgstr ""
+msgstr "Đang xử lý…"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
 msgctxt "media management"
 msgid "Ready to upload. Choose Upload file to save your selected file."
-msgstr ""
+msgstr "Đã sẵn sàng để tải lên. Chọn “Tải lên tệp” để lưu tệp bạn đã chọn."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgctxt "media management"
 msgid "Refresh media list"
-msgstr ""
+msgstr "Làm mới danh sách phương tiện"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgctxt "media management"
 msgid "Remaining uploads were cancelled. Files already saved have been kept."
-msgstr ""
+msgstr "Các lần tải lên còn lại đã bị hủy. Các tệp đã được lưu trước đó vẫn được giữ nguyên."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
 msgctxt "media management"
 msgid "Retry failed files"
-msgstr ""
+msgstr "Thử lại các tệp không thành công"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
 msgctxt "media management"
 msgid "Save this page before dropping media into the editor."
-msgstr ""
+msgstr "Hãy lưu trang này trước khi chèn phương tiện vào trình soạn thảo."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
 msgctxt "media management"
@@ -12226,67 +12226,67 @@ msgstr "Đã lưu"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:23
 msgctxt "media management"
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
-msgstr ""
+msgstr "Đã lưu trong mục “Tệp đa phương tiện”, nhưng không thể đính kèm. Hãy sử dụng tùy chọn “Thêm tệp đa phương tiện” để đính kèm tệp này."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
 msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
-msgstr ""
+msgstr "Đã lưu trong mục “Phương tiện”, nhưng vị trí chèn không còn khả dụng. Hãy sử dụng tính năng “Chèn phương tiện” để thêm nội dung này."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
 msgctxt "media management"
 msgid "Some files could not be processed. See the error messages."
-msgstr ""
+msgstr "Một số tệp không thể được xử lý. Vui lòng xem các thông báo lỗi."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
 msgctxt "media management"
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
-msgstr ""
+msgstr "Tệp này vượt quá giới hạn kích thước tải lên tối đa cho tài khoản của bạn. Vui lòng chọn một tệp có kích thước nhỏ hơn."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
 msgctxt "media management"
 msgid "This file type or size is not allowed for your account."
-msgstr ""
+msgstr "Loại tệp hoặc kích thước này không được phép đối với tài khoản của bạn."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
 msgctxt "media management"
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
-msgstr ""
+msgstr "Quá trình tải lên đã hoàn tất. Tệp đa phương tiện đã được chèn vào văn bản của bạn. Hãy lưu trang để giữ lại các thay đổi của bạn."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
 msgctxt "media management"
 msgid "Upload complete. Your files have been saved."
-msgstr ""
+msgstr "Quá trình tải lên đã hoàn tất. Các tệp của bạn đã được lưu."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:22
 msgctxt "media management"
 msgid "Upload failed"
-msgstr ""
+msgstr "Không tải lên được"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
 msgctxt "media management"
 msgid "Upload failed. Please try again."
-msgstr ""
+msgstr "Không tải lên được. Vui lòng thử lại."
 
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
 msgctxt "media management"
 msgid "Upload starts immediately. Each file becomes a new, published media item."
-msgstr ""
+msgstr "Quá trình tải lên sẽ bắt đầu ngay lập tức. Mỗi tệp sẽ trở thành một mục phương tiện mới đã được xuất bản."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgctxt "media management"
 msgid "Uploading"
-msgstr ""
+msgstr "Đang tải lên"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
 msgid "Uploading and processing your files… Please keep this page open."
-msgstr ""
+msgstr "Tải lên và xử lý tệp của bạn… Vui lòng giữ trang này mở."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgctxt "media management"
 msgid "Uploading media to insert into your text… You can continue editing."
-msgstr ""
+msgstr "Tải lên tệp đa phương tiện để chèn vào văn bản của bạn… Bạn có thể tiếp tục chỉnh sửa."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
 msgctxt "media management"
@@ -12296,7 +12296,7 @@ msgstr "Đang chờ"
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:13
 msgctxt "media management"
 msgid "You can find and edit your uploads in Media."
-msgstr ""
+msgstr "Bạn có thể tìm và chỉnh sửa các tệp đã tải lên của mình trong phần “Tệp đa phương tiện”."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
 msgctxt "media management"
@@ -12306,22 +12306,22 @@ msgstr "byte"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
 msgid "{filename} has a file type that is not supported here. Choose a different file."
-msgstr ""
+msgstr "Loại tệp của {filename} không được hỗ trợ tại đây. Vui lòng chọn tệp khác."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgctxt "media management"
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
-msgstr ""
+msgstr "{filename} trống. Vui lòng chọn tệp có nội dung. Không thể tải lên thư mục."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
 msgctxt "media management"
 msgid "{filename} is too large. The maximum file size is {size}."
-msgstr ""
+msgstr "{filename} quá lớn. Kích thước tệp tối đa là {size}."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
 msgctxt "media management"
 msgid "{saved} of {total} files saved."
-msgstr ""
+msgstr "Đã lưu {saved} trong tổng số {total} tệp."
 
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:248
 #: zotonic_mod_fileuploader/src/mod_fileuploader.erl:284
