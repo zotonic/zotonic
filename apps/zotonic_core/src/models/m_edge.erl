@@ -39,6 +39,8 @@ The following m_edge model properties are available in templates:
 | --------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | o         | Returns a function that accepts a page  id and a predicate. The end result is a list of tuples {PageId, EdgeId} which are objects of the page. Example usage: `m.edge.o[id].author` | `[{204,13},{510,14}, {508,15}]`                                                  |
 | s         | Identical to the \"o\" property, except that this function returns the subject edges. |                                                                                  |
+| s_count | Counts incoming edges for a resource and predicate using SQL. Example: `m.edge.s_count[id].haspart`. Uses the same visibility and caching rules as `o_count`, with the object as its cache dependency. | `3` |
+| o_count | Counts outgoing edges for a resource and predicate using SQL, without loading the objects. Example: `m.edge.o_count[id].haspart`. Like `o`, requires a visible subject and includes all its edges. Cached until the subject's connections change. | `12` |
 | o_props | Similar to `m.edge.o[id].author` above, but returns a property list for the edges instead of the 2-tuple. | `> [ > {id, 86062}, > {subject_id, 10635}, > {predicate_id, 304}, > {object_id, 57577}, > {seq, 1}, > {creator_id, 1}, > {created, { > {2015,11,17}, > {11,23,32} > }} > ] > ]` |
 | s_props | Similar to `m.edge.s[id].author` above, but returns a property list for the edges instead of the 2-tuple. |                                                                                  |
 | edges | Returns a function that accepts a page id. The end result is a list of edges per predicate where the predicate is an atom and the edges are property lists. Example usage: `m.edge[10635]` | `See example below.` |
@@ -308,6 +310,26 @@ m_get([ <<"edges">>, Id | Rest ], _Msg, Context) ->
     case z_acl:rsc_visible(Id, Context) of
         true -> {ok, {get_edges(Id, Context), Rest}};
         false -> {error, eacces}
+    end;
+m_get([ Method, Ref, Pred | Rest ], _Msg, Context)
+        when Method =:= <<"o_count">>; Method =:= <<"s_count">> ->
+    case z_acl:rsc_visible(Ref, Context) of
+        false -> {error, eacces};
+        true ->
+            Count = case {m_rsc:rid(Ref, Context), m_predicate:name_to_id(Pred, Context)} of
+                {undefined, _} -> 0;
+                {_, {error, _}} -> 0;
+                {Id, {ok, PredId}} ->
+                    Column = case Method of
+                        <<"o_count">> -> "subject_id";
+                        <<"s_count">> -> "object_id"
+                    end,
+                    z_depcache:memo(fun() ->
+                        z_db:q1(["select count(*) from edge where ", Column,
+                            " = $1 and predicate_id = $2"], [Id, PredId], Context)
+                    end, {edge_count, Method, Id, PredId}, ?DAY, [Id], Context)
+            end,
+            {ok, {Count, Rest}}
     end;
 m_get([ <<"id">>, SubjectId, Pred, ObjectId | Rest ], _Msg, Context) ->
     case z_acl:rsc_visible(SubjectId, Context) of

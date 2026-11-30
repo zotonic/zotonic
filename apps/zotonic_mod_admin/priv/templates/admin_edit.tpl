@@ -21,6 +21,8 @@
         {% include "_admin_edit_header.tpl" %}
     </div>
 
+    {% live template="_admin_edit_parent_collections.tpl" topic={subject id=id predicate="haspart"} id=id %}
+
     {% include "_admin_authoritative_info.tpl" %}
 
     {% block admin_edit_form_pre %}{% endblock %}

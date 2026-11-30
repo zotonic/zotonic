@@ -49,6 +49,14 @@
                             <input type="checkbox" id="{{ #published }}" name="is_published" value="1" {% if id.is_published %}checked="checked"{% endif %}>
                             {_ Published _}
                         </label>
+                        {% if m.admin.rsc_dialog_hide_dependent %}
+                            <input type="hidden" name="is_dependent" value="{% if id.is_dependent %}1{% else %}0{% endif %}">
+                        {% else %}
+                            <label class="checkbox" title="{_ Delete if no other page is connected to this page. _}">
+                                <input type="checkbox" id="{{ #dependent }}" name="is_dependent" value="1" {% if id.is_dependent %}checked="checked"{% endif %} {% if id == 1 or id.is_protected %}disabled="disabled"{% endif %}>
+                                {_ Dependent _}
+                            </label>
+                        {% endif %}
                     </div>
                 </div>
             {% endblock %}

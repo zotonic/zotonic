@@ -5,7 +5,8 @@
 {% block bodyattr %}
     {% inherit %}
     {% if m.modules.active.mod_fileuploader %}
-        data-fileuploader="{{ %{ refresh: true, is_published: m.admin.rsc_dialog_is_published }|escape }}"
+        data-fileuploader-folders
+        data-fileuploader="{{ %{ refresh: true, content_group_id: m.rsc[q.qcontent_group].id, is_published: m.admin.rsc_dialog_is_published }|escape }}"
     {% endif %}
 {% endblock %}
 
@@ -112,12 +113,12 @@
 
             {% with_msgctxt "media management" %}
             {% if m.modules.active.mod_fileuploader %}
-                <p class="help-block fileuploader-drag-help">{_ Drag files anywhere onto this page to upload them as new media items. _}</p>
+                <p class="help-block fileuploader-drag-help">{_ Drag files or folders onto this page to add them to Media. _}</p>
                 <p class="fileuploader-status" role="status" aria-live="polite"></p>
                 <div class="fileuploader-page-overlay">
                     <span class="fileuploader-page-icon" aria-hidden="true">⇪</span>
                     <h2>{_ Drop files to add them to Media _}</h2>
-                    <p>{_ Upload starts immediately. Each file becomes a new media item. _}</p>
+                    <p>{_ Files upload immediately. Folders are reviewed before importing. _}</p>
                 </div>
             {% endif %}
             {% endwith_msgctxt %}

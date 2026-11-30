@@ -5,6 +5,8 @@
     <span class="label label-warning pull-right hidden-xs" title="{_ This is system content. _}">
         {{ id.name|default:_"system content" }}
     </span>
+{% elseif id.fileuploader_relative_path %}
+    <span class="label label-default pull-right hidden-xs">{{ id.fileuploader_relative_path }}</span>
 {% elseif id.name %}
     <span class="label label-default pull-right hidden-xs">
         {{ id.name }}

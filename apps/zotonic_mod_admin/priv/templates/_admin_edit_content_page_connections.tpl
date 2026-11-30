@@ -45,26 +45,11 @@
 
 {% with predicate_ids|default:id.predicates_edit as pred_shown %}
     {% for name, p in m.predicate %}
-        {% if p.id|member:pred_shown and not p.id.is_connections_hide %}
+        {% if p.id|member:pred_shown and not p.id.is_connections_hide and not (id.is_a.collection and name == "haspart") %}
            {% ifnotequal name "depiction" %}
                <h4>{{ p.title }}</h4>
 
-                {% live template="_admin_edit_content_page_connections_list.tpl"
-                    topic={object id=id predicate=name}
-                    id=id
-                    predicate=name|as_atom
-                    button_label=button_label
-                    button_class=button_class
-                    dialog_title_add=dialog_title_add
-                    callback=callback
-                    action=action
-                    nocatselect=nocatselect
-                    content_group=content_group
-                    unlink_action=unlink_action
-                    undo_message_id="unlink-undo-message"
-                    list_id=list_id
-                    tabs_enabled=tabs_enabled
-                %}
+                {% include "_admin_edit_connection_list.tpl" predicate=name|as_atom %}
 
                 <hr>
             {% endifnotequal %}

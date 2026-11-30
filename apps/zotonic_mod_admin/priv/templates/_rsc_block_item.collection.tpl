@@ -6,8 +6,7 @@
 
 <div id="{{ #undo_message }}"></div>
 
-{% live template="_admin_edit_content_page_connections_list.tpl"
-    topic={object id=id predicate=`haspart`}
+{% include "_admin_edit_connection_list.tpl"
     id=id
     predicate=`haspart`
     button_label=button_label

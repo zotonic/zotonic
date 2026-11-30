@@ -29,7 +29,7 @@ Config key:
                     delegate=delegate|default:`controller_admin_edit`
           %}
         {% endif %}
-        <ul id="{{ list_id }}" class="tree-list connections-list">
+        <ul id="{{ list_id }}" class="tree-list connections-list {% if detailed %}connections-list-detailed{% endif %}">
           {% include "_rsc_edge_list.tpl" id=id predicate=predicate
                 unlink_action=unlink_action undo_message_id=undo_message_id
                 is_list_truncated=is_list_truncated
