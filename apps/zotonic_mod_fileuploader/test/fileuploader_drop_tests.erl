@@ -1,14 +1,15 @@
 %% Regression checks for contextual admin uploads. No site or uploaded files are needed.
+%% Run every mock fixture in a peer VM: CI also runs live site/background workers.
 -module(fileuploader_drop_tests).
 -include_lib("eunit/include/eunit.hrl").
 -include_lib("zotonic_core/include/zotonic.hrl").
 
 drop_test_() ->
-    {foreach, fun setup/0, fun cleanup/1, [
+    z_test_support:isolated({foreach, fun setup/0, fun cleanup/1, [
         fun rejects_multiple_replacements/0,
         fun processes_selection_order/0,
         fun returns_created_media_id/0
-    ]}.
+    ]}).
 
 setup() ->
     Modules = [z_fileuploader, z_render, z_mqtt, z_trans, m_media],
@@ -48,7 +49,7 @@ event(Data, Files) ->
 
 
 validation_test_() ->
-    {setup,
+    z_test_support:isolated({setup,
         fun() ->
             lists:foreach(fun(M) -> meck:new(M, [no_link]) end, [z_notifier, z_media_identify, z_acl]),
             meck:expect(z_notifier, first, fun(#acl_max_upload_size{}, _) -> 100 end),
@@ -64,7 +65,7 @@ validation_test_() ->
                 meck:expect(z_acl, is_allowed, fun(insert, #acl_media{}, _) -> true end),
                 ?assertEqual({ok, true}, validate(100))
             end)
-        ] end}.
+        ] end}).
 
 validate(Size) ->
     m_fileuploader:m_post([<<"validate">>],
@@ -72,13 +73,13 @@ validate(Size) ->
 
 
 editor_dependent_default_test_() ->
-    {setup,
+    z_test_support:isolated({setup,
         fun() -> meck:new(m_config, [no_link]) end,
         fun(_) -> meck:unload(m_config) end,
         fun(_) -> [?_test(begin
             meck:expect(m_config, get_value, fun(mod_admin, rsc_dialog_is_dependent, _) -> Value end),
             ?assertEqual({ok, {Expected, []}}, m_fileuploader:m_get([<<"editor_is_dependent">>], undefined, #context{}))
-        end) || {Value, Expected} <- [{undefined,true}, {<<>>,true}, {<<"false">>,false}, {<<"true">>,true}, {false,false}]] end}.
+        end) || {Value, Expected} <- [{undefined,true}, {<<>>,true}, {<<"false">>,false}, {<<"true">>,true}, {false,false}]] end}).
 
 
 returns_created_media_id() ->

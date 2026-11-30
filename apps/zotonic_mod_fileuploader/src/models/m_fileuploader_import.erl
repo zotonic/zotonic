@@ -2,8 +2,15 @@
 -module(m_fileuploader_import).
 -moduledoc("Folder imports use collection resources and haspart edges. Paths are validated metadata, never filesystem destinations. The collection and link POST endpoints require a writable admin session and normal resource/edge ACLs. Stable names scoped to the user and import make retries idempotent, including after a lost response. No resources from separate imports are merged by title.").
 -behaviour(zotonic_model).
--export([m_post/3, insert_file/4, valid_path/1]).
+-export([m_get/3, m_post/3, insert_file/4, valid_path/1]).
 -include_lib("zotonic_core/include/zotonic.hrl").
+
+%% Folder imports expose write operations only.
+-spec m_get(Path, Msg, Context) -> Result when
+    Path :: list(), Msg :: zotonic_model:opt_msg(), Context :: z:context(),
+    Result :: zotonic_model:return().
+m_get(_Path, _Msg, _Context) ->
+    {error, unknown_path}.
 
 -spec m_post(Path, Msg, Context) -> Result when
     Path :: list(), Msg :: zotonic_model:opt_msg(), Context :: z:context(), Result :: zotonic_model:post_return().

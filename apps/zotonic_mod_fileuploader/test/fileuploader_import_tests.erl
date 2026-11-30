@@ -18,7 +18,7 @@ unauthorized_import_test() ->
     ?assertEqual({error, badarg}, m_fileuploader_import:m_post([<<"collection">>], #{payload => #{}}, #context{})).
 
 collection_category_test_() ->
-    {foreach, fun category_setup/0, fun category_cleanup/1, [
+    z_test_support:isolated({foreach, fun category_setup/0, fun category_cleanup/1, [
         fun() -> assert_category(#{}, 10) end,
         fun() -> assert_category(#{<<"collection_category">> => <<"course_folder">>}, 11) end,
         fun() -> assert_category(#{<<"collection_category">> => 11}, 11) end,
@@ -30,7 +30,7 @@ collection_category_test_() ->
         fun dependent_file_defaults/0,
         fun inherits_destination_category/0,
         fun query_destination_uses_collection/0
-    ]}.
+    ]}).
 
 category_setup() ->
     Modules = [z_db, m_category, m_rsc, m_edge, m_media, m_config, z_dispatcher],
