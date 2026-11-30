@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-30 10:59\n"
+"PO-Revision-Date: 2026-11-30 11:49\n"
 "Last-Translator: \n"
 "Language-Team: Swedish\n"
 "MIME-Version: 1.0\n"
@@ -1221,7 +1221,7 @@ msgstr "Alla webbplatser på denna nod"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:64
 msgctxt "resource usage"
 msgid "Available"
-msgstr "Tillgänglig"
+msgstr "Tillgängligt"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:114
 msgctxt "resource usage"
@@ -1231,12 +1231,12 @@ msgstr "Staplarna visar hur mycket diskutrymme som används. Uppdateras var 30:e
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:62
 msgctxt "resource usage"
 msgid "Buffered"
-msgstr "Buffrad"
+msgstr "Buffrat"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:63
 msgctxt "resource usage"
 msgid "Cached"
-msgstr "Cachad"
+msgstr "Cachat"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:53
 msgctxt "resource usage"
@@ -1246,7 +1246,7 @@ msgstr "Detaljerad minnesstatistik"
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:48
 msgctxt "resource usage"
 msgid "Disabled"
-msgstr "Inaktiverade"
+msgstr "Inaktiverat"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:111
 msgctxt "resource usage"
