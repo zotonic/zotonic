@@ -40,7 +40,7 @@ the EXIF field name and enables field-specific formatting:
 ]).
 
 
--spec media_exif_value(Value, Context) -> iodata()
+-spec media_exif_value(Value, Context) -> binary()
     when
         Value :: term(),
         Context :: z:context().
@@ -48,7 +48,7 @@ media_exif_value(Value, Context) ->
     media_exif_value(Value, undefined, Context).
 
 
--spec media_exif_value(Value, Name, Context) -> iodata()
+-spec media_exif_value(Value, Name, Context) -> binary()
     when
         Value :: term(),
         Name :: term(),
@@ -58,9 +58,12 @@ media_exif_value(undefined, _Name, _Context) ->
 media_exif_value(<<>>, _Name, _Context) ->
     <<>>;
 media_exif_value(Value, Name, _Context) ->
-    format_value(normalize_name(Name), Value).
+    % Template escaping must receive text, not an iolist treated as rendered HTML.
+    unicode:characters_to_binary(format_value(normalize_name(Name), Value)).
 
 
+format_value(<<"keywords">>, Values) when is_list(Values) ->
+    join([format_any(Value) || Value <- Values], <<", ">>);
 format_value(Name, Value) when Name =:= <<"gps_latitude">>; Name =:= <<"gps_longitude">> ->
     format_gps(Value);
 format_value(<<"gps_altitude">>, {ratio, N, D}) ->

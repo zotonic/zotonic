@@ -139,7 +139,11 @@ identify_file_direct(File, OriginalFilename) ->
     {ok, media_info()} | {error, term()}.
 identify_file_direct(File, OriginalFilename, Context) ->
     Result = identify_file_direct_1(File, OriginalFilename, Context),
-    check_acceptable(File, maybe_identify_extension(Result, OriginalFilename)).
+    case check_acceptable(File, maybe_identify_extension(Result, OriginalFilename)) of
+        {ok, #{<<"mime">> := <<"application/pdf">>} = Props} ->
+            {ok, maps:merge(Props, z_media_exiftool:read_pdf(File, Context))};
+        Other -> Other
+    end.
 
 %% Images, pdf and ps are further investigated by ImageMagick
 identify_file_direct_1(File, OriginalFilename, Context) ->
@@ -405,14 +409,21 @@ identify_imagemagick_output(CmdOutput, ImageFile, MimeTypeFromFile) ->
                 },
                 Props2 = case Mime of
                     <<"image/", _/binary>> ->
-                        Exif = exif(ImageFile),
-                        Orientation = exif_orientation(Exif),
-                        Orientation1 = correct_orientation(Orientation, Exif, W1, H1),
-                        Props1#{
+                        Metadata = z_media_metadata:read(ImageFile),
+                        Exif = maps:get(<<"exif">>, Metadata, #{}),
+                        % PNG eXIf describes the source image and can be historical.
+                        % Retain it without changing PNG rendering/cropping.
+                        RenderExif = case Mime of
+                            <<"image/png">> -> #{};
+                            _ -> Exif
+                        end,
+                        Orientation = exif_orientation(RenderExif),
+                        Orientation1 = correct_orientation(Orientation, RenderExif, W1, H1),
+                        maps:merge(Metadata, Props1#{
                            <<"orientation">> => Orientation1,
                            <<"exif">> => Exif,
-                           <<"subject_point">> => exif_subject_point(Exif, Orientation, W1, H1)
-                        };
+                           <<"subject_point">> => exif_subject_point(RenderExif, Orientation, W1, H1)
+                        });
                     _ ->
                        Props1
                 end,
@@ -629,52 +640,6 @@ guess_mime(File) ->
 maybe_map_mime(<<"audio/x-wav">>) -> <<"audio/wav">>;
 maybe_map_mime(<<"audio/mp4a-latm">>) -> <<"audio/mp4">>;
 maybe_map_mime(Mime) -> Mime.
-
-% Fetch the EXIF information from the file, we remove the maker_note as it can be huge
--spec exif( file:filename_all() ) -> map().
-exif(File) ->
-    try
-        case erlang_exif:read(File, maps) of
-            {ok, ExifMap} ->
-                maps:fold(
-                    fun
-                        (maker_note, _Val, Acc) ->
-                            Acc;
-                        (user_comment, _Val, Acc) ->
-                            Acc;
-                        (Tag, Val, Acc) ->
-                            case is_zero_val(Val) of
-                                true ->
-                                    Acc;
-                                false ->
-                                    Acc#{ atom_to_binary(Tag, utf8) => Val }
-                            end
-                    end,
-                    #{},
-                    ExifMap);
-            {error, _} ->
-                #{}
-        end
-    catch
-        A:B:Stacktrace ->
-            ?LOG_ERROR(#{
-                text => <<"Error reading exif data from file">>,
-                in => zotonic_core,
-                result => A,
-                reason => B,
-                filename => File,
-                stack => Stacktrace
-            }),
-            #{}
-    end.
-
-
-is_zero_val(L) when is_list(L) ->
-    lists:all(fun(C) -> C =:= 0 end, L);
-is_zero_val(L) when is_binary(L) ->
-    lists:all(fun(C) -> C =:= 0 end, z_convert:to_list(L));
-is_zero_val(_) ->
-    false.
 
 %% Detect the exif rotation in an image and swaps width/height accordingly.
 -spec exif_orientation( map() ) -> 1|2|3|4|5|6|7|8.

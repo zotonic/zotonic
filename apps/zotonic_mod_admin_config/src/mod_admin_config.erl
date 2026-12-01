@@ -44,6 +44,14 @@ Here the module `mod_ssl_letsencrypt` lets you request a free certificate from t
 
 
 
+Privacy configuration
+---------------------
+
+Configuration > Privacy groups optional module panels via
+`_admin_config_privacy_panel.tpl`. Each module owns its settings, validation and
+ACL checks. `mod_media_exif` contributes upload metadata retention/stripping;
+analytics, cookie consent and user-group ACL modules link to their existing controls.
+
 Email configuration
 -------------------
 
@@ -99,6 +107,12 @@ observe_admin_menu(#admin_menu{}, Acc, Context) ->
                     parent=admin_config_group,
                     label=?__("Email configuration", Context),
                     url={admin_config_email},
+                    visiblecheck={acl, use, mod_admin_config}},
+        #menu_item{ id=admin_config_privacy,
+                    sort = 35,
+                    parent=admin_config_group,
+                    label=?__("Privacy", Context),
+                    url={admin_config_privacy},
                     visiblecheck={acl, use, mod_admin_config}},
         #menu_item{ id=admin_config_ssl,
                     sort = 40,

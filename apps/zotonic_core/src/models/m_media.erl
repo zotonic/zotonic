@@ -489,9 +489,11 @@ replace(Id, MediaProps, Context) ->
                     mime = Mime
                 },
                 Context),
+            Props2 = z_notifier:foldl(#media_upload_props{id = Id, mime = Mime,
+                archive_file = undefined, options = []}, Props1, Context),
             F = fun(Ctx) ->
                 {ok, _} = medium_delete(Id, Ctx),
-                {ok, Id} = medium_insert(Id, Props1#{ <<"id">> => Id }, Ctx)
+                {ok, Id} = medium_insert(Id, Props2#{ <<"id">> => Id }, Ctx)
             end,
             case z_db:transaction(F, Context) of
                 {ok, _} ->
@@ -1136,7 +1138,8 @@ notify_first_preproc(PreProc, IsFirstTry, Context) ->
 %% @doc Clean up the uploaded data, removing bits that might be harmful.
 replace_file_sanitize(RscId, PreProc, Props, Opts, Context) ->
     PreProc1 = z_media_sanitize:sanitize(PreProc, Context),
-    replace_file_db(RscId, PreProc1, Props, Opts, Context).
+    z_media_upload_prepare:run(PreProc1, Opts,
+        fun(Prepared) -> replace_file_db(RscId, Prepared, Props, Opts, Context) end, Context).
 
 -spec replace_file_db( m_rsc:resource_id() | insert_rsc, #media_upload_preprocess{}, map(), list(), z:context() ) ->
     {ok, m_rsc:resource_id()} | {error, term()}.

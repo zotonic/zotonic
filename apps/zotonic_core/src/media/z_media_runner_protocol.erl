@@ -179,13 +179,17 @@ profile(<<"imagemagick">>) -> imagemagick;
 profile(<<"imagemagick_pdf">>) -> imagemagick_pdf;
 profile(<<"ffmpeg">>) -> ffmpeg;
 profile(<<"ffmpeg_preview">>) -> ffmpeg_preview;
-profile(<<"ffprobe">>) -> ffprobe.
+profile(<<"ffprobe">>) -> ffprobe;
+profile(<<"exiftool">>) -> exiftool;
+profile(<<"exiftool_strip">>) -> exiftool_strip.
 
 %% Remote callers may request longer than a default, within the profile ceiling.
 max_timeout(ffmpeg) -> ?MAX_JOB_TIMEOUT;
 max_timeout(ffmpeg_preview) -> ?MAX_PREVIEW_TIMEOUT;
 max_timeout(imagemagick) -> ?MAX_IMAGE_TIMEOUT;
 max_timeout(imagemagick_pdf) -> ?MAX_IMAGE_TIMEOUT;
+max_timeout(exiftool_strip) -> ?MAX_PROBE_TIMEOUT;
+max_timeout(exiftool) -> ?MAX_PROBE_TIMEOUT;
 max_timeout(ffprobe) -> ?MAX_PROBE_TIMEOUT;
 max_timeout(file) -> ?MAX_FILE_TIMEOUT.
 

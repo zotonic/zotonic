@@ -38,7 +38,8 @@ conversion() ->
             await_unpin(SourceHash, Owner, 100, C)
         after m_rsc:delete(Id, C) end
     after
-        catch meck:unload(z_video_convert),
+        try meck:unload(z_video_convert)
+        catch _:_ -> ok end,
         file:delete(File),
         z_module_manager:deactivate(mod_video, C)
     end.

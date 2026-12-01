@@ -323,6 +323,8 @@ media_processing() ->
         local_fallback => z_config:get(media_runner_local_fallback, false) =:= true,
         sandbox => Sandbox,
         sandbox_mode => SandboxMode,
+        local_exiftool => z_media_exiftool:local(),
+        local_ffmpeg => z_media_ffmpeg:local(),
         local_imagemagick => maps:with([available, version], z_media_imagemagick:local())
     },
     case z_media_imagemagick:installations() of
@@ -333,7 +335,10 @@ media_processing() ->
     end.
 
 media_runner_status(#{url := Url}, {ok, Info}) ->
-    #{url => Url, reachable => true, imagemagick => maps:with([available, version, major], Info)};
+    #{url => Url, reachable => true,
+        exiftool => maps:get(exiftool, Info, #{}),
+        ffmpeg => maps:get(ffmpeg, Info, #{reported => false}),
+        imagemagick => maps:with([available, version, major], Info)};
 media_runner_status(#{url := Url}, {error, _}) ->
     #{url => Url, reachable => false}.
 

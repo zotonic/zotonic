@@ -46,6 +46,7 @@ packages:
   - file
   - imagemagick
   - ffmpeg
+  - libimage-exiftool-perl
   # wkhtmltopdf is available on Ubuntu 24.04, but is no longer packaged for
   # Ubuntu 26.04. Its upstream builds need separate compatibility testing.
   # xvfb, previously used with wkhtmltopdf, is also omitted.

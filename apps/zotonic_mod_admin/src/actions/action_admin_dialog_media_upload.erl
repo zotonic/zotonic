@@ -239,6 +239,12 @@ error_message(eacces, Context) ->
     ?__("You don't have permission to change this media item.", Context);
 error_message(file_not_allowed, Context) ->
     ?__("You don't have the proper permissions to upload this type of file.", Context);
+error_message(metadata_strip_unavailable, Context) ->
+    ?__("This image cannot be uploaded because metadata stripping is required, but no capable media processor is available.", Context);
+error_message(metadata_strip_failed, Context) ->
+    ?__("Metadata could not be removed safely from this image. The upload has been stopped.", Context);
+error_message(metadata_privacy_config, Context) ->
+    ?__("The media privacy configuration is invalid. Please contact the site administrator.", Context);
 error_message(download_failed, Context) ->
     ?__("Failed to download the file.", Context);
 error_message(infected, Context) ->

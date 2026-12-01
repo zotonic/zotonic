@@ -17,7 +17,7 @@
             <p>{_ Media commands run locally. _}</p>
         {% endif %}
 
-        <h4>{_ Local sandbox _}</h4>
+        <h5>{_ Local sandbox _}</h5>
         {% if media.sandbox == `available` and media.sandbox_mode == `required` %}
             <p class="text-success">
             {_ Sandbox isolation is available and required. Media processing commands that run locally use a restricted environment for additional security. _}
@@ -40,35 +40,36 @@
             </p>
         {% endif %}
 
-        <p>{_ Local ImageMagick _}:
-            {% if media.local_imagemagick.available %}
-                {{ media.local_imagemagick.version|escape }}
-            {% else %}
-                {_ Unavailable _}
-            {% endif %}
-        </p>
+        <hr>
+        <h5>{_ Local tools _}</h5>
+        {% include "_admin_status_media_tools.tpl" imagemagick=media.local_imagemagick exiftool=media.local_exiftool ffmpeg=media.local_ffmpeg %}
 
         {% if media.runners %}
-            <h4>{_ Media runners _}</h4>
-            <div class="table-responsive">
-                <table class="table table-striped">
-                    <thead>
-                        <tr><th>{_ Endpoint _}</th><th>{_ Connection _}</th><th>ImageMagick</th></tr>
-                    </thead>
-                    <tbody>
-                        {% for runner in media.runners %}
-                            <tr>
-                                <td>{{ runner.url|escape }}</td>
-                                <td>{% if runner.reachable %}<span class="text-success">{_ Available _}</span>{% else %}<span class="text-danger">{_ Unavailable _}</span>{% endif %}</td>
-                                <td>{% if runner.imagemagick.available %}{{ runner.imagemagick.version|escape }}{% else %}{_ Unavailable _}{% endif %}</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-            <p class="help-block">{_ Runner availability and ImageMagick versions are cached for up to one minute. Failed probes are retried after five seconds. Refresh this page to check again. _}</p>
+            <hr>
+            <h5>{_ Media runners _}</h5>
+            {% for runner in media.runners %}
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <span class="label {% if runner.reachable %}label-success{% else %}label-danger{% endif %}">
+                            {% if runner.reachable %}{_ Connected _}{% else %}{_ Unreachable _}{% endif %}
+                        </span>
+                        <strong class="text-break">{{ runner.url|escape }}</strong>
+                    </div>
+                    {% if runner.reachable %}
+                        <div class="panel-body">
+                            {% include "_admin_status_media_tools.tpl" imagemagick=runner.imagemagick exiftool=runner.exiftool ffmpeg=runner.ffmpeg %}
+                        </div>
+                    {% else %}
+                        <div class="panel-body text-muted">
+                            {_ Capabilities and versions could not be retrieved. _}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <p class="help-block">{_ Runner availability and tool capabilities are cached for up to one minute. Failed probes are retried after five seconds. Refresh this page to check again. _}</p>
             <p class="help-block">{_ Remote sandbox isolation and queue details are available on each runner’s dashboard. _}</p>
         {% endif %}
+        <p class="help-block">{_ Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped. _}</p>
     </div>
 </div>
 {% endif %}

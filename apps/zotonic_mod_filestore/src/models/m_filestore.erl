@@ -592,8 +592,10 @@ purge_previews(Before, Context) ->
             case Result of
                 {Queued, Rows} when is_integer(Queued), is_list(Rows) ->
                     lists:foreach(fun({Path, Location}) ->
-                        lists:foreach(fun(Pid) -> catch z_file_entry:stop(Pid) end,
-                            m_cafs:readers(Path, Context)),
+                        lists:foreach(fun(Pid) ->
+                            try z_file_entry:stop(Pid)
+                            catch _:_ -> ok end
+                        end, m_cafs:readers(Path, Context)),
                         filezcache:delete(Location)
                     end, Rows),
                     case {Queued, Rows} of
