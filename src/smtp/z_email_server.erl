@@ -40,7 +40,8 @@
 
     is_sender_enabled/2,
     is_sender_enabled/3,
-    is_recipient_ok/2
+    is_recipient_ok/2,
+    encode_email/5
 ]).
 
 -include_lib("zotonic.hrl").
@@ -789,7 +790,7 @@ encode_email(Id, #email{body=Body} = Email, MessageId, From, Context) when is_tu
     MailHeaders = [
         {z_convert:to_binary(H), z_convert:to_binary(V)} || {H,V} <- (Headers2 ++ BodyHeaders)
     ],
-    mimemail:encode({BodyType, BodySubtype, MailHeaders, BodyParams, BodyParts}, opt_dkim(Context));
+    mimemail:encode({BodyType, BodySubtype, MailHeaders, mime_params(BodyParams), BodyParts}, opt_dkim(Context));
 encode_email(Id, #email{body=Body} = Email, MessageId, From, Context) when is_list(Body); is_binary(Body) ->
     Headers = [{"From", From},
                {"To", z_convert:to_list(ensure_brackets(Email#email.to))},
@@ -812,7 +813,7 @@ encode_email(Id, #email{body=Body} = Email, MessageId, From, Context) when is_li
     add_reply_to(_Id, #email{reply_to=undefined}, Headers, _Context) ->
         Headers;
     add_reply_to(_Id, #email{reply_to = <<>>}, Headers, _Context) ->
-        [{"Reply-To", "<>"} | Headers];
+        Headers;
     add_reply_to(Id, #email{reply_to=message_id}, Headers, Context) ->
         [{"Reply-To", reply_email(Id, Context)} | Headers];
     add_reply_to(_Id, #email{reply_to=ReplyTo}, Headers, Context) ->
@@ -837,12 +838,12 @@ build_and_encode_mail(Headers, Text, Html, Attachment, Context) ->
     Headers1 = [
         {z_convert:to_binary(H), z_convert:to_binary(V)} || {H,V} <- Headers
     ],
-    Params = [
-        {<<"content-type-params">>, [ {<<"charset">>, <<"utf-8">>} ]},
-        {<<"disposition">>, <<"inline">>},
-        {<<"transfer-encoding">>, <<"quoted-printable">>},
-        {<<"disposition-params">>, []}
-    ],
+    Params = #{
+        content_type_params => [{<<"charset">>, <<"utf-8">>}],
+        disposition => <<"inline">>,
+        transfer_encoding => <<"quoted-printable">>,
+        disposition_params => []
+    },
     Parts = case z_utils:is_empty(Text) of
         true ->
             case z_utils:is_empty(Html) of
@@ -866,15 +867,16 @@ build_and_encode_mail(Headers, Text, Html, Attachment, Context) ->
         [] ->
             case Parts1 of
                 [{T,ST,[],Ps,SubParts}] -> mimemail:encode({T,ST,Headers1,Ps,SubParts}, opt_dkim(Context));
-                _MultiPart -> mimemail:encode({<<"multipart">>, <<"alternative">>, Headers1, [], Parts1}, opt_dkim(Context))
+                _MultiPart ->
+                    mimemail:encode({<<"multipart">>, <<"alternative">>, Headers1, #{}, Parts1}, opt_dkim(Context))
             end;
         _ ->
             AttsEncoded = [ encode_attachment(Att, Context) || Att <- Attachment ],
             AttsEncodedOk = lists:filter(fun({error, _}) -> false; (_) -> true end, AttsEncoded),
             mimemail:encode({<<"multipart">>, <<"mixed">>,
                              Headers1,
-                             [],
-                             [ {<<"multipart">>, <<"alternative">>, [], [], Parts1} | AttsEncodedOk ]
+                             #{},
+                             [ {<<"multipart">>, <<"alternative">>, [], #{}, Parts1} | AttsEncodedOk ]
                             }, opt_dkim(Context))
     end.
 
@@ -930,14 +932,33 @@ build_and_encode_mail(Headers, Text, Html, Attachment, Context) ->
         [Type, Subtype] = binstr:split(z_convert:to_binary(Att#upload.mime), <<"/">>, 2),
         {
             Type, Subtype,
-            [],
-            [
-                {<<"transfer-encoding">>, <<"base64">>},
-                {<<"disposition">>, <<"attachment">>},
-                {<<"disposition-params">>, [{<<"filename">>, filename(Att)}]}
-            ],
+            #{
+                transfer_encoding => <<"base64">>,
+                disposition => <<"attachment">>,
+                disposition_params => [{<<"filename">>, filename(Att)}]
+            },
             Data
         }.
+
+mime_params(Params) when is_map(Params) ->
+    Params;
+mime_params(Params) when is_list(Params) ->
+    maps:from_list([
+        case Key of
+            <<"content-type-params">> -> {content_type_params, Value};
+            <<"disposition">> -> {disposition, Value};
+            <<"transfer-encoding">> -> {transfer_encoding, Value};
+            <<"disposition-params">> -> {disposition_params, Value};
+            content_type_params -> {content_type_params, Value};
+            disposition -> {disposition, Value};
+            transfer_encoding -> {transfer_encoding, Value};
+            disposition_params -> {disposition_params, Value};
+            _ -> {Key, Value}
+        end
+        || {Key, Value} <- Params
+    ]);
+mime_params(_) ->
+    #{}.
 
         filename(#upload{filename=undefined, tmpfile=undefined}) ->
             <<"untitled">>;

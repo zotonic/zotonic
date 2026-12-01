@@ -32,7 +32,7 @@
 
 -export([init/4, handle_HELO/2, handle_EHLO/3, handle_MAIL/2, handle_MAIL_extension/2,
          handle_RCPT/2, handle_RCPT_extension/2, handle_DATA/4, handle_RSET/1, handle_VRFY/2,
-         handle_other/3, code_change/3, terminate/2]).
+         handle_other/3, handle_STARTTLS/1, code_change/3, terminate/2]).
 
 -record(state, {
     options = [] :: list(),
@@ -62,7 +62,7 @@ start_link() ->
         undefined -> Args2;
         ListenPort -> [{port, ListenPort} | Args2]
     end,
-    start_link([Args3]).
+    start_link(Args3).
 
 start_link(Args) when is_list(Args) ->
     %% start_link was removed. Use start and link.
@@ -102,6 +102,9 @@ handle_EHLO(Hostname, Extensions, State) ->
                            Extensions
                    end,
     {ok, MyExtensions, State#state{helo=Hostname}}.
+
+handle_STARTTLS(State) ->
+    State.
 
 -spec handle_MAIL(From :: binary(), State :: #state{}) -> {'ok', #state{}} | {'error', string(), #state{}}.
 handle_MAIL(From, State) ->

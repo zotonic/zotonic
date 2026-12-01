@@ -187,7 +187,7 @@ combine_name_email(undefined, Email) -> Email;
 combine_name_email(Name, Email) ->
     Name1 = z_convert:to_list(z_string:trim(Name)),
     Email1 = z_convert:to_list(Email),
-    smtp_util:combine_rfc822_addresses([{Name1, Email1}]).
+    z_convert:to_list(smtp_util:combine_rfc822_addresses([{Name1, Email1}])).
 
 
 %% @doc Split the name and email from the format `jan janssen <jan@example.com>'

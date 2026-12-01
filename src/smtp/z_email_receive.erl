@@ -269,13 +269,13 @@ generate_html(E) ->
 
 %% @doc Return a #email with an attachment if the disposition is attachment
 opt_attachment(Mime, Params, Body) ->
-    case proplists:get_value(<<"disposition">>, Params, <<"inline">>) of
+    case mime_param(disposition, Params, <<"inline">>) of
         <<"attachment">> -> attachment(Mime, Params, Body);
         _ -> undefined
     end.
 
 attachment({Type, SubType}, Params, Body) ->
-    DispParams = proplists:get_value(<<"disposition-params">>, Params, []),
+    DispParams = mime_param(disposition_params, Params, []),
     #email{
             attachments=[
                          #upload{
@@ -285,6 +285,13 @@ attachment({Type, SubType}, Params, Body) ->
                            }
                         ]
           }.
+
+mime_param(Key, Params, Default) when is_map(Params) ->
+          maps:get(Key, Params, Default);
+mime_param(disposition, Params, Default) ->
+          proplists:get_value(<<"disposition">>, Params, Default);
+mime_param(disposition_params, Params, Default) ->
+          proplists:get_value(<<"disposition-params">>, Params, Default).
 
 append_mime(undefined, B) -> B;
 append_mime(A, undefined) -> A;
