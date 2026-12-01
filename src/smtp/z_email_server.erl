@@ -662,6 +662,11 @@ spawned_email_sender_loop(Id, MessageId, Recipient, RecipientEmail, VERP, From,
             %% use the unique id as 'envelope sender' (VERP)
             case gen_smtp_client:send_blocking({VERP, [RecipientEmail], EncodedMail}, SmtpOpts) of
                 {error, Reason, {FailureType, Host, Message}} ->
+                    lager:warning(
+                        "[smtp] Delivery failed for ~p (~p), relay ~p, host ~p, "
+                        "reason ~p, failure_type ~p, response ~p",
+                        [RecipientEmail, Id, Relay, Host, Reason, FailureType, Message]
+                    ),
                     case is_retry_possible(Reason, FailureType) of
                         true ->
                             %% do nothing, it will retry later
@@ -707,6 +712,10 @@ spawned_email_sender_loop(Id, MessageId, Recipient, RecipientEmail, VERP, From,
                     end;
                 {error, Reason} ->
                     % Returned when the options are not ok
+                    lager:error(
+                        "[smtp] Invalid delivery options for ~p (~p), relay ~p: ~p",
+                        [RecipientEmail, Id, Relay, Reason]
+                    ),
                     z_notifier:notify(#email_failed{
                             message_nr=Id,
                             recipient=Recipient,
