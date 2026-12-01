@@ -61,13 +61,26 @@ generate_key(Context) ->
     {PrivKeyFile, PubKeyFile} = cert_files(Context),
     ok = filelib:ensure_dir(PrivKeyFile),
     ok = filelib:ensure_dir(PubKeyFile),
-    PrivKeyCmd = "openssl genrsa -out " ++ z_utils:os_filename(PrivKeyFile) ++ " 1024",
-    os:cmd(PrivKeyCmd),
-    PubKeyCmd = "openssl rsa -in " ++ z_utils:os_filename(PrivKeyFile)
-        ++ " -out " ++ z_utils:os_filename(PubKeyFile)
-        ++ " -pubout -outform PEM",
-    os:cmd(PubKeyCmd),
-    ok.
+    case os:find_executable("openssl") of
+        false ->
+            erlang:error({dkim_openssl_not_found, PrivKeyFile});
+        OpenSSL ->
+            PrivKeyCmd = z_utils:os_filename(OpenSSL) ++ " genrsa -out "
+                ++ z_utils:os_filename(PrivKeyFile) ++ " 1024",
+            lager:info("DKIM: generating private key ~s", [PrivKeyFile]),
+            _ = z_exec:run(PrivKeyCmd, #{timeout => 60000, max_size => 10240}),
+            PubKeyCmd = z_utils:os_filename(OpenSSL) ++ " rsa -in "
+                ++ z_utils:os_filename(PrivKeyFile)
+                ++ " -out " ++ z_utils:os_filename(PubKeyFile)
+                ++ " -pubout -outform PEM",
+            _ = z_exec:run(PubKeyCmd, #{timeout => 60000, max_size => 10240}),
+            case {filelib:is_regular(PrivKeyFile), filelib:is_regular(PubKeyFile)} of
+                {true, true} ->
+                    ok;
+                KeyFiles ->
+                    erlang:error({dkim_key_generation_failed, KeyFiles, PrivKeyFile, PubKeyFile})
+            end
+    end.
 
 %% @doc Create the options list which are passed to gen_smtp's mimemail:encode/2 function.
 mimemail_options(Context) ->
