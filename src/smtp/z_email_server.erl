@@ -382,7 +382,11 @@ update_config(State) ->
             true ->
                 [{relay, z_config:get(smtp_host, "localhost")},
                  {port, z_config:get(smtp_port, 25)},
-                 {ssl, z_config:get(smtp_ssl, false)}]
+                 {ssl, z_config:get(smtp_ssl, false)},
+                 smtp_ssl_option(
+                     z_config:get(smtp_host, "localhost"),
+                     z_config:get(smtp_ssl, false)
+                 )]
                 ++ case {z_config:get(smtp_username),
                          z_config:get(smtp_password)} of
                         {undefined, undefined} ->
@@ -407,6 +411,20 @@ update_config(State) ->
                 smtp_bcc=SmtpBcc,
                 override=Override,
                 delete_sent_after=DeleteSentAfter}.
+
+smtp_tls_options(Host) ->
+    [
+        {verify, verify_peer},
+        {cacerts, public_key:cacerts_get()},
+        {depth, 10},
+        {server_name_indication, z_convert:to_list(Host)},
+        {versions, ['tlsv1.2', 'tlsv1.3']}
+    ].
+
+smtp_ssl_option(Host, true) ->
+    {sockopts, smtp_tls_options(Host)};
+smtp_ssl_option(Host, false) ->
+    {tls_options, smtp_tls_options(Host)}.
 
 
 %% @doc Get the bounce email address. Can be overridden per site in config setting site.bounce_email_override.
@@ -562,11 +580,13 @@ spawn_send_checked(Id, Recipient, Email, RetryCt, Context, State) ->
             SmtpOpts = [
                 {no_mx_lookups, State#state.smtp_no_mx_lookups},
                 {hostname, z_email:email_domain(Context)}
-                | case State#state.smtp_relay of
+            ] ++ case State#state.smtp_relay of
+                    true -> [];
+                    false -> [{tls_options, smtp_tls_options(RecipientDomain)}]
+                 end ++ case State#state.smtp_relay of
                     true -> State#state.smtp_relay_opts;
                     false -> [{relay, RecipientDomain}]
-                  end
-            ],
+                 end,
             BccSmtpOpts = case z_utils:is_empty(State#state.smtp_bcc) of
                               true ->
                                     [];
@@ -576,11 +596,13 @@ spawn_send_checked(Id, Recipient, Email, RetryCt, Context, State) ->
                                     [
                                         {no_mx_lookups, State#state.smtp_no_mx_lookups},
                                         {hostname, z_email:email_domain(Context)}
-                                        | case State#state.smtp_relay of
+                                    ] ++ case State#state.smtp_relay of
+                                            true -> [];
+                                            false -> [{tls_options, smtp_tls_options(BccDomain)}]
+                                          end ++ case State#state.smtp_relay of
                                             true -> State#state.smtp_relay_opts;
                                             false -> [{relay, BccDomain}]
                                           end
-                                    ]
                           end,
             MessageId = message_id(Id, Context),
             VERP = bounce_email(MessageId, Context),
