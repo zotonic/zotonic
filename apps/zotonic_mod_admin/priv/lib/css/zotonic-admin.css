@@ -704,6 +704,13 @@ code {
   color: var(--bs-badge-color);
 }
 
+.dropdown-menu.admin-dropdown-scroll {
+  max-height: var(--admin-dropdown-height);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  translate: 0 var(--admin-dropdown-shift, 0px);
+}
+
 .z-btn-remove {
   color: var(--z-admin-btn-remove-color);
 }

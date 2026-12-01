@@ -150,3 +150,11 @@ code {
     background-color: var(--bs-primary);
     color: var(--bs-badge-color);
 }
+
+// Height and vertical placement are calculated when a menu exceeds the viewport.
+.dropdown-menu.admin-dropdown-scroll {
+    max-height: var(--admin-dropdown-height);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    translate: 0 var(--admin-dropdown-shift, 0px);
+}
