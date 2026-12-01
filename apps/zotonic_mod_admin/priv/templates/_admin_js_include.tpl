@@ -17,6 +17,7 @@
     "js/modules/jquery.hotkeys.js"
 
     "js/apps/admin-common.js"
+    "js/admin-dropdown.js"
 
     "js/jquery.ui.nestedSortable.js"
 
