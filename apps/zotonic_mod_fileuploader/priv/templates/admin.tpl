@@ -4,7 +4,6 @@
 {% block bodyattr %} {% inherit %} data-fileuploader="{}" data-fileuploader-folders {% endblock %}
 
 {% block content %}
-    {% include "_fileuploader_folder_picker.tpl" %}
     <p class="fileuploader-status" role="status" aria-live="polite"></p>
     {% inherit %}
     <div class="fileuploader-page-overlay">
