@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:09\n"
+"PO-Revision-Date: 2026-12-02 14:18\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
 "MIME-Version: 1.0\n"
@@ -12406,7 +12406,7 @@ msgstr "Cesta ke složce je neplatná nebo příliš hluboká. Použijte maximá
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:22
 msgctxt "media management"
 msgid "A recent import matches these folders, files and import settings. Resume it to reuse files and collections already saved, or start a new import to create another copy."
-msgstr ""
+msgstr "Nedávný import odpovídá těmto složkám, souborům a nastavením importu. Pokračujte v něm, chcete-li znovu použít již uložené soubory a sbírky, nebo spusťte nový import a vytvořte další kopii."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
@@ -12442,7 +12442,7 @@ msgstr "Tuto sbírku se nepodařilo vytvořit ani připojit. Zkuste to znovu, ab
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
 msgctxt "media management"
 msgid "Could not open the import session. Please try selecting the folder again."
-msgstr ""
+msgstr "Nelze otevřít importní relaci. Zkuste prosím znovu vybrat složku."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
@@ -12452,7 +12452,7 @@ msgstr "Tento soubor nebo složku se nepodařilo načíst"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
 msgid "Could not verify this file. Retry to check it again."
-msgstr ""
+msgstr "Tento soubor se nepodařilo ověřit. Zkuste to znovu."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
@@ -12472,7 +12472,7 @@ msgstr "Každá složka, včetně prázdných složek, se stane sbírkou. V opa�
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:24
 msgctxt "media management"
 msgid "File contents are checked before reuse. Changed files are reported without replacing existing media. Imports can be resumed for 30 days after their last activity."
-msgstr ""
+msgstr "Obsah souborů se před opětovným použitím zkontroluje. Změny v souborech se nahlásí, aniž by došlo k nahrazení stávajících médií. Importy lze obnovit do 30 dnů od jejich poslední aktivity."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:11
 msgctxt "media management"
@@ -12547,12 +12547,12 @@ msgstr "Chcete nahradit stávající soubor tímto nahraným? Zdroj a jeho stáv
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:28
 msgctxt "media management"
 msgid "Resume previous import"
-msgstr ""
+msgstr "Obnovit předchozí import"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:21
 msgctxt "media management"
 msgid "Resume previous import?"
-msgstr ""
+msgstr "Chcete obnovit předchozí import?"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
 msgctxt "media management"
@@ -12607,17 +12607,17 @@ msgstr "Některé soubory se nepodařilo zpracovat. Podívejte se na chybové hl
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:27
 msgctxt "media management"
 msgid "Start new import"
-msgstr ""
+msgstr "Spustit nový import"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:23
 msgctxt "media management"
 msgid "The previous import finished. Resuming will check the files and restore any missing connections."
-msgstr ""
+msgstr "Předchozí import byl dokončen. Při obnovení se soubory zkontrolují a chybějící propojení se obnoví."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
 msgctxt "media management"
 msgid "This file differs from the previous import. Start a new import to save the changed file."
-msgstr ""
+msgstr "Tento soubor se liší od předchozího importu. Spusťte nový import, abyste uložili změněný soubor."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
