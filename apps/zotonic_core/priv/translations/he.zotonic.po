@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 13:06\n"
+"PO-Revision-Date: 2026-12-02 14:08\n"
 "Last-Translator: \n"
 "Language-Team: Hebrew\n"
 "MIME-Version: 1.0\n"
@@ -1157,7 +1157,8 @@ msgstr "מדיה מצורפת"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:84
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:13
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:26
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:62
 msgctxt "media management"
 msgid "Cancel"
 msgstr "ביטול"
@@ -2402,7 +2403,7 @@ msgid "Error importing page from the remote server."
 msgstr "שגיאה בייבוא דף מהשרת המרוחק."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:280
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:351
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:357
 msgid "Error uploading the file."
 msgstr "שגיאה בהעלאת הקובץ."
 
@@ -4560,8 +4561,8 @@ msgid "Upload to drop folder"
 msgstr "העלה לתיקיית ה-drop"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:155
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:291
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:326
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:297
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:332
 msgid "Uploaded"
 msgstr "הועלה"
 
@@ -12374,17 +12375,22 @@ msgstr "אסור לך להשתמש בזה."
 msgid "Zotonic can store uploaded and resized files in the cloud. Here you can configure the location and access keys for the cloud service."
 msgstr "Zotonic יכולה לאחסן בענן קבצים שהועלו וקבצים שגודלם שונה. כאן ניתן להגדיר את המיקום ואת מפתחות הגישה לשירות הענן."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
 msgctxt "media management"
 msgid "A folder path is invalid or too deep. Use at most 32 levels."
 msgstr "נתיב התיקייה אינו חוקי או עמוק מדי. יש להשתמש ב-32 רמות לכל היותר."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:22
+msgctxt "media management"
+msgid "A recent import matches these folders, files and import settings. Resume it to reuse files and collections already saved, or start a new import to create another copy."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
 msgid "Cancel remaining uploads"
 msgstr "ביטול ההעלאות הנותרות"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
 msgctxt "media management"
 msgid "Cancelled"
 msgstr "בוטל"
@@ -12395,32 +12401,42 @@ msgctxt "media management"
 msgid "Choose folder"
 msgstr "בחר תיקייה"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:43
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:46
 msgctxt "media management"
 msgid "Choose one file at a time for this upload. No files were uploaded."
 msgstr "בחר קובץ אחד בכל פעם לצורך העלאה זו. לא הועלו קבצים."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
 msgctxt "media management"
 msgid "Collection ready"
 msgstr "מוכן לאיסוף"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
 msgctxt "media management"
 msgid "Could not create or connect this collection. Retry to continue."
 msgstr "לא ניתן היה ליצור או להתחבר לאוסף זה. נסה שוב כדי להמשיך."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
+msgctxt "media management"
+msgid "Could not open the import session. Please try selecting the folder again."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
 msgid "Could not read this file or folder"
 msgstr "לא ניתן לקרוא את הקובץ או התיקייה הזו"
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
+msgctxt "media management"
+msgid "Could not verify this file. Retry to check it again."
+msgstr ""
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
 msgid "Drop files here or choose files."
 msgstr "גרור קבצים לכאן או בחר קבצים."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
 msgctxt "media management"
 msgid "Drop files inside the text where you want to insert them."
 msgstr "גרור את הקבצים אל תוך הטקסט, למקום שבו ברצונך להוסיף אותם."
@@ -12430,17 +12446,22 @@ msgctxt "media management"
 msgid "Each folder, including empty folders, becomes a collection. Otherwise the files are imported without creating collections. Existing collections are not merged."
 msgstr "כל תיקייה, כולל תיקיות ריקות, הופכת לאוסף. אחרת, הקבצים מיובאים מבלי ליצור אוספים. אוספים קיימים אינם ממוזגים."
 
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:24
+msgctxt "media management"
+msgid "File contents are checked before reuse. Changed files are reported without replacing existing media. Imports can be resumed for 30 days after their last activity."
+msgstr ""
+
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:11
 msgctxt "media management"
 msgid "Files and folders"
 msgstr "קבצים ותיקיות"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:44
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:47
 msgctxt "media management"
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
 msgstr "לא ניתן להעלות תיקיות. בחר במקום זאת את הקבצים הנמצאים בתוך התיקיה."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
 msgctxt "media management"
 msgid "Housekeeping file or folder"
 msgstr "קובץ או תיקייה של ניהול משק הבית"
@@ -12450,7 +12471,7 @@ msgctxt "media management"
 msgid "Import as nested collections"
 msgstr "ייבוא כאוספים מקוננים"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
 msgctxt "media management"
 msgid "Import finished. Saved files and collections have been kept."
 msgstr "הייבוא הסתיים. הקבצים והאוספים שנשמרו נותרו על כנם."
@@ -12460,52 +12481,62 @@ msgctxt "media management"
 msgid "Import folders"
 msgstr "ייבוא תיקיות"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:38
 msgctxt "media management"
 msgid "Processing…"
 msgstr "עיבוד…"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
 msgctxt "media management"
 msgid "Reading folders… You can cancel before anything is uploaded."
 msgstr "קריאת תיקיות… ניתן לבטל את הפעולה לפני שהקובץ הועלה."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:51
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:54
 msgctxt "media management"
 msgid "Ready to upload. Choose Upload file to save your selected file."
 msgstr "מוכן להעלאה. בחר באפשרות \"העלה קובץ\" כדי לשמור את הקובץ שבחרת."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:40
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:43
 msgctxt "media management"
 msgid "Refresh media list"
 msgstr "רענן את רשימת המדיה"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
 msgctxt "media management"
 msgid "Remaining uploads were cancelled. Files already saved have been kept."
 msgstr "ההעלאות הנותרות בוטלו. הקבצים שכבר נשמרו נותרו על כנם."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:60
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:63
 msgctxt "media management"
 msgid "Replace file"
 msgstr "החלף קובץ"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:55
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:58
 msgctxt "media management"
 msgid "Replace media file"
 msgstr "החלף קובץ מדיה"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:56
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
 msgctxt "media management"
 msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
 msgstr "האם להחליף את הקובץ הנוכחי בקובץ שהועלה? המשאב והטקסט הקיים בו יישארו ללא שינוי, אלא אם תבחר לעדכן אותם להלן."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:39
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:28
+msgctxt "media management"
+msgid "Resume previous import"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:21
+msgctxt "media management"
+msgid "Resume previous import?"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
 msgctxt "media management"
 msgid "Retry failed files"
 msgstr "נסה שוב את הקבצים שנכשלו"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
 msgctxt "media management"
 msgid "Retry failed imports"
 msgstr "לנסות שוב ייבואים שנכשלו"
@@ -12515,52 +12546,67 @@ msgctxt "media management"
 msgid "Review the files before uploading. Unreadable, unsupported and housekeeping files are skipped."
 msgstr "בדקו את הקבצים לפני ההעלאה. קבצים בלתי קריאים, קבצים שאינם נתמכים וקבצי תחזוקה יוחמצו."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
 msgctxt "media management"
 msgid "Save this page before dropping media into the editor."
 msgstr "שמור את הדף הזה לפני שתגרור קבצי מדיה לעורך."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:39
 msgctxt "media management"
 msgid "Saved"
 msgstr "נשמר"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
 msgctxt "media management"
 msgid "Saved in Media, but could not add to the collection. Retry to connect it."
 msgstr "נשמר ב\"מדיה\", אך לא ניתן היה להוסיף אותו לאוסף. נסה לחבר אותו שוב."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:38
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:41
 msgctxt "media management"
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
 msgstr "הקובץ נשמר ב\"מדיה\", אך לא ניתן לצרף אותו. השתמש באפשרות \"הוסף פריט מדיה\" כדי לצרף אותו."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
 msgctxt "media management"
 msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
 msgstr "נשמר תחת \"מדיה\", אך מיקום ההכנסה כבר אינו זמין. השתמש ב\"הוסף מדיה\" כדי להוסיף אותו."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:12
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgctxt "media management"
 msgid "Skipped"
 msgstr "נדלג"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:48
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:51
 msgctxt "media management"
 msgid "Some files could not be processed. See the error messages."
 msgstr "לא ניתן היה לעבד חלק מהקבצים. ראה את הודעות השגיאה."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:27
+msgctxt "media management"
+msgid "Start new import"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:23
+msgctxt "media management"
+msgid "The previous import finished. Resuming will check the files and restore any missing connections."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
+msgctxt "media management"
+msgid "This file differs from the previous import. Start a new import to save the changed file."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
 msgstr "קובץ זה חורג מגודל ההעלאה המרבי המותר בחשבונך. בחר קובץ קטן יותר."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
 msgctxt "media management"
 msgid "This file type or size is not allowed for your account."
 msgstr "סוג קובץ זה או גודלו אינם מותרים בחשבון שלך."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
 msgctxt "media management"
 msgid "This folder import is too large. Choose fewer than 10,000 entries at a time."
 msgstr "ייבוא התיקייה הזו גדול מדי. בחר פחות מ-10,000 רשומות בכל פעם."
@@ -12570,7 +12616,7 @@ msgctxt "media management"
 msgid "To include empty folders, drag the folder here. The folder picker only includes folders containing files."
 msgstr "כדי לכלול תיקיות ריקות, גרור את התיקייה לכאן. בורר התיקיות כולל רק תיקיות המכילות קבצים."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:12
 msgctxt "media management"
 msgid "Two dropped entries have the same relative path. Import them separately."
 msgstr "לשתי רשומות שנמחקו יש אותו נתיב יחסי. יש לייבא אותן בנפרד."
@@ -12580,42 +12626,42 @@ msgctxt "media management"
 msgid "Upload"
 msgstr "העלה"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:23
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgctxt "media management"
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
 msgstr "ההעלאה הושלמה. המדיה הוכנסה לטקסט שלך. שמור את הדף כדי לשמור את השינויים."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:49
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:52
 msgctxt "media management"
 msgid "Upload complete. Your files have been saved."
 msgstr "ההעלאה הושלמה. הקבצים שלך נשמרו."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:37
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:40
 msgctxt "media management"
 msgid "Upload failed"
 msgstr "ההעלאה נכשלה"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:47
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:50
 msgctxt "media management"
 msgid "Upload failed. Please try again."
 msgstr "ההעלאה נכשלה. אנא נסה שוב."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:41
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:44
 msgctxt "media management"
 msgid "Uploading"
 msgstr "העלאה"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:50
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:53
 msgctxt "media management"
 msgid "Uploading and processing your files… Please keep this page open."
 msgstr "העלאה ועיבוד הקבצים שלך… אנא השאר דף זה פתוח."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:22
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgctxt "media management"
 msgid "Uploading media to insert into your text… You can continue editing."
 msgstr "העלאת קבצי מדיה לשילוב בטקסט שלך… ניתן להמשיך בעריכה."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:37
 msgctxt "media management"
 msgid "Waiting"
 msgstr "הַמתָנָה"
@@ -12625,60 +12671,60 @@ msgctxt "media management"
 msgid "You can find and edit your uploads in Media."
 msgstr "תוכל למצוא ולערוך את הקבצים שהעלית תחת \"מדיה\"."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgctxt "media management"
 msgid "bytes"
 msgstr "בייטים"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
 msgctxt "media management"
 msgid "{done} of {total} import entries completed"
 msgstr "{done} השלמת ייבוא הרשומות מ- {total}"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:46
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:49
 msgctxt "media management"
 msgid "{filename} has a file type that is not supported here. Choose a different file."
 msgstr "סוג הקובץ {filename} אינו נתמך כאן. בחר קובץ אחר."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgctxt "media management"
 msgid "{filename} is empty and will be skipped."
 msgstr "{filename} הוא ריק ולכן יוחמץ."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:45
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:48
 msgctxt "media management"
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
 msgstr "הקובץ {filename} ריק. בחר קובץ עם תוכן. לא ניתן להעלות תיקיות."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
 msgctxt "media management"
 msgid "{filename} is too large. The maximum file size is {size}."
 msgstr "{filename} גדול מדי. גודל הקובץ המרבי הוא {size}."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
 msgctxt "media management"
 msgid "{files} files in {folders} folders · {size} · {skipped} skipped"
 msgstr "{files} קובצים בתיקיות {folders} · {size} · {skipped} הוחמצו"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:45
 msgctxt "media management"
 msgid "{saved} of {total} files saved."
 msgstr "נשמרו {saved} מתוך {total} קבצים."
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:294
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:330
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:300
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:336
 msgid "Could not upload"
 msgstr "לא ניתן היה להעלות"
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:228
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:234
 msgid "Please choose one file only."
 msgstr "אנא בחר קובץ אחד בלבד."
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:343
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:349
 msgid "The file upload is incomplete."
 msgstr "העלאת הקובץ לא הושלמה."
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:323
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:329
 msgid "Uploaded, but could not connect"
 msgstr "הועלה, אך לא ניתן היה לשייך"
 
