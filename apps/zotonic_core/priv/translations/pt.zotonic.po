@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:17\n"
+"PO-Revision-Date: 2026-12-02 14:36\n"
 "Last-Translator: \n"
 "Language-Team: Portuguese\n"
 "MIME-Version: 1.0\n"
@@ -4126,7 +4126,7 @@ msgstr "A página de edição é recarregada quando as propriedades do recurso s
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:264
 msgid "The media privacy configuration is invalid. Please contact the site administrator."
-msgstr "A configuração de privacidade dos meios de comunicação não é válida. Por favor, contacte o administrador do site."
+msgstr "A configuração de privacidade dos conteúdos multimédia é inválida. Contacte o administrador do site."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:7
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:38
@@ -16022,7 +16022,7 @@ msgstr "Comentário"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "Coordenar as casas decimais ao arredondar"
+msgstr "Número de casas decimais das coordenadas ao arredondar"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16066,7 +16066,7 @@ msgstr "Datas EXIF originais, de digitalização e da imagem, ou o carimbo de da
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:56
 msgid "EXIF subject area, converted to a focus point for image cropping."
-msgstr "Área temática EXIF, convertida num ponto de foco para o recorte da imagem."
+msgstr "Área do motivo definida nos dados EXIF, convertida num ponto de foco para recortar a imagem."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:81
 msgid "Exact coordinates"
@@ -16103,7 +16103,7 @@ msgstr "Retenção da localização"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:251
 msgid "Media privacy settings saved."
-msgstr "As definições de privacidade dos meios de comunicação foram guardadas."
+msgstr "Definições de privacidade dos conteúdos multimédia guardadas."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:7
 msgid "Metadata stripping covers JPEG, PNG and GIF. PDF and other formats are not stripped. Their extracted metadata is subject to the retention settings below."
@@ -16144,15 +16144,15 @@ msgstr "Campos selecionados"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:12
 msgid "Strip metadata from uploaded images"
-msgstr "Extrair metadados das imagens carregadas"
+msgstr "Remover metadados das imagens carregadas"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 msgid "Stripped; rendering information preserved"
-msgstr "Simplificado; informações de renderização preservadas"
+msgstr "Metadados removidos; informações de renderização preservadas"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr "A remoção de dados não é suportada para este tipo de ficheiro"
+msgstr "A remoção de metadados não é suportada para este tipo de ficheiro"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
