@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:17\n"
+"PO-Revision-Date: 2026-12-02 14:36\n"
 "Last-Translator: \n"
 "Language-Team: Polish\n"
 "MIME-Version: 1.0\n"
@@ -4544,7 +4544,7 @@ msgstr "Aktualizuj"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:5
 msgid "Update dates, location, focus point, credit, source and license where metadata is available. The privacy settings determine which metadata can be used. Missing metadata leaves existing properties unchanged."
-msgstr "W przypadku dostępności metadanych należy zaktualizować daty, lokalizację, główny motyw, informacje o autorstwie, źródło oraz licencję. Ustawienia prywatności określają, które metadane mogą być wykorzystywane. Brak metadanych nie powoduje zmian w istniejących właściwościach."
+msgstr "Zaktualizuj daty, lokalizację, punkt ostrości, informacje o autorstwie, źródło i licencję tam, gdzie dostępne są metadane. Ustawienia prywatności określają, których metadanych można użyć. Brakujące metadane pozostawiają istniejące właściwości bez zmian."
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:3
 msgid "Update resource properties from the new file’s metadata"
@@ -5328,7 +5328,7 @@ msgstr "Wprowadź moduł, klucz i wartość nowego ustawienia konfiguracji."
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:4
 #: zotonic_mod_admin_config/src/mod_admin_config.erl:114
 msgid "Privacy"
-msgstr "Polityka prywatności"
+msgstr "Prywatność"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:7
 msgid "Privacy settings are managed by the modules that collect or publish information."
@@ -16068,7 +16068,7 @@ msgstr "Komentarz"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "Podczas zaokrąglania należy uwzględnić liczbę miejsc po przecinku"
+msgstr "Liczba miejsc po przecinku współrzędnych przy zaokrąglaniu"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16080,7 +16080,7 @@ msgstr "Twórca"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
 msgid "Credit / source"
-msgstr "Źródło / autor"
+msgstr "Informacje o autorstwie / źródło"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
@@ -16100,7 +16100,7 @@ msgstr "Informacje o prawach autorskich w formacie EXIF, prawa autorskie w forma
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:28
 msgid "EXIF document name, XMP or PNG title, IPTC object name or headline, or PDF title."
-msgstr "Nazwa pliku EXIF, tytuł pliku XMP lub PNG, nazwa obiektu lub nagłówek IPTC albo tytuł pliku PDF."
+msgstr "Nazwa dokumentu EXIF, tytuł XMP lub PNG, nazwa obiektu lub nagłówek IPTC albo tytuł PDF."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:32
 msgid "EXIF or XMP description, IPTC caption, PNG description, PDF subject, or image comments. Used for the summary and body when importing text is enabled."
@@ -16112,7 +16112,7 @@ msgstr "Oryginalne dane EXIF, daty digitalizacji i daty obrazu lub sygnatura cza
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:56
 msgid "EXIF subject area, converted to a focus point for image cropping."
-msgstr "Obszar tematyczny EXIF, przekształcony w punkt ostrości służący do kadrowania obrazu."
+msgstr "Obszar fotografowanego obiektu określony w EXIF, przekształcony w punkt ostrości do kadrowania obrazu."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:81
 msgid "Exact coordinates"
@@ -16125,7 +16125,7 @@ msgstr "Metadane pliku"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:55
 msgid "Focus point"
-msgstr "Punkt centralny"
+msgstr "Punkt ostrości"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:68
 msgid "GPS latitude and longitude from EXIF or XMP. These set the GPS coordinates of the created media resource. The location retention settings below control whether they are removed, rounded or kept exactly."
@@ -16153,7 +16153,7 @@ msgstr "Ustawienia prywatności mediów zostały zapisane."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:7
 msgid "Metadata stripping covers JPEG, PNG and GIF. PDF and other formats are not stripped. Their extracted metadata is subject to the retention settings below."
-msgstr "Usuwanie metadanych dotyczy plików w formatach JPEG, PNG i GIF. Metadane z plików PDF i innych formatów nie są usuwane. Wyodrębnione metadane z tych plików podlegają poniższym ustawieniom dotyczącym okresu przechowywania."
+msgstr "Usuwanie metadanych obejmuje formaty JPEG, PNG i GIF. Z plików PDF i innych formatów metadane nie są usuwane. Wyodrębnione z nich metadane podlegają poniższym ustawieniom zachowywania."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:48
 msgid "PNG text"
@@ -16198,7 +16198,7 @@ msgstr "Oczyszczono; zachowano informacje o renderowaniu"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr "Dla tego typu pliku nie jest obsługiwane usuwanie warstw"
+msgstr "Usuwanie metadanych nie jest obsługiwane dla tego typu pliku"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
