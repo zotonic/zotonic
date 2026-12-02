@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:17\n"
+"PO-Revision-Date: 2026-12-02 14:36\n"
 "Last-Translator: \n"
 "Language-Team: Turkish\n"
 "MIME-Version: 1.0\n"
@@ -2947,7 +2947,7 @@ msgstr "Bu görselden meta veriler güvenli bir şekilde kaldırılamadı. Yükl
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:78
 msgid "Metadata stripping"
-msgstr "Meta verilerin çıkarılması"
+msgstr "Meta verilerin silinmesi"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:72
 msgid "Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped."
@@ -4265,7 +4265,7 @@ msgstr "Bu dosya çok büyük."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:260
 msgid "This image cannot be uploaded because metadata stripping is required, but no capable media processor is available."
-msgstr "Bu resim, meta verelerin kaldırılması gerektiği halde bunu yapabilecek bir medya işlemcisi bulunmadığı için yüklenemiyor."
+msgstr "Bu resim, meta verilerin kaldırılması gerektiği halde bunu yapabilecek bir medya işlemcisi bulunmadığı için yüklenemiyor."
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_flags.tpl:5
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:8
@@ -16025,7 +16025,7 @@ msgstr "Yorum"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "Yuvarlama yaparken ondalık basamakları uyumlu hale getirin"
+msgstr "Yuvarlama sırasında koordinatların ondalık basamak sayısı"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16037,7 +16037,7 @@ msgstr "Yaratıcı"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
 msgid "Credit / source"
-msgstr "Kaynak / kaynak gösterimi"
+msgstr "Kaynak gösterimi / kaynak"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
@@ -16147,15 +16147,15 @@ msgstr "Seçilen alanlar"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:12
 msgid "Strip metadata from uploaded images"
-msgstr "Yüklenen resimlerden meta verileri ayıklama"
+msgstr "Yüklenen resimlerden meta verileri kaldır"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 msgid "Stripped; rendering information preserved"
-msgstr "Çıkarılmış; görüntüleme bilgileri korunmuştur"
+msgstr "Meta veriler kaldırıldı; görüntüleme bilgileri korundu"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr "Bu dosya türü için dosya içeriğinin ayıklanması desteklenmemektedir"
+msgstr "Bu dosya türünde meta verilerin kaldırılması desteklenmiyor"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
