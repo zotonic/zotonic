@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:09\n"
+"PO-Revision-Date: 2026-12-02 14:17\n"
 "Last-Translator: \n"
 "Language-Team: Indonesian\n"
 "MIME-Version: 1.0\n"
@@ -12337,7 +12337,7 @@ msgstr "Jalur folder tidak valid atau terlalu dalam. Gunakan maksimal 32 tingkat
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:22
 msgctxt "media management"
 msgid "A recent import matches these folders, files and import settings. Resume it to reuse files and collections already saved, or start a new import to create another copy."
-msgstr ""
+msgstr "Impor terbaru sesuai dengan folder, file, dan pengaturan impor ini. Lanjutkan proses tersebut untuk menggunakan kembali file dan koleksi yang sudah disimpan, atau mulai impor baru untuk membuat salinan lain."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
@@ -12373,7 +12373,7 @@ msgstr "Tidak dapat membuat atau menghubungkan koleksi ini. Silakan coba lagi un
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
 msgctxt "media management"
 msgid "Could not open the import session. Please try selecting the folder again."
-msgstr ""
+msgstr "Tidak dapat membuka sesi impor. Silakan coba pilih folder tersebut lagi."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
@@ -12383,7 +12383,7 @@ msgstr "Tidak dapat membaca berkas atau folder ini"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
 msgid "Could not verify this file. Retry to check it again."
-msgstr ""
+msgstr "Tidak dapat memverifikasi berkas ini. Silakan coba periksa kembali."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
@@ -12403,7 +12403,7 @@ msgstr "Setiap folder, termasuk folder kosong, akan menjadi sebuah koleksi. Jika
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:24
 msgctxt "media management"
 msgid "File contents are checked before reuse. Changed files are reported without replacing existing media. Imports can be resumed for 30 days after their last activity."
-msgstr ""
+msgstr "Isi file diperiksa sebelum digunakan kembali. File yang telah diubah dilaporkan tanpa mengganti media yang sudah ada. Proses impor dapat dilanjutkan kembali dalam waktu 30 hari setelah aktivitas terakhirnya."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:11
 msgctxt "media management"
@@ -12478,12 +12478,12 @@ msgstr "Apakah Anda ingin mengganti berkas yang ada saat ini dengan berkas yang 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:28
 msgctxt "media management"
 msgid "Resume previous import"
-msgstr ""
+msgstr "Lanjutkan impor sebelumnya"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:21
 msgctxt "media management"
 msgid "Resume previous import?"
-msgstr ""
+msgstr "Lanjutkan impor sebelumnya?"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
 msgctxt "media management"
@@ -12538,17 +12538,17 @@ msgstr "Beberapa berkas tidak dapat diproses. Silakan lihat pesan kesalahannya."
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:27
 msgctxt "media management"
 msgid "Start new import"
-msgstr ""
+msgstr "Mulai impor baru"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:23
 msgctxt "media management"
 msgid "The previous import finished. Resuming will check the files and restore any missing connections."
-msgstr ""
+msgstr "Proses impor sebelumnya telah selesai. Saat dilanjutkan, sistem akan memeriksa berkas-berkas tersebut dan memulihkan koneksi yang hilang."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
 msgctxt "media management"
 msgid "This file differs from the previous import. Start a new import to save the changed file."
-msgstr ""
+msgstr "Berkas ini berbeda dari impor sebelumnya. Mulailah proses impor baru untuk menyimpan berkas yang telah diubah."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
