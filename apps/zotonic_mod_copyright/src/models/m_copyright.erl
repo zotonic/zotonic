@@ -188,7 +188,7 @@ list_creative_commons() ->
             <<"name">> => <<"CC0">>,
             <<"url">> => <<"https://creativecommons.org/publicdomain/zero/1.0/">>,
             <<"title">> => <<"CC0 Public Domain">>,
-            <<"short">> => <<"CC0 4.0">>,
+            <<"short">> => <<"CC0 1.0">>,
             <<"icons">> => [ icon(<<"cc-zero.svg">>) ]
         }
     ].

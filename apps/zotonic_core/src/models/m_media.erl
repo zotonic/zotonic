@@ -204,6 +204,8 @@ conversion require a normal upload.
                 | {max_length, non_neg_integer()}
                 | {timeout, non_neg_integer()}
                 | {expected_medium, {binary(), term()}}
+                | {media_metadata_update, boolean()}
+                | {media_metadata_keep_text, boolean()}
                 | m_rsc:update_option().
 
 -export_type([media_url/0, options/0, option/0]).
@@ -489,9 +491,11 @@ replace(Id, MediaProps, Context) ->
                     mime = Mime
                 },
                 Context),
+            Props2 = z_notifier:foldl(#media_upload_props{id = Id, mime = Mime,
+                archive_file = undefined, options = []}, Props1, Context),
             F = fun(Ctx) ->
                 {ok, _} = medium_delete(Id, Ctx),
-                {ok, Id} = medium_insert(Id, Props1#{ <<"id">> => Id }, Ctx)
+                {ok, Id} = medium_insert(Id, Props2#{ <<"id">> => Id }, Ctx)
             end,
             case z_db:transaction(F, Context) of
                 {ok, _} ->
@@ -981,7 +985,10 @@ replace_file(File, RscId, RscProps, Context) ->
 %% @doc Replaces a medium file, if the file is not in archive then a copy is
 %% made in the archive. When the resource is in the media category, then the
 %% category is adapted depending on the mime type of the uploaded file.
-%% The resource is updated with the given RscProps.
+%% The resource is updated with the given RscProps. With media_metadata_update
+%% set to true, metadata observers may also overwrite resource properties.
+%% media_metadata_keep_text defaults to true, preserving title, summary and body.
+%% Missing metadata does not clear existing properties.
 -spec replace_file(File, RscId, RscProps, Options, Context) -> {ok, RscId} | {error, term()} when
       File :: file:filename_all() | #upload{},
       RscId :: m_rsc:resource_id(),
@@ -1136,7 +1143,8 @@ notify_first_preproc(PreProc, IsFirstTry, Context) ->
 %% @doc Clean up the uploaded data, removing bits that might be harmful.
 replace_file_sanitize(RscId, PreProc, Props, Opts, Context) ->
     PreProc1 = z_media_sanitize:sanitize(PreProc, Context),
-    replace_file_db(RscId, PreProc1, Props, Opts, Context).
+    z_media_upload_prepare:run(PreProc1, Opts,
+        fun(Prepared) -> replace_file_db(RscId, Prepared, Props, Opts, Context) end, Context).
 
 -spec replace_file_db( m_rsc:resource_id() | insert_rsc, #media_upload_preprocess{}, map(), list(), z:context() ) ->
     {ok, m_rsc:resource_id()} | {error, term()}.
@@ -1233,10 +1241,15 @@ replace_file_staged(RscId, PreProc, Props, PropsM1, Medium1, Opts, Staged, Conte
                 case rsc_is_media_cat(RscId, Context) of
                     true ->
                         {ok, RscId} = m_rsc_update:update(RscId, PropsCat, Opts, Ctx);
-                    false when map_size(Props) > 0 ->
-                        {ok, RscId} = m_rsc_update:update(RscId, Props, Opts, Ctx);
                     false ->
-                        ok
+                        UpdateProps = case proplists:get_value(media_metadata_update, Opts, false) of
+                            true -> PropsM1;
+                            _ -> Props
+                        end,
+                        case map_size(UpdateProps) of
+                            0 -> ok;
+                            _ -> {ok, RscId} = m_rsc_update:update(RscId, UpdateProps, Opts, Ctx)
+                        end
                 end,
                 medium_delete(RscId, Ctx),
                 {ok, RscId}

@@ -3992,6 +3992,16 @@ modified `#media_upload_preprocess{}`
 
 -optional_callbacks([ observe_media_upload_preprocess/2, pid_observe_media_upload_preprocess/3 ]).
 
+-doc(#{
+    zotonic_keywords => ["reference", "backend_developer", "notification", "media_management", "file_uploads"]
+}).
+-doc("Compose upload transformations after sanitization and before archival. The fold accumulator is a media_upload_preprocess record or an error. Propagate errors unchanged. Replacement files must be written inside the notification temp_dir, which core cleans up after archival or failure.").
+-callback observe_media_upload_prepare(#media_upload_prepare{}, Acc, z:context()) -> Acc when
+    Acc :: #media_upload_preprocess{} | {error, term()}.
+-callback pid_observe_media_upload_prepare(pid(), #media_upload_prepare{}, Acc, z:context()) -> Acc when
+    Acc :: #media_upload_preprocess{} | {error, term()}.
+-optional_callbacks([observe_media_upload_prepare/3, pid_observe_media_upload_prepare/4]).
+
 %% Notification that a medium file has been uploaded.
 %% This is the moment to change properties, modify the file etc.
 %% The folded accumulator is the map with updated medium properties.

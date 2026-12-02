@@ -45,6 +45,10 @@
                 </div>
             {% endif %}
 
+            {% if intent == "update" %}
+                {% include "_media_upload_metadata_options.tpl" %}
+            {% endif %}
+
             {% block rsc_props %}
                 {% if intent != 'update' %}
                     {% if subject_id or is_zmedia or is_zlink %}
@@ -86,6 +90,13 @@
 
 {% javascript %}
 (function() {
+    const options = document.getElementById('{{ #form }}').querySelector('.media-replacement-options');
+    if (options) {
+        const update = options.querySelector('[name="media_metadata_update"]');
+        update.addEventListener('change', () => {
+            options.querySelector('.media-replacement-texts').hidden = !update.checked;
+        });
+    }
     let upl = document.getElementById('{{ #upload_file }}');
     let preview = document.getElementById('{{ #upload_file_preview }}');
     let preview_img = document.querySelector('#{{ #upload_file_preview }} img')

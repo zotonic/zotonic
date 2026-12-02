@@ -8,6 +8,7 @@ pkgs.mkShell {
     imagemagick
     ghostscript
     ffmpeg
+    exiftool
     postgresql
     gettext
     libiconv

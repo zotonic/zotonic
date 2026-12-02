@@ -54,7 +54,7 @@ jobs:
       - name: Install build dependencies and add user Zotonic
         run: |
           apt-get update
-          apt-get -y install sudo libseccomp-dev imagemagick ghostscript ffmpeg file
+          apt-get -y install sudo libseccomp-dev imagemagick ghostscript ffmpeg file libimage-exiftool-perl
           adduser --disabled-login zotonic
       - name: Compile
         run: make
@@ -74,11 +74,13 @@ jobs:
           sudo -u zotonic /tmp/zotonic-sandbox-seccomp-test
           cc -Wall -Wextra -Werror -pthread -o /tmp/zotonic-sandbox-probe apps/zotonic_core/test/sandbox_probe.c
           cp /tmp/zotonic-sandbox-probe /usr/lib/zotonic-sandbox-denied-probe
-          erlc -o /tmp apps/zotonic_core/test/z_exec_tests.erl apps/zotonic_core/test/z_media_preview_sandbox_tests.erl
+          ERL_LIBS=_build/default/lib erlc -o /tmp \
+            apps/zotonic_core/test/z_exec_tests.erl apps/zotonic_core/test/z_media_preview_sandbox_tests.erl \
+            apps/zotonic_core/test/z_media_exiftool_tests.erl apps/zotonic_core/test/z_media_strip_check_tests.erl
           sudo -u zotonic env SHELL=/bin/sh LANG=C.UTF-8 LC_ALL=C.UTF-8 \
-            ZOTONIC_SANDBOX_TESTS=1 ZOTONIC_SANDBOX_PROBE=/tmp/zotonic-sandbox-probe \
+            ZOTONIC_EXIFTOOL_TESTS=1 ZOTONIC_SANDBOX_TESTS=1 ZOTONIC_SANDBOX_PROBE=/tmp/zotonic-sandbox-probe \
             ZOTONIC_SANDBOX_DENIED_EXEC=/usr/lib/zotonic-sandbox-denied-probe \
             erl -noshell -pa _build/default/lib/*/ebin /tmp \
-            -eval 'case eunit:test([z_exec_tests, z_media_preview_sandbox_tests], [verbose]) of ok -> halt(0); _ -> halt(1) end.'
+            -eval '{ok, _} = application:ensure_all_started(gproc), case eunit:test([z_exec_tests, z_media_preview_sandbox_tests, z_media_exiftool_tests, z_media_strip_check_tests], [verbose]) of ok -> halt(0); _ -> halt(1) end.'
       - name: edocs
         run: make edocs

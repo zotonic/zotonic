@@ -81,7 +81,11 @@ Admin drop zones
 The admin uses `_fileuploader_dropzone.tpl` for independent uploads. Its
 `upload_options` map supports `subject_id` and `predicate` for connections,
 `id` and `is_medium` for a single-file replacement, `is_published` for creation,
-and `refresh` for offering a media-list refresh after a batch.
+`media_metadata_update` (boolean, default false) to overwrite resource properties
+from retained metadata during replacement, and `media_metadata_keep_text`
+(boolean, default true) to preserve title, summary and body. Missing metadata
+never clears existing properties. Resource edit permissions still apply.
+`refresh` offers a media-list refresh after a batch.
 Normal media and edge ACL checks still apply when the uploaded files are stored.
 
 Dialog elements with `data-fileuploader-input` only populate their native file
@@ -184,6 +188,7 @@ Delegate callbacks:
 -mod_description("Support uploading files via MQTT").
 -mod_prio(500).
 -mod_provides([fileuploader]).
+-mod_depends([mod_admin]).
 
 -behaviour(supervisor).
 
@@ -255,7 +260,7 @@ upload_files(Files, ExtraData, Context) ->
         Context,
         Ordered).
 
-do_upload({ok, #{ is_complete := true } = Status}, #{ <<"id">> := Id, <<"is_medium">> := true }, Context) ->
+do_upload({ok, #{ is_complete := true } = Status}, #{ <<"id">> := Id, <<"is_medium">> := true } = Data, Context) ->
     #{
         name := Name,
         filename := Filename,
@@ -271,8 +276,16 @@ do_upload({ok, #{ is_complete := true } = Status}, #{ <<"id">> := Id, <<"is_medi
     RscProps = #{
         <<"original_filename">> => Filename
     },
-    MediaContext = z_context:set(admin_media_update_id, m_rsc:rid(Id, Context), Context),
-    Context1 = case m_media:replace_file(TmpFile, Id, RscProps, [], MediaContext) of
+    Options = [
+        {media_metadata_update, maps:get(<<"media_metadata_update">>, Data, false) =:= true},
+        {media_metadata_keep_text, maps:get(<<"media_metadata_keep_text">>, Data, true) =/= false}
+    ],
+    % Metadata updates change editable fields: retain the stale-form warning.
+    MediaContext = case proplists:get_value(media_metadata_update, Options) of
+        true -> Context;
+        false -> z_context:set(admin_media_update_id, m_rsc:rid(Id, Context), Context)
+    end,
+    Context1 = case m_media:replace_file(TmpFile, Id, RscProps, Options, MediaContext) of
         {ok, _UpdatedId} ->
             F = z_html:escape(Filename),
             z_render:growl([ ?__("Uploaded", Context), " ", F ], Context);

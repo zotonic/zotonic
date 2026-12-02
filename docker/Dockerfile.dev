@@ -18,7 +18,7 @@ RUN apt-get update
 RUN apt-get -y install build-essential libcap2-bin libseccomp-dev libssl-dev automake autoconf \
         ncurses-dev zlib1g-dev git postgresql postgresql-client curl gettext \
         inotify-tools libnotify-bin clamav clamav-daemon ghostscript file \
-        imagemagick ffmpeg xvfb sass less vim \
+        imagemagick ffmpeg libimage-exiftool-perl xvfb sass less vim \
         gosu dumb-init
 
 # Max inotify files setting

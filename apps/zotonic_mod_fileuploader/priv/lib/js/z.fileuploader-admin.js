@@ -9,8 +9,10 @@
     let dragDepth = 0;
     const pending = new Map();
     let uploaderBusy = false;
+    let releaseTransportReload;
     const batches = new Map();
     let attempt = 0;
+    let replacementDialogOpen = false;
     const message = key => document.getElementById('fileuploader-messages')?.dataset[key] || '';
     const uploadError = error => ['eacces', 'file_not_allowed'].includes(error) ? message('notAllowed')
         : error === 'file_too_large' ? message('tooLarge') : '';
@@ -71,6 +73,36 @@
         });
     }
 
+    function confirmReplacement(zone, defaults = {}) {
+        if (replacementDialogOpen) return Promise.resolve(null);
+        const template = document.getElementById('fileuploader-replace-template');
+        if (!template) return Promise.resolve(null);
+        replacementDialogOpen = true;
+        return new Promise(resolve => {
+            z_dialog_open({title: template.dataset.title, text: template.innerHTML,
+                level: 'top', addclass: 'fileuploader-replace-dialog'});
+            const dialog = document.querySelector('.fileuploader-replace-dialog');
+            const update = dialog.querySelector('[name="media_metadata_update"]');
+            const keepText = dialog.querySelector('[name="media_metadata_keep_text"]');
+            const texts = dialog.querySelector('.media-replacement-texts');
+            if (update && keepText && texts) {
+                update.checked = defaults.media_metadata_update === true;
+                keepText.checked = defaults.media_metadata_keep_text !== false;
+                texts.hidden = !update.checked;
+                update.addEventListener('change', () => { texts.hidden = !update.checked; });
+            }
+            $(dialog).one('hidden.bs.modal', () => {
+                replacementDialogOpen = false;
+                resolve(null);
+            });
+            dialog.querySelector('.fileuploader-replace-confirm').addEventListener('click', () => {
+                resolve({media_metadata_update: update?.checked === true,
+                    media_metadata_keep_text: keepText?.checked !== false});
+                z_dialog_close('top');
+            });
+        });
+    }
+
     async function selectFiles(zone, files, dropped) {
         if (zone.getAttribute('aria-busy') === 'true' || !files.length) return;
         const input = zone.querySelector('input[type="file"]');
@@ -99,9 +131,13 @@
             report(zone, message('selected'));
             return;
         }
-        if (zone.dataset.fileuploaderConfirm && !window.confirm(zone.dataset.fileuploaderConfirm)) {
-            if (input) input.value = '';
-            return;
+        if (zone.dataset.fileuploaderConfirm) {
+            const replacement = await confirmReplacement(zone);
+            if (!replacement) {
+                if (input) input.value = '';
+                return;
+            }
+            Object.assign(options, replacement);
         }
         if (!zone.id) zone.id = 'fileuploader-' + crypto.randomUUID();
         const batch = { zone, refresh: options.refresh, options: { ...options, refresh: false }, items: files.map(file => ({file, state: 'queued', percentage: 0})) };
@@ -210,13 +246,17 @@
         retry.className = 'btn btn-default';
         retry.textContent = message(batch.folderImport ? 'folderRetry' : 'retry');
         retry.hidden = true;
-        retry.addEventListener('click', () => {
+        retry.addEventListener('click', async () => {
             if (pending.has(batch.zone.id)) return;
             if (batch.form) {
                 batch.form.requestSubmit();
                 return;
             }
-            if (batch.zone.dataset.fileuploaderConfirm && !window.confirm(batch.zone.dataset.fileuploaderConfirm)) return;
+            if (batch.zone.dataset.fileuploaderConfirm) {
+                const replacement = await confirmReplacement(batch.zone, batch.options);
+                if (!replacement) return;
+                Object.assign(batch.options, replacement);
+            }
             batch.items.filter(item => item.state === 'failed' || (batch.folderImport && item.state === 'unattached')).forEach(item => {
                 item.state = 'queued';
                 item.error = '';
@@ -278,6 +318,7 @@
 
     function startBatch(batch) {
         const {zone} = batch;
+        batch.releaseReload = window.z_admin_edit_version?.holdReload?.();
         pending.set(zone.id, zone);
         zone.setAttribute('aria-busy', 'true');
         report(zone, message(batch.editor ? 'editorUploading' : 'uploading'), 'uploading');
@@ -302,6 +343,7 @@
             batch.items.filter(item => item.state !== 'failed').forEach(item => item.file = {name: item.file.name});
             if (!batch.items.some(item => item.state === 'failed')) batch.dispose?.();
             updateBatch(batch);
+            batch.releaseReload?.();
             return;
         }
         batch.cancelling = false;
@@ -377,15 +419,21 @@
         }
         batch.current.percentage = failed ? batch.current.percentage : 100;
         nextFile(batch);
+        if (!failed && batch.options?.is_medium && batch.options.media_metadata_update) {
+            // Finish upload feedback and release navigation guards before reloading.
+            setTimeout(() => window.z_admin_edit_version?.expectChange(batch.options.id), 0);
+        }
     }
 
     function startDialog({target, upload_id: uploadId, files}) {
+        if (pending.has(target)) return;
         const form = document.getElementById(target);
         if (!form?.hasAttribute('data-fileuploader-feedback')) return;
         const zone = form.closest('[data-fileuploader-input]');
         const items = files.map(({file}) => ({file, state: 'uploading', percentage: 0}));
         if (!items.length) return;
         const batch = {zone: form, form, inputZone: zone, items, current: items[0], attempt: uploadId};
+        batch.releaseReload = window.z_admin_edit_version?.holdReload?.();
         batches.set(target, batch);
         pending.set(target, form);
         form.setAttribute('aria-busy', 'true');
@@ -414,6 +462,7 @@
         updateBatch(batch);
         // Success keeps the normal close/redirect actions; retain failed inputs for retry.
         if (!failed) batches.delete(target);
+        batch.releaseReload?.();
     }
 
     cotonic.ready.then(() => {
@@ -443,6 +492,12 @@
         });
         cotonic.broker.subscribe('model/fileuploader/event/busy', msg => {
             uploaderBusy = msg.payload;
+            if (uploaderBusy && !releaseTransportReload) {
+                releaseTransportReload = window.z_admin_edit_version?.holdReload?.();
+            } else if (!uploaderBusy) {
+                releaseTransportReload?.();
+                releaseTransportReload = undefined;
+            }
         });
         cotonic.broker.subscribe('model/fileuploader/event/admin-failure', msg => finish(msg.payload.target, true, msg.payload.upload_id, false, msg.payload.error));
         cotonic.broker.subscribe('model/fileuploader/event/admin-complete', msg => finish(msg.payload.target, msg.payload.failed, msg.payload.upload_id, msg.payload.saved, undefined, msg.payload.media_id));

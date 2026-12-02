@@ -46,7 +46,7 @@ jobs:
       - name: Install build dependencies and add user Zotonic
         run: |
           apt-get update
-          apt-get -y install sudo libseccomp-dev
+          apt-get -y install sudo libseccomp-dev libimage-exiftool-perl
           adduser --disabled-login zotonic
       - name: Compile
         run: |

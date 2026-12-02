@@ -53,3 +53,17 @@ The following mappings should be considered:
 
  * `rights`  schema:license / dcterms:license
  * `rights_attribution`  schema:copyrightHolder / dcterms:rightsHolder
+
+Media metadata imports
+----------------------
+
+On new image/PDF resources, retained credit fills `rights_attribution`; source
+text and HTTP(S) links fill `provenance_html` and `provenance_url`. Recognized
+license codes, short names and URLs fill `rights`. Existing values win, and
+replacement uploads do not change these properties. No copyright year is inferred.
+
+With `mod_media_exif` enabled, select **Credit / source** and **License** in the
+uploaded-media retention settings (or retain all metadata). Raw metadata that the
+privacy policy discards is not imported. Unsupported license versions and free-form
+usage terms remain in the medium metadata for review; they are not converted to a
+different license. Keywords remain medium metadata and do not create tag resources.

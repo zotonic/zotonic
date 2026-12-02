@@ -39,10 +39,14 @@ is supported for local execution; remote processing requires the site context.
 
 ## Application profiles
 
-Supported profiles are `imagemagick`, `imagemagick_pdf`, `ffmpeg`, `ffmpeg_preview`, `ffprobe`
-and `file`. Each supplies resource limits and access to the selected tools,
+Supported profiles are `imagemagick`, `imagemagick_pdf`, `ffmpeg`, `ffmpeg_preview`, `ffprobe`,
+`exiftool`, `exiftool_strip` and `file`. Each supplies resource limits and access to the selected tools,
 runtime libraries and application configuration/assets. The PDF profile also
-permits Ghostscript. ImageMagick's root-maintained `policy.xml` is read as
+permits Ghostscript. The optional `exiftool` profile permits ExifTool and Perl
+for read-only PDF metadata extraction, with bounded output and probe limits.
+`exiftool_strip` uses image-sized file limits and probe timeouts for new image output.
+Both grant the specific Homebrew wrapper target and its Perl interpreter when installed.
+ImageMagick's root-maintained `policy.xml` is read as
 installed and is never changed or bypassed by this module.
 `ffmpeg_preview` uses the same sandbox and configured grants as `ffmpeg`, but
 the media runner schedules it in the general pool instead of the render pool.
@@ -138,7 +142,7 @@ Build, deployment and integration-test details are in
 -include("../media/z_media_limits.hrl").
 -include_lib("kernel/include/logger.hrl").
 
--type profile() :: imagemagick | imagemagick_pdf | ffmpeg | ffmpeg_preview | ffprobe | file.
+-type profile() :: imagemagick | imagemagick_pdf | ffmpeg | ffmpeg_preview | ffprobe | exiftool | exiftool_strip | file.
 
 -type os_command() :: iodata().
 -type os_command_opts() :: #{
@@ -289,6 +293,10 @@ profile(ffprobe) ->
         file_size => ?PROBE_FILE_SIZE,
         cpu => ?MAX_PROBE_TIMEOUT div 1000
     };
+profile(exiftool_strip) ->
+    (profile(imagemagick))#{timeout => ?PROBE_TIMEOUT};
+profile(exiftool) ->
+    (profile(ffprobe))#{max_size => 1024 * 1024};
 profile(file) ->
     #{
         timeout => ?FILE_TIMEOUT,
@@ -351,6 +359,10 @@ profile_read(ffmpeg) ->
         "/usr/share/ffmpeg",
         "/usr/local/share/ffmpeg"
     ];
+profile_read(exiftool_strip) ->
+    profile_read(exiftool);
+profile_read(exiftool) ->
+    ["/usr/share/perl5", "/usr/share/perl", "/usr/local/share/perl5"];
 profile_read(ffprobe) ->
     profile_read(ffmpeg).
 
@@ -392,6 +404,8 @@ runtime_execute(Profile) ->
         imagemagick_pdf -> ["magick", "convert", "identify", "gs"];
         ffmpeg -> ["ffmpeg"];
         ffprobe -> ["ffprobe"];
+        exiftool -> ["exiftool", "perl", "env"];
+        exiftool_strip -> ["exiftool", "perl", "env"];
         file -> ["file"]
     end,
     Shell = case os:type() of
@@ -402,7 +416,35 @@ runtime_execute(Profile) ->
     %% Library directories are readable, but never recursively executable.
     existing(["/bin/sh"] ++ Shell)
         ++ [P || B <- Binaries, P <- [os:find_executable(B)], P =/= false]
+        ++ exiftool_execute(Profile)
         ++ extra_paths(Profile, execute).
+
+%% Homebrew installs a shell wrapper which executes libexec/bin/exiftool;
+%% that Perl script can name a versioned interpreter absent from PATH.
+%% Grant only these installed files and their declared interpreters.
+exiftool_execute(Profile) when Profile =:= exiftool; Profile =:= exiftool_strip ->
+    Scripts = existing([
+        "/opt/homebrew/opt/exiftool/libexec/bin/exiftool",
+        "/usr/local/opt/exiftool/libexec/bin/exiftool"
+    ]) ++ case os:find_executable("exiftool") of false -> []; P -> [P] end,
+    Scripts ++ lists:append([script_interpreter(P) || P <- Scripts]);
+exiftool_execute(_) -> [].
+
+script_interpreter(Path) ->
+    case file:open(Path, [read, binary, raw]) of
+        {ok, Fd} ->
+            try
+                case file:read(Fd, 512) of
+                    {ok, <<"#!/", _/binary>> = Header} ->
+                        case re:run(Header, <<"^#!(/[^\\s]+)">>, [{capture, [1], list}]) of
+                            {match, [Interpreter]} -> existing([Interpreter]);
+                            _ -> []
+                        end;
+                    _ -> []
+                end
+            after file:close(Fd) end;
+        _ -> []
+    end.
 
 existing(Paths) ->
     [P || P <- Paths, {ok, _} <- [file:read_file_info(P)]].

@@ -7,7 +7,10 @@
     </button>
     <span>{% if is_overview %}{_ This page has changed. Reload to see the latest translations. _}{% else %}{_ This page has changed elsewhere. Reload to get the latest version before saving. _}{% endif %}</span>
     <button type="button" class="btn btn-warning" data-edit-version-reload
-            data-confirm="{_ Reloading discards any unsaved changes in this form. Continue? _}">{_ Reload page _}</button>
+            data-title="{_ Reload updated page _}"
+            data-changed="{_ The resource properties have changed. Reload the page to display the updated values. _}"
+            data-cancel="{_ Keep editing _}"
+            data-confirm="{_ Reloading discards any unsaved changes on this page. Continue? _}">{_ Reload page _}</button>
 </div>
 {% javascript %}
     window.z_admin_edit_version.watch("{{ version_form|default:"rscform"|escapejs }}", {{ id }});

@@ -51,3 +51,12 @@
      data-selected="{_ Ready to upload. Choose Upload file to save your selected file. _}"></div>
 
 {% include "_fileuploader_folder_dialog.tpl" %}
+
+<template id="fileuploader-replace-template" data-title="{_ Replace media file _}">
+    <p>{_ Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below. _}</p>
+    {% include "_media_upload_metadata_options.tpl" %}
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal" autofocus>{_ Cancel _}</button>
+        <button type="button" class="btn btn-primary fileuploader-replace-confirm">{_ Replace file _}</button>
+    </div>
+</template>

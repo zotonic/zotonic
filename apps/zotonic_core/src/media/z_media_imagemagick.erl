@@ -226,6 +226,34 @@ fetch_remote(#{url := Base, token := Token}) ->
     end.
 
 decode(Body) ->
+    case decode_imagemagick(Body) of
+        {ok, Info} ->
+            Available = case Body of
+                #{<<"exiftool">> := #{<<"available">> := true}} -> true;
+                _ -> false
+            end,
+            ExifTool = maps:get(<<"exiftool">>, Body, #{}),
+            Formats = case ExifTool of
+                #{<<"strip_version">> := 1, <<"strip_formats">> := F} when is_list(F), Available ->
+                    [M || M <- z_media_exiftool:strip_formats(), lists:member(M, F)];
+                _ -> []
+            end,
+            {ok, Info#{exiftool => tool_version(ExifTool, #{available => Available, strip_formats => Formats}),
+                ffmpeg => decode_ffmpeg(Body)}};
+        Error -> Error
+    end.
+
+%% Missing capability data from older runners is not proof that FFmpeg is absent.
+decode_ffmpeg(#{<<"ffmpeg">> := #{<<"available">> := Available} = Info}) when is_boolean(Available) ->
+    tool_version(Info, #{reported => true, available => Available});
+decode_ffmpeg(_) -> #{reported => false}.
+
+tool_version(#{<<"version">> := Version}, #{available := true} = Info)
+        when is_binary(Version), byte_size(Version) > 0, byte_size(Version) =< 128 ->
+    Info#{version => Version};
+tool_version(_, Info) -> Info.
+
+decode_imagemagick(Body) ->
     try Body of
         #{<<"imagemagick">> := #{<<"available">> := false}} -> {ok, missing()};
         #{<<"imagemagick">> := #{<<"tool">> := Tool, <<"version">> := Version, <<"major">> := Major}}

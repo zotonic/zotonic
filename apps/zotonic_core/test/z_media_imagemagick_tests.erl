@@ -54,7 +54,7 @@ version_probe() ->
         end),
         z_media_imagemagick:clear_cache(),
         %% Remote-only discovery must work before any local tool is probed.
-        ?assertMatch(#{major := 6, legacy := true}, z_media_imagemagick:selected()),
+        ?assertMatch(#{major := 6, legacy := true, exiftool := #{strip_formats := []}, ffmpeg := #{reported := false}}, z_media_imagemagick:selected()),
         ?assertEqual(0, meck:num_calls(z_exec, run, '_')),
         ?assertMatch(#{version := <<"7.1.2-3">>}, z_media_imagemagick:local()),
         z_media_imagemagick:local(),
@@ -98,9 +98,14 @@ version_probe() ->
         receive {version_warning, _, _} -> error(repeated_warning) after 50 -> ok end,
         %% Minor and patch differences within the same major must not warn.
         ets:insert(Counter, {reply, {ok, json(#{imagemagick => #{
-            available => true, tool => <<"magick">>, major => 7, version => <<"7.0.8-1">>}})}}),
+            available => true, tool => <<"magick">>, major => 7, version => <<"7.0.8-1">>},
+            exiftool => #{available => true, version => <<"13.55">>, strip_version => 1,
+                strip_formats => [<<"image/jpeg">>, <<"application/pdf">>]},
+            ffmpeg => #{available => true, version => <<"8.0.1">>}})}}),
         expire(remote),
-        ?assertMatch(#{major := 7}, z_media_imagemagick:selected()),
+        ?assertMatch(#{major := 7, exiftool := #{version := <<"13.55">>, strip_formats := [<<"image/jpeg">>]},
+            ffmpeg := #{reported := true, available := true, version := <<"8.0.1">>}},
+            z_media_imagemagick:selected()),
         receive {version_warning, _, _} -> error(same_major_warning) after 50 -> ok end,
         ets:insert(Counter, {reply, {error, timeout}}),
         expire(remote),

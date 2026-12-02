@@ -1047,6 +1047,15 @@
     post_insert_fun :: function() | undefined
 }).
 
+%% @doc Compose file transformations after sanitization and before archival.
+%% Type: foldl. Accumulator: #media_upload_preprocess{} | {error, Reason}.
+%% Observers MUST propagate an error accumulator unchanged. Write replacement
+%% files only inside temp_dir; core removes it after archival or on failure.
+-record(media_upload_prepare, {
+    options = [] :: list(),
+    temp_dir :: file:filename_all()
+}).
+
 %% @doc Notification that a medium file has been uploaded.
 %% This is the moment to change properties, modify the file etc.
 %% The folded accumulator is the map with updated medium properties.

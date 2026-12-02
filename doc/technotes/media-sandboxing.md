@@ -3,7 +3,7 @@
 Media commands use `z_exec:run(Profile, Command, Options)`. Existing `run/1,2`
 callers keep their existing behavior; backups and other server commands are not
 assigned a media policy. Profiles are `file`, `imagemagick`, `imagemagick_pdf`,
-`ffmpeg`, `ffmpeg_preview`, and `ffprobe`.
+`ffmpeg`, `ffmpeg_preview`, `ffprobe`, `exiftool`, and `exiftool_strip`.
 
 `ffmpeg_preview` marks lightweight video thumbnails and audio artwork extraction
 for the media runner's general worker pool. Full `ffmpeg` conversions use its
@@ -231,3 +231,22 @@ delegate is tested directly so that tests need not modify or bypass the
 administrator's ImageMagick policy. Linux additionally tests descendant
 process-group escape denial, user namespace and mount API denials, and ordinary
 fork/thread creation, including in descendants.
+
+## Metadata privacy
+
+`exiftool` reads PDF metadata with probe limits and a 1 MiB output limit.
+`exiftool_strip` writes a new JPEG, PNG or GIF using a 60-second default timeout,
+image resource limits and a 1 GiB file ceiling. The client verifies compressed
+image data and rendering information before archiving the result. PDF stripping
+is not supported. An enabled stripping policy rejects supported-image uploads if
+no capable processor is available or verification fails.
+
+Both profiles grant Perl libraries and only specific executables. Homebrew's
+ExifTool wrapper, libexec script and declared interpreter are supported without
+making the Cellar executable recursively. Custom installations may need explicit
+read/execute grants for both profiles. ExifTool config loading is disabled.
+
+Run the opt-in native tests with `ZOTONIC_EXIFTOOL_TESTS=1` and ExifTool installed:
+`z_media_exiftool_tests` and `z_media_strip_check_tests`. The latter also exercises
+runner upload/output transport with all three image formats. These tests require
+a host that permits Zotonic's native sandbox to initialize.
