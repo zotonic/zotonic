@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 12:00\n"
+"PO-Revision-Date: 2026-12-02 13:06\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "MIME-Version: 1.0\n"
@@ -850,7 +850,7 @@ msgstr "已发布的规则"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_config_privacy_panel.tpl:3
 msgid "Resource privacy and access rules determine who can read personal information."
-msgstr ""
+msgstr "资源隐私和访问规则决定了谁可以查阅个人信息。"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:41
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:71
@@ -868,7 +868,7 @@ msgstr "已恢复规则"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_config_privacy_panel.tpl:4
 msgid "Review access control rules"
-msgstr ""
+msgstr "查看访问控制规则"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_change_category.tpl:17
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:183
@@ -1149,12 +1149,12 @@ msgstr "将文件拖放到此面板的任意位置，即可上传并将其作为
 #: zotonic_mod_admin/priv/templates/_admin_edit_connection_list.tpl:10
 msgctxt "media management"
 msgid "Drag files or folders here to upload and add them to this collection."
-msgstr ""
+msgstr "将文件或文件夹拖放到此处，即可上传并将其添加到此收藏集中。"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:116
 msgctxt "media management"
 msgid "Drag files or folders onto this page to add them to Media."
-msgstr ""
+msgstr "将文件或文件夹拖放到此页面上，即可将其添加到“媒体”中。"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:120
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:11
@@ -1171,7 +1171,7 @@ msgstr "文件/媒体内容"
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
 msgctxt "media management"
 msgid "Files upload immediately. Folders are reviewed before importing."
-msgstr ""
+msgstr "文件会立即上传。文件夹在导入前会经过审核。"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:36
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:37
@@ -1429,7 +1429,7 @@ msgstr "+ 添加页面区块"
 
 #: zotonic_mod_admin/priv/templates/_rsc_edge_collection_count.tpl:3
 msgid "1 item"
-msgstr ""
+msgstr "1 件"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_title.tpl:2
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:32
@@ -1699,7 +1699,7 @@ msgstr "附加媒体"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:51
 msgid "Audio/video conversion and video previews"
-msgstr ""
+msgstr "音频/视频转换和视频预览"
 
 #: zotonic_mod_admin/src/mod_admin.erl:581
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:41
@@ -1782,11 +1782,11 @@ msgstr "缓存已经被刷新。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:7
 msgid "Capabilities"
-msgstr ""
+msgstr "功能"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:64
 msgid "Capabilities and versions could not be retrieved."
-msgstr ""
+msgstr "无法获取功能和版本信息。"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:8
 msgid "Category name:"
@@ -2622,7 +2622,7 @@ msgstr "如果未选中，则访问者始终会被重定向到此页面的规范
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:27
 msgid "Image identification and previews"
-msgstr ""
+msgstr "图像识别与预览"
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:21
 msgid "ImageMagick (local)"
@@ -2699,11 +2699,11 @@ msgstr "每页项目"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:12
 msgid "Keep editing"
-msgstr ""
+msgstr "继续编辑"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:8
 msgid "Keep existing title, summary and body"
-msgstr ""
+msgstr "保留现有的标题、摘要和正文"
 
 #: zotonic_mod_admin/priv/templates/_edit_medium_language.tpl:14
 msgid "Language independent"
@@ -2773,7 +2773,7 @@ msgstr "本地沙盒"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:44
 msgid "Local tools"
-msgstr ""
+msgstr "本地工具"
 
 #: zotonic_mod_admin/priv/templates/_admin_menu.tpl:82
 #: zotonic_site_status/priv/templates/_menu.tpl:5
@@ -2920,19 +2920,19 @@ msgstr "媒体更新。"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:262
 msgid "Metadata could not be removed safely from this image. The upload has been stopped."
-msgstr ""
+msgstr "无法安全地从该图片中删除元数据。上传已停止。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:78
 msgid "Metadata stripping"
-msgstr ""
+msgstr "元数据剥离"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:72
 msgid "Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped."
-msgstr ""
+msgstr "元数据剥离功能仅支持图像。虽然可以提取 PDF 中的元数据，但不会剥离 PDF 文件本身。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:86
 msgid "Metadata stripping unavailable"
-msgstr ""
+msgstr "无法删除元数据"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:32
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:33
@@ -3158,7 +3158,7 @@ msgstr "不受保护"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:42
 msgid "Not reported"
-msgstr ""
+msgstr "未报告"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:35
 msgid "Not running"
@@ -3201,7 +3201,7 @@ msgstr "图像方向"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:75
 msgid "PDF metadata extraction"
-msgstr ""
+msgstr "PDF元数据提取"
 
 #: zotonic_mod_admin/priv/templates/blocks/_admin_edit_block_li_header.tpl:4
 #: zotonic_mod_admin/priv/templates/blocks/_admin_edit_block_li_text.tpl:4
@@ -3262,7 +3262,7 @@ msgstr "页面概览"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_parent_collections.tpl:5
 msgid "Part of collection:"
-msgstr ""
+msgstr "所属系列："
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:6
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:10
@@ -3486,11 +3486,11 @@ msgstr "刷新页面"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:10
 msgid "Reload updated page"
-msgstr ""
+msgstr "重新加载更新后的页面"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:13
 msgid "Reloading discards any unsaved changes on this page. Continue?"
-msgstr ""
+msgstr "重新加载将清除该页面上所有未保存的更改。继续吗？"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:27
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:29
@@ -3579,7 +3579,7 @@ msgstr "请重新运行该站点的架构安装程序。该站点将停止运行
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:69
 msgid "Runner availability and tool capabilities are cached for up to one minute. Failed probes are retried after five seconds. Refresh this page to check again."
-msgstr ""
+msgstr "运行器的可用性和工具功能会在缓存中保留最多一分钟。检测失败的情况将在五秒后重试。请刷新此页面以再次检查。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance_state.tpl:2
@@ -4099,11 +4099,11 @@ msgstr "类别树正在重建。这可能需要很长的时间。"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:6
 msgid "The edit page reloads when resource properties change. If you have unsaved edits, you will be asked before reloading."
-msgstr ""
+msgstr "当资源属性发生变化时，编辑页面会重新加载。如果您有未保存的编辑内容，系统会在重新加载前征得您的确认。"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:264
 msgid "The media privacy configuration is invalid. Please contact the site administrator."
-msgstr ""
+msgstr "媒体隐私设置无效。请联系网站管理员。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:7
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:38
@@ -4144,7 +4144,7 @@ msgstr "查询文本为空。"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:11
 msgid "The resource properties have changed. Reload the page to display the updated values."
-msgstr ""
+msgstr "资源属性已发生变化。请刷新页面以显示更新后的值。"
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:80
 msgid "The search index is rebuilding. Depending on the database size, this can take a long time."
@@ -4242,7 +4242,7 @@ msgstr "这个文件太大。"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:260
 msgid "This image cannot be uploaded because metadata stripping is required, but no capable media processor is available."
-msgstr ""
+msgstr "无法上传此图片，因为需要去除元数据，但目前没有可用的媒体处理器。"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_flags.tpl:5
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:8
@@ -4299,7 +4299,7 @@ msgstr "这个资源的创建模块是"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:53
 msgid "This runner does not report FFmpeg capabilities."
-msgstr ""
+msgstr "该运行器不会报告 FFmpeg 的功能。"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:69
 msgid "This runs the site's schema installation again and stops and restarts the site. Your existing data will be preserved. Continue?"
@@ -4355,7 +4355,7 @@ msgstr "连接太多，仅显示第一个和最后一个。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:5
 msgid "Tool / version"
-msgstr ""
+msgstr "工具 / 版本"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:13
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:21
@@ -4419,7 +4419,7 @@ msgstr "未发表"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:54
 msgid "Unreachable"
-msgstr ""
+msgstr "无法联系"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
@@ -4477,11 +4477,11 @@ msgstr "更新"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:5
 msgid "Update dates, location, focus point, credit, source and license where metadata is available. The privacy settings determine which metadata can be used. Missing metadata leaves existing properties unchanged."
-msgstr ""
+msgstr "如有元数据，请更新日期、位置、焦点、署名、来源和许可信息。隐私设置决定了哪些元数据可以使用。如果元数据缺失，现有属性将保持不变。"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:3
 msgid "Update resource properties from the new file’s metadata"
-msgstr ""
+msgstr "根据新文件的元数据更新资源属性"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:17
 msgid "Update selected pages"
@@ -4882,7 +4882,7 @@ msgstr "查看站点"
 
 #: zotonic_mod_admin/priv/templates/_rsc_edge_collection_count.tpl:5
 msgid "{count} items"
-msgstr ""
+msgstr "{count} 项目"
 
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:25
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:221
@@ -5261,11 +5261,11 @@ msgstr "请填写新配置项的模块、键和值。"
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:4
 #: zotonic_mod_admin_config/src/mod_admin_config.erl:114
 msgid "Privacy"
-msgstr ""
+msgstr "隐私"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:7
 msgid "Privacy settings are managed by the modules that collect or publish information."
-msgstr ""
+msgstr "隐私设置由收集或发布信息的模块进行管理。"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_panel.tpl:29
 msgid "Regenerate certificate"
@@ -5482,7 +5482,7 @@ msgstr "Windows"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:9
 msgid "You do not have permission to change privacy settings."
-msgstr ""
+msgstr "您无权更改隐私设置。"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:170
 msgid "You must be an administrator to view or change the email configuration."
@@ -7048,7 +7048,7 @@ msgstr "已经存在一种等效的分析指标。"
 
 #: zotonic_mod_analytics/priv/templates/_admin_config_privacy_panel.tpl:2
 msgid "Analytics"
-msgstr ""
+msgstr "分析"
 
 #: zotonic_mod_analytics/priv/templates/_admin_config_privacy_panel.tpl:4
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:2
@@ -7540,7 +7540,7 @@ msgstr "保存期限"
 
 #: zotonic_mod_analytics/priv/templates/_admin_config_privacy_panel.tpl:3
 msgid "Review which measurements collect information and their retention limits."
-msgstr ""
+msgstr "请核对哪些指标会收集信息，以及这些信息的保留期限。"
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_event_options.tpl:5
 msgid "SMTP (Email) — sent, retries, failures and bounces"
@@ -9979,7 +9979,7 @@ msgstr "单击以更改 cookie 设置"
 
 #: zotonic_mod_cookie_consent/priv/templates/_admin_config_privacy_panel.tpl:2
 msgid "Cookie consent"
-msgstr ""
+msgstr "Cookie 同意"
 
 #: zotonic_mod_cookie_consent/priv/templates/_admin_edit_content.name.cookie_consent.tpl:6
 msgid "Cookie consent settings"
@@ -9999,7 +9999,7 @@ msgstr "Cookie 类型的详细说明。如果你不想显示某类 Cookie，请�
 
 #: zotonic_mod_cookie_consent/priv/templates/_admin_config_privacy_panel.tpl:3
 msgid "Edit cookie consent information"
-msgstr ""
+msgstr "编辑 Cookie 同意信息"
 
 #: zotonic_mod_cookie_consent/priv/templates/_admin_edit_content.name.cookie_consent.tpl:19
 msgid "Functional"
@@ -12333,7 +12333,7 @@ msgstr "Zotonic 可以将上传的文件和调整大小后的文件存储在云�
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
 msgctxt "media management"
 msgid "A folder path is invalid or too deep. Use at most 32 levels."
-msgstr ""
+msgstr "文件夹路径无效或层级过深。请将层级限制在最多 32 层。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
 msgctxt "media management"
@@ -12349,7 +12349,7 @@ msgstr "已取消"
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_picker.tpl:4
 msgctxt "media management"
 msgid "Choose folder"
-msgstr ""
+msgstr "选择文件夹"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:43
 msgctxt "media management"
@@ -12359,17 +12359,17 @@ msgstr "本次上传请一次只选择一个文件。尚未上传任何文件。
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
 msgctxt "media management"
 msgid "Collection ready"
-msgstr ""
+msgstr "已准备好入藏"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
 msgid "Could not create or connect this collection. Retry to continue."
-msgstr ""
+msgstr "无法创建或连接此集合。请重试以继续。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
 msgctxt "media management"
 msgid "Could not read this file or folder"
-msgstr ""
+msgstr "无法读取此文件或文件夹"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
@@ -12384,12 +12384,12 @@ msgstr "将文件拖放到文本中你希望插入的位置。"
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:8
 msgctxt "media management"
 msgid "Each folder, including empty folders, becomes a collection. Otherwise the files are imported without creating collections. Existing collections are not merged."
-msgstr ""
+msgstr "每个文件夹（包括空文件夹）都会成为一个集合。否则，文件将被导入，但不会创建集合。现有集合不会被合并。"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:11
 msgctxt "media management"
 msgid "Files and folders"
-msgstr ""
+msgstr "文件和文件夹"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:44
 msgctxt "media management"
@@ -12399,22 +12399,22 @@ msgstr "无法上传文件夹。请改选文件夹内的文件。"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
 msgctxt "media management"
 msgid "Housekeeping file or folder"
-msgstr ""
+msgstr "管理文件或文件夹"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:7
 msgctxt "media management"
 msgid "Import as nested collections"
-msgstr ""
+msgstr "作为嵌套集合导入"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
 msgctxt "media management"
 msgid "Import finished. Saved files and collections have been kept."
-msgstr ""
+msgstr "导入已完成。已保存的文件和收藏集均已保留。"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:4
 msgctxt "media management"
 msgid "Import folders"
-msgstr ""
+msgstr "导入文件夹"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
@@ -12424,7 +12424,7 @@ msgstr "正在处理…"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
 msgctxt "media management"
 msgid "Reading folders… You can cancel before anything is uploaded."
-msgstr ""
+msgstr "读取文件夹… 在任何文件上传之前，您都可以取消操作。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:51
 msgctxt "media management"
@@ -12444,17 +12444,17 @@ msgstr "剩余的上传已被取消。已保存的文件仍被保留。"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:60
 msgctxt "media management"
 msgid "Replace file"
-msgstr ""
+msgstr "替换文件"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:55
 msgctxt "media management"
 msgid "Replace media file"
-msgstr ""
+msgstr "替换媒体文件"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:56
 msgctxt "media management"
 msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
-msgstr ""
+msgstr "要用此上传文件替换当前文件吗？除非您在下方选择更新，否则该资源及其现有文本将保持不变。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:39
 msgctxt "media management"
@@ -12464,12 +12464,12 @@ msgstr "重试失败的文件"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
 msgctxt "media management"
 msgid "Retry failed imports"
-msgstr ""
+msgstr "重试导入失败的操作"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:6
 msgctxt "media management"
 msgid "Review the files before uploading. Unreadable, unsupported and housekeeping files are skipped."
-msgstr ""
+msgstr "上传前请检查文件。无法读取、不受支持以及管理文件将被跳过。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgctxt "media management"
@@ -12484,7 +12484,7 @@ msgstr "已保存"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgctxt "media management"
 msgid "Saved in Media, but could not add to the collection. Retry to connect it."
-msgstr ""
+msgstr "已保存到“媒体”中，但无法添加到收藏夹。请重试连接。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:38
 msgctxt "media management"
@@ -12519,17 +12519,17 @@ msgstr "你的账户不允许上传此文件类型或此大小的文件。"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgctxt "media management"
 msgid "This folder import is too large. Choose fewer than 10,000 entries at a time."
-msgstr ""
+msgstr "此文件夹的导入数据量过大。请每次选择少于 10,000 条记录。"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:10
 msgctxt "media management"
 msgid "To include empty folders, drag the folder here. The folder picker only includes folders containing files."
-msgstr ""
+msgstr "若要包含空文件夹，请将文件夹拖放到此处。文件夹选择器仅包含含有文件的文件夹。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
 msgctxt "media management"
 msgid "Two dropped entries have the same relative path. Import them separately."
-msgstr ""
+msgstr "有两个已删除的条目具有相同的相对路径。请分别导入它们。"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:14
 msgctxt "media management"
@@ -12589,7 +12589,7 @@ msgstr "字节"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
 msgctxt "media management"
 msgid "{done} of {total} import entries completed"
-msgstr ""
+msgstr "{done} {total} 的导入条目已完成"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:46
 msgctxt "media management"
@@ -12599,7 +12599,7 @@ msgstr "{filename} 的文件类型在此处不受支持。请选择其他文件�
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
 msgctxt "media management"
 msgid "{filename} is empty and will be skipped."
-msgstr ""
+msgstr "{filename} 为空，将被跳过。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:45
 msgctxt "media management"
@@ -12614,7 +12614,7 @@ msgstr "{filename} 文件太大。最大文件大小为 {size}。"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
 msgid "{files} files in {folders} folders · {size} · {skipped} skipped"
-msgstr ""
+msgstr "{files} {folders} 文件夹中的文件 · {size} · {skipped} 已跳过"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
 msgctxt "media management"
@@ -15898,229 +15898,229 @@ msgstr "{count} 来自列表查询"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:89
 msgid "0 decimal places — approximately 100 km"
-msgstr ""
+msgstr "0个小数位 — 约100公里"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:90
 msgid "1 decimal place — approximately 10 km"
-msgstr ""
+msgstr "小数点后1位——约10公里"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:91
 msgid "2 decimal places — approximately 1 km"
-msgstr ""
+msgstr "小数点后2位——约1公里"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:92
 msgid "3 decimal places — approximately 100 m"
-msgstr ""
+msgstr "小数点后3位——约100米"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:93
 msgid "4 decimal places — approximately 10 m"
-msgstr ""
+msgstr "小数点后4位——约10米"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:94
 msgid "5 decimal places — approximately 1 m"
-msgstr ""
+msgstr "5位小数——约1米"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:95
 msgid "6 decimal places — approximately 0.1 m"
-msgstr ""
+msgstr "6位小数——约0.1米"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:18
 msgid "All metadata"
-msgstr ""
+msgstr "所有元数据"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:112
 msgid "Apply recommended privacy settings"
-msgstr ""
+msgstr "应用推荐的隐私设置"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:107
 msgid "Body (full description)"
-msgstr ""
+msgstr "正文（完整描述）"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:63
 msgid "Camera"
-msgstr ""
+msgstr "相机"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:64
 msgid "Camera make and model, lens information, aperture, shutter speed, ISO and other exposure settings from EXIF. Camera make and model can also come from XMP. Camera and lens serial numbers are excluded."
-msgstr ""
+msgstr "从EXIF数据中获取相机品牌和型号、镜头信息、光圈、快门速度、ISO及其他曝光设置。相机品牌和型号也可来自XMP。相机和镜头的序列号不包含在内。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:59
 msgid "Capture date"
-msgstr ""
+msgstr "拍摄日期"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:116
 msgid "Check media sandbox and runner capabilities"
-msgstr ""
+msgstr "检查媒体沙箱和运行器的功能"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:24
 msgid "Comment"
-msgstr ""
+msgstr "评论"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr ""
+msgstr "四舍五入时，坐标的小数位数应保持一致"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
-msgstr ""
+msgstr "无法保存媒体隐私设置。请检查所选值。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:35
 msgid "Creator"
-msgstr ""
+msgstr "创作者"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
 msgid "Credit / source"
-msgstr ""
+msgstr "来源 / 出处"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
-msgstr ""
+msgstr "数据集"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:98
 msgid "Distances indicate the approximate spacing between rounded latitude values. Longitude spacing is smaller away from the equator."
-msgstr ""
+msgstr "距离表示四舍五入后的纬度值之间的大致间隔。越是远离赤道，经度间隔就越小。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:36
 msgid "EXIF artist, XMP creator, IPTC by-line, PNG author, or PDF author."
-msgstr ""
+msgstr "EXIF 艺术家、XMP 创建者、IPTC 署名、PNG 作者或 PDF 作者。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:40
 msgid "EXIF copyright, XMP rights, IPTC copyright notice, or PNG copyright text."
-msgstr ""
+msgstr "EXIF 版权信息、XMP 版权信息、IPTC 版权声明或 PNG 版权文本。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:28
 msgid "EXIF document name, XMP or PNG title, IPTC object name or headline, or PDF title."
-msgstr ""
+msgstr "EXIF 文档名称、XMP 或 PNG 标题、IPTC 对象名称或标题，或 PDF 标题。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:32
 msgid "EXIF or XMP description, IPTC caption, PNG description, PDF subject, or image comments. Used for the summary and body when importing text is enabled."
-msgstr ""
+msgstr "EXIF 或 XMP 描述、IPTC 图注、PNG 描述、PDF 主题或图像注释。当启用“导入文本”功能时，这些内容将用于摘要和正文。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:60
 msgid "EXIF original, digitized and image dates, or the PNG modification timestamp. The first valid date, preferring original capture time, then digitized time, then image modification time, fills the created resource's start date, end date and original publication date."
-msgstr ""
+msgstr "EXIF 原始日期、数字化日期和图像日期，或 PNG 文件的修改时间戳。其中第一个有效的日期（优先考虑原始拍摄时间，其次是数字化时间，再其次是图像修改时间）将用于填充所创建资源的开始日期、结束日期和原始发布日期。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:56
 msgid "EXIF subject area, converted to a focus point for image cropping."
-msgstr ""
+msgstr "EXIF 主题区域，已转换为图像裁剪的对焦点。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:81
 msgid "Exact coordinates"
-msgstr ""
+msgstr "精确坐标"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "File metadata"
-msgstr ""
+msgstr "文件元数据"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:55
 msgid "Focus point"
-msgstr ""
+msgstr "重点"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:68
 msgid "GPS latitude and longitude from EXIF or XMP. These set the GPS coordinates of the created media resource. The location retention settings below control whether they are removed, rounded or kept exactly."
-msgstr ""
+msgstr "来自 EXIF 或 XMP 的 GPS 纬度和经度。这些信息用于设定所创建媒体资源的 GPS 坐标。下方的位置信息保留设置用于控制这些信息是会被删除、四舍五入还是精确保留。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:44
 msgid "IPTC keywords, XMP subjects, PNG Keywords text or PDF keywords."
-msgstr ""
+msgstr "IPTC 关键词、XMP 主题、PNG 关键词文本或 PDF 关键词。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:48
 msgid "IPTC or XMP credit and source information, including Creative Commons attribution. With the Copyright module enabled, these fill attribution, provenance and source URL on new media resources."
-msgstr ""
+msgstr "IPTC 或 XMP 中的署名和来源信息，包括知识共享署名许可。启用“版权”模块后，这些信息会自动填充新媒体资源的署名、来源和来源网址。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:8
 msgid "Image pixels, color profiles, colorspace, animation and rendering orientation are preserved. Identifying information in filenames, visible image content, or retained text is not anonymized."
-msgstr ""
+msgstr "图像像素、色彩配置文件、色彩空间、动画以及渲染方向均得以保留。文件名、可见图像内容或保留文本中的识别信息不会被匿名化处理。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:73
 msgid "Location retention"
-msgstr ""
+msgstr "位置保留"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:251
 msgid "Media privacy settings saved."
-msgstr ""
+msgstr "媒体隐私设置已保存。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:7
 msgid "Metadata stripping covers JPEG, PNG and GIF. PDF and other formats are not stripped. Their extracted metadata is subject to the retention settings below."
-msgstr ""
+msgstr "元数据剥离功能适用于 JPEG、PNG 和 GIF 格式。PDF 及其他格式不会被剥离元数据。这些格式的元数据提取将遵循下文所述的保留设置。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:48
 msgid "PNG text"
-msgstr ""
+msgstr "PNG文本"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:104
 msgid "Populate empty resource text from retained metadata"
-msgstr ""
+msgstr "根据保留的元数据填充空的资源文本"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:83
 msgid "Removing or rounding location retains only recognized fields and discards raw metadata containers, even when All metadata is selected. With Selected fields, Location must also be selected. Rounding reduces precision; it does not guarantee anonymity."
-msgstr ""
+msgstr "“删除或四舍五入位置”操作仅保留已识别的字段，并丢弃原始元数据容器，即使选中了“所有元数据”也是如此。若选择“已选字段”，则必须同时选中“位置”。四舍五入会降低精度，且不能保证匿名性。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:16
 msgid "Retain extracted metadata in Zotonic"
-msgstr ""
+msgstr "在 Zotonic 中保留提取的元数据"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:74
 msgid "Retained GPS coordinates are used for the created media resource's location."
-msgstr ""
+msgstr "保留的 GPS 坐标将用于指定所创建媒体资源的位置。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:14
 msgid "Retention and location settings affect stored metadata only. Enable file stripping to remove embedded metadata from downloadable images."
-msgstr ""
+msgstr "保留和位置设置仅影响已存储的元数据。启用文件剥离功能，可从可下载的图像中移除嵌入的元数据。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:80
 msgid "Rounded coordinates"
-msgstr ""
+msgstr "四舍五入后的坐标"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:19
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:25
 msgid "Selected fields"
-msgstr ""
+msgstr "已选字段"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:12
 msgid "Strip metadata from uploaded images"
-msgstr ""
+msgstr "从上传的图片中提取元数据"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 msgid "Stripped; rendering information preserved"
-msgstr ""
+msgstr "已剥离；渲染信息已保留"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr ""
+msgstr "此文件类型不支持剥离操作"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
-msgstr ""
+msgstr "推荐设置会删除图像元数据，保留标题、描述、版权和对焦点，并移除位置、拍摄日期和相机信息。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:9
 msgid "The stored media privacy configuration is invalid. Save valid settings to allow uploads again."
-msgstr ""
+msgstr "存储的媒体隐私配置无效。请保存有效的设置，以便再次允许上传。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:109
 msgid "These defaults apply only to new resources. Supplied editorial text is preserved. Without a metadata title, the filename remains the title fallback."
-msgstr ""
+msgstr "这些默认设置仅适用于新资源。提供的编辑文本将被保留。如果没有元数据标题，则以文件名作为标题的备用值。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:6
 msgid "These settings apply to future uploads and replacements. Existing files and previously imported resource text are not changed."
-msgstr ""
+msgstr "这些设置适用于今后的上传和替换操作。现有文件以及之前导入的资源文本不会受到影响。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:4
 msgid "Uploaded media"
-msgstr ""
+msgstr "已上传的媒体文件"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:13
 msgid "When enabled, supported image uploads fail if stripping is unavailable or cannot be verified. Retained descriptive fields are stored in Zotonic, not written back into the downloadable image."
-msgstr ""
+msgstr "启用此功能后，如果无法进行内容过滤或无法验证过滤结果，则支持的图片上传将失败。保留的描述性字段将存储在 Zotonic 中，不会写回可下载的图片中。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:52
 msgid "XMP license links, rights statements and usage terms. With the Copyright module enabled, a recognized license fills the new media resource’s License property. Other license text remains in the retained metadata."
-msgstr ""
+msgstr "XMP 许可链接、权利声明和使用条款。启用“版权”模块后，系统会将已识别的许可填入新媒体资源的“许可”属性中。其他许可文本仍保留在元数据中。"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:253
 msgid "You do not have permission to change these settings."
-msgstr ""
+msgstr "您无权更改这些设置。"
 
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
