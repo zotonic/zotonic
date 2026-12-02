@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 12:00\n"
+"PO-Revision-Date: 2026-12-02 13:06\n"
 "Last-Translator: \n"
 "Language-Team: Swedish\n"
 "MIME-Version: 1.0\n"
@@ -868,7 +868,7 @@ msgstr "Publicerade regler"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_config_privacy_panel.tpl:3
 msgid "Resource privacy and access rules determine who can read personal information."
-msgstr ""
+msgstr "Reglerna för resurssekretess och åtkomst avgör vem som får ta del av personuppgifter."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:41
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:71
@@ -886,7 +886,7 @@ msgstr "Återställda regler"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_config_privacy_panel.tpl:4
 msgid "Review access control rules"
-msgstr ""
+msgstr "Granska reglerna för åtkomstkontroll"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_change_category.tpl:17
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:183
@@ -1167,12 +1167,12 @@ msgstr "Dra filer var som helst in i den här panelen för att ladda upp dem och
 #: zotonic_mod_admin/priv/templates/_admin_edit_connection_list.tpl:10
 msgctxt "media management"
 msgid "Drag files or folders here to upload and add them to this collection."
-msgstr ""
+msgstr "Dra filer eller mappar hit för att ladda upp dem och lägga till dem i den här samlingen."
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:116
 msgctxt "media management"
 msgid "Drag files or folders onto this page to add them to Media."
-msgstr ""
+msgstr "Dra filer eller mappar till den här sidan för att lägga till dem i Media."
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:120
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:11
@@ -1189,7 +1189,7 @@ msgstr "Fil- / mediainnehåll"
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
 msgctxt "media management"
 msgid "Files upload immediately. Folders are reviewed before importing."
-msgstr ""
+msgstr "Filer laddas upp direkt. Mappar granskas innan de importeras."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:36
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:37
@@ -1451,7 +1451,7 @@ msgstr "+ lägg till sidblock"
 
 #: zotonic_mod_admin/priv/templates/_rsc_edge_collection_count.tpl:3
 msgid "1 item"
-msgstr ""
+msgstr "1 artikel"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_title.tpl:2
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:32
@@ -1721,7 +1721,7 @@ msgstr "Bifogade media"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:51
 msgid "Audio/video conversion and video previews"
-msgstr ""
+msgstr "Konvertering av ljud och video samt videoförhandsvisningar"
 
 #: zotonic_mod_admin/src/mod_admin.erl:581
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:41
@@ -1804,11 +1804,11 @@ msgstr "Cachar har rensats."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:7
 msgid "Capabilities"
-msgstr ""
+msgstr "Funktioner"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:64
 msgid "Capabilities and versions could not be retrieved."
-msgstr ""
+msgstr "Det gick inte att hämta information om funktioner och versioner."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:8
 msgid "Category name:"
@@ -2644,7 +2644,7 @@ msgstr "Om inte markerat omdirigeras en besökare alltid till den kanoniska URL:
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:27
 msgid "Image identification and previews"
-msgstr ""
+msgstr "Bildidentifiering och förhandsvisningar"
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:21
 msgid "ImageMagick (local)"
@@ -2721,11 +2721,11 @@ msgstr "Poster per sida"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:12
 msgid "Keep editing"
-msgstr ""
+msgstr "Fortsätt redigera"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:8
 msgid "Keep existing title, summary and body"
-msgstr ""
+msgstr "Behåll befintlig rubrik, sammanfattning och brödtext"
 
 #: zotonic_mod_admin/priv/templates/_edit_medium_language.tpl:14
 msgid "Language independent"
@@ -2795,7 +2795,7 @@ msgstr "Lokal sandlåda"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:44
 msgid "Local tools"
-msgstr ""
+msgstr "Lokala verktyg"
 
 #: zotonic_mod_admin/priv/templates/_admin_menu.tpl:82
 #: zotonic_site_status/priv/templates/_menu.tpl:5
@@ -2942,19 +2942,19 @@ msgstr "Media uppdaterat."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:262
 msgid "Metadata could not be removed safely from this image. The upload has been stopped."
-msgstr ""
+msgstr "Metadata kunde inte tas bort på ett säkert sätt från den här bilden. Uppladdningen har avbrutits."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:78
 msgid "Metadata stripping"
-msgstr ""
+msgstr "Borttagning av metadata"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:72
 msgid "Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped."
-msgstr ""
+msgstr "Borttagning av metadata fungerar endast för bilder. Metadata från PDF-filer kan extraheras, men själva PDF-filerna rensas inte."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:86
 msgid "Metadata stripping unavailable"
-msgstr ""
+msgstr "Det går inte att ta bort metadata"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:32
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:33
@@ -3180,7 +3180,7 @@ msgstr "Inte skyddad"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:42
 msgid "Not reported"
-msgstr ""
+msgstr "Ingen uppgift"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:35
 msgid "Not running"
@@ -3223,7 +3223,7 @@ msgstr "Orientering"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:75
 msgid "PDF metadata extraction"
-msgstr ""
+msgstr "Utdragning av metadata från PDF-filer"
 
 #: zotonic_mod_admin/priv/templates/blocks/_admin_edit_block_li_header.tpl:4
 #: zotonic_mod_admin/priv/templates/blocks/_admin_edit_block_li_text.tpl:4
@@ -3284,7 +3284,7 @@ msgstr "Sidor: översikt"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_parent_collections.tpl:5
 msgid "Part of collection:"
-msgstr ""
+msgstr "Ingår i samlingen:"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:6
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:10
@@ -3508,11 +3508,11 @@ msgstr "Uppdatera sidan"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:10
 msgid "Reload updated page"
-msgstr ""
+msgstr "Ladda om den uppdaterade sidan"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:13
 msgid "Reloading discards any unsaved changes on this page. Continue?"
-msgstr ""
+msgstr "Om du laddar om sidan raderas alla ändringar som inte har sparats på den här sidan. Vill du fortsätta?"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:27
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:29
@@ -3601,7 +3601,7 @@ msgstr "Kör webbplatsens schemainstallation igen. Webbplatsen kommer att stäng
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:69
 msgid "Runner availability and tool capabilities are cached for up to one minute. Failed probes are retried after five seconds. Refresh this page to check again."
-msgstr ""
+msgstr "Information om tillgängliga körare och verktygsfunktioner lagras i cachen i upp till en minut. Misslyckade avfrågningar försöks på nytt efter fem sekunder. Uppdatera sidan för att kontrollera igen."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance_state.tpl:2
@@ -4121,11 +4121,11 @@ msgstr "Kategoriträdet byggs om. Detta kan ta lång tid."
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:6
 msgid "The edit page reloads when resource properties change. If you have unsaved edits, you will be asked before reloading."
-msgstr ""
+msgstr "Redigeringssidan laddas om när resursens egenskaper ändras. Om du har redigeringar som inte har sparats kommer du att få en fråga innan sidan laddas om."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:264
 msgid "The media privacy configuration is invalid. Please contact the site administrator."
-msgstr ""
+msgstr "Inställningarna för medieskydd är ogiltiga. Kontakta webbplatsadministratören."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:7
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:38
@@ -4166,7 +4166,7 @@ msgstr "Frågetexten är tom."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:11
 msgid "The resource properties have changed. Reload the page to display the updated values."
-msgstr ""
+msgstr "Resursens egenskaper har ändrats. Ladda om sidan för att visa de uppdaterade värdena."
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:80
 msgid "The search index is rebuilding. Depending on the database size, this can take a long time."
@@ -4264,7 +4264,7 @@ msgstr "Den här filen är för stor."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:260
 msgid "This image cannot be uploaded because metadata stripping is required, but no capable media processor is available."
-msgstr ""
+msgstr "Den här bilden kan inte laddas upp eftersom metadata måste tas bort, men det finns ingen medieprocessor som klarar detta."
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_flags.tpl:5
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:8
@@ -4321,7 +4321,7 @@ msgstr "Denna resurs skapades av modulen"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:53
 msgid "This runner does not report FFmpeg capabilities."
-msgstr ""
+msgstr "Denna körare rapporterar inte FFmpeg-funktioner."
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:69
 msgid "This runs the site's schema installation again and stops and restarts the site. Your existing data will be preserved. Continue?"
@@ -4377,7 +4377,7 @@ msgstr "För många anslutningar, endast den första och den sista visas."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:5
 msgid "Tool / version"
-msgstr ""
+msgstr "Verktyg / version"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:13
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:21
@@ -4441,7 +4441,7 @@ msgstr "Opublicerad"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:54
 msgid "Unreachable"
-msgstr ""
+msgstr "Oåtkomlig"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
@@ -4499,11 +4499,11 @@ msgstr "Uppdatera"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:5
 msgid "Update dates, location, focus point, credit, source and license where metadata is available. The privacy settings determine which metadata can be used. Missing metadata leaves existing properties unchanged."
-msgstr ""
+msgstr "Uppdatera datum, plats, fokuspunkt, upphovsman, källa och licens där metadata finns tillgängliga. Sekretessinställningarna avgör vilka metadata som får användas. Om metadata saknas förblir befintliga egenskaper oförändrade."
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:3
 msgid "Update resource properties from the new file’s metadata"
-msgstr ""
+msgstr "Uppdatera resursegenskaperna utifrån den nya filens metadata"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:17
 msgid "Update selected pages"
@@ -4904,7 +4904,7 @@ msgstr "besök sida"
 
 #: zotonic_mod_admin/priv/templates/_rsc_edge_collection_count.tpl:5
 msgid "{count} items"
-msgstr ""
+msgstr "{count} artiklar"
 
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:25
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:221
@@ -5283,11 +5283,11 @@ msgstr "Fyll i modul, nyckel och värde för den nya konfigurationsnyckeln."
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:4
 #: zotonic_mod_admin_config/src/mod_admin_config.erl:114
 msgid "Privacy"
-msgstr ""
+msgstr "Integritet"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:7
 msgid "Privacy settings are managed by the modules that collect or publish information."
-msgstr ""
+msgstr "Sekretessinställningarna hanteras av de moduler som samlar in eller publicerar information."
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_panel.tpl:29
 msgid "Regenerate certificate"
@@ -5504,7 +5504,7 @@ msgstr "Windows"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:9
 msgid "You do not have permission to change privacy settings."
-msgstr ""
+msgstr "Du har inte behörighet att ändra sekretessinställningarna."
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:170
 msgid "You must be an administrator to view or change the email configuration."
@@ -7069,7 +7069,7 @@ msgstr "Det finns redan ett motsvarande analysmått."
 
 #: zotonic_mod_analytics/priv/templates/_admin_config_privacy_panel.tpl:2
 msgid "Analytics"
-msgstr ""
+msgstr "Analys"
 
 #: zotonic_mod_analytics/priv/templates/_admin_config_privacy_panel.tpl:4
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:2
@@ -7561,7 +7561,7 @@ msgstr "Lagringstid"
 
 #: zotonic_mod_analytics/priv/templates/_admin_config_privacy_panel.tpl:3
 msgid "Review which measurements collect information and their retention limits."
-msgstr ""
+msgstr "Granska vilka mätningar som samlar in information och vilka lagringsfrister som gäller för dem."
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_event_options.tpl:5
 msgid "SMTP (Email) — sent, retries, failures and bounces"
@@ -10000,7 +10000,7 @@ msgstr "Klicka för att ändra cookie-inställningar"
 
 #: zotonic_mod_cookie_consent/priv/templates/_admin_config_privacy_panel.tpl:2
 msgid "Cookie consent"
-msgstr ""
+msgstr "Samtycke till användning av cookies"
 
 #: zotonic_mod_cookie_consent/priv/templates/_admin_edit_content.name.cookie_consent.tpl:6
 msgid "Cookie consent settings"
@@ -10020,7 +10020,7 @@ msgstr "Detaljerad förklaring av kaktyper. Lämna ett fält tomt om du inte vil
 
 #: zotonic_mod_cookie_consent/priv/templates/_admin_config_privacy_panel.tpl:3
 msgid "Edit cookie consent information"
-msgstr ""
+msgstr "Redigera information om samtycke till cookies"
 
 #: zotonic_mod_cookie_consent/priv/templates/_admin_edit_content.name.cookie_consent.tpl:19
 msgid "Functional"
@@ -12354,7 +12354,7 @@ msgstr "Zotonic kan lagra uppladdade och storleksändrade filer i molnet. Här k
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
 msgctxt "media management"
 msgid "A folder path is invalid or too deep. Use at most 32 levels."
-msgstr ""
+msgstr "En mappväg är ogiltig eller för djup. Använd högst 32 nivåer."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
 msgctxt "media management"
@@ -12370,7 +12370,7 @@ msgstr "Avbruten"
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_picker.tpl:4
 msgctxt "media management"
 msgid "Choose folder"
-msgstr ""
+msgstr "Välj mapp"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:43
 msgctxt "media management"
@@ -12380,17 +12380,17 @@ msgstr "Välj en fil i taget för den här uppladdningen. Inga filer har laddats
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
 msgctxt "media management"
 msgid "Collection ready"
-msgstr ""
+msgstr "Klar för hämtning"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
 msgid "Could not create or connect this collection. Retry to continue."
-msgstr ""
+msgstr "Det gick inte att skapa eller ansluta till den här samlingen. Försök igen för att fortsätta."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
 msgctxt "media management"
 msgid "Could not read this file or folder"
-msgstr ""
+msgstr "Det gick inte att läsa den här filen eller mappen"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
@@ -12405,12 +12405,12 @@ msgstr "Dra och släpp filerna på den plats i texten där du vill infoga dem."
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:8
 msgctxt "media management"
 msgid "Each folder, including empty folders, becomes a collection. Otherwise the files are imported without creating collections. Existing collections are not merged."
-msgstr ""
+msgstr "Varje mapp, även tomma mappar, blir en samling. I övrigt importeras filerna utan att några samlingar skapas. Befintliga samlingar slås inte samman."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:11
 msgctxt "media management"
 msgid "Files and folders"
-msgstr ""
+msgstr "Filer och mappar"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:44
 msgctxt "media management"
@@ -12420,22 +12420,22 @@ msgstr "Mappar kan inte laddas upp. Välj istället filerna som finns i mappen."
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
 msgctxt "media management"
 msgid "Housekeeping file or folder"
-msgstr ""
+msgstr "Städningsfil eller mapp"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:7
 msgctxt "media management"
 msgid "Import as nested collections"
-msgstr ""
+msgstr "Importera som kapslade samlingar"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
 msgctxt "media management"
 msgid "Import finished. Saved files and collections have been kept."
-msgstr ""
+msgstr "Importen är klar. Sparade filer och samlingar har bevarats."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:4
 msgctxt "media management"
 msgid "Import folders"
-msgstr ""
+msgstr "Importera mappar"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
@@ -12445,7 +12445,7 @@ msgstr "Bearbetar…"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
 msgctxt "media management"
 msgid "Reading folders… You can cancel before anything is uploaded."
-msgstr ""
+msgstr "Läsmappar… Du kan avbryta innan något har laddats upp."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:51
 msgctxt "media management"
@@ -12465,17 +12465,17 @@ msgstr "Återstående uppladdningar avbröts. De filer som redan sparats har bev
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:60
 msgctxt "media management"
 msgid "Replace file"
-msgstr ""
+msgstr "Byt ut fil"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:55
 msgctxt "media management"
 msgid "Replace media file"
-msgstr ""
+msgstr "Byt ut mediefilen"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:56
 msgctxt "media management"
 msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
-msgstr ""
+msgstr "Ska den nuvarande filen ersättas med den här uppladdningen? Resursen och dess befintliga text behålls såvida du inte väljer att uppdatera dem nedan."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:39
 msgctxt "media management"
@@ -12485,12 +12485,12 @@ msgstr "Försök igen med filer som misslyckades"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
 msgctxt "media management"
 msgid "Retry failed imports"
-msgstr ""
+msgstr "Försök igen med misslyckade importer"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:6
 msgctxt "media management"
 msgid "Review the files before uploading. Unreadable, unsupported and housekeeping files are skipped."
-msgstr ""
+msgstr "Kontrollera filerna innan du laddar upp dem. Oläsbara filer, filer som inte stöds och underhållsfiler hoppas över."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgctxt "media management"
@@ -12505,7 +12505,7 @@ msgstr "Sparad"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgctxt "media management"
 msgid "Saved in Media, but could not add to the collection. Retry to connect it."
-msgstr ""
+msgstr "Sparat i Media, men det gick inte att lägga till i samlingen. Försök ansluta det igen."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:38
 msgctxt "media management"
@@ -12540,17 +12540,17 @@ msgstr "Den här filtypen eller filstorleken är inte tillåten för ditt konto.
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgctxt "media management"
 msgid "This folder import is too large. Choose fewer than 10,000 entries at a time."
-msgstr ""
+msgstr "Den här mappimporten är för stor. Välj färre än 10 000 poster åt gången."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:10
 msgctxt "media management"
 msgid "To include empty folders, drag the folder here. The folder picker only includes folders containing files."
-msgstr ""
+msgstr "För att inkludera tomma mappar drar du mappen hit. Mappväljaren visar endast mappar som innehåller filer."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
 msgctxt "media management"
 msgid "Two dropped entries have the same relative path. Import them separately."
-msgstr ""
+msgstr "Två borttagna poster har samma relativa sökväg. Importera dem var för sig."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:14
 msgctxt "media management"
@@ -12610,7 +12610,7 @@ msgstr "byte"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
 msgctxt "media management"
 msgid "{done} of {total} import entries completed"
-msgstr ""
+msgstr "{done} av {total} importposter har slutförts"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:46
 msgctxt "media management"
@@ -12620,7 +12620,7 @@ msgstr "{filename} har en filtyp som inte stöds här. Välj en annan fil."
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
 msgctxt "media management"
 msgid "{filename} is empty and will be skipped."
-msgstr ""
+msgstr "{filename} är tom och kommer att hoppas över."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:45
 msgctxt "media management"
@@ -12635,7 +12635,7 @@ msgstr "{filename} är för stor. Den maximala filstorleken är {size}."
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
 msgid "{files} files in {folders} folders · {size} · {skipped} skipped"
-msgstr ""
+msgstr "{files} filer i mapparna {folders} · {size} · {skipped} har hoppats över"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
 msgctxt "media management"
@@ -15919,229 +15919,229 @@ msgstr "{count} från listfrågan"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:89
 msgid "0 decimal places — approximately 100 km"
-msgstr ""
+msgstr "0 decimaler — cirka 100 km"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:90
 msgid "1 decimal place — approximately 10 km"
-msgstr ""
+msgstr "1 decimal — cirka 10 km"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:91
 msgid "2 decimal places — approximately 1 km"
-msgstr ""
+msgstr "2 decimaler — cirka 1 km"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:92
 msgid "3 decimal places — approximately 100 m"
-msgstr ""
+msgstr "3 decimaler — cirka 100 m"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:93
 msgid "4 decimal places — approximately 10 m"
-msgstr ""
+msgstr "4 decimaler — cirka 10 m"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:94
 msgid "5 decimal places — approximately 1 m"
-msgstr ""
+msgstr "5 decimaler — cirka 1 m"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:95
 msgid "6 decimal places — approximately 0.1 m"
-msgstr ""
+msgstr "6 decimaler — cirka 0,1 m"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:18
 msgid "All metadata"
-msgstr ""
+msgstr "All metadata"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:112
 msgid "Apply recommended privacy settings"
-msgstr ""
+msgstr "Använd de rekommenderade sekretessinställningarna"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:107
 msgid "Body (full description)"
-msgstr ""
+msgstr "Brödtext (fullständig beskrivning)"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:63
 msgid "Camera"
-msgstr ""
+msgstr "Kamera"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:64
 msgid "Camera make and model, lens information, aperture, shutter speed, ISO and other exposure settings from EXIF. Camera make and model can also come from XMP. Camera and lens serial numbers are excluded."
-msgstr ""
+msgstr "Kameramärke och modell, objektivinformation, bländare, slutartid, ISO och övriga exponeringsinställningar från EXIF. Kameramärke och modell kan även hämtas från XMP. Serienummer för kamera och objektiv ingår inte."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:59
 msgid "Capture date"
-msgstr ""
+msgstr "Inspelningsdatum"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:116
 msgid "Check media sandbox and runner capabilities"
-msgstr ""
+msgstr "Kontrollera mediesandlådans och körprogrammets funktioner"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:24
 msgid "Comment"
-msgstr ""
+msgstr "Kommentar"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr ""
+msgstr "Anpassa antalet decimaler vid avrundning"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
-msgstr ""
+msgstr "Det gick inte att spara sekretessinställningarna för media. Kontrollera de valda värdena."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:35
 msgid "Creator"
-msgstr ""
+msgstr "Skapare"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
 msgid "Credit / source"
-msgstr ""
+msgstr "Källa / upphovsman"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
-msgstr ""
+msgstr "Datauppsättning"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:98
 msgid "Distances indicate the approximate spacing between rounded latitude values. Longitude spacing is smaller away from the equator."
-msgstr ""
+msgstr "Avstånden anger det ungefärliga avståndet mellan avrundade latitudvärden. Avståndet mellan longitudvärdena blir mindre ju längre bort från ekvatorn man kommer."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:36
 msgid "EXIF artist, XMP creator, IPTC by-line, PNG author, or PDF author."
-msgstr ""
+msgstr "EXIF-skapare, XMP-skapare, IPTC-upphovsman, PNG-skapare eller PDF-skapare."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:40
 msgid "EXIF copyright, XMP rights, IPTC copyright notice, or PNG copyright text."
-msgstr ""
+msgstr "EXIF-upphovsrätt, XMP-rättigheter, IPTC-upphovsrättsmeddelande eller PNG-upphovsrättstext."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:28
 msgid "EXIF document name, XMP or PNG title, IPTC object name or headline, or PDF title."
-msgstr ""
+msgstr "EXIF-dokumentnamn, XMP- eller PNG-titel, IPTC-objektnamn eller rubrik, eller PDF-titel."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:32
 msgid "EXIF or XMP description, IPTC caption, PNG description, PDF subject, or image comments. Used for the summary and body when importing text is enabled."
-msgstr ""
+msgstr "EXIF- eller XMP-beskrivning, IPTC-bildtext, PNG-beskrivning, PDF-ämne eller bildkommentarer. Används för sammanfattningen och brödtexten när import av text är aktiverad."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:60
 msgid "EXIF original, digitized and image dates, or the PNG modification timestamp. The first valid date, preferring original capture time, then digitized time, then image modification time, fills the created resource's start date, end date and original publication date."
-msgstr ""
+msgstr "EXIF-uppgifter om original-, digitaliserings- och bilddatum, eller tidsstämpeln för PNG-ändringen. Det första giltiga datumet – med företräde för den ursprungliga tagningstiden, därefter digitaliseringstiden och slutligen bildens ändringstid – fyller i startdatum, slutdatum och ursprungligt publiceringsdatum för den skapade resursen."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:56
 msgid "EXIF subject area, converted to a focus point for image cropping."
-msgstr ""
+msgstr "EXIF-motivområde, omvandlat till en fokuspunkt för bildbeskärning."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:81
 msgid "Exact coordinates"
-msgstr ""
+msgstr "Exakta koordinater"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "File metadata"
-msgstr ""
+msgstr "Filmetadata"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:55
 msgid "Focus point"
-msgstr ""
+msgstr "Fokuspunkt"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:68
 msgid "GPS latitude and longitude from EXIF or XMP. These set the GPS coordinates of the created media resource. The location retention settings below control whether they are removed, rounded or kept exactly."
-msgstr ""
+msgstr "GPS-latitud och longitud från EXIF eller XMP. Dessa anger GPS-koordinaterna för den skapade medieressursen. Inställningarna för bevarande av platsuppgifter nedan avgör om de ska tas bort, avrundas eller behållas exakt."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:44
 msgid "IPTC keywords, XMP subjects, PNG Keywords text or PDF keywords."
-msgstr ""
+msgstr "IPTC-nyckelord, XMP-ämnen, PNG-nyckelordstext eller PDF-nyckelord."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:48
 msgid "IPTC or XMP credit and source information, including Creative Commons attribution. With the Copyright module enabled, these fill attribution, provenance and source URL on new media resources."
-msgstr ""
+msgstr "IPTC- eller XMP-information om upphovsman och källa, inklusive Creative Commons-källangivelse. När upphovsrättsmodulen är aktiverad fylls fälten för källangivelse, härkomst och käll-URL i nya medieresurser automatiskt i."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:8
 msgid "Image pixels, color profiles, colorspace, animation and rendering orientation are preserved. Identifying information in filenames, visible image content, or retained text is not anonymized."
-msgstr ""
+msgstr "Bildpixlar, färgprofiler, färgrymd, animering och renderingsriktning bevaras. Identifierande information i filnamn, synligt bildinnehåll eller bevarad text anonymiseras inte."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:73
 msgid "Location retention"
-msgstr ""
+msgstr "Lagring av platsuppgifter"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:251
 msgid "Media privacy settings saved."
-msgstr ""
+msgstr "Sekretessinställningarna för media har sparats."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:7
 msgid "Metadata stripping covers JPEG, PNG and GIF. PDF and other formats are not stripped. Their extracted metadata is subject to the retention settings below."
-msgstr ""
+msgstr "Borttagning av metadata gäller JPEG-, PNG- och GIF-filer. Metadata från PDF-filer och andra format tas inte bort. De metadata som extraheras från dessa filer omfattas av nedanstående inställningar för lagringstid."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:48
 msgid "PNG text"
-msgstr ""
+msgstr "PNG-text"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:104
 msgid "Populate empty resource text from retained metadata"
-msgstr ""
+msgstr "Fyll i tom resurstext utifrån bevarade metadata"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:83
 msgid "Removing or rounding location retains only recognized fields and discards raw metadata containers, even when All metadata is selected. With Selected fields, Location must also be selected. Rounding reduces precision; it does not guarantee anonymity."
-msgstr ""
+msgstr "Om du tar bort eller avrundar platsuppgifterna behålls endast de identifierade fälten, medan råa metadatakontroller kasseras, även om alternativet ”All metadata” är markerat. Vid valet ”Selected fields” måste även ”Location” vara markerat. Avrundning minskar precisionen; den garanterar inte anonymitet."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:16
 msgid "Retain extracted metadata in Zotonic"
-msgstr ""
+msgstr "Spara extraherade metadata i Zotonic"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:74
 msgid "Retained GPS coordinates are used for the created media resource's location."
-msgstr ""
+msgstr "De sparade GPS-koordinaterna används för att ange platsen för den skapade medieressursen."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:14
 msgid "Retention and location settings affect stored metadata only. Enable file stripping to remove embedded metadata from downloadable images."
-msgstr ""
+msgstr "Inställningarna för bevarande och plats gäller endast lagrad metadata. Aktivera filrensning för att ta bort inbäddad metadata från bilder som kan laddas ner."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:80
 msgid "Rounded coordinates"
-msgstr ""
+msgstr "Avrundade koordinater"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:19
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:25
 msgid "Selected fields"
-msgstr ""
+msgstr "Valda fält"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:12
 msgid "Strip metadata from uploaded images"
-msgstr ""
+msgstr "Ta bort metadata från uppladdade bilder"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 msgid "Stripped; rendering information preserved"
-msgstr ""
+msgstr "Avskalad; renderingsinformationen bevarad"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr ""
+msgstr "Avskalning stöds inte för denna filtyp"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
-msgstr ""
+msgstr "De rekommenderade inställningarna tar bort bildens metadata, behåller titel, beskrivning, upphovsrätt och fokuspunkt samt tar bort platsuppgifter, fotograferingsdatum och kamerainformation."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:9
 msgid "The stored media privacy configuration is invalid. Save valid settings to allow uploads again."
-msgstr ""
+msgstr "Sekretessinställningarna för lagrade mediefiler är ogiltiga. Spara giltiga inställningar för att återigen kunna ladda upp filer."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:109
 msgid "These defaults apply only to new resources. Supplied editorial text is preserved. Without a metadata title, the filename remains the title fallback."
-msgstr ""
+msgstr "Dessa standardinställningar gäller endast nya resurser. Den angivna redaktionella texten bevaras. Om det inte finns någon titel i metadatan används filnamnet som standardtitel."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:6
 msgid "These settings apply to future uploads and replacements. Existing files and previously imported resource text are not changed."
-msgstr ""
+msgstr "Dessa inställningar gäller för framtida uppladdningar och ersättningar. Befintliga filer och tidigare importerad resurstext påverkas inte."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:4
 msgid "Uploaded media"
-msgstr ""
+msgstr "Uppladdade mediefiler"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:13
 msgid "When enabled, supported image uploads fail if stripping is unavailable or cannot be verified. Retained descriptive fields are stored in Zotonic, not written back into the downloadable image."
-msgstr ""
+msgstr "När denna funktion är aktiverad misslyckas uppladdningar av bilder som stöds om avkodningen inte är tillgänglig eller inte kan verifieras. De beskrivande fält som behålls lagras i Zotonic och skrivs inte tillbaka till den nedladdningsbara bilden."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:52
 msgid "XMP license links, rights statements and usage terms. With the Copyright module enabled, a recognized license fills the new media resource’s License property. Other license text remains in the retained metadata."
-msgstr ""
+msgstr "Länkar till XMP-licenser, upphovsrättsmeddelanden och användarvillkor. När upphovsrättsmodulen är aktiverad fylls egenskapen ”Licens” för den nya mediaressursen i med en identifierad licens. Övrig licenstext behålls i de bevarade metadatauppgifterna."
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:253
 msgid "You do not have permission to change these settings."
-msgstr ""
+msgstr "Du har inte behörighet att ändra dessa inställningar."
 
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
