@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:17\n"
+"PO-Revision-Date: 2026-12-02 14:36\n"
 "Last-Translator: \n"
 "Language-Team: Arabic\n"
 "MIME-Version: 1.0\n"
@@ -3039,7 +3039,7 @@ msgstr "إزالة البيانات الوصفية"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:72
 msgid "Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped."
-msgstr "لا يدعم إزالة البيانات الوصفية سوى الصور. يمكن استخراج البيانات الوصفية من ملفات PDF، لكن لا يتم إزالة البيانات الوصفية من ملفات PDF نفسها."
+msgstr "إزالة البيانات الوصفية مدعومة للصور فقط. يمكن استخراج البيانات الوصفية من ملفات PDF، لكن لا تتم إزالتها من ملفات PDF."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:86
 msgid "Metadata stripping unavailable"
@@ -4210,7 +4210,7 @@ msgstr "يتم إعادة بناء شجرة الفئات، قد يستغرق ه�
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:6
 msgid "The edit page reloads when resource properties change. If you have unsaved edits, you will be asked before reloading."
-msgstr "تُعاد تحميل صفحة التحرير عند تغيير خصائص المورد. إذا كانت لديك تعديلات لم يتم حفظها، فسيُطلب منك تأكيد ذلك قبل إعادة التحميل."
+msgstr "تُعاد تحميل صفحة التحرير عند تغيير خصائص المورد. إذا كانت لديك تعديلات لم يتم حفظها، فسيُطلب منك التأكيد قبل إعادة التحميل."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:264
 msgid "The media privacy configuration is invalid. Please contact the site administrator."
@@ -16055,31 +16055,31 @@ msgstr "{count} من استعلام القائمة"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:89
 msgid "0 decimal places — approximately 100 km"
-msgstr "0 من الخلف — حوالي 100 كم"
+msgstr "0 منازل عشرية — حوالي 100 كم"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:90
 msgid "1 decimal place — approximately 10 km"
-msgstr "رقم عشري واحد — حوالي 10 كم"
+msgstr "منزلة عشرية واحدة — حوالي 10 كم"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:91
 msgid "2 decimal places — approximately 1 km"
-msgstr "رقمان عشريان — حوالي 1 كم"
+msgstr "منزلتان عشريتان — حوالي 1 كم"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:92
 msgid "3 decimal places — approximately 100 m"
-msgstr "3 أرقام عشرية — حوالي 100 متر"
+msgstr "3 منازل عشرية — حوالي 100 م"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:93
 msgid "4 decimal places — approximately 10 m"
-msgstr "4 خانات عشرية — حوالي 10 م"
+msgstr "4 منازل عشرية — حوالي 10 م"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:94
 msgid "5 decimal places — approximately 1 m"
-msgstr "5 أرقام عشرية — حوالي 1 م"
+msgstr "5 منازل عشرية — حوالي 1 م"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:95
 msgid "6 decimal places — approximately 0.1 m"
-msgstr "6 خانات عشرية — حوالي 0.1 م"
+msgstr "6 منازل عشرية — حوالي 0.1 م"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:18
 msgid "All metadata"
@@ -16107,7 +16107,7 @@ msgstr "تاريخ الالتقاط"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:116
 msgid "Check media sandbox and runner capabilities"
-msgstr "التحقق من إمكانيات بيئة الاختبار (sandbox) وإمكانيات المشغل (runner)"
+msgstr "التحقق من إمكانيات بيئة العزل ومُشغِّل معالجة الوسائط"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:24
 msgid "Comment"
@@ -16115,7 +16115,7 @@ msgstr "تعليق"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "تنسيق المنازل العشرية عند التقريب"
+msgstr "عدد المنازل العشرية للإحداثيات عند التقريب"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16127,7 +16127,7 @@ msgstr "المؤلف"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
 msgid "Credit / source"
-msgstr "المصدر / المصدر"
+msgstr "نسبة العمل / المصدر"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
@@ -16147,7 +16147,7 @@ msgstr "حقوق النشر في EXIF، أو حقوق النشر في XMP، أو
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:28
 msgid "EXIF document name, XMP or PNG title, IPTC object name or headline, or PDF title."
-msgstr "اسم ملف EXIF، أو عنوان ملف XMP أو PNG، أو اسم الكائن أو العنوان في IPTC، أو عنوان ملف PDF."
+msgstr "اسم المستند في EXIF، أو العنوان في XMP أو PNG، أو اسم الكائن أو العنوان الرئيسي في IPTC، أو عنوان ملف PDF."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:32
 msgid "EXIF or XMP description, IPTC caption, PNG description, PDF subject, or image comments. Used for the summary and body when importing text is enabled."
@@ -16159,7 +16159,7 @@ msgstr "تواريخ EXIF الأصلية وتواريخ الرقمنة وتوا�
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:56
 msgid "EXIF subject area, converted to a focus point for image cropping."
-msgstr "مجال «الموضوع» في بيانات EXIF، تم تحويله إلى نقطة تركيز لاقتصاص الصورة."
+msgstr "منطقة الهدف في الصورة من بيانات EXIF، محوَّلة إلى نقطة تركيز لاقتصاص الصورة."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:81
 msgid "Exact coordinates"
@@ -16204,7 +16204,7 @@ msgstr "يشمل حذف البيانات الوصفية صيغ JPEG و PNG و GI
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:48
 msgid "PNG text"
-msgstr "نص بتنسيق PNG"
+msgstr "نص PNG"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:104
 msgid "Populate empty resource text from retained metadata"
@@ -16212,7 +16212,7 @@ msgstr "ملء النص الفارغ للمورد من البيانات الوص
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:83
 msgid "Removing or rounding location retains only recognized fields and discards raw metadata containers, even when All metadata is selected. With Selected fields, Location must also be selected. Rounding reduces precision; it does not guarantee anonymity."
-msgstr "تؤدي إزالة موقع البيانات أو تقريبها إلى الاحتفاظ بالحقول المعترف بها فقط والتخلص من حاويات البيانات الوصفية الأولية، حتى عند تحديد خيار «جميع البيانات الوصفية». وعند اختيار خيار «الحقول المحددة»، يجب أيضًا تحديد خيار «الموقع». ويؤدي التقريب إلى تقليل الدقة؛ ولا يضمن إخفاء الهوية."
+msgstr "تؤدي إزالة بيانات الموقع أو تقريب إحداثياته إلى الاحتفاظ بالحقول المعروفة فقط والتخلص من حاويات البيانات الوصفية الخام، حتى عند تحديد «جميع البيانات الوصفية». وعند اختيار «الحقول المحددة»، يجب أيضًا تحديد «الموقع». يقلل التقريب من الدقة، لكنه لا يضمن إخفاء الهوية."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:16
 msgid "Retain extracted metadata in Zotonic"
@@ -16220,7 +16220,7 @@ msgstr "الاحتفاظ بالبيانات الوصفية المستخرجة ف
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:74
 msgid "Retained GPS coordinates are used for the created media resource's location."
-msgstr "تُستخدم إحداثيات نظام تحديد المواقع العالمي (GPS) المحفوظة لتحديد موقع المورد الإعلامي الذي تم إنشاؤه."
+msgstr "تُستخدم إحداثيات GPS المحتفظ بها لتحديد موقع مورد الوسائط الذي تم إنشاؤه."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:14
 msgid "Retention and location settings affect stored metadata only. Enable file stripping to remove embedded metadata from downloadable images."
@@ -16241,11 +16241,11 @@ msgstr "إزالة البيانات الوصفية من الصور التي تم
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 msgid "Stripped; rendering information preserved"
-msgstr "تم تجريدها؛ مع الحفاظ على معلومات العرض"
+msgstr "أُزيلت البيانات الوصفية؛ وحُفظت معلومات العرض"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr "لا يُدعم إزالة الطبقات لهذا النوع من الملفات"
+msgstr "إزالة البيانات الوصفية غير مدعومة لهذا النوع من الملفات"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
@@ -16265,7 +16265,7 @@ msgstr "تنطبق هذه الإعدادات على عمليات التحميل 
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:4
 msgid "Uploaded media"
-msgstr "الملفات المتعددة التي تم تحميلها"
+msgstr "الوسائط التي تم تحميلها"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:13
 msgid "When enabled, supported image uploads fail if stripping is unavailable or cannot be verified. Retained descriptive fields are stored in Zotonic, not written back into the downloadable image."
