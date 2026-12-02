@@ -28,9 +28,12 @@
     start_link/3,
     start_link/4,
     stop/1,
+    stop/2,
     status/1,
+    status/2,
     exists/1,
-    upload/3
+    upload/3,
+    upload/4
 ]).
 
 %% ------------------------------------------------------------------
@@ -48,6 +51,7 @@
 -record(state, {
     name :: binary(),
     user_id :: m_rsc:resource_id() | undefined,
+    owner :: term(),
     start_msec :: non_neg_integer(),
 
     filename :: binary(),
@@ -167,6 +171,45 @@ upload(Name, Offset, Data) when is_binary(Name) ->
     end.
 
 
+%% Context-free variants are for trusted server code only. Browser requests must
+%% use these variants: knowing an upload name does not authorize access to it.
+-spec status(Name, Context) -> {ok, map()} | {error, enoent} when
+    Name :: binary(), Context :: z:context().
+status(Name, Context) -> authorized_call(Name, status, Context).
+
+-spec stop(Name, Context) -> ok | {error, enoent | eacces} when
+    Name :: binary(), Context :: z:context().
+stop(Name, Context) -> authorized_call(Name, stop, Context).
+
+-spec upload(Name, Offset, Data, Context) -> {ok, map()} | {error, term()} when
+    Name :: binary(), Offset :: non_neg_integer(), Data :: binary(), Context :: z:context().
+upload(Name, Offset, Data, Context) when is_integer(Offset), Offset >= 0, is_binary(Data) ->
+    authorized_call(Name, {upload, Offset, Data}, Context);
+upload(_, _, _, _) -> {error, badarg}.
+
+authorized_call(Name, Request, Context) when is_binary(Name) ->
+    case Request =/= status andalso z_acl:is_read_only(Context) of
+        true -> {error, eacces};
+        false ->
+            case gproc:lookup_local_name({?MODULE, Name}) of
+                undefined -> {error, enoent};
+                Pid ->
+                    try gen_server:call(Pid, {authorized, owner(Context), Request})
+                    catch exit:{noproc, _} -> {error, enoent} end
+            end
+    end;
+authorized_call(_, _, _) -> {error, enoent}.
+
+owner(Context) ->
+    Site = z_context:site(Context),
+    case {Site, z_acl:user(Context), z_context:session_id(Context)} of
+        {undefined, _, _} -> undefined;
+        {_, User, _} when is_integer(User) -> {Site, {user, User}};
+        {_, undefined, {ok, Session}} -> {Site, {session, Session}};
+        _ -> undefined
+    end.
+
+
 %% ------------------------------------------------------------------
 %% gen_server Function Definitions
 %% ------------------------------------------------------------------
@@ -179,6 +222,7 @@ init([Name, Filename, Size, Context]) ->
         name = Name,
         start_msec = os:system_time(millisecond),
         user_id = z_acl:user(Context),
+        owner = owner(Context),
         filename = Filename,
         size = Size,
         file = TmpFile,
@@ -188,6 +232,17 @@ init([Name, Filename, Size, Context]) ->
     }, ?TIMEOUT}.
 
 
+%% Check ownership in the worker, atomically with the operation.
+handle_call({authorized, Owner, Request}, From, #state{owner=Owner} = State)
+        when Owner =/= undefined ->
+    case Request of
+        stop ->
+            _ = file:close(State#state.fd),
+            {stop, normal, ok, State};
+        _ -> handle_call(Request, From, State)
+    end;
+handle_call({authorized, _, _}, _From, State) ->
+    {reply, {error, enoent}, State, ?TIMEOUT};
 handle_call(pre_alloc, _From, #state{ fd = Fd, size = Size } = State) ->
     case pre_alloc(Fd, Size) of
         ok ->

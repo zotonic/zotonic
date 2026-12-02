@@ -55,6 +55,8 @@ strip_new(Input, Output, Mime, Context) ->
 run(Input, Output, Mime, Context) ->
     Preserve = case Mime of
         <<"image/jpeg">> -> " -tagsFromFile @ -ColorSpaceTags -IFD0:Orientation -IFD0:XResolution -IFD0:YResolution -IFD0:ResolutionUnit -JFIF:XResolution -JFIF:YResolution -JFIF:ResolutionUnit";
+        % Physical pixel dimensions affect aspect ratio and must survive stripping.
+        <<"image/png">> -> " --ICC_Profile:all --PNG-pHYs:all";
         _ -> " --ICC_Profile:all"
     end,
     % The sandbox pre-creates output files. Stream the new image to that file;

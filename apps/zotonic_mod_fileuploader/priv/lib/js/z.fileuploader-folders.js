@@ -112,6 +112,50 @@
             return null;
         }
     }
+    function manifest(records, nested) {
+        return records.filter(r => r.state === 'queued' && (nested || !r.directory)).map(r => ({
+            path: r.path, directory: r.directory === true,
+            size: r.file?.size || 0, modified: r.file?.lastModified || 0
+        }));
+    }
+
+    async function session(selection, options, call) {
+        const data = {...options, nested: selection.nested, is_published: selection.is_published,
+            entries: manifest(selection.records, selection.nested)};
+        const candidates = await call('candidates', data);
+        if (candidates.length) {
+            const dialog = document.getElementById('fileuploader-resume-dialog');
+            if (!dialog || dialog.open) return null;
+            dialog.returnValue = '';
+            dialog.querySelector('[data-import-complete]').hidden = !candidates[0].is_complete;
+            dialog.showModal();
+            const choice = await new Promise(resolve => dialog.addEventListener('close',
+                () => resolve(dialog.returnValue), {once: true}));
+            if (choice === 'resume') return {import_id: candidates[0].import_id, resume: true};
+            if (choice !== 'new') return null;
+        }
+        return {...await call('session', data), resume: false};
+    }
+
+    // Hash in a worker to keep memory bounded and the admin responsive for large files.
+    function hash(file, signal) {
+        return new Promise((resolve, reject) => {
+            const worker = new Worker('/lib/js/z.media-upload-hash.js');
+            const done = (error, digest) => {
+                worker.terminate();
+                signal.removeEventListener('abort', cancel);
+                if (error) reject(error); else resolve(digest);
+            };
+            const cancel = () => done(new DOMException('Cancelled', 'AbortError'));
+            signal.addEventListener('abort', cancel, {once: true});
+            if (signal.aborted) return cancel();
+            worker.onmessage = ({data}) => typeof data.digest === 'string'
+                ? done(null, data.digest) : done(new Error('hash_failed'));
+            worker.onerror = () => done(new Error('hash_failed'));
+            worker.postMessage({type: 'media-upload-hash', file});
+        });
+    }
+
     // A directory picker exposes relative paths but does not expose empty directories.
     function fromFiles(files) {
         const root = {children: new Map()};
@@ -140,5 +184,5 @@
         }
         return [...root.children.values()];
     }
-    window.z_fileuploader_folders = {discover, review, validPath, fromFiles};
+    window.z_fileuploader_folders = {discover, review, validPath, fromFiles, manifest, session, hash};
 })();

@@ -33,7 +33,9 @@ The body should be of `application/octet-stream` type with binary data.
 
 The result is a JSON, describing the current status of the uploaded file.
 
-Use a GET for fetching the status of an upload, only the name argument is needed.
+Use a GET for fetching the status of an upload, with the name argument.
+Both methods require the originating site and user, or the same authentication
+session for anonymous uploads. An upload name is not an authorization token.
 
 
 ```json
@@ -72,7 +74,11 @@ Status `\"error\"` is returned if the name is unknown or any error occured.
 
 resource_exists(Context) ->
     Name = z_context:get_q(<<"name">>, Context),
-    {z_fileuploader:exists(Name), Context}.
+    Exists = case z_fileuploader:status(Name, Context) of
+        {ok, _} -> true;
+        {error, _} -> false
+    end,
+    {Exists, Context}.
 
 allowed_methods(Context) ->
     {[<<"GET">>, <<"POST">>], Context}.

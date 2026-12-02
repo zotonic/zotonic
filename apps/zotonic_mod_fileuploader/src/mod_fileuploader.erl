@@ -140,10 +140,14 @@ files, unreadable entries and files rejected by local validation are reported as
 Discovery is limited to 10,000 entries and 32 path segments. Paths are validated metadata,
 never server filesystem destinations. Normal media, resource and edge ACLs still apply.
 
-Retries use a stable identity per user, import and path, so a lost response does not
-duplicate saved resources. Failed connections retry only the connection. Separate imports
-do not merge collections by title. Cancelling keeps saved files and collections; retry
-state lasts for the current page only. Collection links in the results open the collection edit page. Its Contains list
+Import sessions and item progress are stored in module tables, without assigning resource
+names. Retries reuse saved resource IDs and retry failed connections separately. Redropping
+the same folder after a reload offers Resume previous import or Start new import when the
+manifest, destination and options match. Resuming verifies file content hashes before reuse;
+changed files are reported without replacing existing media. Completed imports can also be
+resumed after a lost response. Sessions belong to the importing user and expire after 30 days
+of inactivity; cleanup never deletes imported resources. Separate imports do not merge
+collections by title. Cancelling keeps saved files and collections. Collection links in the results open the collection edit page. Its Contains list
 accepts files and folders, connecting imported root collections to the edited collection.
 Other outgoing connection lists accept files using their own predicate. Their live lists
 refresh independently of upload feedback. Editors, replacement panels and attachment dialogs
@@ -189,6 +193,7 @@ Delegate callbacks:
 -mod_prio(500).
 -mod_provides([fileuploader]).
 -mod_depends([mod_admin]).
+-mod_schema(1).
 
 -behaviour(supervisor).
 
@@ -196,6 +201,7 @@ Delegate callbacks:
 -include("../include/fileuploader.hrl").
 
 %% API
+-export([manage_schema/2, observe_tick_24h/2]).
 -export([start_link/1]).
 -export([start_child/3, start_child/4]).
 -export([observe_validate_query_args/3]).
@@ -222,7 +228,7 @@ event(#z_msg_v1{ data = Data }, Context) ->
     Context1 = case {ExtraData, Files} of
         {#{ <<"is_medium">> := true }, [_, _ | _]} ->
             lists:foreach(fun
-                (#{ <<"upload">> := Name }) -> z_fileuploader:stop(Name);
+                (#{ <<"upload">> := Name }) -> z_fileuploader:stop(Name, Context);
                 (_) -> ok
             end, Files),
             upload_error(?__("Please choose one file only.", Context), Context0);
@@ -255,7 +261,7 @@ upload_files(Files, ExtraData, Context) ->
                     Error -> do_upload(Error, ExtraData, Ctx)
                 end;
             (#{ <<"upload">> := Upload }, Ctx) ->
-                do_upload(z_fileuploader:status(Upload), ExtraData, Ctx)
+                do_upload(upload_status(Upload, Ctx), ExtraData, Ctx)
         end,
         Context,
         Ordered).
@@ -293,7 +299,7 @@ do_upload({ok, #{ is_complete := true } = Status}, #{ <<"id">> := Id, <<"is_medi
             F = z_html:escape(Filename),
             upload_error([ ?__("Could not upload", Context), " ", F ], Context)
     end,
-    z_fileuploader:stop(Name),
+    z_fileuploader:stop(Name, Context),
     Context1;
 do_upload({ok, #{ is_complete := true } = Status}, Data, Context) ->
     #{
@@ -318,7 +324,7 @@ do_upload({ok, #{ is_complete := true } = Status}, Data, Context) ->
         {ok, RscId} ->
             F = z_html:escape(Filename),
             SavedContext = z_context:set(fileuploader_media_id, RscId, Context),
-            case maybe_edge(RscId, Data, SavedContext) of
+            case connect_upload(RscId, Data, SavedContext) of
                 {error, _} ->
                     upload_error([ ?__("Uploaded, but could not connect", Context), " ", F ],
                         z_context:set(fileuploader_saved, true, SavedContext));
@@ -329,7 +335,7 @@ do_upload({ok, #{ is_complete := true } = Status}, Data, Context) ->
             F = z_html:escape(Filename),
             upload_error([ ?__("Could not upload", Context), " ", F ], Context)
     end,
-    z_fileuploader:stop(Name),
+    z_fileuploader:stop(Name, Context),
     Context1;
 do_upload({ok, #{ is_complete := false, filename := Filename, uploaded_file := TmpFile }}, _Data, Context) ->
     ?LOG_ERROR(#{
@@ -349,6 +355,13 @@ do_upload({error, Reason}, _Data, Context) ->
         reason => Reason
     }),
     upload_error(?__("Error uploading the file.", Context), Context).
+
+%% Consuming an uploaded file mutates the session even before media ACL checks.
+upload_status(Name, Context) ->
+    case z_acl:is_read_only(Context) of
+        true -> {error, eacces};
+        false -> z_fileuploader:status(Name, Context)
+    end.
 
 upload_error(Text, Context) ->
     z_render:growl_error(Text, z_context:set(fileuploader_failed, true, Context)).
@@ -405,11 +418,11 @@ start_child(Name, Filename, Size, Context) ->
     end.
 
 %% @doc Replace all #fileuploader{} records with #upload{} and the uploaded file.
-observe_validate_query_args(#validate_query_args{}, {ok, Qs}, _Context) ->
+observe_validate_query_args(#validate_query_args{}, {ok, Qs}, Context) ->
     lists:foldr(
         fun
             ({K, #fileuploader{ name = Name }}, {ok, Acc}) ->
-                case z_fileuploader:status(Name) of
+                case upload_status(Name, Context) of
                     {ok, #{
                         is_complete := true,
                         filename := Filename,
@@ -417,7 +430,7 @@ observe_validate_query_args(#validate_query_args{}, {ok, Qs}, _Context) ->
                     }} ->
                         {ok, {MonitorPid, NewTmpFile}} = z_tempfile:monitored_new(),
                         ok = file:rename(TmpFile, NewTmpFile),
-                        z_fileuploader:stop(Name),
+                        z_fileuploader:stop(Name, Context),
                         Upload = #upload{
                             filename = Filename,
                             tmpfile = NewTmpFile,
@@ -463,3 +476,12 @@ init([]) ->
         }
     ],
     {ok, {SupFlags, ChildSpecs}}.
+
+%% Import bookkeeping belongs to the model; ordinary uploads retain their edge behavior.
+connect_upload(Id, #{<<"import_id">> := _} = Data, Context) ->
+    m_fileuploader_import:connect(Id, Data, Context);
+connect_upload(Id, Data, Context) -> maybe_edge(Id, Data, Context).
+
+manage_schema(Version, Context) -> m_fileuploader_import:manage_schema(Version, Context).
+
+observe_tick_24h(tick_24h, Context) -> m_fileuploader_import:cleanup(Context).

@@ -75,7 +75,7 @@ truncated_test() ->
 %% Opt-in exercises actual local sandbox and remote wire protocol with ExifTool.
 sandbox_strip_test_() ->
     case os:getenv("ZOTONIC_EXIFTOOL_TESTS") of
-        "1" -> {timeout, 60, fun sandbox_strip/0};
+        "1" -> {timeout, 60, [fun sandbox_strip/0, fun sandbox_png_pixel_dimensions/0]};
         _ -> []
     end.
 
@@ -91,7 +91,11 @@ sandbox_strip() ->
         ?assertEqual({ok,Before},file:read_file(Input)),
         file:delete(Output),
         %% The runner receives uploaded input and returns a new file, never an in-place mutation.
-        Preserve = case Ext of "jpg" -> " -tagsFromFile @ -ColorSpaceTags -IFD0:Orientation -IFD0:XResolution -IFD0:YResolution -IFD0:ResolutionUnit -JFIF:XResolution -JFIF:YResolution -JFIF:ResolutionUnit"; _ -> " --ICC_Profile:all" end,
+        Preserve = case Ext of
+            "jpg" -> " -tagsFromFile @ -ColorSpaceTags -IFD0:Orientation -IFD0:XResolution -IFD0:YResolution -IFD0:ResolutionUnit -JFIF:XResolution -JFIF:YResolution -JFIF:ResolutionUnit";
+            "png" -> " --ICC_Profile:all --PNG-pHYs:all";
+            _ -> " --ICC_Profile:all"
+        end,
         Command = ["exiftool -config '' -q -all=",Preserve," -o - -- ",z_filelib:os_filename(Input)," > ",z_filelib:os_filename(Output)],
         Options = #{read => [Input],write => [Output]},
         {ok,Job} = z_media_runner_protocol:pack(exiftool_strip,Command,Options),
@@ -104,6 +108,25 @@ sandbox_strip() ->
         ?assertEqual(ok,z_media_strip_check:verify(Input,Output,Mime)),
         file:delete(Output),file:delete(Saved)
     end,formats()).
+
+%% ExifTool removes pHYs with -all= unless it is explicitly retained.
+%% Unequal pixel dimensions also define the image's display aspect ratio.
+sandbox_png_pixel_dimensions() ->
+    {ok, PNG} = file:read_file(fixture("source", "png")),
+    <<Header:33/binary, Rest/binary>> = PNG,
+    Chunk = <<"pHYs", 3000:32, 1500:32, 1>>,
+    Input = z_tempfile:new(".png"),
+    Output = z_tempfile:new(".png"),
+    Before = <<Header/binary, 9:32, Chunk/binary, (erlang:crc32(Chunk)):32, Rest/binary>>,
+    ok = file:write_file(Input, Before),
+    try
+        ?assertEqual(ok, z_media_metadata_strip:strip(Input, Output, <<"image/png">>, #context{})),
+        ?assertEqual(ok, z_media_strip_check:verify(Input, Output, <<"image/png">>)),
+        ?assertEqual({ok, Before}, file:read_file(Input))
+    after
+        file:delete(Input),
+        file:delete(Output)
+    end.
 
 formats() -> [{"jpg",<<"image/jpeg">>},{"png",<<"image/png">>},{"gif",<<"image/gif">>}].
 fixture(Name,Ext) -> filename:absname("apps/zotonic_core/test/data/privacy/"++Name++"."++Ext).
