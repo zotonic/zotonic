@@ -3995,7 +3995,24 @@ modified `#media_upload_preprocess{}`
 -doc(#{
     zotonic_keywords => ["reference", "backend_developer", "notification", "media_management", "file_uploads"]
 }).
--doc("Compose upload transformations after sanitization and before archival. The fold accumulator is a media_upload_preprocess record or an error. Propagate errors unchanged. Replacement files must be written inside the notification temp_dir, which core cleans up after archival or failure.").
+-doc("
+Notification to compose upload transformations after sanitization and before archival. The folded accumulator is a
+`#media_upload_preprocess{}` record or an error. Observers must propagate errors unchanged. Replacement files must be
+written inside `temp_dir`, which core cleans up after archival or failure.
+
+Type:
+
+[foldl](/id/doc_developerguide_notifications#notification-foldl)
+
+Return:
+
+modified `#media_upload_preprocess{}` or `{error, Reason}`
+
+`#media_upload_prepare{}` properties:
+
+*   options: `list`
+*   temp_dir: `file:filename_all()`
+").
 -callback observe_media_upload_prepare(#media_upload_prepare{}, Acc, z:context()) -> Acc when
     Acc :: #media_upload_preprocess{} | {error, term()}.
 -callback pid_observe_media_upload_prepare(pid(), #media_upload_prepare{}, Acc, z:context()) -> Acc when
