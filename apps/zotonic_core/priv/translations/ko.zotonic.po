@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:18\n"
+"PO-Revision-Date: 2026-12-02 14:37\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "MIME-Version: 1.0\n"
@@ -2774,7 +2774,7 @@ msgstr "로컬 샌드박스"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:44
 msgid "Local tools"
-msgstr "지역별 도구"
+msgstr "로컬 도구"
 
 #: zotonic_mod_admin/priv/templates/_admin_menu.tpl:82
 #: zotonic_site_status/priv/templates/_menu.tpl:5
@@ -4420,7 +4420,7 @@ msgstr "비공개"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:54
 msgid "Unreachable"
-msgstr "연락 불가"
+msgstr "연결할 수 없음"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
@@ -15990,11 +15990,11 @@ msgstr "미디어 샌드박스 및 러너 기능 확인"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:24
 msgid "Comment"
-msgstr "댓글"
+msgstr "주석"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "반올림 시 소수점 자리 수를 일치시킵니다"
+msgstr "좌표 반올림 시 소수점 이하 자릿수"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16006,7 +16006,7 @@ msgstr "제작자"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
 msgid "Credit / source"
-msgstr "출처 / 출처"
+msgstr "저작자 표시 / 출처"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
@@ -16038,7 +16038,7 @@ msgstr "EXIF 원본 날짜, 디지털화 날짜, 이미지 날짜 또는 PNG 수
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:56
 msgid "EXIF subject area, converted to a focus point for image cropping."
-msgstr "EXIF의 ‘주제’ 항목을 이미지 자르기를 위한 초점 지점으로 변환했습니다."
+msgstr "EXIF의 피사체 영역을 이미지 자르기에 사용할 초점 지점으로 변환합니다."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:81
 msgid "Exact coordinates"
@@ -16051,7 +16051,7 @@ msgstr "파일 메타데이터"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:55
 msgid "Focus point"
-msgstr "중점 사항"
+msgstr "초점 지점"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:68
 msgid "GPS latitude and longitude from EXIF or XMP. These set the GPS coordinates of the created media resource. The location retention settings below control whether they are removed, rounded or kept exactly."
