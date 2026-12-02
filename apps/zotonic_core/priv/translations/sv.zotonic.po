@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:08\n"
+"PO-Revision-Date: 2026-12-02 14:17\n"
 "Last-Translator: \n"
 "Language-Team: Swedish\n"
 "MIME-Version: 1.0\n"
@@ -12360,7 +12360,7 @@ msgstr "En mappväg är ogiltig eller för djup. Använd högst 32 nivåer."
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:22
 msgctxt "media management"
 msgid "A recent import matches these folders, files and import settings. Resume it to reuse files and collections already saved, or start a new import to create another copy."
-msgstr ""
+msgstr "En nyligen genomförd import stämmer överens med dessa mappar, filer och importinställningar. Återuppta importen för att återanvända filer och samlingar som redan har sparats, eller starta en ny import för att skapa en ny kopia."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
@@ -12396,7 +12396,7 @@ msgstr "Det gick inte att skapa eller ansluta till den här samlingen. Försök 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
 msgctxt "media management"
 msgid "Could not open the import session. Please try selecting the folder again."
-msgstr ""
+msgstr "Det gick inte att öppna importsessionen. Försök att välja mappen igen."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
@@ -12406,7 +12406,7 @@ msgstr "Det gick inte att läsa den här filen eller mappen"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
 msgid "Could not verify this file. Retry to check it again."
-msgstr ""
+msgstr "Det gick inte att verifiera den här filen. Försök att kontrollera den igen."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
@@ -12426,7 +12426,7 @@ msgstr "Varje mapp, även tomma mappar, blir en samling. I övrigt importeras fi
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:24
 msgctxt "media management"
 msgid "File contents are checked before reuse. Changed files are reported without replacing existing media. Imports can be resumed for 30 days after their last activity."
-msgstr ""
+msgstr "Filernas innehåll kontrolleras innan de återanvänds. Ändrade filer rapporteras utan att befintliga medier ersätts. Importen kan återupptas inom 30 dagar efter den senaste aktiviteten."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:11
 msgctxt "media management"
@@ -12501,12 +12501,12 @@ msgstr "Ska den nuvarande filen ersättas med den här uppladdningen? Resursen o
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:28
 msgctxt "media management"
 msgid "Resume previous import"
-msgstr ""
+msgstr "Återuppta tidigare import"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:21
 msgctxt "media management"
 msgid "Resume previous import?"
-msgstr ""
+msgstr "Ska den tidigare importen återupptas?"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
 msgctxt "media management"
@@ -12561,17 +12561,17 @@ msgstr "Vissa filer kunde inte bearbetas. Se felmeddelandena."
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:27
 msgctxt "media management"
 msgid "Start new import"
-msgstr ""
+msgstr "Starta ny import"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:23
 msgctxt "media management"
 msgid "The previous import finished. Resuming will check the files and restore any missing connections."
-msgstr ""
+msgstr "Den tidigare importen är klar. När du fortsätter kommer systemet att kontrollera filerna och återställa eventuella saknade kopplingar."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
 msgctxt "media management"
 msgid "This file differs from the previous import. Start a new import to save the changed file."
-msgstr ""
+msgstr "Den här filen skiljer sig från den tidigare importen. Starta en ny import för att spara den ändrade filen."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
