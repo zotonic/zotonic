@@ -78,3 +78,64 @@ test('folder picker recovers hierarchy without flattening duplicate basenames', 
     const records = await discover(roots, options());
     assert.deepEqual(Array.from(records.filter(r=>r.file),r=>r.path), ['root/a/x.txt','root/b/x.txt']);
 });
+
+test('session manifest excludes skipped files and folders in flat imports', () => {
+    const {manifest} = context.window.z_fileuploader_folders;
+    const records = [
+        {path: 'root', directory: true, state: 'queued'},
+        {path: 'root/a', file: {size: 12, lastModified: 34}, state: 'queued'},
+        {path: 'root/b', file: {size: 56}, state: 'skipped'}
+    ];
+    assert.equal(manifest(records, false).length, 1);
+    assert.equal(manifest(records, true).length, 2);
+    assert.equal(manifest(records, false)[0].modified, 34);
+});
+
+async function selectSession(choice, candidates) {
+    const calls = [];
+    context.document = {getElementById: () => ({open: false,
+        querySelector: () => ({}), showModal() {},
+        addEventListener(_event, callback) { this.returnValue = choice; callback(); }
+    })};
+    const call = async (operation, data) => {
+        calls.push({operation, data});
+        return operation === 'candidates' ? candidates : {import_id: 'new-session'};
+    };
+    const selection = {nested: true, is_published: false, records: [{path: 'root', directory: true, state: 'queued'}]};
+    const result = await context.window.z_fileuploader_folders.session(selection, {subject_id: 123}, call);
+    return {result, calls};
+}
+
+test('redrag after reload resumes a completed session without creating another', async () => {
+    const {result, calls} = await selectSession('resume', [{import_id: 'saved-session', is_complete: true}]);
+    assert.equal(result.import_id, 'saved-session');
+    assert.equal(result.resume, true);
+    assert.deepEqual(calls.map(c => c.operation), ['candidates']);
+    assert.equal(calls[0].data.subject_id, 123);
+});
+
+test('starting another copy creates a new session and cancelling creates nothing', async () => {
+    const candidates = [{import_id: 'saved-session', is_complete: false}];
+    const fresh = await selectSession('new', candidates);
+    assert.equal(fresh.result.import_id, 'new-session');
+    assert.deepEqual(fresh.calls.map(c => c.operation), ['candidates', 'session']);
+    const cancelled = await selectSession('', candidates);
+    assert.equal(cancelled.result, null);
+    assert.deepEqual(cancelled.calls.map(c => c.operation), ['candidates']);
+});
+
+test('unmatched folders start a new import without a resume prompt', async () => {
+    const {result, calls} = await selectSession('', []);
+    assert.equal(result.resume, false);
+    assert.deepEqual(calls.map(c => c.operation), ['candidates', 'session']);
+});
+
+test('resume hashing terminates its worker on cancellation', async () => {
+    let terminated = false;
+    context.Worker = class { postMessage() {} terminate() { terminated = true; } };
+    const abort = new AbortController();
+    const promise = context.window.z_fileuploader_folders.hash({}, abort.signal);
+    abort.abort();
+    await assert.rejects(promise, {name: 'AbortError'});
+    assert(terminated);
+});

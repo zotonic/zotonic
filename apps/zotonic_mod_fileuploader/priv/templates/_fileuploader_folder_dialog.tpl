@@ -15,3 +15,17 @@
         </div>
     </form>
 </dialog>
+
+<dialog id="fileuploader-resume-dialog" class="fileuploader-folder-dialog" aria-labelledby="fileuploader-resume-title">
+    <form method="dialog">
+        <h3 id="fileuploader-resume-title">{_ Resume previous import? _}</h3>
+        <p>{_ A recent import matches these folders, files and import settings. Resume it to reuse files and collections already saved, or start a new import to create another copy. _}</p>
+        <p data-import-complete hidden>{_ The previous import finished. Resuming will check the files and restore any missing connections. _}</p>
+        <p class="help-block">{_ File contents are checked before reuse. Changed files are reported without replacing existing media. Imports can be resumed for 30 days after their last activity. _}</p>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-default" value="cancel">{_ Cancel _}</button>
+            <button type="submit" class="btn btn-default" value="new">{_ Start new import _}</button>
+            <button type="submit" class="btn btn-primary" value="resume">{_ Resume previous import _}</button>
+        </div>
+    </form>
+</dialog>

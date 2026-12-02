@@ -24,6 +24,10 @@
 -moduledoc("
 Model to start uploads, upload a block and delete uploads.
 
+Upload access is scoped to the site and authenticated user, or to the authentication
+session for anonymous uploads. Upload names alone do not authorize access.
+Read-only sessions cannot append data or delete uploads.
+
 
 
 Topics
@@ -170,8 +174,8 @@ m_post([ <<"new">> ], #{ payload := Payload }, Context) when is_map(Payload) ->
         _ ->
             {error, missing_fileinfo}
     end;
-m_post([ <<"delete">>, Name ], _Msg, _Context) ->
-    z_fileuploader:stop(Name);
+m_post([ <<"delete">>, Name ], _Msg, Context) ->
+    z_fileuploader:stop(Name, Context);
 m_post([ <<"upload">>, Name, Offset ], #{ payload := Payload }, Context) when is_binary(Payload) ->
     % Upload a new block to the file uploader
     upload(Name, z_convert:to_integer(Offset), Payload, Context).
@@ -179,7 +183,7 @@ m_post([ <<"upload">>, Name, Offset ], #{ payload := Payload }, Context) when is
 
 -spec upload( binary(), non_neg_integer(), binary(), z:context() ) -> {ok, map()} | {error, term()}.
 upload(Name, Offset, Payload, Context) ->
-    case z_fileuploader:upload(Name, Offset, Payload) of
+    case z_fileuploader:upload(Name, Offset, Payload, Context) of
         {ok, Status} ->
             {ok, cleanup_status(Status, Context)};
         {error, _} = Error ->
@@ -188,7 +192,7 @@ upload(Name, Offset, Payload, Context) ->
 
 -spec status( binary(), z:context() ) -> {ok, map()} | {error, term()}.
 status(Name, Context) ->
-    case z_fileuploader:status(Name) of
+    case z_fileuploader:status(Name, Context) of
         {ok, Status} ->
             {ok, cleanup_status(Status, Context)};
         {error, _} = Error ->

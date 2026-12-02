@@ -155,11 +155,13 @@
             if (!selection) return;
             if (!zone.id) zone.id = 'fileuploader-' + crypto.randomUUID();
             const options = JSON.parse(zone.getAttribute('data-fileuploader') || '{}');
+            const session = await window.z_fileuploader_folders.session(selection, options, importCall);
+            if (!session) return;
             const directories = selection.records.filter(r => r.directory)
                 .sort((a,b) => a.path.split('/').length - b.path.split('/').length);
             const files = selection.records.filter(r => !r.directory);
-            const batch = {zone, refresh: !options.subject_id, folderImport: true,
-                options: {...options, refresh: false, import_id: crypto.randomUUID(),
+            const batch = {zone, refresh: !options.subject_id, folderImport: true, resume: session.resume,
+                options: {...options, refresh: false, import_id: session.import_id,
                     nested: selection.nested, is_published: selection.is_published},
                 collections: new Map(),
                 items: [...(selection.nested ? directories : []), ...files].map(r =>
@@ -167,6 +169,8 @@
             batches.set(zone.id, batch);
             renderBatch(batch);
             startBatch(batch);
+        } catch (_) {
+            report(zone, message('folderSessionFailed'), 'error');
         } finally {
             if (!pending.has(zone.id)) zone.removeAttribute('aria-busy');
         }
@@ -272,6 +276,7 @@
         cancel.addEventListener('click', () => {
             batch.items.filter(item => item.state === 'queued').forEach(item => item.state = 'cancelled');
             batch.cancelling = true;
+            batch.hashController?.abort();
             if (batch.current.state === 'uploading') {
                 batch.cancelling = true;
                 cotonic.broker.publish('model/fileuploader/post/cancel', {target: batch.zone.id, upload_id: batch.attempt});
@@ -376,6 +381,26 @@
                     finish(zone.id, false, batch.attempt);
                     return;
                 }
+                if (!item.mediaId && (batch.resume || item.tried)) {
+                    item.state = 'processing';
+                    updateBatch(batch);
+                    batch.hashController = new AbortController();
+                    const digest = await window.z_fileuploader_folders.hash(item.file, batch.hashController.signal);
+                    batch.hashController = undefined;
+                    if (batch.cancelling) {
+                        item.state = 'cancelled';
+                        nextFile(batch);
+                        return;
+                    }
+                    const reuse = await importCall('reuse', {...data, digest});
+                    item.mediaId = reuse.id;
+                }
+                if (batch.cancelling) {
+                    item.state = 'cancelled';
+                    nextFile(batch);
+                    return;
+                }
+                item.tried = true;
                 if (item.mediaId) {
                     item.state = 'processing';
                     updateBatch(batch);
@@ -391,6 +416,8 @@
                     data.predicate = 'haspart';
                 }
             }
+            item.state = 'uploading';
+            updateBatch(batch);
             cotonic.broker.publish('model/fileuploader/post/new', {
                 files: [{name: '0000000000', file: item.file}],
                 ready_topic: 'bridge/origin/zotonic-transport/mod_fileuploader',
@@ -400,8 +427,14 @@
                 failure_topic: 'model/fileuploader/event/admin-failure',
                 failure_msg: {target: zone.id, upload_id: batch.attempt}
             });
-        } catch (_) {
-            finish(zone.id, true, batch.attempt);
+        } catch (error) {
+            batch.hashController = undefined;
+            if (error.name === 'AbortError') {
+                item.state = 'cancelled';
+                nextFile(batch);
+            } else {
+                finish(zone.id, true, batch.attempt, false, error.message);
+            }
         }
     }
 
@@ -410,7 +443,7 @@
         if (!pending.has(target) || !batch || (uploadId && uploadId !== batch.attempt)) return;
         batch.current.mediaId = mediaId || batch.current.mediaId;
         batch.current.error = batch.folderImport && failed
-            ? message(batch.current.directory ? 'folderFailed' : batch.current.mediaId ? 'folderLinkFailed' : 'failure') : uploadError(error);
+            ? message(error === 'file_changed' ? 'folderFileChanged' : error === 'hash_failed' ? 'folderHashFailed' : batch.current.directory ? 'folderFailed' : batch.current.mediaId ? 'folderLinkFailed' : 'failure') : uploadError(error);
         batch.current.state = failed ? (saved || batch.current.mediaId ? 'unattached' : 'failed') : 'saved';
         if (!failed && batch.editor) {
             try {

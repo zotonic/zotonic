@@ -3,6 +3,7 @@
 -module(fileuploader_drop_tests).
 -include_lib("eunit/include/eunit.hrl").
 -include_lib("zotonic_core/include/zotonic.hrl").
+-include("../include/fileuploader.hrl").
 
 drop_test_() ->
     z_test_support:isolated({foreach, fun setup/0, fun cleanup/1, [
@@ -15,8 +16,8 @@ drop_test_() ->
 setup() ->
     Modules = [z_fileuploader, z_render, z_mqtt, z_trans, m_media, m_rsc],
     lists:foreach(fun(M) -> meck:new(M, [no_link]) end, Modules),
-    meck:expect(z_fileuploader, stop, fun(_) -> ok end),
-    meck:expect(z_fileuploader, status, fun(_) -> {error, enoent} end),
+    meck:expect(z_fileuploader, stop, fun(_, _) -> ok end),
+    meck:expect(z_fileuploader, status, fun(_, _) -> {error, enoent} end),
     meck:expect(m_rsc, rid, fun(Id, _) -> Id end),
     meck:expect(m_media, replace_file, fun(_, Id, _, _, _) -> {ok, Id} end),
     meck:expect(m_media, insert_file, fun(_, _, _, _) -> {ok, 123} end),
@@ -42,7 +43,7 @@ rejects_multiple_replacements() ->
 replacement_options() ->
     Status = #{is_complete => true, name => <<"one">>, filename => <<"new.jpg">>,
         uploaded_file => <<"/tmp/new.jpg">>},
-    meck:expect(z_fileuploader, status, fun(_) -> {ok, Status} end),
+    meck:expect(z_fileuploader, status, fun(_, _) -> {ok, Status} end),
     lists:foreach(fun({Update, Keep, ExpectedUpdate, ExpectedKeep}) ->
         mod_fileuploader:event(event(#{<<"id">> => 123, <<"is_medium">> => true,
             <<"media_metadata_update">> => Update, <<"media_metadata_keep_text">> => Keep},
@@ -57,7 +58,7 @@ processes_selection_order() ->
         #{<<"name">> => <<"0000000001">>, <<"upload">> => <<"second">>},
         #{<<"name">> => <<"0000000000">>, <<"upload">> => <<"first">>}
     ]), #context{}),
-    Names = [Name || {_, {z_fileuploader, status, [Name]}, _} <- meck:history(z_fileuploader)],
+    Names = [Name || {_, {z_fileuploader, status, [Name, _]}, _} <- meck:history(z_fileuploader)],
     ?assertEqual([<<"first">>, <<"second">>], Names).
 
 event(Data, Files) ->
@@ -99,7 +100,7 @@ editor_dependent_default_test_() ->
 
 
 returns_created_media_id() ->
-    meck:expect(z_fileuploader, status, fun(_) ->
+    meck:expect(z_fileuploader, status, fun(_, _) ->
         {ok, #{is_complete => true, name => <<"upload">>, filename => <<"test.txt">>, uploaded_file => <<"/tmp/test.txt">>}}
     end),
     Result = mod_fileuploader:event(event(#{<<"is_dependent">> => true}, [#{<<"upload">> => <<"upload">>}]), #context{}),
@@ -107,3 +108,42 @@ returns_created_media_id() ->
     ?assertEqual(false, z_context:get(fileuploader_failed, Result)),
     ?assert(meck:called(m_media, insert_file, [<<"/tmp/test.txt">>,
         #{<<"is_published">> => true, <<"is_dependent">> => true, <<"original_filename">> => <<"test.txt">>}, [], '_'])).
+
+%% Exercise real upload workers: authorization must happen before any status,
+%% write or cancellation, even when another client knows the upload name.
+upload_ownership_test() ->
+    {ok, _} = application:ensure_all_started(gproc),
+    Owner = #context{site=upload_security_test, user_id=101},
+    Anonymous = z_context:set(session_id, <<"anonymous-owner">>, Owner#context{user_id=undefined}),
+    lists:foreach(fun(Context) ->
+        Name = z_ids:id(32),
+        {ok, Pid} = z_fileuploader:start_link(Name, <<"test.txt">>, 4, Context),
+        try
+            {ok, #{uploaded_file := File}} = z_fileuploader:status(Name, Context),
+            Foreign = [Context#context{site=other_site}, Context#context{user_id=102},
+                #context{site=upload_security_test},
+                z_context:set(session_id, <<"another-session">>, Anonymous)],
+            lists:foreach(fun(Other) ->
+                ?assertEqual({error, enoent}, z_fileuploader:status(Name, Other)),
+                ?assertEqual({error, enoent}, z_fileuploader:upload(Name, 0, <<"evil">>, Other)),
+                ?assertEqual({error, enoent}, m_fileuploader:status(Name, Other)),
+                ?assertEqual({error, enoent}, m_fileuploader:m_post([<<"delete">>, Name], undefined, Other))
+            end, Foreign),
+            ReadOnly = Context#context{acl_is_read_only=true},
+            ?assertMatch({ok, _}, z_fileuploader:status(Name, ReadOnly)),
+            ?assertEqual({error, eacces}, z_fileuploader:upload(Name, 0, <<"evil">>, ReadOnly)),
+            ?assertEqual({error, eacces}, z_fileuploader:stop(Name, ReadOnly)),
+            ?assertMatch({ok, #{received := 0}}, z_fileuploader:status(Name, Context)),
+            ?assertMatch({ok, #{is_complete := true}}, z_fileuploader:upload(Name, 0, <<"safe">>, Context)),
+            ?assertEqual({ok, <<"safe">>}, file:read_file(File)),
+            lists:foreach(fun(Other) ->
+                ?assertEqual({error, file_not_found}, mod_fileuploader:observe_validate_query_args(
+                    #validate_query_args{}, {ok, [{<<"file">>, #fileuploader{name=Name}}]}, Other))
+            end, [ReadOnly | Foreign]),
+            ?assertEqual({ok, <<"safe">>}, file:read_file(File)),
+            ?assertEqual(ok, z_fileuploader:stop(Name, Context)),
+            ?assertEqual({error, enoent}, z_fileuploader:status(Name, Context))
+        after
+            case is_process_alive(Pid) of true -> gen_server:stop(Pid); false -> ok end
+        end
+    end, [Owner, Anonymous]).
