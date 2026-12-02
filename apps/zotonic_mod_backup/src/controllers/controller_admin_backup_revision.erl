@@ -118,7 +118,7 @@ do_revert(Id, RevId, Options, Context) ->
         {error, eacces} ->
             z_render:growl_error(?__("You are not allowed to recover this page.", Context), Context);
         {error, missing_reference} ->
-            z_render:growl_error(?__("Select an existing category and content group before restoring this page.", Context), Context);
+            z_render:growl_error(?__("Select valid replacements for the missing references before restoring this page.", Context), Context);
         {error, enoent} ->
             z_render:growl_error(?__("Sorry, this backup has been deleted.", Context), Context);
         {error, _} ->

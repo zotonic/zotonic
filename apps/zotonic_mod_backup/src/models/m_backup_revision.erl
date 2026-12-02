@@ -28,6 +28,7 @@ Model for resource revision backup metadata, including revision list/title retri
 Revision reads require admin access and edit permission on the live resource or its deleted ACL snapshot.
 Restoration additionally checks insert permission in the selected category and content group. Missing
 category/content-group references require explicit choices; local followups are suggestions only.
+An originally unassigned content group is optional on sites without `mod_content_groups`.
 Missing creator/modifier references are followed to a live resource or cleared.
 
 `restore_options` also reports `media.original` and `media.preview` as `none`,
@@ -64,6 +65,10 @@ Available Model API Paths
 ").
 
 -behaviour(zotonic_model).
+
+-ifdef(TEST).
+-export([is_valid_content_group/3]).
+-endif.
 
 -export([
     m_get/3,
@@ -864,7 +869,10 @@ restore_options(RevId, Context) ->
             References = maps:from_list([
                 {Key, reference_option(Key, Props, Saved, Context)}
                 || Key <- [<<"category_id">>, <<"content_group_id">>] ]),
-            References#{<<"media">> => media_preflight(RscId, Created, Context)};
+            References#{
+                <<"is_content_group_required">> => is_content_group_required(Props, Context),
+                <<"media">> => media_preflight(RscId, Created, Context)
+            };
         _ -> undefined
     end.
 
@@ -983,8 +991,7 @@ restore_references(Props, Options, Context) ->
     Cat = target_reference(category_id, Props, Options, Context),
     CG = target_reference(content_group_id, Props, Options, Context),
     case is_integer(Cat) andalso m_rsc:is_a(Cat, category, Context)
-        andalso is_integer(CG) andalso (m_rsc:is_a(CG, content_group, Context)
-            orelse m_rsc:is_a(CG, acl_collaboration_group, Context))
+        andalso is_valid_content_group(CG, Props, Context)
     of
         false -> {error, missing_reference};
         true ->
@@ -994,6 +1001,20 @@ restore_references(Props, Options, Context) ->
                 Acc#{ Key => Ref }
             end, Props1, [<<"creator_id">>, <<"modifier_id">>])}
     end.
+
+%% A missing historical group must be replaced, but sites without content
+%% groups can preserve an originally unassigned resource. Insert ACLs still apply.
+is_content_group_required(Props, Context) ->
+    maps:get(<<"content_group_id">>, Props, undefined) =/= undefined
+    orelse z_module_manager:active(mod_content_groups, Context).
+
+is_valid_content_group(undefined, Props, Context) ->
+    not is_content_group_required(Props, Context);
+is_valid_content_group(CG, _Props, Context) when is_integer(CG) ->
+    m_rsc:is_a(CG, content_group, Context)
+    orelse m_rsc:is_a(CG, acl_collaboration_group, Context);
+is_valid_content_group(_CG, _Props, _Context) ->
+    false.
 
 target_reference(Key, Props, Options, Context) ->
     case proplists:lookup(Key, Options) of

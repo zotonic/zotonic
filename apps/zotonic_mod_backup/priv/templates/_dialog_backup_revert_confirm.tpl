@@ -11,13 +11,23 @@
     {% else %}
         <p>{_ Are you sure you want to restore this deleted page using the selected version? _}</p>
     {% endif %}
-    <p class="help-block">{_ Recovering a deleted page requires permission to create pages in the selected category and content group. _}</p>
+    <p class="help-block">
+        {% if restore.is_content_group_required %}
+            {_ Recovering a deleted page requires permission to create pages in the selected category and content group. _}
+        {% else %}
+            {_ Recovering a deleted page requires permission to create pages in the selected category. _}
+        {% endif %}
+    </p>
 
     {% include "_backup_restore_media_check.tpl" media=restore.media page_exists=rsc_id.exists %}
 
-    {% if restore.category_id.is_missing or restore.content_group_id.is_missing %}
+    {% if restore.category_id.is_missing or (restore.is_content_group_required and restore.content_group_id.is_missing) %}
         <div class="alert alert-warning">
-            {_ The original category or content group no longer exists. Confirm the suggested replacement or select another one. _}
+            {% if restore.is_content_group_required %}
+                {_ The original category or content group no longer exists. Confirm the suggested replacement or select another one. _}
+            {% else %}
+                {_ The original category no longer exists. Confirm the suggested replacement or select another one. _}
+            {% endif %}
         </div>
     {% endif %}
     <div class="form-group">
@@ -30,6 +40,7 @@
             {% endfor %}
         </select>
     </div>
+    {% if restore.is_content_group_required %}
     <div class="form-group">
         <label for="restore-content-group">{_ Content group _}</label>
         <p class="help-block">{_ Original _}: {{ restore.content_group_id.title|default:restore.content_group_id.name|escape }} ({{ restore.content_group_id.id|escape }})</p>
@@ -40,6 +51,7 @@
             {% endfor %}
         </select>
     </div>
+    {% endif %}
 
     <p>
         {_ You can recover incoming and outgoing connections to other pages. _}
