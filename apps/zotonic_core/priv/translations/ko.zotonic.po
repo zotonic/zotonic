@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 12:01\n"
+"PO-Revision-Date: 2026-12-02 14:09\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "MIME-Version: 1.0\n"
@@ -1121,7 +1121,8 @@ msgstr "첨부 미디어"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:84
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:13
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:26
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:62
 msgctxt "media management"
 msgid "Cancel"
 msgstr "취소"
@@ -2358,7 +2359,7 @@ msgid "Error importing page from the remote server."
 msgstr "원격 서버에서 페이지를 가져오는 중 오류가 발생했습니다."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:280
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:351
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:357
 msgid "Error uploading the file."
 msgstr "파일 업로드 중 오류가 발생했습니다."
 
@@ -4516,8 +4517,8 @@ msgid "Upload to drop folder"
 msgstr "드롭 폴더에 업로드"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:155
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:291
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:326
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:297
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:332
 msgid "Uploaded"
 msgstr "업로드됨"
 
@@ -12329,17 +12330,22 @@ msgstr "이 기능을 사용할 권한이 없습니다."
 msgid "Zotonic can store uploaded and resized files in the cloud. Here you can configure the location and access keys for the cloud service."
 msgstr "Zotonic은 업로드 및 크기 조정된 파일을 클라우드에 저장할 수 있습니다. 여기에서 클라우드 서비스의 위치와 액세스 키를 구성할 수 있습니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
 msgctxt "media management"
 msgid "A folder path is invalid or too deep. Use at most 32 levels."
 msgstr "폴더 경로가 올바르지 않거나 너무 깊습니다. 최대 32단계까지 사용하십시오."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:22
+msgctxt "media management"
+msgid "A recent import matches these folders, files and import settings. Resume it to reuse files and collections already saved, or start a new import to create another copy."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
 msgid "Cancel remaining uploads"
 msgstr "나머지 업로드를 취소합니다"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
 msgctxt "media management"
 msgid "Cancelled"
 msgstr "취소됨"
@@ -12350,32 +12356,42 @@ msgctxt "media management"
 msgid "Choose folder"
 msgstr "폴더 선택"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:43
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:46
 msgctxt "media management"
 msgid "Choose one file at a time for this upload. No files were uploaded."
 msgstr "이번 업로드에서는 한 번에 하나의 파일만 선택해 주세요. 업로드된 파일이 없습니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
 msgctxt "media management"
 msgid "Collection ready"
 msgstr "수집 준비 완료"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
 msgctxt "media management"
 msgid "Could not create or connect this collection. Retry to continue."
 msgstr "이 컬렉션을 생성하거나 연결할 수 없습니다. 계속하려면 다시 시도하십시오."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
+msgctxt "media management"
+msgid "Could not open the import session. Please try selecting the folder again."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
 msgid "Could not read this file or folder"
 msgstr "이 파일 또는 폴더를 읽을 수 없습니다."
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
+msgctxt "media management"
+msgid "Could not verify this file. Retry to check it again."
+msgstr ""
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
 msgid "Drop files here or choose files."
 msgstr "파일을 여기에 드래그하거나 파일을 선택하세요."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
 msgctxt "media management"
 msgid "Drop files inside the text where you want to insert them."
 msgstr "삽입하고자 하는 텍스트 내의 해당 위치에 파일을 드래그하여 놓으세요."
@@ -12385,17 +12401,22 @@ msgctxt "media management"
 msgid "Each folder, including empty folders, becomes a collection. Otherwise the files are imported without creating collections. Existing collections are not merged."
 msgstr "빈 폴더를 포함한 각 폴더는 컬렉션으로 생성됩니다. 그렇지 않은 경우, 컬렉션을 생성하지 않고 파일을 가져옵니다. 기존 컬렉션은 병합되지 않습니다."
 
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:24
+msgctxt "media management"
+msgid "File contents are checked before reuse. Changed files are reported without replacing existing media. Imports can be resumed for 30 days after their last activity."
+msgstr ""
+
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:11
 msgctxt "media management"
 msgid "Files and folders"
 msgstr "파일 및 폴더"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:44
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:47
 msgctxt "media management"
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
 msgstr "폴더는 업로드할 수 없습니다. 대신 폴더 안에 있는 파일을 선택해 주세요."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
 msgctxt "media management"
 msgid "Housekeeping file or folder"
 msgstr "관리용 파일 또는 폴더"
@@ -12405,7 +12426,7 @@ msgctxt "media management"
 msgid "Import as nested collections"
 msgstr "중첩된 컬렉션으로 가져오기"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
 msgctxt "media management"
 msgid "Import finished. Saved files and collections have been kept."
 msgstr "가져오기가 완료되었습니다. 저장된 파일과 컬렉션은 그대로 유지되었습니다."
@@ -12415,52 +12436,62 @@ msgctxt "media management"
 msgid "Import folders"
 msgstr "폴더 가져오기"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:38
 msgctxt "media management"
 msgid "Processing…"
 msgstr "처리 중…"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
 msgctxt "media management"
 msgid "Reading folders… You can cancel before anything is uploaded."
 msgstr "폴더 읽기… 파일이 업로드되기 전이라면 언제든지 취소할 수 있습니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:51
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:54
 msgctxt "media management"
 msgid "Ready to upload. Choose Upload file to save your selected file."
 msgstr "업로드할 준비가 되었습니다. ‘파일 업로드’를 선택하여 선택한 파일을 저장하세요."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:40
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:43
 msgctxt "media management"
 msgid "Refresh media list"
 msgstr "미디어 목록 새로 고침"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
 msgctxt "media management"
 msgid "Remaining uploads were cancelled. Files already saved have been kept."
 msgstr "나머지 업로드는 취소되었습니다. 이미 저장된 파일은 그대로 유지되었습니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:60
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:63
 msgctxt "media management"
 msgid "Replace file"
 msgstr "파일 교체"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:55
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:58
 msgctxt "media management"
 msgid "Replace media file"
 msgstr "미디어 파일 교체"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:56
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
 msgctxt "media management"
 msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
 msgstr "현재 파일을 이 업로드 파일로 대체하시겠습니까? 아래에서 업데이트를 선택하지 않는 한, 리소스와 기존 텍스트는 그대로 유지됩니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:39
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:28
+msgctxt "media management"
+msgid "Resume previous import"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:21
+msgctxt "media management"
+msgid "Resume previous import?"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
 msgctxt "media management"
 msgid "Retry failed files"
 msgstr "실패한 파일 다시 시도하기"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
 msgctxt "media management"
 msgid "Retry failed imports"
 msgstr "수입에 실패한 항목을 다시 시도하기"
@@ -12470,52 +12501,67 @@ msgctxt "media management"
 msgid "Review the files before uploading. Unreadable, unsupported and housekeeping files are skipped."
 msgstr "파일을 업로드하기 전에 내용을 확인하십시오. 읽을 수 없거나 지원되지 않는 파일, 그리고 관리용 파일은 처리에서 제외됩니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
 msgctxt "media management"
 msgid "Save this page before dropping media into the editor."
 msgstr "에디터에 미디어 파일을 드래그하기 전에 이 페이지를 저장하세요."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:39
 msgctxt "media management"
 msgid "Saved"
 msgstr "저장됨"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
 msgctxt "media management"
 msgid "Saved in Media, but could not add to the collection. Retry to connect it."
 msgstr "'미디어'에 저장되었지만 컬렉션에 추가할 수 없습니다. 다시 연결해 보세요."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:38
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:41
 msgctxt "media management"
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
 msgstr "‘미디어’에 저장되었지만 첨부할 수 없습니다. ‘미디어 항목 추가’를 사용하여 연결하세요."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
 msgctxt "media management"
 msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
 msgstr "'미디어'에 저장되었지만, 삽입 위치를 더 이상 찾을 수 없습니다. '미디어 삽입'을 사용하여 추가하십시오."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:12
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgctxt "media management"
 msgid "Skipped"
 msgstr "건너뛰었습니다"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:48
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:51
 msgctxt "media management"
 msgid "Some files could not be processed. See the error messages."
 msgstr "일부 파일을 처리할 수 없었습니다. 오류 메시지를 확인하십시오."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:27
+msgctxt "media management"
+msgid "Start new import"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:23
+msgctxt "media management"
+msgid "The previous import finished. Resuming will check the files and restore any missing connections."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
+msgctxt "media management"
+msgid "This file differs from the previous import. Start a new import to save the changed file."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
 msgstr "이 파일은 귀하의 계정에서 허용되는 최대 업로드 용량을 초과합니다. 용량이 더 작은 파일을 선택해 주세요."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
 msgctxt "media management"
 msgid "This file type or size is not allowed for your account."
 msgstr "귀하의 계정에서는 이 파일 형식이나 크기를 사용할 수 없습니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
 msgctxt "media management"
 msgid "This folder import is too large. Choose fewer than 10,000 entries at a time."
 msgstr "이 폴더의 가져오기 용량이 너무 큽니다. 한 번에 10,000개 미만의 항목을 선택하십시오."
@@ -12525,7 +12571,7 @@ msgctxt "media management"
 msgid "To include empty folders, drag the folder here. The folder picker only includes folders containing files."
 msgstr "빈 폴더를 포함하려면 폴더를 여기로 드래그하세요. 폴더 선택기는 파일이 포함된 폴더만 포함합니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:12
 msgctxt "media management"
 msgid "Two dropped entries have the same relative path. Import them separately."
 msgstr "두 개의 누락된 항목이 동일한 상대 경로를 가지고 있습니다. 각각 따로 가져오십시오."
@@ -12535,42 +12581,42 @@ msgctxt "media management"
 msgid "Upload"
 msgstr "업로드"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:23
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgctxt "media management"
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
 msgstr "업로드가 완료되었습니다. 텍스트에 미디어가 삽입되었습니다. 변경 사항을 저장하려면 페이지를 저장하세요."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:49
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:52
 msgctxt "media management"
 msgid "Upload complete. Your files have been saved."
 msgstr "업로드가 완료되었습니다. 파일이 저장되었습니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:37
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:40
 msgctxt "media management"
 msgid "Upload failed"
 msgstr "업로드에 실패했습니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:47
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:50
 msgctxt "media management"
 msgid "Upload failed. Please try again."
 msgstr "업로드에 실패했습니다. 다시 시도해 주세요."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:41
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:44
 msgctxt "media management"
 msgid "Uploading"
 msgstr "업로드 중"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:50
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:53
 msgctxt "media management"
 msgid "Uploading and processing your files… Please keep this page open."
 msgstr "파일 업로드 및 처리… 이 페이지를 계속 열어 두시기 바랍니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:22
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgctxt "media management"
 msgid "Uploading media to insert into your text… You can continue editing."
 msgstr "텍스트에 삽입할 미디어를 업로드하는 중… 편집을 계속할 수 있습니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:37
 msgctxt "media management"
 msgid "Waiting"
 msgstr "대기 중"
@@ -12580,60 +12626,60 @@ msgctxt "media management"
 msgid "You can find and edit your uploads in Media."
 msgstr "‘미디어’에서 업로드한 파일을 확인하고 편집할 수 있습니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgctxt "media management"
 msgid "bytes"
 msgstr "바이트"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
 msgctxt "media management"
 msgid "{done} of {total} import entries completed"
 msgstr "{done} {total} 의 가져오기 항목이 완료되었습니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:46
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:49
 msgctxt "media management"
 msgid "{filename} has a file type that is not supported here. Choose a different file."
 msgstr "{filename}의 파일 형식은 여기에서 지원되지 않습니다. 다른 파일을 선택해 주세요."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgctxt "media management"
 msgid "{filename} is empty and will be skipped."
 msgstr "{filename} 비어 있으므로 건너뜁니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:45
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:48
 msgctxt "media management"
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
 msgstr "{filename} 파일이 비어 있습니다. 내용이 있는 파일을 선택하세요. 폴더는 업로드할 수 없습니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
 msgctxt "media management"
 msgid "{filename} is too large. The maximum file size is {size}."
 msgstr "{filename} 크기가 너무 큽니다. 최대 파일 크기는 {size} 입니다."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
 msgctxt "media management"
 msgid "{files} files in {folders} folders · {size} · {skipped} skipped"
 msgstr "{files} {folders} 폴더 내의 파일 · {size} · {skipped} 는 건너뛰었습니다"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:45
 msgctxt "media management"
 msgid "{saved} of {total} files saved."
 msgstr "총 {total}개 파일 중 {saved}개를 저장했습니다."
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:294
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:330
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:300
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:336
 msgid "Could not upload"
 msgstr "업로드할 수 없습니다"
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:228
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:234
 msgid "Please choose one file only."
 msgstr "파일은 하나만 선택해 주세요."
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:343
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:349
 msgid "The file upload is incomplete."
 msgstr "파일 업로드가 완료되지 않았습니다."
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:323
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:329
 msgid "Uploaded, but could not connect"
 msgstr "업로드되었으나 연결 관계를 만들 수 없습니다"
 
