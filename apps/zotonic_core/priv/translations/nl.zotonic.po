@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:17\n"
+"PO-Revision-Date: 2026-12-02 14:36\n"
 "Last-Translator: \n"
 "Language-Team: Dutch\n"
 "MIME-Version: 1.0\n"
@@ -886,7 +886,7 @@ msgstr "Regels zijn teruggezet"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_config_privacy_panel.tpl:4
 msgid "Review access control rules"
-msgstr "Toegangsbeheerregels controleren"
+msgstr "Controleer de toegangsbeheerregels"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_change_category.tpl:17
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:183
@@ -2648,7 +2648,7 @@ msgstr "Als deze optie niet is aangevinkt, wordt een bezoeker altijd doorgestuur
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:27
 msgid "Image identification and previews"
-msgstr "Beeldherkenning en voorbeelden"
+msgstr "Afbeeldingsidentificatie en voorvertoningen"
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:21
 msgid "ImageMagick (local)"
@@ -2729,7 +2729,7 @@ msgstr "Blijf bewerken"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:8
 msgid "Keep existing title, summary and body"
-msgstr "De bestaande titel, samenvatting en hoofdtekst behouden"
+msgstr "Behoud de bestaande titel, samenvatting en hoofdtekst"
 
 #: zotonic_mod_admin/priv/templates/_edit_medium_language.tpl:14
 msgid "Language independent"
@@ -3512,7 +3512,7 @@ msgstr "Laad pagina opnieuw"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:10
 msgid "Reload updated page"
-msgstr "De bijgewerkte pagina opnieuw laden"
+msgstr "Laad de bijgewerkte pagina opnieuw"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:13
 msgid "Reloading discards any unsaved changes on this page. Continue?"
@@ -4125,7 +4125,7 @@ msgstr "De categorieboom wordt herberekend. Dit kan lang duren."
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:6
 msgid "The edit page reloads when resource properties change. If you have unsaved edits, you will be asked before reloading."
-msgstr "De bewerkingspagina wordt opnieuw geladen wanneer de eigenschappen van het item veranderen. Als je nog niet-opgeslagen wijzigingen hebt, wordt je hierom gevraagd voordat de pagina opnieuw wordt geladen."
+msgstr "De bewerkingspagina wordt opnieuw geladen wanneer de eigenschappen van het item veranderen. Als je niet-opgeslagen wijzigingen hebt, wordt eerst om bevestiging gevraagd."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:264
 msgid "The media privacy configuration is invalid. Please contact the site administrator."
@@ -4170,7 +4170,7 @@ msgstr "De zoekopdracht is leeg."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:11
 msgid "The resource properties have changed. Reload the page to display the updated values."
-msgstr "De eigenschappen van de bron zijn gewijzigd. Laad de pagina opnieuw om de bijgewerkte waarden weer te geven."
+msgstr "De eigenschappen van het item zijn gewijzigd. Laad de pagina opnieuw om de bijgewerkte waarden weer te geven."
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:80
 msgid "The search index is rebuilding. Depending on the database size, this can take a long time."
@@ -4503,11 +4503,11 @@ msgstr "Werk bij"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:5
 msgid "Update dates, location, focus point, credit, source and license where metadata is available. The privacy settings determine which metadata can be used. Missing metadata leaves existing properties unchanged."
-msgstr "Werk de datums, locatie, aandachtspunt, bronvermelding, bron en licentie bij, voor zover er metagegevens beschikbaar zijn. De privacy-instellingen bepalen welke metagegevens mogen worden gebruikt. Als er metagegevens ontbreken, blijven de bestaande eigenschappen ongewijzigd."
+msgstr "Werk datums, locatie, focuspunt, bronvermelding, bron en licentie bij waar metagegevens beschikbaar zijn. De privacyinstellingen bepalen welke metagegevens mogen worden gebruikt. Ontbrekende metagegevens laten bestaande eigenschappen ongewijzigd."
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:3
 msgid "Update resource properties from the new file’s metadata"
-msgstr "De eigenschappen van de bron bijwerken op basis van de metagegevens van het nieuwe bestand"
+msgstr "Werk de eigenschappen van het item bij op basis van de metagegevens van het nieuwe bestand"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:17
 msgid "Update selected pages"
@@ -10025,7 +10025,7 @@ msgstr "Gedetailleerde uitleg van soorten cookies. Laat een veld leeg als je dit
 
 #: zotonic_mod_cookie_consent/priv/templates/_admin_config_privacy_panel.tpl:3
 msgid "Edit cookie consent information"
-msgstr "Informatie over toestemming voor cookies bewerken"
+msgstr "Bewerk de informatie over cookietoestemming"
 
 #: zotonic_mod_cookie_consent/priv/templates/_admin_edit_content.name.cookie_consent.tpl:19
 msgid "Functional"
@@ -12490,17 +12490,17 @@ msgstr "De overige uploads zijn geannuleerd. De bestanden die al waren opgeslage
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:63
 msgctxt "media management"
 msgid "Replace file"
-msgstr "Bestand vervangen"
+msgstr "Vervang bestand"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:58
 msgctxt "media management"
 msgid "Replace media file"
-msgstr "Mediasbestand vervangen"
+msgstr "Mediabestand vervangen"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
 msgctxt "media management"
 msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
-msgstr "Wilt u het huidige bestand vervangen door deze upload? De bron en de bestaande tekst blijven behouden, tenzij u hieronder kiest om ze bij te werken."
+msgstr "Wil je het huidige bestand vervangen door deze upload? Het item en de bestaande tekst blijven behouden, tenzij je hieronder kiest om ze bij te werken."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:28
 msgctxt "media management"
@@ -16017,7 +16017,7 @@ msgstr "Merk en model van de camera, informatie over de lens, diafragma, sluiter
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:59
 msgid "Capture date"
-msgstr "Datum van vastlegging"
+msgstr "Opnamedatum"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:116
 msgid "Check media sandbox and runner capabilities"
@@ -16029,7 +16029,7 @@ msgstr "Opmerking"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "Bij het afronden de aantal decimalen op elkaar afstemmen"
+msgstr "Aantal decimalen voor coördinaten bij afronding"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16061,7 +16061,7 @@ msgstr "EXIF-auteursrecht, XMP-rechten, IPTC-auteursrechtvermelding of PNG-auteu
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:28
 msgid "EXIF document name, XMP or PNG title, IPTC object name or headline, or PDF title."
-msgstr "EXIF-bestandsnaam, XMP- of PNG-titel, IPTC-objectnaam of -kop, of PDF-titel."
+msgstr "EXIF-documentnaam, XMP- of PNG-titel, IPTC-objectnaam of -kop, of PDF-titel."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:32
 msgid "EXIF or XMP description, IPTC caption, PNG description, PDF subject, or image comments. Used for the summary and body when importing text is enabled."
@@ -16069,11 +16069,11 @@ msgstr "EXIF- of XMP-beschrijving, IPTC-bijschrift, PNG-beschrijving, PDF-onderw
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:60
 msgid "EXIF original, digitized and image dates, or the PNG modification timestamp. The first valid date, preferring original capture time, then digitized time, then image modification time, fills the created resource's start date, end date and original publication date."
-msgstr "De oorspronkelijke EXIF-gegevens, de datums van digitalisering en bewerking van de afbeelding, of de tijdstempel van de wijziging in het PNG-bestand. De eerste geldige datum – waarbij de voorkeur wordt gegeven aan het oorspronkelijke opnametijdstip, vervolgens het tijdstip van digitalisering en daarna het tijdstip van wijziging van de afbeelding – wordt gebruikt voor de startdatum, einddatum en oorspronkelijke publicatiedatum van de aangemaakte bron."
+msgstr "De EXIF-datums voor de oorspronkelijke opname, digitalisering en afbeelding, of het wijzigingstijdstip van de PNG-afbeelding. De eerste geldige datum — bij voorkeur het oorspronkelijke opnametijdstip, daarna het digitaliseringstijdstip en vervolgens het wijzigingstijdstip van de afbeelding — vult de startdatum, einddatum en oorspronkelijke publicatiedatum van het aangemaakte item in."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:56
 msgid "EXIF subject area, converted to a focus point for image cropping."
-msgstr "EXIF-onderwerpveld, omgezet naar een scherpstelpunt voor het bijsnijden van afbeeldingen."
+msgstr "Het gebied van het onderwerp in EXIF, omgezet naar een focuspunt voor het bijsnijden van afbeeldingen."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:81
 msgid "Exact coordinates"
@@ -16086,11 +16086,11 @@ msgstr "Bestandsmetadata"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:55
 msgid "Focus point"
-msgstr "Aandachtspunt"
+msgstr "Focuspunt"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:68
 msgid "GPS latitude and longitude from EXIF or XMP. These set the GPS coordinates of the created media resource. The location retention settings below control whether they are removed, rounded or kept exactly."
-msgstr "GPS-breedtegraad en -lengtegraad uit EXIF of XMP. Deze gegevens bepalen de GPS-coördinaten van het aangemaakte mediabestand. Met de onderstaande instellingen voor het behoud van de locatie kun je bepalen of deze gegevens worden verwijderd, afgerond of exact behouden."
+msgstr "GPS-breedtegraad en -lengtegraad uit EXIF of XMP. Deze bepalen de GPS-coördinaten van het aangemaakte media-item. De onderstaande instellingen voor locatiebehoud bepalen of ze worden verwijderd, afgerond of exact behouden."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:44
 msgid "IPTC keywords, XMP subjects, PNG Keywords text or PDF keywords."
@@ -16098,7 +16098,7 @@ msgstr "IPTC-trefwoorden, XMP-onderwerpen, PNG-trefwoordtekst of PDF-trefwoorden
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:48
 msgid "IPTC or XMP credit and source information, including Creative Commons attribution. With the Copyright module enabled, these fill attribution, provenance and source URL on new media resources."
-msgstr "IPTC- of XMP-informatie over bronvermelding en herkomst, inclusief Creative Commons-naamsvermelding. Als de module ‘Auteursrecht’ is ingeschakeld, worden hiermee de naamsvermelding, herkomst en bron-URL voor nieuwe mediabestanden ingevuld."
+msgstr "IPTC- of XMP-informatie over bronvermelding en bron, inclusief Creative Commons-naamsvermelding. Als de module Auteursrecht is ingeschakeld, worden hiermee naamsvermelding, herkomst en bron-URL voor nieuwe media-items ingevuld."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:8
 msgid "Image pixels, color profiles, colorspace, animation and rendering orientation are preserved. Identifying information in filenames, visible image content, or retained text is not anonymized."
@@ -16122,23 +16122,23 @@ msgstr "PNG-tekst"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:104
 msgid "Populate empty resource text from retained metadata"
-msgstr "Lege tekstvelden voor bronnen invullen op basis van bewaarde metagegevens"
+msgstr "Vul lege tekstvelden van items met bewaarde metagegevens"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:83
 msgid "Removing or rounding location retains only recognized fields and discards raw metadata containers, even when All metadata is selected. With Selected fields, Location must also be selected. Rounding reduces precision; it does not guarantee anonymity."
-msgstr "Bij het verwijderen of afronden van de locatie worden alleen de herkende velden behouden en worden de onbewerkte metadatacontainers verwijderd, zelfs wanneer de optie ‘Alle metadata’ is geselecteerd. Bij de optie ‘Geselecteerde velden’ moet ook ‘Locatie’ zijn geselecteerd. Afronden vermindert de nauwkeurigheid; het biedt geen garantie voor anonimiteit."
+msgstr "Bij het verwijderen of afronden van de locatie worden alleen herkende velden behouden en worden onbewerkte metagegevenscontainers verwijderd, ook wanneer ‘Alle metagegevens’ is geselecteerd. Bij ‘Geselecteerde velden’ moet ook ‘Locatie’ zijn geselecteerd. Afronden vermindert de precisie; het garandeert geen anonimiteit."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:16
 msgid "Retain extracted metadata in Zotonic"
-msgstr "De geëxtraheerde metagegevens in Zotonic bewaren"
+msgstr "Bewaar de geëxtraheerde metagegevens in Zotonic"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:74
 msgid "Retained GPS coordinates are used for the created media resource's location."
-msgstr "De opgeslagen GPS-coördinaten worden gebruikt voor de locatie van de aangemaakte mediabron."
+msgstr "De bewaarde GPS-coördinaten worden gebruikt voor de locatie van het aangemaakte media-item."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:14
 msgid "Retention and location settings affect stored metadata only. Enable file stripping to remove embedded metadata from downloadable images."
-msgstr "De instellingen voor het bewaren en de locatie hebben alleen invloed op opgeslagen metagegevens. Schakel ‘bestandsstripping’ in om ingesloten metagegevens uit downloadbare afbeeldingen te verwijderen."
+msgstr "De instellingen voor behoud van metagegevens en locatie hebben alleen invloed op opgeslagen metagegevens. Schakel het verwijderen van metagegevens uit bestanden in om ingesloten metagegevens uit downloadbare afbeeldingen te verwijderen."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:80
 msgid "Rounded coordinates"
@@ -16151,19 +16151,19 @@ msgstr "Geselecteerde velden"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:12
 msgid "Strip metadata from uploaded images"
-msgstr "Metagegevens uit geüploade afbeeldingen verwijderen"
+msgstr "Verwijder metagegevens uit geüploade afbeeldingen"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 msgid "Stripped; rendering information preserved"
-msgstr "Gestript; weergave-informatie behouden"
+msgstr "Metagegevens verwijderd; weergave-informatie behouden"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr "Strippen wordt voor dit bestandstype niet ondersteund"
+msgstr "Het verwijderen van metagegevens wordt voor dit bestandstype niet ondersteund"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
-msgstr "Met de aanbevolen instellingen worden de metagegevens van de afbeelding verwijderd, terwijl de titel, beschrijving, copyrightvermelding en het scherpstelpunt behouden blijven; locaties, opnamedata en camera-informatie worden verwijderd."
+msgstr "De aanbevolen instellingen verwijderen metagegevens uit afbeeldingen, behouden titel, beschrijving, auteursrecht en focuspunt, en verwijderen locaties, opnamedatums en camera-informatie."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:9
 msgid "The stored media privacy configuration is invalid. Save valid settings to allow uploads again."
@@ -16171,11 +16171,11 @@ msgstr "De opgeslagen privacyinstellingen voor media zijn ongeldig. Sla geldige 
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:109
 msgid "These defaults apply only to new resources. Supplied editorial text is preserved. Without a metadata title, the filename remains the title fallback."
-msgstr "Deze standaardinstellingen gelden alleen voor nieuwe bronnen. Aangeleverde redactionele tekst blijft behouden. Als er geen titel in de metagegevens is opgegeven, blijft de bestandsnaam de standaardtitel."
+msgstr "Deze standaardinstellingen gelden alleen voor nieuwe items. Aangeleverde redactionele tekst blijft behouden. Zonder titel in de metagegevens wordt de bestandsnaam als titel gebruikt."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:6
 msgid "These settings apply to future uploads and replacements. Existing files and previously imported resource text are not changed."
-msgstr "Deze instellingen gelden voor toekomstige uploads en vervangingen. Bestaande bestanden en eerder geïmporteerde brontekst worden niet gewijzigd."
+msgstr "Deze instellingen gelden voor toekomstige uploads en vervangingen. Bestaande bestanden en eerder geïmporteerde tekst van items worden niet gewijzigd."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:4
 msgid "Uploaded media"
