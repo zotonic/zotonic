@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:17\n"
+"PO-Revision-Date: 2026-12-02 14:36\n"
 "Last-Translator: \n"
 "Language-Team: Hebrew\n"
 "MIME-Version: 1.0\n"
@@ -2973,7 +2973,7 @@ msgstr "הסרת מטא-נתונים"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:72
 msgid "Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped."
-msgstr "הסרת מטא-נתונים נתמכת רק עבור תמונות. ניתן לחלץ מטא-נתונים מקבצי PDF, אך קבצי ה-PDF עצמם אינם עוברים הסרה."
+msgstr "הסרת מטא-נתונים נתמכת רק עבור תמונות. ניתן לחלץ מטא-נתונים מקובצי PDF, אך אין מסירים אותם מקובצי PDF."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:86
 msgid "Metadata stripping unavailable"
@@ -7585,7 +7585,7 @@ msgstr "תקופת שמירה"
 
 #: zotonic_mod_analytics/priv/templates/_admin_config_privacy_panel.tpl:3
 msgid "Review which measurements collect information and their retention limits."
-msgstr "בדקו אילו מדדים אוספים מידע ומהן מגבלות שמירת הנתונים שלהם."
+msgstr "יש לבדוק אילו מדדים אוספים מידע ומהן מגבלות שמירת הנתונים שלהם."
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_event_options.tpl:5
 msgid "SMTP (Email) — sent, retries, failures and bounces"
@@ -16032,7 +16032,7 @@ msgstr "מצלמה"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:64
 msgid "Camera make and model, lens information, aperture, shutter speed, ISO and other exposure settings from EXIF. Camera make and model can also come from XMP. Camera and lens serial numbers are excluded."
-msgstr "יצרן ודגם המצלמה, מידע על העדשה, צמצם, מהירות תריס, ISO והגדרות חשיפה נוספות מתוך EXIF. יצרן ודגם המצלמה עשויים להופיע גם ב-XMP. מספרי סידורי המצלמה והעדשה אינם נכללים."
+msgstr "יצרן ודגם המצלמה, מידע על העדשה, צמצם, מהירות תריס, ISO והגדרות חשיפה נוספות מתוך EXIF. יצרן ודגם המצלמה עשויים להופיע גם ב-XMP. המספרים הסידוריים של המצלמה והעדשה אינם נכללים."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:59
 msgid "Capture date"
@@ -16040,7 +16040,7 @@ msgstr "תאריך הצילום"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:116
 msgid "Check media sandbox and runner capabilities"
-msgstr "בדוק את יכולות סביבת הבדיקה של המדיה ואת יכולות הרץ"
+msgstr "בדיקת יכולות סביבת הבידוד ומנוע עיבוד המדיה"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:24
 msgid "Comment"
@@ -16048,7 +16048,7 @@ msgstr "הערה"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "יש להתאים את מספר מקומות העשרוניים בעת עיגול"
+msgstr "מספר הספרות אחרי הנקודה העשרונית בקואורדינטות בעת עיגול"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16064,7 +16064,7 @@ msgstr "קרדיט / מקור"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
-msgstr "מאגר נתונים"
+msgstr "קבוצת נתונים"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:98
 msgid "Distances indicate the approximate spacing between rounded latitude values. Longitude spacing is smaller away from the equator."
@@ -16080,11 +16080,11 @@ msgstr "זכויות יוצרים ב-EXIF, זכויות ב-XMP, הודעת זכ�
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:28
 msgid "EXIF document name, XMP or PNG title, IPTC object name or headline, or PDF title."
-msgstr "שם הקובץ ב-EXIF, כותרת ב-XMP או ב-PNG, שם האובייקט או הכותרת ב-IPTC, או כותרת ב-PDF."
+msgstr "שם המסמך ב-EXIF, כותרת ב-XMP או ב-PNG, שם האובייקט או הכותרת הראשית ב-IPTC, או כותרת ב-PDF."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:32
 msgid "EXIF or XMP description, IPTC caption, PNG description, PDF subject, or image comments. Used for the summary and body when importing text is enabled."
-msgstr "תיאור EXIF או XMP, כיתוב IPTC, תיאור PNG, נושא PDF או הערות לתמונה. משמש לתיאור ולגוף הטקסט כאשר ייבוא טקסט מופעל."
+msgstr "תיאור EXIF או XMP, כיתוב IPTC, תיאור PNG, נושא PDF או הערות לתמונה. משמש לתקציר ולגוף הטקסט כאשר ייבוא טקסט מופעל."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:60
 msgid "EXIF original, digitized and image dates, or the PNG modification timestamp. The first valid date, preferring original capture time, then digitized time, then image modification time, fills the created resource's start date, end date and original publication date."
@@ -16092,7 +16092,7 @@ msgstr "תאריכי EXIF מקוריים, תאריכי הדיגיטציה ותא
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:56
 msgid "EXIF subject area, converted to a focus point for image cropping."
-msgstr "שדה הנושא ב-EXIF, שהומר לנקודת מיקוד לצורך חיתוך התמונה."
+msgstr "אזור נושא הצילום ב-EXIF, שהומר לנקודת מיקוד לצורך חיתוך התמונה."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:81
 msgid "Exact coordinates"
@@ -16133,7 +16133,7 @@ msgstr "הגדרות הפרטיות של המדיה נשמרו."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:7
 msgid "Metadata stripping covers JPEG, PNG and GIF. PDF and other formats are not stripped. Their extracted metadata is subject to the retention settings below."
-msgstr "הסרת המטא-נתונים חלה על קבצי JPEG, PNG ו-GIF. קבצי PDF ופורמטים אחרים אינם עוברים הסרה. המטא-נתונים המופקים מהם כפופים להגדרות השמירה המפורטות להלן."
+msgstr "הסרת מטא-נתונים חלה על קובצי JPEG, PNG ו-GIF. אין מסירים מטא-נתונים מקובצי PDF ומפורמטים אחרים. המטא-נתונים שחולצו מהם כפופים להגדרות השמירה שלהלן."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:48
 msgid "PNG text"
@@ -16157,7 +16157,7 @@ msgstr "קואורדינטות ה-GPS שנשמרו משמשות לציון מי�
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:14
 msgid "Retention and location settings affect stored metadata only. Enable file stripping to remove embedded metadata from downloadable images."
-msgstr "הגדרות השמירה והמיקום משפיעות אך ורק על המטא-נתונים המאוחסנים. הפעל את פירוק הקבצים כדי להסיר מטא-נתונים מוטמעים מתמונות הניתנות להורדה."
+msgstr "הגדרות השמירה והמיקום משפיעות רק על המטא-נתונים המאוחסנים. יש להפעיל הסרת מטא-נתונים מהקבצים כדי להסיר מטא-נתונים מוטמעים מתמונות הניתנות להורדה."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:80
 msgid "Rounded coordinates"
@@ -16174,11 +16174,11 @@ msgstr "הסרת מטא-נתונים מתמונות שהועלו"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 msgid "Stripped; rendering information preserved"
-msgstr "הוסרו; מידע על העיבוד נשמר"
+msgstr "המטא-נתונים הוסרו; מידע התצוגה נשמר"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr "פעולת הסרת שכבות אינה נתמכת עבור סוג קובץ זה"
+msgstr "הסרת מטא-נתונים אינה נתמכת עבור סוג קובץ זה"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
