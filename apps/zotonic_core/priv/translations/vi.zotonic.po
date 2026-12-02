@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:18\n"
+"PO-Revision-Date: 2026-12-02 14:37\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "MIME-Version: 1.0\n"
@@ -2774,7 +2774,7 @@ msgstr "Môi trường cô lập cục bộ"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:44
 msgid "Local tools"
-msgstr "Các công cụ địa phương"
+msgstr "Công cụ cục bộ"
 
 #: zotonic_mod_admin/priv/templates/_admin_menu.tpl:82
 #: zotonic_site_status/priv/templates/_menu.tpl:5
@@ -4478,7 +4478,7 @@ msgstr "Cập nhật"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:5
 msgid "Update dates, location, focus point, credit, source and license where metadata is available. The privacy settings determine which metadata can be used. Missing metadata leaves existing properties unchanged."
-msgstr "Cập nhật ngày tháng, địa điểm, điểm nhấn, thông tin tác giả, nguồn và giấy phép khi có sẵn siêu dữ liệu. Cài đặt quyền riêng tư quyết định loại siêu dữ liệu nào có thể được sử dụng. Nếu thiếu siêu dữ liệu, các thuộc tính hiện có sẽ không thay đổi."
+msgstr "Cập nhật ngày tháng, vị trí, điểm lấy nét, thông tin ghi công, nguồn và giấy phép khi có siêu dữ liệu tương ứng. Cài đặt quyền riêng tư quyết định siêu dữ liệu nào có thể được sử dụng. Nếu thiếu siêu dữ liệu, các thuộc tính hiện có được giữ nguyên."
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:3
 msgid "Update resource properties from the new file’s metadata"
@@ -15989,7 +15989,7 @@ msgstr "Bình luận"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "Khi làm tròn, cần điều chỉnh số chữ số thập phân"
+msgstr "Số chữ số thập phân của tọa độ khi làm tròn"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16001,7 +16001,7 @@ msgstr "Người sáng tạo"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
 msgid "Credit / source"
-msgstr "Nguồn / Nguồn tham khảo"
+msgstr "Ghi công / nguồn"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
@@ -16021,7 +16021,7 @@ msgstr "Bản quyền EXIF, quyền XMP, thông báo bản quyền IPTC hoặc v
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:28
 msgid "EXIF document name, XMP or PNG title, IPTC object name or headline, or PDF title."
-msgstr "Tên tệp EXIF, tiêu đề XMP hoặc PNG, tên đối tượng hoặc tiêu đề IPTC, hoặc tiêu đề PDF."
+msgstr "Tên tài liệu EXIF, tiêu đề XMP hoặc PNG, tên đối tượng hoặc tiêu đề IPTC, hoặc tiêu đề PDF."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:32
 msgid "EXIF or XMP description, IPTC caption, PNG description, PDF subject, or image comments. Used for the summary and body when importing text is enabled."
@@ -16046,7 +16046,7 @@ msgstr "Siêu dữ liệu tệp"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:55
 msgid "Focus point"
-msgstr "Điểm nhấn"
+msgstr "Điểm lấy nét"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:68
 msgid "GPS latitude and longitude from EXIF or XMP. These set the GPS coordinates of the created media resource. The location retention settings below control whether they are removed, rounded or kept exactly."
@@ -16119,7 +16119,7 @@ msgstr "Đã loại bỏ; thông tin hiển thị được giữ nguyên"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr "Tính năng tách lớp không được hỗ trợ cho loại tệp này"
+msgstr "Không hỗ trợ loại bỏ siêu dữ liệu cho loại tệp này"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
