@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:08\n"
+"PO-Revision-Date: 2026-12-02 14:17\n"
 "Last-Translator: \n"
 "Language-Team: Turkish\n"
 "MIME-Version: 1.0\n"
@@ -12360,7 +12360,7 @@ msgstr "Klasör yolu geçersiz veya çok derin. En fazla 32 seviye kullanın."
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:22
 msgctxt "media management"
 msgid "A recent import matches these folders, files and import settings. Resume it to reuse files and collections already saved, or start a new import to create another copy."
-msgstr ""
+msgstr "Yakın zamanda gerçekleştirilen bir içe aktarma işlemi, bu klasörler, dosyalar ve içe aktarma ayarlarıyla eşleşiyor. Zaten kaydedilmiş dosyaları ve koleksiyonları yeniden kullanmak için bu işlemi devam ettirin ya da başka bir kopya oluşturmak üzere yeni bir içe aktarma işlemi başlatın."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
@@ -12396,7 +12396,7 @@ msgstr "Bu koleksiyon oluşturulamadı veya bağlanılamadı. Devam etmek için 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
 msgctxt "media management"
 msgid "Could not open the import session. Please try selecting the folder again."
-msgstr ""
+msgstr "İçe aktarma oturumu açılamadı. Lütfen klasörü tekrar seçmeyi deneyin."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
@@ -12406,7 +12406,7 @@ msgstr "Bu dosya veya klasör okunamadı"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
 msgid "Could not verify this file. Retry to check it again."
-msgstr ""
+msgstr "Bu dosya doğrulanamadı. Tekrar denemek için lütfen dosyayı bir kez daha kontrol edin."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
@@ -12426,7 +12426,7 @@ msgstr "Boş klasörler de dahil olmak üzere her klasör bir koleksiyona dönü
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:24
 msgctxt "media management"
 msgid "File contents are checked before reuse. Changed files are reported without replacing existing media. Imports can be resumed for 30 days after their last activity."
-msgstr ""
+msgstr "Dosya içeriği, yeniden kullanılmadan önce kontrol edilir. Değiştirilen dosyalar, mevcut ortamın yerine geçirilmeden bildirilir. İçe aktarma işlemleri, son etkinlik tarihinden itibaren 30 gün boyunca devam ettirilebilir."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:11
 msgctxt "media management"
@@ -12501,12 +12501,12 @@ msgstr "Mevcut dosyayı bu yüklemeyle değiştirmek ister misiniz? Aşağıda g
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:28
 msgctxt "media management"
 msgid "Resume previous import"
-msgstr ""
+msgstr "Önceki içe aktarmaya devam et"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:21
 msgctxt "media management"
 msgid "Resume previous import?"
-msgstr ""
+msgstr "Önceki içe aktarmayı devam ettirmek ister misiniz?"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
 msgctxt "media management"
@@ -12561,17 +12561,17 @@ msgstr "Bazı dosyalar işlenemedi. Hata mesajlarına bakınız."
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:27
 msgctxt "media management"
 msgid "Start new import"
-msgstr ""
+msgstr "Yeni içe aktarma başlat"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:23
 msgctxt "media management"
 msgid "The previous import finished. Resuming will check the files and restore any missing connections."
-msgstr ""
+msgstr "Önceki içe aktarma işlemi tamamlandı. İşlemi devam ettirdiğinizde dosyalar kontrol edilecek ve eksik bağlantılar geri yüklenecektir."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
 msgctxt "media management"
 msgid "This file differs from the previous import. Start a new import to save the changed file."
-msgstr ""
+msgstr "Bu dosya, önceki içe aktarımdan farklıdır. Değiştirilen dosyayı kaydetmek için yeni bir içe aktarım başlatın."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
