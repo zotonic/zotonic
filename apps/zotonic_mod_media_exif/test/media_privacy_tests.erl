@@ -58,7 +58,7 @@ focus_point_test() ->
     meck:new(m_media_privacy, [passthrough]),
     try
         meck:expect(m_media_privacy, policy, fun(_) -> {ok, Preset} end),
-        Props = mod_media_exif:observe_media_upload_rsc_props(#media_upload_rsc_props{
+        Props = mod_media_exif:observe_media_upload_rsc_props(#media_upload_rsc_props{options = [],
             id = insert_rsc, mime = <<"image/jpeg">>, medium = Kept}, #{}, #context{}),
         ?assertMatch(#{<<"medium_edit_settings">> := #{
             <<"crop_center_x">> := 0.25, <<"crop_center_y">> := 0.25}}, Props)
@@ -100,8 +100,8 @@ rights_keywords_retention_test() ->
     try
         lists:foreach(fun({P, ExpectedRights}) ->
             meck:expect(m_media_privacy, policy, fun(_) -> {ok, P} end),
-            Prepared = mod_media_exif:observe_media_upload_props(#media_upload_props{}, Medium, #context{}),
-            Props = mod_copyright:observe_media_upload_rsc_props(#media_upload_rsc_props{
+            Prepared = mod_media_exif:observe_media_upload_props(#media_upload_props{id = insert_rsc, mime = <<"image/jpeg">>, options = []}, Medium, #context{}),
+            Props = mod_copyright:observe_media_upload_rsc_props(#media_upload_rsc_props{options = [],
                 id = insert_rsc, mime = <<"image/jpeg">>, medium = Prepared}, #{}, #context{}),
             ?assertEqual(ExpectedRights, maps:get(<<"rights">>, Props, undefined)),
             case ExpectedRights of
@@ -154,8 +154,8 @@ resource_defaults_test() ->
         P = (z_media_metadata_privacy:defaults())#{<<"location">> => <<"rounded">>,
             <<"precision">> => 2, <<"import_summary">> => false, <<"import_body">> => false},
         meck:expect(m_media_privacy, policy, fun(_) -> {ok, P} end),
-        Props = mod_media_exif:observe_media_upload_rsc_props(#media_upload_rsc_props{
-            id = insert_rsc, mime = <<"image/jpeg">>, medium = medium(), options = []},
+        Props = mod_media_exif:observe_media_upload_rsc_props(#media_upload_rsc_props{options = [],
+            id = insert_rsc, mime = <<"image/jpeg">>, medium = medium()},
             #{<<"location_lat">> => 10, <<"location_lng">> => 20}, #context{}),
         ?assertEqual(10, maps:get(<<"location_lat">>, Props)),
         ?assertEqual(20, maps:get(<<"location_lng">>, Props)),
@@ -226,11 +226,11 @@ privacy_templates_test() ->
     try
         meck:expect(z_template_compiler_runtime,get_template_msgctxt,fun(_,_) -> undefined end),
         meck:expect(z_template_compiler_runtime,model_call,fun(acl,Path,Msg,C) -> m_acl:m_get(Path,Msg,C) end),
+        % The optional mediarunner checkout tests its dashboard in its own suite.
         Files = ["apps/zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl",
             "apps/zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl",
             "apps/zotonic_mod_admin/priv/templates/_admin_status_media.tpl",
-            "apps/zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl",
-            "apps_user/mediarunner/priv/templates/mediarunner_dashboard.tpl"],
+            "apps/zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl"],
         lists:foreach(fun(F) ->
             {ok,Source}=file:read_file(F),
             ?assertMatch({ok,_},template_compiler:compile_binary(Source,F,[{runtime,z_template_compiler_runtime}],#context{}))

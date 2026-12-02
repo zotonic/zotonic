@@ -220,7 +220,8 @@ observe_media_upload_props(#media_upload_props{}, Medium0, Context) ->
             Exif = case maps:get(<<"exif">>, Medium0, #{}) of
                 M when is_map(M) -> M;
                 L when is_list(L) ->
-                    case z_props:from_list(L) of {ok, M} -> M; _ -> #{} end;
+                    {ok, M} = z_props:from_list(L),
+                    M;
                 _ -> #{}
             end,
             Medium0#{<<"exif">> => maps:merge(Exif, Fields)}

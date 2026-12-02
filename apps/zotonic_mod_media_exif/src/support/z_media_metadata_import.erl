@@ -116,8 +116,6 @@ iptc_text(_, _) -> <<>>.
 %% Older stored media can contain EXIF proplists.
 exif_map(Exif) when is_map(Exif) -> Exif;
 exif_map(Exif) when is_list(Exif) ->
-    case z_props:from_list(Exif) of
-        {ok, Map} -> Map;
-        _ -> #{}
-    end;
+    {ok, Map} = z_props:from_list(Exif),
+    Map;
 exif_map(_) -> #{}.

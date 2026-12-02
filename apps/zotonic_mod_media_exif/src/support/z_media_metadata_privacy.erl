@@ -109,7 +109,9 @@ location(Medium) ->
     Exif0 = maps:get(<<"exif">>, Medium, #{}),
     Exif = case Exif0 of
         M when is_map(M) -> M;
-        L when is_list(L) -> case z_props:from_list(L) of {ok, M} -> M; _ -> #{} end;
+        L when is_list(L) ->
+            {ok, M} = z_props:from_list(L),
+            M;
         _ -> #{}
     end,
     XMP = lists:foldl(fun(T, A) -> xmp_location(T, #{}, A) end, #{}, maps:get(<<"xmp">>, Medium, [])),

@@ -67,14 +67,14 @@ preserve_editorial_test() ->
     Exif = #{<<"license">> => <<"BY">>, <<"credit">> => <<"Agency">>,
         <<"source">> => <<"Collection">>, <<"source_url">> => <<"https://example.com/source">>},
     ?assertEqual(Props, import(Exif, Props)),
-    ?assertEqual(#{}, mod_copyright:observe_media_upload_rsc_props(#media_upload_rsc_props{
+    ?assertEqual(#{}, mod_copyright:observe_media_upload_rsc_props(#media_upload_rsc_props{options = [],
         id = 123, mime = <<"image/jpeg">>, medium = #{<<"exif">> => Exif}}, #{}, #context{})),
-    ?assertEqual(#{}, mod_copyright:observe_media_upload_rsc_props(#media_upload_rsc_props{
+    ?assertEqual(#{}, mod_copyright:observe_media_upload_rsc_props(#media_upload_rsc_props{options = [],
         id = insert_rsc, mime = <<"application/zip">>, medium = #{<<"exif">> => Exif}}, #{}, #context{})),
     ?assertEqual(#{<<"rights">> => <<"BY">>}, mod_copyright:observe_media_upload_rsc_props(
-        #media_upload_rsc_props{id = insert_rsc, mime = <<"application/pdf">>,
+        #media_upload_rsc_props{options = [], id = insert_rsc, mime = <<"application/pdf">>,
             medium = #{<<"exif">> => #{<<"license">> => <<"BY">>}}}, #{}, #context{})).
 
 import(Exif, Props) ->
-    mod_copyright:observe_media_upload_rsc_props(#media_upload_rsc_props{
+    mod_copyright:observe_media_upload_rsc_props(#media_upload_rsc_props{options = [],
         id = insert_rsc, mime = <<"image/jpeg">>, medium = #{<<"exif">> => Exif}}, Props, #context{}).

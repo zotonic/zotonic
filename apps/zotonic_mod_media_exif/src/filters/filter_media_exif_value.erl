@@ -59,7 +59,11 @@ media_exif_value(<<>>, _Name, _Context) ->
     <<>>;
 media_exif_value(Value, Name, _Context) ->
     % Template escaping must receive text, not an iolist treated as rendered HTML.
-    unicode:characters_to_binary(format_value(normalize_name(Name), Value)).
+    case unicode:characters_to_binary(format_value(normalize_name(Name), Value)) of
+        Text when is_binary(Text) -> Text;
+        {error, Text, _} -> Text;
+        {incomplete, Text, _} -> Text
+    end.
 
 
 format_value(<<"keywords">>, Values) when is_list(Values) ->
