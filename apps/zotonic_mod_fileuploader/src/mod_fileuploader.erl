@@ -188,6 +188,7 @@ Delegate callbacks:
 -mod_description("Support uploading files via MQTT").
 -mod_prio(500).
 -mod_provides([fileuploader]).
+-mod_depends([mod_admin]).
 
 -behaviour(supervisor).
 

@@ -4,6 +4,7 @@
     if (window.z_admin_edit_version) return;
     const forms = new Map();
     let sequence = 0;
+    let reloadHolds = 0;
 
     const escapeText = text => {
         const span = document.createElement('span');
@@ -30,10 +31,16 @@
     }
     function expectedChange() {
         const states = connected();
-        // Never navigate away while another watched form is still saving.
-        if (states.some(state => state.pending)) return;
+        // An acknowledgement may make a queued reload unnecessary.
+        states.filter(state => state.expected?.confirmed && !state.changed())
+            .forEach(clearExpectation);
         const ready = states.filter(state => state.expected && state.changed());
-        if (!ready.length) return;
+        // Confirmed changes stay queued while uploads or form saves finish.
+        ready.forEach(state => {
+            state.expected.confirmed = true;
+            clearTimeout(state.expected.timer);
+        });
+        if (reloadHolds || states.some(state => state.pending) || !ready.length) return;
         const mode = ready.some(state => state.expected.mode === 'dialog') ? 'dialog' : 'auto';
         // Consume once, including cancellation or closing the reload dialog.
         states.forEach(clearExpectation);
@@ -54,6 +61,7 @@
             'bridge/origin/model/media/event/' + id + '/+', 'bridge/origin/status',
             'model/admin/event/media-version'];
         let poll, timeout, dismissedVersion = 0;
+        let editRevision = 0, submittedRevision = 0;
         state.changed = () => state.observed > Number(input.value);
         const show = () => {
             if (warning) warning.hidden = state.pending || !state.changed()
@@ -67,7 +75,11 @@
             cotonic.broker.call('bridge/origin/model/rsc/get/' + id + '/version', {}, { timeout: 10000 })
                 .then(msg => {
                     // Discard a read started before our own save acknowledgement.
-                    if (!form.isConnected || baseline !== Number(input.value)) return;
+                    if (!form.isConnected) return;
+                    if (baseline !== Number(input.value)) {
+                        if (expectation && state.expected === expectation) check(expectation);
+                        return;
+                    }
                     if (msg.payload.status === 'ok' && Number.isInteger(msg.payload.result)) {
                         state.observed = Math.max(state.observed, msg.payload.result);
                         show();
@@ -106,8 +118,9 @@
                 show();
             } else check();
         };
-        const dirty = () => { state.dirty = true; };
+        const dirty = () => { editRevision++; state.dirty = true; };
         const submit = () => {
+            submittedRevision = editRevision;
             state.pending = true;
             show();
             clearTimeout(timeout);
@@ -118,7 +131,7 @@
             state.pending = false;
             if (Number.isInteger(version)) {
                 input.value = String(version);
-                state.dirty = false;
+                state.dirty = editRevision !== submittedRevision;
             }
             show();
             check();
@@ -169,6 +182,18 @@
 
     window.z_admin_edit_version = {
         watch,
+        // Hold automatic navigation during an operation; release in every
+        // success, failure and cancellation path. Releases are idempotent.
+        holdReload() {
+            reloadHolds++;
+            let released = false;
+            return () => {
+                if (released) return;
+                released = true;
+                reloadHolds--;
+                expectedChange();
+            };
+        },
         // Call after a server routine has committed successfully. Existing or
         // delayed notifications and a fresh version read share the same path.
         // mode "auto" reloads clean pages; "dialog" always asks first. Dirty

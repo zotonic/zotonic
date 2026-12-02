@@ -59,6 +59,7 @@ async function fixture(options = {}) {
         '.fileuploader-replace-confirm': confirmButton
     })[selector]};
     const reloadExpectations = [];
+    let reloadHolds = 0;
     const context = {
         setTimeout,
         document: {
@@ -68,7 +69,11 @@ async function fixture(options = {}) {
             querySelector: () => replacementDialog,
             addEventListener: (name, fn) => { listeners[name] = fn; }
         },
-        window: {z_admin_edit_version: {expectChange: id => reloadExpectations.push(id)}, addEventListener: (name, fn) => { listeners[name] = fn; }, alert() {}, confirm: () => options.confirmed !== false},
+        window: {z_admin_edit_version: {expectChange: id => reloadExpectations.push(id), holdReload() {
+            reloadHolds++;
+            let released = false;
+            return () => { if (!released) { released = true; reloadHolds--; } };
+        }}, addEventListener: (name, fn) => { listeners[name] = fn; }, alert() {}, confirm: () => options.confirmed !== false},
         cotonic: {ready: Promise.resolve(), broker: {
             subscribe: (topic, fn) => { subscriptions[topic] = fn; },
             publish: (topic, payload) => { publications.push({topic, payload}); }
@@ -99,7 +104,7 @@ async function fixture(options = {}) {
         await new Promise(resolve => setImmediate(resolve));
         return event;
     }
-    return {reloadExpectations, zone, input, status, publications, masks, unmasks, subscriptions, drop, listeners, classes, nodes, form, title, published, fieldset, uploader: context.window.z_fileuploader};
+    return {reloadHolds: () => reloadHolds, reloadExpectations, zone, input, status, publications, masks, unmasks, subscriptions, drop, listeners, classes, nodes, form, title, published, fieldset, uploader: context.window.z_fileuploader};
 }
 const file = (name = 'image.png', type = 'image/png', size = 10) => ({name, type, size});
 
@@ -465,4 +470,33 @@ test('only successful metadata replacements request a version-aware reload after
         assert.deepEqual(f.reloadExpectations, update && !failed ? [12] : []);
         assert.equal(f.zone.getAttribute('aria-busy'), undefined);
     }
+});
+
+
+test('upload and transport reload holds are released on success and failure', async () => {
+    for (const failed of [false, true]) {
+        const f = await fixture();
+        await f.drop([file()]);
+        assert.equal(f.reloadHolds(), 1);
+        f.subscriptions['model/fileuploader/event/busy']({payload: true});
+        f.subscriptions['model/fileuploader/event/busy']({payload: true});
+        assert.equal(f.reloadHolds(), 2);
+        const uploadId = f.publications[0].payload.ready_msg.upload_id;
+        f.subscriptions['model/fileuploader/event/admin-complete']({payload: {
+            target: 'zone', upload_id: uploadId, failed}});
+        assert.equal(f.reloadHolds(), 1);
+        f.subscriptions['model/fileuploader/event/busy']({payload: false});
+        f.subscriptions['model/fileuploader/event/busy']({payload: false});
+        assert.equal(f.reloadHolds(), 0);
+    }
+});
+
+test('dialog completion releases its reload hold and duplicate starts are ignored', async () => {
+    const f = await fixture({dialogForm: true});
+    const payload = {target: f.form.id, upload_id: 'dialog-attempt', files: [{file: file()}]};
+    f.subscriptions['model/fileuploader/event/dialog-start']({payload});
+    f.subscriptions['model/fileuploader/event/dialog-start']({payload});
+    assert.equal(f.reloadHolds(), 1);
+    f.subscriptions['model/fileuploader/event/dialog-failure']({payload});
+    assert.equal(f.reloadHolds(), 0);
 });

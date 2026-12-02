@@ -9,6 +9,7 @@
     let dragDepth = 0;
     const pending = new Map();
     let uploaderBusy = false;
+    let releaseTransportReload;
     const batches = new Map();
     let attempt = 0;
     let replacementDialogOpen = false;
@@ -84,17 +85,19 @@
             const update = dialog.querySelector('[name="media_metadata_update"]');
             const keepText = dialog.querySelector('[name="media_metadata_keep_text"]');
             const texts = dialog.querySelector('.media-replacement-texts');
-            update.checked = defaults.media_metadata_update === true;
-            keepText.checked = defaults.media_metadata_keep_text !== false;
-            texts.hidden = !update.checked;
-            update.addEventListener('change', () => { texts.hidden = !update.checked; });
+            if (update && keepText && texts) {
+                update.checked = defaults.media_metadata_update === true;
+                keepText.checked = defaults.media_metadata_keep_text !== false;
+                texts.hidden = !update.checked;
+                update.addEventListener('change', () => { texts.hidden = !update.checked; });
+            }
             $(dialog).one('hidden.bs.modal', () => {
                 replacementDialogOpen = false;
                 resolve(null);
             });
             dialog.querySelector('.fileuploader-replace-confirm').addEventListener('click', () => {
-                resolve({media_metadata_update: update.checked,
-                    media_metadata_keep_text: keepText.checked});
+                resolve({media_metadata_update: update?.checked === true,
+                    media_metadata_keep_text: keepText?.checked !== false});
                 z_dialog_close('top');
             });
         });
@@ -315,6 +318,7 @@
 
     function startBatch(batch) {
         const {zone} = batch;
+        batch.releaseReload = window.z_admin_edit_version?.holdReload?.();
         pending.set(zone.id, zone);
         zone.setAttribute('aria-busy', 'true');
         report(zone, message(batch.editor ? 'editorUploading' : 'uploading'), 'uploading');
@@ -339,6 +343,7 @@
             batch.items.filter(item => item.state !== 'failed').forEach(item => item.file = {name: item.file.name});
             if (!batch.items.some(item => item.state === 'failed')) batch.dispose?.();
             updateBatch(batch);
+            batch.releaseReload?.();
             return;
         }
         batch.cancelling = false;
@@ -421,12 +426,14 @@
     }
 
     function startDialog({target, upload_id: uploadId, files}) {
+        if (pending.has(target)) return;
         const form = document.getElementById(target);
         if (!form?.hasAttribute('data-fileuploader-feedback')) return;
         const zone = form.closest('[data-fileuploader-input]');
         const items = files.map(({file}) => ({file, state: 'uploading', percentage: 0}));
         if (!items.length) return;
         const batch = {zone: form, form, inputZone: zone, items, current: items[0], attempt: uploadId};
+        batch.releaseReload = window.z_admin_edit_version?.holdReload?.();
         batches.set(target, batch);
         pending.set(target, form);
         form.setAttribute('aria-busy', 'true');
@@ -455,6 +462,7 @@
         updateBatch(batch);
         // Success keeps the normal close/redirect actions; retain failed inputs for retry.
         if (!failed) batches.delete(target);
+        batch.releaseReload?.();
     }
 
     cotonic.ready.then(() => {
@@ -484,6 +492,12 @@
         });
         cotonic.broker.subscribe('model/fileuploader/event/busy', msg => {
             uploaderBusy = msg.payload;
+            if (uploaderBusy && !releaseTransportReload) {
+                releaseTransportReload = window.z_admin_edit_version?.holdReload?.();
+            } else if (!uploaderBusy) {
+                releaseTransportReload?.();
+                releaseTransportReload = undefined;
+            }
         });
         cotonic.broker.subscribe('model/fileuploader/event/admin-failure', msg => finish(msg.payload.target, true, msg.payload.upload_id, false, msg.payload.error));
         cotonic.broker.subscribe('model/fileuploader/event/admin-complete', msg => finish(msg.payload.target, msg.payload.failed, msg.payload.upload_id, msg.payload.saved, undefined, msg.payload.media_id));

@@ -96,7 +96,13 @@ reload confirmation dialog instead. Use
 `window.z_admin_edit_version?.expectChange(id, {mode: 'dialog'})` to always ask.
 The request is consumed once, including when the dialog is cancelled. It does
 not advance save versions or suppress the normal changed-page warning. Pending
-form saves defer the reload decision until they finish. Media metadata
+form saves defer the reload decision until they finish. For other asynchronous
+work, `const release = window.z_admin_edit_version?.holdReload()` defers automatic
+navigation. Call `release?.()` in every completion, failure and cancellation path;
+repeated releases are harmless. Confirmed changes remain queued until all holds
+are released. Upload batches and the upload transport use these holds.
+Edits made after a save starts remain dirty when its acknowledgement arrives.
+Media metadata
 replacements use this same API after releasing their upload navigation guard.
 
 

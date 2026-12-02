@@ -28,7 +28,7 @@ lifecycle_test() ->
         meck:expect(z_notifier, get_observers, fun(_,_) -> [] end),
         U = #media_upload_preprocess{mime = <<"image/jpeg">>, medium = #{}},
         ?assertEqual(U, z_media_upload_prepare:run(U, [], fun(U1) -> U1 end, #context{})),
-        meck:expect(z_notifier, get_observers, fun(_,_) -> [{500,{mod_media_exif,observe_media_upload_prepare,[]}}] end),
+        meck:expect(z_notifier, get_observers, fun(_,_) -> [{500,{?MODULE,observe_media_upload_prepare,[]}}] end),
         Parent = self(),
         meck:expect(z_notifier, foldl, fun(#media_upload_prepare{temp_dir = Dir}, _, _) ->
             Output = filename:join(Dir, <<"clean.jpg">>),

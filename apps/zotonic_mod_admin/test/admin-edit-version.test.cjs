@@ -318,3 +318,62 @@ test('multiple watchers for the same resource cause only one reload', t => {
     f.expect();
     assert.equal(f.reloads(), 1);
 });
+
+
+test('edits made during a save still require confirmation after its acknowledgement', t => {
+    const f = fixture(t);
+    f.submit();
+    f.form.dispatchEvent(new f.window.Event('input'));
+    f.expect();
+    f.update(6);
+    f.window.z_admin_edit_version.saved('edit', 12, 5);
+    assert.equal(f.reloads(), 0);
+    assert.equal(f.dialogs.length, 1);
+    assert.equal(f.dialogs[0].text, 'Discard unsaved edits?');
+});
+
+test('concurrent operations hold automatic reload until the last release', t => {
+    const f = fixture(t);
+    const first = f.window.z_admin_edit_version.holdReload();
+    const second = f.window.z_admin_edit_version.holdReload();
+    f.expect();
+    f.update(5);
+    first();
+    first();
+    assert.equal(f.reloads(), 0);
+    second();
+    assert.equal(f.reloads(), 1);
+});
+
+test('edits made while a reload is held are protected on release', t => {
+    const f = fixture(t);
+    const release = f.window.z_admin_edit_version.holdReload();
+    f.expect();
+    f.update(5);
+    f.form.dispatchEvent(new f.window.Event('change'));
+    release();
+    assert.equal(f.reloads(), 0);
+    assert.equal(f.dialogs.length, 1);
+});
+
+
+test('a save that catches up cancels a queued reload for future unrelated edits', t => {
+    const f = fixture(t);
+    f.submit();
+    f.expect();
+    f.update(5);
+    f.window.z_admin_edit_version.saved('edit', 12, 5);
+    f.update(6);
+    assert.equal(f.reloads(), 0);
+    assert.equal(f.warning.hidden, false);
+});
+
+test('version reads invalidated by an acknowledgement recheck before disarming', async t => {
+    const f = fixture(t);
+    f.serverVersion(5);
+    f.expect();
+    f.processingUpdate(4, 5);
+    await new Promise(resolve => setImmediate(resolve));
+    f.update(6);
+    assert.equal(f.reloads(), 0);
+});
