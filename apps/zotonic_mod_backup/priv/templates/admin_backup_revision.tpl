@@ -58,7 +58,7 @@
 		<div class="row">
 
 			<div class="col-lg-3 col-md-3">
-				<ul class="nav nav-list" id="revisions">
+				<ul class="nav nav-list nav-stacked" id="revisions">
 				{% if id.exists %}
 					<li class="active">
 						<label class="rev-a"><input type="radio" name="a" value="latest" checked /></label>

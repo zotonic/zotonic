@@ -427,8 +427,8 @@ is_editable(Id0, Context) ->
     z_acl:is_allowed(use, mod_admin, Context)
     andalso is_integer(Id)
     andalso case z_db:qmap_props_row("select * from rsc_gone where id = $1", [Id], Context) of
-        {ok, #{ <<"category_id">> := Cat, <<"content_group_id">> := CG } = Props}
-            when is_integer(Cat), is_integer(CG) ->
+        {ok, Props} ->
+            % Required snapshot fields depend on the site's ACL implementation.
             z_acl:is_allowed(view_deleted, #acl_rsc{ id = Id, props = Props }, Context);
         _ ->
             false

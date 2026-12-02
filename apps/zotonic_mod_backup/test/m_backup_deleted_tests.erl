@@ -225,6 +225,20 @@ authorization(Anon, Admin) ->
     ?assertEqual(1, Total),
     ?assert(lists:any(fun(#{ <<"id">> := R }) -> R =:= Id end, Rows)),
     ?assertNot(lists:any(fun(#{ <<"id">> := R }) -> R =:= Other end, Rows)),
+    % Custom ACL sites may have no content groups. Administrators can still
+    % list/read these snapshots; user-group ACLs must continue to fail closed.
+    CG = z_db:q1("select content_group_id from rsc_gone where id = $1", [Id], Admin),
+    z_db:q("update rsc_gone set content_group_id = null where id = $1", [Id], Admin),
+    try
+        ?assert(m_backup_revision:can_view(Id, Admin)),
+        ?assertNot(m_backup_revision:can_view(Id, Context)),
+        #search_result{result = AdminRows} = m_backup_revision:list_deleted({1, 1000}, Admin),
+        ?assert(lists:any(fun(#{ <<"id">> := R }) -> R =:= Id end, AdminRows)),
+        #search_result{result = RestrictedRows} = m_backup_revision:list_deleted({1, 1000}, Context),
+        ?assertNot(lists:any(fun(#{ <<"id">> := R }) -> R =:= Id end, RestrictedRows))
+    after
+        z_db:q("update rsc_gone set content_group_id = $2 where id = $1", [Id, CG], Admin)
+    end,
     ?assertEqual({error, eacces}, m_backup_revision:revert_resource(Id, Rev, [], Context)),
     ?assertNot(m_rsc:exists(Id, Admin)),
     ?assert(m_rsc_gone:is_gone(Id, Admin)),
