@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:17\n"
+"PO-Revision-Date: 2026-12-02 14:35\n"
 "Last-Translator: \n"
 "Language-Team: Spanish\n"
 "MIME-Version: 1.0\n"
@@ -16025,7 +16025,7 @@ msgstr "Comentario"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "Coordinar los decimales al redondear"
+msgstr "Número de decimales de las coordenadas al redondear"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16069,7 +16069,7 @@ msgstr "Las fechas EXIF originales, de digitalización y de la imagen, o la marc
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:56
 msgid "EXIF subject area, converted to a focus point for image cropping."
-msgstr "Área temática EXIF, convertida en un punto de enfoque para el recorte de la imagen."
+msgstr "Área del sujeto definida en EXIF, convertida en un punto de enfoque para recortar la imagen."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:81
 msgid "Exact coordinates"
@@ -16082,7 +16082,7 @@ msgstr "Metadatos del archivo"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:55
 msgid "Focus point"
-msgstr "Punto clave"
+msgstr "Punto de enfoque"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:68
 msgid "GPS latitude and longitude from EXIF or XMP. These set the GPS coordinates of the created media resource. The location retention settings below control whether they are removed, rounded or kept exactly."
@@ -16151,11 +16151,11 @@ msgstr "Eliminar los metadatos de las imágenes subidas"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 msgid "Stripped; rendering information preserved"
-msgstr "Desnudo; se conserva la información de renderizado"
+msgstr "Metadatos eliminados; se conserva la información de renderizado"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr "No se admite el «stripping» para este tipo de archivo"
+msgstr "La eliminación de metadatos no es compatible con este tipo de archivo"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
