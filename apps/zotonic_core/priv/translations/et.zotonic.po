@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:17\n"
+"PO-Revision-Date: 2026-12-02 14:36\n"
 "Last-Translator: \n"
 "Language-Team: Estonian\n"
 "MIME-Version: 1.0\n"
@@ -2947,11 +2947,11 @@ msgstr "Sellelt pildilt ei olnud võimalik metaandmeid ohutult eemaldada. Ülesl
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:78
 msgid "Metadata stripping"
-msgstr "Metandmete eemaldamine"
+msgstr "Metaandmete eemaldamine"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:72
 msgid "Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped."
-msgstr "Metandmete eemaldamine toetab ainult pilte. PDF-failide metandmeid on võimalik välja võtta, kuid PDF-faile endid ei eemaldata."
+msgstr "Metaandmete eemaldamine toetab ainult pilte. PDF-failide metaandmeid saab välja võtta, kuid PDF-failidest neid ei eemaldata."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:86
 msgid "Metadata stripping unavailable"
@@ -3513,7 +3513,7 @@ msgstr "Laadi uuendatud leht uuesti"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:13
 msgid "Reloading discards any unsaved changes on this page. Continue?"
-msgstr "Lehe uuesti laadimine tühistab kõik salvestamata muudatused sellel lehel. Kas soovid jätkata?"
+msgstr "Lehe uuesti laadimisel kaovad kõik selle lehe salvestamata muudatused. Kas soovite jätkata?"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:27
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:29
@@ -3602,7 +3602,7 @@ msgstr "Käivitage veebisaidi skeemi paigaldamine uuesti. Veebisait peatatakse j
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:69
 msgid "Runner availability and tool capabilities are cached for up to one minute. Failed probes are retried after five seconds. Refresh this page to check again."
-msgstr "Jooksja kättesaadavus ja tööriistade võimekus salvestatakse vahemällu kuni üheks minutiks. Ebaõnnestunud kontrollimisi proovitakse uuesti viie sekundi pärast. Värskenda lehekülge, et uuesti kontrollida."
+msgstr "Töötlejate kättesaadavust ja tööriistade võimalusi hoitakse vahemälus kuni üks minut. Ebaõnnestunud kontrolle korratakse viie sekundi pärast. Kontrollimiseks värskendage seda lehte."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance_state.tpl:2
@@ -4122,7 +4122,7 @@ msgstr "Kategooriapuud ehitatakse uuesti. See võib võtta kaua aega."
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:6
 msgid "The edit page reloads when resource properties change. If you have unsaved edits, you will be asked before reloading."
-msgstr "Muudatuste tegemise leht laaditakse uuesti, kui ressursi omadused muutuvad. Kui sul on salvestamata muudatusi, küsitakse sinult enne uuesti laadimist kinnitust."
+msgstr "Redigeerimisleht laaditakse ressursi omaduste muutumisel uuesti. Kui teil on salvestamata muudatusi, küsitakse enne uuesti laadimist teie kinnitust."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:264
 msgid "The media privacy configuration is invalid. Please contact the site administrator."
@@ -5505,7 +5505,7 @@ msgstr "Windows"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:9
 msgid "You do not have permission to change privacy settings."
-msgstr "Sul pole õigust privaatsusseadeid muuta."
+msgstr "Teil pole õigust privaatsusseadeid muuta."
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:170
 msgid "You must be an administrator to view or change the email configuration."
@@ -12497,7 +12497,7 @@ msgstr "Meediafaili asendamine"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
 msgctxt "media management"
 msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
-msgstr "Kas asendada praegune fail selle üleslaaditud failiga? Ressurss ja selle olemasolev tekst jäävad alles, kui sa allpool ei vali nende uuendamist."
+msgstr "Kas asendada praegune fail selle üleslaaditud failiga? Ressurss ja selle olemasolev tekst säilivad, kui te ei vali allpool nende uuendamist."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:28
 msgctxt "media management"
@@ -16026,7 +16026,7 @@ msgstr "Kommentaar"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "Ümardamisel tuleb kümnendkohtade arv ühtlustada"
+msgstr "Koordinaatide kümnendkohtade arv ümardamisel"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16038,7 +16038,7 @@ msgstr "Looja"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
 msgid "Credit / source"
-msgstr "Allikas / viide"
+msgstr "Autoriviide / allikas"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
@@ -16058,7 +16058,7 @@ msgstr "EXIF-i autoriõiguste andmed, XMP-õigused, IPTC-autoriõiguste märge v
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:28
 msgid "EXIF document name, XMP or PNG title, IPTC object name or headline, or PDF title."
-msgstr "EXIF-faili nimi, XMP- või PNG-pealkiri, IPTC-objekti nimi või pealkiri või PDF-pealkiri."
+msgstr "EXIF-dokumendi nimi, XMP- või PNG-pealkiri, IPTC-objekti nimi või pealkiri või PDF-pealkiri."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:32
 msgid "EXIF or XMP description, IPTC caption, PNG description, PDF subject, or image comments. Used for the summary and body when importing text is enabled."
@@ -16070,7 +16070,7 @@ msgstr "EXIF-i algne, digiteerimis- ja pildikuupäevad või PNG-faili muutmise a
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:56
 msgid "EXIF subject area, converted to a focus point for image cropping."
-msgstr "EXIF-i teemavaldkond, mis on muudetud pildi kärpimise fookuspunktiks."
+msgstr "EXIF-is määratud pildistatava objekti ala, mis teisendatakse pildi kärpimise fookuspunktiks."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:81
 msgid "Exact coordinates"
@@ -16083,7 +16083,7 @@ msgstr "Faili metaandmed"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:55
 msgid "Focus point"
-msgstr "Keskpunkt"
+msgstr "Fookuspunkt"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:68
 msgid "GPS latitude and longitude from EXIF or XMP. These set the GPS coordinates of the created media resource. The location retention settings below control whether they are removed, rounded or kept exactly."
@@ -16111,7 +16111,7 @@ msgstr "Meedia privaatsusseaded on salvestatud."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:7
 msgid "Metadata stripping covers JPEG, PNG and GIF. PDF and other formats are not stripped. Their extracted metadata is subject to the retention settings below."
-msgstr "Metandmete eemaldamine hõlmab JPEG-, PNG- ja GIF-faile. PDF- ja muud formaadid ei kuulu eemaldamise alla. Nendest väljavõetud metandmete suhtes kehtivad allpool esitatud säilitamisseaded."
+msgstr "Metaandmete eemaldamine hõlmab JPEG-, PNG- ja GIF-faile. PDF-failidest ja muudest vormingutest metaandmeid ei eemaldata. Neist välja võetud metaandmetele kehtivad allpool toodud säilitamisseaded."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:48
 msgid "PNG text"
@@ -16123,7 +16123,7 @@ msgstr "Täida tühjad ressursi tekstiväljad säilitatud metaandmete põhjal"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:83
 msgid "Removing or rounding location retains only recognized fields and discards raw metadata containers, even when All metadata is selected. With Selected fields, Location must also be selected. Rounding reduces precision; it does not guarantee anonymity."
-msgstr "Asukoha eemaldamine või ümardamine säilitab ainult tuvastatud väljad ja kõrvaldab töötlemata metandmete konteinerid, isegi kui on valitud valik „Kõik metandmed”. Valiku „Valitud väljad” korral tuleb valida ka „Asukoht”. Ümardamine vähendab täpsust; see ei taga anonüümsust."
+msgstr "Asukoha eemaldamisel või ümardamisel säilitatakse ainult tuvastatud väljad ja töötlemata metaandmete konteinerid eemaldatakse, isegi kui valitud on „Kõik metaandmed”. Valiku „Valitud väljad” korral tuleb valida ka „Asukoht”. Ümardamine vähendab täpsust; see ei taga anonüümsust."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:16
 msgid "Retain extracted metadata in Zotonic"
@@ -16135,7 +16135,7 @@ msgstr "Salvestatud GPS-koordinaate kasutatakse loodud meediaressursi asukoha m�
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:14
 msgid "Retention and location settings affect stored metadata only. Enable file stripping to remove embedded metadata from downloadable images."
-msgstr "Säilitamise ja asukoha seaded mõjutavad ainult salvestatud metaandmeid. Lülita sisse failide puhastamine, et eemaldada allalaaditavatest piltidest sisseehitatud metaandmed."
+msgstr "Säilitamise ja asukoha seaded mõjutavad ainult salvestatud metaandmeid. Lubage failidest metaandmete eemaldamine, et eemaldada allalaaditavatest piltidest manustatud metaandmed."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:80
 msgid "Rounded coordinates"
@@ -16152,11 +16152,11 @@ msgstr "Eemalda üleslaaditud piltidelt metaandmed"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 msgid "Stripped; rendering information preserved"
-msgstr "Tühjendatud; renderdamise andmed on säilitatud"
+msgstr "Metaandmed eemaldatud; renderdamise teave säilitatud"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr "Selle failitüübi puhul ei toetata faili lahtipakkimist"
+msgstr "Selle failitüübi puhul ei toetata metaandmete eemaldamist"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
@@ -16164,7 +16164,7 @@ msgstr "Soovitatud seaded eemaldavad pildi metaandmed, säilitavad pealkirja, ki
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:9
 msgid "The stored media privacy configuration is invalid. Save valid settings to allow uploads again."
-msgstr "Salvestatud meedia privaatsusseaded on kehtetud. Salvesta kehtivad seaded, et saaksid uuesti faile üles laadida."
+msgstr "Salvestatud meedia privaatsusseaded on kehtetud. Salvestage kehtivad seaded, et üleslaadimine oleks taas võimalik."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:109
 msgid "These defaults apply only to new resources. Supplied editorial text is preserved. Without a metadata title, the filename remains the title fallback."
