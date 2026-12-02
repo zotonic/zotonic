@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:17\n"
+"PO-Revision-Date: 2026-12-02 14:36\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "MIME-Version: 1.0\n"
@@ -2929,7 +2929,7 @@ msgstr "元数据剥离"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:72
 msgid "Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped."
-msgstr "元数据剥离功能仅支持图像。虽然可以提取 PDF 中的元数据，但不会剥离 PDF 文件本身。"
+msgstr "元数据移除仅支持图像。可以提取 PDF 元数据，但不会移除 PDF 文件中的元数据。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:86
 msgid "Metadata stripping unavailable"
@@ -4100,7 +4100,7 @@ msgstr "类别树正在重建。这可能需要很长的时间。"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:6
 msgid "The edit page reloads when resource properties change. If you have unsaved edits, you will be asked before reloading."
-msgstr "当资源属性发生变化时，编辑页面会重新加载。如果您有未保存的编辑内容，系统会在重新加载前征得您的确认。"
+msgstr "资源属性改变时，编辑页面会重新加载。如果你有未保存的修改，系统会在重新加载前征求你的确认。"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:264
 msgid "The media privacy configuration is invalid. Please contact the site administrator."
@@ -5483,7 +5483,7 @@ msgstr "Windows"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:9
 msgid "You do not have permission to change privacy settings."
-msgstr "您无权更改隐私设置。"
+msgstr "你无权更改隐私设置。"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:170
 msgid "You must be an administrator to view or change the email configuration."
@@ -12475,7 +12475,7 @@ msgstr "替换媒体文件"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
 msgctxt "media management"
 msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
-msgstr "要用此上传文件替换当前文件吗？除非您在下方选择更新，否则该资源及其现有文本将保持不变。"
+msgstr "要用此上传文件替换当前文件吗？除非你在下方选择更新，否则资源及其现有文本将保持不变。"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:28
 msgctxt "media management"
@@ -16000,11 +16000,11 @@ msgstr "检查媒体沙箱和运行器的功能"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:24
 msgid "Comment"
-msgstr "评论"
+msgstr "注释"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "四舍五入时，坐标的小数位数应保持一致"
+msgstr "坐标四舍五入后保留的小数位数"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16016,7 +16016,7 @@ msgstr "创作者"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
 msgid "Credit / source"
-msgstr "来源 / 出处"
+msgstr "署名 / 来源"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
@@ -16048,7 +16048,7 @@ msgstr "EXIF 原始日期、数字化日期和图像日期，或 PNG 文件的�
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:56
 msgid "EXIF subject area, converted to a focus point for image cropping."
-msgstr "EXIF 主题区域，已转换为图像裁剪的对焦点。"
+msgstr "EXIF 中的拍摄主体区域，转换为图像裁剪的焦点。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:81
 msgid "Exact coordinates"
@@ -16061,7 +16061,7 @@ msgstr "文件元数据"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:55
 msgid "Focus point"
-msgstr "重点"
+msgstr "焦点"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:68
 msgid "GPS latitude and longitude from EXIF or XMP. These set the GPS coordinates of the created media resource. The location retention settings below control whether they are removed, rounded or kept exactly."
@@ -16126,7 +16126,7 @@ msgstr "已选字段"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:12
 msgid "Strip metadata from uploaded images"
-msgstr "从上传的图片中提取元数据"
+msgstr "移除上传图片中的元数据"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 msgid "Stripped; rendering information preserved"
@@ -16158,7 +16158,7 @@ msgstr "已上传的媒体文件"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:13
 msgid "When enabled, supported image uploads fail if stripping is unavailable or cannot be verified. Retained descriptive fields are stored in Zotonic, not written back into the downloadable image."
-msgstr "启用此功能后，如果无法进行内容过滤或无法验证过滤结果，则支持的图片上传将失败。保留的描述性字段将存储在 Zotonic 中，不会写回可下载的图片中。"
+msgstr "启用后，如果无法移除元数据或无法验证移除结果，受支持格式的图片上传将失败。保留的描述字段存储在 Zotonic 中，不会写回可下载的图片。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:52
 msgid "XMP license links, rights statements and usage terms. With the Copyright module enabled, a recognized license fills the new media resource’s License property. Other license text remains in the retained metadata."
@@ -16166,7 +16166,7 @@ msgstr "XMP 许可链接、权利声明和使用条款。启用“版权”模�
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:253
 msgid "You do not have permission to change these settings."
-msgstr "您无权更改这些设置。"
+msgstr "你无权更改这些设置。"
 
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
