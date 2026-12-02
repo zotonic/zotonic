@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:17\n"
+"PO-Revision-Date: 2026-12-02 14:36\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Traditional\n"
 "MIME-Version: 1.0\n"
@@ -2929,7 +2929,7 @@ msgstr "元資料刪除"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:72
 msgid "Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped."
-msgstr "元資料刪除功能僅支援圖片。雖然可以擷取 PDF 的元資料，但不會刪除 PDF 檔案本身。"
+msgstr "移除元資料僅支援圖片。可以擷取 PDF 元資料，但不會移除 PDF 檔案中的元資料。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:86
 msgid "Metadata stripping unavailable"
@@ -4100,7 +4100,7 @@ msgstr "正在重建分類樹。這可能需要很長的時間。"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:6
 msgid "The edit page reloads when resource properties change. If you have unsaved edits, you will be asked before reloading."
-msgstr "當資源屬性發生變更時，編輯頁面會重新載入。若您有未儲存的編輯內容，系統會在重新載入前向您確認。"
+msgstr "資源屬性變更時，編輯頁面會重新載入。如果你有未儲存的修改，系統會在重新載入前向你確認。"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:264
 msgid "The media privacy configuration is invalid. Please contact the site administrator."
@@ -5483,7 +5483,7 @@ msgstr "Windows"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:9
 msgid "You do not have permission to change privacy settings."
-msgstr "您無權變更隱私權設定。"
+msgstr "你無權變更隱私權設定。"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:170
 msgid "You must be an administrator to view or change the email configuration."
@@ -12475,7 +12475,7 @@ msgstr "替換媒體檔案"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
 msgctxt "media management"
 msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
-msgstr "要用此上傳檔案取代現行檔案嗎？除非您在下方選擇更新，否則該資源及其現有文字將維持不變。"
+msgstr "要用此上傳檔案取代目前的檔案嗎？除非你在下方選擇更新，否則資源及其現有文字將保持不變。"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:28
 msgctxt "media management"
@@ -15992,7 +15992,7 @@ msgstr "從 EXIF 資料中擷取相機品牌與型號、鏡頭資訊、光圈、
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:59
 msgid "Capture date"
-msgstr "擷取日期"
+msgstr "拍攝日期"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:116
 msgid "Check media sandbox and runner capabilities"
@@ -16000,11 +16000,11 @@ msgstr "檢查媒體沙盒與執行器的功能"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:24
 msgid "Comment"
-msgstr "評論"
+msgstr "註解"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "四捨五入時，請將小數點後位數對齊"
+msgstr "座標四捨五入後保留的小數位數"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16016,7 +16016,7 @@ msgstr "創作者"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
 msgid "Credit / source"
-msgstr "來源／出處"
+msgstr "署名／來源"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
@@ -16048,7 +16048,7 @@ msgstr "EXIF 原始日期、數位化日期及影像日期，或 PNG 檔案的�
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:56
 msgid "EXIF subject area, converted to a focus point for image cropping."
-msgstr "EXIF 主題區域，已轉換為影像裁切的對焦點。"
+msgstr "EXIF 中的拍攝主體區域，轉換為影像裁切的焦點。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:81
 msgid "Exact coordinates"
@@ -16061,7 +16061,7 @@ msgstr "檔案元資料"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:55
 msgid "Focus point"
-msgstr "重點"
+msgstr "焦點"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:68
 msgid "GPS latitude and longitude from EXIF or XMP. These set the GPS coordinates of the created media resource. The location retention settings below control whether they are removed, rounded or kept exactly."
@@ -16166,7 +16166,7 @@ msgstr "XMP 授權連結、權利聲明及使用條款。啟用「版權」模�
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:253
 msgid "You do not have permission to change these settings."
-msgstr "您無權變更這些設定。"
+msgstr "你無權變更這些設定。"
 
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
