@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:17\n"
+"PO-Revision-Date: 2026-12-02 14:36\n"
 "Last-Translator: \n"
 "Language-Team: Russian\n"
 "MIME-Version: 1.0\n"
@@ -2840,7 +2840,7 @@ msgstr "Локальная изолированная среда"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:44
 msgid "Local tools"
-msgstr "Местные инструменты"
+msgstr "Локальные инструменты"
 
 #: zotonic_mod_admin/priv/templates/_admin_menu.tpl:82
 #: zotonic_site_status/priv/templates/_menu.tpl:5
@@ -4166,7 +4166,7 @@ msgstr "Дерево категорий перестраивается. Это �
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:6
 msgid "The edit page reloads when resource properties change. If you have unsaved edits, you will be asked before reloading."
-msgstr "Страница редактирования перезагружается при изменении свойств ресурса. Если у вас есть несохраненные изменения, перед перезагрузкой вам будет предложено подтвердить действие."
+msgstr "Страница редактирования перезагружается при изменении свойств ресурса. Если у Вас есть несохранённые изменения, перед перезагрузкой Вам будет предложено подтвердить действие."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:264
 msgid "The media privacy configuration is invalid. Please contact the site administrator."
@@ -4544,7 +4544,7 @@ msgstr "Обновить"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:5
 msgid "Update dates, location, focus point, credit, source and license where metadata is available. The privacy settings determine which metadata can be used. Missing metadata leaves existing properties unchanged."
-msgstr "Если метаданные доступны, обновите даты, местоположение, основной объект, автора, источник и лицензию. Настройки конфиденциальности определяют, какие метаданные можно использовать. При отсутствии метаданных существующие свойства остаются без изменений."
+msgstr "Обновите даты, местоположение, точку фокусировки, сведения об авторстве, источник и лицензию, если соответствующие метаданные доступны. Настройки конфиденциальности определяют, какие метаданные можно использовать. При отсутствии метаданных существующие свойства не меняются."
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:3
 msgid "Update resource properties from the new file’s metadata"
@@ -5549,7 +5549,7 @@ msgstr "Windows"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:9
 msgid "You do not have permission to change privacy settings."
-msgstr "У вас нет прав на изменение настроек конфиденциальности."
+msgstr "У Вас нет прав на изменение настроек конфиденциальности."
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:170
 msgid "You must be an administrator to view or change the email configuration."
@@ -12537,7 +12537,7 @@ msgstr "Заменить медиафайл"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
 msgctxt "media management"
 msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
-msgstr "Заменить текущий файл этим загруженным? Ресурс и его текущий текст останутся без изменений, если вы не решите обновить их ниже."
+msgstr "Заменить текущий файл этим загружаемым файлом? Ресурс и его существующий текст сохранятся, если Вы не выберете их обновление ниже."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:28
 msgctxt "media management"
@@ -16010,7 +16010,7 @@ msgstr "0 знаков после запятой — примерно 100 км"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:90
 msgid "1 decimal place — approximately 10 km"
-msgstr "1 десятичное место — примерно 10 км"
+msgstr "1 знак после запятой — примерно 10 км"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:91
 msgid "2 decimal places — approximately 1 km"
@@ -16066,7 +16066,7 @@ msgstr "Комментарий"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "При округлении согласовывать количество знаков после запятой"
+msgstr "Количество знаков после запятой в координатах при округлении"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16078,7 +16078,7 @@ msgstr "Автор"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
 msgid "Credit / source"
-msgstr "Источник / ссылка"
+msgstr "Указание авторства / источник"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
@@ -16163,7 +16163,7 @@ msgstr "Заполнить пустое поле текста ресурса н�
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:83
 msgid "Removing or rounding location retains only recognized fields and discards raw metadata containers, even when All metadata is selected. With Selected fields, Location must also be selected. Rounding reduces precision; it does not guarantee anonymity."
-msgstr "При удалении или сглаживании местоположения сохраняются только распознанные поля, а исходные контейнеры метаданных удаляются, даже если выбран параметр «Все метаданные». При выборе параметра «Выбранные поля» необходимо также выбрать параметр «Местоположение». Сглаживание снижает точность; оно не гарантирует анонимности."
+msgstr "При удалении или округлении местоположения сохраняются только распознанные поля, а необработанные контейнеры метаданных отбрасываются, даже если выбрано «Все метаданные». При выборе «Выбранные поля» необходимо также выбрать «Местоположение». Округление снижает точность; оно не гарантирует анонимности."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:16
 msgid "Retain extracted metadata in Zotonic"
@@ -16188,7 +16188,7 @@ msgstr "Выбранные поля"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:12
 msgid "Strip metadata from uploaded images"
-msgstr "Извлечение метаданных из загруженных изображений"
+msgstr "Удалять метаданные из загружаемых изображений"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 msgid "Stripped; rendering information preserved"
@@ -16196,7 +16196,7 @@ msgstr "Очищено; информация о рендеринге сохра�
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr "Для этого типа файла функция «Снятие покрытия» не поддерживается"
+msgstr "Удаление метаданных не поддерживается для этого типа файла"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
@@ -16228,7 +16228,7 @@ msgstr "Ссылки на лицензии XMP, заявления о права
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:253
 msgid "You do not have permission to change these settings."
-msgstr "У вас нет прав на изменение этих настроек."
+msgstr "У Вас нет прав на изменение этих настроек."
 
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
