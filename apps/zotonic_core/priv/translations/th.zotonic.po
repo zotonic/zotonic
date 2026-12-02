@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:17\n"
+"PO-Revision-Date: 2026-12-02 14:36\n"
 "Last-Translator: \n"
 "Language-Team: Thai\n"
 "MIME-Version: 1.0\n"
@@ -2700,7 +2700,7 @@ msgstr "รายการต่อหน้า"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:12
 msgid "Keep editing"
-msgstr "ต่อ tụcแก้ไข"
+msgstr "แก้ไขต่อ"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:8
 msgid "Keep existing title, summary and body"
@@ -4100,7 +4100,7 @@ msgstr "ต้นไม้หมวดหมู่กำลังสร้าง
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:6
 msgid "The edit page reloads when resource properties change. If you have unsaved edits, you will be asked before reloading."
-msgstr "หน้าแก้ไขจะโหลดใหม่เมื่อคุณสมบัติของทรัพยากรเปลี่ยนแปลง หากคุณมีการแก้ไขที่ยังไม่บันทึก ระบบจะถามความเห็นของคุณก่อนที่จะโหลดใหม่"
+msgstr "หน้าแก้ไขจะโหลดใหม่เมื่อคุณสมบัติของทรัพยากรเปลี่ยนแปลง หากมีการแก้ไขที่ยังไม่บันทึก ระบบจะขอให้คุณยืนยันก่อนโหลดใหม่"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:264
 msgid "The media privacy configuration is invalid. Please contact the site administrator."
@@ -4478,7 +4478,7 @@ msgstr "อัปเดต"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:5
 msgid "Update dates, location, focus point, credit, source and license where metadata is available. The privacy settings determine which metadata can be used. Missing metadata leaves existing properties unchanged."
-msgstr "อัปเดตวันที่ สถานที่ จุดเน้น เครดิต แหล่งที่มา และใบอนุญาต หากมีข้อมูลเมตาดาต้า การตั้งค่าความเป็นส่วนตัวจะกำหนดว่าข้อมูลเมตาดาต้าใดสามารถใช้ได้ หากข้อมูลเมตาดาต้าขาดหายไป คุณสมบัติที่มีอยู่จะไม่เปลี่ยนแปลง"
+msgstr "อัปเดตวันที่ ตำแหน่ง จุดโฟกัส เครดิต แหล่งที่มา และใบอนุญาตเมื่อมีข้อมูลเมตา การตั้งค่าความเป็นส่วนตัวจะกำหนดว่าข้อมูลเมตาใดสามารถใช้ได้ หากไม่มีข้อมูลเมตา คุณสมบัติเดิมจะไม่เปลี่ยนแปลง"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:3
 msgid "Update resource properties from the new file’s metadata"
@@ -15992,7 +15992,7 @@ msgstr "ยี่ห้อและรุ่นกล้อง ข้อมู�
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:59
 msgid "Capture date"
-msgstr "วันที่บันทึก"
+msgstr "วันที่ถ่ายภาพ"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:116
 msgid "Check media sandbox and runner capabilities"
@@ -16004,7 +16004,7 @@ msgstr "ความคิดเห็น"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "ให้ปรับให้จำนวนทศนิยมตรงกันเมื่อปัดเศษ"
+msgstr "จำนวนตำแหน่งทศนิยมของพิกัดเมื่อปัดเศษ"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16036,7 +16036,7 @@ msgstr "ลิขสิทธิ์ EXIF, สิทธิ์ XMP, ประก�
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:28
 msgid "EXIF document name, XMP or PNG title, IPTC object name or headline, or PDF title."
-msgstr "ชื่อไฟล์ EXIF, ชื่อ XMP หรือ PNG, ชื่อวัตถุหรือหัวข้อ IPTC หรือชื่อ PDF"
+msgstr "ชื่อเอกสารใน EXIF ชื่อเรื่องใน XMP หรือ PNG ชื่อวัตถุหรือพาดหัวใน IPTC หรือชื่อเรื่องใน PDF"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:32
 msgid "EXIF or XMP description, IPTC caption, PNG description, PDF subject, or image comments. Used for the summary and body when importing text is enabled."
@@ -16044,11 +16044,11 @@ msgstr "คำอธิบาย EXIF หรือ XMP, คำบรรยาย
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:60
 msgid "EXIF original, digitized and image dates, or the PNG modification timestamp. The first valid date, preferring original capture time, then digitized time, then image modification time, fills the created resource's start date, end date and original publication date."
-msgstr "ข้อมูล EXIF ดั้งเดิม วันที่แปลงเป็นดิจิทัล และวันที่ของภาพ หรือเวลาที่แก้ไขไฟล์ PNG วันที่ที่ถูกต้องแรก (โดยให้เวลาถ่ายภาพต้นฉบับเป็นลำดับแรก ตามด้วยเวลาแปลงเป็นดิจิทัล และเวลาแก้ไขภาพ) จะถูกใช้เพื่อกรอกวันที่เริ่มต้น วันที่สิ้นสุด และวันที่เผยแพร่ต้นฉบับของทรัพยากรที่สร้างขึ้น"
+msgstr "วันที่ต้นฉบับ วันที่แปลงเป็นดิจิทัล และวันที่ของภาพใน EXIF หรือเวลาที่แก้ไขไฟล์ PNG วันที่ที่ใช้ได้ลำดับแรก โดยให้เวลาถ่ายภาพต้นฉบับมาก่อน ตามด้วยเวลาแปลงเป็นดิจิทัล แล้วจึงเป็นเวลาแก้ไขภาพ จะใช้กรอกวันที่เริ่มต้น วันที่สิ้นสุด และวันที่เผยแพร่ครั้งแรกของทรัพยากรที่สร้างขึ้น"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:56
 msgid "EXIF subject area, converted to a focus point for image cropping."
-msgstr "พื้นที่หัวข้อ EXIF ที่ถูกแปลงเป็นจุดโฟกัสสำหรับการตัดภาพ"
+msgstr "บริเวณวัตถุหลักในภาพจาก EXIF ซึ่งแปลงเป็นจุดโฟกัสสำหรับการครอบตัดภาพ"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:81
 msgid "Exact coordinates"
@@ -16061,7 +16061,7 @@ msgstr "ข้อมูลเมตาดาต้าของไฟล์"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:55
 msgid "Focus point"
-msgstr "จุดเน้น"
+msgstr "จุดโฟกัส"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:68
 msgid "GPS latitude and longitude from EXIF or XMP. These set the GPS coordinates of the created media resource. The location retention settings below control whether they are removed, rounded or kept exactly."
@@ -16077,7 +16077,7 @@ msgstr "ข้อมูลเครดิตและแหล่งที่ม
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:8
 msgid "Image pixels, color profiles, colorspace, animation and rendering orientation are preserved. Identifying information in filenames, visible image content, or retained text is not anonymized."
-msgstr "พิกเซลของภาพ โปรไฟล์สี พื้นที่สี การเคลื่อนไหว และทิศทางการเรนเดอร์จะถูกรักษาไว้ ข้อมูลที่สามารถระบุตัวตนได้ในชื่อไฟล์ เนื้อหาภาพที่มองเห็นได้ หรือข้อความที่เก็บไว้ จะไม่ถูกลบข้อมูลส่วนบุคคล"
+msgstr "พิกเซลของภาพ โปรไฟล์สี ปริภูมิสี ภาพเคลื่อนไหว และทิศทางการแสดงผลจะยังคงอยู่ ข้อมูลระบุตัวตนในชื่อไฟล์ เนื้อหาที่มองเห็นได้ในภาพ หรือข้อความที่เก็บไว้จะไม่ถูกทำให้เป็นนิรนาม"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:73
 msgid "Location retention"
@@ -16089,7 +16089,7 @@ msgstr "การตั้งค่าความเป็นส่วนตั
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:7
 msgid "Metadata stripping covers JPEG, PNG and GIF. PDF and other formats are not stripped. Their extracted metadata is subject to the retention settings below."
-msgstr "การลบข้อมูลเมตาดาต้าครอบคลุมไฟล์ JPEG, PNG และ GIF ส่วนไฟล์ PDF และรูปแบบอื่น ๆ จะไม่ถูกลบข้อมูลเมตาดาต้าที่สกัดออกมาจะขึ้นอยู่กับตั้งค่าการเก็บรักษาข้อมูลดังต่อไปนี้"
+msgstr "การลบข้อมูลเมตารองรับ JPEG, PNG และ GIF แต่จะไม่ลบข้อมูลเมตาออกจาก PDF และรูปแบบอื่น ข้อมูลเมตาที่สกัดจากไฟล์เหล่านั้นจะอยู่ภายใต้การตั้งค่าการเก็บรักษาด้านล่าง"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:48
 msgid "PNG text"
@@ -16101,7 +16101,7 @@ msgstr "เติมข้อความทรัพยากรที่ว่
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:83
 msgid "Removing or rounding location retains only recognized fields and discards raw metadata containers, even when All metadata is selected. With Selected fields, Location must also be selected. Rounding reduces precision; it does not guarantee anonymity."
-msgstr "การลบหรือปรับตำแหน่งให้กลมจะเก็บไว้เฉพาะฟิลด์ที่ได้รับการยอมรับเท่านั้น และทิ้งคอนเทนเนอร์เมตาดาต้าดิบ แม้เมื่อเลือก \"เมตาดาต้าทั้งหมด\" ด้วย หากเลือก \"ฟิลด์ที่เลือก\" ก็ต้องเลือก \"ตำแหน่ง\" ด้วย การปรับให้กลมจะลดความแม่นยำ และไม่รับประกันความเป็นนิรนาม"
+msgstr "การลบตำแหน่งหรือปัดเศษพิกัดจะเก็บเฉพาะช่องข้อมูลที่รู้จักและทิ้งชุดข้อมูลเมตาดิบ แม้จะเลือก \"ข้อมูลเมตาทั้งหมด\" หากเลือก \"ช่องข้อมูลที่เลือก\" ต้องเลือก \"ตำแหน่ง\" ด้วย การปัดเศษลดความแม่นยำ แต่ไม่รับประกันความเป็นนิรนาม"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:16
 msgid "Retain extracted metadata in Zotonic"
@@ -16117,7 +16117,7 @@ msgstr "การตั้งค่าการเก็บรักษาแล
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:80
 msgid "Rounded coordinates"
-msgstr "พิกัดแบบกลม"
+msgstr "พิกัดที่ปัดเศษแล้ว"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:19
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:25
@@ -16130,11 +16130,11 @@ msgstr "ลบข้อมูลเมตาจากภาพที่อัป
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 msgid "Stripped; rendering information preserved"
-msgstr "ถูกลบข้อมูล; ข้อมูลการเรนเดอร์ยังคงอยู่"
+msgstr "ลบข้อมูลเมตาแล้ว โดยคงข้อมูลการแสดงผลไว้"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr "การลบชั้นไม่ได้รับการสนับสนุนสำหรับประเภทไฟล์นี้"
+msgstr "ไม่รองรับการลบข้อมูลเมตาสำหรับไฟล์ประเภทนี้"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
@@ -16158,7 +16158,7 @@ msgstr "สื่อที่อัปโหลดแล้ว"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:13
 msgid "When enabled, supported image uploads fail if stripping is unavailable or cannot be verified. Retained descriptive fields are stored in Zotonic, not written back into the downloadable image."
-msgstr "เมื่อเปิดใช้งาน ฟีเจอร์การอัปโหลดภาพที่ได้รับการสนับสนุนจะล้มเหลว หากการตัดข้อมูลส่วนเกินไม่สามารถใช้งานได้ หรือไม่สามารถตรวจสอบได้ ส่วนข้อมูลอธิบายที่เก็บไว้จะถูกจัดเก็บใน Zotonic และไม่ถูกเขียนกลับเข้าไปในภาพที่สามารถดาวน์โหลดได้"
+msgstr "เมื่อเปิดใช้งาน การอัปโหลดภาพที่รองรับจะล้มเหลวหากไม่สามารถลบข้อมูลเมตาได้หรือไม่สามารถตรวจสอบการลบได้ ช่องข้อมูลคำอธิบายที่เก็บไว้จะจัดเก็บใน Zotonic และจะไม่เขียนกลับลงในภาพที่ดาวน์โหลดได้"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:52
 msgid "XMP license links, rights statements and usage terms. With the Copyright module enabled, a recognized license fills the new media resource’s License property. Other license text remains in the retained metadata."
