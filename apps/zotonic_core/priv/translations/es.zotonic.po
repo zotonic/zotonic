@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-11-30 11:49\n"
+"PO-Revision-Date: 2026-12-02 11:59\n"
 "Last-Translator: \n"
 "Language-Team: Spanish\n"
 "MIME-Version: 1.0\n"
@@ -259,6 +259,10 @@ msgstr "Grupo de usuarios ACL"
 msgid "Access control rules"
 msgstr "Reglas de control de acceso"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_config_privacy_panel.tpl:2
+msgid "Access to personal information"
+msgstr "Acceso a los datos personales"
+
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list.tpl:22
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list.tpl:25
 msgid "Add Rule"
@@ -285,7 +289,7 @@ msgstr "Todos"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row_collab.tpl:8
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row_rsc.tpl:39
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:68
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:69
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:58
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:84
 msgid "All Categories"
@@ -342,7 +346,7 @@ msgstr "¿Seguro que quieres restaurar todas las reglas ACL a su versión public
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:209
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:9
 #: zotonic_mod_admin/priv/templates/_action_dialog_duplicate_rsc.tpl:7
-#: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:76
+#: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:84
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:35
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:259
 #: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:50
@@ -535,7 +539,7 @@ msgstr "Considera a los autores de recursos como propietarios."
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:19
 #: zotonic_mod_admin/priv/templates/_admin_edit_body.tpl:4
-#: zotonic_mod_admin/src/mod_admin.erl:516
+#: zotonic_mod_admin/src/mod_admin.erl:541
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:70
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_panel.tpl:34
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:133
@@ -583,7 +587,7 @@ msgstr "No se pudo mover al grupo de colaboración."
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_delete.tpl:18
 #: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:21
 #: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:25
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:137
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:138
 #: zotonic_mod_admin_category/priv/templates/_action_dialog_delete_rsc.category.tpl:53
 #: zotonic_mod_admin_config/priv/templates/_action_dialog_config_delete.tpl:8
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:78
@@ -767,7 +771,7 @@ msgid "Module"
 msgstr "Módulo"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:25
-#: zotonic_mod_admin/src/mod_admin.erl:551
+#: zotonic_mod_admin/src/mod_admin.erl:576
 #: zotonic_mod_admin_modules/priv/templates/admin_modules.tpl:3
 #: zotonic_mod_admin_modules/priv/templates/admin_modules.tpl:7
 #: zotonic_mod_admin_modules/src/mod_admin_modules.erl:134
@@ -862,6 +866,10 @@ msgstr "Las reglas de control de acceso publicadas están activas."
 msgid "Published rules"
 msgstr "Reglas publicadas"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_config_privacy_panel.tpl:3
+msgid "Resource privacy and access rules determine who can read personal information."
+msgstr ""
+
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:41
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:71
 msgid "Revert"
@@ -876,11 +884,15 @@ msgstr "Revertir a la versión publicada"
 msgid "Reverted rules"
 msgstr "Reglas restauradas"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_config_privacy_panel.tpl:4
+msgid "Review access control rules"
+msgstr ""
+
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_change_category.tpl:17
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:183
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:64
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:40
-#: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:77
+#: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:85
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:17
 #: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:2
 #: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:29
@@ -899,6 +911,7 @@ msgstr "Reglas restauradas"
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:136
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_subscribe_form.tpl:100
 #: zotonic_mod_mailinglist/priv/templates/mailinglist_subscriptions.tpl:60
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:111
 #: zotonic_mod_survey/priv/templates/_survey_answer_status_edit.tpl:75
 #: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:198
 #: zotonic_mod_survey/priv/templates/_survey_result_view.tpl:95
@@ -1124,12 +1137,14 @@ msgctxt "media management"
 msgid "Attached media"
 msgstr "Medios adjuntos"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:80
+#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:84
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:13
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
 msgctxt "media management"
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:58
+#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:62
 msgctxt "media management"
 msgid "Delete if not connected anymore"
 msgstr "Eliminar si ya no está conectado"
@@ -1149,12 +1164,17 @@ msgctxt "media management"
 msgid "Drag files anywhere into this panel to upload and attach them to this page."
 msgstr "Arrastra los archivos a cualquier lugar de este panel para subirlos y adjuntarlos a esta página."
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:115
+#: zotonic_mod_admin/priv/templates/_admin_edit_connection_list.tpl:10
 msgctxt "media management"
-msgid "Drag files anywhere onto this page to upload them as new media items."
-msgstr "Arrastra los archivos a cualquier lugar de esta página para subirlos como nuevos elementos multimedia."
+msgid "Drag files or folders here to upload and add them to this collection."
+msgstr ""
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:119
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:116
+msgctxt "media management"
+msgid "Drag files or folders onto this page to add them to Media."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:120
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:11
 msgctxt "media management"
 msgid "Drop files to add them to Media"
@@ -1164,6 +1184,12 @@ msgstr "Arrastra y suelta los archivos para añadirlos a «Multimedia»"
 msgctxt "media management"
 msgid "File / media content"
 msgstr "Archivo / contenido de medios"
+
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:121
+#: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
+msgctxt "media management"
+msgid "Files upload immediately. Folders are reviewed before importing."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:36
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:37
@@ -1177,7 +1203,8 @@ msgctxt "media management"
 msgid "Media title (optional)"
 msgstr "Título del medio (opcional)"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:70
+#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:74
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:9
 msgctxt "media management"
 msgid "Published"
 msgstr "Publicado"
@@ -1193,15 +1220,10 @@ msgctxt "media management"
 msgid "Upload a file from your computer."
 msgstr "Sube un archivo desde tu ordenador."
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:81
+#: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:85
 msgctxt "media management"
 msgid "Upload file"
 msgstr "Subir archivo"
-
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:120
-msgctxt "media management"
-msgid "Upload starts immediately. Each file becomes a new media item."
-msgstr "La subida comienza de inmediato. Cada archivo se convierte en un nuevo elemento multimedia."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:8
 msgctxt "media management"
@@ -1427,6 +1449,10 @@ msgstr "+ Agregar"
 msgid "+ add page block"
 msgstr "+ añadir bloque de página"
 
+#: zotonic_mod_admin/priv/templates/_rsc_edge_collection_count.tpl:3
+msgid "1 item"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_title.tpl:2
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:32
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:55
@@ -1456,14 +1482,14 @@ msgid "About categories"
 msgstr "Acerca de las categorías"
 
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:24
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:219
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:220
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:140
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:56
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:97
 msgid "About {n} items found."
 msgstr "Aproximadamente {n} elementos encontrados."
 
-#: zotonic_mod_admin/src/mod_admin.erl:560
+#: zotonic_mod_admin/src/mod_admin.erl:585
 msgid "Access Control"
 msgstr "Control de acceso"
 
@@ -1482,7 +1508,7 @@ msgstr "Control de acceso"
 msgid "Active"
 msgstr "Activo"
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:37
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:38
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:27
 msgid "Active filters"
 msgstr "Filtros activos"
@@ -1543,7 +1569,7 @@ msgstr "Agregar medios al cuerpo"
 msgid "Add note"
 msgstr "Añadir la nota"
 
-#: zotonic_mod_admin/src/mod_admin.erl:1177
+#: zotonic_mod_admin/src/mod_admin.erl:1202
 msgid "Added the connection to"
 msgstr "Se agregó la conexión a"
 
@@ -1575,7 +1601,7 @@ msgstr "Reparación avanzada"
 msgid "After the duplication you can edit the new page. The new page will be unpublished."
 msgstr "Después de duplicarla, puedes editar la nueva página. La nueva página no estará publicada."
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:51
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:52
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:41
 msgid "All Content"
 msgstr "Todo el contenido"
@@ -1585,14 +1611,14 @@ msgid "All day"
 msgstr "Todo el día"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_buttons.tpl:14
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:109
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:110
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:112
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:83
 msgid "All media"
 msgstr "Todos los medios"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_buttons.tpl:13
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:108
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:109
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:111
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:82
 msgid "All pages"
@@ -1625,7 +1651,7 @@ msgstr "Importa siempre todos los recursos, incluidos los que se hayan eliminado
 msgid "Amount"
 msgstr "Cantidad"
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:97
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:98
 msgid "And media can also be viewed on their own page."
 msgstr "Y los medios también se pueden ver en su propia página."
 
@@ -1693,12 +1719,16 @@ msgstr "Recuadro"
 msgid "Attached media"
 msgstr "Medios adjuntos"
 
-#: zotonic_mod_admin/src/mod_admin.erl:556
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:51
+msgid "Audio/video conversion and video previews"
+msgstr ""
+
+#: zotonic_mod_admin/src/mod_admin.erl:581
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:41
 msgid "Auth"
 msgstr "Autentificación"
 
-#: zotonic_mod_admin/src/mod_admin.erl:564
+#: zotonic_mod_admin/src/mod_admin.erl:589
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:142
 msgid "Authentication"
 msgstr "Autenticación"
@@ -1717,7 +1747,9 @@ msgstr "Las actualizaciones automáticas no están disponibles"
 msgid "Automatically fetch updates from the original website."
 msgstr "Obtén automáticamente las actualizaciones del sitio web original."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:62
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:20
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:44
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:68
 msgid "Available"
 msgstr "Disponible"
 
@@ -1769,6 +1801,14 @@ msgstr "Cachés"
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:48
 msgid "Caches have been flushed."
 msgstr "El caché ha sido vaciado."
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:7
+msgid "Capabilities"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:64
+msgid "Capabilities and versions could not be retrieved."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:8
 msgid "Category name:"
@@ -1896,6 +1936,12 @@ msgstr "Conectar"
 msgid "Connect a page"
 msgstr "Conectar a una página"
 
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:54
+#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:229
+#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:240
+msgid "Connected"
+msgstr "Conectado"
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:27
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:162
 msgid "Connected from"
@@ -1905,10 +1951,6 @@ msgstr "Conectado desde"
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:153
 msgid "Connected to"
 msgstr "Conectado a"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:56
-msgid "Connection"
-msgstr "Conexión"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:72
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:133
@@ -2046,7 +2088,7 @@ msgstr "Oscuro"
 
 #: zotonic_mod_admin/priv/templates/admin.tpl:4
 #: zotonic_mod_admin/priv/templates/admin.tpl:8
-#: zotonic_mod_admin/src/mod_admin.erl:511
+#: zotonic_mod_admin/src/mod_admin.erl:536
 msgid "Dashboard"
 msgstr "Tablero de control"
 
@@ -2092,6 +2134,7 @@ msgstr "Elimina todas las variantes de imágenes redimensionadas, incluidas las 
 msgid "Delete generated previews"
 msgstr "Eliminar las vistas previas generadas"
 
+#: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:55
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:23
 msgid "Delete if no other page is connected to this page."
 msgstr "Eliminar si ninguna otra página está conectada a esta página."
@@ -2114,7 +2157,7 @@ msgstr "Borrar esta página."
 msgid "Delete this page..."
 msgstr "Borrar esta página..."
 
-#: zotonic_mod_admin/src/mod_admin.erl:1010
+#: zotonic_mod_admin/src/mod_admin.erl:1035
 msgid "Deleted tasks."
 msgstr "Tareas eliminadas."
 
@@ -2127,6 +2170,7 @@ msgstr "Eliminado."
 msgid "Deletion cannot be undone."
 msgstr "La eliminación no se puede deshacer."
 
+#: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:57
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:25
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:211
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:215
@@ -2146,7 +2190,7 @@ msgstr "Desactivado"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_li.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers_list.tpl:15
-#: zotonic_mod_admin/priv/templates/_rsc_edge.tpl:22
+#: zotonic_mod_admin/priv/templates/_rsc_edge.tpl:26
 #: zotonic_mod_admin/priv/templates/_rsc_edge_media.tpl:8
 #: zotonic_mod_facebook/priv/templates/_facebook_login_link.tpl:8
 #: zotonic_mod_linkedin/priv/templates/_linkedin_login_link.tpl:8
@@ -2291,7 +2335,7 @@ msgstr "Incorporar"
 msgid "Embed code will be sanitized for allowed sites and html."
 msgstr "El código de inserción se filtrará para conservar únicamente los sitios y el HTML permitidos."
 
-#: zotonic_mod_admin/src/mod_admin.erl:643
+#: zotonic_mod_admin/src/mod_admin.erl:668
 msgid "Embed page | a citation, popup, or link to another page"
 msgstr "Incrustar página | una cita, una ventana emergente o un enlace a otra página"
 
@@ -2308,10 +2352,6 @@ msgstr "Referencias a páginas incrustadas"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:34
 msgid "Emergency telephone"
 msgstr "Teléfono de emergencias"
-
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:56
-msgid "Endpoint"
-msgstr "Punto de conexión"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:21
 msgid "Enter a URL or embed code. It will be analyzed and you can choose how to import the data."
@@ -2339,8 +2379,8 @@ msgstr "Error al crear la página."
 msgid "Error importing page from the remote server."
 msgstr "Error al importar la página desde el servidor remoto."
 
-#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:257
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:305
+#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:280
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:351
 msgid "Error uploading the file."
 msgstr "Error cargando el archivo."
 
@@ -2384,7 +2424,7 @@ msgstr "Excluir categoría"
 msgid "Existing pages"
 msgstr "Páginas existentes"
 
-#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:243
+#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:266
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:210
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:170
 #: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:123
@@ -2422,7 +2462,7 @@ msgstr "Tamaño del archivo"
 msgid "File to import"
 msgstr "Archivo que se va a importar"
 
-#: zotonic_mod_admin/src/mod_admin.erl:935
+#: zotonic_mod_admin/src/mod_admin.erl:960
 msgid "File uploaded to the drop folder, will be handled shortly."
 msgstr "El archivo se ha subido a la carpeta de recepción y se procesará en breve."
 
@@ -2436,7 +2476,7 @@ msgstr "Nombre del archivo"
 msgid "Files are handled in the background by mailinglist recipient import and other modules watching the drop folder."
 msgstr "Los archivos se gestionan en segundo plano mediante la importación de destinatarios de listas de correo y otros módulos que supervisan la carpeta de entrega."
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:34
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:35
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:24
 #: zotonic_mod_import_feed/priv/templates/admin_import_feed_log.tpl:18
 #: zotonic_mod_logging/priv/templates/admin_log.tpl:46
@@ -2449,12 +2489,12 @@ msgstr "Los archivos se gestionan en segundo plano mediante la importación de d
 msgid "Filter"
 msgstr "Filtrar"
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:71
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:72
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:61
 msgid "Filter on category"
 msgstr "Filtrar en categoría"
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:54
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:55
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:44
 msgid "Filter on content group"
 msgstr "Filtrar por grupo de contenido"
@@ -2544,7 +2584,7 @@ msgstr "Con archivo multimedia adjunto"
 msgid "Header"
 msgstr "Cabecera"
 
-#: zotonic_mod_admin/src/mod_admin.erl:641
+#: zotonic_mod_admin/src/mod_admin.erl:666
 msgid "Header | a big header"
 msgstr "Encabezado | un encabezado grande"
 
@@ -2602,6 +2642,10 @@ msgstr "Si ninguno de los idiomas tiene una ruta de página, la ruta completa se
 msgid "If not checked then a visitor is always redirected to the canonical URL of this page."
 msgstr "Si no se marca, el visitante siempre será redirigido a la URL canónica de esta página."
 
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:27
+msgid "Image identification and previews"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:21
 msgid "ImageMagick (local)"
 msgstr "ImageMagick (local)"
@@ -2615,7 +2659,7 @@ msgstr "ImageMagick (servicio de procesamiento multimedia)"
 msgid "Import only direct connections (shallow copy)."
 msgstr "Importar solo las conexiones directas (copia superficial)."
 
-#: zotonic_mod_admin/src/mod_admin.erl:534
+#: zotonic_mod_admin/src/mod_admin.erl:559
 msgid "Import tools"
 msgstr "Herramientas de importación"
 
@@ -2630,7 +2674,7 @@ msgstr "Importación de recursos eliminados"
 
 #: zotonic_mod_admin/priv/templates/admin_imports.tpl:2
 #: zotonic_mod_admin/priv/templates/admin_imports.tpl:5
-#: zotonic_mod_admin/src/mod_admin.erl:538
+#: zotonic_mod_admin/src/mod_admin.erl:563
 msgid "Imports"
 msgstr "Importaciones"
 
@@ -2642,7 +2686,7 @@ msgstr "Indexado por los motores de búsqueda"
 msgid "Individual modules can be reinstalled from the Modules list."
 msgstr "Los módulos individuales se pueden volver a instalar desde la lista de módulos."
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:152
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:153
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:23
 #: zotonic_mod_development/priv/templates/admin_development_observers.tpl:21
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:145
@@ -2665,15 +2709,23 @@ msgstr "Instalación"
 msgid "Installation details are available to system administrators."
 msgstr "Los administradores del sistema disponen de información detallada sobre la instalación."
 
-#: zotonic_mod_admin/src/mod_admin.erl:568
+#: zotonic_mod_admin/src/mod_admin.erl:593
 msgid "Integrations"
 msgstr "Integraciones"
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:84
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:85
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:74
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:41
 msgid "Items per page"
 msgstr "Elementos por página"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:12
+msgid "Keep editing"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:8
+msgid "Keep existing title, summary and body"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_edit_medium_language.tpl:14
 msgid "Language independent"
@@ -2725,10 +2777,6 @@ msgstr "Vista en directo"
 msgid "Local"
 msgstr "Local"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:43
-msgid "Local ImageMagick"
-msgstr "ImageMagick local"
-
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:226
 msgid "Local content"
 msgstr "Contenido local"
@@ -2744,6 +2792,10 @@ msgstr "La opción de recurso local está activada."
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:20
 msgid "Local sandbox"
 msgstr "Entorno aislado local"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:44
+msgid "Local tools"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_menu.tpl:82
 #: zotonic_site_status/priv/templates/_menu.tpl:5
@@ -2771,7 +2823,7 @@ msgstr "Principal"
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:5
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:2
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:5
-#: zotonic_mod_admin/src/mod_admin.erl:584
+#: zotonic_mod_admin/src/mod_admin.erl:609
 #: zotonic_mod_admin_category/priv/templates/admin_category_sorter.tpl:32
 msgid "Maintenance"
 msgstr "Mantenimiento"
@@ -2784,7 +2836,7 @@ msgstr "Crear"
 msgid "Make a duplicate of this page."
 msgstr "Haz un duplicado de esta página."
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:105
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:106
 msgid "Make a new media item"
 msgstr "Crear un nuevo ítem de medios"
 
@@ -2809,8 +2861,8 @@ msgstr "Texto de búsqueda coincidente"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:18
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:3
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:93
-#: zotonic_mod_admin/src/mod_admin.erl:525
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:94
+#: zotonic_mod_admin/src/mod_admin.erl:550
 #: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:100
 #: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:103
 #: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:113
@@ -2847,7 +2899,7 @@ msgstr "Se ha puesto en cola la deduplicación de archivos multimedia."
 msgid "Media details"
 msgstr "Detalles del archivo multimedia"
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:96
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:97
 msgid "Media encompasses all uploaded images, movies and documents. Media can be attached to pages."
 msgstr "Los medios multimedia abarcan todas las imágenes, películas y documentos cargados. Los medios se pueden unir a las páginas."
 
@@ -2855,7 +2907,7 @@ msgstr "Los medios multimedia abarcan todas las imágenes, películas y document
 msgid "Media file"
 msgstr "Archivo de medios"
 
-#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:195
+#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:204
 msgid "Media item created."
 msgstr "Artículo multimedia creado."
 
@@ -2880,13 +2932,29 @@ msgstr "Medios en esta página"
 msgid "Media processing"
 msgstr "Procesamiento multimedia"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:52
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:49
 msgid "Media runners"
 msgstr "Ejecutores multimedia"
 
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:151
 msgid "Media updated."
 msgstr "Medios actualizados."
+
+#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:262
+msgid "Metadata could not be removed safely from this image. The upload has been stopped."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:78
+msgid "Metadata stripping"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:72
+msgid "Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:86
+msgid "Metadata stripping unavailable"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:32
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:33
@@ -2926,7 +2994,7 @@ msgstr "Fecha de modificación, más reciente primero"
 msgid "Modification date, oldest first"
 msgstr "Fecha de modificación, la más antigua primero"
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:153
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:154
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:35
 msgid "Modified"
 msgstr "Modificado"
@@ -2949,6 +3017,7 @@ msgid "Modified on"
 msgstr "Modificado el"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:17
+#: zotonic_mod_admin/priv/templates/_rsc_edge_item_detailed.tpl:18
 msgid "Modified:"
 msgstr "Modificado:"
 
@@ -3049,7 +3118,7 @@ msgstr "No hay ítems"
 msgid "No media content."
 msgstr "Sin contenido multimedia."
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:211
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:212
 msgid "No media found."
 msgstr "No se encontraron medios."
 
@@ -3109,6 +3178,10 @@ msgstr "No indexado por los motores de búsqueda"
 msgid "Not protected"
 msgstr "Sin protección"
 
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:42
+msgid "Not reported"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:35
 msgid "Not running"
 msgstr "No está en ejecución"
@@ -3147,6 +3220,10 @@ msgstr "Abrir panel"
 #: zotonic_mod_admin/priv/templates/_admin_edit_media_metadata.tpl:15
 msgid "Orientation"
 msgstr "Orientación"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:75
+msgid "PDF metadata extraction"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/blocks/_admin_edit_block_li_header.tpl:4
 #: zotonic_mod_admin/priv/templates/blocks/_admin_edit_block_li_text.tpl:4
@@ -3192,7 +3269,7 @@ msgid "Page to connect to"
 msgstr "Página de destino de la conexión"
 
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:3
-#: zotonic_mod_admin/src/mod_admin.erl:520
+#: zotonic_mod_admin/src/mod_admin.erl:545
 msgid "Pages"
 msgstr "Páginas"
 
@@ -3204,6 +3281,10 @@ msgstr "Páginas para"
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:84
 msgid "Pages overview"
 msgstr "Resumen de páginas"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_parent_collections.tpl:5
+msgid "Part of collection:"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:6
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:10
@@ -3256,7 +3337,7 @@ msgid "Predicate"
 msgstr "Predicado"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_preview.tpl:28
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:150
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:151
 msgid "Preview"
 msgstr "Vista preliminar"
 
@@ -3342,7 +3423,7 @@ msgstr "Publicado el, más reciente primero"
 msgid "Published on, oldest first"
 msgstr "Publicado el, el más antiguo primero"
 
-#: zotonic_mod_admin/src/mod_admin.erl:530
+#: zotonic_mod_admin/src/mod_admin.erl:555
 msgid "Queries"
 msgstr "Consultas"
 
@@ -3420,14 +3501,18 @@ msgstr "Reinstalar el modelo de datos de Zotonic"
 msgid "Reinstall site datamodel"
 msgstr "Reinstalar el modelo de datos del sitio"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:10
+#: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:13
 #: zotonic_mod_translation/priv/templates/_translation_tree_init.tpl:15
 msgid "Reload page"
 msgstr "Recargar la página"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:10
-msgid "Reloading discards any unsaved changes in this form. Continue?"
-msgstr "Al actualizar la página se perderán los cambios que no se hayan guardado en este formulario. ¿Deseas continuar?"
+msgid "Reload updated page"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:13
+msgid "Reloading discards any unsaved changes on this page. Continue?"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:27
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:29
@@ -3448,6 +3533,7 @@ msgstr "En el panel de cada ejecutor encontrarás los detalles del aislamiento e
 
 #: zotonic_mod_admin/priv/templates/blocks/_admin_edit_block_li_page.tpl:16
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_connection.tpl:4
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:79
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:35
 #: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:277
 #: zotonic_mod_translation/priv/templates/_dialog_language_delete.tpl:7
@@ -3455,7 +3541,7 @@ msgstr "En el panel de cada ejecutor encontrarás los detalles del aislamiento e
 msgid "Remove"
 msgstr "Quitar"
 
-#: zotonic_mod_admin/src/mod_admin.erl:1181
+#: zotonic_mod_admin/src/mod_admin.erl:1206
 msgid "Removed the connection to"
 msgstr "Se ha eliminado la conexión a"
 
@@ -3514,8 +3600,8 @@ msgid "Run the site's schema installation again. The site will stop and restart.
 msgstr "Vuelve a ejecutar la instalación del esquema del sitio. El sitio se detendrá y se reiniciará."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:69
-msgid "Runner availability and ImageMagick versions are cached for up to one minute. Failed probes are retried after five seconds. Refresh this page to check again."
-msgstr "La disponibilidad de los runners y las versiones de ImageMagick se almacenan en caché durante un máximo de un minuto. Las comprobaciones fallidas se vuelven a intentar tras cinco segundos. Actualiza esta página para volver a comprobarlo."
+msgid "Runner availability and tool capabilities are cached for up to one minute. Failed probes are retried after five seconds. Refresh this page to check again."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance_state.tpl:2
@@ -3583,7 +3669,7 @@ msgstr "Guardar esta página."
 msgid "Save to see your changes"
 msgstr "Guarda para ver los cambios"
 
-#: zotonic_mod_admin/src/mod_admin.erl:999
+#: zotonic_mod_admin/src/mod_admin.erl:1024
 msgid "Scheduled a background task to check all refers connections."
 msgstr "Se ha programado una tarea en segundo plano para comprobar todas las conexiones refers."
 
@@ -3666,16 +3752,16 @@ msgstr "Selecciona un predicado para encontrar páginas que puedan hacer referen
 msgid "Select a predicate to find pages this page can connect to."
 msgstr "Selecciona un predicado para buscar las páginas a las que puede enlazar esta página."
 
-#: zotonic_mod_admin/src/mod_admin.erl:989
+#: zotonic_mod_admin/src/mod_admin.erl:1014
 msgid "Select both a visible page and a valid predicate for each connection."
 msgstr "Selecciona tanto una página visible como un predicado válido para cada conexión."
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:80
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:134
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:135
 msgid "Selected"
 msgstr "Seleccionado"
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:66
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:67
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:56
 msgid "Selected Categories"
 msgstr "Categorías seleccionadas"
@@ -3778,7 +3864,7 @@ msgstr "Algunos discos están casi llenos."
 msgid "Some images, PDFs, audio and video are presented in a single language. Here you can select this language."
 msgstr "Algunas imágenes, PDF, archivos de audio y vídeos se presentan en un único idioma. Aquí puedes seleccionar ese idioma."
 
-#: zotonic_mod_admin/src/mod_admin.erl:987
+#: zotonic_mod_admin/src/mod_admin.erl:1012
 msgid "Some pages or connections could not be updated. Check your permissions. Other changes may have been saved."
 msgstr "No se han podido actualizar algunas páginas o enlaces. Comprueba tus permisos. Es posible que se hayan guardado otros cambios."
 
@@ -3790,31 +3876,31 @@ msgstr "Algunas tareas se están reintentando.<br>Errores totales: {total}<br>M�
 msgid "Something went wrong. Sorry."
 msgstr "Algo salió mal, lo siento."
 
-#: zotonic_mod_admin/src/mod_admin.erl:908
+#: zotonic_mod_admin/src/mod_admin.erl:933
 msgid "Sorry, could not handle this filename."
 msgstr "Lo sentimos, no se pudo manejar este nombre de archivo."
 
-#: zotonic_mod_admin/src/mod_admin.erl:947
+#: zotonic_mod_admin/src/mod_admin.erl:972
 msgid "Sorry, could not move the file to the drop folder."
 msgstr "Lo sentimos, no se pudo mover el archivo a la carpeta de recepción."
 
-#: zotonic_mod_admin/src/mod_admin.erl:1001
-#: zotonic_mod_admin/src/mod_admin.erl:1012
+#: zotonic_mod_admin/src/mod_admin.erl:1026
+#: zotonic_mod_admin/src/mod_admin.erl:1037
 #: zotonic_mod_menu/src/mod_menu.erl:133
 msgid "Sorry, only an admin is allowed to do this"
 msgstr "Lo sentimos, sólo un administrador puede hacer esto."
 
-#: zotonic_mod_admin/src/mod_admin.erl:883
-#: zotonic_mod_admin/src/mod_admin.erl:894
+#: zotonic_mod_admin/src/mod_admin.erl:908
+#: zotonic_mod_admin/src/mod_admin.erl:919
 msgid "Sorry, that page is unknown."
 msgstr "Lo sentimos, esa página es desconocida."
 
-#: zotonic_mod_admin/src/mod_admin.erl:885
-#: zotonic_mod_admin/src/mod_admin.erl:896
+#: zotonic_mod_admin/src/mod_admin.erl:910
+#: zotonic_mod_admin/src/mod_admin.erl:921
 msgid "Sorry, you are not allowed to edit notes."
 msgstr "Lo sentimos, no tienes permiso para editar notas."
 
-#: zotonic_mod_admin/src/mod_admin.erl:951
+#: zotonic_mod_admin/src/mod_admin.erl:976
 msgid "Sorry, you are not allowed to upload drop folder files."
 msgstr "Lo sentimos, no tienes permiso para subir archivos a la carpeta de recepción."
 
@@ -3822,11 +3908,11 @@ msgstr "Lo sentimos, no tienes permiso para subir archivos a la carpeta de recep
 msgid "Sorry, you don't have permission to add the connection."
 msgstr "Lo sentimos, no tienes permiso para añadir la conexión."
 
-#: zotonic_mod_admin/src/mod_admin.erl:1163
+#: zotonic_mod_admin/src/mod_admin.erl:1188
 msgid "Sorry, you have no permission to add the connection."
 msgstr "Lo sentimos, no tienes permiso para añadir la conexión."
 
-#: zotonic_mod_admin/src/mod_admin.erl:1165
+#: zotonic_mod_admin/src/mod_admin.erl:1190
 msgid "Sorry, you have no permission to delete the connection."
 msgstr "Lo sentimos, no tienes permiso para eliminar la conexión."
 
@@ -3835,7 +3921,7 @@ msgstr "Lo sentimos, no tienes permiso para eliminar la conexión."
 msgid "Sort by"
 msgstr "Ordenar por"
 
-#: zotonic_mod_admin/src/mod_admin.erl:640
+#: zotonic_mod_admin/src/mod_admin.erl:665
 msgid "Standard page block types"
 msgstr "Tipos de bloques de páginas estándar"
 
@@ -3859,8 +3945,9 @@ msgid "State or province"
 msgstr "Estado o provincia"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:11
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:6
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:3
-#: zotonic_mod_admin/src/mod_admin.erl:578
+#: zotonic_mod_admin/src/mod_admin.erl:603
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:37
 #: zotonic_mod_base/priv/templates/_session_info.tpl:12
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:221
@@ -3906,7 +3993,7 @@ msgstr "Dirección, línea 1"
 msgid "Street Line 2"
 msgstr "Dirección, línea 2"
 
-#: zotonic_mod_admin/src/mod_admin.erl:546
+#: zotonic_mod_admin/src/mod_admin.erl:571
 msgid "Structure"
 msgstr "Estructura"
 
@@ -3931,6 +4018,7 @@ msgstr "Página importada con éxito desde el servidor remoto."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:19
 #: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:23
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:106
 msgid "Summary"
 msgstr "Resumen"
 
@@ -3959,7 +4047,7 @@ msgstr "Prefijo del apellido"
 msgid "Suspended"
 msgstr "Suspendido"
 
-#: zotonic_mod_admin/src/mod_admin.erl:572
+#: zotonic_mod_admin/src/mod_admin.erl:597
 msgid "System"
 msgstr "Sistema"
 
@@ -3970,7 +4058,7 @@ msgstr "Administración de sistema"
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:6
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:2
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:5
-#: zotonic_mod_admin/src/mod_admin.erl:590
+#: zotonic_mod_admin/src/mod_admin.erl:615
 msgid "System information"
 msgstr "Información del sistema"
 
@@ -4011,7 +4099,7 @@ msgstr "Probar consulta"
 msgid "Text"
 msgstr "Texto"
 
-#: zotonic_mod_admin/src/mod_admin.erl:642
+#: zotonic_mod_admin/src/mod_admin.erl:667
 msgid "Text | a (rich) text block"
 msgstr "Texto | un bloque de texto (enriquecido)"
 
@@ -4030,6 +4118,14 @@ msgstr "La dirección de facturación solo es visible para las personas que pued
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:98
 msgid "The category tree is rebuilding. This can take a long time."
 msgstr "Se está reconstruyendo el árbol de categorías. Esto puede llevar mucho tiempo."
+
+#: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:6
+msgid "The edit page reloads when resource properties change. If you have unsaved edits, you will be asked before reloading."
+msgstr ""
+
+#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:264
+msgid "The media privacy configuration is invalid. Please contact the site administrator."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:7
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:38
@@ -4067,6 +4163,10 @@ msgstr "No se ha podido analizar la consulta. Comprueba la sintaxis."
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:16
 msgid "The query text is empty."
 msgstr "El texto de la consulta está vacío."
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:11
+msgid "The resource properties have changed. Reload the page to display the updated values."
+msgstr ""
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:80
 msgid "The search index is rebuilding. Depending on the database size, this can take a long time."
@@ -4129,7 +4229,7 @@ msgstr "Esto no se puede deshacer. Tu página se perderá para siempre."
 msgid "This connection already exists."
 msgstr "Esta conexión ya existe."
 
-#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:247
+#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:270
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:214
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:174
 #: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:127
@@ -4148,19 +4248,23 @@ msgstr "Este archivo no ha sido escaneado en busca de virus porque es demasiado 
 msgid "This file has not been scanned for viruses."
 msgstr "Este archivo no ha sido escaneado en busca de virus."
 
-#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:245
+#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:268
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:212
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:172
 #: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:125
 msgid "This file is infected with a virus."
 msgstr "Este archivo está infectado con un virus."
 
-#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:249
+#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:272
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:216
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:176
 #: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:129
 msgid "This file is too large."
 msgstr "Este archivo es demasiado grande."
+
+#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:260
+msgid "This image cannot be uploaded because metadata stripping is required, but no capable media processor is available."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_flags.tpl:5
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:8
@@ -4215,6 +4319,10 @@ msgstr "Esta ruta de página está siendo utilizada por otra página."
 msgid "This resource was created by the module"
 msgstr "Este recurso fue creado por el módulo"
 
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:53
+msgid "This runner does not report FFmpeg capabilities."
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:69
 msgid "This runs the site's schema installation again and stops and restarts the site. Your existing data will be preserved. Continue?"
 msgstr "Esto volverá a ejecutar la instalación del esquema del sitio y detendrá y reiniciará el sitio. Se conservarán tus datos actuales. ¿Deseas continuar?"
@@ -4239,7 +4347,7 @@ msgstr "Tiempo de espera al intentar obtener datos del sitio web."
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:36
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:20
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:93
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:151
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:152
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:21
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_predicate_new.tpl:9
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_predicate_new.tpl:11
@@ -4247,6 +4355,8 @@ msgstr "Tiempo de espera al intentar obtener datos del sitio web."
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:25
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:39
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailinglist_overview.tpl:6
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:27
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:105
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:44
 msgid "Title"
 msgstr "Título"
@@ -4264,6 +4374,10 @@ msgstr "Mostrar u ocultar la navegación"
 #: zotonic_mod_admin/priv/templates/_rsc_edge_list.tpl:26
 msgid "Too many connections, only the first and last are shown."
 msgstr "Demasiadas conexiones, solo se muestran la primera y la última."
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:5
+msgid "Tool / version"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:13
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:21
@@ -4284,9 +4398,9 @@ msgid "Type to filter the list below."
 msgstr "Escribe para filtrar la lista de abajo."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:37
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:47
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:62
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:63
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:22
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:46
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:70
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:22
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:31
 msgid "Unavailable"
@@ -4319,16 +4433,21 @@ msgstr "Ilimitado"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:53
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:22
+#: zotonic_mod_admin/priv/templates/_rsc_edge_item_detailed.tpl:17
 #: zotonic_mod_admin_keyword/priv/templates/admin_keyword.tpl:70
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:33
 msgid "Unpublished"
 msgstr "No publicado"
 
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:54
+msgid "Unreachable"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_connection.tpl:19
-#: zotonic_mod_admin/src/mod_admin.erl:1171
+#: zotonic_mod_admin/src/mod_admin.erl:1196
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:118
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:182
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:9
@@ -4360,7 +4479,7 @@ msgstr "Sin título"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:25
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:30
-#: zotonic_mod_admin/src/mod_admin.erl:623
+#: zotonic_mod_admin/src/mod_admin.erl:648
 msgid "Untitled query"
 msgstr "Consulta sin título"
 
@@ -4373,10 +4492,18 @@ msgstr "Próximos"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:82
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:112
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:136
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:137
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer.tpl:16
 msgid "Update"
 msgstr "Actualizar"
+
+#: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:5
+msgid "Update dates, location, focus point, credit, source and license where metadata is available. The privacy settings determine which metadata can be used. Missing metadata leaves existing properties unchanged."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:3
+msgid "Update resource properties from the new file’s metadata"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:17
 msgid "Update selected pages"
@@ -4410,9 +4537,9 @@ msgstr "Sube archivos para su procesamiento en segundo plano o utiliza la herram
 msgid "Upload to drop folder"
 msgstr "Subir a la carpeta de entrega"
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:154
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:245
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:280
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:155
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:291
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:326
 msgid "Uploaded"
 msgstr "Subido"
 
@@ -4498,7 +4625,7 @@ msgstr "Visible desde"
 msgid "Visible till"
 msgstr "Visible hasta"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:73
+#: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:81
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_preview.tpl:38
 msgid "Visit full edit page"
 msgstr "Visitar página de edición completa"
@@ -4569,7 +4696,7 @@ msgstr "No tienes permiso para eliminar esta página."
 msgid "You are not allowed to edit this page."
 msgstr "No tienes permiso para editar esta página."
 
-#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:239
+#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:256
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:166
 msgid "You don't have permission to change this media item."
 msgstr "No tienes permiso para modificar este elemento multimedia."
@@ -4584,7 +4711,7 @@ msgstr "No tienes permiso para crear esta página."
 msgid "You don't have permission to edit this page."
 msgstr "No tienes permiso para editar esta página."
 
-#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:241
+#: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:258
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:208
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:168
 #: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:121
@@ -4614,7 +4741,7 @@ msgstr "Modelo de datos de Zotonic"
 msgid "Zotonic init files"
 msgstr "Archivos de inicialización de Zotonic"
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:37
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:38
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:27
 msgid "active filters"
 msgstr "filtros activos"
@@ -4634,8 +4761,8 @@ msgstr "por"
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:130
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:131
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:132
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:184
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:187
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:185
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:188
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:35
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:81
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:32
@@ -4655,7 +4782,7 @@ msgstr "por"
 msgid "d M Y, H:i"
 msgstr "d M Y, H:i"
 
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:191
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:192
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:43
 #: zotonic_mod_comment/priv/templates/admin_comments.tpl:39
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:99
@@ -4668,7 +4795,7 @@ msgstr "ejemplo podría cambiar"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:58
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:137
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:202
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:203
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:40
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:69
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:77
@@ -4749,6 +4876,7 @@ msgstr "deshacer"
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:59
 #: zotonic_mod_admin/priv/templates/_choose_media.tpl:9
 #: zotonic_mod_admin/priv/templates/_rsc_edge_item.tpl:9
+#: zotonic_mod_admin/priv/templates/_rsc_edge_item_detailed.tpl:11
 #: zotonic_mod_admin/priv/templates/_rsc_edge_media.tpl:11
 #: zotonic_mod_admin/priv/templates/_rsc_item.tpl:10
 msgid "untitled"
@@ -4774,8 +4902,12 @@ msgstr "ver"
 msgid "visit site"
 msgstr "visitar sitio"
 
+#: zotonic_mod_admin/priv/templates/_rsc_edge_collection_count.tpl:5
+msgid "{count} items"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:25
-#: zotonic_mod_admin/priv/templates/admin_media.tpl:220
+#: zotonic_mod_admin/priv/templates/admin_media.tpl:221
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:141
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:57
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:98
@@ -4908,14 +5040,14 @@ msgstr "Archivo de certificado"
 msgid "Certificates provided by SSL modules"
 msgstr "Certificados proporcionados por los módulos SSL"
 
-#: zotonic_mod_admin_config/src/mod_admin_config.erl:112
+#: zotonic_mod_admin_config/src/mod_admin_config.erl:126
 msgid "Config"
 msgstr "Configuración"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:3
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:21
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:32
-#: zotonic_mod_admin_config/src/mod_admin_config.erl:96
+#: zotonic_mod_admin_config/src/mod_admin_config.erl:104
 #: zotonic_mod_traffic_guard/priv/templates/admin_traffic_guard.tpl:14
 #: zotonic_mod_translation/priv/templates/admin_translation.tpl:79
 msgid "Configuration"
@@ -4930,7 +5062,7 @@ msgstr "Copia la ruta del archivo del certificado en el portapapeles."
 msgid "Copy the certificate file to <code>{path}</code>."
 msgstr "Copia el archivo del certificado en <code>{path}</code>."
 
-#: zotonic_mod_admin_config/src/mod_admin_config.erl:183
+#: zotonic_mod_admin_config/src/mod_admin_config.erl:197
 msgid "Could not generate a new self-signed certificate."
 msgstr "No se ha podido generar un nuevo certificado autofirmado."
 
@@ -4957,6 +5089,7 @@ msgstr "Por defecto es el nombre de host del sitio."
 #: zotonic_mod_import_csv/priv/templates/admin_import.tpl:28
 #: zotonic_mod_import_csv/priv/templates/admin_import.tpl:44
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailinglist_overview.tpl:7
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:31
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app.tpl:21
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app.tpl:22
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app_new.tpl:19
@@ -4997,7 +5130,7 @@ msgstr "Intercepción de correo electrónico &ndash; excepciones"
 msgid "Email FROM"
 msgstr "Email de"
 
-#: zotonic_mod_admin_config/src/mod_admin_config.erl:100
+#: zotonic_mod_admin_config/src/mod_admin_config.erl:108
 msgid "Email configuration"
 msgstr "Configuración de correo electrónico"
 
@@ -5022,7 +5155,7 @@ msgstr "Completa el asistente y reinicia el navegador. Es posible que se requier
 msgid "Firefox"
 msgstr "Firefox"
 
-#: zotonic_mod_admin_config/src/mod_admin_config.erl:171
+#: zotonic_mod_admin_config/src/mod_admin_config.erl:185
 msgid "Generated a new self-signed certificate."
 msgstr "Se ha generado un nuevo certificado autofirmado."
 
@@ -5102,7 +5235,7 @@ msgstr "Solo los administradores pueden cambiar la configuración."
 msgid "Only administrators can delete configurations."
 msgstr "Solo los administradores pueden eliminar las configuraciones."
 
-#: zotonic_mod_admin_config/src/mod_admin_config.erl:188
+#: zotonic_mod_admin_config/src/mod_admin_config.erl:202
 msgid "Only administrators can regenerate the self-signed certificate."
 msgstr "Solo los administradores pueden volver a generar el certificado autofirmado."
 
@@ -5145,6 +5278,16 @@ msgstr "Por defecto, las imágenes de menos de 1 MB están incrustadas en los me
 #: zotonic_mod_admin_config/priv/templates/_action_dialog_config_new.tpl:1
 msgid "Please fill in the module, key and value for the new configuration key."
 msgstr "Introduce el módulo, la clave y el valor de la nueva clave de configuración."
+
+#: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:2
+#: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:4
+#: zotonic_mod_admin_config/src/mod_admin_config.erl:114
+msgid "Privacy"
+msgstr ""
+
+#: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:7
+msgid "Privacy settings are managed by the modules that collect or publish information."
+msgstr ""
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_panel.tpl:29
 msgid "Regenerate certificate"
@@ -5198,7 +5341,7 @@ msgid "SMTP Hostname"
 msgstr "Nombre de host SMTP"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_ssl.tpl:3
-#: zotonic_mod_admin_config/src/mod_admin_config.erl:106
+#: zotonic_mod_admin_config/src/mod_admin_config.erl:120
 msgid "SSL Certificates"
 msgstr "Certificados SSL"
 
@@ -5231,7 +5374,7 @@ msgstr "Envía un correo de prueba o comprueba el estado de una dirección de co
 msgid "Sent an email to"
 msgstr "Envió un correo electrónico a"
 
-#: zotonic_mod_admin_config/src/mod_admin_config.erl:155
+#: zotonic_mod_admin_config/src/mod_admin_config.erl:169
 msgid "Sent email to"
 msgstr "Enviado correo electrónico a"
 
@@ -5350,7 +5493,7 @@ msgid "Value"
 msgstr "Valor"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:195
-#: zotonic_mod_admin_config/src/mod_admin_config.erl:159
+#: zotonic_mod_admin_config/src/mod_admin_config.erl:173
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:37
 msgid "View email status"
 msgstr "Ver estado de correo electrónico"
@@ -5358,6 +5501,10 @@ msgstr "Ver estado de correo electrónico"
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_self_signed_trust.tpl:42
 msgid "Windows"
 msgstr "Windows"
+
+#: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:9
+msgid "You do not have permission to change privacy settings."
+msgstr ""
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:170
 msgid "You must be an administrator to view or change the email configuration."
@@ -6039,6 +6186,7 @@ msgid "Keyword usage histogram"
 msgstr "Histograma de uso de palabras clave"
 
 #: zotonic_mod_admin_keyword/src/mod_admin_keyword.erl:60
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:43
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:20
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:21
 msgid "Keywords"
@@ -6920,6 +7068,11 @@ msgstr "Valores permitidos:"
 msgid "An equivalent analytics measurement already exists."
 msgstr "Ya existe una métrica analítica equivalente."
 
+#: zotonic_mod_analytics/priv/templates/_admin_config_privacy_panel.tpl:2
+msgid "Analytics"
+msgstr ""
+
+#: zotonic_mod_analytics/priv/templates/_admin_config_privacy_panel.tpl:4
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:2
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:7
 #: zotonic_mod_analytics/src/mod_analytics.erl:282
@@ -7407,6 +7560,10 @@ msgstr "Capacidad de almacenamiento reservada"
 msgid "Retention period"
 msgstr "Plazo de conservación"
 
+#: zotonic_mod_analytics/priv/templates/_admin_config_privacy_panel.tpl:3
+msgid "Review which measurements collect information and their retention limits."
+msgstr ""
+
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_event_options.tpl:5
 msgid "SMTP (Email) — sent, retries, failures and bounces"
 msgstr "SMTP (correo electrónico): mensajes enviados, reintentos, errores y mensajes devueltos"
@@ -7581,6 +7738,7 @@ msgstr "Compositor"
 
 #: zotonic_mod_audio/priv/templates/_admin_edit_content.audio.tpl:46
 #: zotonic_mod_audio/priv/templates/_admin_edit_content.audio.tpl:47
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:39
 msgid "Copyright"
 msgstr "Derechos de autor"
 
@@ -9137,11 +9295,6 @@ msgstr "Finalizado"
 msgid "Completion"
 msgstr "Finalización"
 
-#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:229
-#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:240
-msgid "Connected"
-msgstr "Conectado"
-
 #: zotonic_mod_base/priv/templates/_bridge_warning.tpl:3
 msgid "Connecting..."
 msgstr "Conectando ..."
@@ -9659,6 +9812,7 @@ msgstr "Configuraciones de comentarios"
 #: zotonic_mod_comment/priv/templates/_comments.tpl:2
 #: zotonic_mod_comment/priv/templates/admin_comments_settings.tpl:11
 #: zotonic_mod_comment/src/mod_comment.erl:241
+#: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:20
 msgid "Comments"
 msgstr "Comentarios"
 
@@ -9803,6 +9957,7 @@ msgid "Move all pages in these content groups to:"
 msgstr "Mover todas las páginas en estos grupos de contenidos a:"
 
 #: zotonic_mod_content_groups/priv/templates/_admin_edit_sidebar_content_group.tpl:15
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:20
 msgid "None"
 msgstr "Ninguno"
 
@@ -9843,6 +9998,10 @@ msgstr "Cambiar la configuración de las cookies"
 msgid "Click to change cookie settings"
 msgstr "Haz clic para cambiar la configuración de las cookies"
 
+#: zotonic_mod_cookie_consent/priv/templates/_admin_config_privacy_panel.tpl:2
+msgid "Cookie consent"
+msgstr ""
+
 #: zotonic_mod_cookie_consent/priv/templates/_admin_edit_content.name.cookie_consent.tpl:6
 msgid "Cookie consent settings"
 msgstr "Configuración de consentimiento de cookies"
@@ -9858,6 +10017,10 @@ msgstr "Rechazar todo"
 #: zotonic_mod_cookie_consent/priv/templates/_admin_edit_content.name.cookie_consent.tpl:16
 msgid "Detailed explanation of cookie types. Leave a field empty if you don't want to show this type of cookie"
 msgstr "Explicación detallada de los tipos de cookies. Deja un campo vacío si no quieres mostrar este tipo de cookie"
+
+#: zotonic_mod_cookie_consent/priv/templates/_admin_config_privacy_panel.tpl:3
+msgid "Edit cookie consent information"
+msgstr ""
 
 #: zotonic_mod_cookie_consent/priv/templates/_admin_edit_content.name.cookie_consent.tpl:19
 msgid "Functional"
@@ -9913,6 +10076,7 @@ msgstr "Describe la referencia de la fuente, la colección o el archivo. Mantén
 
 #: zotonic_mod_copyright/priv/templates/_admin_edit_sidebar_copyright.tpl:35
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_copyright.tpl:4
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:51
 msgid "License"
 msgstr "Licencia"
 
@@ -10481,6 +10645,8 @@ msgstr "Las ejecuciones locales utilizan la cuenta del sistema operativo y el en
 
 #: zotonic_mod_development/priv/templates/_development_dispatch_trace.tpl:83
 #: zotonic_mod_development/priv/templates/_development_dispatch_trace.tpl:89
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:67
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:77
 msgid "Location"
 msgstr "Ubicación"
 
@@ -12185,137 +12351,248 @@ msgstr "No está permitido usar esto."
 msgid "Zotonic can store uploaded and resized files in the cloud. Here you can configure the location and access keys for the cloud service."
 msgstr "Zotonic puede almacenar archivos subidos y redimensionados en la nube. Aquí puedes configurar la ubicación y las claves de acceso al servicio en la nube."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
+msgctxt "media management"
+msgid "A folder path is invalid or too deep. Use at most 32 levels."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
 msgctxt "media management"
 msgid "Cancel remaining uploads"
 msgstr "Cancelar las subidas pendientes"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgctxt "media management"
 msgid "Cancelled"
 msgstr "Cancelado"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_picker.tpl:3
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_picker.tpl:4
+msgctxt "media management"
+msgid "Choose folder"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:43
 msgctxt "media management"
 msgid "Choose one file at a time for this upload. No files were uploaded."
 msgstr "Selecciona un archivo cada vez para esta subida. No se ha subido ningún archivo."
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
+msgctxt "media management"
+msgid "Collection ready"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
+msgctxt "media management"
+msgid "Could not create or connect this collection. Retry to continue."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
+msgctxt "media management"
+msgid "Could not read this file or folder"
+msgstr ""
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
 msgid "Drop files here or choose files."
 msgstr "Arrastra los archivos aquí o selecciona los archivos."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
 msgctxt "media management"
 msgid "Drop files inside the text where you want to insert them."
 msgstr "Arrastra los archivos hasta el lugar del texto donde quieras insertarlos."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:8
+msgctxt "media management"
+msgid "Each folder, including empty folders, becomes a collection. Otherwise the files are imported without creating collections. Existing collections are not merged."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:11
+msgctxt "media management"
+msgid "Files and folders"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:44
 msgctxt "media management"
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
 msgstr "No se pueden subir carpetas. Selecciona, en su lugar, los archivos que hay dentro de la carpeta."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
+msgctxt "media management"
+msgid "Housekeeping file or folder"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:7
+msgctxt "media management"
+msgid "Import as nested collections"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
+msgctxt "media management"
+msgid "Import finished. Saved files and collections have been kept."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:4
+msgctxt "media management"
+msgid "Import folders"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
 msgid "Processing…"
 msgstr "Procesando…"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
+msgctxt "media management"
+msgid "Reading folders… You can cancel before anything is uploaded."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:51
 msgctxt "media management"
 msgid "Ready to upload. Choose Upload file to save your selected file."
 msgstr "Listo para subir. Selecciona «Subir archivo» para guardar el archivo elegido."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:40
 msgctxt "media management"
 msgid "Refresh media list"
 msgstr "Actualizar la lista de archivos multimedia"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
 msgctxt "media management"
 msgid "Remaining uploads were cancelled. Files already saved have been kept."
 msgstr "Se han cancelado las subidas restantes. Los archivos ya guardados se han conservado."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:60
+msgctxt "media management"
+msgid "Replace file"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:55
+msgctxt "media management"
+msgid "Replace media file"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:56
+msgctxt "media management"
+msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:39
 msgctxt "media management"
 msgid "Retry failed files"
 msgstr "Volver a intentar los archivos que han fallado"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
+msgctxt "media management"
+msgid "Retry failed imports"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:6
+msgctxt "media management"
+msgid "Review the files before uploading. Unreadable, unsupported and housekeeping files are skipped."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgctxt "media management"
 msgid "Save this page before dropping media into the editor."
 msgstr "Guarda esta página antes de añadir archivos multimedia al editor."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
 msgctxt "media management"
 msgid "Saved"
 msgstr "Guardado"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:23
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
+msgctxt "media management"
+msgid "Saved in Media, but could not add to the collection. Retry to connect it."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:38
 msgctxt "media management"
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
 msgstr "Se ha guardado en «Multimedia», pero no se ha podido adjuntar. Utiliza la opción «Añadir elemento multimedia» para adjuntarlo."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
 msgctxt "media management"
 msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
 msgstr "Se ha guardado en «Multimedia», pero la posición de inserción ya no está disponible. Utiliza «Insertar multimedia» para añadirlo."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:12
+msgctxt "media management"
+msgid "Skipped"
+msgstr "Omitido"
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:48
 msgctxt "media management"
 msgid "Some files could not be processed. See the error messages."
 msgstr "No se han podido procesar algunos archivos. Consulta los mensajes de error."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
 msgctxt "media management"
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
 msgstr "Este archivo supera el tamaño máximo de subida permitido para tu cuenta. Elige un archivo más pequeño."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
 msgctxt "media management"
 msgid "This file type or size is not allowed for your account."
 msgstr "Este tipo o tamaño de archivo no está permitido en tu cuenta."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
+msgctxt "media management"
+msgid "This folder import is too large. Choose fewer than 10,000 entries at a time."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:10
+msgctxt "media management"
+msgid "To include empty folders, drag the folder here. The folder picker only includes folders containing files."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
+msgctxt "media management"
+msgid "Two dropped entries have the same relative path. Import them separately."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:14
+msgctxt "media management"
+msgid "Upload"
+msgstr "Subir"
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:23
 msgctxt "media management"
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
 msgstr "Subida completada. Se ha insertado el contenido multimedia en tu texto. Guarda la página para conservar los cambios."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:49
 msgctxt "media management"
 msgid "Upload complete. Your files have been saved."
 msgstr "La subida ha finalizado. Se han guardado tus archivos."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:22
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:37
 msgctxt "media management"
 msgid "Upload failed"
 msgstr "Error al subir el archivo"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:47
 msgctxt "media management"
 msgid "Upload failed. Please try again."
 msgstr "La subida no se ha realizado correctamente. Inténtalo de nuevo."
 
-#: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
-msgctxt "media management"
-msgid "Upload starts immediately. Each file becomes a new, published media item."
-msgstr "La subida comienza de inmediato. Cada archivo se convierte en un nuevo elemento multimedia publicado."
-
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:41
 msgctxt "media management"
 msgid "Uploading"
 msgstr "Subiendo"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:50
 msgctxt "media management"
 msgid "Uploading and processing your files… Please keep this page open."
 msgstr "Carga y procesamiento de tus archivos… Por favor, mantén esta página abierta."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:22
 msgctxt "media management"
 msgid "Uploading media to insert into your text… You can continue editing."
 msgstr "Subir archivos multimedia para insertarlos en tu texto… Puedes seguir editando."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
 msgctxt "media management"
 msgid "Waiting"
 msgstr "Esperando"
@@ -12325,45 +12602,60 @@ msgctxt "media management"
 msgid "You can find and edit your uploads in Media."
 msgstr "Puedes encontrar y editar tus archivos subidos en «Multimedia»."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgctxt "media management"
 msgid "bytes"
 msgstr "bytes"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
+msgctxt "media management"
+msgid "{done} of {total} import entries completed"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:46
 msgctxt "media management"
 msgid "{filename} has a file type that is not supported here. Choose a different file."
 msgstr "El tipo de archivo de {filename} no es compatible aquí. Elige otro archivo."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
+msgctxt "media management"
+msgid "{filename} is empty and will be skipped."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:45
 msgctxt "media management"
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
 msgstr "{filename} está vacío. Elige un archivo con contenido. No se pueden subir carpetas."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
 msgid "{filename} is too large. The maximum file size is {size}."
 msgstr "{filename} es demasiado grande. El tamaño máximo del archivo es {size}."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
+msgctxt "media management"
+msgid "{files} files in {folders} folders · {size} · {skipped} skipped"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
 msgctxt "media management"
 msgid "{saved} of {total} files saved."
 msgstr "{saved} de {total} archivos guardados."
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:248
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:284
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:294
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:330
 msgid "Could not upload"
 msgstr "No se pudo cargar"
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:190
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:228
 msgid "Please choose one file only."
 msgstr "Por favor, elige solo un archivo."
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:297
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:343
 msgid "The file upload is incomplete."
 msgstr "La subida del archivo no se ha completado."
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:277
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:323
 msgid "Uploaded, but could not connect"
 msgstr "Se ha subido, pero no se ha podido vincular"
 
@@ -15624,6 +15916,232 @@ msgstr "enviado"
 #: zotonic_mod_mailinglist/priv/templates/_mailing_subscriber_count.tpl:5
 msgid "{count} from the list query"
 msgstr "{count} de la consulta de la lista"
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:89
+msgid "0 decimal places — approximately 100 km"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:90
+msgid "1 decimal place — approximately 10 km"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:91
+msgid "2 decimal places — approximately 1 km"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:92
+msgid "3 decimal places — approximately 100 m"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:93
+msgid "4 decimal places — approximately 10 m"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:94
+msgid "5 decimal places — approximately 1 m"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:95
+msgid "6 decimal places — approximately 0.1 m"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:18
+msgid "All metadata"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:112
+msgid "Apply recommended privacy settings"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:107
+msgid "Body (full description)"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:63
+msgid "Camera"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:64
+msgid "Camera make and model, lens information, aperture, shutter speed, ISO and other exposure settings from EXIF. Camera make and model can also come from XMP. Camera and lens serial numbers are excluded."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:59
+msgid "Capture date"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:116
+msgid "Check media sandbox and runner capabilities"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:24
+msgid "Comment"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
+msgid "Coordinate decimal places when rounding"
+msgstr ""
+
+#: zotonic_mod_media_exif/src/mod_media_exif.erl:255
+msgid "Could not save media privacy settings. Check the selected values."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:35
+msgid "Creator"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
+msgid "Credit / source"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
+msgid "Dataset"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:98
+msgid "Distances indicate the approximate spacing between rounded latitude values. Longitude spacing is smaller away from the equator."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:36
+msgid "EXIF artist, XMP creator, IPTC by-line, PNG author, or PDF author."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:40
+msgid "EXIF copyright, XMP rights, IPTC copyright notice, or PNG copyright text."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:28
+msgid "EXIF document name, XMP or PNG title, IPTC object name or headline, or PDF title."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:32
+msgid "EXIF or XMP description, IPTC caption, PNG description, PDF subject, or image comments. Used for the summary and body when importing text is enabled."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:60
+msgid "EXIF original, digitized and image dates, or the PNG modification timestamp. The first valid date, preferring original capture time, then digitized time, then image modification time, fills the created resource's start date, end date and original publication date."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:56
+msgid "EXIF subject area, converted to a focus point for image cropping."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:81
+msgid "Exact coordinates"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
+#: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
+msgid "File metadata"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:55
+msgid "Focus point"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:68
+msgid "GPS latitude and longitude from EXIF or XMP. These set the GPS coordinates of the created media resource. The location retention settings below control whether they are removed, rounded or kept exactly."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:44
+msgid "IPTC keywords, XMP subjects, PNG Keywords text or PDF keywords."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:48
+msgid "IPTC or XMP credit and source information, including Creative Commons attribution. With the Copyright module enabled, these fill attribution, provenance and source URL on new media resources."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:8
+msgid "Image pixels, color profiles, colorspace, animation and rendering orientation are preserved. Identifying information in filenames, visible image content, or retained text is not anonymized."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:73
+msgid "Location retention"
+msgstr ""
+
+#: zotonic_mod_media_exif/src/mod_media_exif.erl:251
+msgid "Media privacy settings saved."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:7
+msgid "Metadata stripping covers JPEG, PNG and GIF. PDF and other formats are not stripped. Their extracted metadata is subject to the retention settings below."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:48
+msgid "PNG text"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:104
+msgid "Populate empty resource text from retained metadata"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:83
+msgid "Removing or rounding location retains only recognized fields and discards raw metadata containers, even when All metadata is selected. With Selected fields, Location must also be selected. Rounding reduces precision; it does not guarantee anonymity."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:16
+msgid "Retain extracted metadata in Zotonic"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:74
+msgid "Retained GPS coordinates are used for the created media resource's location."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:14
+msgid "Retention and location settings affect stored metadata only. Enable file stripping to remove embedded metadata from downloadable images."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:80
+msgid "Rounded coordinates"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:19
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:25
+msgid "Selected fields"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:12
+msgid "Strip metadata from uploaded images"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
+msgid "Stripped; rendering information preserved"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
+msgid "Stripping is not supported for this file type"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
+msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:9
+msgid "The stored media privacy configuration is invalid. Save valid settings to allow uploads again."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:109
+msgid "These defaults apply only to new resources. Supplied editorial text is preserved. Without a metadata title, the filename remains the title fallback."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:6
+msgid "These settings apply to future uploads and replacements. Existing files and previously imported resource text are not changed."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:4
+msgid "Uploaded media"
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:13
+msgid "When enabled, supported image uploads fail if stripping is unavailable or cannot be verified. Retained descriptive fields are stored in Zotonic, not written back into the downloadable image."
+msgstr ""
+
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:52
+msgid "XMP license links, rights statements and usage terms. With the Copyright module enabled, a recognized license fills the new media resource’s License property. Other license text remains in the retained metadata."
+msgstr ""
+
+#: zotonic_mod_media_exif/src/mod_media_exif.erl:253
+msgid "You do not have permission to change these settings."
+msgstr ""
 
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
