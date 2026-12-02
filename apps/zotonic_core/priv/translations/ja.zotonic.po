@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:18\n"
+"PO-Revision-Date: 2026-12-02 14:37\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
 "MIME-Version: 1.0\n"
@@ -4478,7 +4478,7 @@ msgstr "アップデート"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:5
 msgid "Update dates, location, focus point, credit, source and license where metadata is available. The privacy settings determine which metadata can be used. Missing metadata leaves existing properties unchanged."
-msgstr "メタデータが利用可能な場合は、更新日、場所、注目点、クレジット、出典、およびライセンスを更新してください。どのメタデータが使用できるかは、プライバシー設定によって決まります。メタデータが欠落している場合、既存のプロパティは変更されません。"
+msgstr "メタデータが利用できる場合は、日付、位置、フォーカスポイント、クレジット、出典、ライセンスを更新します。使用できるメタデータはプライバシー設定によって決まります。メタデータがない項目の既存のプロパティは変更されません。"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:3
 msgid "Update resource properties from the new file’s metadata"
@@ -16000,7 +16000,7 @@ msgstr "コメント"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "四捨五入する際は小数点以下の桁数を揃える"
+msgstr "座標を丸める際の小数点以下の桁数"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16032,7 +16032,7 @@ msgstr "EXIFの著作権情報、XMPの権利情報、IPTCの著作権表示、�
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:28
 msgid "EXIF document name, XMP or PNG title, IPTC object name or headline, or PDF title."
-msgstr "EXIFのファイル名、XMPまたはPNGのタイトル、IPTCのオブジェクト名または見出し、あるいはPDFのタイトル。"
+msgstr "EXIFの文書名、XMPまたはPNGのタイトル、IPTCのオブジェクト名または見出し、あるいはPDFのタイトル。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:32
 msgid "EXIF or XMP description, IPTC caption, PNG description, PDF subject, or image comments. Used for the summary and body when importing text is enabled."
@@ -16109,7 +16109,7 @@ msgstr "保存されたGPS座標は、作成されたメディアリソースの
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:14
 msgid "Retention and location settings affect stored metadata only. Enable file stripping to remove embedded metadata from downloadable images."
-msgstr "保存期間および保存場所の設定は、保存されたメタデータにのみ影響します。ファイルのメタデータ削除を有効にすると、ダウンロード可能な画像から埋め込まれたメタデータが削除されます。"
+msgstr "メタデータの保持設定と位置情報の設定は、保存されたメタデータにのみ適用されます。ダウンロード可能な画像に埋め込まれたメタデータを削除するには、ファイルからのメタデータ削除を有効にしてください。"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:80
 msgid "Rounded coordinates"
