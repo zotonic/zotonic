@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:17\n"
+"PO-Revision-Date: 2026-12-02 14:36\n"
 "Last-Translator: \n"
 "Language-Team: Ukrainian\n"
 "MIME-Version: 1.0\n"
@@ -2840,7 +2840,7 @@ msgstr "Локальна пісочниця"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:44
 msgid "Local tools"
-msgstr "Місцеві інструменти"
+msgstr "Локальні інструменти"
 
 #: zotonic_mod_admin/priv/templates/_admin_menu.tpl:82
 #: zotonic_site_status/priv/templates/_menu.tpl:5
@@ -2995,7 +2995,7 @@ msgstr "Видалення метаданих"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:72
 msgid "Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped."
-msgstr "Видалення метаданих підтримується лише для зображень. Метадані PDF-файлів можна витягти, але самі PDF-файли не підлягають видаленню."
+msgstr "Видалення метаданих підтримується лише для зображень. Метадані з PDF можна витягти, але з PDF-файлів вони не видаляються."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:86
 msgid "Metadata stripping unavailable"
@@ -3553,7 +3553,7 @@ msgstr "Оновити сторінку"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:10
 msgid "Reload updated page"
-msgstr "Оновити оновлену сторінку"
+msgstr "Перезавантажити оновлену сторінку"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:13
 msgid "Reloading discards any unsaved changes on this page. Continue?"
@@ -4544,7 +4544,7 @@ msgstr "Оновити"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:5
 msgid "Update dates, location, focus point, credit, source and license where metadata is available. The privacy settings determine which metadata can be used. Missing metadata leaves existing properties unchanged."
-msgstr "Оновіть дати, місце розташування, основний об’єкт, автора, джерело та ліцензію, якщо метадані доступні. Налаштування конфіденційності визначають, які метадані можна використовувати. У разі відсутності метаданих існуючі властивості залишаються без змін."
+msgstr "Оновіть дати, місцезнаходження, точку фокусування, відомості про авторство, джерело та ліцензію, якщо відповідні метадані доступні. Налаштування конфіденційності визначають, які метадані можна використовувати. Відсутні метадані залишають наявні властивості без змін."
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:3
 msgid "Update resource properties from the new file’s metadata"
@@ -5328,7 +5328,7 @@ msgstr "Будь ласка, заповніть модуль, ключ і зна
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:4
 #: zotonic_mod_admin_config/src/mod_admin_config.erl:114
 msgid "Privacy"
-msgstr "Політика конфіденційності"
+msgstr "Конфіденційність"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:7
 msgid "Privacy settings are managed by the modules that collect or publish information."
@@ -16066,7 +16066,7 @@ msgstr "Коментар"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "При округленні узгоджуйте кількість знаків після коми"
+msgstr "Кількість знаків після коми в координатах під час округлення"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16078,7 +16078,7 @@ msgstr "Автор"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
 msgid "Credit / source"
-msgstr "Джерело / автор"
+msgstr "Зазначення авторства / джерело"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
@@ -16098,11 +16098,11 @@ msgstr "Інформація про авторські права у форма�
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:28
 msgid "EXIF document name, XMP or PNG title, IPTC object name or headline, or PDF title."
-msgstr "Назва файлу EXIF, заголовок XMP або PNG, назва об’єкта або заголовок IPTC, або заголовок PDF."
+msgstr "Назва документа EXIF, заголовок XMP або PNG, назва об’єкта чи заголовок IPTC або заголовок PDF."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:32
 msgid "EXIF or XMP description, IPTC caption, PNG description, PDF subject, or image comments. Used for the summary and body when importing text is enabled."
-msgstr "Опис у форматі EXIF або XMP, підпис у форматі IPTC, опис у форматі PNG, тема у форматі PDF або коментарі до зображення. Використовується для створення заголовка та основного тексту, якщо увімкнено імпорт тексту."
+msgstr "Опис EXIF або XMP, підпис IPTC, опис PNG, тема PDF або коментарі до зображення. Використовується для анотації та основного тексту, якщо імпорт тексту ввімкнено."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:60
 msgid "EXIF original, digitized and image dates, or the PNG modification timestamp. The first valid date, preferring original capture time, then digitized time, then image modification time, fills the created resource's start date, end date and original publication date."
@@ -16123,7 +16123,7 @@ msgstr "Метадані файлу"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:55
 msgid "Focus point"
-msgstr "Основна увага"
+msgstr "Точка фокусування"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:68
 msgid "GPS latitude and longitude from EXIF or XMP. These set the GPS coordinates of the created media resource. The location retention settings below control whether they are removed, rounded or kept exactly."
@@ -16192,11 +16192,11 @@ msgstr "Видалити метадані із завантажених зобр
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 msgid "Stripped; rendering information preserved"
-msgstr "Знято; інформація про візуалізацію збережена"
+msgstr "Метадані видалено; інформацію про відображення збережено"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr "Для цього типу файлу функція розпакування не підтримується"
+msgstr "Видалення метаданих не підтримується для цього типу файлу"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
