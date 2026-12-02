@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:17\n"
+"PO-Revision-Date: 2026-12-02 14:36\n"
 "Last-Translator: \n"
 "Language-Team: Swedish\n"
 "MIME-Version: 1.0\n"
@@ -16013,7 +16013,7 @@ msgstr "Kameramärke och modell, objektivinformation, bländare, slutartid, ISO 
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:59
 msgid "Capture date"
-msgstr "Inspelningsdatum"
+msgstr "Fotograferingsdatum"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:116
 msgid "Check media sandbox and runner capabilities"
@@ -16025,7 +16025,7 @@ msgstr "Kommentar"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "Anpassa antalet decimaler vid avrundning"
+msgstr "Antal decimaler för koordinater vid avrundning"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16037,7 +16037,7 @@ msgstr "Skapare"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
 msgid "Credit / source"
-msgstr "Källa / upphovsman"
+msgstr "Upphovsangivelse / källa"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
@@ -16110,7 +16110,7 @@ msgstr "Sekretessinställningarna för media har sparats."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:7
 msgid "Metadata stripping covers JPEG, PNG and GIF. PDF and other formats are not stripped. Their extracted metadata is subject to the retention settings below."
-msgstr "Borttagning av metadata gäller JPEG-, PNG- och GIF-filer. Metadata från PDF-filer och andra format tas inte bort. De metadata som extraheras från dessa filer omfattas av nedanstående inställningar för lagringstid."
+msgstr "Borttagning av metadata gäller JPEG-, PNG- och GIF-filer. Metadata i PDF-filer och andra format tas inte bort. Extraherade metadata från dessa filer omfattas av inställningarna för bevarande nedan."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:48
 msgid "PNG text"
@@ -16122,7 +16122,7 @@ msgstr "Fyll i tom resurstext utifrån bevarade metadata"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:83
 msgid "Removing or rounding location retains only recognized fields and discards raw metadata containers, even when All metadata is selected. With Selected fields, Location must also be selected. Rounding reduces precision; it does not guarantee anonymity."
-msgstr "Om du tar bort eller avrundar platsuppgifterna behålls endast de identifierade fälten, medan råa metadatakontroller kasseras, även om alternativet ”All metadata” är markerat. Vid valet ”Selected fields” måste även ”Location” vara markerat. Avrundning minskar precisionen; den garanterar inte anonymitet."
+msgstr "Om platsuppgifter tas bort eller avrundas behålls endast igenkända fält och råa metadatabehållare tas bort, även när ”All metadata” är valt. Med ”Valda fält” måste även ”Plats” väljas. Avrundning minskar precisionen; den garanterar inte anonymitet."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:16
 msgid "Retain extracted metadata in Zotonic"
@@ -16151,11 +16151,11 @@ msgstr "Ta bort metadata från uppladdade bilder"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 msgid "Stripped; rendering information preserved"
-msgstr "Avskalad; renderingsinformationen bevarad"
+msgstr "Metadata borttagna; renderingsinformation bevarad"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr "Avskalning stöds inte för denna filtyp"
+msgstr "Borttagning av metadata stöds inte för denna filtyp"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
@@ -16179,7 +16179,7 @@ msgstr "Uppladdade mediefiler"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:13
 msgid "When enabled, supported image uploads fail if stripping is unavailable or cannot be verified. Retained descriptive fields are stored in Zotonic, not written back into the downloadable image."
-msgstr "När denna funktion är aktiverad misslyckas uppladdningar av bilder som stöds om avkodningen inte är tillgänglig eller inte kan verifieras. De beskrivande fält som behålls lagras i Zotonic och skrivs inte tillbaka till den nedladdningsbara bilden."
+msgstr "När detta är aktiverat misslyckas uppladdningar av bildformat som stöds om borttagning av metadata inte är tillgänglig eller inte kan verifieras. Bevarade beskrivande fält lagras i Zotonic och skrivs inte tillbaka till den nedladdningsbara bilden."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:52
 msgid "XMP license links, rights statements and usage terms. With the Copyright module enabled, a recognized license fills the new media resource’s License property. Other license text remains in the retained metadata."
