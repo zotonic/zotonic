@@ -44,7 +44,8 @@ aliases without removing current aliases or taking aliases assigned to another r
 without alias metadata leave the current aliases unchanged.
 
 The deleted overview queries only `rsc_gone`, never serialized revision bodies. Its ACL migration runs
-in resumable keyset batches; unmigrated entries remain hidden until their metadata is available.
+in resumable keyset batches. The site's ACL module determines which snapshot fields are required;
+administrators can also see entries whose ACL metadata is incomplete.
 
 Available Model API Paths
 -------------------------
@@ -384,7 +385,9 @@ list_deleted({Offset, Limit}, Context) ->
         false -> #search_result{};
         true ->
             {AclSql, Args} = m_rsc_gone:acl_sql("g", Context),
-            Where = ["g.category_id IS NOT NULL AND g.content_group_id IS NOT NULL AND (", AclSql, ")"],
+            % The ACL module decides which saved fields it requires. Sites with
+            % custom ACLs do not necessarily use content groups.
+            Where = ["(", AclSql, ")"],
             N = length(Args),
             {ok, Rs} = z_db:qmap_props([
                 "select g.* from rsc_gone g where ", Where,
