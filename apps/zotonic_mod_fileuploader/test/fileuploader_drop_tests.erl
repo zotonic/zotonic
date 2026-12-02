@@ -8,14 +8,17 @@ drop_test_() ->
     z_test_support:isolated({foreach, fun setup/0, fun cleanup/1, [
         fun rejects_multiple_replacements/0,
         fun processes_selection_order/0,
+        fun replacement_options/0,
         fun returns_created_media_id/0
     ]}).
 
 setup() ->
-    Modules = [z_fileuploader, z_render, z_mqtt, z_trans, m_media],
+    Modules = [z_fileuploader, z_render, z_mqtt, z_trans, m_media, m_rsc],
     lists:foreach(fun(M) -> meck:new(M, [no_link]) end, Modules),
     meck:expect(z_fileuploader, stop, fun(_) -> ok end),
     meck:expect(z_fileuploader, status, fun(_) -> {error, enoent} end),
+    meck:expect(m_rsc, rid, fun(Id, _) -> Id end),
+    meck:expect(m_media, replace_file, fun(_, Id, _, _, _) -> {ok, Id} end),
     meck:expect(m_media, insert_file, fun(_, _, _, _) -> {ok, 123} end),
     meck:expect(z_render, growl, fun(_, C) -> C end),
     meck:expect(z_render, growl_error, fun(_, C) -> C end),
@@ -35,6 +38,19 @@ rejects_multiple_replacements() ->
     ?assertEqual(0, meck:num_calls(z_fileuploader, status, '_')),
     ?assertEqual(2, meck:num_calls(z_fileuploader, stop, '_')),
     ?assert(meck:called(z_render, wire, [{unmask, [{target, <<"zone">>}]}, '_'])).
+
+replacement_options() ->
+    Status = #{is_complete => true, name => <<"one">>, filename => <<"new.jpg">>,
+        uploaded_file => <<"/tmp/new.jpg">>},
+    meck:expect(z_fileuploader, status, fun(_) -> {ok, Status} end),
+    lists:foreach(fun({Update, Keep, ExpectedUpdate, ExpectedKeep}) ->
+        mod_fileuploader:event(event(#{<<"id">> => 123, <<"is_medium">> => true,
+            <<"media_metadata_update">> => Update, <<"media_metadata_keep_text">> => Keep},
+            [#{<<"upload">> => <<"one">>}]), #context{}),
+        ?assert(meck:called(m_media, replace_file, [<<"/tmp/new.jpg">>, 123, '_',
+            [{media_metadata_update, ExpectedUpdate}, {media_metadata_keep_text, ExpectedKeep}], '_']))
+    end, [{true, false, true, false}, {false, true, false, true},
+          {<<"true">>, <<"false">>, false, true}]).
 
 processes_selection_order() ->
     mod_fileuploader:event(event(#{}, [

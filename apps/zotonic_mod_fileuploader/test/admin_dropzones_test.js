@@ -29,7 +29,7 @@ async function fixture(options = {}) {
     };
     const input = {
         files: [], value: 'selected', accept: options.accept || '', multiple: false,
-        matches: () => true, closest: () => zone,
+        matches: () => true, hasAttribute: () => false, closest: () => zone,
         dispatchEvent: event => { event.target = input; listeners[event.type](event); }
     };
     const formAttrs = new Map();
@@ -47,18 +47,44 @@ async function fixture(options = {}) {
     const modal = {getClientRects: () => [1], contains: el => options.insideModal && el === zone};
     const messages = Object.fromEntries(['cancel','cancelled','cancelledSummary','folder','oversized','single','empty','accept','failure','processingFailure','uploading','selected','finished','queued','processing','saved','failed','unattached','retry','transferring'].map(k => [k,k]));
     messages.maxSize = options.maxSize;
+    let onDialogClose;
+    const updateMetadata = {checked: false, addEventListener() {}};
+    const keepTexts = {checked: true};
+    const textOptions = {hidden: true};
+    const confirmButton = {addEventListener(_, fn) { this.click = fn; }};
+    const replacementDialog = {querySelector: selector => ({
+        '[name="media_metadata_update"]': updateMetadata,
+        '[name="media_metadata_keep_text"]': keepTexts,
+        '.media-replacement-texts': textOptions,
+        '.fileuploader-replace-confirm': confirmButton
+    })[selector]};
+    const reloadExpectations = [];
     const context = {
+        setTimeout,
         document: {
             createElement,
             getElementById: id => id === form.id ? form : ({dataset: messages}),
             querySelectorAll: () => options.modal ? [modal] : [],
+            querySelector: () => replacementDialog,
             addEventListener: (name, fn) => { listeners[name] = fn; }
         },
-        window: {addEventListener: (name, fn) => { listeners[name] = fn; }, alert() {}, confirm: () => options.confirmed !== false},
+        window: {z_admin_edit_version: {expectChange: id => reloadExpectations.push(id)}, addEventListener: (name, fn) => { listeners[name] = fn; }, alert() {}, confirm: () => options.confirmed !== false},
         cotonic: {ready: Promise.resolve(), broker: {
             subscribe: (topic, fn) => { subscriptions[topic] = fn; },
             publish: (topic, payload) => { publications.push({topic, payload}); }
         }},
+        $: () => ({one(_, fn) { onDialogClose = fn; }}),
+        z_dialog_open() {
+            setImmediate(() => {
+                if (options.confirmed === false) onDialogClose();
+                else {
+                    if (options.updateMetadata !== undefined) updateMetadata.checked = options.updateMetadata;
+                    if (options.keepTexts !== undefined) keepTexts.checked = options.keepTexts;
+                    confirmButton.click();
+                }
+            });
+        },
+        z_dialog_close() { onDialogClose(); },
         z_mask: id => masks.push(id), z_unmask: id => unmasks.push(id),
         Event: class { constructor(type) { this.type = type; } },
         DataTransfer: class {
@@ -73,7 +99,7 @@ async function fixture(options = {}) {
         await new Promise(resolve => setImmediate(resolve));
         return event;
     }
-    return {zone, input, status, publications, masks, unmasks, subscriptions, drop, listeners, classes, nodes, form, title, published, fieldset, uploader: context.window.z_fileuploader};
+    return {reloadExpectations, zone, input, status, publications, masks, unmasks, subscriptions, drop, listeners, classes, nodes, form, title, published, fieldset, uploader: context.window.z_fileuploader};
 }
 const file = (name = 'image.png', type = 'image/png', size = 10) => ({name, type, size});
 
@@ -130,7 +156,7 @@ test('invalid dialog drops retain the previous selection and never fall through'
 
 test('folders and zero-byte files report errors instead of being silently skipped', async () => {
     const f = await fixture();
-    await f.drop([file()], f.zone, ['Files'], [{webkitGetAsEntry: () => ({isDirectory: true})}]);
+    await f.drop([file()], f.zone, ['Files'], [{kind: 'file', webkitGetAsEntry: () => ({isDirectory: true})}]);
     assert.equal(f.status.textContent, 'folder');
     await f.drop([file('empty.txt', '', 0)]);
     assert.equal(f.publications.length, 0);
@@ -407,4 +433,36 @@ test('an invalid new drop position preserves the previous failed upload for retr
         ...f.publications[1].payload.progress_msg, failed: false, media_id: 104
     }});
     assert.equal(inserted, true);
+});
+
+
+test('replacement dialog defaults to preserving resource properties and texts', async () => {
+    const f = await fixture({confirm: true});
+    await f.drop([file()]);
+    const data = f.publications[0].payload.ready_msg.data;
+    assert.equal(data.media_metadata_update, false);
+    assert.equal(data.media_metadata_keep_text, true);
+});
+
+test('replacement dialog passes selected metadata and text overwrite choices', async () => {
+    const f = await fixture({confirm: true, updateMetadata: true, keepTexts: false});
+    await f.drop([file()]);
+    const data = f.publications[0].payload.ready_msg.data;
+    assert.equal(data.media_metadata_update, true);
+    assert.equal(data.media_metadata_keep_text, false);
+});
+
+
+test('only successful metadata replacements request a version-aware reload after feedback', async () => {
+    for (const [update, failed] of [[true, false], [true, true], [false, false]]) {
+        const f = await fixture({confirm: true, updateMetadata: update,
+            attributes: {'data-fileuploader': '{"id":12,"is_medium":true}'}});
+        await f.drop([file()]);
+        const payload = f.publications[0].payload;
+        f.subscriptions['model/fileuploader/event/admin-complete']({payload: {
+            target: 'zone', failed, upload_id: payload.ready_msg.upload_id}});
+        await new Promise(resolve => setTimeout(resolve, 10));
+        assert.deepEqual(f.reloadExpectations, update && !failed ? [12] : []);
+        assert.equal(f.zone.getAttribute('aria-busy'), undefined);
+    }
 });

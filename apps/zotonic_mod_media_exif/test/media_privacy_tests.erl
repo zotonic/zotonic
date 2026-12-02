@@ -114,6 +114,21 @@ rights_keywords_retention_test() ->
             {Policy#{<<"retain">> => <<"none">>}, undefined}])
     after meck:unload(m_media_privacy) end.
 
+replacement_privacy_test() ->
+    Policy = (z_media_metadata_privacy:defaults())#{<<"retain">> => <<"none">>},
+    Props = #{<<"title">> => <<"Editorial title">>, <<"rights">> => <<"CR">>,
+        <<"location_lat">> => 10},
+    meck:new(m_media_privacy, [passthrough]),
+    try
+        meck:expect(m_media_privacy, policy, fun(_) -> {ok, Policy} end),
+        Medium = mod_media_exif:observe_media_upload_props(#media_upload_props{
+            id = 123, mime = <<"image/jpeg">>, options = []}, medium(), #context{}),
+        Event = #media_upload_rsc_props{id = 123, mime = <<"image/jpeg">>, medium = Medium,
+            options = [{media_metadata_update, true}, {media_metadata_keep_text, false}]},
+        ?assertEqual(Props, mod_media_exif:observe_media_upload_rsc_props(Event, Props, #context{})),
+        ?assertEqual(Props, mod_copyright:observe_media_upload_rsc_props(Event, Props, #context{}))
+    after meck:unload(m_media_privacy) end.
+
 rounding_test() ->
     P = (z_media_metadata_privacy:defaults())#{<<"location">> => <<"rounded">>, <<"precision">> => 2},
     M = z_media_metadata_privacy:filter(medium(), P),
@@ -230,7 +245,10 @@ privacy_templates_test() ->
         Files = ["apps/zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl",
             "apps/zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl",
             "apps/zotonic_mod_admin/priv/templates/_admin_status_media.tpl",
-            "apps/zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl"],
+            "apps/zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl",
+            "apps/zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl",
+            "apps/zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl",
+            "apps/zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl"],
         lists:foreach(fun(F) ->
             {ok,Source}=file:read_file(F),
             ?assertMatch({ok,_},template_compiler:compile_binary(Source,F,[{runtime,z_template_compiler_runtime}],#context{}))

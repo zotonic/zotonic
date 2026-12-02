@@ -11,6 +11,7 @@
     let uploaderBusy = false;
     const batches = new Map();
     let attempt = 0;
+    let replacementDialogOpen = false;
     const message = key => document.getElementById('fileuploader-messages')?.dataset[key] || '';
     const uploadError = error => ['eacces', 'file_not_allowed'].includes(error) ? message('notAllowed')
         : error === 'file_too_large' ? message('tooLarge') : '';
@@ -71,6 +72,34 @@
         });
     }
 
+    function confirmReplacement(zone, defaults = {}) {
+        if (replacementDialogOpen) return Promise.resolve(null);
+        const template = document.getElementById('fileuploader-replace-template');
+        if (!template) return Promise.resolve(null);
+        replacementDialogOpen = true;
+        return new Promise(resolve => {
+            z_dialog_open({title: template.dataset.title, text: template.innerHTML,
+                level: 'top', addclass: 'fileuploader-replace-dialog'});
+            const dialog = document.querySelector('.fileuploader-replace-dialog');
+            const update = dialog.querySelector('[name="media_metadata_update"]');
+            const keepText = dialog.querySelector('[name="media_metadata_keep_text"]');
+            const texts = dialog.querySelector('.media-replacement-texts');
+            update.checked = defaults.media_metadata_update === true;
+            keepText.checked = defaults.media_metadata_keep_text !== false;
+            texts.hidden = !update.checked;
+            update.addEventListener('change', () => { texts.hidden = !update.checked; });
+            $(dialog).one('hidden.bs.modal', () => {
+                replacementDialogOpen = false;
+                resolve(null);
+            });
+            dialog.querySelector('.fileuploader-replace-confirm').addEventListener('click', () => {
+                resolve({media_metadata_update: update.checked,
+                    media_metadata_keep_text: keepText.checked});
+                z_dialog_close('top');
+            });
+        });
+    }
+
     async function selectFiles(zone, files, dropped) {
         if (zone.getAttribute('aria-busy') === 'true' || !files.length) return;
         const input = zone.querySelector('input[type="file"]');
@@ -99,9 +128,13 @@
             report(zone, message('selected'));
             return;
         }
-        if (zone.dataset.fileuploaderConfirm && !window.confirm(zone.dataset.fileuploaderConfirm)) {
-            if (input) input.value = '';
-            return;
+        if (zone.dataset.fileuploaderConfirm) {
+            const replacement = await confirmReplacement(zone);
+            if (!replacement) {
+                if (input) input.value = '';
+                return;
+            }
+            Object.assign(options, replacement);
         }
         if (!zone.id) zone.id = 'fileuploader-' + crypto.randomUUID();
         const batch = { zone, refresh: options.refresh, options: { ...options, refresh: false }, items: files.map(file => ({file, state: 'queued', percentage: 0})) };
@@ -210,13 +243,17 @@
         retry.className = 'btn btn-default';
         retry.textContent = message(batch.folderImport ? 'folderRetry' : 'retry');
         retry.hidden = true;
-        retry.addEventListener('click', () => {
+        retry.addEventListener('click', async () => {
             if (pending.has(batch.zone.id)) return;
             if (batch.form) {
                 batch.form.requestSubmit();
                 return;
             }
-            if (batch.zone.dataset.fileuploaderConfirm && !window.confirm(batch.zone.dataset.fileuploaderConfirm)) return;
+            if (batch.zone.dataset.fileuploaderConfirm) {
+                const replacement = await confirmReplacement(batch.zone, batch.options);
+                if (!replacement) return;
+                Object.assign(batch.options, replacement);
+            }
             batch.items.filter(item => item.state === 'failed' || (batch.folderImport && item.state === 'unattached')).forEach(item => {
                 item.state = 'queued';
                 item.error = '';
@@ -377,6 +414,10 @@
         }
         batch.current.percentage = failed ? batch.current.percentage : 100;
         nextFile(batch);
+        if (!failed && batch.options?.is_medium && batch.options.media_metadata_update) {
+            // Finish upload feedback and release navigation guards before reloading.
+            setTimeout(() => window.z_admin_edit_version?.expectChange(batch.options.id), 0);
+        }
     }
 
     function startDialog({target, upload_id: uploadId, files}) {

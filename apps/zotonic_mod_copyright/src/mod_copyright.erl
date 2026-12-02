@@ -56,7 +56,9 @@ and rights-statement lists populate `rights`. HTTP/HTTPS and trailing slashes ar
 normalized, but license versions are never changed. Unknown license/usage text
 remains in medium metadata. Source URLs must use HTTP or HTTPS. Source text is
 escaped into provenance HTML. Existing editorial values and replacement uploads
-are preserved, and no copyright year is inferred.
+are preserved by default, and no copyright year is inferred. Replacement uploads
+with `{media_metadata_update, true}` overwrite attribution, provenance and rights
+only where usable retained metadata is present.
 
 ").
 
@@ -87,10 +89,16 @@ are preserved, and no copyright year is inferred.
 -export([observe_media_upload_rsc_props/3]).
 -include_lib("zotonic_core/include/zotonic.hrl").
 
-%% Import only into new media resources; replacements preserve editorial values.
+%% Replacements import retained rights metadata only with explicit opt-in.
 -spec observe_media_upload_rsc_props(Event, Props, Context) -> Updated when
     Event :: #media_upload_rsc_props{}, Props :: map(), Context :: z:context(), Updated :: map().
 observe_media_upload_rsc_props(#media_upload_rsc_props{id = insert_rsc, mime = Mime, medium = Medium}, Props, _Context)
         when Mime =:= <<"application/pdf">>; binary_part(Mime, 0, 6) =:= <<"image/">> ->
     z_copyright_metadata:import(Medium, Props);
+observe_media_upload_rsc_props(#media_upload_rsc_props{mime = Mime, medium = Medium, options = Options}, Props, _Context)
+        when Mime =:= <<"application/pdf">>; binary_part(Mime, 0, 6) =:= <<"image/">> ->
+    case proplists:get_value(media_metadata_update, Options, false) of
+        true -> maps:merge(Props, z_copyright_metadata:import(Medium, #{}));
+        _ -> Props
+    end;
 observe_media_upload_rsc_props(_, Props, _) -> Props.

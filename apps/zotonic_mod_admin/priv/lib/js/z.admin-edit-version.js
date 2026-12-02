@@ -5,6 +5,41 @@
     const forms = new Map();
     let sequence = 0;
 
+    const escapeText = text => {
+        const span = document.createElement('span');
+        span.textContent = text || '';
+        return span.innerHTML;
+    };
+    const connected = () => Array.from(forms.values()).filter(state => state.form.isConnected);
+    function clearExpectation(state) {
+        clearTimeout(state.expected?.timer);
+        state.expected = undefined;
+    }
+    function reloadPage(state, mode = 'auto') {
+        const button = state.form.querySelector('[data-edit-version-reload]');
+        const dirty = connected().some(item => item.dirty);
+        if (dirty || mode === 'dialog') {
+            window.z_dialog_confirm({
+                title: escapeText(button.dataset.title),
+                text: escapeText(dirty ? button.dataset.confirm : button.dataset.changed),
+                ok: escapeText(button.textContent),
+                cancel: escapeText(button.dataset.cancel),
+                on_confirm: () => window.location.reload()
+            });
+        } else window.location.reload();
+    }
+    function expectedChange() {
+        const states = connected();
+        // Never navigate away while another watched form is still saving.
+        if (states.some(state => state.pending)) return;
+        const ready = states.filter(state => state.expected && state.changed());
+        if (!ready.length) return;
+        const mode = ready.some(state => state.expected.mode === 'dialog') ? 'dialog' : 'auto';
+        // Consume once, including cancellation or closing the reload dialog.
+        states.forEach(clearExpectation);
+        reloadPage(ready[0], mode);
+    }
+
     function watch(formId, id) {
         const form = document.getElementById(formId);
         if (!form || forms.get(formId)?.form === form) return;
@@ -19,12 +54,14 @@
             'bridge/origin/model/media/event/' + id + '/+', 'bridge/origin/status',
             'model/admin/event/media-version'];
         let poll, timeout, dismissedVersion = 0;
+        state.changed = () => state.observed > Number(input.value);
         const show = () => {
-            if (warning) warning.hidden = state.pending || state.observed <= Number(input.value)
+            if (warning) warning.hidden = state.pending || !state.changed()
                 || state.observed <= dismissedVersion;
+            expectedChange();
         };
         state.show = show;
-        const check = () => {
+        const check = expectation => {
             if (!form.isConnected) { state.dispose(); return; }
             const baseline = Number(input.value);
             cotonic.broker.call('bridge/origin/model/rsc/get/' + id + '/version', {}, { timeout: 10000 })
@@ -34,6 +71,11 @@
                     if (msg.payload.status === 'ok' && Number.isInteger(msg.payload.result)) {
                         state.observed = Math.max(state.observed, msg.payload.result);
                         show();
+                        // A completed operation that did not change the displayed
+                        // properties must not arm a reload for a later unrelated edit.
+                        if (expectation && state.expected === expectation && !state.changed()) {
+                            clearExpectation(state);
+                        }
                     }
                 }).catch(() => { /* Server-side version checks also protect offline forms. */ });
         };
@@ -81,9 +123,15 @@
             show();
             check();
         };
-        const reload = () => {
-            const button = form.querySelector('[data-edit-version-reload]');
-            if (!state.dirty || window.confirm(button.dataset.confirm)) window.location.reload();
+        const reload = () => reloadPage(state);
+        state.expectChange = mode => {
+            clearExpectation(state);
+            const expectation = {mode};
+            expectation.timer = setTimeout(() => {
+                if (state.expected === expectation) clearExpectation(state);
+            }, 30000);
+            state.expected = expectation;
+            check(expectation);
         };
         const dismiss = () => {
             dismissedVersion = state.observed;
@@ -99,6 +147,7 @@
         form.querySelector('[data-edit-version-dismiss]')?.addEventListener('click', dismiss);
         window.addEventListener('focus', check);
         state.dispose = () => {
+            clearExpectation(state);
             clearInterval(poll);
             clearTimeout(timeout);
             cotonic.broker.unsubscribe(topics, options);
@@ -120,6 +169,17 @@
 
     window.z_admin_edit_version = {
         watch,
+        // Call after a server routine has committed successfully. Existing or
+        // delayed notifications and a fresh version read share the same path.
+        // mode "auto" reloads clean pages; "dialog" always asks first. Dirty
+        // forms always get a dialog. No change, read failure/expiry, or missing
+        // watchers never forces navigation or acknowledges a save baseline.
+        expectChange(id, {mode = 'auto'} = {}) {
+            const resourceId = Number(id);
+            connected().filter(state => state.id === resourceId)
+                .forEach(state => state.expectChange(mode === 'dialog' ? 'dialog' : 'auto'));
+            expectedChange();
+        },
         saved(formId, id, version) {
             const state = forms.get(formId);
             if (state?.id === id && state.pending && state.form.isConnected) state.finish(version);

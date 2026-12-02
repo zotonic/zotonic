@@ -3,18 +3,26 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
-const { JSDOM } = require('jsdom');
+const { JSDOM, VirtualConsole } = require('jsdom');
 const source = readFileSync(join(__dirname, '../priv/lib/js/z.admin-edit-version.js'), 'utf8');
 
 function fixture(t, tag = 'form') {
-    const dom = new JSDOM(`<${tag} id="edit"><input name="z_edit_version" value="4"><div data-edit-version-warning hidden><button type="button" data-edit-version-dismiss>Close</button></div></${tag}>`, { runScripts: 'outside-only' });
+    let reloads = 0;
+    const dialogs = [];
+    const virtualConsole = new VirtualConsole();
+    virtualConsole.on('jsdomError', error => {
+        if (/navigation/i.test(error.message)) reloads++;
+        else throw error;
+    });
+    const dom = new JSDOM(`<${tag} id="edit"><input name="z_edit_version" value="4"><div data-edit-version-warning hidden><button type="button" data-edit-version-dismiss>Close</button><button data-edit-version-reload data-title="Reload" data-changed="Updated" data-confirm="Discard unsaved edits?" data-cancel="Keep editing">Reload page</button></div></${tag}>`, { runScripts: 'outside-only', virtualConsole });
     t.after(() => dom.window.close());
-    let listener, reads = 0;
+    let listener, reads = 0, serverVersion = 4;
     const window = dom.window;
+    window.z_dialog_confirm = options => dialogs.push(options);
     window.cotonic = { broker: {
         subscribe(topics, callback) { listener = callback; },
         unsubscribe() {},
-        call() { reads++; return Promise.resolve({ payload: { status: 'ok', result: 4 } }); }
+        call() { reads++; return Promise.resolve({ payload: { status: 'ok', result: serverVersion } }); }
     } };
     window.eval(source);
     window.z_admin_edit_version.watch('edit', 12);
@@ -27,7 +35,9 @@ function fixture(t, tag = 'form') {
             payload: { id: 12, previous_version: before, version, reason } }),
         mediaUpdate: (before, version, id = 12) => listener({ topic: 'model/admin/event/media-version',
             payload: { id, previous_version: before, version } }),
-        reads: () => reads,
+        reads: () => reads, reloads: () => reloads, dialogs,
+        serverVersion: version => { serverVersion = version; },
+        expect: options => window.z_admin_edit_version.expectChange(12, options),
         submit: () => form.dispatchEvent(new window.Event('submit')) };
 }
 
@@ -200,4 +210,111 @@ test('menu updates do not hide a newer content edit', t => {
     f.processingUpdate(4, 5, 'menu');
     assert.equal(f.input.value, '5');
     assert.equal(f.warning.hidden, false);
+});
+
+
+test('expected changes reload once even when the update arrived before completion', t => {
+    const f = fixture(t);
+    f.update(5);
+    assert.equal(f.reloads(), 0);
+    f.expect();
+    assert.equal(f.reloads(), 1);
+    f.update(6);
+    assert.equal(f.reloads(), 1);
+    assert.equal(f.input.value, '4');
+});
+
+test('fresh version read detects expected changes without a notification', async t => {
+    const f = fixture(t);
+    f.serverVersion(5);
+    f.expect();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(f.reloads(), 1);
+});
+
+test('no-op completion disarms reloads for later unrelated changes', async t => {
+    const f = fixture(t);
+    f.expect();
+    await new Promise(resolve => setImmediate(resolve));
+    f.update(5);
+    assert.equal(f.reloads(), 0);
+    assert.equal(f.warning.hidden, false);
+});
+
+test('dirty forms get one dialog; cancelling leaves the normal warning', t => {
+    const f = fixture(t);
+    f.form.dispatchEvent(new f.window.Event('input'));
+    f.expect();
+    f.update(5);
+    assert.equal(f.reloads(), 0);
+    assert.equal(f.dialogs.length, 1);
+    assert.equal(f.dialogs[0].text, 'Discard unsaved edits?');
+    f.update(6);
+    assert.equal(f.dialogs.length, 1);
+    assert.equal(f.warning.hidden, false);
+});
+
+test('dialog mode asks even for clean forms and confirmation reloads', t => {
+    const f = fixture(t);
+    f.expect({mode: 'dialog'});
+    f.update(5);
+    assert.equal(f.reloads(), 0);
+    assert.equal(f.dialogs[0].text, 'Updated');
+    f.dialogs[0].on_confirm();
+    assert.equal(f.reloads(), 1);
+});
+
+test('expected reload waits for a pending form save to finish', t => {
+    const f = fixture(t);
+    f.submit();
+    f.expect();
+    f.update(6);
+    assert.equal(f.reloads(), 0);
+    f.window.z_admin_edit_version.saved('edit', 12, 5);
+    assert.equal(f.reloads(), 1);
+});
+
+test('acknowledged processing changes do not reload unchanged form properties', async t => {
+    const f = fixture(t);
+    f.expect();
+    f.processingUpdate(4, 5);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(f.reloads(), 0);
+    assert.equal(f.warning.hidden, true);
+});
+
+test('expectations ignore other resources and detached forms', t => {
+    const f = fixture(t);
+    f.window.z_admin_edit_version.expectChange(99);
+    f.update(5);
+    assert.equal(f.reloads(), 0);
+    f.form.remove();
+    f.expect();
+    assert.equal(f.reloads(), 0);
+});
+
+
+test('all watched forms protect unsaved edits even when another resource changed', t => {
+    const f = fixture(t);
+    f.update(5);
+    const other = f.form.cloneNode(true);
+    other.id = 'other';
+    f.window.document.body.append(other);
+    f.window.z_admin_edit_version.watch('other', 99);
+    other.dispatchEvent(new f.window.Event('change'));
+    f.expect();
+    assert.equal(f.reloads(), 0);
+    assert.equal(f.dialogs.length, 1);
+});
+
+test('multiple watchers for the same resource cause only one reload', t => {
+    const f = fixture(t);
+    f.update(5);
+    const other = f.form.cloneNode(true);
+    other.id = 'other';
+    f.window.document.body.append(other);
+    f.window.z_admin_edit_version.watch('other', 12);
+    f.update(5);
+    f.expect();
+    assert.equal(f.reloads(), 1);
 });

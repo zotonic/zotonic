@@ -149,6 +149,37 @@ invalid_date_test() ->
     Props = import(#{<<"exif">> => #{<<"date_time">> => <<"2026:12:01 12:30:45">>}}, #{}),
     ?assertEqual({{2026,12,1},{12,30,45}}, maps:get(<<"date_start">>, Props)).
 
+replacement_focus_point_test() ->
+    Props = #{<<"medium_edit_settings">> => #{<<"contrast">> => 10}},
+    Event = #media_upload_rsc_props{id = 123, mime = <<"image/jpeg">>,
+        options = [{media_metadata_update, true}],
+        medium = #{<<"width">> => 100, <<"height">> => 200, <<"subject_point">> => {25, 50}}},
+    ?assertEqual(#{<<"medium_edit_settings">> => #{<<"contrast">> => 10,
+        <<"crop_center_x">> => 0.25, <<"crop_center_y">> => 0.25}}, observe(Event, Props)).
+
+replacement_metadata_test() ->
+    Medium = #{<<"exif">> => #{<<"document_name">> => <<"New title">>,
+        <<"image_description">> => <<"New summary.\n\nFull description.">>,
+        <<"date_time_original">> => <<"2026:12:01 12:00:00">>,
+        <<"gps_latitude">> => 52.1, <<"gps_longitude">> => 4.2}},
+    Props = #{<<"title">> => <<"Old title">>, <<"summary">> => <<"Old summary">>,
+        <<"body">> => <<"Old body">>, <<"date_start">> => {{2020,1,1},{0,0,0}},
+        <<"location_lat">> => 10},
+    Event = #media_upload_rsc_props{id = 123, mime = <<"image/jpeg">>, medium = Medium, options = []},
+    ?assertEqual(Props, observe(Event, Props)),
+    Options = [{media_metadata_update, true}],
+    Kept = observe(Event#media_upload_rsc_props{options = Options}, Props),
+    ?assertEqual(maps:with([<<"title">>, <<"summary">>, <<"body">>], Props),
+        maps:with([<<"title">>, <<"summary">>, <<"body">>], Kept)),
+    ?assertEqual({{2026,12,1},{12,0,0}}, maps:get(<<"date_start">>, Kept)),
+    ?assertEqual(52.1, maps:get(<<"location_lat">>, Kept)),
+    Updated = observe(Event#media_upload_rsc_props{options = [{media_metadata_keep_text, false} | Options]}, Props),
+    ?assertEqual(<<"New title">>, maps:get(<<"title">>, Updated)),
+    ?assertEqual(<<"New summary.">>, maps:get(<<"summary">>, Updated)),
+    ?assertNotEqual(<<"Old body">>, maps:get(<<"body">>, Updated)),
+    ?assertEqual(Props, observe(Event#media_upload_rsc_props{medium = #{},
+        options = [{media_metadata_keep_text, false} | Options]}, Props)).
+
 observe(Upload, Props) ->
     meck:new(m_config, [passthrough]),
     try

@@ -187,6 +187,12 @@ This module handles the following notifier callbacks:
 - `observe_media_upload_props`: Apply retention to medium properties, including metadata-only imports.
 - `observe_media_upload_rsc_props`: Import permitted metadata into empty resource fields.
 
+Replacement uploads preserve resource properties unless the upload option
+`{media_metadata_update, true}` is set. This imports available retained metadata,
+without clearing properties for missing values. `{media_metadata_keep_text, true}`
+(the default) preserves title, summary and body. Setting it to `false` allows
+these texts to be updated, subject to the site's text-import settings.
+
 The `media_privacy_save` submit and `media_privacy_preset` postback require an
 editable administrator context. Their payloads are validated by `m_media_privacy`.
 
@@ -248,7 +254,36 @@ privacy_result({error, eacces}, Context) ->
 privacy_result({error, _}, Context) ->
     z_render:growl_error(?__("Could not save media privacy settings. Check the selected values.", Context), Context).
 
-observe_media_upload_rsc_props(#media_upload_rsc_props{medium=Medium0} = Upload0, Props, Context) ->
+observe_media_upload_rsc_props(#media_upload_rsc_props{id = insert_rsc} = Upload, Props, Context) ->
+    import_rsc_props(Upload, Props, Context);
+observe_media_upload_rsc_props(#media_upload_rsc_props{options = Options} = Upload, Props, Context) ->
+    case proplists:get_value(media_metadata_update, Options, false) of
+        true -> replacement_props(Upload, Props, Context);
+        _ -> Props
+    end.
+
+%% Only present, retained metadata may replace editorial properties. Never use
+%% the filename fallback or clear a property because the new file lacks metadata.
+replacement_props(#media_upload_rsc_props{id = Id, options = Options} = Upload, Props, Context) ->
+    Imported = import_rsc_props(Upload#media_upload_rsc_props{id = insert_rsc}, #{}, Context),
+    Changes0 = maps:filter(fun(_, V) -> V =/= #{} andalso not empty_text(V) end, Imported),
+    Changes1 = case proplists:get_value(media_metadata_keep_text, Options, true) of
+        false -> Changes0;
+        _ -> maps:without([<<"title">>, <<"summary">>, <<"body">>], Changes0)
+    end,
+    Changes = case maps:find(<<"medium_edit_settings">>, Changes1) of
+        {ok, Settings} ->
+            Existing = case maps:find(<<"medium_edit_settings">>, Props) of
+                {ok, Value} -> Value;
+                error -> m_rsc:p(Id, medium_edit_settings, Context)
+            end,
+            Base = case Existing of M when is_map(M) -> M; _ -> #{} end,
+            Changes1#{<<"medium_edit_settings">> => maps:merge(Base, Settings)};
+        error -> Changes1
+    end,
+    maps:merge(Props, Changes).
+
+import_rsc_props(#media_upload_rsc_props{medium=Medium0} = Upload0, Props, Context) ->
     {ok, Policy} = m_media_privacy:policy(Context),
     Medium = z_media_metadata_privacy:filter(Medium0, Policy),
     Upload = Upload0#media_upload_rsc_props{medium = Medium},
@@ -264,8 +299,8 @@ observe_media_upload_rsc_props(#media_upload_rsc_props{medium=Medium0} = Upload0
     Props2 = maps:merge(PropsOverlay, Props1),
     import_text_props(Upload, Props2, Policy).
 
-%% Editorial defaults only apply to new images and PDFs. Replacing a medium must not
-%% restore text that an editor previously changed or deliberately removed.
+%% New resources receive text defaults. Explicit replacement imports reuse this
+%% mapping and then apply their overwrite/keep-text choices.
 import_text_props(#media_upload_rsc_props{id = insert_rsc, mime = Mime, medium = Medium}, Props, Policy)
         when Mime =:= <<"application/pdf">>; binary_part(Mime, 0, 6) =:= <<"image/">> ->
     Keys = [K || K <- [<<"title">>, <<"summary">>, <<"body">>],

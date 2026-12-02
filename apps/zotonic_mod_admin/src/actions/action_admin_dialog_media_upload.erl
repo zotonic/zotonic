@@ -133,7 +133,7 @@ event(#submit{message={media_upload, EventProps}, form=Form}, Context) ->
                                 %% insert fun
                                 fun(Ctx) -> m_media:insert_file(Upload, Props, Opts, Ctx) end,
                                 %% replace fun
-                                fun(Id, Ctx) -> m_media:replace_file(Upload, Id, Props, Opts, Ctx) end);
+                                fun(Id, Ctx) -> m_media:replace_file(Upload, Id, Props, replacement_options(Context) ++ Opts, Ctx) end);
         _ ->
             Text = ?__("Add a new media file", Context),
             z_render:growl(Text, upload_feedback(true, Text, UploadContext))
@@ -166,6 +166,12 @@ event(#submit{message={media_url, EventProps}}, Context) ->
                         fun(Id, Ctx) -> m_media:replace_url(Url, Id, Props, Opts, Ctx) end).
 
 
+replacement_options(Context) ->
+    [
+        {media_metadata_update, z_context:get_q(<<"media_metadata_update">>, Context) =:= <<"1">>},
+        {media_metadata_keep_text, z_context:get_q(<<"media_metadata_keep_text">>, Context) =:= <<"1">>}
+    ].
+
 add_content_group(EventProps, Props, Context) ->
     case content_group_id(
         proplists:get_value(content_group_id, EventProps),
@@ -188,13 +194,24 @@ handle_media_upload(<<"update">>, EventProps, Context, _InsertFun, ReplaceFun) -
     % Note: the 'stay' event argument is ignored here because we never redirect
     Actions = proplists:get_value(actions, EventProps, []),
     Id = proplists:get_value(id, EventProps),
-    MediaContext = z_context:set(admin_media_update_id, Id, Context),
+    MediaContext = case z_context:get_q(<<"media_metadata_update">>, Context) of
+        <<"1">> -> Context;
+        _ -> z_context:set(admin_media_update_id, Id, Context)
+    end,
     case ReplaceFun(Id, MediaContext) of
         {ok, _} ->
-            z_render:wire([
+            Context1 = z_render:wire([
                     {growl, [{text, ?__("Media item created.", Context)}]},
                     {dialog_close, []}
-                    | Actions], upload_feedback(false, undefined, Context));
+                    | Actions], upload_feedback(false, undefined, Context)),
+            case z_context:get_q(<<"media_metadata_update">>, Context) of
+                <<"1">> ->
+                    z_render:add_script([
+                        "setTimeout(() => window.z_admin_edit_version?.expectChange(",
+                        z_json:encode(Id), "), 0);"
+                    ], Context1);
+                _ -> Context1
+            end;
         {error, R} ->
             Text = error_message(R, Context),
             z_render:growl_error(Text, upload_feedback(true, Text, Context))

@@ -75,6 +75,17 @@ preserve_editorial_test() ->
         #media_upload_rsc_props{options = [], id = insert_rsc, mime = <<"application/pdf">>,
             medium = #{<<"exif">> => #{<<"license">> => <<"BY">>}}}, #{}, #context{})).
 
+replacement_metadata_test() ->
+    Props = #{<<"rights">> => <<"CR">>, <<"rights_attribution">> => <<"Editor">>,
+        <<"provenance_url">> => <<"https://example.com/existing">>},
+    Event = #media_upload_rsc_props{id = 123, mime = <<"image/jpeg">>,
+        medium = #{<<"exif">> => #{<<"license">> => <<"BY">>, <<"credit">> => <<"Agency">>}},
+        options = [{media_metadata_update, true}, {media_metadata_keep_text, true}]},
+    ?assertEqual(Props#{<<"rights">> => <<"BY">>, <<"rights_attribution">> => <<"Agency">>},
+        mod_copyright:observe_media_upload_rsc_props(Event, Props, #context{})),
+    ?assertEqual(Props, mod_copyright:observe_media_upload_rsc_props(
+        Event#media_upload_rsc_props{medium = #{}}, Props, #context{})).
+
 import(Exif, Props) ->
     mod_copyright:observe_media_upload_rsc_props(#media_upload_rsc_props{options = [],
         id = insert_rsc, mime = <<"image/jpeg">>, medium = #{<<"exif">> => Exif}}, Props, #context{}).

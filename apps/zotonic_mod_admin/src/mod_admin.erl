@@ -81,6 +81,25 @@ something in the sidebar just for persons, create a `_admin_edit_sidebar.person.
 
 
 
+### Reloading after resource changes
+
+After a successful server routine has committed resource changes, call
+`window.z_admin_edit_version?.expectChange(id)` in the browser. The edit-page
+version watcher reloads only when its displayed properties are stale. It handles
+notifications received before completion and performs a fresh version read for
+notifications that are delayed or missing. A no-op result disarms the request;
+a failed read expires after 30 seconds. Call this only after success, never when
+starting a mutation or after failure.
+
+Clean pages reload automatically. Unsaved edits in any watched form cause a
+reload confirmation dialog instead. Use
+`window.z_admin_edit_version?.expectChange(id, {mode: 'dialog'})` to always ask.
+The request is consumed once, including when the dialog is cancelled. It does
+not advance save versions or suppress the normal changed-page warning. Pending
+form saves defer the reload decision until they finish. Media metadata
+replacements use this same API after releasing their upload navigation guard.
+
+
 ### Overriding TinyMCE options
 
 If you need to override TinyMCE options; adding plugins, or setting other settings; you can create an
