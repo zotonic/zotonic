@@ -421,6 +421,12 @@ smtp_tls_options(Host) ->
         {versions, ['tlsv1.2', 'tlsv1.3']}
     ].
 
+smtp_tls_options_unverified() ->
+    [
+        {verify, verify_none},
+        {versions, ['tlsv1.2', 'tlsv1.3']}
+    ].
+
 smtp_ssl_option(Host, true) ->
     {sockopts, smtp_tls_options(Host)};
 smtp_ssl_option(Host, false) ->
@@ -581,11 +587,11 @@ spawn_send_checked(Id, Recipient, Email, RetryCt, Context, State) ->
                 {no_mx_lookups, State#state.smtp_no_mx_lookups},
                 {hostname, z_email:email_domain(Context)}
             ] ++ case State#state.smtp_relay of
-                    true -> [];
-                    false -> [{tls_options, smtp_tls_options(RecipientDomain)}]
-                 end ++ case State#state.smtp_relay of
                     true -> State#state.smtp_relay_opts;
-                    false -> [{relay, RecipientDomain}]
+                    false -> [
+                        {relay, RecipientDomain},
+                        {tls_options, smtp_tls_options_unverified()}
+                    ]
                  end,
             BccSmtpOpts = case z_utils:is_empty(State#state.smtp_bcc) of
                               true ->
@@ -597,11 +603,11 @@ spawn_send_checked(Id, Recipient, Email, RetryCt, Context, State) ->
                                         {no_mx_lookups, State#state.smtp_no_mx_lookups},
                                         {hostname, z_email:email_domain(Context)}
                                     ] ++ case State#state.smtp_relay of
-                                            true -> [];
-                                            false -> [{tls_options, smtp_tls_options(BccDomain)}]
-                                          end ++ case State#state.smtp_relay of
                                             true -> State#state.smtp_relay_opts;
-                                            false -> [{relay, BccDomain}]
+                                            false -> [
+                                                {relay, BccDomain},
+                                                {tls_options, smtp_tls_options_unverified()}
+                                            ]
                                           end
                           end,
             MessageId = message_id(Id, Context),
