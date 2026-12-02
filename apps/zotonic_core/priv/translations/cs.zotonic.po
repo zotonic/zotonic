@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:18\n"
+"PO-Revision-Date: 2026-12-02 14:37\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
 "MIME-Version: 1.0\n"
@@ -2995,7 +2995,7 @@ msgstr "Odstranění metadat"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:72
 msgid "Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped."
-msgstr "Odstranění metadat podporuje pouze obrázky. Metadata z PDF lze extrahovat, ale samotné soubory PDF se neodstraňují."
+msgstr "Odstranění metadat je podporováno pouze u obrázků. Metadata z PDF lze extrahovat, ale ze souborů PDF se neodstraňují."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:86
 msgid "Metadata stripping unavailable"
@@ -4166,7 +4166,7 @@ msgstr "Probíhá nové sestavování stromu kategorií. Tato operace může trv
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:6
 msgid "The edit page reloads when resource properties change. If you have unsaved edits, you will be asked before reloading."
-msgstr "Stránka pro úpravy se znovu načte, jakmile dojde ke změně vlastností zdroje. Pokud máte neuložené úpravy, budete před opětovným načtením dotázáni, zda je chcete uložit."
+msgstr "Stránka pro úpravy se znovu načte, když se změní vlastnosti zdroje. Pokud máte neuložené změny, budete před opětovným načtením požádáni o potvrzení."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:264
 msgid "The media privacy configuration is invalid. Please contact the site administrator."
@@ -4544,7 +4544,7 @@ msgstr "Aktualizovat"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:5
 msgid "Update dates, location, focus point, credit, source and license where metadata is available. The privacy settings determine which metadata can be used. Missing metadata leaves existing properties unchanged."
-msgstr "Pokud jsou metadata k dispozici, aktualizujte data, místo, hlavní téma, autory, zdroj a licenci. Nastavení ochrany osobních údajů určuje, která metadata lze použít. Chybějící metadata nemají vliv na stávající vlastnosti."
+msgstr "Pokud jsou metadata k dispozici, aktualizujte datum, polohu, bod zaostření, uvedení autora, zdroj a licenci. Nastavení ochrany soukromí určuje, která metadata lze použít. Chybějící metadata ponechají stávající vlastnosti beze změny."
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:3
 msgid "Update resource properties from the new file’s metadata"
@@ -16071,7 +16071,7 @@ msgstr "Komentář"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr "Při zaokrouhlování je třeba zohlednit počet desetinných míst"
+msgstr "Počet desetinných míst souřadnic při zaokrouhlování"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
@@ -16083,7 +16083,7 @@ msgstr "Tvůrce"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
 msgid "Credit / source"
-msgstr "Zdroj / autor"
+msgstr "Uvedení autora / zdroj"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
@@ -16103,7 +16103,7 @@ msgstr "Autorská práva v EXIF, práva v XMP, oznámení o autorských právech
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:28
 msgid "EXIF document name, XMP or PNG title, IPTC object name or headline, or PDF title."
-msgstr "Název souboru EXIF, název souboru XMP nebo PNG, název objektu IPTC nebo nadpis, případně název souboru PDF."
+msgstr "Název dokumentu v EXIF, titul v XMP nebo PNG, název objektu nebo nadpis v IPTC či titul PDF."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:32
 msgid "EXIF or XMP description, IPTC caption, PNG description, PDF subject, or image comments. Used for the summary and body when importing text is enabled."
@@ -16128,7 +16128,7 @@ msgstr "Metadata souboru"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:55
 msgid "Focus point"
-msgstr "Hlavní bod"
+msgstr "Bod zaostření"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:68
 msgid "GPS latitude and longitude from EXIF or XMP. These set the GPS coordinates of the created media resource. The location retention settings below control whether they are removed, rounded or kept exactly."
@@ -16201,7 +16201,7 @@ msgstr "Očištěno; informace o vykreslení zachovány"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr "U tohoto typu souboru není podpora pro odstranění vrstev"
+msgstr "Odstranění metadat není pro tento typ souboru podporováno"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
