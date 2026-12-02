@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:09\n"
+"PO-Revision-Date: 2026-12-02 14:18\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
 "MIME-Version: 1.0\n"
@@ -12335,7 +12335,7 @@ msgstr "フォルダパスが無効か、階層が深すぎます。階層は最
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:22
 msgctxt "media management"
 msgid "A recent import matches these folders, files and import settings. Resume it to reuse files and collections already saved, or start a new import to create another copy."
-msgstr ""
+msgstr "最近のインポートで、これらのフォルダ、ファイル、およびインポート設定に一致するものが存在します。すでに保存されているファイルやコレクションを再利用するには、そのインポートを再開してください。別のコピーを作成するには、新しいインポートを開始してください。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
@@ -12371,7 +12371,7 @@ msgstr "このコレクションを作成または接続できませんでした
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
 msgctxt "media management"
 msgid "Could not open the import session. Please try selecting the folder again."
-msgstr ""
+msgstr "インポートセッションを開くことができませんでした。フォルダをもう一度選択してみてください。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
@@ -12381,7 +12381,7 @@ msgstr "このファイルまたはフォルダを読み取ることができま
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
 msgid "Could not verify this file. Retry to check it again."
-msgstr ""
+msgstr "このファイルを確認できませんでした。もう一度確認してください。"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
@@ -12401,7 +12401,7 @@ msgstr "空のフォルダも含め、各フォルダがコレクションとな
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:24
 msgctxt "media management"
 msgid "File contents are checked before reuse. Changed files are reported without replacing existing media. Imports can be resumed for 30 days after their last activity."
-msgstr ""
+msgstr "ファイルは再利用前に内容が確認されます。変更されたファイルについては、既存のメディアを置き換えることなく報告されます。インポートは、最後の操作から30日間は再開可能です。"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:11
 msgctxt "media management"
@@ -12476,12 +12476,12 @@ msgstr "現在のファイルをこのアップロードしたファイルに置
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:28
 msgctxt "media management"
 msgid "Resume previous import"
-msgstr ""
+msgstr "前回のインポートを再開する"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:21
 msgctxt "media management"
 msgid "Resume previous import?"
-msgstr ""
+msgstr "前回のインポートを再開しますか？"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
 msgctxt "media management"
@@ -12536,17 +12536,17 @@ msgstr "一部のファイルを処理できませんでした。エラーメッ
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:27
 msgctxt "media management"
 msgid "Start new import"
-msgstr ""
+msgstr "新しいインポートを開始する"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:23
 msgctxt "media management"
 msgid "The previous import finished. Resuming will check the files and restore any missing connections."
-msgstr ""
+msgstr "前回のインポートが完了しました。再開すると、ファイルがチェックされ、欠落している接続が復元されます。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
 msgctxt "media management"
 msgid "This file differs from the previous import. Start a new import to save the changed file."
-msgstr ""
+msgstr "このファイルは前回のインポートとは異なります。変更されたファイルを保存するには、新しいインポートを開始してください。"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
