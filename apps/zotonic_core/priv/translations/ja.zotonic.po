@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 12:01\n"
+"PO-Revision-Date: 2026-12-02 14:09\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
 "MIME-Version: 1.0\n"
@@ -1121,7 +1121,8 @@ msgstr "添付メディア"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:84
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:13
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:26
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:62
 msgctxt "media management"
 msgid "Cancel"
 msgstr "キャンセル"
@@ -2358,7 +2359,7 @@ msgid "Error importing page from the remote server."
 msgstr "リモートサーバーからページをインポートする際にエラーが発生しました。"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:280
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:351
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:357
 msgid "Error uploading the file."
 msgstr "ファイルのアップロード中にエラーが発生しました。"
 
@@ -4516,8 +4517,8 @@ msgid "Upload to drop folder"
 msgstr "ドロップフォルダにアップロード"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:155
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:291
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:326
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:297
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:332
 msgid "Uploaded"
 msgstr "アップロード済み"
 
@@ -12326,17 +12327,22 @@ msgstr "あなたはこれを使用することを許可されていません。
 msgid "Zotonic can store uploaded and resized files in the cloud. Here you can configure the location and access keys for the cloud service."
 msgstr "Zotonicは、アップロードおよびサイズ変更されたファイルをクラウドに保存できます。ここでは、クラウドサービスの保存場所とアクセスキーを設定できます。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
 msgctxt "media management"
 msgid "A folder path is invalid or too deep. Use at most 32 levels."
 msgstr "フォルダパスが無効か、階層が深すぎます。階層は最大32レベルまでにしてください。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:22
+msgctxt "media management"
+msgid "A recent import matches these folders, files and import settings. Resume it to reuse files and collections already saved, or start a new import to create another copy."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
 msgid "Cancel remaining uploads"
 msgstr "残りのアップロードをキャンセルする"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
 msgctxt "media management"
 msgid "Cancelled"
 msgstr "中止"
@@ -12347,32 +12353,42 @@ msgctxt "media management"
 msgid "Choose folder"
 msgstr "フォルダを選択してください"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:43
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:46
 msgctxt "media management"
 msgid "Choose one file at a time for this upload. No files were uploaded."
 msgstr "このアップロードでは、一度に1つのファイルを選択してください。ファイルはアップロードされませんでした。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
 msgctxt "media management"
 msgid "Collection ready"
 msgstr "コレクションの準備完了"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
 msgctxt "media management"
 msgid "Could not create or connect this collection. Retry to continue."
 msgstr "このコレクションを作成または接続できませんでした。続行するには、もう一度お試しください。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
+msgctxt "media management"
+msgid "Could not open the import session. Please try selecting the folder again."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
 msgid "Could not read this file or folder"
 msgstr "このファイルまたはフォルダを読み取ることができませんでした"
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
+msgctxt "media management"
+msgid "Could not verify this file. Retry to check it again."
+msgstr ""
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
 msgid "Drop files here or choose files."
 msgstr "ここにファイルをドラッグするか、ファイルを選択してください。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
 msgctxt "media management"
 msgid "Drop files inside the text where you want to insert them."
 msgstr "ファイルを、挿入したいテキスト内のその場所にドラッグ＆ドロップしてください。"
@@ -12382,17 +12398,22 @@ msgctxt "media management"
 msgid "Each folder, including empty folders, becomes a collection. Otherwise the files are imported without creating collections. Existing collections are not merged."
 msgstr "空のフォルダも含め、各フォルダがコレクションとなります。それ以外の場合は、コレクションを作成せずにファイルがインポートされます。既存のコレクションは統合されません。"
 
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:24
+msgctxt "media management"
+msgid "File contents are checked before reuse. Changed files are reported without replacing existing media. Imports can be resumed for 30 days after their last activity."
+msgstr ""
+
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:11
 msgctxt "media management"
 msgid "Files and folders"
 msgstr "ファイルとフォルダ"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:44
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:47
 msgctxt "media management"
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
 msgstr "フォルダはアップロードできません。代わりに、そのフォルダ内のファイルを選択してください。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
 msgctxt "media management"
 msgid "Housekeeping file or folder"
 msgstr "管理用ファイルまたはフォルダ"
@@ -12402,7 +12423,7 @@ msgctxt "media management"
 msgid "Import as nested collections"
 msgstr "ネストされたコレクションとしてインポートする"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
 msgctxt "media management"
 msgid "Import finished. Saved files and collections have been kept."
 msgstr "インポートが完了しました。保存済みのファイルとコレクションは保持されています。"
@@ -12412,52 +12433,62 @@ msgctxt "media management"
 msgid "Import folders"
 msgstr "フォルダのインポート"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:38
 msgctxt "media management"
 msgid "Processing…"
 msgstr "処理中…"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
 msgctxt "media management"
 msgid "Reading folders… You can cancel before anything is uploaded."
 msgstr "フォルダの読み込み中… アップロードが開始される前であれば、いつでもキャンセルできます。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:51
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:54
 msgctxt "media management"
 msgid "Ready to upload. Choose Upload file to save your selected file."
 msgstr "アップロードの準備が整いました。「ファイルをアップロード」を選択して、選択したファイルを保存してください。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:40
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:43
 msgctxt "media management"
 msgid "Refresh media list"
 msgstr "メディア一覧を更新する"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:30
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
 msgctxt "media management"
 msgid "Remaining uploads were cancelled. Files already saved have been kept."
 msgstr "残りのアップロードはキャンセルされました。すでに保存されたファイルはそのまま残されています。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:60
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:63
 msgctxt "media management"
 msgid "Replace file"
 msgstr "ファイルを置き換える"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:55
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:58
 msgctxt "media management"
 msgid "Replace media file"
 msgstr "メディアファイルを置き換える"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:56
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
 msgctxt "media management"
 msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
 msgstr "現在のファイルをこのアップロードしたファイルに置き換えますか？以下で更新を選択しない限り、リソースとその既存のテキストはそのまま残ります。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:39
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:28
+msgctxt "media management"
+msgid "Resume previous import"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:21
+msgctxt "media management"
+msgid "Resume previous import?"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
 msgctxt "media management"
 msgid "Retry failed files"
 msgstr "失敗したファイルを再試行する"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
 msgctxt "media management"
 msgid "Retry failed imports"
 msgstr "インポートに失敗したものを再試行する"
@@ -12467,52 +12498,67 @@ msgctxt "media management"
 msgid "Review the files before uploading. Unreadable, unsupported and housekeeping files are skipped."
 msgstr "アップロードする前にファイルを確認してください。読み取れないファイル、サポートされていないファイル、および管理用ファイルは処理対象外となります。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
 msgctxt "media management"
 msgid "Save this page before dropping media into the editor."
 msgstr "エディタにメディアをドラッグ＆ドロップする前に、このページを保存してください。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:39
 msgctxt "media management"
 msgid "Saved"
 msgstr "保存済み"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
 msgctxt "media management"
 msgid "Saved in Media, but could not add to the collection. Retry to connect it."
 msgstr "「メディア」に保存されましたが、コレクションに追加できませんでした。もう一度接続を試みてください。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:38
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:41
 msgctxt "media management"
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
 msgstr "「メディア」に保存されていますが、添付できませんでした。「メディアアイテムを追加」を使用して接続してください。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
 msgctxt "media management"
 msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
 msgstr "「メディア」に保存されましたが、挿入位置が利用できなくなっています。「メディアを挿入」を使用して追加してください。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:12
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgctxt "media management"
 msgid "Skipped"
 msgstr "スキップしました"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:48
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:51
 msgctxt "media management"
 msgid "Some files could not be processed. See the error messages."
 msgstr "一部のファイルを処理できませんでした。エラーメッセージをご確認ください。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:27
+msgctxt "media management"
+msgid "Start new import"
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:23
+msgctxt "media management"
+msgid "The previous import finished. Resuming will check the files and restore any missing connections."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
+msgctxt "media management"
+msgid "This file differs from the previous import. Start a new import to save the changed file."
+msgstr ""
+
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
 msgstr "このファイルは、お客様のアカウントの最大アップロードサイズを超えています。より小さいファイルを選択してください。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
 msgctxt "media management"
 msgid "This file type or size is not allowed for your account."
 msgstr "お客様のアカウントでは、このファイルの種類またはサイズは使用できません。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
 msgctxt "media management"
 msgid "This folder import is too large. Choose fewer than 10,000 entries at a time."
 msgstr "このフォルダのインポートデータ量が多すぎます。一度にインポートするエントリ数は10,000件未満にしてください。"
@@ -12522,7 +12568,7 @@ msgctxt "media management"
 msgid "To include empty folders, drag the folder here. The folder picker only includes folders containing files."
 msgstr "空のフォルダを含めるには、そのフォルダをここにドラッグしてください。フォルダピッカーには、ファイルが含まれているフォルダのみが表示されます。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:12
 msgctxt "media management"
 msgid "Two dropped entries have the same relative path. Import them separately."
 msgstr "2つのインポート対象エントリの相対パスが同じです。それぞれ個別にインポートしてください。"
@@ -12532,42 +12578,42 @@ msgctxt "media management"
 msgid "Upload"
 msgstr "アップロード"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:23
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
 msgctxt "media management"
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
 msgstr "アップロードが完了しました。テキストにメディアが挿入されました。変更内容を保存するには、ページを保存してください。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:49
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:52
 msgctxt "media management"
 msgid "Upload complete. Your files have been saved."
 msgstr "アップロードが完了しました。ファイルが保存されました。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:37
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:40
 msgctxt "media management"
 msgid "Upload failed"
 msgstr "アップロードに失敗しました"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:47
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:50
 msgctxt "media management"
 msgid "Upload failed. Please try again."
 msgstr "アップロードに失敗しました。もう一度お試しください。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:41
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:44
 msgctxt "media management"
 msgid "Uploading"
 msgstr "アップロード中"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:50
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:53
 msgctxt "media management"
 msgid "Uploading and processing your files… Please keep this page open."
 msgstr "ファイルのアップロードと処理… このページは開いたままにしておいてください。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:22
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgctxt "media management"
 msgid "Uploading media to insert into your text… You can continue editing."
 msgstr "テキストに挿入するメディアをアップロード中… 編集を続けられます。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:37
 msgctxt "media management"
 msgid "Waiting"
 msgstr "待機中"
@@ -12577,60 +12623,60 @@ msgctxt "media management"
 msgid "You can find and edit your uploads in Media."
 msgstr "「メディア」で、自分がアップロードしたファイルを確認・編集できます。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
 msgctxt "media management"
 msgid "bytes"
 msgstr "バイト"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
 msgctxt "media management"
 msgid "{done} of {total} import entries completed"
 msgstr "{done} {total} のインポートエントリが完了しました"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:46
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:49
 msgctxt "media management"
 msgid "{filename} has a file type that is not supported here. Choose a different file."
 msgstr "{filename} のファイル形式はここではサポートされていません。別のファイルを選択してください。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgctxt "media management"
 msgid "{filename} is empty and will be skipped."
 msgstr "{filename} 空であるため、スキップされます。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:45
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:48
 msgctxt "media management"
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
 msgstr "{filename} は空です。内容のあるファイルを選択してください。フォルダはアップロードできません。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
 msgctxt "media management"
 msgid "{filename} is too large. The maximum file size is {size}."
 msgstr "{filename} は大きすぎます。ファイルの最大サイズは {size} です。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
 msgctxt "media management"
 msgid "{files} files in {folders} folders · {size} · {skipped} skipped"
 msgstr "{files} {folders} フォルダ内のファイル · {size} · {skipped} はスキップされました"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
+#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:45
 msgctxt "media management"
 msgid "{saved} of {total} files saved."
 msgstr "{total} 個中 {saved} 個のファイルを保存しました。"
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:294
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:330
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:300
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:336
 msgid "Could not upload"
 msgstr "アップロードできませんでした"
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:228
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:234
 msgid "Please choose one file only."
 msgstr "ファイルは1つだけお選びください。"
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:343
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:349
 msgid "The file upload is incomplete."
 msgstr "ファイルのアップロードが完了していません。"
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:323
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:329
 msgid "Uploaded, but could not connect"
 msgstr "アップロード済みですが、関連付けできませんでした"
 
