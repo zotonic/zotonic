@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:09\n"
+"PO-Revision-Date: 2026-12-02 14:18\n"
 "Last-Translator: \n"
 "Language-Team: Romanian\n"
 "MIME-Version: 1.0\n"
@@ -12385,7 +12385,7 @@ msgstr "Calea către un dosar este nevalidă sau prea adâncă. Utilizați cel m
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:22
 msgctxt "media management"
 msgid "A recent import matches these folders, files and import settings. Resume it to reuse files and collections already saved, or start a new import to create another copy."
-msgstr ""
+msgstr "Un import recent corespunde acestor foldere, fișiere și setări de import. Reluați-l pentru a reutiliza fișierele și colecțiile deja salvate sau începeți un nou import pentru a crea o altă copie."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
@@ -12421,7 +12421,7 @@ msgstr "Nu s-a putut crea sau conecta această colecție. Încercați din nou pe
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
 msgctxt "media management"
 msgid "Could not open the import session. Please try selecting the folder again."
-msgstr ""
+msgstr "Nu s-a putut deschide sesiunea de import. Vă rugăm să încercați să selectați din nou folderul."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
@@ -12431,7 +12431,7 @@ msgstr "Nu s-a putut citi acest fișier sau acest dosar"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
 msgid "Could not verify this file. Retry to check it again."
-msgstr ""
+msgstr "Nu s-a putut verifica acest fișier. Încercați din nou să îl verificați."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
@@ -12451,7 +12451,7 @@ msgstr "Fiecare dosar, inclusiv cele goale, devine o colecție. În caz contrar,
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:24
 msgctxt "media management"
 msgid "File contents are checked before reuse. Changed files are reported without replacing existing media. Imports can be resumed for 30 days after their last activity."
-msgstr ""
+msgstr "Conținutul fișierelor este verificat înainte de reutilizare. Fișierele modificate sunt semnalate fără a înlocui suportul existent. Importurile pot fi reluate în termen de 30 de zile de la ultima activitate."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:11
 msgctxt "media management"
@@ -12526,12 +12526,12 @@ msgstr "Doriți să înlocuiți fișierul actual cu acesta încărcat? Resursa �
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:28
 msgctxt "media management"
 msgid "Resume previous import"
-msgstr ""
+msgstr "Reia importul anterior"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:21
 msgctxt "media management"
 msgid "Resume previous import?"
-msgstr ""
+msgstr "Doriți să reluați importul anterior?"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
 msgctxt "media management"
@@ -12586,17 +12586,17 @@ msgstr "Unele fișiere nu au putut fi procesate. Consultați mesajele de eroare.
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:27
 msgctxt "media management"
 msgid "Start new import"
-msgstr ""
+msgstr "Începe un nou import"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:23
 msgctxt "media management"
 msgid "The previous import finished. Resuming will check the files and restore any missing connections."
-msgstr ""
+msgstr "Importul anterior s-a încheiat. La reluare, sistemul va verifica fișierele și va restabili eventualele conexiuni lipsă."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
 msgctxt "media management"
 msgid "This file differs from the previous import. Start a new import to save the changed file."
-msgstr ""
+msgstr "Acest fișier diferă de importul anterior. Porniți un nou import pentru a salva fișierul modificat."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
