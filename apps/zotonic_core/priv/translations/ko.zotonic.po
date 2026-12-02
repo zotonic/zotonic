@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:09\n"
+"PO-Revision-Date: 2026-12-02 14:18\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "MIME-Version: 1.0\n"
@@ -12338,7 +12338,7 @@ msgstr "폴더 경로가 올바르지 않거나 너무 깊습니다. 최대 32�
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:22
 msgctxt "media management"
 msgid "A recent import matches these folders, files and import settings. Resume it to reuse files and collections already saved, or start a new import to create another copy."
-msgstr ""
+msgstr "최근에 수행된 가져오기 작업이 이 폴더, 파일 및 가져오기 설정과 일치합니다. 이미 저장된 파일과 컬렉션을 다시 사용하려면 해당 가져오기 작업을 재개하거나, 새로운 복사본을 만들려면 새로운 가져오기 작업을 시작하세요."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
 msgctxt "media management"
@@ -12374,7 +12374,7 @@ msgstr "이 컬렉션을 생성하거나 연결할 수 없습니다. 계속하�
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
 msgctxt "media management"
 msgid "Could not open the import session. Please try selecting the folder again."
-msgstr ""
+msgstr "가져오기 세션을 열 수 없습니다. 폴더를 다시 선택해 주십시오."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
@@ -12384,7 +12384,7 @@ msgstr "이 파일 또는 폴더를 읽을 수 없습니다."
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
 msgid "Could not verify this file. Retry to check it again."
-msgstr ""
+msgstr "이 파일을 확인할 수 없습니다. 다시 시도하여 확인해 주세요."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
@@ -12404,7 +12404,7 @@ msgstr "빈 폴더를 포함한 각 폴더는 컬렉션으로 생성됩니다. �
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:24
 msgctxt "media management"
 msgid "File contents are checked before reuse. Changed files are reported without replacing existing media. Imports can be resumed for 30 days after their last activity."
-msgstr ""
+msgstr "파일은 재사용 전에 내용이 확인됩니다. 변경된 파일은 기존 미디어를 덮어쓰지 않고 보고됩니다. 가져오기 작업은 마지막 활동일로부터 30일 이내에 재개할 수 있습니다."
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:11
 msgctxt "media management"
@@ -12479,12 +12479,12 @@ msgstr "현재 파일을 이 업로드 파일로 대체하시겠습니까? 아�
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:28
 msgctxt "media management"
 msgid "Resume previous import"
-msgstr ""
+msgstr "이전 가져오기 계속하기"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:21
 msgctxt "media management"
 msgid "Resume previous import?"
-msgstr ""
+msgstr "이전 가져오기를 다시 진행하시겠습니까?"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
 msgctxt "media management"
@@ -12539,17 +12539,17 @@ msgstr "일부 파일을 처리할 수 없었습니다. 오류 메시지를 확�
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:27
 msgctxt "media management"
 msgid "Start new import"
-msgstr ""
+msgstr "새 가져오기 시작"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:23
 msgctxt "media management"
 msgid "The previous import finished. Resuming will check the files and restore any missing connections."
-msgstr ""
+msgstr "이전 가져오기가 완료되었습니다. 재개하면 파일을 확인하고 누락된 연결을 복원합니다."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
 msgctxt "media management"
 msgid "This file differs from the previous import. Start a new import to save the changed file."
-msgstr ""
+msgstr "이 파일은 이전에 가져온 파일과 다릅니다. 변경된 파일을 저장하려면 새로 가져오기를 시작하십시오."
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
