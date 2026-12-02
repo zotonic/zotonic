@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 12:00\n"
+"PO-Revision-Date: 2026-12-02 13:07\n"
 "Last-Translator: \n"
 "Language-Team: Thai\n"
 "MIME-Version: 1.0\n"
@@ -850,7 +850,7 @@ msgstr "กฎที่ประกาศแล้ว"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_config_privacy_panel.tpl:3
 msgid "Resource privacy and access rules determine who can read personal information."
-msgstr ""
+msgstr "กฎเกี่ยวกับความเป็นส่วนตัวของข้อมูลและสิทธิ์การเข้าถึงกำหนดว่าใครสามารถอ่านข้อมูลส่วนตัวได้"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:41
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:71
@@ -868,7 +868,7 @@ msgstr "กฎที่เปลี่ยนกลับ"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_config_privacy_panel.tpl:4
 msgid "Review access control rules"
-msgstr ""
+msgstr "ตรวจสอบกฎการควบคุมการเข้าถึง"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_change_category.tpl:17
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:183
@@ -1149,12 +1149,12 @@ msgstr "ลากไฟล์มาวางที่ใดก็ได้ใน
 #: zotonic_mod_admin/priv/templates/_admin_edit_connection_list.tpl:10
 msgctxt "media management"
 msgid "Drag files or folders here to upload and add them to this collection."
-msgstr ""
+msgstr "ลากไฟล์หรือโฟลเดอร์มาที่นี่เพื่ออัปโหลดและเพิ่มเข้าไปในคอลเลกชันนี้"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:116
 msgctxt "media management"
 msgid "Drag files or folders onto this page to add them to Media."
-msgstr ""
+msgstr "ลากไฟล์หรือโฟลเดอร์มาวางบนหน้านี้เพื่อเพิ่มเข้าไปในส่วน Media."
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:120
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:11
@@ -1171,7 +1171,7 @@ msgstr "ไฟล์ / เนื้อหาสื่อ"
 #: zotonic_mod_fileuploader/priv/templates/admin.tpl:12
 msgctxt "media management"
 msgid "Files upload immediately. Folders are reviewed before importing."
-msgstr ""
+msgstr "ไฟล์จะถูกอัปโหลดทันที ส่วนโฟลเดอร์จะได้รับการตรวจสอบก่อนการนำเข้า"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:36
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:37
@@ -1429,7 +1429,7 @@ msgstr "+ เพิ่มบล็อคหน้า"
 
 #: zotonic_mod_admin/priv/templates/_rsc_edge_collection_count.tpl:3
 msgid "1 item"
-msgstr ""
+msgstr "1 รายการ"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_title.tpl:2
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:32
@@ -1699,7 +1699,7 @@ msgstr "สื่อที่แนบมา"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:51
 msgid "Audio/video conversion and video previews"
-msgstr ""
+msgstr "การแปลงไฟล์เสียง/วิดีโอ และการดูตัวอย่างวิดีโอ"
 
 #: zotonic_mod_admin/src/mod_admin.erl:581
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:41
@@ -1782,11 +1782,11 @@ msgstr "ล้างแคชแล้ว"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:7
 msgid "Capabilities"
-msgstr ""
+msgstr "ความสามารถ"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:64
 msgid "Capabilities and versions could not be retrieved."
-msgstr ""
+msgstr "ไม่สามารถค้นหาข้อมูลเกี่ยวกับคุณสมบัติและเวอร์ชันได้"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:8
 msgid "Category name:"
@@ -2622,7 +2622,7 @@ msgstr "หากไม่ได้เลือกช่องนี้ ผู�
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:27
 msgid "Image identification and previews"
-msgstr ""
+msgstr "การระบุภาพและดูตัวอย่าง"
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:21
 msgid "ImageMagick (local)"
@@ -2699,11 +2699,11 @@ msgstr "รายการต่อหน้า"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:12
 msgid "Keep editing"
-msgstr ""
+msgstr "ต่อ tụcแก้ไข"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:8
 msgid "Keep existing title, summary and body"
-msgstr ""
+msgstr "รักษาชื่อเรื่อง บทสรุป และเนื้อหาเดิมไว้"
 
 #: zotonic_mod_admin/priv/templates/_edit_medium_language.tpl:14
 msgid "Language independent"
@@ -2773,7 +2773,7 @@ msgstr "แซนด์บ็อกซ์ท้องถิ่น"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:44
 msgid "Local tools"
-msgstr ""
+msgstr "เครื่องมือท้องถิ่น"
 
 #: zotonic_mod_admin/priv/templates/_admin_menu.tpl:82
 #: zotonic_site_status/priv/templates/_menu.tpl:5
@@ -2920,19 +2920,19 @@ msgstr "อัพเดตสื่อแล้ว"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:262
 msgid "Metadata could not be removed safely from this image. The upload has been stopped."
-msgstr ""
+msgstr "ไม่สามารถลบข้อมูลเมตาดาต้าออกจากภาพนี้ได้อย่างปลอดภัย การอัปโหลดได้ถูกหยุดลงแล้ว"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:78
 msgid "Metadata stripping"
-msgstr ""
+msgstr "การลบข้อมูลเมตาดาต้า"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:72
 msgid "Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped."
-msgstr ""
+msgstr "การลบข้อมูลเมตาดาต้าสนับสนุนเฉพาะภาพเท่านั้น ข้อมูลเมตาดาต้าของ PDF สามารถถูกสกัดออกมาได้ แต่ไฟล์ PDF จะไม่ถูกลบข้อมูลเมตาดาต้า"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:86
 msgid "Metadata stripping unavailable"
-msgstr ""
+msgstr "ไม่สามารถลบข้อมูลเมตาได้"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:32
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:33
@@ -3158,7 +3158,7 @@ msgstr "ไม่ได้รับการคุ้มครอง"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:42
 msgid "Not reported"
-msgstr ""
+msgstr "ยังไม่มีการรายงาน"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:35
 msgid "Not running"
@@ -3201,7 +3201,7 @@ msgstr "การวางแนวภาพ"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:75
 msgid "PDF metadata extraction"
-msgstr ""
+msgstr "การสกัดข้อมูลเมตาดาต้าจากไฟล์ PDF"
 
 #: zotonic_mod_admin/priv/templates/blocks/_admin_edit_block_li_header.tpl:4
 #: zotonic_mod_admin/priv/templates/blocks/_admin_edit_block_li_text.tpl:4
@@ -3262,7 +3262,7 @@ msgstr "ภาพรวมของเพจ"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_parent_collections.tpl:5
 msgid "Part of collection:"
-msgstr ""
+msgstr "ส่วนหนึ่งของคอลเลกชัน:"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:6
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:10
@@ -3486,11 +3486,11 @@ msgstr "โหลดหน้าใหม่"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:10
 msgid "Reload updated page"
-msgstr ""
+msgstr "โหลดหน้าใหม่ที่อัปเดตแล้ว"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:13
 msgid "Reloading discards any unsaved changes on this page. Continue?"
-msgstr ""
+msgstr "การโหลดหน้าใหม่จะลบการเปลี่ยนแปลงที่ยังไม่บันทึกบนหน้านี้ทั้งหมด คุณต้องการดำเนินการต่อหรือไม่?"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:27
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:29
@@ -3579,7 +3579,7 @@ msgstr "ดำเนินการติดตั้งสคีมาของ
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:69
 msgid "Runner availability and tool capabilities are cached for up to one minute. Failed probes are retried after five seconds. Refresh this page to check again."
-msgstr ""
+msgstr "ข้อมูลเกี่ยวกับความพร้อมใช้งานของ Runner และความสามารถของเครื่องมือจะถูกเก็บไว้ในแคชเป็นเวลาสูงสุดหนึ่งนาที การตรวจสอบที่ล้มเหลวจะได้รับการลองใหม่หลังจากผ่านไปห้าวินาที โปรดรีเฟรชหน้านี้เพื่อตรวจสอบอีกครั้ง"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance_state.tpl:2
@@ -4099,11 +4099,11 @@ msgstr "ต้นไม้หมวดหมู่กำลังสร้าง
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:6
 msgid "The edit page reloads when resource properties change. If you have unsaved edits, you will be asked before reloading."
-msgstr ""
+msgstr "หน้าแก้ไขจะโหลดใหม่เมื่อคุณสมบัติของทรัพยากรเปลี่ยนแปลง หากคุณมีการแก้ไขที่ยังไม่บันทึก ระบบจะถามความเห็นของคุณก่อนที่จะโหลดใหม่"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:264
 msgid "The media privacy configuration is invalid. Please contact the site administrator."
-msgstr ""
+msgstr "การตั้งค่าความเป็นส่วนตัวของสื่อไม่ถูกต้อง โปรดติดต่อผู้ดูแลเว็บไซต์"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:7
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:38
@@ -4144,7 +4144,7 @@ msgstr "ข้อความคำค้นหาว่างเปล่า"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:11
 msgid "The resource properties have changed. Reload the page to display the updated values."
-msgstr ""
+msgstr "คุณสมบัติของทรัพยากรได้เปลี่ยนแปลงแล้ว โปรดโหลดหน้าใหม่เพื่อแสดงค่าที่อัปเดต"
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:80
 msgid "The search index is rebuilding. Depending on the database size, this can take a long time."
@@ -4242,7 +4242,7 @@ msgstr "ไฟล์นี้มีขนาดใหญ่เกินไป"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:260
 msgid "This image cannot be uploaded because metadata stripping is required, but no capable media processor is available."
-msgstr ""
+msgstr "ไม่สามารถอัปโหลดภาพนี้ได้ เนื่องจากจำเป็นต้องลบข้อมูลเมตา แต่ไม่มีโปรแกรมประมวลผลสื่อที่สามารถทำงานนี้ได้"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_flags.tpl:5
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:8
@@ -4299,7 +4299,7 @@ msgstr "ทรัพยากรนี้สร้างขึ้นโดยโ
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:53
 msgid "This runner does not report FFmpeg capabilities."
-msgstr ""
+msgstr "โปรแกรมนี้ไม่รายงานความสามารถของ FFmpeg"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:69
 msgid "This runs the site's schema installation again and stops and restarts the site. Your existing data will be preserved. Continue?"
@@ -4355,7 +4355,7 @@ msgstr "การเชื่อมต่อมากเกินไประบ
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:5
 msgid "Tool / version"
-msgstr ""
+msgstr "เครื่องมือ / เวอร์ชัน"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:13
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:21
@@ -4419,7 +4419,7 @@ msgstr "ไม่ได้เผยแพร่"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:54
 msgid "Unreachable"
-msgstr ""
+msgstr "ไม่สามารถติดต่อได้"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
@@ -4477,11 +4477,11 @@ msgstr "อัปเดต"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:5
 msgid "Update dates, location, focus point, credit, source and license where metadata is available. The privacy settings determine which metadata can be used. Missing metadata leaves existing properties unchanged."
-msgstr ""
+msgstr "อัปเดตวันที่ สถานที่ จุดเน้น เครดิต แหล่งที่มา และใบอนุญาต หากมีข้อมูลเมตาดาต้า การตั้งค่าความเป็นส่วนตัวจะกำหนดว่าข้อมูลเมตาดาต้าใดสามารถใช้ได้ หากข้อมูลเมตาดาต้าขาดหายไป คุณสมบัติที่มีอยู่จะไม่เปลี่ยนแปลง"
 
 #: zotonic_mod_admin/priv/templates/_media_upload_metadata_options.tpl:3
 msgid "Update resource properties from the new file’s metadata"
-msgstr ""
+msgstr "อัปเดตคุณสมบัติของทรัพยากรจากข้อมูลเมตาของไฟล์ใหม่"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:17
 msgid "Update selected pages"
@@ -4882,7 +4882,7 @@ msgstr "เยี่ยมชมเว็บไซต์"
 
 #: zotonic_mod_admin/priv/templates/_rsc_edge_collection_count.tpl:5
 msgid "{count} items"
-msgstr ""
+msgstr "{count} รายการ"
 
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:25
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:221
@@ -5261,11 +5261,11 @@ msgstr "โปรดกรอกโมดูลคีย์และค่าส
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:4
 #: zotonic_mod_admin_config/src/mod_admin_config.erl:114
 msgid "Privacy"
-msgstr ""
+msgstr "ความเป็นส่วนตัว"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:7
 msgid "Privacy settings are managed by the modules that collect or publish information."
-msgstr ""
+msgstr "การตั้งค่าความเป็นส่วนตัวถูกจัดการโดยโมดูลที่เก็บรวบรวมหรือเผยแพร่ข้อมูล"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_panel.tpl:29
 msgid "Regenerate certificate"
@@ -5482,7 +5482,7 @@ msgstr "Windows"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_privacy.tpl:9
 msgid "You do not have permission to change privacy settings."
-msgstr ""
+msgstr "คุณไม่มีสิทธิ์ในการเปลี่ยนแปลงการตั้งค่าความเป็นส่วนตัว"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:170
 msgid "You must be an administrator to view or change the email configuration."
@@ -7048,7 +7048,7 @@ msgstr "มีตัวชี้วัดการวิเคราะห์ท
 
 #: zotonic_mod_analytics/priv/templates/_admin_config_privacy_panel.tpl:2
 msgid "Analytics"
-msgstr ""
+msgstr "การวิเคราะห์"
 
 #: zotonic_mod_analytics/priv/templates/_admin_config_privacy_panel.tpl:4
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:2
@@ -7540,7 +7540,7 @@ msgstr "ระยะเวลาการเก็บรักษา"
 
 #: zotonic_mod_analytics/priv/templates/_admin_config_privacy_panel.tpl:3
 msgid "Review which measurements collect information and their retention limits."
-msgstr ""
+msgstr "ตรวจสอบว่าการวัดค่าใดที่เก็บข้อมูลและระยะเวลาการเก็บรักษาข้อมูลนั้น"
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_event_options.tpl:5
 msgid "SMTP (Email) — sent, retries, failures and bounces"
@@ -9979,7 +9979,7 @@ msgstr "คลิกเพื่อเปลี่ยนการตั้งค
 
 #: zotonic_mod_cookie_consent/priv/templates/_admin_config_privacy_panel.tpl:2
 msgid "Cookie consent"
-msgstr ""
+msgstr "การยินยอมเกี่ยวกับคุกกี้"
 
 #: zotonic_mod_cookie_consent/priv/templates/_admin_edit_content.name.cookie_consent.tpl:6
 msgid "Cookie consent settings"
@@ -9999,7 +9999,7 @@ msgstr "คำอธิบายโดยละเอียดของประ
 
 #: zotonic_mod_cookie_consent/priv/templates/_admin_config_privacy_panel.tpl:3
 msgid "Edit cookie consent information"
-msgstr ""
+msgstr "แก้ไขข้อมูลการยินยอมเกี่ยวกับคุกกี้"
 
 #: zotonic_mod_cookie_consent/priv/templates/_admin_edit_content.name.cookie_consent.tpl:19
 msgid "Functional"
@@ -12333,7 +12333,7 @@ msgstr "Zotonic สามารถจัดเก็บไฟล์ที่อ�
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
 msgctxt "media management"
 msgid "A folder path is invalid or too deep. Use at most 32 levels."
-msgstr ""
+msgstr "เส้นทางโฟลเดอร์ไม่ถูกต้อง หรือลึกเกินไป โปรดใช้ไม่เกิน 32 ระดับ"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
 msgctxt "media management"
@@ -12349,7 +12349,7 @@ msgstr "ถูกยกเลิก"
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_picker.tpl:4
 msgctxt "media management"
 msgid "Choose folder"
-msgstr ""
+msgstr "เลือกโฟลเดอร์"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:43
 msgctxt "media management"
@@ -12359,17 +12359,17 @@ msgstr "เลือกไฟล์หนึ่งไฟล์ต่อครั
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
 msgctxt "media management"
 msgid "Collection ready"
-msgstr ""
+msgstr "พร้อมสำหรับการจัดแสดง"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
 msgctxt "media management"
 msgid "Could not create or connect this collection. Retry to continue."
-msgstr ""
+msgstr "ไม่สามารถสร้างหรือเชื่อมต่อคอลเลกชันนี้ได้ โปรดลองอีกครั้งเพื่อดำเนินการต่อ"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
 msgctxt "media management"
 msgid "Could not read this file or folder"
-msgstr ""
+msgstr "ไม่สามารถอ่านไฟล์หรือโฟลเดอร์นี้ได้"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_dropzone.tpl:9
 msgctxt "media management"
@@ -12384,12 +12384,12 @@ msgstr "ลากและวางไฟล์ลงในส่วนข้อ
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:8
 msgctxt "media management"
 msgid "Each folder, including empty folders, becomes a collection. Otherwise the files are imported without creating collections. Existing collections are not merged."
-msgstr ""
+msgstr "ทุกโฟลเดอร์ รวมถึงโฟลเดอร์ที่ว่าง จะกลายเป็นคอลเลกชัน มิฉะนั้น ไฟล์จะถูกนำเข้าโดยไม่สร้างคอลเลกชัน คอลเลกชันที่มีอยู่จะไม่ถูกรวมกัน"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:11
 msgctxt "media management"
 msgid "Files and folders"
-msgstr ""
+msgstr "ไฟล์และโฟลเดอร์"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:44
 msgctxt "media management"
@@ -12399,22 +12399,22 @@ msgstr "ไม่สามารถอัปโหลดโฟลเดอร์
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
 msgctxt "media management"
 msgid "Housekeeping file or folder"
-msgstr ""
+msgstr "ไฟล์หรือโฟลเดอร์สำหรับการจัดการภายใน"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:7
 msgctxt "media management"
 msgid "Import as nested collections"
-msgstr ""
+msgstr "นำเข้าเป็นคอลเลกชันแบบซ้อน"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
 msgctxt "media management"
 msgid "Import finished. Saved files and collections have been kept."
-msgstr ""
+msgstr "การนำเข้าเสร็จสิ้นแล้ว ไฟล์และคอลเลกชันที่บันทึกไว้ยังคงอยู่"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:4
 msgctxt "media management"
 msgid "Import folders"
-msgstr ""
+msgstr "นำเข้าโฟลเดอร์"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
 msgctxt "media management"
@@ -12424,7 +12424,7 @@ msgstr "กำลังประมวลผล…"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
 msgctxt "media management"
 msgid "Reading folders… You can cancel before anything is uploaded."
-msgstr ""
+msgstr "การอ่านโฟลเดอร์… คุณสามารถยกเลิกได้ก่อนที่จะมีการอัปโหลดข้อมูลใดๆ"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:51
 msgctxt "media management"
@@ -12444,17 +12444,17 @@ msgstr "การอัปโหลดที่เหลือถูกยกเ
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:60
 msgctxt "media management"
 msgid "Replace file"
-msgstr ""
+msgstr "แทนที่ไฟล์"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:55
 msgctxt "media management"
 msgid "Replace media file"
-msgstr ""
+msgstr "เปลี่ยนไฟล์สื่อ"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:56
 msgctxt "media management"
 msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
-msgstr ""
+msgstr "จะแทนที่ไฟล์ปัจจุบันด้วยไฟล์ที่อัปโหลดนี้หรือไม่? ทรัพยากรและข้อความที่มีอยู่จะยังคงอยู่ เว้นแต่คุณจะเลือกอัปเดตพวกมันด้านล่าง"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:39
 msgctxt "media management"
@@ -12464,12 +12464,12 @@ msgstr "ลองอีกครั้งกับไฟล์ที่ล้ม
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
 msgctxt "media management"
 msgid "Retry failed imports"
-msgstr ""
+msgstr "ลองนำเข้าใหม่สำหรับข้อมูลที่นำเข้าไม่สำเร็จ"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:6
 msgctxt "media management"
 msgid "Review the files before uploading. Unreadable, unsupported and housekeeping files are skipped."
-msgstr ""
+msgstr "ตรวจสอบไฟล์ก่อนอัปโหลด ไฟล์ที่อ่านไม่ได้ ไฟล์ที่ไม่ได้รับการสนับสนุน และไฟล์ที่ไม่ได้ใช้งานจะถูกข้ามไป"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
 msgctxt "media management"
@@ -12484,7 +12484,7 @@ msgstr "บันทึกแล้ว"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
 msgctxt "media management"
 msgid "Saved in Media, but could not add to the collection. Retry to connect it."
-msgstr ""
+msgstr "ได้บันทึกไว้ใน Media แล้ว แต่ไม่สามารถเพิ่มเข้าไปในคอลเลกชันได้ โปรดลองเชื่อมต่อใหม่"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:38
 msgctxt "media management"
@@ -12519,17 +12519,17 @@ msgstr "ประเภทหรือขนาดไฟล์นี้ไม่
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
 msgctxt "media management"
 msgid "This folder import is too large. Choose fewer than 10,000 entries at a time."
-msgstr ""
+msgstr "การนำเข้าโฟลเดอร์นี้มีขนาดใหญ่เกินไป โปรดเลือกจำนวนรายการน้อยกว่า 10,000 รายการต่อครั้ง"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:10
 msgctxt "media management"
 msgid "To include empty folders, drag the folder here. The folder picker only includes folders containing files."
-msgstr ""
+msgstr "หากต้องการรวมโฟลเดอร์ที่ว่าง ให้ลากโฟลเดอร์มาที่นี่ เครื่องมือเลือกโฟลเดอร์จะรวมเฉพาะโฟลเดอร์ที่มีไฟล์อยู่เท่านั้น"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
 msgctxt "media management"
 msgid "Two dropped entries have the same relative path. Import them separately."
-msgstr ""
+msgstr "มีสองรายการที่ถูกลบออกซึ่งมีเส้นทางสัมพัทธ์เดียวกัน โปรดนำเข้าแต่ละรายการแยกกัน"
 
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:14
 msgctxt "media management"
@@ -12589,7 +12589,7 @@ msgstr "ไบต์"
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
 msgctxt "media management"
 msgid "{done} of {total} import entries completed"
-msgstr ""
+msgstr "{done} {total} ได้นำเข้าข้อมูลเสร็จสิ้นแล้ว"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:46
 msgctxt "media management"
@@ -12599,7 +12599,7 @@ msgstr "ประเภทไฟล์ของ {filename} ไม่รองร
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
 msgctxt "media management"
 msgid "{filename} is empty and will be skipped."
-msgstr ""
+msgstr "{filename} เป็นช่องว่างและจะถูกข้ามไป"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:45
 msgctxt "media management"
@@ -12614,7 +12614,7 @@ msgstr "{filename} ใหญ่เกินไป ขนาดไฟล์สู
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
 msgctxt "media management"
 msgid "{files} files in {folders} folders · {size} · {skipped} skipped"
-msgstr ""
+msgstr "{files} ไฟล์ในโฟลเดอร์ {folders} · {size} · {skipped} ถูกข้ามไป"
 
 #: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
 msgctxt "media management"
@@ -15898,229 +15898,229 @@ msgstr "{count} จากคำสั่งค้นหาในรายกา�
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:89
 msgid "0 decimal places — approximately 100 km"
-msgstr ""
+msgstr "0 ตำแหน่งทศนิยม — ประมาณ 100 กม."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:90
 msgid "1 decimal place — approximately 10 km"
-msgstr ""
+msgstr "1 ตำแหน่งทศนิยม — ประมาณ 10 กม."
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:91
 msgid "2 decimal places — approximately 1 km"
-msgstr ""
+msgstr "2 ตำแหน่งทศนิยม — ประมาณ 1 กิโลเมตร"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:92
 msgid "3 decimal places — approximately 100 m"
-msgstr ""
+msgstr "3 ตำแหน่งทศนิยม — ประมาณ 100 เมตร"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:93
 msgid "4 decimal places — approximately 10 m"
-msgstr ""
+msgstr "4 ตำแหน่งทศนิยม — ประมาณ 10 เมตร"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:94
 msgid "5 decimal places — approximately 1 m"
-msgstr ""
+msgstr "5 ตำแหน่งทศนิยม — ประมาณ 1 เมตร"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:95
 msgid "6 decimal places — approximately 0.1 m"
-msgstr ""
+msgstr "6 ตำแหน่งทศนิยม — ประมาณ 0.1 เมตร"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:18
 msgid "All metadata"
-msgstr ""
+msgstr "ข้อมูลเมตาทั้งหมด"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:112
 msgid "Apply recommended privacy settings"
-msgstr ""
+msgstr "ใช้การตั้งค่าความเป็นส่วนตัวที่แนะนำ"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:107
 msgid "Body (full description)"
-msgstr ""
+msgstr "เนื้อหา (คำอธิบายเต็ม)"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:63
 msgid "Camera"
-msgstr ""
+msgstr "กล้อง"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:64
 msgid "Camera make and model, lens information, aperture, shutter speed, ISO and other exposure settings from EXIF. Camera make and model can also come from XMP. Camera and lens serial numbers are excluded."
-msgstr ""
+msgstr "ยี่ห้อและรุ่นกล้อง ข้อมูลเลนส์ รูรับแสง ความเร็วชัตเตอร์ ISO และการตั้งค่าการรับแสงอื่น ๆ จาก EXIF ยี่ห้อและรุ่นกล้องยังสามารถมาจาก XMP ได้ด้วย แต่ไม่รวมหมายเลขซีเรียลของกล้องและเลนส์"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:59
 msgid "Capture date"
-msgstr ""
+msgstr "วันที่บันทึก"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:116
 msgid "Check media sandbox and runner capabilities"
-msgstr ""
+msgstr "ตรวจสอบความสามารถของ media sandbox และ runner"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:24
 msgid "Comment"
-msgstr ""
+msgstr "ความคิดเห็น"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:86
 msgid "Coordinate decimal places when rounding"
-msgstr ""
+msgstr "ให้ปรับให้จำนวนทศนิยมตรงกันเมื่อปัดเศษ"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:255
 msgid "Could not save media privacy settings. Check the selected values."
-msgstr ""
+msgstr "ไม่สามารถบันทึกการตั้งค่าความเป็นส่วนตัวของสื่อได้ โปรดตรวจสอบค่าที่เลือกไว้"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:35
 msgid "Creator"
-msgstr ""
+msgstr "ผู้สร้าง"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:47
 msgid "Credit / source"
-msgstr ""
+msgstr "เครดิต / แหล่งที่มา"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:36
 msgid "Dataset"
-msgstr ""
+msgstr "ชุดข้อมูล"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:98
 msgid "Distances indicate the approximate spacing between rounded latitude values. Longitude spacing is smaller away from the equator."
-msgstr ""
+msgstr "ระยะทางดังกล่าวแสดงถึงระยะห่างประมาณระหว่างค่าละติจูดที่ได้รับการปัดเศษ ส่วนระยะห่างของลองจิจูดจะลดลงเมื่อห่างจากเส้นศูนย์สูตร"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:36
 msgid "EXIF artist, XMP creator, IPTC by-line, PNG author, or PDF author."
-msgstr ""
+msgstr "ผู้สร้าง EXIF, ผู้สร้าง XMP, ผู้ระบุชื่อผู้เขียน IPTC, ผู้สร้างไฟล์ PNG หรือผู้สร้างไฟล์ PDF"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:40
 msgid "EXIF copyright, XMP rights, IPTC copyright notice, or PNG copyright text."
-msgstr ""
+msgstr "ลิขสิทธิ์ EXIF, สิทธิ์ XMP, ประกาศลิขสิทธิ์ IPTC หรือข้อความลิขสิทธิ์ PNG"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:28
 msgid "EXIF document name, XMP or PNG title, IPTC object name or headline, or PDF title."
-msgstr ""
+msgstr "ชื่อไฟล์ EXIF, ชื่อ XMP หรือ PNG, ชื่อวัตถุหรือหัวข้อ IPTC หรือชื่อ PDF"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:32
 msgid "EXIF or XMP description, IPTC caption, PNG description, PDF subject, or image comments. Used for the summary and body when importing text is enabled."
-msgstr ""
+msgstr "คำอธิบาย EXIF หรือ XMP, คำบรรยาย IPTC, คำอธิบาย PNG, หัวข้อ PDF หรือคำอธิบายในภาพ ใช้สำหรับส่วนสรุปและเนื้อหาหลัก เมื่อเปิดใช้งานการนำเข้าข้อความ"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:60
 msgid "EXIF original, digitized and image dates, or the PNG modification timestamp. The first valid date, preferring original capture time, then digitized time, then image modification time, fills the created resource's start date, end date and original publication date."
-msgstr ""
+msgstr "ข้อมูล EXIF ดั้งเดิม วันที่แปลงเป็นดิจิทัล และวันที่ของภาพ หรือเวลาที่แก้ไขไฟล์ PNG วันที่ที่ถูกต้องแรก (โดยให้เวลาถ่ายภาพต้นฉบับเป็นลำดับแรก ตามด้วยเวลาแปลงเป็นดิจิทัล และเวลาแก้ไขภาพ) จะถูกใช้เพื่อกรอกวันที่เริ่มต้น วันที่สิ้นสุด และวันที่เผยแพร่ต้นฉบับของทรัพยากรที่สร้างขึ้น"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:56
 msgid "EXIF subject area, converted to a focus point for image cropping."
-msgstr ""
+msgstr "พื้นที่หัวข้อ EXIF ที่ถูกแปลงเป็นจุดโฟกัสสำหรับการตัดภาพ"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:81
 msgid "Exact coordinates"
-msgstr ""
+msgstr "พิกัดที่แม่นยำ"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "File metadata"
-msgstr ""
+msgstr "ข้อมูลเมตาดาต้าของไฟล์"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:55
 msgid "Focus point"
-msgstr ""
+msgstr "จุดเน้น"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:68
 msgid "GPS latitude and longitude from EXIF or XMP. These set the GPS coordinates of the created media resource. The location retention settings below control whether they are removed, rounded or kept exactly."
-msgstr ""
+msgstr "ละติจูดและลองจิจูด GPS จาก EXIF หรือ XMP ข้อมูลเหล่านี้กำหนดพิกัด GPS ของทรัพยากรสื่อที่สร้างขึ้น การตั้งค่าการเก็บรักษาตำแหน่งด้านล่างจะควบคุมว่าข้อมูลดังกล่าวจะถูกลบ ปัดเศษ หรือเก็บไว้อย่างแม่นยำ"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:44
 msgid "IPTC keywords, XMP subjects, PNG Keywords text or PDF keywords."
-msgstr ""
+msgstr "คำสำคัญ IPTC, หัวข้อ XMP, ข้อความคำสำคัญ PNG หรือคำสำคัญ PDF"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:48
 msgid "IPTC or XMP credit and source information, including Creative Commons attribution. With the Copyright module enabled, these fill attribution, provenance and source URL on new media resources."
-msgstr ""
+msgstr "ข้อมูลเครดิตและแหล่งที่มาใน IPTC หรือ XMP รวมถึงการระบุแหล่งที่มาตาม Creative Commons เมื่อเปิดใช้งานโมดูลลิขสิทธิ์ ข้อมูลเหล่านี้จะถูกกรอกลงในส่วนการระบุแหล่งที่มา ที่มา และ URL ของแหล่งที่มาในทรัพยากรสื่อใหม่"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:8
 msgid "Image pixels, color profiles, colorspace, animation and rendering orientation are preserved. Identifying information in filenames, visible image content, or retained text is not anonymized."
-msgstr ""
+msgstr "พิกเซลของภาพ โปรไฟล์สี พื้นที่สี การเคลื่อนไหว และทิศทางการเรนเดอร์จะถูกรักษาไว้ ข้อมูลที่สามารถระบุตัวตนได้ในชื่อไฟล์ เนื้อหาภาพที่มองเห็นได้ หรือข้อความที่เก็บไว้ จะไม่ถูกลบข้อมูลส่วนบุคคล"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:73
 msgid "Location retention"
-msgstr ""
+msgstr "การเก็บรักษาข้อมูลตำแหน่ง"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:251
 msgid "Media privacy settings saved."
-msgstr ""
+msgstr "การตั้งค่าความเป็นส่วนตัวของสื่อได้บันทึกแล้ว"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:7
 msgid "Metadata stripping covers JPEG, PNG and GIF. PDF and other formats are not stripped. Their extracted metadata is subject to the retention settings below."
-msgstr ""
+msgstr "การลบข้อมูลเมตาดาต้าครอบคลุมไฟล์ JPEG, PNG และ GIF ส่วนไฟล์ PDF และรูปแบบอื่น ๆ จะไม่ถูกลบข้อมูลเมตาดาต้าที่สกัดออกมาจะขึ้นอยู่กับตั้งค่าการเก็บรักษาข้อมูลดังต่อไปนี้"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:48
 msgid "PNG text"
-msgstr ""
+msgstr "ข้อความ PNG"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:104
 msgid "Populate empty resource text from retained metadata"
-msgstr ""
+msgstr "เติมข้อความทรัพยากรที่ว่างจากข้อมูลเมตาที่เก็บไว้"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:83
 msgid "Removing or rounding location retains only recognized fields and discards raw metadata containers, even when All metadata is selected. With Selected fields, Location must also be selected. Rounding reduces precision; it does not guarantee anonymity."
-msgstr ""
+msgstr "การลบหรือปรับตำแหน่งให้กลมจะเก็บไว้เฉพาะฟิลด์ที่ได้รับการยอมรับเท่านั้น และทิ้งคอนเทนเนอร์เมตาดาต้าดิบ แม้เมื่อเลือก \"เมตาดาต้าทั้งหมด\" ด้วย หากเลือก \"ฟิลด์ที่เลือก\" ก็ต้องเลือก \"ตำแหน่ง\" ด้วย การปรับให้กลมจะลดความแม่นยำ และไม่รับประกันความเป็นนิรนาม"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:16
 msgid "Retain extracted metadata in Zotonic"
-msgstr ""
+msgstr "เก็บรักษาข้อมูลเมตาดาต้าที่สกัดไว้ใน Zotonic"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:74
 msgid "Retained GPS coordinates are used for the created media resource's location."
-msgstr ""
+msgstr "พิกัด GPS ที่เก็บไว้จะถูกใช้เพื่อกำหนดตำแหน่งของทรัพยากรสื่อที่สร้างขึ้น"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:14
 msgid "Retention and location settings affect stored metadata only. Enable file stripping to remove embedded metadata from downloadable images."
-msgstr ""
+msgstr "การตั้งค่าการเก็บรักษาและตำแหน่งมีผลต่อข้อมูลเมตาดาต้าที่เก็บไว้เท่านั้น เปิดใช้งานการลบข้อมูลเมตาดาต้าที่ฝังอยู่เพื่อลบข้อมูลเมตาดาต้าที่ฝังอยู่จากภาพที่ดาวน์โหลดได้"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:80
 msgid "Rounded coordinates"
-msgstr ""
+msgstr "พิกัดแบบกลม"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:19
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:25
 msgid "Selected fields"
-msgstr ""
+msgstr "ช่องข้อมูลที่เลือก"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:12
 msgid "Strip metadata from uploaded images"
-msgstr ""
+msgstr "ลบข้อมูลเมตาจากภาพที่อัปโหลด"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:2
 msgid "Stripped; rendering information preserved"
-msgstr ""
+msgstr "ถูกลบข้อมูล; ข้อมูลการเรนเดอร์ยังคงอยู่"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_edit_media_metadata_extra.tpl:4
 msgid "Stripping is not supported for this file type"
-msgstr ""
+msgstr "การลบชั้นไม่ได้รับการสนับสนุนสำหรับประเภทไฟล์นี้"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:115
 msgid "The recommended settings strip image metadata, retain title, description, copyright and focus point, and remove locations, capture dates and camera information."
-msgstr ""
+msgstr "การตั้งค่าที่แนะนำจะลบข้อมูลเมตาดาต้าของภาพ แต่ยังคงไว้ชื่อเรื่อง คำอธิบาย ลิขสิทธิ์ และจุดโฟกัส พร้อมทั้งลบข้อมูลสถานที่ วันที่ถ่ายภาพ และข้อมูลกล้อง"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:9
 msgid "The stored media privacy configuration is invalid. Save valid settings to allow uploads again."
-msgstr ""
+msgstr "การตั้งค่าความเป็นส่วนตัวของสื่อที่เก็บไว้ไม่ถูกต้อง โปรดบันทึกการตั้งค่าที่ถูกต้องเพื่อให้สามารถอัปโหลดได้อีกครั้ง"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:109
 msgid "These defaults apply only to new resources. Supplied editorial text is preserved. Without a metadata title, the filename remains the title fallback."
-msgstr ""
+msgstr "ค่าเริ่มต้นเหล่านี้ใช้กับทรัพยากรใหม่เท่านั้น ข้อความบรรณาธิการที่ระบุไว้จะถูกรักษาไว้ หากไม่มีชื่อในข้อมูลเมตาดาต้า ชื่อไฟล์จะยังคงถูกใช้เป็นชื่อสำรอง"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:6
 msgid "These settings apply to future uploads and replacements. Existing files and previously imported resource text are not changed."
-msgstr ""
+msgstr "การตั้งค่าเหล่านี้จะใช้กับการอัปโหลดและการแทนที่ในอนาคตเท่านั้น ไฟล์ที่มีอยู่และข้อความทรัพยากรที่นำเข้ามาก่อนหน้านี้จะไม่ถูกเปลี่ยนแปลง"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:4
 msgid "Uploaded media"
-msgstr ""
+msgstr "สื่อที่อัปโหลดแล้ว"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:13
 msgid "When enabled, supported image uploads fail if stripping is unavailable or cannot be verified. Retained descriptive fields are stored in Zotonic, not written back into the downloadable image."
-msgstr ""
+msgstr "เมื่อเปิดใช้งาน ฟีเจอร์การอัปโหลดภาพที่ได้รับการสนับสนุนจะล้มเหลว หากการตัดข้อมูลส่วนเกินไม่สามารถใช้งานได้ หรือไม่สามารถตรวจสอบได้ ส่วนข้อมูลอธิบายที่เก็บไว้จะถูกจัดเก็บใน Zotonic และไม่ถูกเขียนกลับเข้าไปในภาพที่สามารถดาวน์โหลดได้"
 
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:52
 msgid "XMP license links, rights statements and usage terms. With the Copyright module enabled, a recognized license fills the new media resource’s License property. Other license text remains in the retained metadata."
-msgstr ""
+msgstr "ลิงก์ใบอนุญาต XMP, คำชี้แจงสิทธิ และเงื่อนไขการใช้งาน เมื่อเปิดใช้งานโมดูลลิขสิทธิ์ ใบอนุญาตที่ได้รับการยอมรับจะถูกกรอกลงในคุณสมบัติ \"ใบอนุญาต\" ของทรัพยากรสื่อใหม่ ส่วนข้อความใบอนุญาตอื่น ๆ จะยังคงอยู่ในข้อมูลเมตาที่เก็บไว้"
 
 #: zotonic_mod_media_exif/src/mod_media_exif.erl:253
 msgid "You do not have permission to change these settings."
-msgstr ""
+msgstr "คุณไม่มีสิทธิ์ในการเปลี่ยนแปลงการตั้งค่าเหล่านี้"
 
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
