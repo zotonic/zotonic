@@ -455,7 +455,7 @@ duplicate(Id, DupProps, DupOpts, Context) when is_integer(Id) ->
                         is_escape_texts = false
                     },
                     FilteredProps = props_filter_protected(RawProps, RscUpd),
-                    SafeDupProps = escape_props(true, DupProps, Context),
+                    SafeDupProps = z_sanitize:escape_props(DupProps, Context),
                     % Convert date in DupProps to UTC, determine timezone
                     Tz = timezone(Id, SafeDupProps, DupOpts, Context),
                     IsAllDay = case maps:get(<<"date_is_all_day">>, DupProps, undefined) of
@@ -1300,11 +1300,6 @@ insert_edge(Rsc, Direction, Predicate, Thing, Context) ->
                           }),
             ok
     end.
-
-escape_props(true, Props, Context) ->
-    z_sanitize:escape_props(Props, Context);
-escape_props(false, Props, Context) ->
-    z_sanitize:escape_props_check(Props, Context).
 
 escape_props(true, Props, FollowUrls, Context) ->
     z_sanitize:escape_props(Props, FollowUrls, Context);

@@ -26,8 +26,13 @@ sanitize_html_test() ->
         % An editor default is not permission to approve arbitrary filtered HTML.
         ok = m_config:set_value(site, link_nofollow, false, C),
         ?assertEqual(WithoutReferrer, filter_sanitize_html:sanitize_html(Default, C)),
-        ?assertEqual(<<"<a href=\"https://external.test/\" rel=\"nofollow\">Link</a>">>,
-            filter_sanitize_html:sanitize_html(<<"<a href=\"https://external.test/\">Link</a>">>, C))
+        Sanitized = filter_sanitize_html:sanitize_html(
+            <<"<a href=\"https://external.test/\">Link</a>">>, C),
+        % Attribute order is not part of the sanitizer's contract.
+        {ok, {<<"a">>, Attrs, [<<"Link">>]}} = z_html_parse:parse(Sanitized),
+        ?assertEqual(
+            [{<<"href">>, <<"https://external.test/">>}, {<<"rel">>, <<"nofollow">>}],
+            lists:sort(Attrs))
     after
         lists:foreach(fun
             ({Key, undefined}) -> m_config:delete(site, Key, C);
