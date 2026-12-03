@@ -1,5 +1,6 @@
 {# Self-contained editor integration; no mod_editor_tinymce templates or assets. #}
 {% block _editor %}
+{% include "_editor_link_policy.tpl" id=id %}
 {% lib "css/editor-tiptap.css" "css/editor-tiptap-body.css" "css/z.editor-fullscreen.css" %}
 {% all include "_editor_tiptap_head.tpl" %}
 {# Profiles must be available before widgets can initialize the bundled editor. #}

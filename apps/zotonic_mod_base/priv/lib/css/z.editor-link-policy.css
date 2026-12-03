@@ -1,0 +1,7 @@
+/* Help belongs to the approval checkbox, aligned with its label text. */
+.tox .z-link-policy-help,
+.z-tiptap-link-panel .z-link-policy-help {
+    margin: 4px 0 0 24px;
+    font-size: 0.875em;
+    line-height: 1.4;
+}

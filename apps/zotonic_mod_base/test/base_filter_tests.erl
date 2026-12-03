@@ -7,6 +7,34 @@
 
 -define(fequal(A, B),  true = (abs(A - B) < 0.001)).
 
+sanitize_html_test() ->
+    ok = z_sites_manager:await_startup(zotonic_site_testsandbox),
+    C = z_acl:sudo(z_context:new(zotonic_site_testsandbox)),
+    Keys = [link_noreferrer, link_nofollow],
+    Previous = [{Key, m_config:get_value(site, Key, C)} || Key <- Keys],
+    Html = <<"<a href=\"https://external.test/\" target=\"_blank\">Link</a>">>,
+    try
+        lists:foreach(fun(Key) -> ok = m_config:delete(site, Key, C) end, Keys),
+        Default = filter_sanitize_html:sanitize_html(Html, C),
+        ?assertNotEqual(nomatch, binary:match(Default, <<"rel=\"nofollow noopener noreferrer\"">>)),
+        ?assertEqual(Default, filter_sanitize_html:sanitize_html(binary_to_list(Html), C)),
+        ?assertEqual(Default, filter_sanitize_html:sanitize_html(#trans{tr = [{en, Html}]}, C)),
+        ?assertEqual(undefined, filter_sanitize_html:sanitize_html(undefined, C)),
+        ok = m_config:set_value(site, link_noreferrer, false, C),
+        WithoutReferrer = filter_sanitize_html:sanitize_html(Default, C),
+        ?assertNotEqual(nomatch, binary:match(WithoutReferrer, <<"rel=\"nofollow noopener\"">>)),
+        % An editor default is not permission to approve arbitrary filtered HTML.
+        ok = m_config:set_value(site, link_nofollow, false, C),
+        ?assertEqual(WithoutReferrer, filter_sanitize_html:sanitize_html(Default, C)),
+        ?assertEqual(<<"<a href=\"https://external.test/\" rel=\"nofollow\">Link</a>">>,
+            filter_sanitize_html:sanitize_html(<<"<a href=\"https://external.test/\">Link</a>">>, C))
+    after
+        lists:foreach(fun
+            ({Key, undefined}) -> m_config:delete(site, Key, C);
+            ({Key, Value}) -> m_config:set_value(site, Key, Value, C)
+        end, Previous)
+    end.
+
 is_site_url_test() ->
     ok = z_sites_manager:await_startup(zotonic_site_testsandbox),
     C = z_context:new(zotonic_site_testsandbox),

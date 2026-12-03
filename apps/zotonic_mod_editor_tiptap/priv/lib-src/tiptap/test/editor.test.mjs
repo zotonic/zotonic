@@ -5,13 +5,14 @@ import { JSDOM } from 'jsdom';
 import { cleanPaste, importHTML, exportHTML, safeUrl } from '../content.js';
 
 const bundle = await readFile(new URL('../../../lib/js/zotonic-editor-tiptap.js', import.meta.url), 'utf8');
+const linkPolicyScript = await readFile(new URL('../../../../../zotonic_mod_base/priv/lib/js/z.editor-link-policy.js', import.meta.url), 'utf8');
 const profilesTemplate = await readFile(new URL('../../../templates/_editor_tiptap_profiles.tpl', import.meta.url), 'utf8');
 const profilesScript = profilesTemplate.replace(/{#[\s\S]*?#}/g, '').replace(/{%\s*(?:block \w+|endblock)\s*%}/g, '');
 const parsing = new JSDOM('');
 globalThis.document = parsing.window.document;
 globalThis.NodeFilter = parsing.window.NodeFilter;
 
-function page(content = '<p>Hello world</p>', configuration = {}, profile = 'advanced') {
+function page(content = '<p>Hello world</p>', configuration = {}, profile = 'advanced', policy) {
     const dom = new JSDOM('<form id="form"><label for="body-en">Body</label><textarea id="body-en" name="body$en" lang="en" class="z_editor-init"></textarea><section hidden id="nl"><textarea id="body-nl" name="body$nl" lang="nl" class="z_editor-init"></textarea></section></form>', {
         url: 'https://example.test/admin/edit/1', pretendToBeVisual: true, runScripts: 'outside-only'
     });
@@ -31,10 +32,334 @@ function page(content = '<p>Hello world</p>', configuration = {}, profile = 'adv
     if (profile !== null) window.document.body.dataset.editorProfile = profile;
     window.eval(profilesScript);
     Object.assign(window.z_editor_tiptap_config, configuration);
+    if (policy) {
+        window.eval(linkPolicyScript);
+        window.z_editor_link_policy.configure({ id: null, can_approve: true, nofollow: true,
+            noreferrer: true, urls: [], ...policy }, {
+            status: 'Link status:', allow: 'Allow follow', scope: 'Whole page', follow: 'Follow allowed', nofollow: 'Nofollow', local: 'Local'
+        });
+    }
     window.eval(bundle);
     window.z_editor.init();
     return { window, events, api: window.z_editor, close: () => { window.z_editor.remove(); window.close(); } };
 }
+
+test('link dialog preserves placeholders and escapes attributes through save and reload', () => {
+    for (const url of ['{{ foobar }}', 'https://external.test/{{ foobar }}',
+        '{{ foobar }}?q="x"&b=2', 'https://external.test/{{ foobar }}?q="x"&b=2']) {
+        const p = page('<p>Link</p>', {}, 'advanced', {});
+        try {
+            const editor = p.api.get('body-en');
+            editor.commands.setTextSelection({ from: 1, to: 5 });
+            p.window.document.querySelector('[data-command="link"]').click();
+            const panel = p.window.document.querySelector('.z-tiptap-link-panel');
+            const input = panel.querySelector('input[type="text"]');
+            input.value = url;
+            input.dispatchEvent(new p.window.Event('input'));
+            panel.querySelector('button').click();
+            assert.equal(p.window.document.querySelector('.z-tiptap-link-panel'), null);
+            p.api.save();
+            const html = p.window.document.querySelector('#body-en').value;
+            assert.ok(html.includes('{{ foobar }}'));
+            if (url.includes('"')) {
+                assert.ok(html.includes('&quot;x&quot;&amp;b=2'));
+                assert.ok(!html.includes('?q="x"'));
+            }
+            const parsed = p.window.document.createElement('template');
+            parsed.innerHTML = html;
+            assert.equal(parsed.content.querySelectorAll('a').length, 1);
+            assert.equal(parsed.content.querySelector('a').getAttribute('href'), url);
+            editor.commands.setContent(html);
+            editor.commands.setTextSelection(2);
+            p.window.document.querySelector('[data-command="link"]').click();
+            assert.equal(p.window.document.querySelector('.z-tiptap-link-panel input[type="text"]').value, url);
+        } finally { p.close(); }
+    }
+});
+
+test('link dialog rejects javascript URLs without altering the existing link', () => {
+    for (const url of ['javascript:alert(1)', 'JaVaScRiPt:alert(1)',
+        'java\nscript:alert(1)', 'javascript:{{ foobar }}']) {
+        const p = page('<p><a href="/safe">Link</a></p>', {}, 'advanced', {});
+        try {
+            const editor = p.api.get('body-en');
+            const before = editor.getHTML();
+            editor.commands.setTextSelection(2);
+            p.window.document.querySelector('[data-command="link"]').click();
+            const panel = p.window.document.querySelector('.z-tiptap-link-panel');
+            const input = panel.querySelector('input[type="text"]');
+            input.value = url;
+            input.dispatchEvent(new p.window.Event('input'));
+            panel.querySelector('button').click();
+            assert.ok(panel.isConnected);
+            assert.equal(input.checkValidity(), false);
+            assert.equal(editor.getHTML(), before);
+            assert.equal(p.window.document.querySelector('[name="link_follow_url_list"]'), null);
+        } finally { p.close(); }
+    }
+});
+
+test('pasting over a known URL cannot change its approval, including undo/redo', () => {
+    const url = 'https://external.test/page';
+    for (const approved of [false, true]) {
+        const p = page(`<p><a href="${url}">Link</a></p>`, {}, 'advanced', { urls: approved ? [url] : [] });
+        try {
+            p.window.ClipboardEvent = p.window.Event;
+            const editor = p.api.get('body-en');
+            editor.commands.setTextSelection({ from: 1, to: 5 });
+            editor.view.pasteHTML(`<a href="${url}" rel="${approved ? 'nofollow' : ''}">Pasted</a>`);
+            const policy = p.window.z_editor_link_policy.forField(p.window.document.querySelector('#body-en'));
+            assert.equal(policy.follows(url), approved);
+            assert.equal(editor.getHTML().includes('nofollow'), !approved);
+            editor.commands.undo();
+            assert.equal(policy.follows(url), approved);
+            editor.commands.redo();
+            assert.equal(policy.follows(url), approved);
+            assert.equal(p.window.document.querySelector('[name="link_follow_url_list"]'), null);
+        } finally { p.close(); }
+    }
+});
+
+test('link status is labeled and hidden until a nonblank URL is entered', () => {
+    for (const can_approve of [true, false]) {
+        const p = page('<p>Hello</p>', {}, 'advanced', { can_approve });
+        try {
+            p.api.get('body-en').commands.setTextSelection(2);
+            p.window.document.querySelector('[data-command="link"]').click();
+            const panel = p.window.document.querySelector('.z-tiptap-link-panel');
+            const status = panel.querySelector('[role="status"]');
+            const input = panel.querySelector('input[type="text"]');
+            const enter = value => {
+                input.value = value;
+                input.dispatchEvent(new p.window.Event('input'));
+            };
+            assert.equal(status.hidden, true);
+            assert.equal(status.querySelector('span').textContent, '');
+            enter('   ');
+            assert.equal(status.hidden, true);
+            enter('https://external.test/');
+            assert.equal(status.hidden, false);
+            assert.equal(status.querySelector('strong').textContent, 'Link status:');
+            assert.equal(status.textContent, 'Link status: Nofollow');
+            for (const url of ['/about', 'https://example.test/about', '//example.test/about',
+                'mailto:editor@example.test', '{{ foobar }}']) {
+                enter(url);
+                assert.equal(status.hidden, false);
+                assert.equal(status.textContent, 'Link status: Local', url);
+            }
+            enter('');
+            assert.equal(status.hidden, true);
+            assert.equal(status.querySelector('span').textContent, '');
+        } finally { p.close(); }
+    }
+});
+
+test('browser-valid external URL forms remain eligible for approval', () => {
+    const urls = ['https:\\external.test/path', 'https:external.test/path',
+        '\\\\external.test/path', '/\\external.test/path', '\\/external.test/path',
+        'HTTPS://external.test/a b', '//external.test/café',
+        'https://external.test/{{ foobar }}', 'https://{{ host }}/path'];
+    for (const url of urls) {
+        const p = page('<p>Hello</p>', {}, 'advanced', {});
+        try {
+            const editor = p.api.get('body-en');
+            editor.commands.setTextSelection({ from: 1, to: 6 });
+            p.window.document.querySelector('[data-command="link"]').click();
+            const panel = p.window.document.querySelector('.z-tiptap-link-panel');
+            const input = panel.querySelector('input[type="text"]');
+            input.value = url;
+            input.dispatchEvent(new p.window.Event('input'));
+            const checkbox = panel.querySelector('input[type="checkbox"]');
+            assert.equal(checkbox.disabled, false, url);
+            assert.equal(checkbox.checked, false, url);
+            assert.equal(panel.querySelector('[role="status"]').textContent, 'Link status: Nofollow', url);
+            checkbox.click();
+            panel.querySelector('button').click();
+            assert.equal(p.window.document.querySelector('[name="link_follow_url_list"]').value, url);
+            assert.doesNotMatch(editor.getAttributes('link').rel, /nofollow/);
+        } finally { p.close(); }
+    }
+});
+
+test('link help is grouped with its checkbox and status reflects the pending choice', () => {
+    const p = page('<p><a href="https://external.test/">Link</a></p>', {}, 'advanced', {});
+    try {
+        p.api.get('body-en').commands.setTextSelection(2);
+        p.window.document.querySelector('[data-command="link"]').click();
+        const panel = p.window.document.querySelector('.z-tiptap-link-panel');
+        const checkbox = panel.querySelector('input[type="checkbox"]');
+        const help = p.window.document.getElementById(checkbox.getAttribute('aria-describedby'));
+        assert.equal(help.parentElement, checkbox.closest('.z-tiptap-link-approval'));
+        checkbox.click();
+        assert.match(panel.textContent, /Follow allowed/);
+        assert.doesNotMatch(panel.textContent, /Nofollow/);
+        checkbox.click();
+        assert.match(panel.textContent, /Nofollow/);
+    } finally { p.close(); }
+});
+
+test('URL approval is pending with the form and follows editor undo/redo', () => {
+    const url = 'https://external.test/page';
+    const p = page(`<p><a href="${url}">Link</a></p>`, {}, 'advanced', {});
+    try {
+        const editor = p.api.get('body-en');
+        editor.commands.setTextSelection(2);
+        p.window.document.querySelector('[data-command="link"]').click();
+        const panel = p.window.document.querySelector('.z-tiptap-link-panel');
+        assert.match(panel.textContent, /Nofollow/);
+        panel.querySelector('input[type="checkbox"]').checked = true;
+        panel.querySelector('button').click();
+        const field = p.window.document.querySelector('[name="link_follow_url_list"]');
+        assert.equal(field.value, url);
+        assert.equal(editor.getAttributes('link').rel, 'noreferrer');
+        editor.commands.undo();
+        assert.equal(field.value, '');
+        editor.commands.redo();
+        assert.equal(field.value, url);
+        p.api.save();
+        assert.match(p.window.document.querySelector('#body-en').value, /noreferrer/);
+    } finally { p.close(); }
+});
+
+test('cancel leaves approval unchanged; a new destination does not inherit approval', () => {
+    const url = 'https://external.test/page';
+    const p = page(`<p><a href="${url}">Link</a></p>`, {}, 'advanced', { urls: [url] });
+    try {
+        p.api.get('body-en').commands.setTextSelection(2);
+        p.window.document.querySelector('[data-command="link"]').click();
+        const panel = p.window.document.querySelector('.z-tiptap-link-panel');
+        const input = panel.querySelector('input[type="text"]');
+        input.value = 'https://other.test/';
+        input.dispatchEvent(new p.window.Event('input'));
+        assert.equal(panel.querySelector('input[type="checkbox"]').checked, false);
+        panel.querySelectorAll('button')[1].click();
+        assert.equal(p.window.document.querySelector('[name="link_follow_url_list"]'), null);
+        assert.equal(p.api.get('body-en').getAttributes('link').href, url);
+    } finally { p.close(); }
+});
+
+test('eligible editors can opt out of the follow default; paste uses that default', () => {
+    const p = page('<p>Hello</p>', {}, 'advanced', { nofollow: false, noreferrer: false });
+    try {
+        const editor = p.api.get('body-en');
+        editor.commands.setTextSelection({ from: 1, to: 6 });
+        p.window.document.querySelector('[data-command="link"]').click();
+        const panel = p.window.document.querySelector('.z-tiptap-link-panel');
+        const input = panel.querySelector('input[type="text"]');
+        input.value = 'https://external.test/'; input.dispatchEvent(new p.window.Event('input'));
+        assert.equal(panel.querySelector('input[type="checkbox"]').checked, true);
+        panel.querySelector('input[type="checkbox"]').checked = false;
+        panel.querySelector('button').click();
+        assert.equal(p.window.document.querySelector('[name="link_follow_url_list"]'), null);
+        assert.equal(editor.getAttributes('link').rel, 'nofollow');
+        editor.commands.insertContent('<a href="https://pasted.test/">Paste</a>');
+        assert.equal(p.window.document.querySelector('[name="link_follow_url_list"]').value, 'https://pasted.test/');
+    } finally { p.close(); }
+});
+
+test('unprivileged editors retain approvals but cannot add approvals', () => {
+    const url = 'https://external.test/page';
+    const p = page(`<p><a href="${url}">Link</a></p>`, {}, 'advanced', { can_approve: false, nofollow: false, urls: [url] });
+    try {
+        const editor = p.api.get('body-en');
+        editor.commands.setTextSelection(2);
+        p.window.document.querySelector('[data-command="link"]').click();
+        const panel = p.window.document.querySelector('.z-tiptap-link-panel');
+        assert.equal(panel.querySelector('input[type="checkbox"]'), null);
+        assert.match(panel.textContent, /Follow allowed/);
+        panel.querySelectorAll('button')[1].click();
+        editor.commands.insertContent('<a href="https://pasted.test/">Paste</a>');
+        assert.equal(p.window.document.querySelector('[name="link_follow_url_list"]'), null);
+    } finally { p.close(); }
+});
+
+function approveLink(p, id, url, follow = true) {
+    const editor = p.api.get(id);
+    editor.commands.setTextSelection({ from: 1, to: editor.state.doc.content.size - 1 });
+    p.window.document.querySelector(`#${id}-editor`).closest('.z-tiptap').querySelector('[data-command="link"]').click();
+    const panel = p.window.document.querySelector('.z-tiptap-link-panel');
+    const input = panel.querySelector('input[type="text"]');
+    input.value = url;
+    input.dispatchEvent(new p.window.Event('input'));
+    panel.querySelector('input[type="checkbox"]').checked = follow;
+    panel.querySelector('button').click();
+}
+
+test('undo and redo of a new link restore its approval, preserving existing approvals', () => {
+    const url = 'https://external.test/new';
+    for (const existing of [false, true]) {
+        const p = page('<p>Hello</p>', {}, 'advanced', { urls: existing ? [url] : [] });
+        try {
+            const editor = p.api.get('body-en');
+            const policy = p.window.z_editor_link_policy.forField(p.window.document.querySelector('#body-en'));
+            approveLink(p, 'body-en', url);
+            assert.equal(policy.follows(url), true);
+            editor.commands.undo();
+            assert.doesNotMatch(editor.getHTML(), /external.test/);
+            assert.equal(policy.follows(url), existing);
+            editor.commands.redo();
+            assert.match(editor.getHTML(), /external.test/);
+            assert.equal(policy.follows(url), true);
+        } finally { p.close(); }
+    }
+});
+
+test('paste approvals follow undo and redo, but deleting links preserves approval', () => {
+    const url = 'https://external.test/pasted';
+    const p = page('<p>Hello</p>', {}, 'advanced', { nofollow: false });
+    try {
+        const editor = p.api.get('body-en');
+        const policy = p.window.z_editor_link_policy.forField(p.window.document.querySelector('#body-en'));
+        editor.commands.setTextSelection({ from: 1, to: 6 });
+        p.window.ClipboardEvent = p.window.Event;
+        editor.view.pasteHTML(`<a href="${url}">Pasted</a>`);
+        assert.equal(policy.follows(url), true);
+        editor.commands.undo();
+        assert.equal(policy.follows(url), false);
+        editor.commands.redo();
+        assert.equal(policy.follows(url), true);
+        editor.commands.selectAll();
+        editor.commands.deleteSelection();
+        assert.doesNotMatch(editor.getHTML(), /external.test/);
+        assert.equal(policy.follows(url), true);
+    } finally { p.close(); }
+});
+
+test('undo in one language does not overwrite a later approval in another', () => {
+    const url = 'https://external.test/shared';
+    const p = page('<p>Hello</p>', {}, 'advanced', {});
+    try {
+        p.window.document.querySelector('#nl').hidden = false;
+        p.api.init();
+        const policy = p.window.z_editor_link_policy.forField(p.window.document.querySelector('#body-en'));
+        approveLink(p, 'body-en', url);
+        approveLink(p, 'body-nl', url);
+        p.api.get('body-en').commands.undo();
+        assert.equal(policy.follows(url), true);
+        assert.match(p.api.get('body-nl').getHTML(), /external.test/);
+        p.api.get('body-en').commands.redo();
+        assert.equal(policy.follows(url), true);
+    } finally { p.close(); }
+});
+
+test('form reset discards pending URL approvals shared by language editors', async () => {
+    const url = 'https://external.test/page';
+    const html = `<p><a href="${url}">Link</a></p>`;
+    const p = page(html, {}, 'advanced', {});
+    try {
+        const field = p.window.document.querySelector('#body-en');
+        field.defaultValue = html;
+        const policy = p.window.z_editor_link_policy.forField(field);
+        assert.equal(policy, p.window.z_editor_link_policy.forField(p.window.document.querySelector('#body-nl')));
+        policy.set(url, true);
+        assert.equal(policy.follows(url), true);
+        field.form.reset();
+        await new Promise(resolve => p.window.setTimeout(resolve, 10));
+        assert.equal(policy.follows(url), false);
+        assert.equal(field.form.querySelector('[name="link_follow_url_list"]'), null);
+        assert.match(p.api.get('body-en').getHTML(), /nofollow/);
+    } finally { p.close(); }
+});
 
 test('media comments survive import/export, including Unicode and comment delimiters', () => {
     const options = { caption: 'Caf\u00e9 - title', align: 'left', crop: 'crop', extra: { value: 2 } };

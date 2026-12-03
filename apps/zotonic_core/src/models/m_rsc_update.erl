@@ -29,6 +29,14 @@ Resource update helper module used by `m_rsc`.
 This module contains insert/update/delete/merge routines for resources and is logically part of the `m_rsc` model implementation.
 It is not exposed as a standalone model path endpoint.
 
+With ACL checks enabled, saves check both resource permissions and property
+permissions for every changed property, after normalization and update observers.
+Inserts check all resulting properties, including provisional insert defaults.
+Property checks use `insert` or `update` and the resource id (also for inserts).
+A denied property rejects the complete save with `{error, eacces}`. Nested values
+and translations are authorized by their top-level property. Unchanged properties
+are not checked. Sudo and `{is_acl_check, false}` retain their ACL bypass.
+
 Resource insert/update MQTT events include `version`, `previous_version` and
 `reason`. Background media workers can pass the update option
 `{update_reason, media_processing}`. The reason is `media_processing`
@@ -1154,7 +1162,22 @@ update_transaction_fun_props_1(#rscupd{id = Id} = RscUpd, Raw, Func, Context) ->
 update_transaction_filter_props(#rscupd{id = Id} = RscUpd, UpdateProps, Raw, Context) ->
     {Edges, UpdateProps1} = split_edges(UpdateProps),
     EditableProps = props_filter_protected( props_filter( props_trim(UpdateProps1), RscUpd, Context), RscUpd),
-    SafeProps = escape_props(RscUpd#rscupd.is_escape_texts, EditableProps, Context),
+    FollowBefore = z_link_policy:stored_urls(maps:get(<<"link_follow_url_list">>, Raw, [])),
+    FollowUrls = z_link_policy:normalize_list(maps:get(<<"link_follow_url_list">>, EditableProps, FollowBefore)),
+    SafeSubmitted0 = escape_props(RscUpd#rscupd.is_escape_texts, EditableProps, FollowUrls, Context),
+    % The property filter has decoded stored URLs, even for already escaped input.
+    SafeSubmitted = case maps:is_key(<<"link_follow_url_list">>, EditableProps) of
+        true -> SafeSubmitted0#{ <<"link_follow_url_list">> => [z_html:escape(U) || U <- FollowUrls] };
+        false -> SafeSubmitted0
+    end,
+    % A change to the URL policy must also rewrite HTML which was not submitted.
+    % Keep already escaped stored properties separate from fresh input.
+    SafeProps = case FollowUrls =:= FollowBefore of
+        true -> SafeSubmitted;
+        false ->
+            ExistingHtml = maps:without(maps:keys(EditableProps), z_link_policy:html_props(Raw)),
+            maps:merge(z_sanitize:escape_props_check(ExistingHtml, FollowUrls, Context), SafeSubmitted)
+    end,
     SafeSlugProps = generate_slug(Id, SafeProps, Context),
     case preflight_check(Id, SafeSlugProps, Context) of
         ok ->
@@ -1282,6 +1305,11 @@ escape_props(true, Props, Context) ->
     z_sanitize:escape_props(Props, Context);
 escape_props(false, Props, Context) ->
     z_sanitize:escape_props_check(Props, Context).
+
+escape_props(true, Props, FollowUrls, Context) ->
+    z_sanitize:escape_props(Props, FollowUrls, Context);
+escape_props(false, Props, FollowUrls, Context) ->
+    z_sanitize:escape_props_check(Props, FollowUrls, Context).
 
 %% @doc Fetch the complete resource from the database, lock for subsequent updates.
 %%      The resource is not filtered by the ACL as this is the basis for the update.
@@ -1569,7 +1597,7 @@ update_transaction_fun_db_1({ok, UpdatePropsN}, Id, RscUpd, Raw, IsABefore, IsCa
     % 8. Perform optional update, check diff
     IsInsert = (RscUpd#rscupd.id =:= insert_rsc),
     case RscUpd#rscupd.is_acl_check =:= false
-        orelse is_update_allowed(IsInsert, Id, NewPropsLangPruned, Context)
+        orelse is_update_allowed(IsInsert, Id, NewPropsLangPruned, NewPropsDiffPub, Context)
     of
         true ->
             case (IsInsert orelse is_changed(Raw, NewPropsDiffPub)) of
@@ -1652,10 +1680,23 @@ clear_empty(Props, Context) ->
         Props).
 
 
-is_update_allowed(true, Id, NewProps, Context) ->
-    z_acl:is_allowed(insert, #acl_rsc{ id = Id, props = NewProps }, Context);
-is_update_allowed(false, Id, NewProps, Context) ->
-    z_acl:is_allowed(update, #acl_rsc{ id = Id, props = NewProps }, Context).
+is_update_allowed(true, Id, NewProps, _ChangedProps, Context) ->
+    % Include the properties already written to the provisional insert row.
+    is_save_allowed(insert, Id, NewProps, NewProps, Context);
+is_update_allowed(false, Id, NewProps, ChangedProps, Context) ->
+    is_save_allowed(update, Id, NewProps, ChangedProps, Context).
+
+-spec is_save_allowed(Action, Id, NewProps, ChangedProps, Context) -> boolean() when
+    Action :: insert | update,
+    Id :: m_rsc:resource_id(),
+    NewProps :: m_rsc:props(),
+    ChangedProps :: m_rsc:props(),
+    Context :: z:context().
+is_save_allowed(Action, Id, NewProps, ChangedProps, Context) ->
+    z_acl:is_allowed(Action, #acl_rsc{ id = Id, props = NewProps }, Context)
+        andalso lists:all(
+            fun(Property) -> z_acl:is_allowed_prop(Action, Id, Property, Context) end,
+            maps:keys(ChangedProps)).
 
 
 maybe_set_langs(#{ <<"language">> := Langs } = Props, NewLangs) when is_list(Langs) ->
@@ -1883,6 +1924,10 @@ props_filter(Props, RscUpd, Context) ->
         #{},
         Props).
 
+props_filter(<<"link_follow_url_list">> = Key, Urls, Acc, #rscupd{is_escape_texts = false}, _Context) ->
+    Acc#{ Key => z_link_policy:stored_urls(Urls) };
+props_filter(<<"link_follow_url_list">> = Key, Urls, Acc, _RscUpd, _Context) ->
+    Acc#{ Key => z_link_policy:normalize_list(Urls) };
 props_filter(<<"uri">>, Uri, Acc, _RscUpd, _Context) when ?is_empty(Uri) ->
     Acc#{ <<"uri">> => undefined };
 props_filter(<<"uri">>, Uri, Acc, _RscUpd, _Context) ->

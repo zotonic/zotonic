@@ -51,6 +51,29 @@ Textareas marked `do_zeditor` can use the existing widget initialization instead
 The original textarea remains the form field; the editor synchronizes its value
 before a wired or native form submission.
 
+## External link approvals
+
+The link dialog distinguishes editors with URL-approval rights from users
+without them. Approval requires resource edit permission and permission to
+update `link_follow_url_list`, which defaults to `use.mod_admin`.
+
+Only eligible editors see **Allow search engines to follow this URL**. For a new
+external URL, `site.link_nofollow=true` (the default) leaves it unchecked;
+`site.link_nofollow=false` checks it. The editor can override this choice.
+The dialog starts checked while the URL is empty and recalculates the checkbox
+when a URL is entered. For an existing external link, it reflects whether that
+URL is already approved.
+
+Users without approval rights see status but cannot approve URLs. Their new,
+unapproved external URLs always receive `nofollow`, regardless of the setting.
+Existing approvals remain effective when these users edit the resource.
+Approvals apply to the whole resource, including all translations and blocks,
+and are saved together with the content.
+
+The separate `site.link_noreferrer` setting defaults to `true` and applies to
+all users. It is managed on the Privacy page and is unaffected by URL approval.
+See `module#mod_base` for the shared link-policy configuration.
+
 ## Editor lifecycle
 
 Editors initialize near the viewport. Call `z_editor.init()` after showing a
@@ -106,7 +129,8 @@ A profile can also define extensions, paste handlers and custom buttons in the
 same block. The optional `window.z_editor_tiptap_config.default` supplies shared
 options; the selected profile is shallow-merged over it. Arrays are replaced,
 not concatenated. Profiles are read at editor creation; changing attributes or
-definitions does not rebuild mounted editors. There are no `m.config` settings.
+definitions does not rebuild mounted editors. There are no module-specific `m.config` settings for profiles; the shared
+link-policy settings are described above.
 The admin `editor_profile` template block can override the body-level default.
 
 | Profile option | Purpose |

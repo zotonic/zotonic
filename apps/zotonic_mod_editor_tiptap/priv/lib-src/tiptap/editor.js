@@ -1,9 +1,45 @@
 // Copyright 2026 Marc Worrell. Apache-2.0.
 import { Editor, Extension, Node, Mark } from '@tiptap/core';
-import { NodeSelection } from '@tiptap/pm/state';
+import { closeHistory, isHistoryTransaction } from '@tiptap/pm/history';
+import { NodeSelection, Plugin } from '@tiptap/pm/state';
+import { Step, StepResult } from '@tiptap/pm/transform';
 import { importHTML, exportHTML, cleanPaste, safeUrl } from './content.js';
 import { extensions, rememberSelection, restoreSelection } from './extensions.js';
 import { toolbar } from './toolbar.js';
+
+// A document-neutral step keeps approval decisions in ProseMirror's own undo
+// groups, including paste and grouped typing. Applying a step is pure; the
+// transaction listener updates the form after the editor accepts the change.
+class LinkPolicyStep extends Step {
+    constructor(changes, reverse = false) { super(); this.changes = changes; this.reverse = reverse; }
+    apply(doc) { return StepResult.ok(doc); }
+    invert() { return new LinkPolicyStep(this.changes, !this.reverse); }
+    map() { return this; }
+    toJSON() { return { stepType: 'zLinkPolicy', changes: this.changes, reverse: this.reverse }; }
+    static fromJSON(_schema, json) { return new LinkPolicyStep(json.changes, json.reverse); }
+}
+Step.jsonID('zLinkPolicy', LinkPolicyStep);
+
+function linkPolicyExtension(history) {
+    return Extension.create({
+        name: 'zLinkPolicy',
+        addProseMirrorPlugins() {
+            return [new Plugin({
+                appendTransaction(transactions, _old, state) {
+                    if ((!transactions.some(tr => tr.docChanged) && !history.hasPending())
+                        || transactions.some(tr => isHistoryTransaction(tr)
+                            || tr.steps.some(step => step instanceof LinkPolicyStep))) return null;
+                    const links = [];
+                    state.doc.descendants(node => node.marks.forEach(mark => {
+                        if (mark.type.name === 'link') links.push(mark.attrs);
+                    }));
+                    const changes = history.capture(links);
+                    return changes.length ? state.tr.step(new LinkPolicyStep(changes)) : null;
+                }
+            })];
+        }
+    });
+}
 
 function install() {
     const records = new Map();
@@ -216,11 +252,40 @@ function install() {
         panel.className = 'z-tiptap-link-panel';
         panel.setAttribute('role', 'group');
         panel.setAttribute('aria-label', label('link'));
+        const heading = document.createElement('strong');
+        heading.className = 'z-tiptap-link-heading';
+        heading.textContent = label('link');
+        panel.append(heading);
         const input = document.createElement('input');
         input.type = 'text';
         input.setAttribute('aria-label', label('url'));
         input.placeholder = label('url');
         input.value = record.editor.getAttributes('link').href || '';
+        const policy = record.linkPolicy;
+        const originalHref = input.value;
+        const approval = document.createElement('input');
+        approval.type = 'checkbox';
+        approval.checked = policy ? (originalHref ? policy.follows(originalHref) : policy.initialFollow('')) : false;
+        const status = document.createElement('p');
+        status.className = 'z-tiptap-link-status';
+        status.setAttribute('role', 'status');
+        const statusLabel = document.createElement('strong');
+        statusLabel.textContent = policy?.labels.status;
+        const statusValue = document.createElement('span');
+        status.append(statusLabel, document.createTextNode(' '), statusValue);
+        const refreshLink = () => {
+            if (!policy) return;
+            approval.disabled = !policy.external(input.value);
+            status.hidden = !input.value.trim();
+            statusValue.textContent = status.hidden ? ''
+                : policy.status(input.value, policy.can_approve ? approval.checked : policy.follows(input.value));
+        };
+        approval.addEventListener('change', refreshLink);
+        input.addEventListener('input', () => {
+            if (policy) approval.checked = input.value === originalHref && originalHref
+                ? policy.follows(input.value) : policy.initialFollow(input.value);
+            refreshLink();
+        });
         const close = () => { panel.remove(); record.panel = null; restoreSelection(record.editor); record.editor.commands.focus(); };
         const apply = () => {
             const href = safeUrl(input.value);
@@ -228,11 +293,17 @@ function install() {
                 input.setCustomValidity(label('invalidUrl')); input.reportValidity(); return;
             }
             restoreSelection(record.editor);
-            const chain = record.editor.chain().focus().extendMarkRange('link');
+            const current = record.editor.getAttributes('link');
+            const follow = policy?.can_approve ? approval.checked : policy?.follows(href);
+            if (href && policy) record.linkHistory.set(href, follow);
+            const attrs = { ...current, href,
+                rel: policy ? policy.rel(href, current.rel, current.target, follow) : current.rel };
+            const chain = record.editor.chain().focus().extendMarkRange('link')
+                .command(({ tr }) => { closeHistory(tr); return true; });
             if (!href) chain.unsetLink().run();
             else if (record.editor.state.selection.empty && !record.editor.isActive('link')) {
-                chain.insertContent({ type: 'text', text: href, marks: [{ type: 'link', attrs: { href } }] }).run();
-            } else chain.setLink({ href }).run();
+                chain.insertContent({ type: 'text', text: href, marks: [{ type: 'link', attrs }] }).run();
+            } else chain.setLink(attrs).run();
             panel.remove(); record.panel = null;
         };
         input.addEventListener('input', () => input.setCustomValidity(''));
@@ -241,6 +312,23 @@ function install() {
             if (event.key === 'Escape') { event.preventDefault(); close(); }
         });
         panel.append(input);
+        if (policy) {
+            refreshLink();
+            panel.append(status);
+            if (policy.can_approve) {
+                const group = document.createElement('div');
+                group.className = 'z-tiptap-link-approval';
+                const label = document.createElement('label');
+                label.append(approval, document.createTextNode(policy.labels.allow));
+                const scope = document.createElement('p');
+                scope.id = `${record.textarea.id}-link-policy-help`;
+                scope.className = 'z-link-policy-help';
+                scope.textContent = policy.labels.scope;
+                approval.setAttribute('aria-describedby', scope.id);
+                group.append(label, scope);
+                panel.append(group);
+            }
+        }
         for (const [key, action] of [['apply', apply], ['cancel', close]]) {
             const button = document.createElement('button');
             button.type = 'button'; button.textContent = label(key);
@@ -341,13 +429,16 @@ function install() {
             shell.append(content);
             textarea.after(shell);
             const record = { textarea, shell, config, dirty: false, hidden: textarea.hidden, required: textarea.required };
+            record.linkPolicy = window.z_editor_link_policy?.forField(textarea);
+            record.linkHistory = record.linkPolicy?.history();
             const extra = typeof config.extensions === 'function' ? config.extensions({ Editor, Extension, Node, Mark }) : config.extensions || [];
             editor = new Editor({
                 element: content,
                 injectCSS: false,
                 extensions: [...extensions({ previewUrl: settings.mediaPreviewUrl, openProperties: mediaProperties,
-                    mediaLabel: () => label('mediaProperties'), codeLanguages: config.codeLanguages, label }), ...extra],
-                content: importHTML(textarea.value),
+                    mediaLabel: () => label('mediaProperties'), codeLanguages: config.codeLanguages, label }),
+                    ...(record.linkHistory ? [linkPolicyExtension(record.linkHistory)] : []), ...extra],
+                content: importHTML(record.linkPolicy ? record.linkPolicy.prepare(textarea.value) : textarea.value),
                 editable: !textarea.disabled && !textarea.readOnly,
                 editorProps: {
                     handleDrop: (_view, event) => dropMedia(record, event),
@@ -365,7 +456,17 @@ function install() {
                         'aria-required': String(textarea.required),
                         lang: textarea.getAttribute('lang') || '', dir: textarea.getAttribute('dir') || 'auto'
                     },
-                    transformPastedHTML: config.transformPastedHTML || cleanPaste
+                    transformPastedHTML: html => {
+                        const cleaned = (config.transformPastedHTML || cleanPaste)(html);
+                        return record.linkHistory ? record.linkHistory.prepare(cleaned) : cleaned;
+                    }
+                },
+                onTransaction: ({ transaction, appendedTransactions }) => {
+                    for (const tr of [transaction, ...appendedTransactions]) {
+                        tr.steps.forEach(step => {
+                            if (step instanceof LinkPolicyStep) record.linkHistory.apply(step.changes, step.reverse);
+                        });
+                    }
                 },
                 onUpdate: () => signal(record)
             });
@@ -481,7 +582,8 @@ function install() {
     document.addEventListener('reset', event => {
         const form = event.target;
         setTimeout(() => selected(form).forEach(record => {
-            record.editor.commands.setContent(importHTML(record.textarea.value), { emitUpdate: false });
+            const html = record.linkPolicy ? record.linkPolicy.prepare(record.textarea.value) : record.textarea.value;
+            record.editor.commands.setContent(importHTML(html), { emitUpdate: false });
             record.dirty = false;
         }), 0);
     });

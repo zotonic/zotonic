@@ -60,6 +60,35 @@ can also be read and written through Cotonic `model/localStorage`. If the value 
 missing, invalid JSON, or not a supported theme, templates and client-side code
 fall back to `auto`.
 
+External links in rich text
+---------------------------
+
+The shared link policy distinguishes editors who can approve URLs from users
+without that permission. Approval requires permission to edit the resource and
+its `link_follow_url_list` property; the property permission defaults to
+`use.mod_admin` and can be overridden with `acl_is_allowed_prop`.
+
+| Setting | Default | Behavior |
+| --- | --- | --- |
+| `site.link_nofollow` | `true` | Default for new external URLs inserted by editors with approval rights. `true` leaves **Allow search engines to follow this URL** unchecked; `false` checks it. These editors can override the default per URL. |
+| `site.link_noreferrer` | `true` | Add `noreferrer` to external rich-text links for all users, independently of approval. Configure this on the Privacy page. Disabling it leaves the page's referrer policy in control; opener protection remains enabled. |
+
+Users without approval rights see link status but no approval checkbox. Their
+new, unapproved external URLs always receive `nofollow`, even when
+`site.link_nofollow=false`. Previously approved URLs remain approved when such
+users edit the resource. Merely opening an editor or saving a resource does not
+approve its existing URLs.
+
+The empty-URL link dialog initially shows the approval checkbox checked for
+eligible editors. This is not an approval: entering an external URL recalculates
+the checkbox using the setting and existing approvals. An existing external
+link reflects its stored approval, not the default for new links.
+
+Approvals apply to every occurrence of the exact URL throughout the resource,
+including translations and blocks, and are saved with the resource. Configuration
+changes affect subsequent sanitization; use `m_link_policy:resanitize/2` to apply
+current policy explicitly to historical content.
+
 CAFS configuration
 ------------------
 
@@ -97,6 +126,13 @@ This module handles the following notifier callbacks:
 -mod_provides([base]).
 -mod_schema(3).
 -mod_config([
+        #{module => site, key => link_nofollow, type => boolean, default => true,
+          description => "Default for new external URLs inserted by editors with URL-approval rights (normally use.mod_admin): "
+                         "true leaves Allow search engines to follow this URL unchecked; false checks it. "
+                         "These editors can override the default. Users without approval rights cannot change approvals; "
+                         "their unapproved URLs always receive nofollow. Existing URL approvals are preserved."},
+        #{module => site, key => link_noreferrer, type => boolean, default => true,
+          description => "Add noreferrer to external rich-text links. Disable to use the page referrer policy. Applies on save or re-sanitization."},
         #{
             module => site,
             key => cafs_preview_retention_days,

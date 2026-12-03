@@ -11,6 +11,20 @@
 
     {% all include "_admin_seo.tpl" %}
 
+    {% if m.acl.is_admin_editable %}
+    <div class="widget">
+        <h3 class="widget-header">{_ Links in rich text _}</h3>
+        <div class="widget-content">
+            {% wire id="seo-link-nofollow" action={config_toggle module="site" key="link_nofollow"} %}
+            <label class="checkbox">
+                <input id="seo-link-nofollow" type="checkbox" value="1" {% if m.link_policy.nofollow %}checked{% endif %}>
+                {_ Add nofollow to new external links by default _}
+            </label>
+            <p class="help-block">{_ Editors with permission to approve URLs can override this default. Other editors’ new URLs always receive nofollow. Existing links are not automatically approved. _}</p>
+        </div>
+    </div>
+    {% endif %}
+
     {% wire id="admin-seo" type="submit" postback="admin_seo" %}
     <form name="admin-seo" id="admin-seo" method="POST" action="postback">
         <div class="widget">

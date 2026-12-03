@@ -679,7 +679,7 @@ observe_acl_is_allowed_prop(#acl_is_allowed_prop{action=view, object=undefined},
     true;
 observe_acl_is_allowed_prop(#acl_is_allowed_prop{action=view, object=Id, prop=Property}, #context{} = Context) when is_integer(Id) ->
     acl_user_groups_checks:acl_is_allowed_prop(Id, Property, Context);
-observe_acl_is_allowed_prop(#acl_is_allowed_prop{}, #context{user_id=undefined}) ->
+observe_acl_is_allowed_prop(#acl_is_allowed_prop{}, #context{}) ->
     undefined.
 
 -spec observe_acl_logon(#acl_logon{}, z:context()) -> z:context() | undefined.

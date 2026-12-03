@@ -663,7 +663,10 @@
     object :: term()
 }).
 
-%% @doc Check if a user is authorizded to perform an action on a property.
+%% @doc Check if a user is authorized to perform an action on a property.
+%% Resource saves check 'insert' for all resulting properties and 'update' for
+%% changed properties, using the resource id as object. A denial rejects the
+%% complete save. Nested values and translations use their top-level property.
 %% Defaults to ``true``.
 %% Type: first
 %% Return: ``true`` to grant access, ``false`` to deny it, ``undefined`` to let the next observer decide
