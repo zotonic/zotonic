@@ -820,7 +820,16 @@ dialog(Title, Template, Vars, #context{} = Context) ->
                 undefined -> Args4;
                 Level -> [{level, Level} | Args4]
             end,
-    wire({dialog, Args5}, Context1).
+    Args6 = lists:foldl(
+        fun(Key, Acc) ->
+            case get_value(Key, Vars) of
+                undefined -> Acc;
+                Value -> [{Key, z_convert:to_bool(Value)} | Acc]
+            end
+        end,
+        Args5,
+        [keyboard, draggable]),
+    wire({dialog, Args6}, Context1).
 
 get_value(K, Map) when is_map(Map) ->
     maps:get(K, Map, undefined);

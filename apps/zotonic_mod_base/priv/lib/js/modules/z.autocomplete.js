@@ -28,7 +28,7 @@ $.widget("ui.autocomplete",
 		var obj 			= this.element;	
 		var inputWidth 		= obj.width() + parseInt(obj.css('padding-left')) + parseInt(obj.css('padding-right'));
 		var ulTop 			= obj.position().top + obj.height() + parseInt(obj.css('padding-top')) + parseInt(obj.css('padding-bottom'));
-		var suggestions 	= $('<ul></ul>').addClass('suggestions-list').css({width: inputWidth, position: 'absolute', top: ulTop, left: obj.position().left}).hide().appendTo(document.body);
+		var suggestions 	= $('<ul></ul>').addClass('suggestions-list').css({width: inputWidth, position: 'absolute', top: ulTop, left: obj.position().left}).hide().appendTo(obj.closest('dialog .modal-dialog')[0] || document.body);
 		var input_updater 	= false;
 	
 		obj.bind('keyup', function()
@@ -72,6 +72,11 @@ var z_autoCompleteAfterPostback = function(obj, suggestions, data)
 	if(data)
 	{
 		obj.removeClass('loading');
+		// Suggestions must stay inside the modal top layer and move with its panel.
+		const parent = suggestions.parent();
+		const origin = parent.is('html, body') ? {top: 0, left: 0} : parent.offset();
+		const input = obj.offset();
+		suggestions.css({top: input.top - origin.top + obj.outerHeight(), left: input.left - origin.left});
 		suggestions.animate({height: 'show', opacity: 'show'}, 200).html(data);
 
 		$('.suggestions-result').hover(function() 

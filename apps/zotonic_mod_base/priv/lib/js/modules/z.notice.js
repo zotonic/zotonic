@@ -44,7 +44,10 @@
              var options, noticeWrapAll, noticeItemOuter, noticeItemInner, noticeItemClose;
              
              options              = jQuery.extend({}, defaults, options);
-             noticeWrapAll        = (!jQuery('.notice-wrap').length) ? jQuery('<div></div>').addClass('notice-wrap').appendTo('body') : jQuery('.notice-wrap');
+             // Native modal dialogs make body-mounted notifications inert.
+             const noticeParent = jQuery('dialog.z-native-dialog[open]').last()[0] || document.body;
+             noticeWrapAll        = (!jQuery('.notice-wrap').length) ? jQuery('<div></div>').addClass('notice-wrap') : jQuery('.notice-wrap');
+             noticeWrapAll.appendTo(noticeParent);
              noticeItemOuter      = jQuery('<div></div>').addClass('notice-item-wrapper');
              noticeItemInner      = jQuery('<div></div>').hide().addClass('alert  ' + map[options.type]).prependTo(noticeWrapAll).html(options.text).animate(options.inEffect, options.inEffectDuration).wrap(noticeItemOuter);
              noticeItemClose      = jQuery('<a>').addClass('close').prependTo(noticeItemInner).html('<span>&times;</span>').click(function() { jQuery.noticeRemove(noticeItemInner); });

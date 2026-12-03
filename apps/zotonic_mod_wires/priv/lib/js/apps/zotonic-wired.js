@@ -468,11 +468,7 @@ function z_dialog_confirm(options) {
       is_danger,
       btn_class;
 
-  if (typeof options.backdrop == "undefined") {
-    backdrop = options.backdrop;
-  } else {
-    backdrop = true;
-  }
+  backdrop = options.backdrop ?? true;
   is_danger = options.is_danger || false;
   btn_class = is_danger ? "btn-danger" : "btn-primary";
   html =
@@ -480,29 +476,34 @@ function z_dialog_confirm(options) {
     options.text +
     "</div>" +
     '<div class="modal-footer">' +
-    '<button class="btn btn-default z-dialog-cancel-button">' +
+    '<button type="button" class="btn btn-default z-dialog-cancel-button">' +
     (options.cancel || z_translate("Cancel")) +
     "</button>" +
-    '<button class="btn ' +
+    '<button type="button" class="btn ' +
     btn_class +
     ' z-dialog-ok-button">' +
     (options.ok || z_translate("OK")) +
     "</button>" +
     "</div>";
-  $.dialogAdd({
+  const dialog = $.dialogAdd({
     title: options.title || z_translate("Confirm"),
     text: html,
     width: options.width,
     backdrop: backdrop,
+    keyboard: options.keyboard ?? true,
+    draggable: options.draggable ?? true,
     level: options.level ?? "top",
   });
-  $(".z-dialog-cancel-button").click(function () {
-    z_dialog_close();
-    if (options.on_cancel) options.on_cancel();
+  if (!dialog) return;
+  dialog.find(".z-dialog-cancel-button").on('click', function () {
+    if ($.dialogClose({level: Number(dialog.attr('data-modal-level'))})) {
+      if (options.on_cancel) options.on_cancel();
+    }
   });
-  $(".z-dialog-ok-button").click(function () {
-    z_dialog_close();
-    if (options.on_confirm) options.on_confirm();
+  dialog.find(".z-dialog-ok-button").on('click', function () {
+    if ($.dialogClose({level: Number(dialog.attr('data-modal-level'))})) {
+      if (options.on_confirm) options.on_confirm();
+    }
   });
 }
 
@@ -510,30 +511,30 @@ function z_dialog_alert(options) {
   let html,
       backdrop;
 
-  if (typeof options.backdrop == "undefined") {
-    backdrop = options.backdrop;
-  } else {
-    backdrop = true;
-  }
+  backdrop = options.backdrop ?? true;
   html =
     '<div class="confirm">' +
     options.text +
     "</div>" +
     '<div class="modal-footer">' +
-    '<button class="btn btn-primary z-dialog-ok-button">' +
+    '<button type="button" class="btn btn-primary z-dialog-ok-button">' +
     (options.ok || z_translate("OK")) +
     "</button>" +
     "</div>";
-  $.dialogAdd({
+  const dialog = $.dialogAdd({
     title: options.title || z_translate("Alert"),
     title_icon: "glyphicon glyphicon-exclamation-sign",
     text: html,
     width: options.width,
     backdrop: backdrop,
+    keyboard: options.keyboard ?? true,
+    draggable: options.draggable ?? true,
   });
-  $(".z-dialog-ok-button").click(function () {
-    z_dialog_close();
-    if (options.on_confirm) options.on_confirm();
+  if (!dialog) return;
+  dialog.find(".z-dialog-ok-button").on('click', function () {
+    if ($.dialogClose({level: Number(dialog.attr('data-modal-level'))})) {
+      if (options.on_confirm) options.on_confirm();
+    }
   });
 }
 

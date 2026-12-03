@@ -99,5 +99,6 @@ event(#postback{message={confirm, Args}}, Context) ->
         {postback, proplists:get_value(postback, Args)},
         {delegate, proplists:get_value(delegate, Args)},
         {level, proplists:get_value(level, Args)}
+        | Args
     ],
     z_render:dialog(Title, "_action_dialog_confirm.tpl", Vars, Context1).
