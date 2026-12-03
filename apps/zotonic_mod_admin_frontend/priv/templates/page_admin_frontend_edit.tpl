@@ -127,6 +127,7 @@
 	%}
 
 	{% optional include "_fileuploader_worker.tpl" %}
+	{% optional include "_fileuploader_admin.tpl" %}
 
 	{% javascript %}
 		window.z_translations = window.z_translations || {};
