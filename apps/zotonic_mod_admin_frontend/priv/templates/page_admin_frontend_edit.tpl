@@ -127,9 +127,12 @@
 	%}
 
 	{% optional include "_fileuploader_worker.tpl" %}
+	{% optional include "_fileuploader_admin.tpl" %}
 
 	{% javascript %}
 		window.z_translations = window.z_translations || {};
+        window.z_translations["Files are still uploading. Leave this editor and hide the upload progress?"]
+            = "{{ _"Files are still uploading. Leave this editor and hide the upload progress?"|escapejs }}";
 	    window.z_translations["Yes, discard changes"] = "{_ Yes, discard changes _}";
 	    window.z_translations["There are unsaved changes. Are you sure you want to leave without saving?"]
 	    	= "{_ There are unsaved changes. Are you sure you want to leave without saving? _}";

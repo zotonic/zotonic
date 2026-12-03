@@ -113,7 +113,15 @@ $(function() {
 		}
 	});
 
-	function hashchange( id ) {
+	function hashchange( id, event ) {
+        // Resource switching replaces the form without a page unload. Keep the
+        // current upload feedback unless the user explicitly chooses to leave.
+        const switchesResource = id || new URLSearchParams(window.location.hash.substring(1)).has("edit_id");
+        if (switchesResource && window.z_fileuploader?.isBusy()
+                && !window.confirm(z_translate("Files are still uploading. Leave this editor and hide the upload progress?"))) {
+            if (event) window.history.replaceState(window.history.state, "", event.oldURL);
+            return;
+        }
 		if (window.location.hash) {
 			z_dialog_close(0);
 			$('#rscform').mask();
@@ -146,8 +154,8 @@ $(function() {
 		}
 	}
 
-	window.addEventListener("hashchange", function() {
-		hashchange(undefined);
+	window.addEventListener("hashchange", function(event) {
+		hashchange(undefined, event);
 	}, false);
 
 	cotonic.ready.then( function() {

@@ -186,6 +186,7 @@
     // Editor adapters reserve their own insertion positions, but share the batch lifecycle.
     window.z_fileuploader = {
         clearDragState: reset,
+        isBusy: () => pending.size > 0 || uploaderBusy,
         editorUpload({zone, files, options, reserve}) {
             if (pending.has(zone.id) || !files.length) return false;
             const error = validationError(zone, files);
