@@ -10,6 +10,7 @@ params:
 #}
 
 {% block _editor %}
+{% include "_editor_link_policy.tpl" id=id %}
 
 {% wire name="zmedia"
     action={

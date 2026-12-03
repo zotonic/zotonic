@@ -30,6 +30,8 @@
     escape_props/2,
     escape_props_check/1,
     escape_props_check/2,
+    escape_props/3,
+    escape_props_check/3,
     escape_link/1,
     escape_link/2,
     html/1,
@@ -88,13 +90,24 @@ escape_props(Props) ->
     z_html:escape_props(Props, default_options()).
 
 escape_props(Props, Context) ->
-    z_html:escape_props(Props, context_options(Context)).
+    escape_props(Props, [], Context).
+
+%% @doc Sanitize resource properties with an explicitly supplied URL approval list.
+%% The caller must authorize changes to this list; generic callers use /2.
+-spec escape_props(map() | list(), [binary()], z:context()) -> map() | list().
+escape_props(Props, FollowUrls, Context) ->
+    z_html:escape_props(Props, context_options(FollowUrls, Context)).
 
 escape_props_check(Props) ->
     z_html:escape_props_check(Props, default_options()).
 
 escape_props_check(Props, Context) ->
-    z_html:escape_props_check(Props, context_options(Context)).
+    escape_props_check(Props, [], Context).
+
+%% @doc Re-sanitize already escaped properties using the resource URL policy.
+-spec escape_props_check(map() | list(), [binary()], z:context()) -> map() | list().
+escape_props_check(Props, FollowUrls, Context) ->
+    z_html:escape_props_check(Props, context_options(FollowUrls, Context)).
 
 escape_link(#trans{ tr = Tr }) ->
     [ {Lang, escape_link(Text)} || {Lang, Text} <- Tr ];
@@ -112,7 +125,11 @@ html(Html, Context) ->
 
 
 context_options(Context) ->
+    context_options([], Context).
+
+context_options(FollowUrls, Context) ->
     [
+        {link_rel, z_link_policy:rel_fun(FollowUrls, Context)},
         {elt_extra, m_config:get_value(site, html_elt_extra, <<"embed,iframe,object,script">>, Context)},
         {attr_extra, m_config:get_value(site, html_attr_extra, <<"data,allowfullscreen,frameborder,scrolling,async,defer,allow">>, Context)},
         {element, fun(Element, Stack, Opts) -> sanitize_element(Element, Stack, Opts, Context) end}
@@ -120,6 +137,7 @@ context_options(Context) ->
 
 default_options() ->
     [
+        {link_rel, z_link_policy:rel_fun([], undefined)},
         {elt_extra, <<>>},
         {attr_extra, <<>>},
         {element, fun sanitize_element_opts/3}
@@ -150,15 +168,6 @@ sanitize_element_1(Element, Stack, Opts, Context) ->
 sanitize_element_opts(Element, Stack, Opts) ->
     sanitize_element_opts(Element, Stack, Opts, undefined).
 
-sanitize_element_opts({<<"a">>, Attrs, Inner} = Element, _Stack, _Opts, _Context) ->
-    case proplists:is_defined(<<"target">>, Attrs) of
-        true ->
-            Attrs1 = [ Attr || Attr = {K,_} <- Attrs, K =/= <<"rel">> ],
-            Attrs2 = [ {<<"rel">>, <<"noopener noreferrer">>} | Attrs1 ],
-            {<<"a">>, Attrs2, Inner};
-        false ->
-            Element
-    end;
 sanitize_element_opts({comment, <<" [", _/binary>>}, _Stack, _Opts, _Context) ->
     % Conditionals by Microsoft Word: <!-- [if (..)] (..) [endif]-->
     <<>>;

@@ -155,6 +155,7 @@ maybe_allowed_memo(Action, Object, Context) ->
 %% is inconclusive and returns 'undefined' then the property is assumed to be visible. This is
 %% different then the is_allowed for resources, where an inconclusive answer is assumed to be that
 %% the resource is not visible.
+%% Insert/update of link_follow_url_list defaults to use.mod_admin instead.
 -spec is_allowed_prop(Action, Object, Property, Context) -> IsAllowed when
     Action :: action(),
     Object :: object(),
@@ -177,12 +178,18 @@ is_allowed_prop(Action, Object, Property, Context) ->
             IsAllowed;
         undefined ->
             IsAllowed = case z_notifier:first(#acl_is_allowed_prop{ action = Action, object = Object, prop = Property }, Context) of
-                undefined -> true; % Note, the default behaviour is different for props!
+                undefined -> is_allowed_prop_default(Action, Property, Context);
                 true -> true;
                 false -> false
             end,
             z_memo:set({rsc_prop_visible, Action, Object, Property}, IsAllowed, Context)
     end.
+
+is_allowed_prop_default(Action, <<"link_follow_url_list">>, Context)
+        when Action =:= insert; Action =:= update ->
+    is_allowed(use, mod_admin, Context);
+is_allowed_prop_default(_Action, _Property, _Context) ->
+    true.
 
 %% @doc Check if it is allowed to create an edge between the subject and object using the predicate.
 -spec is_allowed_link(Subject, Predicate, Object, Context) -> boolean() when

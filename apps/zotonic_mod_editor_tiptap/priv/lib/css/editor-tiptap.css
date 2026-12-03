@@ -95,11 +95,20 @@ textarea[data-tiptap-installed] {
 .z-tiptap-link-panel {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 8px;
-  border-bottom: 1px solid var(--editor-border);
+  gap: 8px;
+  margin: 8px;
+  padding: 12px;
+  background: var(--editor-active-bg);
+  border: 1px solid var(--editor-active-border);
+  border-inline-start: 4px solid var(--editor-focus);
+  border-radius: 4px;
 }
-.z-tiptap-link-panel input {
+.z-tiptap-link-heading {
+  flex-basis: 100%;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.z-tiptap-link-panel input[type="text"] {
   flex: 1;
   min-width: 120px;
   max-width: 100%;
@@ -108,8 +117,19 @@ textarea[data-tiptap-installed] {
   background: var(--editor-surface);
   border: 1px solid var(--editor-border);
 }
+.z-tiptap-link-status {
+  align-self: center;
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--editor-border);
+  border-radius: 4px;
+  background: var(--editor-surface);
+  color: var(--editor-text);
+  font-size: 0.875em;
+}
 .z-tiptap-link-panel button {
   border-color: var(--editor-border);
+  background: var(--editor-surface);
 }
 
 .z-tiptap-content {
@@ -263,4 +283,21 @@ textarea[data-tiptap-installed] {
   .z-tiptap-separator {
     margin: 0 1px;
   }
+}
+
+/* Keep approval and its explanation together when the link panel wraps. */
+.z-tiptap-link-approval {
+  flex-basis: 100%;
+}
+.z-tiptap-link-approval label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.z-tiptap-link-approval input[type="checkbox"] {
+  flex: none;
+  width: auto;
+  min-width: 0;
+  margin: 0;
 }

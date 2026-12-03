@@ -141,6 +141,7 @@ var z_editor = (function ($) {
         }
         setup = options.setup;
         options.setup = function(editor) {
+            window.z_editor_link_policy?.tinyMCE(editor, $el[0]);
             window.z_tinymce_fullscreen(editor);
             editor.on('drop', event => window.z_fileuploader?.tinyMCEDrop(editor, event));
             editor.on('dragover', event => {

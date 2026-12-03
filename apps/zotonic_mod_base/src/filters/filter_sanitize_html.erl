@@ -25,6 +25,9 @@
 Sanitize a HTML code. Removes elements and attributes that might be dangerous, like `<script>` elements.
 
 This filter parses the complete HTML string and ensures that the output is safe and valid HTML.
+It uses the site's HTML sanitization settings, including `site.link_noreferrer`.
+External links receive `nofollow`: resource URL approvals are not available to this filter,
+and `site.link_nofollow` only controls the editor default.
 
 Do not use (without caching) on busy pages, as the sanitization process is cpu and memory intensive.
 ").
@@ -39,5 +42,5 @@ sanitize_html(undefined, _Context) ->
     undefined;
 sanitize_html(#trans{} = Tr, Context) ->
     sanitize_html(z_trans:lookup_fallback(Tr, Context), Context);
-sanitize_html(Url, _Context) ->
-    z_html:sanitize(z_convert:to_binary(Url)).
+sanitize_html(Html, Context) ->
+    z_sanitize:html(z_convert:to_binary(Html), Context).
