@@ -7,7 +7,7 @@ div.modal-backdrop {
     opacity: 0.5;
 }
 
-div.modal form {
+.modal form {
     margin-bottom: 0;
 }
 
@@ -57,4 +57,37 @@ div.modal-body div.modal-footer {
     .modal-overlay-close:hover {
         text-decoration: none;
     }
+}
+
+
+/* Native dialogs keep the Bootstrap panel markup and page-sized scroll area. */
+dialog.z-native-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+dialog.z-native-dialog[open] { display: block; }
+dialog.z-native-dialog:not([open]) { display: none; }
+dialog.z-native-dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+dialog.z-native-dialog.z-dialog-no-backdrop::backdrop { background: transparent; }
+dialog.z-native-dialog > .modal-dialog {
+    max-width: min(var(--bs-modal-width, 100%), calc(100% - 16px));
+    pointer-events: auto;
+}
+.z-dialog-drag-handle {
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
 }

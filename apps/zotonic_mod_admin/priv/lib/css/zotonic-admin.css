@@ -1602,23 +1602,23 @@ img {
     min-width: 700px;
   }
 }
-div.modal div.tab-content {
+.modal div.tab-content {
   overflow: visible;
 }
-div.modal .nav.nav-pills {
+.modal .nav.nav-pills {
   margin: -15px -15px 15px -15px;
   padding: 0 15px;
 }
-div.modal .modal-body > :first-child:not(.nav) {
+.modal .modal-body > :first-child:not(.nav) {
   margin-top: 0;
 }
-div.modal .modal-footer {
+.modal .modal-footer {
   font-size: 0;
 }
-div.modal .modal-footer .pull-left {
+.modal .modal-footer .pull-left {
   margin-left: 0;
 }
-div.modal .modal-footer.sticky-bottom {
+.modal .modal-footer.sticky-bottom {
   position: sticky;
   bottom: 0;
   background-color: var(--z-admin-modal-footer-sticky-bg);

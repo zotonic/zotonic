@@ -45,10 +45,12 @@ $.widget("ui.tooltip",
 					.html(tip_content)
 					.css({top: e.pageY + self.options.offsetY, left: e.pageX + self.options.offsetX, width: self.options.width, maxWidth: self.options.maxwidth });
 			
-			$(document.body).append(tip);
+			$(obj.closest('dialog .modal-dialog')[0] || document.body).append(tip);
 
-			var left = $(this).position().left;
-			var top  = $(this).position().top;
+			const parent = tip.parent();
+			const origin = parent.is('html, body') ? {top: 0, left: 0} : parent.offset();
+			var left = obj.offset().left - origin.left;
+			var top = obj.offset().top - origin.top;
 							
 			tip.css({top: top - tip.height()-10});
 			

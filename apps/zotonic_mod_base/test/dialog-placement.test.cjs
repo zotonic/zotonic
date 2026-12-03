@@ -25,7 +25,10 @@ async function fixture(t, center = true) {
         observe() {}
         disconnect() { this.disconnected = true; }
     };
-    window.HTMLElement.prototype.getClientRects = function() { return this.isConnected ? [{}] : []; };
+    window.HTMLElement.prototype.getClientRects = function() {
+        return this.isConnected && this.style.display !== 'none'
+            && (this.tagName !== 'DIALOG' || this.open) ? [{}] : [];
+    };
     window.HTMLElement.prototype.getBoundingClientRect = function() {
         const top = parseFloat(this.style.marginTop || '30') - scroll;
         return { top, bottom: top + height, height };
@@ -34,11 +37,22 @@ async function fixture(t, center = true) {
     const $ = window.jQuery;
     $.ui = { dialog: {} };
     $.widget = () => {};
-    $.fn.modal = function(action) {
-        if (action === 'hide') this.trigger('hidden.bs.modal');
-        return this;
-    };
+    window.eval(readFileSync(join(__dirname,
+        '../../zotonic_mod_admin/priv/lib-src/admin-bootstrap3/bootstrap-sass-3.4.1/assets/javascripts/bootstrap/modal.js'), 'utf8'));
+    const wired = readFileSync(join(__dirname, '../../zotonic_mod_wires/priv/lib/js/apps/zotonic-wired.js'), 'utf8');
+    window.eval(wired.slice(wired.indexOf('function z_dialog_open('), wired.indexOf('function z_dialog_overlay_open(')));
     window.z_editor_add = window.z_editor_remove = () => {};
+    window.z_translate = text => text;
+    // Model the native API, including jQuery's accidental invocation of show().
+    window.HTMLDialogElement.prototype.show = function() { this.open = true; };
+    window.HTMLDialogElement.prototype.showModal = function() {
+        if (this.open) throw new Error('Already open as a non-modal dialog');
+        this.open = true;
+    };
+    window.HTMLDialogElement.prototype.close = function() {
+        this.open = false;
+        this.dispatchEvent(new window.Event('close'));
+    };
     window.eval(readFileSync(join(lib, 'modules/z.dialog.js'), 'utf8'));
     $.dialogAdd({ text: '<p>Body</p>', center });
     await new Promise(resolve => setTimeout(resolve, 10));
@@ -102,4 +116,190 @@ test('removal disconnects the observer and cancels pending placement', async t =
     assert.equal(f.frames.size, 0);
     f.resize(400);
     assert.equal(f.frames.size, 0);
+});
+
+
+test('native modal lifecycle bubbles once and hide can veto all close paths', async t => {
+    const f = await fixture(t);
+    const dialog = f.$('#zmodal');
+    assert.equal(dialog[0].tagName, 'DIALOG');
+    assert.equal(dialog[0].open, true);
+    assert.equal(dialog.attr('aria-labelledby'), 'zmodal-title');
+    let hides = 0, hidden = 0;
+    f.$(f.window.document).on('hide.bs.modal', () => hides++);
+    f.$(f.window.document).on('hidden.bs.modal', () => hidden++);
+    dialog.on('hide.bs.modal.block', event => event.preventDefault());
+    f.$.dialogClose();
+    assert.equal(dialog[0].open, true);
+    assert.equal(hidden, 0);
+    assert.equal(f.$.dialogAdd({text: 'replacement'}), undefined);
+    assert.equal(f.window.document.querySelectorAll('#zmodal').length, 1);
+    dialog.off('.block');
+    dialog.modal('hide');
+    assert.equal(hides, 3);
+    assert.equal(hidden, 1);
+    assert.equal(dialog[0].isConnected, false);
+    assert.equal(f.window.document.body.style.overflow, '');
+});
+
+test('Escape closes only the top dialog and respects keyboard false', async t => {
+    const f = await fixture(t);
+    const child = f.$.dialogAdd({text: 'child', level: 'top', keyboard: false});
+    child[0].dispatchEvent(new f.window.Event('cancel', {cancelable: true}));
+    assert.equal(child[0].open, true);
+    f.$.dialogClose();
+    assert.equal(f.$('#zmodal')[0].open, true);
+    assert.equal(f.window.document.body.style.overflow, 'hidden');
+    f.$('#zmodal')[0].dispatchEvent(new f.window.Event('cancel', {cancelable: true}));
+    assert.equal(f.window.document.querySelectorAll('dialog').length, 0);
+    assert.equal(f.window.document.body.style.overflow, '');
+});
+
+test('closing a level cleans up children first and allows opening from hidden', async t => {
+    const f = await fixture(t);
+    f.$.dialogAdd({text: 'child', level: 'top'});
+    const closed = [];
+    f.$(f.window.document).on('hidden.bs.modal', event => closed.push(event.target.id));
+    f.$('#zmodal').on('hidden.bs.modal', () => f.$.dialogAdd({text: 'next'}));
+    f.$.dialogClose({level: 0});
+    assert.deepEqual(closed, ['zmodal-1', 'zmodal']);
+    assert.equal(f.$('#zmodal .modal-body').text(), 'next');
+    assert.equal(f.window.document.body.style.overflow, 'hidden');
+});
+
+test('backdrop dismissal requires a press outside and respects static/false', async t => {
+    const f = await fixture(t);
+    for (const backdrop of ['static', false, true]) {
+        const dialog = f.$.dialogAdd({text: '<button>Inside</button>', backdrop});
+        dialog.find('button').last()[0].dispatchEvent(new f.window.Event('pointerdown', {bubbles: true}));
+        dialog[0].click();
+        assert.equal(dialog[0].open, true);
+        dialog[0].dispatchEvent(new f.window.Event('pointerdown', {bubbles: true}));
+        dialog[0].click();
+        assert.equal(dialog[0].open, backdrop !== true);
+    }
+});
+
+test('confirm/alert callbacks are scoped, explicit and respect close vetoes', async t => {
+    const f = await fixture(t);
+    const wired = readFileSync(join(__dirname, '../../zotonic_mod_wires/priv/lib/js/apps/zotonic-wired.js'), 'utf8');
+    f.window.eval(wired.slice(wired.indexOf('function z_dialog_open('), wired.indexOf('function z_dialog_overlay_open(')));
+    let first = 0, second = 0, cancelled = 0;
+    f.window.z_dialog_confirm({text: 'first', on_confirm: () => first++});
+    f.window.z_dialog_confirm({text: 'second', on_confirm: () => second++, on_cancel: () => cancelled++});
+    f.$('#zmodal-2 .z-dialog-ok-button').trigger('click');
+    assert.equal(second, 1);
+    assert.equal(first, 0);
+    f.$('#zmodal-1').on('hide.bs.modal.block', event => event.preventDefault());
+    f.$('#zmodal-1 .z-dialog-ok-button').trigger('click');
+    assert.equal(first, 0);
+    f.$('#zmodal-1').off('.block');
+    f.$('#zmodal-1 .z-dialog-ok-button').trigger('click');
+    assert.equal(first, 1);
+    f.window.z_dialog_alert({text: 'alert', on_confirm: () => second++});
+    f.$('#zmodal')[0].dispatchEvent(new f.window.Event('cancel', {cancelable: true}));
+    assert.equal(second, 1);
+    assert.equal(cancelled, 0);
+});
+
+test('header dragging excludes controls, captures the pointer and stops recentering', async t => {
+    const f = await fixture(t);
+    const header = f.modal.querySelector('.modal-header');
+    let captured;
+    header.setPointerCapture = id => { captured = id; };
+    header.hasPointerCapture = id => captured === id;
+    header.releasePointerCapture = () => { captured = undefined; };
+    f.modal.getBoundingClientRect = () => ({left: parseFloat(f.modal.style.marginLeft || '0'),
+        top: f.margin(), width: 400, bottom: f.margin() + 200});
+    const pointer = (target, type, x, y) => {
+        const event = new f.window.Event(type, {bubbles: true, cancelable: true});
+        Object.assign(event, {button: 0, isPrimary: true, pointerId: 1, clientX: x, clientY: y});
+        target.dispatchEvent(event);
+    };
+    pointer(header.querySelector('button'), 'pointerdown', 10, 10);
+    assert.equal(captured, undefined);
+    pointer(header, 'pointerdown', 10, 10);
+    assert.equal(captured, 1);
+    pointer(header, 'pointermove', 60, 50);
+    assert.equal(f.$('#zmodal').hasClass('z-dialog-dragged'), true);
+    assert.equal(parseFloat(f.modal.style.marginLeft), 50);
+    const margin = f.margin();
+    f.grow(1000);
+    assert.equal(f.margin(), margin);
+    pointer(header, 'pointerup', 60, 50);
+    assert.equal(captured, undefined);
+    f.resize(100);
+    assert.ok(f.margin() <= 92);
+});
+
+test('notifications follow the active dialog and survive its removal', async t => {
+    const f = await fixture(t);
+    f.window.eval(readFileSync(join(lib, 'modules/z.notice.js'), 'utf8'));
+    f.$.fx.off = true;
+    f.$.noticeAdd({text: 'Validation failed', stay: true});
+    const notices = f.window.document.querySelector('.notice-wrap');
+    assert.equal(notices.parentElement.id, 'zmodal');
+    f.$.dialogAdd({text: 'child', level: 'top'});
+    assert.equal(notices.parentElement.id, 'zmodal-1');
+    f.$.dialogClose();
+    assert.equal(notices.parentElement.id, 'zmodal');
+    f.$.dialogClose();
+    assert.equal(notices.parentElement, f.window.document.body);
+    assert.match(notices.textContent, /Validation failed/);
+});
+
+
+function bootstrapDialog(f, level) {
+    const dialog = f.$('<div class="modal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">Bootstrap</div></div></div>')
+        .appendTo(f.window.document.body);
+    if (level !== undefined) dialog.attr('data-modal-level', level);
+    return dialog.modal({show: true});
+}
+
+test('z_dialog_close hides a hard-coded Bootstrap dialog without removing its markup', async t => {
+    const f = await fixture(t);
+    f.window.z_dialog_close(0);
+    const dialog = bootstrapDialog(f);
+    assert.equal(f.window.document.querySelectorAll('.modal-backdrop').length, 1);
+    f.window.z_dialog_close();
+    assert.equal(dialog.data('bs.modal').isShown, false);
+    assert.equal(dialog[0].isConnected, true);
+    assert.equal(dialog[0].style.display, 'none');
+    assert.equal(f.window.document.querySelectorAll('.modal-backdrop').length, 0);
+    assert.equal(f.window.document.body.classList.contains('modal-open'), false);
+    // Hidden template markup must not block a later native dialog.
+    assert.ok(f.$.dialogAdd({text: 'Native again'}));
+});
+
+test('Bootstrap close vetoes are respected, including delegated handlers', async t => {
+    const f = await fixture(t);
+    f.window.z_dialog_close(0);
+    const dialog = bootstrapDialog(f, 2);
+    const veto = event => event.preventDefault();
+    f.$(f.window.document).on('hide.bs.modal.block', '.modal', veto);
+    assert.equal(f.$.dialogClose({level: 0}), false);
+    assert.equal(dialog.data('bs.modal').isShown, true);
+    assert.equal(f.$.dialogAdd({text: 'Must not replace blocked dialog'}), undefined);
+    f.$(f.window.document).off('.block');
+    f.window.z_dialog_close('top');
+    assert.equal(dialog.data('bs.modal').isShown, false);
+});
+
+test('level close works across Bootstrap and native dialogs in descending order', async t => {
+    const f = await fixture(t);
+    f.window.z_dialog_close(0);
+    const parent = bootstrapDialog(f);
+    const child = f.$.dialogAdd({text: 'Native child', level: 'top'});
+    assert.equal(child.attr('data-modal-level'), '1');
+    f.window.z_dialog_close('top');
+    assert.equal(child[0].isConnected, false);
+    assert.equal(parent.data('bs.modal').isShown, true);
+    f.$.dialogAdd({text: 'Native child again', level: 'top'});
+    const closed = [];
+    f.$(f.window.document).on('hide.bs.modal', event => closed.push(event.target.tagName));
+    f.window.z_dialog_close(0);
+    assert.deepEqual(closed, ['DIALOG', 'DIV']);
+    assert.equal(parent.data('bs.modal').isShown, false);
+    assert.equal(f.window.document.querySelectorAll('dialog[open], .modal-backdrop').length, 0);
+    assert.equal(f.window.document.body.classList.contains('modal-open'), false);
 });
