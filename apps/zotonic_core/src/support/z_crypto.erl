@@ -129,7 +129,8 @@ checksum_assert(Data, Checksum, Context) when is_binary(Checksum )->
     try
         Key = z_ids:sign_key_simple(Context),
         Decoded = base64url:decode(Checksum),
-        Decoded = crypto:mac(hmac, ?CHECKSUM_HASH_ALGORITHM, Key, Data),
+        Expected = crypto:mac(hmac, ?CHECKSUM_HASH_ALGORITHM, Key, Data),
+        true = crypto:hash_equals(Decoded, Expected),
         ok
     catch
         error:_ ->
@@ -218,10 +219,11 @@ depickle(Data, Context) ->
         <<Hash:?PICKLE_HASH_BYTES/binary, SignedData/binary>> = base64url:decode(Data),
         Key = z_ids:sign_key(Context),
         DataHash = crypto:mac(hmac, ?PICKLE_HASH_ALGORITHM, Key, SignedData),
+        IsHashEqual = crypto:hash_equals(Hash, DataHash),
         if
-            Hash =:= DataHash ->
+            IsHashEqual ->
                 <<_Nonce:4/binary, TermData/binary>> = SignedData,
-                erlang:binary_to_term(TermData);
+                erlang:binary_to_term(TermData, [safe]);
             true ->
                 erlang:error(checksum_invalid)
         end
