@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 13:22\n"
+"PO-Revision-Date: 2026-12-04 14:52\n"
 "Last-Translator: \n"
 "Language-Team: Thai\n"
 "MIME-Version: 1.0\n"
@@ -8955,7 +8955,7 @@ msgstr "การกู้คืนหน้าที่ถูกลบจำเ
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:18
 msgid "Recovering a deleted page requires permission to create pages in the selected category."
-msgstr ""
+msgstr "การกู้คืนหน้าที่ถูกลบจำเป็นต้องมีสิทธิ์ในการสร้างหน้าในหมวดหมู่ที่เลือก"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:38
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:41
@@ -9037,7 +9037,7 @@ msgstr "เลือกไฟล์สำรองที่คุณต้อง
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
 msgid "Select valid replacements for the missing references before restoring this page."
-msgstr ""
+msgstr "โปรดเลือกข้อมูลอ้างอิงที่ถูกต้องมาแทนที่ข้อมูลอ้างอิงที่ขาดไป ก่อนที่จะกู้คืนหน้านี้"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:8
 msgid "Show import/export panel on the edit pages in the admin."
@@ -9120,7 +9120,7 @@ msgstr "การกำหนดค่าการเข้ารหัสถู
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:29
 msgid "The original category no longer exists. Confirm the suggested replacement or select another one."
-msgstr ""
+msgstr "หมวดหมู่เดิมไม่มีอยู่อีกแล้ว โปรดยืนยันการแทนที่ที่เสนอไว้ หรือเลือกหมวดหมู่อื่น"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
 msgid "The original category or content group no longer exists. Confirm the suggested replacement or select another one."
@@ -9231,7 +9231,7 @@ msgstr "เวลาแฝงน้อยกว่า 50 มิลลิวิ�
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:4
 msgid "Allow search engines to follow this URL"
-msgstr ""
+msgstr "อนุญาตให้เครื่องมือค้นหาติดตาม URL นี้"
 
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:263
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:8
@@ -9240,7 +9240,7 @@ msgstr "ไม่ระบุชื่อ"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:5
 msgid "Applies to every occurrence of this URL on this page."
-msgstr ""
+msgstr "ใช้กับทุกครั้งที่ URL นี้ปรากฏบนหน้านี้"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:114
 #: zotonic_mod_l10n/src/support/l10n_date.erl:42
@@ -9373,7 +9373,7 @@ msgstr "โฟลเดอร์"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:7
 msgid "Follow allowed"
-msgstr ""
+msgstr "อนุญาตให้ติดตาม"
 
 #: zotonic_mod_base/priv/templates/error.tpl:79
 msgid "Function/ template"
@@ -9411,7 +9411,7 @@ msgstr "การทดสอบแผนภูมิ SVG แบบฝัง"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:9
 msgid "Internal or non-web link"
-msgstr ""
+msgstr "ลิงก์ภายในหรือลิงก์ที่ไม่เกี่ยวข้องกับเว็บ"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:193
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:210
@@ -9465,7 +9465,7 @@ msgstr "กราฟเส้น"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:6
 msgid "Link status:"
-msgstr ""
+msgstr "สถานะลิงก์:"
 
 #: zotonic_mod_base/priv/templates/error.403.tpl:30
 msgid "Login"
@@ -9523,7 +9523,7 @@ msgstr "ยังไม่มีข้อมูลการวัด"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:8
 msgid "Nofollow"
-msgstr ""
+msgstr "Nofollow"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:81
 msgid "North"
@@ -17181,7 +17181,7 @@ msgstr "เพิ่ม noindex องค์ประกอบ nofollow ใน�
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:21
 msgid "Add nofollow to new external links by default"
-msgstr ""
+msgstr "ตั้งค่าให้เพิ่ม nofollow ไปยังลิงก์ภายนอกใหม่โดยอัตโนมัติ"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:72
 msgid "Add your custom JSON-LD for structured metadata. This replaces the matching parts of the automatically generated JSON-LD."
@@ -17235,7 +17235,7 @@ msgstr "ไม่แสดงการดำเนินการค้นหา
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
 msgid "Editors with permission to approve URLs can override this default. Other editors’ new URLs always receive nofollow. Existing links are not automatically approved."
-msgstr ""
+msgstr "ผู้บรรณาธิการที่มีสิทธิ์อนุมัติ URL สามารถเปลี่ยนแปลงค่าเริ่มต้นนี้ได้ ส่วน URL ใหม่ของผู้บรรณาธิการอื่น ๆ จะถูกตั้งค่าเป็น nofollow เสมอ ส่วนลิงก์ที่มีอยู่จะไม่ได้รับการอนุมัติโดยอัตโนมัติ"
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
@@ -17293,7 +17293,7 @@ msgstr "คำหลักที่จะรวมไว้ในทุกหน
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:16
 msgid "Links in rich text"
-msgstr ""
+msgstr "ลิงก์ในข้อความแบบ rich text"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "More information [Google]"
