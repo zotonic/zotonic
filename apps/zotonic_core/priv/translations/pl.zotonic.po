@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:36\n"
+"PO-Revision-Date: 2026-12-04 13:21\n"
 "Last-Translator: \n"
 "Language-Team: Polish\n"
 "MIME-Version: 1.0\n"
@@ -414,7 +414,7 @@ msgstr "Czy na pewno chcesz przywrócić wszystkie reguły ACL do ich obecnie op
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:90
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:161
 #: zotonic_mod_authentication/priv/templates/logon_confirm_form.tpl:31
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:70
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:82
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:13
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:7
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:10
@@ -422,7 +422,7 @@ msgstr "Czy na pewno chcesz przywrócić wszystkie reguły ACL do ich obecnie op
 #: zotonic_mod_content_groups/priv/templates/_action_dialog_delete_rsc.content_group.tpl:50
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:104
 #: zotonic_mod_editor_tinymce/priv/templates/_tinymce_dialog_zmedia_props.tpl:125
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:59
 #: zotonic_mod_editor_tiptap/priv/templates/_editor_tiptap_media_props.tpl:54
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:134
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_connection_dialog.tpl:17
@@ -483,7 +483,7 @@ msgstr "Anuluj"
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:22
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:45
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:11
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:24
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:34
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:28
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:12
 #: zotonic_mod_survey/src/mod_survey.erl:656
@@ -520,7 +520,7 @@ msgstr "Zmieniono konfigurację."
 #: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:43
 #: zotonic_mod_development/priv/templates/_development_template_matches.tpl:27
 #: zotonic_mod_editor_tinymce/priv/templates/_admin_configure_module.tpl:30
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:63
 #: zotonic_mod_email_status/priv/templates/_dialog_email_status.tpl:4
 #: zotonic_mod_l10n/priv/templates/_admin_configure_module.tpl:8
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app_token_view.tpl:33
@@ -587,7 +587,7 @@ msgstr "Treść"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:2
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:58
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:51
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:34
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:45
 #: zotonic_mod_content_groups/priv/templates/_admin_overview_filter_panel.tpl:6
 #: zotonic_mod_content_groups/priv/templates/_dialog_admin_bulk_update.tpl:5
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:62
@@ -907,7 +907,7 @@ msgid "Resource privacy and access rules determine who can read personal informa
 msgstr "Zasady dotyczące prywatności zasobów i dostępu określają, kto może przeglądać dane osobowe."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:41
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:71
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:83
 msgid "Revert"
 msgstr "Przywróć"
 
@@ -940,7 +940,7 @@ msgstr "Przejrzyj zasady kontroli dostępu"
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:105
 #: zotonic_mod_development/priv/templates/_development_editor_settings.tpl:56
 #: zotonic_mod_editor_tinymce/priv/templates/_tinymce_dialog_zmedia_props.tpl:126
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:60
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:61
 #: zotonic_mod_editor_tiptap/priv/templates/_editor_tiptap_media_props.tpl:55
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:54
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:86
@@ -1174,9 +1174,9 @@ msgid "Attached media"
 msgstr "Dołączone media"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:84
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:62
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:13
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:26
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:62
 msgctxt "media management"
 msgid "Cancel"
 msgstr "Anuluj"
@@ -1756,7 +1756,7 @@ msgid "Are you sure you want to exit the admin interface?"
 msgstr "Czy na pewno chcesz opuścić interfejs administratora?"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_show_as.tpl:11
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
 msgid "Aside"
 msgstr "Treść poboczna"
 
@@ -3692,7 +3692,7 @@ msgstr "Ten system nie obsługuje izolacji w piaskownicy. Lokalne polecenia prze
 #: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:61
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
 msgid "Save &amp; view"
 msgstr "Zapisz i wyświetl"
 
@@ -5043,6 +5043,10 @@ msgstr "Dodaj domeny e-mail za pomocą <tt>@example.com</tt> i kompletne adresy 
 msgid "Add key"
 msgstr "Dodaj klucz"
 
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
+msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
+msgstr "Dodaje atrybut „noreferrer” do linków zewnętrznych w tekście sformatowanym. Gdy opcja jest wyłączona, przeglądarka stosuje się do zasad dotyczących odsyłaczy obowiązujących na danej stronie. Ochrona przed otwieraniem linków pozostaje włączona."
+
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
 msgstr "Wszystkie wiadomości e-mail są wysyłane na adres"
@@ -5141,8 +5145,8 @@ msgstr "Domyślnie nazwa hosta witryny."
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app_new.tpl:20
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:48
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:40
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:28
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:30
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:42
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:44
 #: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:3
 #: zotonic_mod_survey/priv/templates/_admin_frontend_edit.survey.tpl:6
 msgid "Description"
@@ -5188,6 +5192,10 @@ msgstr "Konfiguracja i ustawienia poczty e-mail"
 msgid "Enable <strong>mod_ssl_letsencrypt</strong> to request free SSL certificates from"
 msgstr "Włącz <strong>mod_ssl_letsencrypt</strong> , aby zażądać bezpłatnych certyfikatów SSL od"
 
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:3
+msgid "External links"
+msgstr "Linki zewnętrzne"
+
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_self_signed_trust.tpl:55
 msgid "Fedora and Red Hat"
 msgstr "Fedora i Red Hat"
@@ -5207,6 +5215,10 @@ msgstr "Wygenerowano nowy certyfikat z podpisem własnym."
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:10
 msgid "Here you can see all the email configurations and send test emails."
 msgstr "Tutaj możesz zobaczyć wszystkie konfiguracje e-maili i wysłać testowe e-maile."
+
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:8
+msgid "Hide referrer information when following external links"
+msgstr "Ukryj informacje o stronie odsyłającej podczas przechodzenia do linków zewnętrznych"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_certinfo.tpl:4
 #: zotonic_mod_development/priv/templates/admin_development_dispatch_details.tpl:36
@@ -5485,6 +5497,10 @@ msgstr "Ten moduł nie dostarcza certyfikatu."
 msgid "This replaces the current self-signed certificate and private key. Any trust granted to the current certificate must be granted again to the new certificate."
 msgstr "Zastępuje to obecny certyfikat z podpisem własnym oraz klucz prywatny. Wszelkie uprawnienia zaufania przyznane dotychczasowemu certyfikatowi należy ponownie przyznać nowemu certyfikatowi."
 
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:11
+msgid "This setting takes effect when content is saved or re-sanitized."
+msgstr "To ustawienie zaczyna obowiązywać po zapisaniu treści lub ponownym oczyszczeniu danych."
+
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_self_signed_trust.tpl:70
 msgid "Transfer the certificate file to the device, open it, and install the downloaded profile in Settings."
 msgstr "Przenieś plik certyfikatu na urządzenie, otwórz go i zainstaluj pobrany profil w Ustawieniach."
@@ -5583,6 +5599,10 @@ msgstr "Dodaj strony lub kliknij na stronę w menu."
 msgid "Enable or disable language tabs."
 msgstr "Włącz lub wyłącz zakładki językowe."
 
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:135
+msgid "Files are still uploading. Leave this editor and hide the upload progress?"
+msgstr "Pliki są nadal przesyłane. Czy chcesz zamknąć ten edytor i ukryć pasek postępu przesyłania?"
+
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_menu.tpl:7
 msgid "Hide menu"
 msgstr "Ukryj menu"
@@ -5620,7 +5640,7 @@ msgstr "Pokaż menu"
 msgid "The page might have been deleted."
 msgstr "Strona mogła zostać usunięta."
 
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:135
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:138
 msgid "There are unsaved changes. Are you sure you want to leave without saving?"
 msgstr "Istnieją niezapisane zmiany. Jesteś pewny, że chcesz wyjść bez zapisywania?"
 
@@ -5632,7 +5652,7 @@ msgstr "Ta strona"
 msgid "View this page."
 msgstr "Wyświetl tę stronę."
 
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:133
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:136
 msgid "Yes, discard changes"
 msgstr "Tak, odrzuć zmiany"
 
@@ -6232,8 +6252,8 @@ msgstr "Histogram użycia słów kluczowych"
 
 #: zotonic_mod_admin_keyword/src/mod_admin_keyword.erl:60
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:43
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:20
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:21
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:34
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:35
 msgid "Keywords"
 msgstr "Słowa kluczowe"
 
@@ -8765,7 +8785,7 @@ msgstr "uzytkownik@example.com"
 msgid "Admin Backups"
 msgstr "Administracja kopiami zapasowymi"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:66
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:78
 msgid "After the page has been restored, you will be redirected to the edit page."
 msgstr "Po przywróceniu strony zostaniesz przekierowany na stronę edycji."
 
@@ -8920,7 +8940,7 @@ msgstr "Pomoc dotycząca kopii zapasowych i przywracania"
 msgid "If the Cloud File Store module is used, then deleted files can be retained indefinitely."
 msgstr "Jeżeli używany jest moduł Cloud File Store, usunięte pliki mogą być przechowywane bezterminowo."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:46
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:58
 msgid "It could be that a connected dependent page was deleted because of the deletion of this page, such a deleted dependent page can also be recovered."
 msgstr "Może się zdarzyć, że połączona strona zależna została usunięta z powodu usunięcia tej strony, taką usuniętą stronę zależną można również odzyskać."
 
@@ -8948,7 +8968,7 @@ msgstr "Nie udało się potwierdzić dostępności plików multimedialnych. Moż
 msgid "Media files are registered in the remote file store. Their availability has not been checked with the storage server."
 msgstr "Pliki multimedialne zostały zarejestrowane w zdalnym magazynie plików. Nie sprawdzono jeszcze ich dostępności na serwerze magazynu danych."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:65
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:77
 msgid "Media files can only be recovered if they are not yet deleted from the file storage. Zotonic will keep media for at least 5 weeks."
 msgstr "Pliki multimedialne można odzyskać tylko wtedy, gdy nie zostały jeszcze usunięte z magazynu plików. Zotonic będzie przechowywać media przez co najmniej 5 tygodni."
 
@@ -8972,8 +8992,8 @@ msgstr "Notatka:"
 msgid "Only administrators can start a backup."
 msgstr "Tylko administratorzy mogą rozpocząć tworzenie kopii zapasowej."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:25
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:35
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:46
 msgid "Original"
 msgstr "Oryginał"
 
@@ -8985,17 +9005,21 @@ msgstr "Przechowuj hasło do szyfrowania kopii zapasowych w bezpiecznej lokaliza
 msgid "Previous versions"
 msgstr "Poprzednie wersje"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:56
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:68
 msgid "Recover incoming connections from other pages"
 msgstr "Odzyskaj połączenia przychodzące z innych stron"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:52
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:64
 msgid "Recover outgoing connections to other pages"
 msgstr "Przywróć połączenia wychodzące do innych stron"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:14
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:16
 msgid "Recovering a deleted page requires permission to create pages in the selected category and content group."
 msgstr "Przywrócenie usuniętej strony wymaga uprawnień do tworzenia stron w wybranej kategorii i grupie treści."
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:18
+msgid "Recovering a deleted page requires permission to create pages in the selected category."
+msgstr ""
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:38
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:41
@@ -9003,7 +9027,7 @@ msgstr "Przywrócenie usuniętej strony wymaga uprawnień do tworzenia stron w w
 msgid "Restore backup"
 msgstr "Przywróć kopię zapasową"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:60
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:72
 msgid "Restore deleted <em>dependent</em> pages that were referred by this page"
 msgstr "Przywróć usunięte <em>zależne</em> strony, do których odwoływała się ta strona"
 
@@ -9011,7 +9035,7 @@ msgstr "Przywróć usunięte <em>zależne</em> strony, do których odwoływała 
 msgid "Restore deleted page"
 msgstr "Przywróć usuniętą stronę"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:71
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:83
 msgid "Restore page"
 msgstr "Przywróć stronę"
 
@@ -9063,21 +9087,21 @@ msgstr "Okres przechowywania wersji aktywnych użytkowników (w dniach): {n}."
 msgid "Revisions of deleted users are kept for {n} days."
 msgstr "Okres przechowywania wersji usuniętych użytkowników (w dniach): {n}."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:37
 msgid "Select a category"
 msgstr "Wybierz kategorię"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:37
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:48
 msgid "Select a content group"
 msgstr "Wybierz grupę treści"
-
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
-msgid "Select an existing category and content group before restoring this page."
-msgstr "Przed przywróceniem tej strony wybierz istniejącą kategorię i grupę treści."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:3
 msgid "Select the backup file you want to upload. The file must be a .bert file."
 msgstr "Wybierz plik kopii zapasowej, który chcesz przesłać. Plik musi być plikiem .bert."
+
+#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
+msgid "Select valid replacements for the missing references before restoring this page."
+msgstr ""
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:8
 msgid "Show import/export panel on the edit pages in the admin."
@@ -9158,7 +9182,11 @@ msgstr "Moduł kopii zapasowej wykorzystuje globalną konfigurację Zotonic. Kon
 msgid "The encryption configuration is set to:"
 msgstr "Konfiguracja szyfrowania jest ustawiona na:"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:20
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:29
+msgid "The original category no longer exists. Confirm the suggested replacement or select another one."
+msgstr ""
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
 msgid "The original category or content group no longer exists. Confirm the suggested replacement or select another one."
 msgstr "Pierwotna kategoria lub grupa treści już nie istnieje. Potwierdź proponowany zamiennik lub wybierz inny."
 
@@ -9225,7 +9253,7 @@ msgstr "Można to znaleźć w <a href=\"{url}\">konfiguracji systemu</a> lub w p
 msgid "You can have one backup per day of the week, older ones will be overwritten."
 msgstr "Możesz mieć jedną kopię zapasową na dzień tygodnia, starsze zostaną nadpisane."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:45
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:57
 msgid "You can recover incoming and outgoing connections to other pages."
 msgstr "Możesz odzyskać połączenia przychodzące i wychodzące do innych stron."
 
@@ -9265,10 +9293,18 @@ msgstr "# Strony"
 msgid "A latency of less than 50 milliseconds is very good, more than 250 milliseconds is slow."
 msgstr "Opóźnienie poniżej 50 milisekund jest bardzo dobre, ponad 250 milisekund jest wolne."
 
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:4
+msgid "Allow search engines to follow this URL"
+msgstr ""
+
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:263
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:8
 msgid "Anonymous"
 msgstr "Anonimowy"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:5
+msgid "Applies to every occurrence of this URL on this page."
+msgstr ""
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:114
 #: zotonic_mod_l10n/src/support/l10n_date.erl:42
@@ -9399,6 +9435,10 @@ msgstr "Plik"
 msgid "Folder"
 msgstr "Folder"
 
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:7
+msgid "Follow allowed"
+msgstr ""
+
 #: zotonic_mod_base/priv/templates/error.tpl:79
 msgid "Function/ template"
 msgstr "Funkcja/ szablon"
@@ -9432,6 +9472,10 @@ msgstr "Indeks"
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:19
 msgid "Inline SVG chart test"
 msgstr "Test wykresu SVG wyświetlanego w tekście"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:9
+msgid "Internal or non-web link"
+msgstr ""
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:193
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:210
@@ -9482,6 +9526,10 @@ msgstr "Starszy alias typu pie"
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:109
 msgid "Line chart"
 msgstr "Wykres liniowy"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:6
+msgid "Link status:"
+msgstr ""
 
 #: zotonic_mod_base/priv/templates/error.403.tpl:30
 msgid "Login"
@@ -9536,6 +9584,10 @@ msgstr "Brak danych"
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:170
 msgid "No measurements yet"
 msgstr "Brak pomiarów"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:8
+msgid "Nofollow"
+msgstr ""
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:81
 msgid "North"
@@ -11188,8 +11240,8 @@ msgstr "powiadomienie, sprawdzanie pierwszej zwróconej wartości"
 msgid "redirects"
 msgstr "przekierowania"
 
-#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:39
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:20
+#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:40
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:21
 msgid "Add link"
 msgstr "Dodaj odnośnik"
 
@@ -11242,8 +11294,8 @@ msgstr "Wersja edytora"
 msgid "Image display size"
 msgstr "Rozmiar wyświetlanego obrazu"
 
-#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:19
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:13
+#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:20
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:14
 msgid "Insert media"
 msgstr "Wstaw multimedia"
 
@@ -11261,9 +11313,9 @@ msgstr "Ustawienia linków"
 msgid "Link to media or url below"
 msgstr "Link do mediów lub adres url poniżej"
 
-#: zotonic_mod_editor_tinymce/src/mod_editor_tinymce.erl:154
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:50
-#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:238
+#: zotonic_mod_editor_tinymce/src/mod_editor_tinymce.erl:178
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:51
+#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:262
 msgid "Media Properties"
 msgstr "Właściwości mediów"
 
@@ -11295,136 +11347,136 @@ msgstr "Strona internetowa. Zostaw puste dla linku do multimediów"
 msgid "always use newest available"
 msgstr "Zawsze używaj najnowszej dostępnej wersji"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
 msgid "Add column"
 msgstr "Dodaj kolumnę"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
 msgid "Add row"
 msgstr "Dodaj wiersz"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:45
 msgid "Align center"
 msgstr "Wyrównaj do środka"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:45
 msgid "Align left"
 msgstr "Wyrównaj do lewej"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:45
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:46
 msgid "Align right"
 msgstr "Wyrównaj do prawej"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:59
 msgid "Apply changes"
 msgstr "Zastosuj zmiany"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
 msgid "Bold"
 msgstr "Pogrubiona czcionka"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
 msgid "Bullet list"
 msgstr "Lista punktowana"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
 msgid "Code block"
 msgstr "Blok kodu"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
 msgid "Code language"
 msgstr "Język programowania"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
 msgid "Delete column"
 msgstr "Usuń kolumnę"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
 msgid "Delete row"
 msgstr "Usuń wiersz"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
 msgid "Delete table"
 msgstr "Usuń tabelę"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
 msgid "Enter a valid link."
 msgstr "Wprowadź poprawny link."
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
 #: zotonic_mod_video/priv/templates/_admin_edit_media_metadata_extra.tpl:7
 msgid "Format"
 msgstr "Format"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:51
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
 msgid "Full window"
 msgstr "Całe okno"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
 msgid "Heading 1"
 msgstr "Nagłówek 1"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
 msgid "Heading 2"
 msgstr "Nagłówek 2"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
 msgid "Heading 3"
 msgstr "Nagłówek 3"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
 msgid "Heading 4"
 msgstr "Nagłówek 4"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
 msgid "Heading 5"
 msgstr "Nagłówek 5"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
 msgid "Heading 6"
 msgstr "Nagłówek 6"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
 msgid "Horizontal line"
 msgstr "Linia pozioma"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
 msgid "Indent"
 msgstr "Wcięcie"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:50
 msgid "Insert internal link"
 msgstr "Wstaw link wewnętrzny"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
 msgid "Insert or edit link"
 msgstr "Wstaw lub edytuj link"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:50
 msgid "Insert or edit media"
 msgstr "Wstaw lub edytuj pliki multimedialne"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
 msgid "Insert table"
 msgstr "Wstaw tabelę"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
 msgid "Italic"
 msgstr "Kursywa"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:46
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
 msgid "Left to right"
 msgstr "Od lewej do prawej"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
 msgid "Line break"
 msgstr "Zmiana linii"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
 msgid "Merge cells"
 msgstr "Połącz komórki"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps_tokens.tpl:43
 #: zotonic_mod_survey/priv/templates/_survey_answer_status_edit.tpl:51
 #: zotonic_mod_survey/priv/templates/_survey_answer_status_fields.tpl:37
@@ -11432,88 +11484,88 @@ msgstr "Połącz komórki"
 msgid "Note"
 msgstr "Notatka"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
 msgid "Numbered list"
 msgstr "Lista numerowana"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
 msgid "Outdent"
 msgstr "Zmniejsz wcięcie"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
 msgid "Paragraph"
 msgstr "Akapit"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
 msgid "Plain text"
 msgstr "Zwykły tekst"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
 msgid "Quote"
 msgstr "Cytat"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:31
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
 msgid "Redo"
 msgstr "Powtórz"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:51
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
 msgid "Remove formatting"
 msgstr "Usuń formatowanie"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
 msgid "Remove link"
 msgstr "Usuń link"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:46
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
 msgid "Right to left"
 msgstr "Od prawej do lewej"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
 msgid "Split cell"
 msgstr "Podziel komórkę"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
 msgid "Strikethrough"
 msgstr "Przekreślenie"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
 msgid "Subscript"
 msgstr "Indeks dolny"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
 msgid "Superscript"
 msgstr "Indeks górny"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
 msgid "Table"
 msgstr "Tabela"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:30
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:31
 msgid "Text formatting"
 msgstr "Formatowanie tekstu"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:59
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:60
 msgid "This field is required."
 msgstr "To pole jest obowiązkowe."
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
 msgid "Toggle header row"
 msgstr "Przełącz wiersz nagłówka"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
 #: zotonic_site_status/priv/templates/_sites.tpl:5
 msgid "URL"
 msgstr "URL"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
 msgid "Underline"
 msgstr "Podkreślenie"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:31
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
 msgid "Undo"
 msgstr "Cofnij"
 
-#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:248
+#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:272
 msgid "You are not allowed to view this media."
 msgstr "Nie masz uprawnień do wyświetlenia tego pliku multimedialnego."
 
@@ -12395,7 +12447,7 @@ msgstr "Nie masz uprawnień, aby z tego korzystać."
 msgid "Zotonic can store uploaded and resized files in the cloud. Here you can configure the location and access keys for the cloud service."
 msgstr "Zotonic może przechowywać przesłane pliki i pliki o zmienionym rozmiarze w chmurze. Tutaj możesz skonfigurować lokalizację i klucze dostępu do usługi w chmurze."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:11
 msgctxt "media management"
 msgid "A folder path is invalid or too deep. Use at most 32 levels."
 msgstr "Ścieżka do folderu jest nieprawidłowa lub zbyt głęboka. Należy używać maksymalnie 32 poziomów."
@@ -12405,12 +12457,12 @@ msgctxt "media management"
 msgid "A recent import matches these folders, files and import settings. Resume it to reuse files and collections already saved, or start a new import to create another copy."
 msgstr "Ostatni import odpowiada tym folderom, plikom i ustawieniom importu. Wznów go, aby ponownie wykorzystać już zapisane pliki i kolekcje, lub rozpocznij nowy import, aby utworzyć kolejną kopię."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:31
 msgctxt "media management"
 msgid "Cancel remaining uploads"
 msgstr "Anuluj pozostałe operacje przesyłania"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:32
 msgctxt "media management"
 msgid "Cancelled"
 msgstr "Anulowano"
@@ -12421,32 +12473,32 @@ msgctxt "media management"
 msgid "Choose folder"
 msgstr "Wybierz folder"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:46
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:46
 msgctxt "media management"
 msgid "Choose one file at a time for this upload. No files were uploaded."
 msgstr "Wybierz po jednym pliku na raz do przesłania. Nie przesłano żadnych plików."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:16
 msgctxt "media management"
 msgid "Collection ready"
 msgstr "Gotowe do odbioru"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:17
 msgctxt "media management"
 msgid "Could not create or connect this collection. Retry to continue."
 msgstr "Nie udało się utworzyć tej kolekcji ani nawiązać z nią połączenia. Spróbuj ponownie, aby kontynuować."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:4
 msgctxt "media management"
 msgid "Could not open the import session. Please try selecting the folder again."
 msgstr "Nie udało się otworzyć sesji importu. Spróbuj ponownie wybrać folder."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:14
 msgctxt "media management"
 msgid "Could not read this file or folder"
 msgstr "Nie udało się odczytać tego pliku lub folderu"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:6
 msgctxt "media management"
 msgid "Could not verify this file. Retry to check it again."
 msgstr "Nie udało się zweryfikować tego pliku. Spróbuj ponownie."
@@ -12456,7 +12508,7 @@ msgctxt "media management"
 msgid "Drop files here or choose files."
 msgstr "Przeciągnij pliki tutaj lub wybierz pliki."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:27
 msgctxt "media management"
 msgid "Drop files inside the text where you want to insert them."
 msgstr "Przeciągnij pliki w miejsce tekstu, w którym chcesz je wstawić."
@@ -12476,12 +12528,12 @@ msgctxt "media management"
 msgid "Files and folders"
 msgstr "Pliki i foldery"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:47
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:47
 msgctxt "media management"
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
 msgstr "Nie można przesyłać folderów. Zamiast tego wybierz pliki znajdujące się w folderze."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:13
 msgctxt "media management"
 msgid "Housekeeping file or folder"
 msgstr "Plik lub folder dotyczący porządkowania"
@@ -12491,7 +12543,7 @@ msgctxt "media management"
 msgid "Import as nested collections"
 msgstr "Importuj jako kolekcje zagnieżdżone"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:20
 msgctxt "media management"
 msgid "Import finished. Saved files and collections have been kept."
 msgstr "Import zakończono. Zapisane pliki i kolekcje zostały zachowane."
@@ -12501,42 +12553,42 @@ msgctxt "media management"
 msgid "Import folders"
 msgstr "Importuj foldery"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:38
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:38
 msgctxt "media management"
 msgid "Processing…"
 msgstr "Przetwarzanie…"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:8
 msgctxt "media management"
 msgid "Reading folders… You can cancel before anything is uploaded."
 msgstr "Odczytywanie folderów… Możesz anulować operację, zanim cokolwiek zostanie przesłane."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:54
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:54
 msgctxt "media management"
 msgid "Ready to upload. Choose Upload file to save your selected file."
 msgstr "Gotowe do przesłania. Wybierz opcję „Prześlij plik”, aby zapisać wybrany plik."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:43
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:43
 msgctxt "media management"
 msgid "Refresh media list"
 msgstr "Odśwież listę multimediów"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:33
 msgctxt "media management"
 msgid "Remaining uploads were cancelled. Files already saved have been kept."
 msgstr "Pozostałe operacje przesyłania zostały anulowane. Pliki, które zostały już zapisane, zostały zachowane."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:63
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:63
 msgctxt "media management"
 msgid "Replace file"
 msgstr "Wymień plik"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:58
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:58
 msgctxt "media management"
 msgid "Replace media file"
 msgstr "Wymień plik multimedialny"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:59
 msgctxt "media management"
 msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
 msgstr "Czy chcesz zastąpić obecny plik tym przesłanym? Zasób i jego dotychczasowa treść pozostaną bez zmian, chyba że zdecydujesz się je zaktualizować poniżej."
@@ -12551,12 +12603,12 @@ msgctxt "media management"
 msgid "Resume previous import?"
 msgstr "Czy chcesz wznowić poprzedni import?"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:42
 msgctxt "media management"
 msgid "Retry failed files"
 msgstr "Ponów przesyłanie plików z błędami"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:19
 msgctxt "media management"
 msgid "Retry failed imports"
 msgstr "Ponów nieudane importy"
@@ -12566,37 +12618,37 @@ msgctxt "media management"
 msgid "Review the files before uploading. Unreadable, unsupported and housekeeping files are skipped."
 msgstr "Przed przesłaniem sprawdź pliki. Pliki nieczytelne, nieobsługiwane oraz pliki serwisowe są pomijane."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:28
 msgctxt "media management"
 msgid "Save this page before dropping media into the editor."
 msgstr "Zapisz tę stronę przed wstawieniem plików multimedialnych do edytora."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:39
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:39
 msgctxt "media management"
 msgid "Saved"
 msgstr "Zapisane"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:18
 msgctxt "media management"
 msgid "Saved in Media, but could not add to the collection. Retry to connect it."
 msgstr "Zapisano w sekcji „Media”, ale nie udało się dodać do kolekcji. Spróbuj ponownie nawiązać połączenie."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:41
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:41
 msgctxt "media management"
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
 msgstr "Zapisano w sekcji „Media”, ale nie udało się załączyć pliku. Aby go załączyć, użyj opcji „Dodaj element multimedialny”."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:24
 msgctxt "media management"
 msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
 msgstr "Zapisano w sekcji „Media”, ale pozycja wstawienia nie jest już dostępna. Aby dodać plik, użyj opcji „Wstaw multimedia”."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:15
 msgctxt "media management"
 msgid "Skipped"
 msgstr "Pominięto"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:51
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:51
 msgctxt "media management"
 msgid "Some files could not be processed. See the error messages."
 msgstr "Niektórych plików nie udało się przetworzyć. Sprawdź komunikaty o błędach."
@@ -12611,22 +12663,22 @@ msgctxt "media management"
 msgid "The previous import finished. Resuming will check the files and restore any missing connections."
 msgstr "Poprzedni import został zakończony. Wznowienie spowoduje sprawdzenie plików i przywrócenie wszelkich brakujących połączeń."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:5
 msgctxt "media management"
 msgid "This file differs from the previous import. Start a new import to save the changed file."
 msgstr "Ten plik różni się od poprzedniego importu. Rozpocznij nowy import, aby zapisać zmieniony plik."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:35
 msgctxt "media management"
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
 msgstr "Ten plik przekracza maksymalny rozmiar pliku do przesłania dla Twojego konta. Wybierz mniejszy plik."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:36
 msgctxt "media management"
 msgid "This file type or size is not allowed for your account."
 msgstr "Ten typ pliku lub rozmiar nie jest dozwolony na Twoim koncie."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:10
 msgctxt "media management"
 msgid "This folder import is too large. Choose fewer than 10,000 entries at a time."
 msgstr "Ten folder do zaimportowania jest zbyt duży. Wybierz mniej niż 10 000 pozycji naraz."
@@ -12636,7 +12688,7 @@ msgctxt "media management"
 msgid "To include empty folders, drag the folder here. The folder picker only includes folders containing files."
 msgstr "Aby uwzględnić puste foldery, przeciągnij folder w to miejsce. Wybór folderów obejmuje wyłącznie foldery zawierające pliki."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:12
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:12
 msgctxt "media management"
 msgid "Two dropped entries have the same relative path. Import them separately."
 msgstr "Dwa usunięte wpisy mają tę samą ścieżkę względną. Zaimportuj je osobno."
@@ -12646,42 +12698,42 @@ msgctxt "media management"
 msgid "Upload"
 msgstr "Prześlij"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:26
 msgctxt "media management"
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
 msgstr "Przesyłanie zakończone. Plik multimedialny został wstawiony do tekstu. Zapisz stronę, aby zachować zmiany."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:52
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:52
 msgctxt "media management"
 msgid "Upload complete. Your files have been saved."
 msgstr "Przesyłanie zakończone. Twoje pliki zostały zapisane."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:40
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:40
 msgctxt "media management"
 msgid "Upload failed"
 msgstr "Przesyłanie nie powiodło się"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:50
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:50
 msgctxt "media management"
 msgid "Upload failed. Please try again."
 msgstr "Przesyłanie nie powiodło się. Spróbuj ponownie."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:44
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:44
 msgctxt "media management"
 msgid "Uploading"
 msgstr "Przesyłanie"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:53
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:53
 msgctxt "media management"
 msgid "Uploading and processing your files… Please keep this page open."
 msgstr "Przesyłanie i przetwarzanie plików… Prosimy o pozostawienie tej strony otwartej."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:25
 msgctxt "media management"
 msgid "Uploading media to insert into your text… You can continue editing."
 msgstr "Przesyłanie plików multimedialnych w celu wstawienia ich do tekstu… Możesz kontynuować edycję."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:37
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:37
 msgctxt "media management"
 msgid "Waiting"
 msgstr "Oczekiwanie"
@@ -12691,42 +12743,42 @@ msgctxt "media management"
 msgid "You can find and edit your uploads in Media."
 msgstr "W sekcji „Multimedia” możesz znaleźć i edytować przesłane przez siebie pliki."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:29
 msgctxt "media management"
 msgid "bytes"
 msgstr "bajty"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:21
 msgctxt "media management"
 msgid "{done} of {total} import entries completed"
 msgstr "{done} z serwisu {total} – zakończono wprowadzanie danych dotyczących importu"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:49
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:49
 msgctxt "media management"
 msgid "{filename} has a file type that is not supported here. Choose a different file."
 msgstr "Typ pliku {filename} nie jest tutaj obsługiwany. Wybierz inny plik."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:7
 msgctxt "media management"
 msgid "{filename} is empty and will be skipped."
 msgstr "{filename} jest pusty i zostanie pominięty."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:48
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:48
 msgctxt "media management"
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
 msgstr "{filename} jest pusty. Wybierz plik zawierający treść. Nie można przesyłać folderów."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:34
 msgctxt "media management"
 msgid "{filename} is too large. The maximum file size is {size}."
 msgstr "{filename} jest zbyt duży. Maksymalny rozmiar pliku wynosi {size}."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:9
 msgctxt "media management"
 msgid "{files} files in {folders} folders · {size} · {skipped} skipped"
 msgstr "{files} pliki w folderach {folders} · {size} · {skipped} zostały pominięte"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:45
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:45
 msgctxt "media management"
 msgid "{saved} of {total} files saved."
 msgstr "Zapisano {saved} z {total} plików."
@@ -17183,13 +17235,17 @@ msgstr "Przebudowywanie tabeli wyszukiwania fasetowego."
 msgid "Search facets"
 msgstr "Filtry wyszukiwania"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:152
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:166
 msgid "Add Plausible tracking script"
 msgstr "Dodaj skrypt śledzenia Plausible"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:69
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:83
 msgid "Add a noindex, nofollow element to all pages."
 msgstr "Dodaj element noindex, nofollow do wszystkich stron."
+
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:21
+msgid "Add nofollow to new external links by default"
+msgstr ""
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:72
 msgid "Add your custom JSON-LD for structured metadata. This replaces the matching parts of the automatically generated JSON-LD."
@@ -17199,7 +17255,7 @@ msgstr "Dodaj swój niestandardowy kod JSON-LD dla uporządkowanych metadanych. 
 msgid "All pages of this category"
 msgstr "Wszystkie strony z tej kategorii"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:101
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:115
 msgid "Allowing this is a security risk."
 msgstr "Zezwolenie na to stanowi zagrożenie bezpieczeństwa."
 
@@ -17211,16 +17267,16 @@ msgstr "Poproś Google o wykluczenie wszystkich stron „{cat}”"
 msgid "Ask Google to not index this page"
 msgstr "Poproś Google, aby nie indeksował tej strony"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:137
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
 msgid "Bing Webmaster"
 msgstr "Bing Webmaster"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:134
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:135
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:148
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:149
 msgid "Bing Webmaster validation id"
 msgstr "Identyfikator weryfikacji Bing Webmaster"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:123
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:137
 msgid "Copy the value of the content attribute in the meta tag provided by Google."
 msgstr "Skopiuj wartość atrybutu content z metatagu udostępnionego przez Google."
 
@@ -17233,45 +17289,49 @@ msgstr "Niestandardowy JSON-LD"
 msgid "Customize page slug"
 msgstr "Dostosuj skrócony adres"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:31
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:45
 msgid "Description to include on every page"
 msgstr "Opis do umieszczenia na każdej stronie"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:47
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:61
 msgid "Do not show site search action"
 msgstr "Nie pokazuj akcji wyszukiwania w witrynie"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:122
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:137
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:169
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
+msgid "Editors with permission to approve URLs can override this default. Other editors’ new URLs always receive nofollow. Existing links are not automatically approved."
+msgstr ""
+
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:183
 msgid "Enter here the verification code for"
 msgstr "Wpisz tutaj kod weryfikacyjny dla"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:66
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:80
 msgid "Exclude this site from search engines"
 msgstr "Wyklucz tę stronę z wyszukiwarek"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:100
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:114
 msgid "For some GTM options (like custom templates) to work, Google allows code to be added to your website.<br>Anyone with access to the Google Tag Manager settings can run arbitrary code on your website.<br>To make this possible we have to lower the overall security of your website."
 msgstr "Aby niektóre opcje Menedżera tagów Google (np. szablony niestandardowe) działały, Google zezwala na dodanie kodu do witryny.<br>Każdy, kto ma dostęp do ustawień Menedżera tagów Google, może uruchomić dowolny kod w Twojej witrynie.<br>Aby było to możliwe, musimy obniżyć ogólny poziom bezpieczeństwa Twojej witryny."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:17
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:31
 msgid "General SEO Optimization"
 msgstr "Ogólna optymalizacja SEO"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:80
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:81
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:94
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:95
 msgid "Google Analytics tracking id"
 msgstr "Identyfikator śledzenia Google Analytics"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:119
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:120
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:122
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:133
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:134
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
 msgid "Google Search Console"
 msgstr "Google Search Console"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:89
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:90
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:103
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:104
 msgid "Google Tag Manager id"
 msgstr "Identyfikator Menedżera tagów Google"
 
@@ -17279,29 +17339,33 @@ msgstr "Identyfikator Menedżera tagów Google"
 msgid "Here you find settings to optimize the indexing of your site by search engines."
 msgstr "Tutaj znajdziesz ustawienia optymalizujące indeksowanie Twojej strony przez wyszukiwarki."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:104
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:118
 msgid "I accept the security risk of adding custom code in Google Tag Manager"
 msgstr "Akceptuję ryzyko bezpieczeństwa związane z dodawaniem niestandardowego kodu w Menedżerze tagów Google"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:155
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:169
 msgid "If you check this then the default tracking script for Plausible will be added, using the domain <tt>{domain}</tt>."
 msgstr "Zaznaczenie tej opcji spowoduje dodanie domyślnego skryptu śledzącego dla Plausible, używającego domeny <tt>{domain}</tt>."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:50
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:64
 msgid "If your site does not have a search page, check this box to prevent displaying a search box on Google et al."
 msgstr "Jeśli Twoja witryna nie ma strony wyszukiwania, zaznacz to pole, aby zapobiec wyświetlaniu pola wyszukiwania w Google i in."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:37
 msgid "Keywords to include on every page. Separate keywords with a \",\""
 msgstr "Słowa kluczowe umieszczane na każdej stronie. Oddziel słowa kluczowe za pomocą \",\""
+
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:16
+msgid "Links in rich text"
+msgstr ""
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "More information [Google]"
 msgstr "Więcej informacji [Google]"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:124
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:139
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:171
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:138
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:153
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:185
 msgid "Multiple codes can be added at once, separated by commas."
 msgstr "Można dodać wiele kodów jednocześnie, oddzielając je przecinkami."
 
@@ -17337,7 +17401,7 @@ msgstr "Treści SEO"
 msgid "SEO indexing of this page is disabled because it is in the “{cat}” category."
 msgstr "Indeksowanie SEO tej strony jest wyłączone, ponieważ znajduje się w kategorii „{cat}”."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:180
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:194
 msgid "Save SEO settings"
 msgstr "Zapisz ustawienia SEO"
 
@@ -17350,16 +17414,16 @@ msgstr "Optymalizacja dla wyszukiwarek"
 msgid "Show current JSON-LD (updates after save)"
 msgstr "Pokaż aktualny JSON-LD (aktualizacje po zapisaniu)"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:36
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:37
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:50
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:51
 msgid "Site search"
 msgstr "Wyszukiwanie w witrynie"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:59
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:73
 msgid "The site configuration file allows this site to be indexed by search engines."
 msgstr "Plik konfiguracyjny strony pozwala na indeksowanie tej strony przez wyszukiwarki."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:57
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:71
 msgid "The site configuration file excludes this site from search engines."
 msgstr "Plik konfiguracyjny strony wyklucza tę stronę z wyszukiwarek."
 
@@ -17367,33 +17431,33 @@ msgstr "Plik konfiguracyjny strony wyklucza tę stronę z wyszukiwarek."
 msgid "This page is not publicly viewable. JSON-LD is only generated if the page is visible for anonymous visitors."
 msgstr "Ta strona nie jest publicznie widoczna. JSON-LD jest generowany tylko wtedy, gdy strona jest widoczna dla anonimowych odwiedzających."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:39
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:53
 msgid "Url for the search action on the site. Defaults to:"
 msgstr "Adres URL akcji wyszukiwania w witrynie. Domyślnie:"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:84
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:98
 msgid "Where can I find my tracking script?"
 msgstr "Gdzie mogę znaleźć mój skrypt śledzenia?"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:169
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:183
 msgid "Yandex Webmaster"
 msgstr "Yandex Webmaster"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:166
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:167
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:180
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:181
 msgid "Yandex Webmaster validation id"
 msgstr "Identyfikator weryfikacji Yandex Webmaster"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:83
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:97
 msgid "You can find this ID in the tracking script. Its format is <strong>{format}</strong>."
 msgstr "Ten identyfikator znajdziesz w skrypcie śledzącym. Jego format to <strong>{format}</strong>."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:92
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:106
 msgid "You can find this ID on your <a href='{url}' rel='noopener noreferrer' target='_blank'>Google Tag Manager account page</a>. Its format is <strong>{format}</strong>."
 msgstr "Ten identyfikator znajdziesz na <a href='{url}' rel='noopener noreferrer' target='_blank'>stronie swojego konta Google Tag Manager</a>. Jego format to <strong>{format}</strong>."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:138
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:170
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:152
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:184
 msgid "You find this id in the content attribute of the meta tag, it has the format"
 msgstr "Ten identyfikator znajdziesz w atrybucie content metatagu. Ma on format"
 
