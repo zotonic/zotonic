@@ -79,8 +79,9 @@ decode_value(Data, #context{} = Context) ->
     decode_value(Data, z_ids:sign_key(Context));
 decode_value(Data, Secret) when is_list(Secret); is_binary(Secret) ->
     <<1, Salt:4/binary, Hash:?ENCODE_HASH_BYTES/binary, BinVal/binary>> = base64:decode(Data),
-    Hash = crypto:mac(hmac, ?ENCODE_HASH_ALGORITHM, Secret, [ BinVal, Salt ]),
-    erlang:binary_to_term(BinVal).
+    Expected = crypto:mac(hmac, ?ENCODE_HASH_ALGORITHM, Secret, [ BinVal, Salt ]),
+    true = crypto:hash_equals(Hash, Expected),
+    erlang:binary_to_term(BinVal, [safe]).
 
 %% @doc Encode a value using a checksum, add a date to check for expiration.
 -spec encode_value_expire(Value, Date, Context) -> Encoded when
