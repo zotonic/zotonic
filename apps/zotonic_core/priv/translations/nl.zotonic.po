@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 14:51\n"
+"PO-Revision-Date: 2026-12-04 15:45\n"
 "Last-Translator: \n"
 "Language-Team: Dutch\n"
 "MIME-Version: 1.0\n"
@@ -5004,7 +5004,7 @@ msgstr "Voeg een sleutel toe"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
 msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
-msgstr "Voegt `noreferrer` toe aan externe links in rich text. Als deze optie is uitgeschakeld, volgt de browser het verwijzingsbeleid van de pagina. De bescherming tegen het openen van links blijft ingeschakeld."
+msgstr "Voegt noreferrer toe aan externe links in opgemaakte tekst. Als deze optie is uitgeschakeld, volgt de browser het verwijzingsbeleid van de pagina. De oorspronkelijke pagina blijft beschermd tegen toegang vanuit de geopende pagina."
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
@@ -9062,7 +9062,7 @@ msgstr "Selecteer het back-upbestand dat je wilt uploaden. Het moet een .bert-be
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
 msgid "Select valid replacements for the missing references before restoring this page."
-msgstr "Kies geldige vervangingen voor de ontbrekende bronvermeldingen voordat je deze pagina herstelt."
+msgstr "Selecteer geldige vervangingen voor de ontbrekende verwijzingen voordat je deze pagina herstelt."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:8
 msgid "Show import/export panel on the edit pages in the admin."
@@ -9256,7 +9256,7 @@ msgstr "Een latency van minder dan 50 milliseconden is erg goed, meer dan 250 mi
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:4
 msgid "Allow search engines to follow this URL"
-msgstr "Zorg ervoor dat zoekmachines deze URL kunnen volgen"
+msgstr "Sta zoekmachines toe deze URL te volgen"
 
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:263
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:8
@@ -17261,7 +17261,7 @@ msgstr "Geen sitezoekactie weergeven"
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
 msgid "Editors with permission to approve URLs can override this default. Other editors’ new URLs always receive nofollow. Existing links are not automatically approved."
-msgstr "Redacteuren die bevoegd zijn om URL’s goed te keuren, kunnen deze standaardinstelling overschrijven. Nieuwe URL’s van andere redacteuren krijgen altijd de ‘nofollow’-attribuut. Bestaande links worden niet automatisch goedgekeurd."
+msgstr "Redacteuren die bevoegd zijn om URL’s goed te keuren, kunnen deze standaardinstelling overschrijven. Nieuwe URL’s van andere redacteuren krijgen altijd het attribuut ‘nofollow’. Bestaande links worden niet automatisch goedgekeurd."
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
@@ -17319,7 +17319,7 @@ msgstr "Trefwoorden voor op elke pagina. Scheid deze door een komma."
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:16
 msgid "Links in rich text"
-msgstr "Links in opmaaktekst"
+msgstr "Links in opgemaakte tekst"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "More information [Google]"
