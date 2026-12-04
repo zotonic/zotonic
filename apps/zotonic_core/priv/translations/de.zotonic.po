@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 14:51\n"
+"PO-Revision-Date: 2026-12-04 15:45\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
 "MIME-Version: 1.0\n"
@@ -9057,7 +9057,7 @@ msgstr "Wählen Sie die Sicherungsdatei aus, die Sie hochladen möchten. Die Dat
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
 msgid "Select valid replacements for the missing references before restoring this page."
-msgstr "Wählen Sie gültige Ersatzangaben für die fehlenden Quellenangaben aus, bevor Sie diese Seite wiederherstellen."
+msgstr "Wählen Sie gültigen Ersatz für die fehlenden Referenzen aus, bevor Sie diese Seite wiederherstellen."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:8
 msgid "Show import/export panel on the edit pages in the admin."
@@ -9251,7 +9251,7 @@ msgstr "Eine Latenz von weniger als 50 Millisekunden ist sehr gut, mehr als 250 
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:4
 msgid "Allow search engines to follow this URL"
-msgstr "Suchmaschinen das Indizieren dieser URL erlauben"
+msgstr "Suchmaschinen erlauben, dieser URL zu folgen"
 
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:263
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:8
