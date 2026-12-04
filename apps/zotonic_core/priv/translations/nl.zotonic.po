@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 13:21\n"
+"PO-Revision-Date: 2026-12-04 14:51\n"
 "Last-Translator: \n"
 "Language-Team: Dutch\n"
 "MIME-Version: 1.0\n"
@@ -5004,7 +5004,7 @@ msgstr "Voeg een sleutel toe"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
 msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
-msgstr ""
+msgstr "Voegt `noreferrer` toe aan externe links in rich text. Als deze optie is uitgeschakeld, volgt de browser het verwijzingsbeleid van de pagina. De bescherming tegen het openen van links blijft ingeschakeld."
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
@@ -5153,7 +5153,7 @@ msgstr "Schakel <strong>mod_ssl_letsencrypt</strong> in om gratis SSL-certificat
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:3
 msgid "External links"
-msgstr ""
+msgstr "Externe links"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_self_signed_trust.tpl:55
 msgid "Fedora and Red Hat"
@@ -5177,7 +5177,7 @@ msgstr "Hier kan je alle e-mailconfiguraties zien en test e-mails verzenden."
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:8
 msgid "Hide referrer information when following external links"
-msgstr ""
+msgstr "Verberg verwijzingsinformatie bij het volgen van externe links"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_certinfo.tpl:4
 #: zotonic_mod_development/priv/templates/admin_development_dispatch_details.tpl:36
@@ -5458,7 +5458,7 @@ msgstr "Dit vervangt het huidige zelfondertekende certificaat en de bijbehorende
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:11
 msgid "This setting takes effect when content is saved or re-sanitized."
-msgstr ""
+msgstr "Deze instelling wordt van kracht wanneer de inhoud wordt opgeslagen of opnieuw wordt gezuiverd."
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_self_signed_trust.tpl:70
 msgid "Transfer the certificate file to the device, open it, and install the downloaded profile in Settings."
@@ -5560,7 +5560,7 @@ msgstr "Taal-tabbladen in- of uitschakelen."
 
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:135
 msgid "Files are still uploading. Leave this editor and hide the upload progress?"
-msgstr ""
+msgstr "De bestanden worden nog steeds geüpload. Wil je deze editor sluiten en de voortgang van het uploaden verbergen?"
 
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_menu.tpl:7
 msgid "Hide menu"
@@ -8980,7 +8980,7 @@ msgstr "Om een verwijderde pagina te herstellen, heb je toestemming nodig om pag
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:18
 msgid "Recovering a deleted page requires permission to create pages in the selected category."
-msgstr ""
+msgstr "Om een verwijderde pagina te herstellen, heb je toestemming nodig om pagina's aan te maken in de geselecteerde categorie."
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:38
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:41
@@ -9062,7 +9062,7 @@ msgstr "Selecteer het back-upbestand dat je wilt uploaden. Het moet een .bert-be
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
 msgid "Select valid replacements for the missing references before restoring this page."
-msgstr ""
+msgstr "Kies geldige vervangingen voor de ontbrekende bronvermeldingen voordat je deze pagina herstelt."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:8
 msgid "Show import/export panel on the edit pages in the admin."
@@ -9145,7 +9145,7 @@ msgstr "De versleutelingsconfiguratie is ingesteld op:"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:29
 msgid "The original category no longer exists. Confirm the suggested replacement or select another one."
-msgstr ""
+msgstr "De oorspronkelijke categorie bestaat niet meer. Bevestig de voorgestelde vervanging of kies een andere."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
 msgid "The original category or content group no longer exists. Confirm the suggested replacement or select another one."
@@ -9256,7 +9256,7 @@ msgstr "Een latency van minder dan 50 milliseconden is erg goed, meer dan 250 mi
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:4
 msgid "Allow search engines to follow this URL"
-msgstr ""
+msgstr "Zorg ervoor dat zoekmachines deze URL kunnen volgen"
 
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:263
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:8
@@ -9265,7 +9265,7 @@ msgstr "Anoniem"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:5
 msgid "Applies to every occurrence of this URL on this page."
-msgstr ""
+msgstr "Dit geldt voor elke keer dat deze URL op deze pagina voorkomt."
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:114
 #: zotonic_mod_l10n/src/support/l10n_date.erl:42
@@ -9398,7 +9398,7 @@ msgstr "Map"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:7
 msgid "Follow allowed"
-msgstr ""
+msgstr "Volgen is toegestaan"
 
 #: zotonic_mod_base/priv/templates/error.tpl:79
 msgid "Function/ template"
@@ -9436,7 +9436,7 @@ msgstr "Test van een inline SVG-grafiek"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:9
 msgid "Internal or non-web link"
-msgstr ""
+msgstr "Interne link of link die niet naar een webpagina verwijst"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:193
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:210
@@ -9490,7 +9490,7 @@ msgstr "Lijngrafiek"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:6
 msgid "Link status:"
-msgstr ""
+msgstr "Status van de link:"
 
 #: zotonic_mod_base/priv/templates/error.403.tpl:30
 msgid "Login"
@@ -9548,7 +9548,7 @@ msgstr "Nog geen metingen"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:8
 msgid "Nofollow"
-msgstr ""
+msgstr "Nofollow"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:81
 msgid "North"
@@ -17207,7 +17207,7 @@ msgstr "Voeg een noindex, nofollow element aan alle pagina's toe."
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:21
 msgid "Add nofollow to new external links by default"
-msgstr ""
+msgstr "Voeg standaard ‘nofollow’ toe aan nieuwe externe links"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:72
 msgid "Add your custom JSON-LD for structured metadata. This replaces the matching parts of the automatically generated JSON-LD."
@@ -17261,7 +17261,7 @@ msgstr "Geen sitezoekactie weergeven"
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
 msgid "Editors with permission to approve URLs can override this default. Other editors’ new URLs always receive nofollow. Existing links are not automatically approved."
-msgstr ""
+msgstr "Redacteuren die bevoegd zijn om URL’s goed te keuren, kunnen deze standaardinstelling overschrijven. Nieuwe URL’s van andere redacteuren krijgen altijd de ‘nofollow’-attribuut. Bestaande links worden niet automatisch goedgekeurd."
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
@@ -17319,7 +17319,7 @@ msgstr "Trefwoorden voor op elke pagina. Scheid deze door een komma."
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:16
 msgid "Links in rich text"
-msgstr ""
+msgstr "Links in opmaaktekst"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "More information [Google]"
