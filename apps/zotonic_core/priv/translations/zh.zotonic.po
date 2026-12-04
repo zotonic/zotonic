@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 13:21\n"
+"PO-Revision-Date: 2026-12-04 14:52\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "MIME-Version: 1.0\n"
@@ -8955,7 +8955,7 @@ msgstr "要恢复已删除的页面，需要具备在所选分类和内容组中
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:18
 msgid "Recovering a deleted page requires permission to create pages in the selected category."
-msgstr ""
+msgstr "要恢复已删除的页面，需要具备在所选分类中创建页面的权限。"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:38
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:41
@@ -9037,7 +9037,7 @@ msgstr "选择你要上传的备份文件。文件必须是 .bert 文件。"
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
 msgid "Select valid replacements for the missing references before restoring this page."
-msgstr ""
+msgstr "在恢复此页面之前，请为缺失的引用选择有效的替代内容。"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:8
 msgid "Show import/export panel on the edit pages in the admin."
@@ -9120,7 +9120,7 @@ msgstr "加密配置设置为："
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:29
 msgid "The original category no longer exists. Confirm the suggested replacement or select another one."
-msgstr ""
+msgstr "原始分类已不存在。请确认建议的替代分类，或选择另一个分类。"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
 msgid "The original category or content group no longer exists. Confirm the suggested replacement or select another one."
@@ -9231,7 +9231,7 @@ msgstr "低于 50 毫秒的延迟非常好，超过 250 毫秒就很慢。"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:4
 msgid "Allow search engines to follow this URL"
-msgstr ""
+msgstr "允许搜索引擎抓取此网址"
 
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:263
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:8
@@ -9240,7 +9240,7 @@ msgstr "匿名的"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:5
 msgid "Applies to every occurrence of this URL on this page."
-msgstr ""
+msgstr "适用于本页面上该 URL 的所有出现位置。"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:114
 #: zotonic_mod_l10n/src/support/l10n_date.erl:42
@@ -9373,7 +9373,7 @@ msgstr "文件夹"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:7
 msgid "Follow allowed"
-msgstr ""
+msgstr "允许关注"
 
 #: zotonic_mod_base/priv/templates/error.tpl:79
 msgid "Function/ template"
@@ -9411,7 +9411,7 @@ msgstr "内联 SVG 图表测试"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:9
 msgid "Internal or non-web link"
-msgstr ""
+msgstr "内部链接或非网页链接"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:193
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:210
@@ -9465,7 +9465,7 @@ msgstr "折线图"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:6
 msgid "Link status:"
-msgstr ""
+msgstr "链接状态："
 
 #: zotonic_mod_base/priv/templates/error.403.tpl:30
 msgid "Login"
@@ -9523,7 +9523,7 @@ msgstr "尚未进行测量"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:8
 msgid "Nofollow"
-msgstr ""
+msgstr "Nofollow"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:81
 msgid "North"
@@ -17181,7 +17181,7 @@ msgstr "为所有页面加入 noindex，nofollow 元素。"
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:21
 msgid "Add nofollow to new external links by default"
-msgstr ""
+msgstr "默认对新的外部链接添加 nofollow 属性"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:72
 msgid "Add your custom JSON-LD for structured metadata. This replaces the matching parts of the automatically generated JSON-LD."
@@ -17235,7 +17235,7 @@ msgstr "不显示站点搜索操作"
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
 msgid "Editors with permission to approve URLs can override this default. Other editors’ new URLs always receive nofollow. Existing links are not automatically approved."
-msgstr ""
+msgstr "拥有批准 URL 权限的编辑可以覆盖此默认设置。其他编辑添加的新 URL 始终会被添加 nofollow 属性。现有链接不会被自动批准。"
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
@@ -17293,7 +17293,7 @@ msgstr "每个页面都会包含的关键字。使用半角逗号 \",\" 分割�
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:16
 msgid "Links in rich text"
-msgstr ""
+msgstr "富文本中的链接"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "More information [Google]"
