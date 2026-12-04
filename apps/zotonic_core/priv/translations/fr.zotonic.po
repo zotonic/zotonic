@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 14:51\n"
+"PO-Revision-Date: 2026-12-04 15:45\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "MIME-Version: 1.0\n"
@@ -5001,7 +5001,7 @@ msgstr "Ajouter une clef"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
 msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
-msgstr "Ajoute l'attribut « noreferrer » aux liens externes dans le texte enrichi. Lorsque cette option est désactivée, le navigateur respecte la politique de référence de la page. La protection contre l'ouverture par des tiers reste activée."
+msgstr "Ajoute l'attribut « noreferrer » aux liens externes dans le texte enrichi. Lorsque cette option est désactivée, le navigateur respecte la politique de référent de la page. La protection de la page d'origine contre l'accès depuis la page ouverte reste activée."
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
@@ -5557,7 +5557,7 @@ msgstr "Activer ou désactiver les onglets de langue."
 
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:135
 msgid "Files are still uploading. Leave this editor and hide the upload progress?"
-msgstr "Le téléchargement des fichiers est toujours en cours. Voulez-vous quitter cet éditeur et masquer la barre de progression du téléchargement ?"
+msgstr "L'envoi des fichiers est toujours en cours. Voulez-vous quitter cet éditeur et masquer la progression de l'envoi ?"
 
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_menu.tpl:7
 msgid "Hide menu"
@@ -9431,7 +9431,7 @@ msgstr "Test d'un graphique SVG intégré"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:9
 msgid "Internal or non-web link"
-msgstr "Lien interne ou hors site"
+msgstr "Lien interne ou utilisant un protocole autre que HTTP ou HTTPS"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:193
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:210
