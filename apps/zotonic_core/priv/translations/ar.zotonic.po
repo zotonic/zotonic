@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 14:51\n"
+"PO-Revision-Date: 2026-12-04 15:45\n"
 "Last-Translator: \n"
 "Language-Team: Arabic\n"
 "MIME-Version: 1.0\n"
@@ -5089,7 +5089,7 @@ msgstr "أضف مفتاح"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
 msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
-msgstr "يضيف السمة «noreferrer» إلى الروابط الخارجية في النص المنسق. عند تعطيل هذه الميزة، يتبع المتصفح سياسة «referrer» الخاصة بالصفحة. وتظل حماية المتصفح المفتوح نشطة."
+msgstr "يضيف السمة «noreferrer» إلى الروابط الخارجية في النص المنسق. عند تعطيل هذه الميزة، يتبع المتصفح سياسة «referrer» الخاصة بالصفحة. وتظل حماية الصفحة الأصلية من الوصول إليها عبر الصفحة المفتوحة مفعّلة."
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
@@ -9067,7 +9067,7 @@ msgstr "يتطلب استعادة صفحة محذوفة الحصول على إذ
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:18
 msgid "Recovering a deleted page requires permission to create pages in the selected category."
-msgstr "يتطلب استعادة صفحة محذوفة الحصول على إذن لإنشاء صفحات في الفئة المحددة."
+msgstr "تتطلب استعادة صفحة محذوفة الحصول على إذن لإنشاء صفحات في الفئة المحددة."
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:38
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:41
