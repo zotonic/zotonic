@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 13:21\n"
+"PO-Revision-Date: 2026-12-04 14:51\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
 "MIME-Version: 1.0\n"
@@ -8975,7 +8975,7 @@ msgstr "Um eine gelöschte Seite wiederherzustellen, ist die Berechtigung zum Er
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:18
 msgid "Recovering a deleted page requires permission to create pages in the selected category."
-msgstr ""
+msgstr "Um eine gelöschte Seite wiederherzustellen, ist die Berechtigung zum Erstellen von Seiten in der ausgewählten Kategorie erforderlich."
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:38
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:41
@@ -9057,7 +9057,7 @@ msgstr "Wählen Sie die Sicherungsdatei aus, die Sie hochladen möchten. Die Dat
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
 msgid "Select valid replacements for the missing references before restoring this page."
-msgstr ""
+msgstr "Wählen Sie gültige Ersatzangaben für die fehlenden Quellenangaben aus, bevor Sie diese Seite wiederherstellen."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:8
 msgid "Show import/export panel on the edit pages in the admin."
@@ -9140,7 +9140,7 @@ msgstr "Aktuelle Verschlüsselungskonfiguration:"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:29
 msgid "The original category no longer exists. Confirm the suggested replacement or select another one."
-msgstr ""
+msgstr "Die ursprüngliche Kategorie existiert nicht mehr. Bestätigen Sie den vorgeschlagenen Ersatz oder wählen Sie einen anderen aus."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
 msgid "The original category or content group no longer exists. Confirm the suggested replacement or select another one."
@@ -9251,7 +9251,7 @@ msgstr "Eine Latenz von weniger als 50 Millisekunden ist sehr gut, mehr als 250 
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:4
 msgid "Allow search engines to follow this URL"
-msgstr ""
+msgstr "Suchmaschinen das Indizieren dieser URL erlauben"
 
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:263
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:8
@@ -9260,7 +9260,7 @@ msgstr "Anonym"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:5
 msgid "Applies to every occurrence of this URL on this page."
-msgstr ""
+msgstr "Gilt für jedes Vorkommen dieser URL auf dieser Seite."
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:114
 #: zotonic_mod_l10n/src/support/l10n_date.erl:42
@@ -9393,7 +9393,7 @@ msgstr "Ordner"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:7
 msgid "Follow allowed"
-msgstr ""
+msgstr "Folgen erlaubt"
 
 #: zotonic_mod_base/priv/templates/error.tpl:79
 msgid "Function/ template"
@@ -9431,7 +9431,7 @@ msgstr "Test eines Inline-SVG-Diagramms"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:9
 msgid "Internal or non-web link"
-msgstr ""
+msgstr "Interner Link oder Nicht-Web-Link"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:193
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:210
@@ -9485,7 +9485,7 @@ msgstr "Liniendiagramm"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:6
 msgid "Link status:"
-msgstr ""
+msgstr "Link-Status:"
 
 #: zotonic_mod_base/priv/templates/error.403.tpl:30
 msgid "Login"
@@ -9543,7 +9543,7 @@ msgstr "Noch keine Messwerte"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:8
 msgid "Nofollow"
-msgstr ""
+msgstr "Nofollow"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:81
 msgid "North"
@@ -17201,7 +17201,7 @@ msgstr "Ein noindex, nofollow-Element in alle Seiten einfügen."
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:21
 msgid "Add nofollow to new external links by default"
-msgstr ""
+msgstr "Neuen externen Links standardmäßig das Attribut „nofollow“ hinzufügen"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:72
 msgid "Add your custom JSON-LD for structured metadata. This replaces the matching parts of the automatically generated JSON-LD."
@@ -17255,7 +17255,7 @@ msgstr "Site-Suchaktion nicht anzeigen"
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
 msgid "Editors with permission to approve URLs can override this default. Other editors’ new URLs always receive nofollow. Existing links are not automatically approved."
-msgstr ""
+msgstr "Redakteure, die zur Freigabe von URLs berechtigt sind, können diese Standardeinstellung außer Kraft setzen. Neue URLs anderer Redakteure werden immer mit dem Attribut „nofollow“ versehen. Bestehende Links werden nicht automatisch freigegeben."
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
@@ -17313,7 +17313,7 @@ msgstr "Keywords, die für jede Seite angegeben werden sollen. Mit \",\" voneina
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:16
 msgid "Links in rich text"
-msgstr ""
+msgstr "Links in Rich Text"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "More information [Google]"
