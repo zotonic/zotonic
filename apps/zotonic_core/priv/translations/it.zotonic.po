@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 14:51\n"
+"PO-Revision-Date: 2026-12-04 15:45\n"
 "Last-Translator: \n"
 "Language-Team: Italian\n"
 "MIME-Version: 1.0\n"
@@ -5001,7 +5001,7 @@ msgstr "Aggiungi chiave"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
 msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
-msgstr "Aggiunge l'attributo \"noreferrer\" ai link esterni nel testo formattato. Se disabilitata, il browser segue la politica di referrer della pagina. La protezione contro l'apertura automatica rimane abilitata."
+msgstr "Aggiunge l'attributo \"noreferrer\" ai link esterni nel testo formattato. Se disabilitata, il browser segue la politica di referrer della pagina. La protezione della pagina di origine dall'accesso da parte della pagina aperta rimane abilitata."
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
@@ -5455,7 +5455,7 @@ msgstr "Questo sostituisce l'attuale certificato autofirmato e la chiave privata
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:11
 msgid "This setting takes effect when content is saved or re-sanitized."
-msgstr "Questa impostazione ha effetto quando il contenuto viene salvato o sottoposto a un nuovo processo di sanificazione."
+msgstr "Questa impostazione ha effetto quando il contenuto viene salvato o nuovamente ripulito da elementi non sicuri."
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_self_signed_trust.tpl:70
 msgid "Transfer the certificate file to the device, open it, and install the downloaded profile in Settings."
@@ -17315,7 +17315,7 @@ msgstr "Parole chiave da includere in ogni pagina. Separare le parole chiave con
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:16
 msgid "Links in rich text"
-msgstr "Collegamenti in formato RTF"
+msgstr "Collegamenti nel testo formattato"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "More information [Google]"
