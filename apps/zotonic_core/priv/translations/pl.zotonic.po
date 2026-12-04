@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 14:51\n"
+"PO-Revision-Date: 2026-12-04 15:45\n"
 "Last-Translator: \n"
 "Language-Team: Polish\n"
 "MIME-Version: 1.0\n"
@@ -5045,7 +5045,7 @@ msgstr "Dodaj klucz"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
 msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
-msgstr "Dodaje atrybut „noreferrer” do linków zewnętrznych w tekście sformatowanym. Gdy opcja jest wyłączona, przeglądarka stosuje się do zasad dotyczących odsyłaczy obowiązujących na danej stronie. Ochrona przed otwieraniem linków pozostaje włączona."
+msgstr "Dodaje atrybut „noreferrer” do linków zewnętrznych w tekście sformatowanym. Gdy opcja jest wyłączona, przeglądarka stosuje politykę strony dotyczącą informacji o stronie odsyłającej. Ochrona strony źródłowej przed dostępem z otwartej strony pozostaje włączona."
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
@@ -9295,7 +9295,7 @@ msgstr "Opóźnienie poniżej 50 milisekund jest bardzo dobre, ponad 250 milisek
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:4
 msgid "Allow search engines to follow this URL"
-msgstr "Zezwól wyszukiwarkom na indeksowanie tego adresu URL"
+msgstr "Zezwól wyszukiwarkom na podążanie za tym adresem URL"
 
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:263
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:8
@@ -9437,7 +9437,7 @@ msgstr "Folder"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:7
 msgid "Follow allowed"
-msgstr "Obserwowanie dozwolone"
+msgstr "Podążanie za linkiem dozwolone"
 
 #: zotonic_mod_base/priv/templates/error.tpl:79
 msgid "Function/ template"
@@ -17357,7 +17357,7 @@ msgstr "Słowa kluczowe umieszczane na każdej stronie. Oddziel słowa kluczowe 
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:16
 msgid "Links in rich text"
-msgstr "Linki w formacie RTF"
+msgstr "Linki w tekście sformatowanym"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "More information [Google]"
