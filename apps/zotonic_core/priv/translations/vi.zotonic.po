@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 13:22\n"
+"PO-Revision-Date: 2026-12-04 15:47\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "MIME-Version: 1.0\n"
@@ -4979,7 +4979,7 @@ msgstr "Thêm khóa"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
 msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
-msgstr "Thêm thuộc tính `noreferrer` vào các liên kết bên ngoài trong văn bản định dạng. Khi tính năng này bị tắt, trình duyệt sẽ tuân theo chính sách nguồn giới thiệu của trang. Tính năng bảo vệ trình mở liên kết vẫn được bật."
+msgstr "Thêm thuộc tính noreferrer vào các liên kết bên ngoài trong văn bản định dạng. Khi tính năng này bị tắt, trình duyệt sẽ tuân theo chính sách nguồn giới thiệu của trang. Tính năng bảo vệ trang gốc khỏi sự truy cập từ trang được mở vẫn được bật."
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
@@ -9032,7 +9032,7 @@ msgstr "Chọn tệp sao lưu muốn tải lên. Tệp phải có định dạng
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
 msgid "Select valid replacements for the missing references before restoring this page."
-msgstr "Hãy chọn các liên kết thay thế hợp lệ cho các liên kết bị thiếu trước khi khôi phục trang này."
+msgstr "Hãy chọn các mục thay thế hợp lệ cho các tham chiếu bị thiếu trước khi khôi phục trang này."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:8
 msgid "Show import/export panel on the edit pages in the admin."
