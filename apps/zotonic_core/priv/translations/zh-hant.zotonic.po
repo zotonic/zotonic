@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 14:52\n"
+"PO-Revision-Date: 2026-12-04 15:46\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Traditional\n"
 "MIME-Version: 1.0\n"
@@ -4979,7 +4979,7 @@ msgstr "新增鍵"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
 msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
-msgstr "在富文本中的外部連結中加入 `noreferrer` 屬性。若停用此功能，瀏覽器將遵循該頁面的引薦來源政策。開啟者保護功能仍保持啟用狀態。"
+msgstr "在格式化文字中的外部連結中加入 noreferrer 屬性。若停用此功能，瀏覽器將遵循該頁面的引薦來源政策。開啟者保護功能仍保持啟用狀態。"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
@@ -17293,7 +17293,7 @@ msgstr "每個頁面都要包含的關鍵字。請以「,」分隔關鍵字"
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:16
 msgid "Links in rich text"
-msgstr "富文本中的連結"
+msgstr "格式化文字中的連結"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "More information [Google]"
