@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:37\n"
+"PO-Revision-Date: 2026-12-04 13:22\n"
 "Last-Translator: \n"
 "Language-Team: Romanian\n"
 "MIME-Version: 1.0\n"
@@ -396,7 +396,7 @@ msgstr "Sigur doriți să restabiliți toate regulile ACL la versiunea publicat�
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:90
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:161
 #: zotonic_mod_authentication/priv/templates/logon_confirm_form.tpl:31
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:70
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:82
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:13
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:7
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:10
@@ -404,7 +404,7 @@ msgstr "Sigur doriți să restabiliți toate regulile ACL la versiunea publicat�
 #: zotonic_mod_content_groups/priv/templates/_action_dialog_delete_rsc.content_group.tpl:50
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:104
 #: zotonic_mod_editor_tinymce/priv/templates/_tinymce_dialog_zmedia_props.tpl:125
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:59
 #: zotonic_mod_editor_tiptap/priv/templates/_editor_tiptap_media_props.tpl:54
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:134
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_connection_dialog.tpl:17
@@ -465,7 +465,7 @@ msgstr "Anulați"
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:22
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:45
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:11
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:24
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:34
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:28
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:12
 #: zotonic_mod_survey/src/mod_survey.erl:656
@@ -502,7 +502,7 @@ msgstr "Configurarea a fost modificată."
 #: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:43
 #: zotonic_mod_development/priv/templates/_development_template_matches.tpl:27
 #: zotonic_mod_editor_tinymce/priv/templates/_admin_configure_module.tpl:30
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:63
 #: zotonic_mod_email_status/priv/templates/_dialog_email_status.tpl:4
 #: zotonic_mod_l10n/priv/templates/_admin_configure_module.tpl:8
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app_token_view.tpl:33
@@ -569,7 +569,7 @@ msgstr "Conținut"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:2
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:58
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:51
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:34
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:45
 #: zotonic_mod_content_groups/priv/templates/_admin_overview_filter_panel.tpl:6
 #: zotonic_mod_content_groups/priv/templates/_dialog_admin_bulk_update.tpl:5
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:62
@@ -889,7 +889,7 @@ msgid "Resource privacy and access rules determine who can read personal informa
 msgstr "Regulile privind confidențialitatea resurselor și accesul la acestea stabilesc cine poate consulta informațiile personale."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:41
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:71
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:83
 msgid "Revert"
 msgstr "Reveniți"
 
@@ -922,7 +922,7 @@ msgstr "Verificați regulile de control al accesului"
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:105
 #: zotonic_mod_development/priv/templates/_development_editor_settings.tpl:56
 #: zotonic_mod_editor_tinymce/priv/templates/_tinymce_dialog_zmedia_props.tpl:126
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:60
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:61
 #: zotonic_mod_editor_tiptap/priv/templates/_editor_tiptap_media_props.tpl:55
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:54
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:86
@@ -1156,9 +1156,9 @@ msgid "Attached media"
 msgstr "Conținut media atașat"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:84
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:62
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:13
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:26
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:62
 msgctxt "media management"
 msgid "Cancel"
 msgstr "Anulați"
@@ -1734,7 +1734,7 @@ msgid "Are you sure you want to exit the admin interface?"
 msgstr "Sigur doriți să părăsiți interfața de administrare?"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_show_as.tpl:11
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
 msgid "Aside"
 msgstr "Notă laterală"
 
@@ -3670,7 +3670,7 @@ msgstr "Izolarea de tip sandbox nu este acceptată pe acest sistem. Comenzile me
 #: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:61
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
 msgid "Save &amp; view"
 msgstr "Salvați &amp; vizualizați"
 
@@ -5021,6 +5021,10 @@ msgstr "Adăugați domenii de e-mail folosind <tt>@example.com</tt> și adrese d
 msgid "Add key"
 msgstr "Adăugați o cheie"
 
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
+msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
+msgstr "Adaugă atributul „noreferrer” la linkurile externe din textul formatat. Când această opțiune este dezactivată, browserul respectă politica de referrer a paginii. Protecția împotriva deschiderii automate rămâne activată."
+
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
 msgstr "Toate e-mailurile sunt trimise la"
@@ -5119,8 +5123,8 @@ msgstr "Valoarea implicită este numele de gazdă al site-ului."
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app_new.tpl:20
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:48
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:40
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:28
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:30
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:42
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:44
 #: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:3
 #: zotonic_mod_survey/priv/templates/_admin_frontend_edit.survey.tpl:6
 msgid "Description"
@@ -5166,6 +5170,10 @@ msgstr "Configurări și opțiuni pentru e-mail"
 msgid "Enable <strong>mod_ssl_letsencrypt</strong> to request free SSL certificates from"
 msgstr "Activați <strong>mod_ssl_letsencrypt</strong> pentru a solicita certificate SSL gratuite de la"
 
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:3
+msgid "External links"
+msgstr "Linkuri externe"
+
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_self_signed_trust.tpl:55
 msgid "Fedora and Red Hat"
 msgstr "Fedora și Red Hat"
@@ -5185,6 +5193,10 @@ msgstr "A fost generat un certificat autosemnat nou."
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:10
 msgid "Here you can see all the email configurations and send test emails."
 msgstr "Aici puteți vedea toate configurările e-mailului și puteți trimite mesaje de test."
+
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:8
+msgid "Hide referrer information when following external links"
+msgstr "Ascunde informațiile privind sursa de proveniență atunci când accesezi linkuri externe"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_certinfo.tpl:4
 #: zotonic_mod_development/priv/templates/admin_development_dispatch_details.tpl:36
@@ -5463,6 +5475,10 @@ msgstr "Acest modul nu furnizează un certificat."
 msgid "This replaces the current self-signed certificate and private key. Any trust granted to the current certificate must be granted again to the new certificate."
 msgstr "Această acțiune înlocuiește certificatul autosemnat actual și cheia privată. Încrederea acordată certificatului actual trebuie acordată din nou celui nou."
 
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:11
+msgid "This setting takes effect when content is saved or re-sanitized."
+msgstr "Această setare intră în vigoare atunci când conținutul este salvat sau re-sanitizat."
+
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_self_signed_trust.tpl:70
 msgid "Transfer the certificate file to the device, open it, and install the downloaded profile in Settings."
 msgstr "Transferați fișierul certificatului pe dispozitiv, deschideți-l și instalați profilul descărcat din Configurări."
@@ -5561,6 +5577,10 @@ msgstr "Adăugați pagini sau faceți clic pe o pagină din meniu."
 msgid "Enable or disable language tabs."
 msgstr "Activați sau dezactivați filele de limbă."
 
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:135
+msgid "Files are still uploading. Leave this editor and hide the upload progress?"
+msgstr "Fișierele sunt încă în curs de încărcare. Doriți să ieșiți din acest editor și să ascundeți bara de progres a încărcării?"
+
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_menu.tpl:7
 msgid "Hide menu"
 msgstr "Ascundeți meniul"
@@ -5598,7 +5618,7 @@ msgstr "Afișați meniul"
 msgid "The page might have been deleted."
 msgstr "Este posibil ca pagina să fi fost ștearsă."
 
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:135
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:138
 msgid "There are unsaved changes. Are you sure you want to leave without saving?"
 msgstr "Există modificări nesalvate. Sigur doriți să plecați fără a salva?"
 
@@ -5610,7 +5630,7 @@ msgstr "Această pagină"
 msgid "View this page."
 msgstr "Vizualizați această pagină."
 
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:133
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:136
 msgid "Yes, discard changes"
 msgstr "Da, renunțați la modificări"
 
@@ -6210,8 +6230,8 @@ msgstr "Histograma utilizării cuvintelor-cheie"
 
 #: zotonic_mod_admin_keyword/src/mod_admin_keyword.erl:60
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:43
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:20
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:21
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:34
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:35
 msgid "Keywords"
 msgstr "Cuvinte-cheie"
 
@@ -8746,7 +8766,7 @@ msgstr "user@example.com"
 msgid "Admin Backups"
 msgstr "Administrarea copiilor de siguranță"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:66
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:78
 msgid "After the page has been restored, you will be redirected to the edit page."
 msgstr "După restaurarea paginii, veți fi redirecționat către pagina de editare."
 
@@ -8902,7 +8922,7 @@ msgstr "Ajutor despre copii de siguranță &amp; restaurare"
 msgid "If the Cloud File Store module is used, then deleted files can be retained indefinitely."
 msgstr "Dacă este folosit modulul de stocare în cloud, fișierele șterse pot fi păstrate pe termen nelimitat."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:46
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:58
 msgid "It could be that a connected dependent page was deleted because of the deletion of this page, such a deleted dependent page can also be recovered."
 msgstr "Este posibil ca o pagină dependentă conectată să fi fost ștearsă odată cu această pagină. Și acea pagină dependentă poate fi recuperată."
 
@@ -8930,7 +8950,7 @@ msgstr "Nu s-a putut confirma disponibilitatea fișierelor media. Puteți contin
 msgid "Media files are registered in the remote file store. Their availability has not been checked with the storage server."
 msgstr "Fișierele media sunt înregistrate în spațiul de stocare la distanță. Disponibilitatea acestora nu a fost verificată pe serverul de stocare."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:65
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:77
 msgid "Media files can only be recovered if they are not yet deleted from the file storage. Zotonic will keep media for at least 5 weeks."
 msgstr "Fișierele media pot fi recuperate numai dacă nu au fost încă șterse din stocare. Zotonic păstrează conținutul media cel puțin 5 săptămâni."
 
@@ -8954,8 +8974,8 @@ msgstr "Notă:"
 msgid "Only administrators can start a backup."
 msgstr "Numai administratorii pot porni copierea de siguranță."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:25
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:35
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:46
 msgid "Original"
 msgstr "Original"
 
@@ -8967,17 +8987,21 @@ msgstr "Păstrați parola de criptare a copiilor de siguranță într-o locație
 msgid "Previous versions"
 msgstr "Versiuni anterioare"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:56
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:68
 msgid "Recover incoming connections from other pages"
 msgstr "Recuperați legăturile primite de la alte pagini"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:52
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:64
 msgid "Recover outgoing connections to other pages"
 msgstr "Recuperați legăturile către alte pagini"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:14
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:16
 msgid "Recovering a deleted page requires permission to create pages in the selected category and content group."
 msgstr "Recuperarea unei pagini șterse necesită permisiunea de a crea pagini în categoria și grupul de conținut selectate."
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:18
+msgid "Recovering a deleted page requires permission to create pages in the selected category."
+msgstr "Pentru a recupera o pagină ștersă, este necesar să aveți permisiunea de a crea pagini în categoria selectată."
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:38
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:41
@@ -8985,7 +9009,7 @@ msgstr "Recuperarea unei pagini șterse necesită permisiunea de a crea pagini �
 msgid "Restore backup"
 msgstr "Restaurați copia de siguranță"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:60
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:72
 msgid "Restore deleted <em>dependent</em> pages that were referred by this page"
 msgstr "Restaurați paginile <em>dependente</em> șterse la care făcea trimitere această pagină"
 
@@ -8993,7 +9017,7 @@ msgstr "Restaurați paginile <em>dependente</em> șterse la care făcea trimiter
 msgid "Restore deleted page"
 msgstr "Restaurați pagina ștearsă"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:71
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:83
 msgid "Restore page"
 msgstr "Restaurați pagina"
 
@@ -9045,21 +9069,21 @@ msgstr "Perioada de păstrare a reviziilor utilizatorilor activi, în zile: {n}.
 msgid "Revisions of deleted users are kept for {n} days."
 msgstr "Perioada de păstrare a reviziilor utilizatorilor șterși, în zile: {n}."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:37
 msgid "Select a category"
 msgstr "Selectați o categorie"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:37
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:48
 msgid "Select a content group"
 msgstr "Selectați un grup de conținut"
-
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
-msgid "Select an existing category and content group before restoring this page."
-msgstr "Selectați o categorie și un grup de conținut existente înainte de restaurarea paginii."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:3
 msgid "Select the backup file you want to upload. The file must be a .bert file."
 msgstr "Selectați fișierul copiei de siguranță pe care doriți să-l încărcați. Fișierul trebuie să aibă extensia .bert."
+
+#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
+msgid "Select valid replacements for the missing references before restoring this page."
+msgstr "Selectați înlocuiri valide pentru referințele lipsă înainte de a restaura această pagină."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:8
 msgid "Show import/export panel on the edit pages in the admin."
@@ -9140,7 +9164,11 @@ msgstr "Modulul de copii de siguranță folosește o configurare globală Zotoni
 msgid "The encryption configuration is set to:"
 msgstr "Configurarea criptării este:"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:20
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:29
+msgid "The original category no longer exists. Confirm the suggested replacement or select another one."
+msgstr "Categoria inițială nu mai există. Confirmați înlocuirea sugerată sau alegeți o altă categorie."
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
 msgid "The original category or content group no longer exists. Confirm the suggested replacement or select another one."
 msgstr "Categoria sau grupul de conținut original nu mai există. Confirmați înlocuirea sugerată sau selectați alta."
 
@@ -9207,7 +9235,7 @@ msgstr "O puteți găsi în <a href=\"{url}\">Configurarea sistemului</a> sau î
 msgid "You can have one backup per day of the week, older ones will be overwritten."
 msgstr "Puteți avea câte o copie de siguranță pentru fiecare zi a săptămânii; cele mai vechi vor fi suprascrise."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:45
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:57
 msgid "You can recover incoming and outgoing connections to other pages."
 msgstr "Puteți recupera legăturile primite de la alte pagini și cele către alte pagini."
 
@@ -9247,10 +9275,18 @@ msgstr "Nr. pagini"
 msgid "A latency of less than 50 milliseconds is very good, more than 250 milliseconds is slow."
 msgstr "O latență sub 50 de milisecunde este foarte bună; peste 250 de milisecunde, conexiunea este lentă."
 
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:4
+msgid "Allow search engines to follow this URL"
+msgstr "Permiteți motoarelor de căutare să acceseze această adresă URL"
+
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:263
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:8
 msgid "Anonymous"
 msgstr "Anonim"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:5
+msgid "Applies to every occurrence of this URL on this page."
+msgstr "Se aplică tuturor aparițiilor acestei adrese URL pe această pagină."
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:114
 #: zotonic_mod_l10n/src/support/l10n_date.erl:42
@@ -9381,6 +9417,10 @@ msgstr "Fișier"
 msgid "Folder"
 msgstr "Dosar"
 
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:7
+msgid "Follow allowed"
+msgstr "Urmărirea este permisă"
+
 #: zotonic_mod_base/priv/templates/error.tpl:79
 msgid "Function/ template"
 msgstr "Funcție / șablon"
@@ -9414,6 +9454,10 @@ msgstr "Index pentru"
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:19
 msgid "Inline SVG chart test"
 msgstr "Test de diagramă SVG încorporată"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:9
+msgid "Internal or non-web link"
+msgstr "Link intern sau care nu duce la o pagină web"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:193
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:210
@@ -9464,6 +9508,10 @@ msgstr "Alias vechi pentru diagrama circulară"
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:109
 msgid "Line chart"
 msgstr "Diagramă cu linii"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:6
+msgid "Link status:"
+msgstr "Starea linkului:"
 
 #: zotonic_mod_base/priv/templates/error.403.tpl:30
 msgid "Login"
@@ -9518,6 +9566,10 @@ msgstr "Fără date"
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:170
 msgid "No measurements yet"
 msgstr "Nu există încă măsurători"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:8
+msgid "Nofollow"
+msgstr "Nofollow"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:81
 msgid "North"
@@ -11170,8 +11222,8 @@ msgstr "notificare, se verifică primul rezultat returnat"
 msgid "redirects"
 msgstr "redirecționări"
 
-#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:39
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:20
+#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:40
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:21
 msgid "Add link"
 msgstr "Adăugați o legătură"
 
@@ -11224,8 +11276,8 @@ msgstr "Versiunea editorului"
 msgid "Image display size"
 msgstr "Dimensiunea de afișare a imaginii"
 
-#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:19
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:13
+#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:20
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:14
 msgid "Insert media"
 msgstr "Inserați conținut media"
 
@@ -11243,9 +11295,9 @@ msgstr "Configurările legăturii"
 msgid "Link to media or url below"
 msgstr "Legătură către elementul media sau URL-ul de mai jos"
 
-#: zotonic_mod_editor_tinymce/src/mod_editor_tinymce.erl:154
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:50
-#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:238
+#: zotonic_mod_editor_tinymce/src/mod_editor_tinymce.erl:178
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:51
+#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:262
 msgid "Media Properties"
 msgstr "Proprietățile elementului media"
 
@@ -11277,136 +11329,136 @@ msgstr "Site web. Lăsați necompletat pentru o legătură către elementul medi
 msgid "always use newest available"
 msgstr "folosiți întotdeauna cea mai nouă versiune disponibilă"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
 msgid "Add column"
 msgstr "Adăugați o coloană"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
 msgid "Add row"
 msgstr "Adăugați un rând"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:45
 msgid "Align center"
 msgstr "Aliniați la centru"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:45
 msgid "Align left"
 msgstr "Aliniați la stânga"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:45
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:46
 msgid "Align right"
 msgstr "Aliniați la dreapta"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:59
 msgid "Apply changes"
 msgstr "Aplicați modificările"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
 msgid "Bold"
 msgstr "Aldin"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
 msgid "Bullet list"
 msgstr "Listă cu marcatori"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
 msgid "Code block"
 msgstr "Bloc de cod"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
 msgid "Code language"
 msgstr "Limbajul codului"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
 msgid "Delete column"
 msgstr "Ștergeți coloana"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
 msgid "Delete row"
 msgstr "Ștergeți rândul"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
 msgid "Delete table"
 msgstr "Ștergeți tabelul"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
 msgid "Enter a valid link."
 msgstr "Introduceți o legătură validă."
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
 #: zotonic_mod_video/priv/templates/_admin_edit_media_metadata_extra.tpl:7
 msgid "Format"
 msgstr "Format"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:51
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
 msgid "Full window"
 msgstr "Fereastră completă"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
 msgid "Heading 1"
 msgstr "Titlu 1"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
 msgid "Heading 2"
 msgstr "Titlu 2"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
 msgid "Heading 3"
 msgstr "Titlu 3"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
 msgid "Heading 4"
 msgstr "Titlu 4"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
 msgid "Heading 5"
 msgstr "Titlu 5"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
 msgid "Heading 6"
 msgstr "Titlu 6"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
 msgid "Horizontal line"
 msgstr "Linie orizontală"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
 msgid "Indent"
 msgstr "Măriți indentarea"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:50
 msgid "Insert internal link"
 msgstr "Inserați o legătură internă"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
 msgid "Insert or edit link"
 msgstr "Inserați sau editați o legătură"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:50
 msgid "Insert or edit media"
 msgstr "Inserați sau editați conținut media"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
 msgid "Insert table"
 msgstr "Inserați un tabel"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
 msgid "Italic"
 msgstr "Cursiv"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:46
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
 msgid "Left to right"
 msgstr "De la stânga la dreapta"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
 msgid "Line break"
 msgstr "Întrerupere de rând"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
 msgid "Merge cells"
 msgstr "Îmbinați celulele"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps_tokens.tpl:43
 #: zotonic_mod_survey/priv/templates/_survey_answer_status_edit.tpl:51
 #: zotonic_mod_survey/priv/templates/_survey_answer_status_fields.tpl:37
@@ -11414,88 +11466,88 @@ msgstr "Îmbinați celulele"
 msgid "Note"
 msgstr "Notă"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
 msgid "Numbered list"
 msgstr "Listă numerotată"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
 msgid "Outdent"
 msgstr "Micșorați indentarea"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
 msgid "Paragraph"
 msgstr "Paragraf"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
 msgid "Plain text"
 msgstr "Text simplu"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
 msgid "Quote"
 msgstr "Citat"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:31
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
 msgid "Redo"
 msgstr "Refaceți"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:51
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
 msgid "Remove formatting"
 msgstr "Eliminați formatarea"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
 msgid "Remove link"
 msgstr "Eliminați legătura"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:46
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
 msgid "Right to left"
 msgstr "De la dreapta la stânga"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
 msgid "Split cell"
 msgstr "Scindați celula"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
 msgid "Strikethrough"
 msgstr "Tăiat"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
 msgid "Subscript"
 msgstr "Indice"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
 msgid "Superscript"
 msgstr "Exponent"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
 msgid "Table"
 msgstr "Tabel"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:30
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:31
 msgid "Text formatting"
 msgstr "Formatarea textului"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:59
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:60
 msgid "This field is required."
 msgstr "Acest câmp este obligatoriu."
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
 msgid "Toggle header row"
 msgstr "Activați/dezactivați rândul de antet"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
 #: zotonic_site_status/priv/templates/_sites.tpl:5
 msgid "URL"
 msgstr "URL"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
 msgid "Underline"
 msgstr "Subliniat"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:31
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
 msgid "Undo"
 msgstr "Anulați"
 
-#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:248
+#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:272
 msgid "You are not allowed to view this media."
 msgstr "Nu aveți permisiunea de a vedea acest conținut media."
 
@@ -12377,7 +12429,7 @@ msgstr "Nu aveți permisiunea de a folosi această funcție."
 msgid "Zotonic can store uploaded and resized files in the cloud. Here you can configure the location and access keys for the cloud service."
 msgstr "Zotonic poate stoca în cloud fișierele încărcate și redimensionate. Aici puteți configura locația și cheile de acces pentru serviciul cloud."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:11
 msgctxt "media management"
 msgid "A folder path is invalid or too deep. Use at most 32 levels."
 msgstr "Calea către un dosar este nevalidă sau prea adâncă. Utilizați cel mult 32 de niveluri."
@@ -12387,12 +12439,12 @@ msgctxt "media management"
 msgid "A recent import matches these folders, files and import settings. Resume it to reuse files and collections already saved, or start a new import to create another copy."
 msgstr "Un import recent corespunde acestor foldere, fișiere și setări de import. Reluați-l pentru a reutiliza fișierele și colecțiile deja salvate sau începeți un nou import pentru a crea o altă copie."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:31
 msgctxt "media management"
 msgid "Cancel remaining uploads"
 msgstr "Anulează încărcările rămase"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:32
 msgctxt "media management"
 msgid "Cancelled"
 msgstr "Anulat"
@@ -12403,32 +12455,32 @@ msgctxt "media management"
 msgid "Choose folder"
 msgstr "Alegeți un dosar"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:46
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:46
 msgctxt "media management"
 msgid "Choose one file at a time for this upload. No files were uploaded."
 msgstr "Alegeți câte un fișier pe rând pentru această încărcare. Nu a fost încărcat niciun fișier."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:16
 msgctxt "media management"
 msgid "Collection ready"
 msgstr "Gata de colectare"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:17
 msgctxt "media management"
 msgid "Could not create or connect this collection. Retry to continue."
 msgstr "Nu s-a putut crea sau conecta această colecție. Încercați din nou pentru a continua."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:4
 msgctxt "media management"
 msgid "Could not open the import session. Please try selecting the folder again."
 msgstr "Nu s-a putut deschide sesiunea de import. Vă rugăm să încercați să selectați din nou folderul."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:14
 msgctxt "media management"
 msgid "Could not read this file or folder"
 msgstr "Nu s-a putut citi acest fișier sau acest dosar"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:6
 msgctxt "media management"
 msgid "Could not verify this file. Retry to check it again."
 msgstr "Nu s-a putut verifica acest fișier. Încercați din nou să îl verificați."
@@ -12438,7 +12490,7 @@ msgctxt "media management"
 msgid "Drop files here or choose files."
 msgstr "Trageți fișierele aici sau selectați-le."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:27
 msgctxt "media management"
 msgid "Drop files inside the text where you want to insert them."
 msgstr "Trageți fișierele în text, în locul în care doriți să le inserați."
@@ -12458,12 +12510,12 @@ msgctxt "media management"
 msgid "Files and folders"
 msgstr "Fișiere și dosare"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:47
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:47
 msgctxt "media management"
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
 msgstr "Nu se pot încărca dosare. Selectați, în schimb, fișierele din interiorul dosarului."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:13
 msgctxt "media management"
 msgid "Housekeeping file or folder"
 msgstr "Fișier sau dosar de organizare internă"
@@ -12473,7 +12525,7 @@ msgctxt "media management"
 msgid "Import as nested collections"
 msgstr "Import ca colecții imbricate"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:20
 msgctxt "media management"
 msgid "Import finished. Saved files and collections have been kept."
 msgstr "Importul s-a încheiat. Fișierele și colecțiile salvate au fost păstrate."
@@ -12483,42 +12535,42 @@ msgctxt "media management"
 msgid "Import folders"
 msgstr "Importare dosare"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:38
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:38
 msgctxt "media management"
 msgid "Processing…"
 msgstr "Prelucrare…"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:8
 msgctxt "media management"
 msgid "Reading folders… You can cancel before anything is uploaded."
 msgstr "Citirea folderelor… Puteți anula înainte ca ceva să fie încărcat."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:54
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:54
 msgctxt "media management"
 msgid "Ready to upload. Choose Upload file to save your selected file."
 msgstr "Gata de încărcare. Alegeți „Încărcați fișierul” pentru a salva fișierul selectat."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:43
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:43
 msgctxt "media management"
 msgid "Refresh media list"
 msgstr "Reîmprospătează lista de fișiere media"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:33
 msgctxt "media management"
 msgid "Remaining uploads were cancelled. Files already saved have been kept."
 msgstr "Celelalte încărcări au fost anulate. Fișierele deja salvate au fost păstrate."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:63
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:63
 msgctxt "media management"
 msgid "Replace file"
 msgstr "Înlocuire fișier"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:58
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:58
 msgctxt "media management"
 msgid "Replace media file"
 msgstr "Înlocuirea fișierului media"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:59
 msgctxt "media management"
 msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
 msgstr "Doriți să înlocuiți fișierul actual cu acesta încărcat? Resursa și textul său existent rămân neschimbate, cu excepția cazului în care alegeți să le actualizați mai jos."
@@ -12533,12 +12585,12 @@ msgctxt "media management"
 msgid "Resume previous import?"
 msgstr "Doriți să reluați importul anterior?"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:42
 msgctxt "media management"
 msgid "Retry failed files"
 msgstr "Reîncearcă fișierele care nu au putut fi procesate"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:19
 msgctxt "media management"
 msgid "Retry failed imports"
 msgstr "Reîncearcă importurile eșuate"
@@ -12548,37 +12600,37 @@ msgctxt "media management"
 msgid "Review the files before uploading. Unreadable, unsupported and housekeeping files are skipped."
 msgstr "Verificați fișierele înainte de a le încărca. Fișierele ilizibile, cele neacceptate și cele de întreținere sunt omise."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:28
 msgctxt "media management"
 msgid "Save this page before dropping media into the editor."
 msgstr "Salvați această pagină înainte de a adăuga fișiere media în editor."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:39
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:39
 msgctxt "media management"
 msgid "Saved"
 msgstr "Salvat"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:18
 msgctxt "media management"
 msgid "Saved in Media, but could not add to the collection. Retry to connect it."
 msgstr "A fost salvat în „Media”, dar nu a putut fi adăugat la colecție. Încearcă din nou să îl conectezi."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:41
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:41
 msgctxt "media management"
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
 msgstr "A fost salvat în secțiunea „Media”, dar nu a putut fi atașat. Folosiți opțiunea „Adăugați un element media” pentru a-l atașa."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:24
 msgctxt "media management"
 msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
 msgstr "A fost salvat în secțiunea „Media”, dar poziția de inserare nu mai este disponibilă. Folosiți opțiunea „Inserați fișier media” pentru a-l adăuga."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:15
 msgctxt "media management"
 msgid "Skipped"
 msgstr "Omis"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:51
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:51
 msgctxt "media management"
 msgid "Some files could not be processed. See the error messages."
 msgstr "Unele fișiere nu au putut fi procesate. Consultați mesajele de eroare."
@@ -12593,22 +12645,22 @@ msgctxt "media management"
 msgid "The previous import finished. Resuming will check the files and restore any missing connections."
 msgstr "Importul anterior s-a încheiat. La reluare, sistemul va verifica fișierele și va restabili eventualele conexiuni lipsă."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:5
 msgctxt "media management"
 msgid "This file differs from the previous import. Start a new import to save the changed file."
 msgstr "Acest fișier diferă de importul anterior. Porniți un nou import pentru a salva fișierul modificat."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:35
 msgctxt "media management"
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
 msgstr "Acest fișier depășește dimensiunea maximă permisă pentru încărcare în contul dumneavoastră. Alegeți un fișier mai mic."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:36
 msgctxt "media management"
 msgid "This file type or size is not allowed for your account."
 msgstr "Acest tip sau această dimensiune de fișier nu este permis(ă) pentru contul dumneavoastră."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:10
 msgctxt "media management"
 msgid "This folder import is too large. Choose fewer than 10,000 entries at a time."
 msgstr "Acest import de dosare este prea mare. Alegeți mai puțin de 10.000 de intrări odată."
@@ -12618,7 +12670,7 @@ msgctxt "media management"
 msgid "To include empty folders, drag the folder here. The folder picker only includes folders containing files."
 msgstr "Pentru a include dosare goale, trageți dosarul aici. Instrumentul de selectare a dosarelor include doar dosarele care conțin fișiere."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:12
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:12
 msgctxt "media management"
 msgid "Two dropped entries have the same relative path. Import them separately."
 msgstr "Două intrări eliminate au aceeași cale relativă. Importați-le separat."
@@ -12628,42 +12680,42 @@ msgctxt "media management"
 msgid "Upload"
 msgstr "Încărcați"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:26
 msgctxt "media management"
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
 msgstr "Încărcarea s-a încheiat. Elementele media au fost inserate în textul dumneavoastră. Salvați pagina pentru a păstra modificările."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:52
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:52
 msgctxt "media management"
 msgid "Upload complete. Your files have been saved."
 msgstr "Încărcarea s-a încheiat. Fișierele dvs. au fost salvate."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:40
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:40
 msgctxt "media management"
 msgid "Upload failed"
 msgstr "Încărcarea a eșuat"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:50
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:50
 msgctxt "media management"
 msgid "Upload failed. Please try again."
 msgstr "Încărcarea a eșuat. Vă rugăm să încercați din nou."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:44
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:44
 msgctxt "media management"
 msgid "Uploading"
 msgstr "Încărcare"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:53
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:53
 msgctxt "media management"
 msgid "Uploading and processing your files… Please keep this page open."
 msgstr "Încărcarea și procesarea fișierelor dvs.… Vă rugăm să păstrați această pagină deschisă."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:25
 msgctxt "media management"
 msgid "Uploading media to insert into your text… You can continue editing."
 msgstr "Încărcarea fișierelor media pentru a le insera în text… Puteți continua editarea."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:37
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:37
 msgctxt "media management"
 msgid "Waiting"
 msgstr "În așteptare"
@@ -12673,42 +12725,42 @@ msgctxt "media management"
 msgid "You can find and edit your uploads in Media."
 msgstr "Puteți găsi și edita fișierele încărcate în secțiunea „Media”."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:29
 msgctxt "media management"
 msgid "bytes"
 msgstr "octeți"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:21
 msgctxt "media management"
 msgid "{done} of {total} import entries completed"
 msgstr "{done} din {total} înregistrări de import finalizate"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:49
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:49
 msgctxt "media management"
 msgid "{filename} has a file type that is not supported here. Choose a different file."
 msgstr "{filename} are un tip de fișier care nu este acceptat aici. Alegeți un alt fișier."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:7
 msgctxt "media management"
 msgid "{filename} is empty and will be skipped."
 msgstr "{filename} este gol și va fi omis."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:48
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:48
 msgctxt "media management"
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
 msgstr "{filename} este gol. Alegeți un fișier cu conținut. Nu se pot încărca foldere."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:34
 msgctxt "media management"
 msgid "{filename} is too large. The maximum file size is {size}."
 msgstr "{filename} este prea mare. Dimensiunea maximă a fișierului este {size}."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:9
 msgctxt "media management"
 msgid "{files} files in {folders} folders · {size} · {skipped} skipped"
 msgstr "{files} fișierele din folderele {folders} · {size} · {skipped} au fost omise"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:45
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:45
 msgctxt "media management"
 msgid "{saved} of {total} files saved."
 msgstr "{saved} din {total} fișiere salvate."
@@ -17166,13 +17218,17 @@ msgstr "Se reconstruiește tabelul pentru căutarea fațetată."
 msgid "Search facets"
 msgstr "Facete de căutare"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:152
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:166
 msgid "Add Plausible tracking script"
 msgstr "Adăugați scriptul de urmărire Plausible"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:69
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:83
 msgid "Add a noindex, nofollow element to all pages."
 msgstr "Adăugați un element noindex, nofollow la toate paginile."
+
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:21
+msgid "Add nofollow to new external links by default"
+msgstr "Se adaugă atributul „nofollow” la noile linkuri externe în mod implicit"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:72
 msgid "Add your custom JSON-LD for structured metadata. This replaces the matching parts of the automatically generated JSON-LD."
@@ -17182,7 +17238,7 @@ msgstr "Adăugați codul JSON-LD personalizat pentru metadate structurate. Acest
 msgid "All pages of this category"
 msgstr "Toate paginile din această categorie"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:101
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:115
 msgid "Allowing this is a security risk."
 msgstr "Permiterea acestei opțiuni reprezintă un risc de securitate."
 
@@ -17194,16 +17250,16 @@ msgstr "Solicitați Google să excludă toate paginile „{cat}”"
 msgid "Ask Google to not index this page"
 msgstr "Solicitați Google să nu indexeze această pagină"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:137
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
 msgid "Bing Webmaster"
 msgstr "Bing Webmaster"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:134
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:135
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:148
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:149
 msgid "Bing Webmaster validation id"
 msgstr "ID de validare Bing Webmaster"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:123
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:137
 msgid "Copy the value of the content attribute in the meta tag provided by Google."
 msgstr "Copiați valoarea atributului content din eticheta meta furnizată de Google."
 
@@ -17216,45 +17272,49 @@ msgstr "JSON-LD personalizat"
 msgid "Customize page slug"
 msgstr "Personalizați segmentul URL al paginii"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:31
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:45
 msgid "Description to include on every page"
 msgstr "Descriere de inclus pe fiecare pagină"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:47
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:61
 msgid "Do not show site search action"
 msgstr "Nu afișați acțiunea de căutare pe site"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:122
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:137
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:169
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
+msgid "Editors with permission to approve URLs can override this default. Other editors’ new URLs always receive nofollow. Existing links are not automatically approved."
+msgstr "Editorii care au permisiunea de a aproba adresele URL pot modifica această setare implicită. Noile adrese URL ale altor editori primesc întotdeauna atributul „nofollow”. Linkurile existente nu sunt aprobate automat."
+
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:183
 msgid "Enter here the verification code for"
 msgstr "Introduceți aici codul de verificare pentru"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:66
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:80
 msgid "Exclude this site from search engines"
 msgstr "Excludeți acest site din motoarele de căutare"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:100
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:114
 msgid "For some GTM options (like custom templates) to work, Google allows code to be added to your website.<br>Anyone with access to the Google Tag Manager settings can run arbitrary code on your website.<br>To make this possible we have to lower the overall security of your website."
 msgstr "Pentru ca unele opțiuni GTM, precum șabloanele personalizate, să funcționeze, Google permite adăugarea de cod pe site.<br>Oricine are acces la configurările Google Tag Manager poate executa cod arbitrar pe site.<br>Pentru a permite acest lucru trebuie să reducem securitatea generală a site-ului."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:17
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:31
 msgid "General SEO Optimization"
 msgstr "Optimizare SEO generală"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:80
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:81
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:94
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:95
 msgid "Google Analytics tracking id"
 msgstr "ID de urmărire Google Analytics"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:119
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:120
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:122
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:133
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:134
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
 msgid "Google Search Console"
 msgstr "Google Search Console"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:89
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:90
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:103
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:104
 msgid "Google Tag Manager id"
 msgstr "ID Google Tag Manager"
 
@@ -17262,29 +17322,33 @@ msgstr "ID Google Tag Manager"
 msgid "Here you find settings to optimize the indexing of your site by search engines."
 msgstr "Aici găsiți configurări pentru optimizarea indexării site-ului de către motoarele de căutare."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:104
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:118
 msgid "I accept the security risk of adding custom code in Google Tag Manager"
 msgstr "Accept riscul de securitate al adăugării de cod personalizat în Google Tag Manager"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:155
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:169
 msgid "If you check this then the default tracking script for Plausible will be added, using the domain <tt>{domain}</tt>."
 msgstr "Dacă bifați, va fi adăugat scriptul implicit de urmărire Plausible, folosind domeniul <tt>{domain}</tt>."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:50
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:64
 msgid "If your site does not have a search page, check this box to prevent displaying a search box on Google et al."
 msgstr "Dacă site-ul nu are o pagină de căutare, bifați această casetă pentru a preveni afișarea unei casete de căutare pe Google și alte motoare."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:37
 msgid "Keywords to include on every page. Separate keywords with a \",\""
 msgstr "Cuvinte-cheie de inclus pe fiecare pagină. Separați cuvintele-cheie prin „,”"
+
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:16
+msgid "Links in rich text"
+msgstr "Linkuri în format RTF"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "More information [Google]"
 msgstr "Mai multe informații [Google]"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:124
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:139
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:171
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:138
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:153
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:185
 msgid "Multiple codes can be added at once, separated by commas."
 msgstr "Puteți adăuga mai multe coduri simultan, separate prin virgule."
 
@@ -17320,7 +17384,7 @@ msgstr "Conținut SEO"
 msgid "SEO indexing of this page is disabled because it is in the “{cat}” category."
 msgstr "Indexarea SEO a acestei pagini este dezactivată deoarece aparține categoriei „{cat}”."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:180
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:194
 msgid "Save SEO settings"
 msgstr "Salvați configurările SEO"
 
@@ -17333,16 +17397,16 @@ msgstr "Optimizare pentru motoarele de căutare"
 msgid "Show current JSON-LD (updates after save)"
 msgstr "Afișați codul JSON-LD actual (actualizat după salvare)"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:36
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:37
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:50
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:51
 msgid "Site search"
 msgstr "Căutare pe site"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:59
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:73
 msgid "The site configuration file allows this site to be indexed by search engines."
 msgstr "Fișierul de configurare al site-ului permite indexarea acestuia de către motoarele de căutare."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:57
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:71
 msgid "The site configuration file excludes this site from search engines."
 msgstr "Fișierul de configurare al site-ului exclude acest site din motoarele de căutare."
 
@@ -17350,33 +17414,33 @@ msgstr "Fișierul de configurare al site-ului exclude acest site din motoarele d
 msgid "This page is not publicly viewable. JSON-LD is only generated if the page is visible for anonymous visitors."
 msgstr "Această pagină nu este vizibilă public. JSON-LD este generat numai dacă pagina este vizibilă pentru vizitatorii anonimi."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:39
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:53
 msgid "Url for the search action on the site. Defaults to:"
 msgstr "URL-ul acțiunii de căutare pe site. Valoarea implicită este:"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:84
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:98
 msgid "Where can I find my tracking script?"
 msgstr "Unde găsesc scriptul de urmărire?"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:169
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:183
 msgid "Yandex Webmaster"
 msgstr "Yandex Webmaster"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:166
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:167
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:180
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:181
 msgid "Yandex Webmaster validation id"
 msgstr "ID de validare Yandex Webmaster"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:83
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:97
 msgid "You can find this ID in the tracking script. Its format is <strong>{format}</strong>."
 msgstr "Acest ID se găsește în scriptul de urmărire. Formatul lui este <strong>{format}</strong>."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:92
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:106
 msgid "You can find this ID on your <a href='{url}' rel='noopener noreferrer' target='_blank'>Google Tag Manager account page</a>. Its format is <strong>{format}</strong>."
 msgstr "Acest ID se găsește pe <a href='{url}' rel='noopener noreferrer' target='_blank'>pagina contului Google Tag Manager</a>. Formatul lui este <strong>{format}</strong>."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:138
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:170
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:152
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:184
 msgid "You find this id in the content attribute of the meta tag, it has the format"
 msgstr "Acest ID se găsește în atributul content al etichetei meta și are formatul"
 
