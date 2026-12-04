@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 14:52\n"
+"PO-Revision-Date: 2026-12-04 15:46\n"
 "Last-Translator: \n"
 "Language-Team: Estonian\n"
 "MIME-Version: 1.0\n"
@@ -5557,7 +5557,7 @@ msgstr "Keelevalikute sisselülitamine või väljalülitamine."
 
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:135
 msgid "Files are still uploading. Leave this editor and hide the upload progress?"
-msgstr "Failide üleslaadimine on veel pooleli. Kas soovid redaktorist väljuda ja üleslaadimise edenemise näitamise peita?"
+msgstr "Failide üleslaadimine on veel pooleli. Kas soovite redaktorist väljuda ja üleslaadimise edenemise näitamise peita?"
 
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_menu.tpl:7
 msgid "Hide menu"
@@ -9059,7 +9059,7 @@ msgstr "Valige varukoopia, mille soovite üles laadida. Fail peab olema .bert-fa
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
 msgid "Select valid replacements for the missing references before restoring this page."
-msgstr "Enne selle lehekülje taastamist vali puuduvatele viidetele sobivad asendused."
+msgstr "Enne selle lehekülje taastamist valige puuduvatele viidetele sobivad asendused."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:8
 msgid "Show import/export panel on the edit pages in the admin."
@@ -9142,7 +9142,7 @@ msgstr "Krüptimise konfiguratsioon on seatud järgmisele:"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:29
 msgid "The original category no longer exists. Confirm the suggested replacement or select another one."
-msgstr "Algne kategooria ei ole enam olemas. Kinnita soovitatud asendus või vali mõni muu."
+msgstr "Algne kategooria ei ole enam olemas. Kinnitage soovitatud asendus või valige mõni muu."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
 msgid "The original category or content group no longer exists. Confirm the suggested replacement or select another one."
@@ -9253,7 +9253,7 @@ msgstr "Latentsus alla 50 millisekundi on väga hea, üle 250 millisekundi on ae
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:4
 msgid "Allow search engines to follow this URL"
-msgstr "Luba otsingumootoritel seda URL-i indekseerida"
+msgstr "Luba otsingumootoritel seda URL-i järgida"
 
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:263
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:8
