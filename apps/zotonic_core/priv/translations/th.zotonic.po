@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 14:52\n"
+"PO-Revision-Date: 2026-12-04 15:46\n"
 "Last-Translator: \n"
 "Language-Team: Thai\n"
 "MIME-Version: 1.0\n"
@@ -5535,7 +5535,7 @@ msgstr "เปิดหรือปิดแท็บภาษา"
 
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:135
 msgid "Files are still uploading. Leave this editor and hide the upload progress?"
-msgstr "ไฟล์กำลังอัปโหลดอยู่ครับ จะออกจากตัวแก้ไขนี้และซ่อนความคืบหน้าการอัปโหลดหรือไม่?"
+msgstr "ไฟล์ยังคงอยู่ระหว่างการอัปโหลด ต้องการออกจากตัวแก้ไขนี้และซ่อนความคืบหน้าการอัปโหลดหรือไม่?"
 
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_menu.tpl:7
 msgid "Hide menu"
