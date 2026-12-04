@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 14:52\n"
+"PO-Revision-Date: 2026-12-04 15:46\n"
 "Last-Translator: \n"
 "Language-Team: Ukrainian\n"
 "MIME-Version: 1.0\n"
@@ -5045,7 +5045,7 @@ msgstr "Додати ключ"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
 msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
-msgstr "Додає атрибут `noreferrer` до зовнішніх посилань у форматі Rich Text. Якщо ця опція вимкнена, браузер дотримується політики посилань, визначеної для сторінки. Захист відкривача залишається увімкненим."
+msgstr "Додає атрибут noreferrer до зовнішніх посилань у форматованому тексті. Якщо цю опцію вимкнено, браузер дотримується політики сторінки щодо джерела переходу. Захист початкової сторінки від доступу з відкритої сторінки залишається увімкненим."
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
@@ -5499,7 +5499,7 @@ msgstr "Це замінить поточний самопідписаний се
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:11
 msgid "This setting takes effect when content is saved or re-sanitized."
-msgstr "Цей параметр починає діяти після збереження або повторної санітарії вмісту."
+msgstr "Цей параметр починає діяти після збереження або повторного очищення вмісту."
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_self_signed_trust.tpl:70
 msgid "Transfer the certificate file to the device, open it, and install the downloaded profile in Settings."
@@ -9293,7 +9293,7 @@ msgstr "Затримка менше ніж 50 мілісекунд – це ду
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:4
 msgid "Allow search engines to follow this URL"
-msgstr "Дозволити пошуковим системам індексувати цю URL-адресу"
+msgstr "Дозволити пошуковим системам переходити за цією URL-адресою"
 
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:263
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:8
@@ -9302,7 +9302,7 @@ msgstr "Анонімний"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:5
 msgid "Applies to every occurrence of this URL on this page."
-msgstr "Застосовується до кожного входження цього URL-адреси на цій сторінці."
+msgstr "Застосовується до кожного входження цієї URL-адреси на цій сторінці."
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:114
 #: zotonic_mod_l10n/src/support/l10n_date.erl:42
@@ -9435,7 +9435,7 @@ msgstr "Папка"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:7
 msgid "Follow allowed"
-msgstr "Підписка дозволена"
+msgstr "Перехід за посиланням дозволено"
 
 #: zotonic_mod_base/priv/templates/error.tpl:79
 msgid "Function/ template"
@@ -17355,7 +17355,7 @@ msgstr "Ключові слова, які потрібно включити на
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:16
 msgid "Links in rich text"
-msgstr "Посилання у форматі Rich Text"
+msgstr "Посилання у форматованому тексті"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "More information [Google]"
