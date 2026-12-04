@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:36\n"
+"PO-Revision-Date: 2026-12-04 15:46\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "MIME-Version: 1.0\n"
@@ -360,7 +360,7 @@ msgstr "确定要将所有 ACL 规则恢复为当前已发布的版本吗？"
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:90
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:161
 #: zotonic_mod_authentication/priv/templates/logon_confirm_form.tpl:31
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:70
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:82
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:13
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:7
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:10
@@ -368,7 +368,7 @@ msgstr "确定要将所有 ACL 规则恢复为当前已发布的版本吗？"
 #: zotonic_mod_content_groups/priv/templates/_action_dialog_delete_rsc.content_group.tpl:50
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:104
 #: zotonic_mod_editor_tinymce/priv/templates/_tinymce_dialog_zmedia_props.tpl:125
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:59
 #: zotonic_mod_editor_tiptap/priv/templates/_editor_tiptap_media_props.tpl:54
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:134
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_connection_dialog.tpl:17
@@ -429,7 +429,7 @@ msgstr "取消"
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:22
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:45
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:11
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:24
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:34
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:28
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:12
 #: zotonic_mod_survey/src/mod_survey.erl:656
@@ -466,7 +466,7 @@ msgstr "改变了配置。"
 #: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:43
 #: zotonic_mod_development/priv/templates/_development_template_matches.tpl:27
 #: zotonic_mod_editor_tinymce/priv/templates/_admin_configure_module.tpl:30
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:63
 #: zotonic_mod_email_status/priv/templates/_dialog_email_status.tpl:4
 #: zotonic_mod_l10n/priv/templates/_admin_configure_module.tpl:8
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app_token_view.tpl:33
@@ -533,7 +533,7 @@ msgstr "内容"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:2
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:58
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:51
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:34
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:45
 #: zotonic_mod_content_groups/priv/templates/_admin_overview_filter_panel.tpl:6
 #: zotonic_mod_content_groups/priv/templates/_dialog_admin_bulk_update.tpl:5
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:62
@@ -853,7 +853,7 @@ msgid "Resource privacy and access rules determine who can read personal informa
 msgstr "资源隐私和访问规则决定了谁可以查阅个人信息。"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:41
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:71
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:83
 msgid "Revert"
 msgstr "恢复"
 
@@ -886,7 +886,7 @@ msgstr "查看访问控制规则"
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:105
 #: zotonic_mod_development/priv/templates/_development_editor_settings.tpl:56
 #: zotonic_mod_editor_tinymce/priv/templates/_tinymce_dialog_zmedia_props.tpl:126
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:60
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:61
 #: zotonic_mod_editor_tiptap/priv/templates/_editor_tiptap_media_props.tpl:55
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:54
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:86
@@ -1120,9 +1120,9 @@ msgid "Attached media"
 msgstr "附加媒体"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:84
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:62
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:13
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:26
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:62
 msgctxt "media management"
 msgid "Cancel"
 msgstr "取消"
@@ -1690,7 +1690,7 @@ msgid "Are you sure you want to exit the admin interface?"
 msgstr "确认是否需要退出管理界面？"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_show_as.tpl:11
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
 msgid "Aside"
 msgstr "旁注"
 
@@ -3626,7 +3626,7 @@ msgstr "该系统不支持沙盒隔离。本地媒体命令将在无隔离状态
 #: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:61
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
 msgid "Save &amp; view"
 msgstr "保存并查看"
 
@@ -4977,6 +4977,10 @@ msgstr "以 <tt>@example.com</tt> 的格式添加电子邮件域，也可添加�
 msgid "Add key"
 msgstr "创建 Key"
 
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
+msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
+msgstr "在富文本中的外部链接中添加 noreferrer 属性。禁用此功能时，浏览器将遵循该页面的引荐来源策略。打开者保护功能仍保持启用状态。"
+
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
 msgstr "所有电子邮件都发送到"
@@ -5075,8 +5079,8 @@ msgstr "默认为站点的主机名。"
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app_new.tpl:20
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:48
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:40
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:28
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:30
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:42
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:44
 #: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:3
 #: zotonic_mod_survey/priv/templates/_admin_frontend_edit.survey.tpl:6
 msgid "Description"
@@ -5122,6 +5126,10 @@ msgstr "电子邮件配置和设置"
 msgid "Enable <strong>mod_ssl_letsencrypt</strong> to request free SSL certificates from"
 msgstr "启用 <strong>mod_ssl_letsencrypt</strong>，即可向以下机构申请免费 SSL 证书："
 
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:3
+msgid "External links"
+msgstr "外部链接"
+
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_self_signed_trust.tpl:55
 msgid "Fedora and Red Hat"
 msgstr "Fedora 和 Red Hat"
@@ -5141,6 +5149,10 @@ msgstr "已生成一个新的自签名证书。"
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:10
 msgid "Here you can see all the email configurations and send test emails."
 msgstr "你可以在此查看所有电子邮件配置并发送测试邮件。"
+
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:8
+msgid "Hide referrer information when following external links"
+msgstr "点击外部链接时隐藏引荐来源信息"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_certinfo.tpl:4
 #: zotonic_mod_development/priv/templates/admin_development_dispatch_details.tpl:36
@@ -5419,6 +5431,10 @@ msgstr "该模块不提供证书。"
 msgid "This replaces the current self-signed certificate and private key. Any trust granted to the current certificate must be granted again to the new certificate."
 msgstr "这将取代当前的自签名证书和私钥。对当前证书授予的任何信任，都必须重新授予给新证书。"
 
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:11
+msgid "This setting takes effect when content is saved or re-sanitized."
+msgstr "此设置在内容被保存或重新进行安全处理时生效。"
+
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_self_signed_trust.tpl:70
 msgid "Transfer the certificate file to the device, open it, and install the downloaded profile in Settings."
 msgstr "将证书文件传输到设备上，打开它，然后在“设置”中安装下载的配置文件。"
@@ -5517,6 +5533,10 @@ msgstr "添加页面或点击菜单中的页面。"
 msgid "Enable or disable language tabs."
 msgstr "启用或禁用语言选项卡。"
 
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:135
+msgid "Files are still uploading. Leave this editor and hide the upload progress?"
+msgstr "文件仍在上传中。要离开此编辑器并隐藏上传进度吗？"
+
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_menu.tpl:7
 msgid "Hide menu"
 msgstr "隐藏菜单"
@@ -5554,7 +5574,7 @@ msgstr "显示菜单"
 msgid "The page might have been deleted."
 msgstr "该页面可能已被删除。"
 
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:135
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:138
 msgid "There are unsaved changes. Are you sure you want to leave without saving?"
 msgstr "有未保存的更改。你确定未保存就退出吗？"
 
@@ -5566,7 +5586,7 @@ msgstr "本页"
 msgid "View this page."
 msgstr "查看该页面。"
 
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:133
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:136
 msgid "Yes, discard changes"
 msgstr "是，丢弃更改"
 
@@ -6166,8 +6186,8 @@ msgstr "关键词使用频率直方图"
 
 #: zotonic_mod_admin_keyword/src/mod_admin_keyword.erl:60
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:43
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:20
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:21
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:34
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:35
 msgid "Keywords"
 msgstr "关键词"
 
@@ -8700,7 +8720,7 @@ msgstr "user@example.com"
 msgid "Admin Backups"
 msgstr "管理备份"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:66
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:78
 msgid "After the page has been restored, you will be redirected to the edit page."
 msgstr "页面恢复后，你将被转到编辑页面。"
 
@@ -8856,7 +8876,7 @@ msgstr "备份 &amp; 恢复帮助。"
 msgid "If the Cloud File Store module is used, then deleted files can be retained indefinitely."
 msgstr "如果使用云文件存储模块，则可以无限期保留已删除的文件。"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:46
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:58
 msgid "It could be that a connected dependent page was deleted because of the deletion of this page, such a deleted dependent page can also be recovered."
 msgstr "有可能是因为删除了这个页面，所以关联的依赖页面也被删除了，这样被删除的依赖页面也是可以恢复的。"
 
@@ -8884,7 +8904,7 @@ msgstr "无法确认媒体文件是否可用。你可以继续恢复页面，但
 msgid "Media files are registered in the remote file store. Their availability has not been checked with the storage server."
 msgstr "媒体文件已注册到远程文件存储中。尚未与存储服务器核对这些文件的可用性。"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:65
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:77
 msgid "Media files can only be recovered if they are not yet deleted from the file storage. Zotonic will keep media for at least 5 weeks."
 msgstr "媒体文件必须尚未从文件存储中删除才能恢复。Zotonic 将保留媒体文件至少 5 周。"
 
@@ -8908,8 +8928,8 @@ msgstr "注意："
 msgid "Only administrators can start a backup."
 msgstr "只有管理员可以启动备份。"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:25
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:35
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:46
 msgid "Original"
 msgstr "原文"
 
@@ -8921,17 +8941,21 @@ msgstr "请确保将备份加密密码存储在安全的 <u>外部</u> 位置。
 msgid "Previous versions"
 msgstr "以前的版本"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:56
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:68
 msgid "Recover incoming connections from other pages"
 msgstr "恢复来自其他页面的传入连接"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:52
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:64
 msgid "Recover outgoing connections to other pages"
 msgstr "恢复到其他页面的传出连接"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:14
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:16
 msgid "Recovering a deleted page requires permission to create pages in the selected category and content group."
 msgstr "要恢复已删除的页面，需要具备在所选分类和内容组中创建页面的权限。"
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:18
+msgid "Recovering a deleted page requires permission to create pages in the selected category."
+msgstr "要恢复已删除的页面，需要具备在所选分类中创建页面的权限。"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:38
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:41
@@ -8939,7 +8963,7 @@ msgstr "要恢复已删除的页面，需要具备在所选分类和内容组中
 msgid "Restore backup"
 msgstr "从备份恢复"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:60
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:72
 msgid "Restore deleted <em>dependent</em> pages that were referred by this page"
 msgstr "恢复已删除的 <em>依赖的</em> 页面（由此页面引用）"
 
@@ -8947,7 +8971,7 @@ msgstr "恢复已删除的 <em>依赖的</em> 页面（由此页面引用）"
 msgid "Restore deleted page"
 msgstr "恢复已删除的页面"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:71
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:83
 msgid "Restore page"
 msgstr "恢复页面"
 
@@ -8999,21 +9023,21 @@ msgstr "活跃用户的修订保存期为 {n} 天。"
 msgid "Revisions of deleted users are kept for {n} days."
 msgstr "已删除用户的修订版本将保留 {n} 天。"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:37
 msgid "Select a category"
 msgstr "选择一个类别"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:37
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:48
 msgid "Select a content group"
 msgstr "选择一个内容组"
-
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
-msgid "Select an existing category and content group before restoring this page."
-msgstr "在恢复此页面之前，请先选择一个现有的分类和内容组。"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:3
 msgid "Select the backup file you want to upload. The file must be a .bert file."
 msgstr "选择你要上传的备份文件。文件必须是 .bert 文件。"
+
+#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
+msgid "Select valid replacements for the missing references before restoring this page."
+msgstr "在恢复此页面之前，请为缺失的引用选择有效的替代内容。"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:8
 msgid "Show import/export panel on the edit pages in the admin."
@@ -9094,7 +9118,11 @@ msgstr "备份模块使用全局 Zotonic 配置。无法在此处更改配置。
 msgid "The encryption configuration is set to:"
 msgstr "加密配置设置为："
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:20
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:29
+msgid "The original category no longer exists. Confirm the suggested replacement or select another one."
+msgstr "原始分类已不存在。请确认建议的替代分类，或选择另一个分类。"
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
 msgid "The original category or content group no longer exists. Confirm the suggested replacement or select another one."
 msgstr "原始分类或内容组已不存在。请确认建议的替代选项，或选择其他选项。"
 
@@ -9161,7 +9189,7 @@ msgstr "你可以在<a href=\"{url}\">系统配置</a>或 Zotonic 配置文件�
 msgid "You can have one backup per day of the week, older ones will be overwritten."
 msgstr "一周中的每一天各可保留一份备份，较早的备份将被覆盖。"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:45
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:57
 msgid "You can recover incoming and outgoing connections to other pages."
 msgstr "你可以恢复与其他页面的传入和传出关联。"
 
@@ -9201,10 +9229,18 @@ msgstr "# 页数"
 msgid "A latency of less than 50 milliseconds is very good, more than 250 milliseconds is slow."
 msgstr "低于 50 毫秒的延迟非常好，超过 250 毫秒就很慢。"
 
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:4
+msgid "Allow search engines to follow this URL"
+msgstr "允许搜索引擎抓取此网址"
+
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:263
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:8
 msgid "Anonymous"
 msgstr "匿名的"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:5
+msgid "Applies to every occurrence of this URL on this page."
+msgstr "适用于本页面上该 URL 的所有出现位置。"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:114
 #: zotonic_mod_l10n/src/support/l10n_date.erl:42
@@ -9335,6 +9371,10 @@ msgstr "文件"
 msgid "Folder"
 msgstr "文件夹"
 
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:7
+msgid "Follow allowed"
+msgstr "允许抓取"
+
 #: zotonic_mod_base/priv/templates/error.tpl:79
 msgid "Function/ template"
 msgstr "函数/模版"
@@ -9368,6 +9408,10 @@ msgstr "索引"
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:19
 msgid "Inline SVG chart test"
 msgstr "内联 SVG 图表测试"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:9
+msgid "Internal or non-web link"
+msgstr "内部链接或非网页链接"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:193
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:210
@@ -9418,6 +9462,10 @@ msgstr "旧版 pie 别名"
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:109
 msgid "Line chart"
 msgstr "折线图"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:6
+msgid "Link status:"
+msgstr "链接状态："
 
 #: zotonic_mod_base/priv/templates/error.403.tpl:30
 msgid "Login"
@@ -9472,6 +9520,10 @@ msgstr "无数据"
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:170
 msgid "No measurements yet"
 msgstr "尚未进行测量"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:8
+msgid "Nofollow"
+msgstr "Nofollow"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:81
 msgid "North"
@@ -11124,8 +11176,8 @@ msgstr "通知，检查第一个返回值"
 msgid "redirects"
 msgstr "重定向"
 
-#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:39
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:20
+#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:40
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:21
 msgid "Add link"
 msgstr "添加链接"
 
@@ -11178,8 +11230,8 @@ msgstr "编辑器版本"
 msgid "Image display size"
 msgstr "图像显示尺寸"
 
-#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:19
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:13
+#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:20
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:14
 msgid "Insert media"
 msgstr "插入媒体"
 
@@ -11197,9 +11249,9 @@ msgstr "链接设置"
 msgid "Link to media or url below"
 msgstr "链接到媒体或下面的网址"
 
-#: zotonic_mod_editor_tinymce/src/mod_editor_tinymce.erl:154
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:50
-#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:238
+#: zotonic_mod_editor_tinymce/src/mod_editor_tinymce.erl:178
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:51
+#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:262
 msgid "Media Properties"
 msgstr "媒体属性"
 
@@ -11231,136 +11283,136 @@ msgstr "网站。媒体链接请留空"
 msgid "always use newest available"
 msgstr "始终使用最新的可用"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
 msgid "Add column"
 msgstr "添加列"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
 msgid "Add row"
 msgstr "添加行"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:45
 msgid "Align center"
 msgstr "居中对齐"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:45
 msgid "Align left"
 msgstr "左对齐"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:45
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:46
 msgid "Align right"
 msgstr "右对齐"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:59
 msgid "Apply changes"
 msgstr "应用更改"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
 msgid "Bold"
 msgstr "粗体"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
 msgid "Bullet list"
 msgstr "项目符号列表"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
 msgid "Code block"
 msgstr "代码块"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
 msgid "Code language"
 msgstr "代码语言"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
 msgid "Delete column"
 msgstr "删除列"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
 msgid "Delete row"
 msgstr "删除行"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
 msgid "Delete table"
 msgstr "删除表"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
 msgid "Enter a valid link."
 msgstr "请输入一个有效的链接。"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
 #: zotonic_mod_video/priv/templates/_admin_edit_media_metadata_extra.tpl:7
 msgid "Format"
 msgstr "格式"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:51
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
 msgid "Full window"
 msgstr "填满窗口"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
 msgid "Heading 1"
 msgstr "标题 1"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
 msgid "Heading 2"
 msgstr "二级标题"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
 msgid "Heading 3"
 msgstr "三级标题"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
 msgid "Heading 4"
 msgstr "标题 4"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
 msgid "Heading 5"
 msgstr "标题 5"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
 msgid "Heading 6"
 msgstr "标题 6"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
 msgid "Horizontal line"
 msgstr "水平线"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
 msgid "Indent"
 msgstr "缩进"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:50
 msgid "Insert internal link"
 msgstr "插入内部链接"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
 msgid "Insert or edit link"
 msgstr "插入或编辑链接"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:50
 msgid "Insert or edit media"
 msgstr "插入或编辑媒体"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
 msgid "Insert table"
 msgstr "插入表格"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
 msgid "Italic"
 msgstr "斜体"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:46
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
 msgid "Left to right"
 msgstr "从左到右"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
 msgid "Line break"
 msgstr "换行"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
 msgid "Merge cells"
 msgstr "合并单元格"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps_tokens.tpl:43
 #: zotonic_mod_survey/priv/templates/_survey_answer_status_edit.tpl:51
 #: zotonic_mod_survey/priv/templates/_survey_answer_status_fields.tpl:37
@@ -11368,88 +11420,88 @@ msgstr "合并单元格"
 msgid "Note"
 msgstr "备注"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
 msgid "Numbered list"
 msgstr "编号列表"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
 msgid "Outdent"
 msgstr "减少缩进"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
 msgid "Paragraph"
 msgstr "段落"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
 msgid "Plain text"
 msgstr "纯文本"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
 msgid "Quote"
 msgstr "引用"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:31
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
 msgid "Redo"
 msgstr "重做"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:51
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
 msgid "Remove formatting"
 msgstr "清除格式"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
 msgid "Remove link"
 msgstr "删除链接"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:46
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
 msgid "Right to left"
 msgstr "从右到左"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
 msgid "Split cell"
 msgstr "拆分单元格"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
 msgid "Strikethrough"
 msgstr "删除线"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
 msgid "Subscript"
 msgstr "下标"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
 msgid "Superscript"
 msgstr "上标"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
 msgid "Table"
 msgstr "表格"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:30
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:31
 msgid "Text formatting"
 msgstr "文本格式设置"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:59
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:60
 msgid "This field is required."
 msgstr "此字段为必填项。"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
 msgid "Toggle header row"
 msgstr "切换表头行"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
 #: zotonic_site_status/priv/templates/_sites.tpl:5
 msgid "URL"
 msgstr "网址"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
 msgid "Underline"
 msgstr "下划线"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:31
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
 msgid "Undo"
 msgstr "撤销"
 
-#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:248
+#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:272
 msgid "You are not allowed to view this media."
 msgstr "你无权查看此媒体文件。"
 
@@ -12331,7 +12383,7 @@ msgstr "你不能使用它。"
 msgid "Zotonic can store uploaded and resized files in the cloud. Here you can configure the location and access keys for the cloud service."
 msgstr "Zotonic 可以将上传的文件和调整大小后的文件存储在云端。你可以在此配置云服务的位置和访问密钥。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:11
 msgctxt "media management"
 msgid "A folder path is invalid or too deep. Use at most 32 levels."
 msgstr "文件夹路径无效或层级过深。请将层级限制在最多 32 层。"
@@ -12341,12 +12393,12 @@ msgctxt "media management"
 msgid "A recent import matches these folders, files and import settings. Resume it to reuse files and collections already saved, or start a new import to create another copy."
 msgstr "最近的一次导入与这些文件夹、文件和导入设置相匹配。您可以继续该导入操作以重复使用已保存的文件和收藏集，或者开始新的导入操作以创建另一份副本。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:31
 msgctxt "media management"
 msgid "Cancel remaining uploads"
 msgstr "取消剩余的上传任务"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:32
 msgctxt "media management"
 msgid "Cancelled"
 msgstr "已取消"
@@ -12357,32 +12409,32 @@ msgctxt "media management"
 msgid "Choose folder"
 msgstr "选择文件夹"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:46
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:46
 msgctxt "media management"
 msgid "Choose one file at a time for this upload. No files were uploaded."
 msgstr "本次上传请一次只选择一个文件。尚未上传任何文件。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:16
 msgctxt "media management"
 msgid "Collection ready"
 msgstr "已准备好入藏"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:17
 msgctxt "media management"
 msgid "Could not create or connect this collection. Retry to continue."
 msgstr "无法创建或连接此集合。请重试以继续。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:4
 msgctxt "media management"
 msgid "Could not open the import session. Please try selecting the folder again."
 msgstr "无法打开导入会话。请尝试再次选择该文件夹。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:14
 msgctxt "media management"
 msgid "Could not read this file or folder"
 msgstr "无法读取此文件或文件夹"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:6
 msgctxt "media management"
 msgid "Could not verify this file. Retry to check it again."
 msgstr "无法验证此文件。请重试以再次检查。"
@@ -12392,7 +12444,7 @@ msgctxt "media management"
 msgid "Drop files here or choose files."
 msgstr "将文件拖放到此处或选择文件。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:27
 msgctxt "media management"
 msgid "Drop files inside the text where you want to insert them."
 msgstr "将文件拖放到文本中你希望插入的位置。"
@@ -12412,12 +12464,12 @@ msgctxt "media management"
 msgid "Files and folders"
 msgstr "文件和文件夹"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:47
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:47
 msgctxt "media management"
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
 msgstr "无法上传文件夹。请改选文件夹内的文件。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:13
 msgctxt "media management"
 msgid "Housekeeping file or folder"
 msgstr "管理文件或文件夹"
@@ -12427,7 +12479,7 @@ msgctxt "media management"
 msgid "Import as nested collections"
 msgstr "作为嵌套集合导入"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:20
 msgctxt "media management"
 msgid "Import finished. Saved files and collections have been kept."
 msgstr "导入已完成。已保存的文件和收藏集均已保留。"
@@ -12437,42 +12489,42 @@ msgctxt "media management"
 msgid "Import folders"
 msgstr "导入文件夹"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:38
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:38
 msgctxt "media management"
 msgid "Processing…"
 msgstr "正在处理…"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:8
 msgctxt "media management"
 msgid "Reading folders… You can cancel before anything is uploaded."
 msgstr "读取文件夹… 在任何文件上传之前，您都可以取消操作。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:54
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:54
 msgctxt "media management"
 msgid "Ready to upload. Choose Upload file to save your selected file."
 msgstr "已准备好上传。请选择“上传文件”以保存你选定的文件。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:43
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:43
 msgctxt "media management"
 msgid "Refresh media list"
 msgstr "刷新媒体列表"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:33
 msgctxt "media management"
 msgid "Remaining uploads were cancelled. Files already saved have been kept."
 msgstr "剩余的上传已被取消。已保存的文件仍被保留。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:63
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:63
 msgctxt "media management"
 msgid "Replace file"
 msgstr "替换文件"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:58
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:58
 msgctxt "media management"
 msgid "Replace media file"
 msgstr "替换媒体文件"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:59
 msgctxt "media management"
 msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
 msgstr "要用此上传文件替换当前文件吗？除非你在下方选择更新，否则资源及其现有文本将保持不变。"
@@ -12487,12 +12539,12 @@ msgctxt "media management"
 msgid "Resume previous import?"
 msgstr "继续之前的导入吗？"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:42
 msgctxt "media management"
 msgid "Retry failed files"
 msgstr "重试失败的文件"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:19
 msgctxt "media management"
 msgid "Retry failed imports"
 msgstr "重试导入失败的操作"
@@ -12502,37 +12554,37 @@ msgctxt "media management"
 msgid "Review the files before uploading. Unreadable, unsupported and housekeeping files are skipped."
 msgstr "上传前请检查文件。无法读取、不受支持以及管理文件将被跳过。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:28
 msgctxt "media management"
 msgid "Save this page before dropping media into the editor."
 msgstr "在将媒体文件拖放到编辑器之前，请先保存此页面。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:39
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:39
 msgctxt "media management"
 msgid "Saved"
 msgstr "已保存"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:18
 msgctxt "media management"
 msgid "Saved in Media, but could not add to the collection. Retry to connect it."
 msgstr "已保存到“媒体”中，但无法添加到收藏夹。请重试连接。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:41
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:41
 msgctxt "media management"
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
 msgstr "已保存到“媒体”中，但无法作为附件添加。请使用“添加媒体”功能将其添加。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:24
 msgctxt "media management"
 msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
 msgstr "已保存到“媒体”中，但插入位置已不存在。请使用“插入媒体”功能将其添加。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:15
 msgctxt "media management"
 msgid "Skipped"
 msgstr "已跳过"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:51
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:51
 msgctxt "media management"
 msgid "Some files could not be processed. See the error messages."
 msgstr "某些文件无法处理。请查看错误信息。"
@@ -12547,22 +12599,22 @@ msgctxt "media management"
 msgid "The previous import finished. Resuming will check the files and restore any missing connections."
 msgstr "上一次导入已完成。继续操作将检查文件并恢复任何缺失的连接。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:5
 msgctxt "media management"
 msgid "This file differs from the previous import. Start a new import to save the changed file."
 msgstr "此文件与上次导入的文件不同。请开始新的导入操作以保存已修改的文件。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:35
 msgctxt "media management"
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
 msgstr "该文件超出了你账户的最大上传大小限制。请选择一个较小的文件。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:36
 msgctxt "media management"
 msgid "This file type or size is not allowed for your account."
 msgstr "你的账户不允许上传此文件类型或此大小的文件。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:10
 msgctxt "media management"
 msgid "This folder import is too large. Choose fewer than 10,000 entries at a time."
 msgstr "此文件夹的导入数据量过大。请每次选择少于 10,000 条记录。"
@@ -12572,7 +12624,7 @@ msgctxt "media management"
 msgid "To include empty folders, drag the folder here. The folder picker only includes folders containing files."
 msgstr "若要包含空文件夹，请将文件夹拖放到此处。文件夹选择器仅包含含有文件的文件夹。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:12
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:12
 msgctxt "media management"
 msgid "Two dropped entries have the same relative path. Import them separately."
 msgstr "有两个已删除的条目具有相同的相对路径。请分别导入它们。"
@@ -12582,42 +12634,42 @@ msgctxt "media management"
 msgid "Upload"
 msgstr "上载"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:26
 msgctxt "media management"
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
 msgstr "上传完成。媒体文件已插入到你的文本中。请保存页面以保留你的更改。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:52
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:52
 msgctxt "media management"
 msgid "Upload complete. Your files have been saved."
 msgstr "上传完成。你的文件已保存。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:40
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:40
 msgctxt "media management"
 msgid "Upload failed"
 msgstr "上传失败"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:50
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:50
 msgctxt "media management"
 msgid "Upload failed. Please try again."
 msgstr "上传失败。请重试。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:44
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:44
 msgctxt "media management"
 msgid "Uploading"
 msgstr "正在上传"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:53
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:53
 msgctxt "media management"
 msgid "Uploading and processing your files… Please keep this page open."
 msgstr "上传和处理你的文件… 请保持此页面打开。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:25
 msgctxt "media management"
 msgid "Uploading media to insert into your text… You can continue editing."
 msgstr "上传媒体文件以插入到文本中… 你可以继续编辑。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:37
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:37
 msgctxt "media management"
 msgid "Waiting"
 msgstr "等待"
@@ -12627,42 +12679,42 @@ msgctxt "media management"
 msgid "You can find and edit your uploads in Media."
 msgstr "你可以在“媒体”中查找和编辑已上传的内容。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:29
 msgctxt "media management"
 msgid "bytes"
 msgstr "字节"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:21
 msgctxt "media management"
 msgid "{done} of {total} import entries completed"
 msgstr "{done} {total} 的导入条目已完成"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:49
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:49
 msgctxt "media management"
 msgid "{filename} has a file type that is not supported here. Choose a different file."
 msgstr "{filename} 的文件类型在此处不受支持。请选择其他文件。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:7
 msgctxt "media management"
 msgid "{filename} is empty and will be skipped."
 msgstr "{filename} 为空，将被跳过。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:48
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:48
 msgctxt "media management"
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
 msgstr "{filename} 该文件为空。请选择一个包含内容的文件。无法上传文件夹。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:34
 msgctxt "media management"
 msgid "{filename} is too large. The maximum file size is {size}."
 msgstr "{filename} 文件太大。最大文件大小为 {size}。"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:9
 msgctxt "media management"
 msgid "{files} files in {folders} folders · {size} · {skipped} skipped"
 msgstr "{files} {folders} 文件夹中的文件 · {size} · {skipped} 已跳过"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:45
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:45
 msgctxt "media management"
 msgid "{saved} of {total} files saved."
 msgstr "已保存 {saved} 个文件，共 {total} 个。"
@@ -17119,13 +17171,17 @@ msgstr "重建分面搜索表。"
 msgid "Search facets"
 msgstr "搜索维度"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:152
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:166
 msgid "Add Plausible tracking script"
 msgstr "添加 Plausible 跟踪脚本"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:69
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:83
 msgid "Add a noindex, nofollow element to all pages."
 msgstr "为所有页面加入 noindex，nofollow 元素。"
+
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:21
+msgid "Add nofollow to new external links by default"
+msgstr "默认对新的外部链接添加 nofollow 属性"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:72
 msgid "Add your custom JSON-LD for structured metadata. This replaces the matching parts of the automatically generated JSON-LD."
@@ -17135,7 +17191,7 @@ msgstr "为结构化元数据添加自定义 JSON-LD。这会替换自动生成�
 msgid "All pages of this category"
 msgstr "此类别的所有页面"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:101
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:115
 msgid "Allowing this is a security risk."
 msgstr "允许这样做存在安全风险。"
 
@@ -17147,16 +17203,16 @@ msgstr "要求 Google 排除所有“{cat}”页面"
 msgid "Ask Google to not index this page"
 msgstr "要求 Google 不将此页面编入索引"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:137
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
 msgid "Bing Webmaster"
 msgstr "必应网站管理员"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:134
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:135
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:148
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:149
 msgid "Bing Webmaster validation id"
 msgstr "Bing网站管理员验证ID"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:123
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:137
 msgid "Copy the value of the content attribute in the meta tag provided by Google."
 msgstr "复制 Google 提供的 meta 标签中的 content 属性值。"
 
@@ -17169,45 +17225,49 @@ msgstr "自定义 JSON-LD"
 msgid "Customize page slug"
 msgstr "自定义页面 slug"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:31
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:45
 msgid "Description to include on every page"
 msgstr "每一个页面都会包含的描述"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:47
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:61
 msgid "Do not show site search action"
 msgstr "不显示站点搜索操作"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:122
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:137
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:169
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
+msgid "Editors with permission to approve URLs can override this default. Other editors’ new URLs always receive nofollow. Existing links are not automatically approved."
+msgstr "拥有批准 URL 权限的编辑可以覆盖此默认设置。其他编辑添加的新 URL 始终会被添加 nofollow 属性。现有链接不会被自动批准。"
+
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:183
 msgid "Enter here the verification code for"
 msgstr "请在此输入验证码"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:66
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:80
 msgid "Exclude this site from search engines"
 msgstr "从搜索引擎里排除本站点"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:100
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:114
 msgid "For some GTM options (like custom templates) to work, Google allows code to be added to your website.<br>Anyone with access to the Google Tag Manager settings can run arbitrary code on your website.<br>To make this possible we have to lower the overall security of your website."
 msgstr "为了让某些 GTM 选项（如自定义模板）正常工作，Google 允许向你的网站添加代码。<br>任何有权访问 Google Tag Manager 设置的人都能在你的网站上运行任意代码。<br>为此，我们必须降低网站的整体安全性。"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:17
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:31
 msgid "General SEO Optimization"
 msgstr "通用 SEO 优化"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:80
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:81
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:94
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:95
 msgid "Google Analytics tracking id"
 msgstr "Google Analytics 跟踪 id"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:119
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:120
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:122
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:133
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:134
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
 msgid "Google Search Console"
 msgstr "Google Search Console"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:89
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:90
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:103
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:104
 msgid "Google Tag Manager id"
 msgstr "Google跟踪代码管理器ID"
 
@@ -17215,29 +17275,33 @@ msgstr "Google跟踪代码管理器ID"
 msgid "Here you find settings to optimize the indexing of your site by search engines."
 msgstr "这里可以设置优化站点被搜索引擎收录相关内容。"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:104
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:118
 msgid "I accept the security risk of adding custom code in Google Tag Manager"
 msgstr "我接受在 Google Tag Manager 中添加自定义代码的安全风险"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:155
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:169
 msgid "If you check this then the default tracking script for Plausible will be added, using the domain <tt>{domain}</tt>."
 msgstr "如果你选中此项，则将添加 Plausible 的默认跟踪脚本，使用域 <tt>{domain}</tt>。"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:50
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:64
 msgid "If your site does not have a search page, check this box to prevent displaying a search box on Google et al."
 msgstr "如果你的网站没有搜索页面，请勾选此项，以免在 Google 等服务中显示搜索框。"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:37
 msgid "Keywords to include on every page. Separate keywords with a \",\""
 msgstr "每个页面都会包含的关键字。使用半角逗号 \",\" 分割。"
+
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:16
+msgid "Links in rich text"
+msgstr "富文本中的链接"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "More information [Google]"
 msgstr "更多信息 [Google]"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:124
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:139
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:171
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:138
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:153
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:185
 msgid "Multiple codes can be added at once, separated by commas."
 msgstr "可以同时添加多个代码，中间用逗号隔开。"
 
@@ -17273,7 +17337,7 @@ msgstr "SEO 内容"
 msgid "SEO indexing of this page is disabled because it is in the “{cat}” category."
 msgstr "此页面的 SEO 索引已禁用，因为它属于“{cat}”类别。"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:180
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:194
 msgid "Save SEO settings"
 msgstr "保存 SEO 设置"
 
@@ -17286,16 +17350,16 @@ msgstr "搜索引擎优化"
 msgid "Show current JSON-LD (updates after save)"
 msgstr "显示当前 JSON-LD（保存后更新）"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:36
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:37
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:50
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:51
 msgid "Site search"
 msgstr "站内搜索"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:59
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:73
 msgid "The site configuration file allows this site to be indexed by search engines."
 msgstr "网站配置文件可以让这个网站被搜索引擎收录。"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:57
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:71
 msgid "The site configuration file excludes this site from search engines."
 msgstr "网站配置文件将本网站排除在搜索引擎之外。"
 
@@ -17303,33 +17367,33 @@ msgstr "网站配置文件将本网站排除在搜索引擎之外。"
 msgid "This page is not publicly viewable. JSON-LD is only generated if the page is visible for anonymous visitors."
 msgstr "此页面不可公开查看。仅当页面可供匿名访问者查看时才会生成 JSON-LD。"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:39
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:53
 msgid "Url for the search action on the site. Defaults to:"
 msgstr "网站上搜索操作的 URL。默认为："
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:84
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:98
 msgid "Where can I find my tracking script?"
 msgstr "我在哪里可以找到我的跟踪脚本？"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:169
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:183
 msgid "Yandex Webmaster"
 msgstr "Yandex网站管理员"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:166
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:167
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:180
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:181
 msgid "Yandex Webmaster validation id"
 msgstr "Yandex网站管理员验证id"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:83
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:97
 msgid "You can find this ID in the tracking script. Its format is <strong>{format}</strong>."
 msgstr "你可以在跟踪脚本中找到此 ID。其格式为 <strong>{format}</strong>。"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:92
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:106
 msgid "You can find this ID on your <a href='{url}' rel='noopener noreferrer' target='_blank'>Google Tag Manager account page</a>. Its format is <strong>{format}</strong>."
 msgstr "你可以在<a href='{url}' rel='noopener noreferrer' target='_blank'>Google 标签管理器账户页面</a>找到此 ID。其格式为 <strong>{format}</strong>。"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:138
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:170
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:152
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:184
 msgid "You find this id in the content attribute of the meta tag, it has the format"
 msgstr "此 ID 位于 meta 标签的 content 属性中，格式为"
 
