@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 13:21\n"
+"PO-Revision-Date: 2026-12-04 14:51\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "MIME-Version: 1.0\n"
@@ -5001,7 +5001,7 @@ msgstr "Ajouter une clef"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
 msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
-msgstr ""
+msgstr "Ajoute l'attribut « noreferrer » aux liens externes dans le texte enrichi. Lorsque cette option est désactivée, le navigateur respecte la politique de référence de la page. La protection contre l'ouverture par des tiers reste activée."
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
@@ -5150,7 +5150,7 @@ msgstr "Activez <strong>mod_ssl_letsencrypt</strong> pour demander des certifica
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:3
 msgid "External links"
-msgstr ""
+msgstr "Liens externes"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_self_signed_trust.tpl:55
 msgid "Fedora and Red Hat"
@@ -5174,7 +5174,7 @@ msgstr "Ici, vous pouvez voir toutes les configurations de messagerie et envoyer
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:8
 msgid "Hide referrer information when following external links"
-msgstr ""
+msgstr "Masquer les informations relatives à la source de provenance lors de l'accès à des liens externes"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_certinfo.tpl:4
 #: zotonic_mod_development/priv/templates/admin_development_dispatch_details.tpl:36
@@ -5455,7 +5455,7 @@ msgstr "Ceci remplace le certificat auto-signé et la clé privée actuels. Tout
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:11
 msgid "This setting takes effect when content is saved or re-sanitized."
-msgstr ""
+msgstr "Ce paramètre prend effet lorsque le contenu est enregistré ou soumis à un nouveau processus de nettoyage."
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_self_signed_trust.tpl:70
 msgid "Transfer the certificate file to the device, open it, and install the downloaded profile in Settings."
@@ -5557,7 +5557,7 @@ msgstr "Activer ou désactiver les onglets de langue."
 
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:135
 msgid "Files are still uploading. Leave this editor and hide the upload progress?"
-msgstr ""
+msgstr "Le téléchargement des fichiers est toujours en cours. Voulez-vous quitter cet éditeur et masquer la barre de progression du téléchargement ?"
 
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_menu.tpl:7
 msgid "Hide menu"
@@ -8975,7 +8975,7 @@ msgstr "Pour récupérer une page supprimée, il faut disposer des droits néces
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:18
 msgid "Recovering a deleted page requires permission to create pages in the selected category."
-msgstr ""
+msgstr "Pour restaurer une page supprimée, il faut disposer des droits nécessaires pour créer des pages dans la catégorie sélectionnée."
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:38
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:41
@@ -9057,7 +9057,7 @@ msgstr "Sélectionnez le fichier de sauvegarde à téléverser. Il doit s’agir
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
 msgid "Select valid replacements for the missing references before restoring this page."
-msgstr ""
+msgstr "Sélectionnez des références valides pour remplacer celles qui manquent avant de restaurer cette page."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:8
 msgid "Show import/export panel on the edit pages in the admin."
@@ -9140,7 +9140,7 @@ msgstr "La configuration de cryptage est définie sur :"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:29
 msgid "The original category no longer exists. Confirm the suggested replacement or select another one."
-msgstr ""
+msgstr "La catégorie d'origine n'existe plus. Confirmez la catégorie de remplacement proposée ou sélectionnez-en une autre."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
 msgid "The original category or content group no longer exists. Confirm the suggested replacement or select another one."
@@ -9251,7 +9251,7 @@ msgstr "Une latence inférieure à 50 millisecondes est très bonne, plus de 250
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:4
 msgid "Allow search engines to follow this URL"
-msgstr ""
+msgstr "Autoriser les moteurs de recherche à suivre cette URL"
 
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:263
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:8
@@ -9260,7 +9260,7 @@ msgstr "Anonyme"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:5
 msgid "Applies to every occurrence of this URL on this page."
-msgstr ""
+msgstr "S'applique à toutes les occurrences de cette URL sur cette page."
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:114
 #: zotonic_mod_l10n/src/support/l10n_date.erl:42
@@ -9393,7 +9393,7 @@ msgstr "Dossier"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:7
 msgid "Follow allowed"
-msgstr ""
+msgstr "Suivi autorisé"
 
 #: zotonic_mod_base/priv/templates/error.tpl:79
 msgid "Function/ template"
@@ -9431,7 +9431,7 @@ msgstr "Test d'un graphique SVG intégré"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:9
 msgid "Internal or non-web link"
-msgstr ""
+msgstr "Lien interne ou hors site"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:193
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:210
@@ -9485,7 +9485,7 @@ msgstr "Graphique linéaire"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:6
 msgid "Link status:"
-msgstr ""
+msgstr "État du lien :"
 
 #: zotonic_mod_base/priv/templates/error.403.tpl:30
 msgid "Login"
@@ -9543,7 +9543,7 @@ msgstr "Aucune mesure n'a encore été effectuée"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:8
 msgid "Nofollow"
-msgstr ""
+msgstr "Nofollow"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:81
 msgid "North"
@@ -17201,7 +17201,7 @@ msgstr "Ajouter \"noindex\" et \"nofollow\" à toutes les pages."
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:21
 msgid "Add nofollow to new external links by default"
-msgstr ""
+msgstr "Ajouter l'attribut « nofollow » aux nouveaux liens externes par défaut"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:72
 msgid "Add your custom JSON-LD for structured metadata. This replaces the matching parts of the automatically generated JSON-LD."
@@ -17255,7 +17255,7 @@ msgstr "Ne pas afficher l'action de recherche sur le site"
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
 msgid "Editors with permission to approve URLs can override this default. Other editors’ new URLs always receive nofollow. Existing links are not automatically approved."
-msgstr ""
+msgstr "Les rédacteurs autorisés à valider les URL peuvent modifier ce paramètre par défaut. Les nouvelles URL créées par les autres rédacteurs se voient toujours attribuer l'attribut « nofollow ». Les liens existants ne sont pas automatiquement validés."
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
@@ -17313,7 +17313,7 @@ msgstr "Mots clés à inclure sur chaque page. Séparez les mots-clés avec un \
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:16
 msgid "Links in rich text"
-msgstr ""
+msgstr "Liens dans le texte formaté"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "More information [Google]"
