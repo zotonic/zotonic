@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 14:52\n"
+"PO-Revision-Date: 2026-12-04 15:46\n"
 "Last-Translator: \n"
 "Language-Team: Portuguese, Brazilian\n"
 "MIME-Version: 1.0\n"
@@ -5001,7 +5001,7 @@ msgstr "Adicionar chave"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
 msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
-msgstr "Adiciona o atributo “noreferrer” aos links externos em texto rico. Quando desativado, o navegador segue a política de referenciador da página. A proteção contra abertura não autorizada permanece ativada."
+msgstr "Adiciona o atributo “noreferrer” aos links externos em texto formatado. Quando desativado, o navegador segue a política de referenciador da página. A proteção da página de origem contra o acesso pela página aberta permanece ativada."
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
