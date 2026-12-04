@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-02 14:36\n"
+"PO-Revision-Date: 2026-12-04 13:21\n"
 "Last-Translator: \n"
 "Language-Team: Arabic\n"
 "MIME-Version: 1.0\n"
@@ -450,7 +450,7 @@ msgstr "هل أنت متأكد أنك تريد استعادة جميع قواع�
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:90
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:161
 #: zotonic_mod_authentication/priv/templates/logon_confirm_form.tpl:31
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:70
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:82
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:13
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:7
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:10
@@ -458,7 +458,7 @@ msgstr "هل أنت متأكد أنك تريد استعادة جميع قواع�
 #: zotonic_mod_content_groups/priv/templates/_action_dialog_delete_rsc.content_group.tpl:50
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:104
 #: zotonic_mod_editor_tinymce/priv/templates/_tinymce_dialog_zmedia_props.tpl:125
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:59
 #: zotonic_mod_editor_tiptap/priv/templates/_editor_tiptap_media_props.tpl:54
 #: zotonic_mod_image_edit/priv/templates/_overlay_image_edit.tpl:134
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_connection_dialog.tpl:17
@@ -519,7 +519,7 @@ msgstr "إلغاء"
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:22
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:45
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:11
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:24
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:34
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:28
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:12
 #: zotonic_mod_survey/src/mod_survey.erl:656
@@ -556,7 +556,7 @@ msgstr "تم تغيير الإعدادات."
 #: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:43
 #: zotonic_mod_development/priv/templates/_development_template_matches.tpl:27
 #: zotonic_mod_editor_tinymce/priv/templates/_admin_configure_module.tpl:30
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:63
 #: zotonic_mod_email_status/priv/templates/_dialog_email_status.tpl:4
 #: zotonic_mod_l10n/priv/templates/_admin_configure_module.tpl:8
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app_token_view.tpl:33
@@ -623,7 +623,7 @@ msgstr "محتوى"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:2
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:58
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:51
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:34
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:45
 #: zotonic_mod_content_groups/priv/templates/_admin_overview_filter_panel.tpl:6
 #: zotonic_mod_content_groups/priv/templates/_dialog_admin_bulk_update.tpl:5
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:62
@@ -943,7 +943,7 @@ msgid "Resource privacy and access rules determine who can read personal informa
 msgstr "تحدد قواعد خصوصية الموارد والوصول إليها من يمكنه الاطلاع على المعلومات الشخصية."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:41
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:71
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:83
 msgid "Revert"
 msgstr "استعادة"
 
@@ -976,7 +976,7 @@ msgstr "مراجعة قواعد التحكم في الوصول"
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:105
 #: zotonic_mod_development/priv/templates/_development_editor_settings.tpl:56
 #: zotonic_mod_editor_tinymce/priv/templates/_tinymce_dialog_zmedia_props.tpl:126
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:60
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:61
 #: zotonic_mod_editor_tiptap/priv/templates/_editor_tiptap_media_props.tpl:55
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:54
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:86
@@ -1210,9 +1210,9 @@ msgid "Attached media"
 msgstr "الوسائط المرفقة"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_upload.tpl:84
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:62
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:13
 #: zotonic_mod_fileuploader/priv/templates/_fileuploader_folder_dialog.tpl:26
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:62
 msgctxt "media management"
 msgid "Cancel"
 msgstr "إلغاء"
@@ -1800,7 +1800,7 @@ msgid "Are you sure you want to exit the admin interface?"
 msgstr "هل أنت متأكد أنك تريد الخروج من واجهة الإدارة؟"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_show_as.tpl:11
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
 msgid "Aside"
 msgstr "محتوى جانبي"
 
@@ -3736,7 +3736,7 @@ msgstr "لا يتم دعم عزل «Sandbox» في هذا النظام. يتم �
 #: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:61
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
 msgid "Save &amp; view"
 msgstr "حفظ &amp; مشاهدة"
 
@@ -5087,6 +5087,10 @@ msgstr "أضف مجالات البريد الإلكتروني باستخدام <
 msgid "Add key"
 msgstr "أضف مفتاح"
 
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
+msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
+msgstr "يضيف السمة «noreferrer» إلى الروابط الخارجية في النص المنسق. عند تعطيل هذه الميزة، يتبع المتصفح سياسة «referrer» الخاصة بالصفحة. وتظل حماية المتصفح المفتوح نشطة."
+
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
 msgstr "يتم إرسال كل البريد الإلكتروني إلى"
@@ -5185,8 +5189,8 @@ msgstr "افتراضات على اسم مضيف الموقع."
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app_new.tpl:20
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:48
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:40
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:28
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:30
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:42
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:44
 #: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:3
 #: zotonic_mod_survey/priv/templates/_admin_frontend_edit.survey.tpl:6
 msgid "Description"
@@ -5232,6 +5236,10 @@ msgstr "تكوين وإعدادات البريد الإلكتروني"
 msgid "Enable <strong>mod_ssl_letsencrypt</strong> to request free SSL certificates from"
 msgstr "قم بتمكين <strong>mod_ssl_letsencrypt</strong> لطلب شهادات SSL مجانية من"
 
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:3
+msgid "External links"
+msgstr "روابط خارجية"
+
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_self_signed_trust.tpl:55
 msgid "Fedora and Red Hat"
 msgstr "فيدورا وريد هات"
@@ -5251,6 +5259,10 @@ msgstr "تم إنشاء شهادة جديدة موقعة ذاتيًا."
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:10
 msgid "Here you can see all the email configurations and send test emails."
 msgstr "هنا يمكنك رؤية جميع تكوينات البريد الإلكتروني وإرسال رسائل بريد إلكتروني تجريبية."
+
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:8
+msgid "Hide referrer information when following external links"
+msgstr "إخفاء معلومات الموقع المُحيل عند اتباع الروابط الخارجية"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_certinfo.tpl:4
 #: zotonic_mod_development/priv/templates/admin_development_dispatch_details.tpl:36
@@ -5529,6 +5541,10 @@ msgstr "هذه الوحدة لا تقدم شهادة."
 msgid "This replaces the current self-signed certificate and private key. Any trust granted to the current certificate must be granted again to the new certificate."
 msgstr "يحل هذا محل الشهادة الموقعة ذاتيًا والمفتاح الخاص الحاليين. ويجب إعادة منح أي ثقة مُنحت للشهادة الحالية إلى الشهادة الجديدة."
 
+#: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:11
+msgid "This setting takes effect when content is saved or re-sanitized."
+msgstr "يصبح هذا الإعداد ساري المفعول عند حفظ المحتوى أو إعادة تنقيته."
+
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_self_signed_trust.tpl:70
 msgid "Transfer the certificate file to the device, open it, and install the downloaded profile in Settings."
 msgstr "انقل ملف الشهادة إلى الجهاز، وافتحه، ثم قم بتثبيت ملف التعريف الذي تم تنزيله من خلال «الإعدادات»."
@@ -5627,6 +5643,10 @@ msgstr "أضف صفحات أو انقر على صفحة في القائمة."
 msgid "Enable or disable language tabs."
 msgstr "تمكين علامات تبويب اللغات أو تعطيلها."
 
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:135
+msgid "Files are still uploading. Leave this editor and hide the upload progress?"
+msgstr "لا يزال التحميل جارياً. هل تريد الخروج من هذا المحرر وإخفاء شريط تقدم التحميل؟"
+
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_menu.tpl:7
 msgid "Hide menu"
 msgstr "إخفاء القائمة"
@@ -5664,7 +5684,7 @@ msgstr "إظهار القائمة"
 msgid "The page might have been deleted."
 msgstr "ربما تم حذف الصفحة."
 
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:135
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:138
 msgid "There are unsaved changes. Are you sure you want to leave without saving?"
 msgstr "هناك تغييرات غير محفوظة. هل أنت متأكد أنك تريد المغادرة دون حفظ؟"
 
@@ -5676,7 +5696,7 @@ msgstr "هذه الصفحة"
 msgid "View this page."
 msgstr "اعرض هذه الصفحة."
 
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:133
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:136
 msgid "Yes, discard changes"
 msgstr "نعم ، تجاهل التغييرات"
 
@@ -6276,8 +6296,8 @@ msgstr "مخطط تكرار استخدام الكلمات المفتاحية"
 
 #: zotonic_mod_admin_keyword/src/mod_admin_keyword.erl:60
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:43
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:20
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:21
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:34
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:35
 msgid "Keywords"
 msgstr "الكلمات الدالة"
 
@@ -8812,7 +8832,7 @@ msgstr "user@example.com"
 msgid "Admin Backups"
 msgstr "النسخ الاحتياطية للإدارة"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:66
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:78
 msgid "After the page has been restored, you will be redirected to the edit page."
 msgstr "بعد استعادة الصفحة، سيتم إعادة توجيهك إلى صفحة التحرير."
 
@@ -8968,7 +8988,7 @@ msgstr "تعليمات حول النسخ الاحتياطي &amp; الاستعا
 msgid "If the Cloud File Store module is used, then deleted files can be retained indefinitely."
 msgstr "إذا تم استخدام وحدة تخزين الملفات السحابية، فيمكن الاحتفاظ بالملفات المحذوفة إلى أجل غير مسمى."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:46
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:58
 msgid "It could be that a connected dependent page was deleted because of the deletion of this page, such a deleted dependent page can also be recovered."
 msgstr "من الممكن أن يكون قد تم حذف صفحة تابعة متصلة بسبب حذف هذه الصفحة، ومن الممكن أيضًا استرداد مثل هذه الصفحة التابعة المحذوفة."
 
@@ -8996,7 +9016,7 @@ msgstr "تعذر التأكد من توفر ملف الوسائط. يمكنك م
 msgid "Media files are registered in the remote file store. Their availability has not been checked with the storage server."
 msgstr "تم تسجيل ملفات الوسائط في مخزن الملفات البعيد. ولم يتم التحقق من توفرها لدى خادم التخزين."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:65
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:77
 msgid "Media files can only be recovered if they are not yet deleted from the file storage. Zotonic will keep media for at least 5 weeks."
 msgstr "يمكن استعادة ملفات الوسائط فقط إذا لم تُحذف بعد من مخزن الملفات. يحتفظ Zotonic بالوسائط لمدة خمسة أسابيع على الأقل."
 
@@ -9020,8 +9040,8 @@ msgstr "ملحوظة:"
 msgid "Only administrators can start a backup."
 msgstr "يمكن للمسؤولين فقط بدء النسخ الاحتياطي."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:25
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:35
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:46
 msgid "Original"
 msgstr "الأصل"
 
@@ -9033,17 +9053,21 @@ msgstr "يرجى التأكد من تخزين كلمة مرور التشفير �
 msgid "Previous versions"
 msgstr "الإصدارات السابقة"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:56
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:68
 msgid "Recover incoming connections from other pages"
 msgstr "استعادة الاتصالات الواردة من صفحات أخرى"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:52
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:64
 msgid "Recover outgoing connections to other pages"
 msgstr "استعادة الاتصالات الصادرة إلى الصفحات الأخرى"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:14
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:16
 msgid "Recovering a deleted page requires permission to create pages in the selected category and content group."
 msgstr "يتطلب استعادة صفحة محذوفة الحصول على إذن لإنشاء صفحات في الفئة ومجموعة المحتوى المحددتين."
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:18
+msgid "Recovering a deleted page requires permission to create pages in the selected category."
+msgstr ""
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:38
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:41
@@ -9051,7 +9075,7 @@ msgstr "يتطلب استعادة صفحة محذوفة الحصول على إذ
 msgid "Restore backup"
 msgstr "استرجاع النسخة الاحتياطية"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:60
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:72
 msgid "Restore deleted <em>dependent</em> pages that were referred by this page"
 msgstr "استعادة الصفحات المحذوفة <em>التابعة</em> التي تمت الإشارة إليها بواسطة هذه الصفحة"
 
@@ -9059,7 +9083,7 @@ msgstr "استعادة الصفحات المحذوفة <em>التابعة</em> �
 msgid "Restore deleted page"
 msgstr "استعادة الصفحة المحذوفة"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:71
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:83
 msgid "Restore page"
 msgstr "استعادة الصفحة"
 
@@ -9111,21 +9135,21 @@ msgstr "يتم الاحتفاظ بمراجعات المستخدمين النشط
 msgid "Revisions of deleted users are kept for {n} days."
 msgstr "يتم الاحتفاظ بمراجعات المستخدمين المحذوفين لمدة {n} يوم."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:37
 msgid "Select a category"
 msgstr "اختر فئة"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:37
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:48
 msgid "Select a content group"
 msgstr "اختر مجموعة محتوى"
-
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
-msgid "Select an existing category and content group before restoring this page."
-msgstr "يرجى تحديد فئة ومجموعة محتوى موجودتين قبل استعادة هذه الصفحة."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:3
 msgid "Select the backup file you want to upload. The file must be a .bert file."
 msgstr "حدد ملف النسخ الاحتياطي الذي تريد تحميله. يجب أن يكون الملف ملفًا بامتداد .bert."
+
+#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
+msgid "Select valid replacements for the missing references before restoring this page."
+msgstr ""
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:8
 msgid "Show import/export panel on the edit pages in the admin."
@@ -9205,7 +9229,11 @@ msgstr "تستخدم وحدة النسخ الاحتياطي تكوين Zotonic �
 msgid "The encryption configuration is set to:"
 msgstr "تم ضبط تكوين التشفير على:"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:20
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:29
+msgid "The original category no longer exists. Confirm the suggested replacement or select another one."
+msgstr ""
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
 msgid "The original category or content group no longer exists. Confirm the suggested replacement or select another one."
 msgstr "لم تعد الفئة أو مجموعة المحتوى الأصلية موجودة. يرجى تأكيد البديل المقترح أو اختيار بديل آخر."
 
@@ -9272,7 +9300,7 @@ msgstr "يمكنك العثور عليه في <a href=\"{url}\">«تكوين ا�
 msgid "You can have one backup per day of the week, older ones will be overwritten."
 msgstr "يمكنك الحصول على نسخة احتياطية واحدة كل يوم من أيام الأسبوع ، وسيتم استبدال النسخ الاحتياطية القديمة."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:45
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:57
 msgid "You can recover incoming and outgoing connections to other pages."
 msgstr "يمكنك استعادة الاتصالات الواردة والصادرة إلى صفحات أخرى."
 
@@ -9312,10 +9340,18 @@ msgstr "# صفحات"
 msgid "A latency of less than 50 milliseconds is very good, more than 250 milliseconds is slow."
 msgstr "وقت الاستجابة أقل من 50 مللي ثانية جيد جدًا ، وأكثر من 250 مللي ثانية يكون بطيئًا."
 
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:4
+msgid "Allow search engines to follow this URL"
+msgstr ""
+
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:263
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:8
 msgid "Anonymous"
 msgstr "مجهول"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:5
+msgid "Applies to every occurrence of this URL on this page."
+msgstr ""
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:114
 #: zotonic_mod_l10n/src/support/l10n_date.erl:42
@@ -9446,6 +9482,10 @@ msgstr "ملف"
 msgid "Folder"
 msgstr "مجلد"
 
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:7
+msgid "Follow allowed"
+msgstr ""
+
 #: zotonic_mod_base/priv/templates/error.tpl:79
 msgid "Function/ template"
 msgstr "الدالة / القالب"
@@ -9479,6 +9519,10 @@ msgstr "فهرس"
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:19
 msgid "Inline SVG chart test"
 msgstr "اختبار مخطط SVG مضمن"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:9
+msgid "Internal or non-web link"
+msgstr ""
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:193
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:210
@@ -9529,6 +9573,10 @@ msgstr "الاسم البديل القديم pie"
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:109
 msgid "Line chart"
 msgstr "الرسم البياني الخطي"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:6
+msgid "Link status:"
+msgstr ""
 
 #: zotonic_mod_base/priv/templates/error.403.tpl:30
 msgid "Login"
@@ -9583,6 +9631,10 @@ msgstr "لا توجد بيانات"
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:170
 msgid "No measurements yet"
 msgstr "لا توجد قياسات حتى الآن"
+
+#: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:8
+msgid "Nofollow"
+msgstr ""
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:81
 msgid "North"
@@ -11235,8 +11287,8 @@ msgstr "إشعار، فحص أول قيمة مُعادة"
 msgid "redirects"
 msgstr "يعيد التوجيه"
 
-#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:39
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:20
+#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:40
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:21
 msgid "Add link"
 msgstr "أضف رابطًا"
 
@@ -11289,8 +11341,8 @@ msgstr "نسخة المحرر"
 msgid "Image display size"
 msgstr "حجم عرض الصورة"
 
-#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:19
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:13
+#: zotonic_mod_editor_tinymce/priv/templates/_editor.tpl:20
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:14
 msgid "Insert media"
 msgstr "أدخل الوسائط"
 
@@ -11308,9 +11360,9 @@ msgstr "إعدادات الارتباط"
 msgid "Link to media or url below"
 msgstr "رابط لوسائل الإعلام أو عنوان url أدناه"
 
-#: zotonic_mod_editor_tinymce/src/mod_editor_tinymce.erl:154
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:50
-#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:238
+#: zotonic_mod_editor_tinymce/src/mod_editor_tinymce.erl:178
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:51
+#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:262
 msgid "Media Properties"
 msgstr "خصائص الوسائط"
 
@@ -11342,136 +11394,136 @@ msgstr "موقع الكتروني. اتركه فارغا لوصلة الوسائ
 msgid "always use newest available"
 msgstr "استخدم دائمًا أحدث ما هو متاح"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
 msgid "Add column"
 msgstr "إضافة عمود"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
 msgid "Add row"
 msgstr "إضافة صف"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:45
 msgid "Align center"
 msgstr "المحاذاة إلى الوسط"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:45
 msgid "Align left"
 msgstr "المحاذاة إلى اليسار"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:45
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:46
 msgid "Align right"
 msgstr "المحاذاة إلى اليمين"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:59
 msgid "Apply changes"
 msgstr "طبّق التغييرات"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
 msgid "Bold"
 msgstr "غامق"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
 msgid "Bullet list"
 msgstr "قائمة نقطية"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
 msgid "Code block"
 msgstr "كتلة كود"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
 msgid "Code language"
 msgstr "لغة البرمجة"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
 msgid "Delete column"
 msgstr "حذف عمود"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:54
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
 msgid "Delete row"
 msgstr "حذف الصف"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
 msgid "Delete table"
 msgstr "حذف الجدول"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
 msgid "Enter a valid link."
 msgstr "أدخل رابطًا صالحًا."
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
 #: zotonic_mod_video/priv/templates/_admin_edit_media_metadata_extra.tpl:7
 msgid "Format"
 msgstr "التنسيق"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:51
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
 msgid "Full window"
 msgstr "نافذة كاملة"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
 msgid "Heading 1"
 msgstr "العنوان 1"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
 msgid "Heading 2"
 msgstr "العنوان 2"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
 msgid "Heading 3"
 msgstr "العنوان 3"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:34
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
 msgid "Heading 4"
 msgstr "العنوان 4"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
 msgid "Heading 5"
 msgstr "العنوان 5"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:35
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
 msgid "Heading 6"
 msgstr "العنوان 6"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
 msgid "Horizontal line"
 msgstr "خط أفقي"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
 msgid "Indent"
 msgstr "مسافة بادئة"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:50
 msgid "Insert internal link"
 msgstr "إدراج رابط داخلي"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
 msgid "Insert or edit link"
 msgstr "إدراج رابط أو تعديله"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:50
 msgid "Insert or edit media"
 msgstr "إدراج أو تعديل ملفات الوسائط"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
 msgid "Insert table"
 msgstr "إدراج جدول"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:36
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
 msgid "Italic"
 msgstr "مائل"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:46
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
 msgid "Left to right"
 msgstr "من اليسار إلى اليمين"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
 msgid "Line break"
 msgstr "فاصل سطر"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
 msgid "Merge cells"
 msgstr "دمج الخلايا"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps_tokens.tpl:43
 #: zotonic_mod_survey/priv/templates/_survey_answer_status_edit.tpl:51
 #: zotonic_mod_survey/priv/templates/_survey_answer_status_fields.tpl:37
@@ -11479,88 +11531,88 @@ msgstr "دمج الخلايا"
 msgid "Note"
 msgstr "ملحوظة"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
 msgid "Numbered list"
 msgstr "قائمة مرقمة"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:40
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
 msgid "Outdent"
 msgstr "تقليل المسافة البادئة"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:33
 msgid "Paragraph"
 msgstr "فقرة"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:44
 msgid "Plain text"
 msgstr "نص عادي"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:41
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:42
 msgid "Quote"
 msgstr "اقتباس"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:31
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
 msgid "Redo"
 msgstr "إعادة"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:51
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
 msgid "Remove formatting"
 msgstr "إزالة التنسيق"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:48
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:49
 msgid "Remove link"
 msgstr "إزالة الرابط"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:46
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:47
 msgid "Right to left"
 msgstr "من اليمين إلى اليسار"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
 msgid "Split cell"
 msgstr "تقسيم الخلية"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
 msgid "Strikethrough"
 msgstr "خط مشطوب"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
 msgid "Subscript"
 msgstr "نص سفلي"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:39
 msgid "Superscript"
 msgstr "نص علوي"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:52
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:53
 msgid "Table"
 msgstr "جدول"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:30
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:31
 msgid "Text formatting"
 msgstr "تنسيق النص"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:59
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:60
 msgid "This field is required."
 msgstr "هذا الحقل إلزامي."
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:55
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:56
 msgid "Toggle header row"
 msgstr "تبديل صف العناوين"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:57
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:58
 #: zotonic_site_status/priv/templates/_sites.tpl:5
 msgid "URL"
 msgstr "URL"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:37
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:38
 msgid "Underline"
 msgstr "تسطير"
 
-#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:31
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:32
 msgid "Undo"
 msgstr "تراجع"
 
-#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:248
+#: zotonic_mod_editor_tiptap/src/mod_editor_tiptap.erl:272
 msgid "You are not allowed to view this media."
 msgstr "لا يُسمح لك بمشاهدة هذا الملف الوسائطي."
 
@@ -12442,7 +12494,7 @@ msgstr "لا يسمح لك باستخدام هذا."
 msgid "Zotonic can store uploaded and resized files in the cloud. Here you can configure the location and access keys for the cloud service."
 msgstr "يمكن لـ Zotonic تخزين الملفات التي تم تحميلها وتغيير حجمها في السحابة. هنا يمكنك تكوين الموقع ومفاتيح الوصول للخدمة السحابية."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:11
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:11
 msgctxt "media management"
 msgid "A folder path is invalid or too deep. Use at most 32 levels."
 msgstr "مسار المجلد غير صالح أو عميق جدًّا. يرجى ألا يتجاوز عدد المستويات 32 مستوىً."
@@ -12452,12 +12504,12 @@ msgctxt "media management"
 msgid "A recent import matches these folders, files and import settings. Resume it to reuse files and collections already saved, or start a new import to create another copy."
 msgstr "هناك عملية استيراد حديثة تتطابق مع هذه المجلدات والملفات وإعدادات الاستيراد. يمكنك استئنافها لإعادة استخدام الملفات والمجموعات التي تم حفظها بالفعل، أو بدء عملية استيراد جديدة لإنشاء نسخة أخرى."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:31
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:31
 msgctxt "media management"
 msgid "Cancel remaining uploads"
 msgstr "إلغاء عمليات التحميل المتبقية"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:32
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:32
 msgctxt "media management"
 msgid "Cancelled"
 msgstr "تم إلغاؤه"
@@ -12468,32 +12520,32 @@ msgctxt "media management"
 msgid "Choose folder"
 msgstr "اختر مجلدًا"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:46
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:46
 msgctxt "media management"
 msgid "Choose one file at a time for this upload. No files were uploaded."
 msgstr "يرجى اختيار ملف واحد في كل مرة لإجراء عملية التحميل هذه. لم يتم تحميل أي ملفات."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:16
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:16
 msgctxt "media management"
 msgid "Collection ready"
 msgstr "جاهز للتسليم"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:17
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:17
 msgctxt "media management"
 msgid "Could not create or connect this collection. Retry to continue."
 msgstr "تعذر إنشاء هذه المجموعة أو الاتصال بها. حاول مرة أخرى للمتابعة."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:4
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:4
 msgctxt "media management"
 msgid "Could not open the import session. Please try selecting the folder again."
 msgstr "تعذر فتح جلسة الاستيراد. يرجى محاولة تحديد المجلد مرة أخرى."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:14
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:14
 msgctxt "media management"
 msgid "Could not read this file or folder"
 msgstr "تعذر قراءة هذا الملف أو المجلد"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:6
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:6
 msgctxt "media management"
 msgid "Could not verify this file. Retry to check it again."
 msgstr "تعذر التحقق من هذا الملف. يرجى إعادة المحاولة للتحقق منه مرة أخرى."
@@ -12503,7 +12555,7 @@ msgctxt "media management"
 msgid "Drop files here or choose files."
 msgstr "اسقط الملفات هنا أو اختر الملفات."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:27
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:27
 msgctxt "media management"
 msgid "Drop files inside the text where you want to insert them."
 msgstr "اسحب الملفات إلى داخل النص في المكان الذي تريد إدراجها فيه."
@@ -12523,12 +12575,12 @@ msgctxt "media management"
 msgid "Files and folders"
 msgstr "الملفات والمجلدات"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:47
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:47
 msgctxt "media management"
 msgid "Folders cannot be uploaded. Select the files inside the folder instead."
 msgstr "لا يمكن تحميل المجلدات. يرجى اختيار الملفات الموجودة داخل المجلد بدلاً من ذلك."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:13
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:13
 msgctxt "media management"
 msgid "Housekeeping file or folder"
 msgstr "ملف أو مجلد خاص بالشؤون الإدارية"
@@ -12538,7 +12590,7 @@ msgctxt "media management"
 msgid "Import as nested collections"
 msgstr "الاستيراد كمجموعات متداخلة"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:20
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:20
 msgctxt "media management"
 msgid "Import finished. Saved files and collections have been kept."
 msgstr "اكتمل الاستيراد. تم الاحتفاظ بالملفات والمجموعات التي تم حفظها."
@@ -12548,42 +12600,42 @@ msgctxt "media management"
 msgid "Import folders"
 msgstr "استيراد المجلدات"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:38
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:38
 msgctxt "media management"
 msgid "Processing…"
 msgstr "جاري المعالجة…"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:8
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:8
 msgctxt "media management"
 msgid "Reading folders… You can cancel before anything is uploaded."
 msgstr "قراءة المجلدات… يمكنك إلغاء العملية قبل أن يتم تحميل أي شيء."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:54
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:54
 msgctxt "media management"
 msgid "Ready to upload. Choose Upload file to save your selected file."
 msgstr "جاهز للتحميل. اختر «تحميل الملف» لحفظ الملف الذي اخترته."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:43
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:43
 msgctxt "media management"
 msgid "Refresh media list"
 msgstr "تحديث قائمة الوسائط"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:33
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:33
 msgctxt "media management"
 msgid "Remaining uploads were cancelled. Files already saved have been kept."
 msgstr "تم إلغاء عمليات التحميل المتبقية. أما الملفات التي تم حفظها بالفعل فقد تم الاحتفاظ بها."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:63
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:63
 msgctxt "media management"
 msgid "Replace file"
 msgstr "استبدال الملف"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:58
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:58
 msgctxt "media management"
 msgid "Replace media file"
 msgstr "استبدال ملف الوسائط"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:59
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:59
 msgctxt "media management"
 msgid "Replace the current file with this upload? The resource and its existing text remain unless you choose to update them below."
 msgstr "هل تريد استبدال الملف الحالي بهذا الملف الذي تم تحميله؟ سيبقى المورد والنص الموجود فيه كما هما ما لم تختر تحديثهما أدناه."
@@ -12598,12 +12650,12 @@ msgctxt "media management"
 msgid "Resume previous import?"
 msgstr "هل تريد استئناف عملية الاستيراد السابقة؟"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:42
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:42
 msgctxt "media management"
 msgid "Retry failed files"
 msgstr "إعادة محاولة الملفات التي فشلت في التحميل"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:19
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:19
 msgctxt "media management"
 msgid "Retry failed imports"
 msgstr "إعادة محاولة عمليات الاستيراد التي فشلت"
@@ -12613,37 +12665,37 @@ msgctxt "media management"
 msgid "Review the files before uploading. Unreadable, unsupported and housekeeping files are skipped."
 msgstr "يرجى مراجعة الملفات قبل تحميلها. يتم تخطي الملفات غير القابلة للقراءة، والملفات غير المدعومة، والملفات الإدارية."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:28
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:28
 msgctxt "media management"
 msgid "Save this page before dropping media into the editor."
 msgstr "احفظ هذه الصفحة قبل سحب الملفات الوسائطية وإفلاتها في المحرر."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:39
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:39
 msgctxt "media management"
 msgid "Saved"
 msgstr "تم الحفظ"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:18
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:18
 msgctxt "media management"
 msgid "Saved in Media, but could not add to the collection. Retry to connect it."
 msgstr "تم حفظه في «الوسائط»، لكن لم يتمكن من إضافته إلى المجموعة. حاول إعادة الاتصال به."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:41
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:41
 msgctxt "media management"
 msgid "Saved in Media, but could not attach. Use Add media item to connect it."
 msgstr "تم حفظه في «الوسائط»، لكن لم يتمكن من إرفاقه. استخدم خيار «إضافة عنصر وسائط» لربطه."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:24
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:24
 msgctxt "media management"
 msgid "Saved in Media, but the insertion position is no longer available. Use Insert media to add it."
 msgstr "تم حفظه في «الوسائط»، لكن موضع الإدراج لم يعد متاحًا. استخدم «إدراج وسائط» لإضافته."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:15
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:15
 msgctxt "media management"
 msgid "Skipped"
 msgstr "تم تخطيها"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:51
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:51
 msgctxt "media management"
 msgid "Some files could not be processed. See the error messages."
 msgstr "تعذر معالجة بعض الملفات. يرجى الاطلاع على رسائل الخطأ."
@@ -12658,22 +12710,22 @@ msgctxt "media management"
 msgid "The previous import finished. Resuming will check the files and restore any missing connections."
 msgstr "انتهى عملية الاستيراد السابقة. سيؤدي استئناف العملية إلى فحص الملفات واستعادة أي اتصالات مفقودة."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:5
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:5
 msgctxt "media management"
 msgid "This file differs from the previous import. Start a new import to save the changed file."
 msgstr "يختلف هذا الملف عن عملية الاستيراد السابقة. ابدأ عملية استيراد جديدة لحفظ الملف الذي تم تعديله."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:35
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:35
 msgctxt "media management"
 msgid "This file exceeds the maximum upload size for your account. Choose a smaller file."
 msgstr "يتجاوز حجم هذا الملف الحد الأقصى المسموح به للتحميل لحسابك. يرجى اختيار ملف أصغر حجمًا."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:36
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:36
 msgctxt "media management"
 msgid "This file type or size is not allowed for your account."
 msgstr "هذا النوع من الملفات أو هذا الحجم غير مسموح به لحسابك."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:10
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:10
 msgctxt "media management"
 msgid "This folder import is too large. Choose fewer than 10,000 entries at a time."
 msgstr "حجم المجلد المراد استيراده كبير جدًّا. يرجى اختيار أقل من 10,000 إدخال في المرة الواحدة."
@@ -12683,7 +12735,7 @@ msgctxt "media management"
 msgid "To include empty folders, drag the folder here. The folder picker only includes folders containing files."
 msgstr "لإضافة مجلدات فارغة، اسحب المجلد إلى هنا. لا يشمل أداة اختيار المجلدات سوى المجلدات التي تحتوي على ملفات."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:12
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:12
 msgctxt "media management"
 msgid "Two dropped entries have the same relative path. Import them separately."
 msgstr "هناك إدخالان تم حذفهما لهما نفس المسار النسبي. قم باستيرادهما بشكل منفصل."
@@ -12693,42 +12745,42 @@ msgctxt "media management"
 msgid "Upload"
 msgstr "رفع"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:26
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:26
 msgctxt "media management"
 msgid "Upload complete. Media has been inserted into your text. Save the page to keep your changes."
 msgstr "اكتمل التحميل. تم إدراج الوسائط في النص. احفظ الصفحة للاحتفاظ بالتعديلات التي أجريتها."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:52
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:52
 msgctxt "media management"
 msgid "Upload complete. Your files have been saved."
 msgstr "اكتمل التحميل. تم حفظ ملفاتك."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:40
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:40
 msgctxt "media management"
 msgid "Upload failed"
 msgstr "فشل التحميل"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:50
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:50
 msgctxt "media management"
 msgid "Upload failed. Please try again."
 msgstr "فشل التحميل. يرجى المحاولة مرة أخرى."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:44
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:44
 msgctxt "media management"
 msgid "Uploading"
 msgstr "التحميل"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:53
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:53
 msgctxt "media management"
 msgid "Uploading and processing your files… Please keep this page open."
 msgstr "تحميل ملفاتك ومعالجتها… يرجى إبقاء هذه الصفحة مفتوحة."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:25
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:25
 msgctxt "media management"
 msgid "Uploading media to insert into your text… You can continue editing."
 msgstr "تحميل ملفات الوسائط لإدراجها في النص… يمكنك متابعة التحرير."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:37
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:37
 msgctxt "media management"
 msgid "Waiting"
 msgstr "انتظار"
@@ -12738,42 +12790,42 @@ msgctxt "media management"
 msgid "You can find and edit your uploads in Media."
 msgstr "يمكنك العثور على الملفات التي قمت بتحميلها وتحريرها في قسم «الوسائط»."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:29
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:29
 msgctxt "media management"
 msgid "bytes"
 msgstr "بايت"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:21
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:21
 msgctxt "media management"
 msgid "{done} of {total} import entries completed"
 msgstr "{done} تم استكمال إدخالات الاستيراد الخاصة بـ {total}"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:49
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:49
 msgctxt "media management"
 msgid "{filename} has a file type that is not supported here. Choose a different file."
 msgstr "نوع الملف {filename} غير مدعوم هنا. يرجى اختيار ملف آخر."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:7
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:7
 msgctxt "media management"
 msgid "{filename} is empty and will be skipped."
 msgstr "{filename} إنه فارغ وسيتم تخطيه."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:48
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:48
 msgctxt "media management"
 msgid "{filename} is empty. Choose a file with content. Folders cannot be uploaded."
 msgstr "الملف {filename} فارغ. اختر ملفًا يحتوي على محتوى. لا يمكن تحميل المجلدات."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:34
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:34
 msgctxt "media management"
 msgid "{filename} is too large. The maximum file size is {size}."
 msgstr "{filename} حجمه كبير جدًّا. الحد الأقصى لحجم الملف هو {size}."
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:9
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:9
 msgctxt "media management"
 msgid "{files} files in {folders} folders · {size} · {skipped} skipped"
 msgstr "{files} تم تخطي الملفات الموجودة في المجلدات التالية: {folders} · {size} · {skipped}"
 
-#: zotonic_mod_fileuploader/priv/templates/_html_body_admin.tpl:45
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:45
 msgctxt "media management"
 msgid "{saved} of {total} files saved."
 msgstr "تم حفظ {saved} من أصل {total} ملفات."
@@ -17230,13 +17282,17 @@ msgstr "إعادة بناء جدول البحث ذو الأوجه."
 msgid "Search facets"
 msgstr "جوانب البحث"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:152
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:166
 msgid "Add Plausible tracking script"
 msgstr "إضافة نص التتبع البرمجي لـ Plausible"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:69
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:83
 msgid "Add a noindex, nofollow element to all pages."
 msgstr "أضف عنصر noindex ، nofollow إلى جميع الصفحات."
+
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:21
+msgid "Add nofollow to new external links by default"
+msgstr ""
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:72
 msgid "Add your custom JSON-LD for structured metadata. This replaces the matching parts of the automatically generated JSON-LD."
@@ -17246,7 +17302,7 @@ msgstr "أضف JSON-LD المخصص للبيانات الوصفية المنظم
 msgid "All pages of this category"
 msgstr "كل صفحات هذه الفئة"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:101
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:115
 msgid "Allowing this is a security risk."
 msgstr "إن السماح بهذا يشكل خطراً أمنياً."
 
@@ -17258,16 +17314,16 @@ msgstr "اطلب من Google استبعاد جميع الصفحات \"{cat}\""
 msgid "Ask Google to not index this page"
 msgstr "اطلب من Google عدم فهرسة هذه الصفحة"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:137
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
 msgid "Bing Webmaster"
 msgstr "Bing Webmaster"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:134
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:135
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:148
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:149
 msgid "Bing Webmaster validation id"
 msgstr "معرف التحقق من Bing Webmaster"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:123
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:137
 msgid "Copy the value of the content attribute in the meta tag provided by Google."
 msgstr "انسخ قيمة السمة content في وسم meta الذي توفّره Google."
 
@@ -17280,45 +17336,49 @@ msgstr "JSON-LD مخصص"
 msgid "Customize page slug"
 msgstr "تخصيص slug الصفحة"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:31
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:45
 msgid "Description to include on every page"
 msgstr "وصف لتضمينه في كل صفحة"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:47
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:61
 msgid "Do not show site search action"
 msgstr "لا تظهر إجراء البحث في الموقع"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:122
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:137
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:169
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
+msgid "Editors with permission to approve URLs can override this default. Other editors’ new URLs always receive nofollow. Existing links are not automatically approved."
+msgstr ""
+
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:183
 msgid "Enter here the verification code for"
 msgstr "أدخل هنا رمز التحقق الخاص بـ"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:66
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:80
 msgid "Exclude this site from search engines"
 msgstr "استبعاد هذا الموقع من محركات البحث"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:100
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:114
 msgid "For some GTM options (like custom templates) to work, Google allows code to be added to your website.<br>Anyone with access to the Google Tag Manager settings can run arbitrary code on your website.<br>To make this possible we have to lower the overall security of your website."
 msgstr "لتعمل بعض خيارات GTM (مثل القوالب المخصصة)، تسمح Google بإضافة شيفرة إلى موقعك.<br>يمكن لأي شخص لديه حق الوصول إلى إعدادات Google Tag Manager تشغيل أي شيفرة على موقعك.<br>ولإتاحة ذلك، علينا خفض مستوى الأمان العام لموقعك."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:17
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:31
 msgid "General SEO Optimization"
 msgstr "تحسين SEO العام"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:80
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:81
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:94
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:95
 msgid "Google Analytics tracking id"
 msgstr "معرف تتبع Google Analytics"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:119
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:120
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:122
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:133
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:134
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
 msgid "Google Search Console"
 msgstr "Google Search Console"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:89
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:90
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:103
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:104
 msgid "Google Tag Manager id"
 msgstr "معرف Google Tag Manager"
 
@@ -17326,29 +17386,33 @@ msgstr "معرف Google Tag Manager"
 msgid "Here you find settings to optimize the indexing of your site by search engines."
 msgstr "تجد هنا إعدادات لتحسين فهرسة موقعك بواسطة محركات البحث."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:104
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:118
 msgid "I accept the security risk of adding custom code in Google Tag Manager"
 msgstr "أقبل المخاطر الأمنية المترتبة على إضافة كود مخصص في \"إدارة علامات Google\""
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:155
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:169
 msgid "If you check this then the default tracking script for Plausible will be added, using the domain <tt>{domain}</tt>."
 msgstr "إذا قمت بتحديد هذا، فسيتم إضافة البرنامج النصي للتتبع الافتراضي لـ Plausible، باستخدام المجال <tt>{domain}</tt>."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:50
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:64
 msgid "If your site does not have a search page, check this box to prevent displaying a search box on Google et al."
 msgstr "إذا لم يكن موقعك يحتوي على صفحة بحث، فحدد هذا المربع لمنع عرض مربع بحث على Google وآخرين."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:37
 msgid "Keywords to include on every page. Separate keywords with a \",\""
 msgstr "كلمات مفتاحية لتضمينها في كل صفحة. افصل الكلمات بفاصلة \",\""
+
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:16
+msgid "Links in rich text"
+msgstr ""
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "More information [Google]"
 msgstr "مزيد من المعلومات [Google]"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:124
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:139
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:171
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:138
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:153
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:185
 msgid "Multiple codes can be added at once, separated by commas."
 msgstr "يمكن إضافة رموز متعددة في وقت واحد، مفصولة بفواصل."
 
@@ -17384,7 +17448,7 @@ msgstr "محتوى SEO"
 msgid "SEO indexing of this page is disabled because it is in the “{cat}” category."
 msgstr "تم تعطيل فهرسة SEO لهذه الصفحة لأنها في فئة \"{cat}\"."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:180
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:194
 msgid "Save SEO settings"
 msgstr "احفظ إعدادات تحسين محركات البحث"
 
@@ -17397,16 +17461,16 @@ msgstr "تحسين محركات البحث"
 msgid "Show current JSON-LD (updates after save)"
 msgstr "إظهار JSON-LD الحالي (التحديثات بعد الحفظ)"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:36
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:37
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:50
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:51
 msgid "Site search"
 msgstr "بحث الموقع"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:59
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:73
 msgid "The site configuration file allows this site to be indexed by search engines."
 msgstr "يتيح ملف تكوين الموقع إمكانية فهرسة هذا الموقع بواسطة محركات البحث."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:57
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:71
 msgid "The site configuration file excludes this site from search engines."
 msgstr "يستثني ملف تكوين الموقع هذا الموقع من محركات البحث."
 
@@ -17414,33 +17478,33 @@ msgstr "يستثني ملف تكوين الموقع هذا الموقع من م�
 msgid "This page is not publicly viewable. JSON-LD is only generated if the page is visible for anonymous visitors."
 msgstr "هذه الصفحة غير متاحة للعرض العام. يتم إنشاء JSON-LD فقط إذا كانت الصفحة مرئية للزوار المجهولين."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:39
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:53
 msgid "Url for the search action on the site. Defaults to:"
 msgstr "عنوان URL لإجراء البحث على الموقع. الإعدادات الافتراضية إلى:"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:84
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:98
 msgid "Where can I find my tracking script?"
 msgstr "أين يمكنني العثور على نص التتبع الخاص بي؟"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:169
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:183
 msgid "Yandex Webmaster"
 msgstr "Yandex Webmaster"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:166
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:167
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:180
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:181
 msgid "Yandex Webmaster validation id"
 msgstr "معرف التحقق من Yandex Webmaster"
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:83
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:97
 msgid "You can find this ID in the tracking script. Its format is <strong>{format}</strong>."
 msgstr "يمكنك العثور على معرّف (ID) هذا في برنامج التتبع النصي. وتنسيقه هو <strong>{format}</strong>."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:92
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:106
 msgid "You can find this ID on your <a href='{url}' rel='noopener noreferrer' target='_blank'>Google Tag Manager account page</a>. Its format is <strong>{format}</strong>."
 msgstr "يمكنك العثور على معرّف (ID) هذا في <a href='{url}' rel='noopener noreferrer' target='_blank'>صفحة حسابك على «Google Tag Manager</a>». وتنسيقه هو <strong>{format}</strong>."
 
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:138
-#: zotonic_mod_seo/priv/templates/admin_seo.tpl:170
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:152
+#: zotonic_mod_seo/priv/templates/admin_seo.tpl:184
 msgid "You find this id in the content attribute of the meta tag, it has the format"
 msgstr "تجد هذا المعرّف في السمة content لوسم meta، ويكون بالتنسيق"
 
