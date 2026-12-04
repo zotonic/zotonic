@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 14:52\n"
+"PO-Revision-Date: 2026-12-04 15:46\n"
 "Last-Translator: \n"
 "Language-Team: Swedish\n"
 "MIME-Version: 1.0\n"
@@ -5001,7 +5001,7 @@ msgstr "Lägg till nyckel"
 
 #: zotonic_mod_admin_config/priv/templates/_admin_config_privacy_panel.tpl:10
 msgid "Adds noreferrer to external links in rich text. When disabled, the browser follows the page’s referrer policy. Opener protection remains enabled."
-msgstr "Lägger till attributet ”noreferrer” till externa länkar i rik text. När funktionen är inaktiverad följer webbläsaren sidans referrerpolicy. Skyddet mot att länkar öppnas förblir aktiverat."
+msgstr "Lägger till attributet ”noreferrer” till externa länkar i formaterad text. När funktionen är inaktiverad följer webbläsaren sidans referrerpolicy. Skyddet av ursprungssidan mot åtkomst från den öppnade sidan förblir aktiverat."
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:16
 msgid "All email is sent to"
@@ -9394,7 +9394,7 @@ msgstr "Mapp"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:7
 msgid "Follow allowed"
-msgstr "Följa tillåtet"
+msgstr "Tillåtet att följa länken"
 
 #: zotonic_mod_base/priv/templates/error.tpl:79
 msgid "Function/ template"
@@ -17257,7 +17257,7 @@ msgstr "Visa inte webbplatssökningsåtgärd"
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
 msgid "Editors with permission to approve URLs can override this default. Other editors’ new URLs always receive nofollow. Existing links are not automatically approved."
-msgstr "Redaktörer som har behörighet att godkänna webbadresser kan ändra detta standardinställning. Nya webbadresser som läggs till av andra redaktörer får alltid attributet ”nofollow”. Befintliga länkar godkänns inte automatiskt."
+msgstr "Redaktörer som har behörighet att godkänna webbadresser kan ändra denna standardinställning. Nya webbadresser som läggs till av andra redaktörer får alltid attributet ”nofollow”. Befintliga länkar godkänns inte automatiskt."
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
