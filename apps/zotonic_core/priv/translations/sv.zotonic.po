@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 13:21\n"
+"PO-Revision-Date: 2026-12-04 14:52\n"
 "Last-Translator: \n"
 "Language-Team: Swedish\n"
 "MIME-Version: 1.0\n"
@@ -8976,7 +8976,7 @@ msgstr "För att återställa en raderad sida krävs behörighet att skapa sidor
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:18
 msgid "Recovering a deleted page requires permission to create pages in the selected category."
-msgstr ""
+msgstr "För att återställa en raderad sida krävs behörighet att skapa sidor i den valda kategorin."
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:38
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:41
@@ -9058,7 +9058,7 @@ msgstr "Välj den säkerhetskopieringsfil du vill ladda upp. Filen måste vara e
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
 msgid "Select valid replacements for the missing references before restoring this page."
-msgstr ""
+msgstr "Välj giltiga ersättningar för de saknade referenserna innan du återställer den här sidan."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:8
 msgid "Show import/export panel on the edit pages in the admin."
@@ -9141,7 +9141,7 @@ msgstr "Krypteringskonfigurationen är inställd på:"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:29
 msgid "The original category no longer exists. Confirm the suggested replacement or select another one."
-msgstr ""
+msgstr "Den ursprungliga kategorin finns inte längre. Bekräfta den föreslagna ersättningen eller välj en annan."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
 msgid "The original category or content group no longer exists. Confirm the suggested replacement or select another one."
@@ -9252,7 +9252,7 @@ msgstr "En latens på mindre än 50 millisekunder är mycket bra, mer än 250 mi
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:4
 msgid "Allow search engines to follow this URL"
-msgstr ""
+msgstr "Tillåt sökmotorer att följa den här webbadressen"
 
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:263
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:8
@@ -9261,7 +9261,7 @@ msgstr "Anonym"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:5
 msgid "Applies to every occurrence of this URL on this page."
-msgstr ""
+msgstr "Gäller varje förekomst av denna URL på denna sida."
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:114
 #: zotonic_mod_l10n/src/support/l10n_date.erl:42
@@ -9394,7 +9394,7 @@ msgstr "Mapp"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:7
 msgid "Follow allowed"
-msgstr ""
+msgstr "Följa tillåtet"
 
 #: zotonic_mod_base/priv/templates/error.tpl:79
 msgid "Function/ template"
@@ -9432,7 +9432,7 @@ msgstr "Test av inbäddade SVG-diagram"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:9
 msgid "Internal or non-web link"
-msgstr ""
+msgstr "Intern länk eller länk som inte är till en webbsida"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:193
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:210
@@ -9486,7 +9486,7 @@ msgstr "Linjediagram"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:6
 msgid "Link status:"
-msgstr ""
+msgstr "Länkstatus:"
 
 #: zotonic_mod_base/priv/templates/error.403.tpl:30
 msgid "Login"
@@ -9544,7 +9544,7 @@ msgstr "Inga mätningar ännu"
 
 #: zotonic_mod_base/priv/templates/_editor_link_policy_config.tpl:8
 msgid "Nofollow"
-msgstr ""
+msgstr "Nofollow"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:81
 msgid "North"
@@ -17203,7 +17203,7 @@ msgstr "Lägg till ett noindex och nofollow element på alla sidor."
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:21
 msgid "Add nofollow to new external links by default"
-msgstr ""
+msgstr "Lägg till ”nofollow” på nya externa länkar som standard"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:72
 msgid "Add your custom JSON-LD for structured metadata. This replaces the matching parts of the automatically generated JSON-LD."
@@ -17257,7 +17257,7 @@ msgstr "Visa inte webbplatssökningsåtgärd"
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:23
 msgid "Editors with permission to approve URLs can override this default. Other editors’ new URLs always receive nofollow. Existing links are not automatically approved."
-msgstr ""
+msgstr "Redaktörer som har behörighet att godkänna webbadresser kan ändra detta standardinställning. Nya webbadresser som läggs till av andra redaktörer får alltid attributet ”nofollow”. Befintliga länkar godkänns inte automatiskt."
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:136
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:151
@@ -17315,7 +17315,7 @@ msgstr "Nyckelord att inkludera på varje sida. Separera sökord med \",\""
 
 #: zotonic_mod_seo/priv/templates/admin_seo.tpl:16
 msgid "Links in rich text"
-msgstr ""
+msgstr "Länkar i rik text"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "More information [Google]"
