@@ -1,0 +1,9 @@
+{application, zotonic_mod_media_text, [
+    {description, "Extract document text for resource search indexing."},
+    {vsn, {file, "../../VERSION"}},
+    {registered, []},
+    {applications, [kernel, stdlib, zotonic_core]},
+    {env, []},
+    {modules, []},
+    {licenses, ["Apache-2.0"]}
+]}.

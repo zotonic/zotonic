@@ -83,8 +83,39 @@ static int check_policy(bool hardened)
     return errors;
 }
 
+static int check_socketpair_policy(bool allow_pair)
+{
+    pid_t pid = fork();
+    if (pid < 0) fail("socketpair test fork");
+    if (pid == 0) {
+        int pair[2];
+        int errors = 0;
+        install_seccomp_denylist(allow_pair);
+        int rc = socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, pair);
+        if (allow_pair) {
+            if (rc != 0) fail("private Unix socketpair");
+            char byte = 0;
+            if (write(pair[0], "x", 1) != 1 || read(pair[1], &byte, 1) != 1 || byte != 'x') {
+                _exit(1);
+            }
+            close(pair[0]);
+            close(pair[1]);
+        } else {
+            errors += expect_errno("Unix socketpair", rc, EPERM);
+        }
+        errors += expect_errno("Internet socketpair", socketpair(AF_INET, SOCK_STREAM, 0, pair), EPERM);
+        errors += expect_errno("Unix socket", socket(AF_UNIX, SOCK_STREAM, 0), EPERM);
+        errors += expect_errno("Internet socket", socket(AF_INET, SOCK_STREAM, 0), EPERM);
+        _exit(errors ? 1 : 0);
+    }
+    int status;
+    if (waitpid(pid, &status, 0) != pid) fail("socketpair test wait");
+    return !WIFEXITED(status) || WEXITSTATUS(status) != 0;
+}
+
 int main(void)
 {
+    if (check_socketpair_policy(false) || check_socketpair_policy(true)) return 1;
     /* For equal-priority ERRNO actions, the newest matching filter supplies
      * the errno. First prove EUCLEAN wins over outer filters. Then a missing
      * production rule leaves EUCLEAN instead of being masked by outer EPERM
@@ -92,7 +123,7 @@ int main(void)
      * See docs.kernel.org/userspace-api/seccomp_filter.html#return-values. */
     install_baseline();
     if (check_policy(false)) return 1;
-    install_seccomp_denylist();
+    install_seccomp_denylist(false);
     if (check_policy(true)) return 1;
     puts("Sandbox seccomp attribution tests passed");
     return 0;

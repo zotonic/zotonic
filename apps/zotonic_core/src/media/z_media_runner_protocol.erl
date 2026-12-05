@@ -174,6 +174,7 @@ marker(N) ->
     iolist_to_binary(["__ZMR_FILE_", integer_to_binary(N), "__"]).
 
 -spec profile(binary()) -> atom().
+profile(<<"xberg">>) -> xberg;
 profile(<<"file">>) -> file;
 profile(<<"imagemagick">>) -> imagemagick;
 profile(<<"imagemagick_pdf">>) -> imagemagick_pdf;
@@ -184,6 +185,7 @@ profile(<<"exiftool">>) -> exiftool;
 profile(<<"exiftool_strip">>) -> exiftool_strip.
 
 %% Remote callers may request longer than a default, within the profile ceiling.
+max_timeout(xberg) -> 60000;
 max_timeout(ffmpeg) -> ?MAX_JOB_TIMEOUT;
 max_timeout(ffmpeg_preview) -> ?MAX_PREVIEW_TIMEOUT;
 max_timeout(imagemagick) -> ?MAX_IMAGE_TIMEOUT;
@@ -334,7 +336,7 @@ execute_staged(
         {ok, Stdout} ->
             true = lists:sum([output_size(Path) || Path <- Write]) =< OutputLimit,
             Output = [store_output(N, Path, Store) || {N, Path} <- Paths, lists:member(Path, Write)],
-            PortableStdout = rewrite(Stdout, [
+            PortableStdout = rewrite_stdout(ProfileName, Stdout, [
                 {unicode:characters_to_binary(Path), marker(N)}
              || {N, Path} <- Paths
             ]),
@@ -383,7 +385,7 @@ unpack(#{<<"status">> := <<"ok">>, <<"stdout">> := Stdout, <<"files">> := Files}
         Out = base64:decode(Stdout),
         true = byte_size(Out) =< min(maps:get(max_size, Defaults), maps:get(max_size, Options, maps:get(max_size, Defaults))),
         ok = z_media_runner_download:install(Files, Expected, Options, Fetch),
-        RestoredOut = rewrite(Out, [{marker(N), stdout_path(P, Options)} || {N, P} <- Bindings]),
+        RestoredOut = rewrite_stdout(Profile, Out, [{marker(N), stdout_path(P, Options)} || {N, P} <- Bindings]),
         {ok, RestoredOut}
     catch
         throw:{media_runner_download, Reason} ->
@@ -393,6 +395,10 @@ unpack(#{<<"status">> := <<"ok">>, <<"stdout">> := Stdout, <<"files">> := Files}
     end;
 unpack(_, _, _) ->
     {error, media_runner_invalid_result}.
+
+%% Document text is content, never a transport pathname to rewrite.
+rewrite_stdout(xberg, Text, _) -> Text;
+rewrite_stdout(_, Text, Bindings) -> rewrite(Text, Bindings).
 
 stdout_path(Path, #{media_runner_profile := <<"ffprobe">>}) ->
     Quoted = z_json:encode(unicode:characters_to_binary(Path)),

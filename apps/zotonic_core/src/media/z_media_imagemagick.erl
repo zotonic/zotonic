@@ -239,9 +239,13 @@ decode(Body) ->
                 _ -> []
             end,
             {ok, Info#{exiftool => tool_version(ExifTool, #{available => Available, strip_formats => Formats}),
-                ffmpeg => decode_ffmpeg(Body)}};
+                xberg => decode_xberg(Body), ffmpeg => decode_ffmpeg(Body)}};
         Error -> Error
     end.
+
+decode_xberg(#{<<"xberg">> := #{<<"available">> := true, <<"text_version">> := 1} = Info}) ->
+    tool_version(Info, #{available => true, text_version => 1});
+decode_xberg(_) -> #{available => false}.
 
 %% Missing capability data from older runners is not proof that FFmpeg is absent.
 decode_ffmpeg(#{<<"ffmpeg">> := #{<<"available">> := Available} = Info}) when is_boolean(Available) ->

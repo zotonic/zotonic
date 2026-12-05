@@ -40,7 +40,7 @@ is supported for local execution; remote processing requires the site context.
 ## Application profiles
 
 Supported profiles are `imagemagick`, `imagemagick_pdf`, `ffmpeg`, `ffmpeg_preview`, `ffprobe`,
-`exiftool`, `exiftool_strip` and `file`. Each supplies resource limits and access to the selected tools,
+`exiftool`, `exiftool_strip`, `xberg` and `file`. Each supplies resource limits and access to the selected tools,
 runtime libraries and application configuration/assets. The PDF profile also
 permits Ghostscript. The optional `exiftool` profile permits ExifTool and Perl
 for read-only PDF metadata extraction, with bounded output and probe limits.
@@ -79,6 +79,10 @@ milliseconds, `cpu` is CPU time in seconds, and `memory`, `file_size` and
 stderr are bounded separately. CPU/memory limits apply per process and file
 size limits per file, not to the entire job. Deployment-level resource
 controls are needed to bound aggregate consumption.
+
+The `xberg` profile retains the first 30 KiB of stdout and drains the remainder
+until command completion. Stderr remains bounded with an error on overflow;
+nonzero exits and timeouts are still errors. No OCR/model downloads are permitted.
 
 ## Configuration and failures
 
@@ -142,7 +146,7 @@ Build, deployment and integration-test details are in
 -include("../media/z_media_limits.hrl").
 -include_lib("kernel/include/logger.hrl").
 
--type profile() :: imagemagick | imagemagick_pdf | ffmpeg | ffmpeg_preview | ffprobe | exiftool | exiftool_strip | file.
+-type profile() :: imagemagick | imagemagick_pdf | ffmpeg | ffmpeg_preview | ffprobe | exiftool | exiftool_strip | xberg | file.
 
 -type os_command() :: iodata().
 -type os_command_opts() :: #{
@@ -226,7 +230,12 @@ run_local(Profile, Command, Options) ->
         Defaults ->
             case sandbox_mode() of
                 disabled ->
-                    run_exec(unicode:characters_to_binary(Command), maps:merge(Defaults, Options), []);
+                    case maps:get(truncate_stdout, Defaults, false) of
+                        true -> run_exec(unicode:characters_to_binary(Command),
+                            (maps:merge(Defaults, Options))#{sandbox => true},
+                            [{group, 0}, kill_group, stderr]);
+                        false -> run_exec(unicode:characters_to_binary(Command), maps:merge(Defaults, Options), [])
+                    end;
                 required ->
                     sandbox_run(Profile, Command, maps:merge(Defaults, Options));
                 _ ->
@@ -297,6 +306,9 @@ profile(exiftool_strip) ->
     (profile(imagemagick))#{timeout => ?PROBE_TIMEOUT};
 profile(exiftool) ->
     (profile(ffprobe))#{max_size => 1024 * 1024};
+profile(xberg) ->
+    #{timeout => 60000, cpu => 60, memory => ?PROBE_MEMORY,
+      file_size => ?PROBE_FILE_SIZE, max_size => 30 * 1024, truncate_stdout => true};
 profile(file) ->
     #{
         timeout => ?FILE_TIMEOUT,
@@ -359,6 +371,8 @@ profile_read(ffmpeg) ->
         "/usr/share/ffmpeg",
         "/usr/local/share/ffmpeg"
     ];
+profile_read(xberg) ->
+    z_media_xberg:runtime_paths();
 profile_read(exiftool_strip) ->
     profile_read(exiftool);
 profile_read(exiftool) ->
@@ -406,6 +420,7 @@ runtime_execute(Profile) ->
         ffprobe -> ["ffprobe"];
         exiftool -> ["exiftool", "perl", "env"];
         exiftool_strip -> ["exiftool", "perl", "env"];
+        xberg -> ["xberg"];
         file -> ["file"]
     end,
     Shell = case os:type() of
@@ -546,6 +561,7 @@ sandbox_run_1(Profile, Command, Options, Helper, Scratch) ->
                         "--memory", integer_to_list(maps:get(memory, Options)),
                         "--file-size", integer_to_list(maps:get(file_size, Options))
                     ]
+                    ++ case Profile of xberg -> ["--unix-socketpair", "true"]; _ -> [] end
                     ++ path_args("--read", Read)
                     ++ path_args("--execute", Execute)
                     ++ path_args("--write", [Scratch, "/dev/null" | Outputs])
@@ -616,7 +632,7 @@ run_exec(Command, Options, ExtraOptions) ->
             Guard = guard_job(maps:get(sandbox, Options, false), Pid, OsPid),
             {ok, Timer} = timer:send_after(Timeout, {timeout, OsPid}),
             Result = case maps:get(sandbox, Options, false) of
-                true -> receive_sandbox(OsPid, MaxSize, <<>>, <<>>);
+                true -> receive_sandbox(OsPid, MaxSize, <<>>, <<>>, maps:get(truncate_stdout, Options, false));
                 false -> receive_data(OsPid, MaxSize, <<>>)
             end,
             % Cancel timeout timer and clear optional late timeout message
@@ -660,7 +676,7 @@ receive_data(OsPid, _MaxSize, Acc) ->
 
 
 %% Keep stderr separate from machine-readable stdout and bound both streams.
-receive_sandbox(OsPid, MaxSize, Out, Err) ->
+receive_sandbox(OsPid, MaxSize, Out, Err, Truncate) ->
     receive
         {'DOWN', OsPid, process, _, normal} ->
             {ok, Out};
@@ -669,9 +685,15 @@ receive_sandbox(OsPid, MaxSize, Out, Err) ->
         {timeout, OsPid} ->
             stop_sandbox(OsPid, timeout);
         {stdout, OsPid, Data} when byte_size(Out) + byte_size(Data) =< MaxSize ->
-            receive_sandbox(OsPid, MaxSize, <<Out/binary, Data/binary>>, Err);
+            receive_sandbox(OsPid, MaxSize, <<Out/binary, Data/binary>>, Err, Truncate);
+        {stdout, OsPid, Data} when Truncate ->
+            %% Retain only the prefix, but drain until exit to preserve errors.
+            %% The consumer repairs any UTF-8 codepoint split at this byte limit.
+            Left = MaxSize - byte_size(Out),
+            Prefix = binary:part(Data, 0, Left),
+            receive_sandbox(OsPid, MaxSize, <<Out/binary, Prefix/binary>>, Err, Truncate);
         {stderr, OsPid, Data} when byte_size(Err) + byte_size(Data) =< MaxSize ->
-            receive_sandbox(OsPid, MaxSize, Out, <<Err/binary, Data/binary>>);
+            receive_sandbox(OsPid, MaxSize, Out, <<Err/binary, Data/binary>>, Truncate);
         {Stream, OsPid, _} when Stream =:= stdout; Stream =:= stderr ->
             stop_sandbox(OsPid, output_limit)
     end.

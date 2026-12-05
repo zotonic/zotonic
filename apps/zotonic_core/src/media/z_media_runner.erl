@@ -125,6 +125,12 @@ compatible(Profile, Runners, Options) when Profile =:= imagemagick; Profile =:= 
             compatible_imagemagick(Selected, Info)];
         {error, _} -> []
     end;
+compatible(xberg, Runners, _) ->
+    case z_media_imagemagick:installations() of
+        {ok, Installed} -> [R || {R, {ok, #{xberg := #{available := true}}}} <- Installed,
+            lists:member(R, Runners)];
+        {error, _} -> []
+    end;
 compatible(exiftool_strip, Runners, Options) ->
     Mime = maps:get(media_runner_strip_mime, Options, undefined),
     case z_media_imagemagick:installations() of
