@@ -150,6 +150,9 @@ runcmd:
   - sudo su zotonic -l -c "mkdir -p ~/.ssh && chmod 700 ~/.ssh && ssh-keygen -q -f ~/.ssh/id_rsa -N ''"
   # Zotonic installation
   - sudo su zotonic -l -c "git clone 'https://github.com/zotonic/zotonic'"
+  # Install the checksum-pinned Xberg CLI on the service PATH before startup.
+  - |
+    sh "$(getent passwd zotonic | cut -d: -f6)/zotonic/docker/install-xberg.sh"
   - sudo su zotonic -l -c "mkdir -p .config/zotonic/config/1/config.d"
   - sudo su zotonic -l -c "cp zotonic/cloud-init/config.d/* .config/zotonic/config/1/config.d/."
   - sudo su zotonic -l -c "cd zotonic; make"

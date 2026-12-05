@@ -19,7 +19,10 @@ RUN apt-get -y install build-essential libcap2-bin libseccomp-dev libssl-dev aut
         ncurses-dev zlib1g-dev git postgresql postgresql-client curl gettext \
         inotify-tools libnotify-bin clamav clamav-daemon ghostscript file \
         imagemagick ffmpeg libimage-exiftool-perl xvfb sass less vim \
-        gosu dumb-init
+        gosu dumb-init ca-certificates
+
+COPY docker/install-xberg.sh /opt/zotonic-docker/install-xberg.sh
+RUN sh /opt/zotonic-docker/install-xberg.sh
 
 # Max inotify files setting
 RUN echo "fs.inotify.max_user_watches=10000" > /etc/sysctl.d/40-max-user-watches.conf

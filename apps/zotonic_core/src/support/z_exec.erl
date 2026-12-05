@@ -561,6 +561,7 @@ sandbox_run_1(Profile, Command, Options, Helper, Scratch) ->
                         "--memory", integer_to_list(maps:get(memory, Options)),
                         "--file-size", integer_to_list(maps:get(file_size, Options))
                     ]
+                    ++ case Profile of xberg -> ["--unix-socketpair", "true"]; _ -> [] end
                     ++ path_args("--read", Read)
                     ++ path_args("--execute", Execute)
                     ++ path_args("--write", [Scratch, "/dev/null" | Outputs])

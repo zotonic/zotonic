@@ -15,6 +15,7 @@
  *       --cpu SECONDS      RLIMIT_CPU
  *       --memory BYTES     RLIMIT_AS (Linux only; ignored on macOS)
  *       --file-size BYTES  RLIMIT_FSIZE
+ *       --unix-socketpair true|false  allow private Unix socket pairs (Linux)
  *
  * Exit codes:
  *   125  setup failed (SANDBOX_EXIT_SETUP_FAILED)
@@ -32,6 +33,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/resource.h>
+#include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -66,7 +68,7 @@ enum access_kind { ACCESS_READ, ACCESS_WRITE, ACCESS_EXECUTE };
 
 enum option_kind {
     OPT_READ, OPT_WRITE, OPT_EXECUTE,
-    OPT_CPU, OPT_MEMORY, OPT_FILE_SIZE
+    OPT_CPU, OPT_MEMORY, OPT_FILE_SIZE, OPT_UNIX_SOCKETPAIR
 };
 
 static const struct {
@@ -79,7 +81,10 @@ static const struct {
     { "--cpu",       OPT_CPU       },
     { "--memory",    OPT_MEMORY    },
     { "--file-size", OPT_FILE_SIZE },
+    { "--unix-socketpair", OPT_UNIX_SOCKETPAIR },
 };
+
+static bool allow_unix_socketpair = false;
 
 /*
  * Error handling
@@ -441,7 +446,7 @@ allow_elf_interpreter(const char *executable) {
  * exist on the build architecture are skipped. */
 static const char *const denied_syscalls[] = {
     /* Network and sockets, including io_uring as an alternate path. */
-    "socket", "socketpair", "connect", "bind", "listen", "accept", "accept4",
+    "socket", "connect", "bind", "listen", "accept", "accept4",
     "sendto", "sendmsg", "sendmmsg", "recvfrom", "recvmsg", "recvmmsg",
     "io_uring_setup", "io_uring_enter", "io_uring_register",
 
@@ -491,7 +496,7 @@ seccomp_deny(scmp_filter_ctx ctx, const char *name, uint32_t action) {
 }
 
 static void
-install_seccomp_denylist(void) {
+install_seccomp_denylist(bool unix_socketpair) {
     scmp_filter_ctx ctx = seccomp_init(SCMP_ACT_ALLOW);
 
     if (!ctx) {
@@ -500,6 +505,17 @@ install_seccomp_denylist(void) {
 
     for (size_t i = 0; i < sizeof(denied_syscalls) / sizeof(denied_syscalls[0]); i++) {
         seccomp_deny(ctx, denied_syscalls[i], SCMP_ACT_ERRNO(EPERM));
+    }
+
+    /* Tokio's signal handler needs a private anonymous pair. This cannot
+     * connect to host sockets: socket/connect/bind and descriptor passing
+     * remain denied. All other profiles retain the complete socketpair ban. */
+    if (unix_socketpair) {
+        seccomp_check(seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EPERM), SCMP_SYS(socketpair),
+                                       1, SCMP_A0(SCMP_CMP_NE, AF_UNIX)),
+                      "seccomp socketpair domain");
+    } else {
+        seccomp_deny(ctx, "socketpair", SCMP_ACT_ERRNO(EPERM));
     }
 
     /* libc uses prlimit64(0, ...) for getrlimit/setrlimit. Permit that
@@ -599,7 +615,7 @@ sb_enforce(void) {
     }
     close(ll.ruleset_fd);
     ll.ruleset_fd = -1;
-    install_seccomp_denylist();
+    install_seccomp_denylist(allow_unix_socketpair);
 }
 
 static void
@@ -767,6 +783,12 @@ apply_option(enum option_kind kind, const char *value) {
     case OPT_CPU:       set_limit_from_arg(RLIMIT_CPU, value);        break;
     case OPT_MEMORY:    sb_apply_memory_limit(value);                 break;
     case OPT_FILE_SIZE: set_limit_from_arg(RLIMIT_FSIZE, value);      break;
+    case OPT_UNIX_SOCKETPAIR:
+        if (strcmp(value, "true") && strcmp(value, "false")) {
+            usage_error("invalid unix-socketpair value");
+        }
+        allow_unix_socketpair = !strcmp(value, "true");
+        break;
     }
 }
 

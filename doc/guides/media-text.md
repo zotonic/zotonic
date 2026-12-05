@@ -110,6 +110,21 @@ this. macOS does not enforce the profile's address-space limit.
 
 ## Linux: Ubuntu and Debian
 
+The development Docker image, media runner image and cloud-init provisioning
+install Xberg automatically using `docker/install-xberg.sh`. CI uses the same
+installer and enables the PDF/Office sandbox tests. It pins version 1.5.4 and
+verifies architecture-specific SHA-256 checksums for amd64 and arm64. To install
+that same release manually from a Zotonic checkout:
+
+```sh
+sudo sh docker/install-xberg.sh
+```
+
+The optional first argument selects a different installation prefix; its `bin`
+directory must be on the service PATH. Release upgrades must update both pinned
+checksums in the installer. Media runner builds require a Zotonic revision that
+includes this script and the Xberg profile.
+
 Prefer an official standalone CLI archive; Java, LibreOffice and a Python
 virtual environment are not required for this integration. On Debian/Ubuntu:
 
@@ -148,6 +163,10 @@ a suitable HWE kernel. Debian 12's standard 6.1 kernel is too old for this
 requirement: use a suitable backports kernel or Debian 13. Kernel security
 configuration and outer container policies can still disable Landlock. Check
 actual enforcement, not just the distribution version.
+
+The Xberg profile permits private Unix socket pairs needed by its signal handler;
+network and host Unix-socket connections remain blocked. Deploy the updated native
+helper together with the Erlang profile (`make` rebuilds it).
 
 ## BSD
 
