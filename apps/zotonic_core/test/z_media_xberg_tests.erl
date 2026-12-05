@@ -1,0 +1,72 @@
+%% Copyright 2026 Marc Worrell. SPDX-License-Identifier: Apache-2.0
+-module(z_media_xberg_tests).
+-include_lib("eunit/include/eunit.hrl").
+-include_lib("zotonic_core/include/zotonic.hrl").
+
+%% Lean Linux/BSD builds omit the layout CLI option entirely, even for false.
+lean_cli_command_test() ->
+    File = "/tmp/document with spaces.pdf",
+    meck:new(z_exec, [passthrough]),
+    try
+        meck:expect(z_exec, run, fun(xberg, Command, #{read := [Input]}, _) ->
+            ?assertEqual(File, Input),
+            Cmd = iolist_to_binary(Command),
+            ?assertNotEqual(nomatch, binary:match(Cmd, <<"--no-config-discovery">>)),
+            ?assertNotEqual(nomatch, binary:match(Cmd, <<"--ocr false">>)),
+            ?assertNotEqual(nomatch, binary:match(Cmd, iolist_to_binary(z_filelib:os_filename(File)))),
+            case binary:match(Cmd, <<"--layout">>) of
+                nomatch -> {ok, <<"extracted text">>};
+                _ -> {error, {unsupported_cli_option, layout}}
+            end
+        end),
+        ?assertEqual({ok, <<"extracted text">>}, z_media_xberg:extract(File, #context{}))
+    after meck:unload(z_exec) end.
+
+profile_test() ->
+    ?assertEqual(xberg, z_media_runner_protocol:profile(<<"xberg">>)),
+    ?assertMatch(#{max_size := 30720, truncate_stdout := true}, z_exec:profile(xberg)).
+
+%% Opt in on a host permitting the native sandbox. No Xberg installation needed.
+stdout_policy_test_() ->
+    case os:getenv("ZOTONIC_SANDBOX_TESTS") of
+        "1" -> {timeout, 30, fun stdout_policy/0};
+        _ -> []
+    end.
+
+stdout_policy() ->
+    {ok, _} = application:ensure_all_started(erlexec),
+    ?assertMatch({ok, _}, z_exec:sandbox_status()),
+    ?assertEqual({ok, <<"abc">>}, z_exec:run_sandbox(xberg, "printf abcdef", #{max_size => 3})),
+    ?assertMatch({error, {sandbox_command, _, #{stdout := <<"abc">>}}},
+        z_exec:run_sandbox(xberg, "printf abcdef; exit 1", #{max_size => 3})),
+    ?assertEqual({error, output_limit}, z_exec:run_sandbox(xberg, "printf abcdef >&2", #{max_size => 3})),
+    ?assertEqual({error, timeout}, z_exec:run_sandbox(xberg,
+        "printf abcdef; while :; do :; done", #{max_size => 3, timeout => 500})),
+    ?assertEqual({error, output_limit}, z_exec:run_sandbox(file, "printf abcdef", #{max_size => 3})).
+
+remote_text_is_not_a_path_test() ->
+    Text = <<"document mentions __ZMR_FILE_1__ literally">>,
+    Result = #{<<"status">> => <<"ok">>, <<"stdout">> => base64:encode(Text), <<"files">> => []},
+    ?assertEqual({ok, Text}, z_media_runner_protocol:unpack(Result,
+        #{media_runner_profile => <<"xberg">>, read => ["/tmp/input.pdf"]})).
+
+old_runner_is_excluded_test() ->
+    Old = application:get_env(zotonic, media_runner_local_fallback),
+    Runner = #{url => <<"https://runner.example">>, token => <<"test">>},
+    meck:new(z_media_runner_pool, [passthrough]),
+    meck:new(z_media_imagemagick, [passthrough]),
+    try
+        application:set_env(zotonic, media_runner_local_fallback, false),
+        meck:expect(z_media_runner_pool, runners, fun() -> {ok, [Runner]} end),
+        meck:expect(z_media_imagemagick, installations, fun() ->
+            {ok, [{Runner, {ok, #{exiftool => #{available => true}}}}]}
+        end),
+        ?assertEqual({error, {media_runner_unavailable, no_runner}},
+            z_media_runner:run(xberg, "printf must-not-run", #{}))
+    after
+        meck:unload([z_media_runner_pool, z_media_imagemagick]),
+        case Old of
+            undefined -> application:unset_env(zotonic, media_runner_local_fallback);
+            {ok, Value} -> application:set_env(zotonic, media_runner_local_fallback, Value)
+        end
+    end.
