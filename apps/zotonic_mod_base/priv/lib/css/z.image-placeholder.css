@@ -1,0 +1,6 @@
+/* One source placeholder; individual mediaclass crops are approximated. */
+img.z-image-placeholder {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}

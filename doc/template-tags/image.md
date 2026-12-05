@@ -51,6 +51,48 @@ Even without arguments, the image is processed and scaled according to the [qual
 
 
 
+Low-quality placeholders
+------------------------
+
+Use `placeholder` to show a tiny inline background while the image loads:
+
+```django
+{% image id mediaclass="thumbnail" placeholder loading="lazy" style="border-radius: 4px;" %}
+```
+
+A single GIF, at most 8 pixels on its longest side and 8 colors, is generated
+asynchronously for each medium after upload or extracted-preview changes. It is
+stored in the medium properties. Rendering never waits for conversion or queues
+work; missing placeholders simply render as ordinary images. Transparency is
+preserved using GIF's single transparent palette entry (included in the eight-color
+limit). After resizing, alpha is thresholded at 50%; GIF cannot retain partial
+opacity. The background remains behind the loaded image, so differently cropped
+or partially transparent images can reveal it.
+
+The placeholder represents the source, with orientation corrected. Crops,
+rotations and filters in individual image tags or mediaclasses are approximated,
+not reproduced. For responsive images the same placeholder is used for all sizes.
+
+The generated background image is merged into the existing `style` attribute,
+before caller declarations so that caller styles take precedence. Existing classes
+are preserved. The standard site/admin head includes `css/z.image-placeholder.css`
+for centered, non-repeating, covering backgrounds. Sites with custom head includes
+must include this stylesheet themselves. CSP must allow inline style attributes
+and `data:` image sources. The feature needs no JavaScript and does not change
+`src`, `srcset` or native lazy loading.
+
+For existing media, administrators can queue a resumable backfill from Erlang:
+
+```erlang
+m_media_placeholder:backfill(Context).
+```
+
+This requires `use.mod_admin_config`. Rerunning the backfill also regenerates
+placeholders from older generator versions, including previously skipped
+transparent images. Replacement jobs verify the source before
+saving; medium deletion removes the stored placeholder with the medium. Generated
+preview cleanup does not remove these source placeholders.
+
 Arguments
 ---------
 

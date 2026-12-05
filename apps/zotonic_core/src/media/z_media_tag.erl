@@ -353,8 +353,27 @@ attributes1(MediaRef, Filename, Options, Context) ->
         NewUrl ->
             {NewUrl, proplists:delete(srcset, TagOpts6)}
     end,
-    {ok, {[{src,Url1}|TagOpts7], TagOpts}}.
+    {ok, {[{src,Url1}|with_placeholder(MediaRef, Filename, Options1, TagOpts7, Context)], TagOpts}}.
 
+
+%% Inline bytes must obey the same visibility boundary as serving the image.
+with_placeholder(#{<<"id">> := Id} = Medium, Filename, Options, Attrs, Context) ->
+    case z_convert:to_bool(proplists:get_value(placeholder, Options, false))
+        andalso z_acl:rsc_visible(Id, Context)
+    of
+        true ->
+            case m_media_placeholder:data_url(Medium, Filename) of
+                undefined -> Attrs;
+                Url ->
+                    Style = z_convert:to_binary(proplists:get_value(style, Attrs, <<>>)),
+                    Class = z_convert:to_binary(proplists:get_value(class, Attrs, <<>>)),
+                    [{style, z_html:escape_check(<<"background-image:url(", Url/binary, ");", Style/binary>>)},
+                     {class, <<"z-image-placeholder ", Class/binary>>}
+                     | proplists:delete(style, proplists:delete(class, Attrs))]
+            end;
+        false -> Attrs
+    end;
+with_placeholder(_, _, _, Attrs, _) -> Attrs.
 
 %% @doc If resizing from animated GIF to a GIF, then use the original
 %% file for large animated GIFs.
@@ -669,6 +688,8 @@ filter_options(Options) ->
     lists:filter(
         fun
             (is_data_url) -> false;
+            (placeholder) -> false;
+            ({placeholder, _}) -> false;
             (_) -> true
         end,
         Options).
