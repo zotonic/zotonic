@@ -187,6 +187,8 @@ render(Params, _Vars, Context) ->
         #search_result{page=Page, pages=undefined, prev=Prev, next=Next} ->
             Html = build_prevnext(Template, Page, Prev, Next, Dispatch, DispatchArgs, TemplateVars, Context),
             {ok, Html};
+        #search_result{pages=0} ->
+            {ok, <<>>};
         #search_result{page=Page, pages=Pages, is_total_estimated=IsEstimated} when Page =< Pages ->
             Html = build_html(Template, Page, Pages, IsEstimated, HideSinglePage, Dispatch, DispatchArgs, TemplateVars, Context),
             {ok, Html};
