@@ -20,6 +20,7 @@
         {% lib
             "css/zp-menuedit.css"
             "css/z.modal.css"
+            "css/z.image-placeholder.css"
             "css/z.icons.css"
             "css/z.bridge.css"
             "css/logon.css"

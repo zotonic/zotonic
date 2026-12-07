@@ -7,6 +7,7 @@
       "css/jquery.loadmask.css"
       "css/z.growl.css"
       "css/z.modal.css"
+      "css/z.image-placeholder.css"
   %}
   {% block html_head_extra %}
   {% endblock %}

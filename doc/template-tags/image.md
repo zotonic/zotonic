@@ -51,6 +51,118 @@ Even without arguments, the image is processed and scaled according to the [qual
 
 
 
+Low-quality placeholders
+------------------------
+
+Use `placeholder` to show a tiny inline background while the image loads:
+
+```django
+{% image id mediaclass="thumbnail" placeholder loading="lazy" style="border-radius: 4px;" %}
+```
+
+A single GIF, at most 8 pixels on its longest side and 8 colors, is generated
+asynchronously for each medium after upload or extracted-preview changes. It is
+stored in the medium properties. Rendering never waits for conversion or queues
+work; missing placeholders simply render as ordinary images. Transparency is
+preserved using GIF's single transparent palette entry (included in the eight-color
+limit). After resizing, alpha is thresholded at 50%; GIF cannot retain partial
+opacity. The background remains behind the loaded image, so differently cropped
+or partially transparent images can reveal it.
+
+The placeholder represents the source, with orientation corrected. Crops,
+rotations and filters in individual image tags or mediaclasses are approximated,
+not reproduced. For responsive images the same placeholder is used for all sizes.
+
+The generated background image is merged into the existing `style` attribute,
+before caller declarations so that caller styles take precedence. Existing classes
+are preserved. The feature needs no JavaScript and does not change `src`, `srcset`
+or native lazy loading. CSP must allow inline style attributes and `data:` image
+sources.
+
+### Representative color
+
+The same asynchronous job stores `placeholder_color` in the medium properties.
+It is an uppercase `#RRGGBB` string containing the arithmetic average of the
+8-pixel placeholder's visible RGB pixels after quantization. Transparent pixels
+are excluded; fully transparent placeholders have no replacement color. This is
+an approximation of the source's average color, not its dominant color, and does
+not account for individual mediaclass crops.
+
+Read the value as `m.media[id].placeholder_color` in templates or from the map
+returned by `m_media:get(Id, Context)` in Erlang. It can be absent while generation
+is pending or for older placeholders; run the backfill below to populate it.
+When using stored values, verify that `placeholder_source` still matches the
+medium's `preview_filename`, or its image `filename` when there is no preview.
+Use normal resource visibility checks and validate imported values before
+inserting them into CSS.
+
+Use the `placeholder_color` image-tag option to display a solid background:
+
+```django
+{% image id placeholder_color loading="lazy" style="border-radius: 4px;" %}
+```
+
+This prepends `background-color:#RRGGBB;` to the existing `style` attribute.
+Caller declarations come last, so an explicit `background-color` or `background`
+style takes precedence. The tag checks resource visibility, source identity and
+hex color syntax. Missing, stale or invalid colors add no style. This option
+needs no JavaScript or placeholder stylesheet; CSP must permit inline styles.
+
+`placeholder` continues to use the GIF. Both options can be combined to put the
+GIF over the solid color. A solid color remains behind the loaded image and fills
+its transparent areas, so use `placeholder_color` only when that is intended.
+Neither option changes image URLs, `srcset` or native lazy loading. Set
+`placeholder_color=false` to disable the color background.
+
+Color extraction shares the GIF conversion, storage, source checks and cache
+invalidation; it requires no additional image conversion.
+
+### Include the placeholder stylesheet
+
+The standard `base.tpl`, `base_simple.tpl` and `admin_base.tpl` already include
+`css/z.image-placeholder.css` in their CSS bundles. The `_html_head.tpl` and
+`_html_head_admin.tpl` module includes do **not** load it.
+
+If your site overrides the base template, add `css/z.image-placeholder.css` to its
+existing `{% lib %}` CSS list inside `<head>`, preferably before your site's own
+styles so they can override the defaults:
+
+```django
+{% lib
+    "css/z.image-placeholder.css"
+    "css/site.css"
+%}
+```
+
+The stylesheet gives `img.z-image-placeholder` a centered, non-repeating background
+with `background-size: cover`. The image tag adds this class and the image-specific
+inline background only when a stored placeholder is available. The stylesheet is
+required for the intended sizing and positioning; the inline data URL alone does
+not supply these defaults.
+
+When declaring the stylesheet from a shared partial, you can collect it instead:
+
+```django
+{% lib "css/z.image-placeholder.css" collect %}
+```
+
+A later ordinary CSS `{% lib %}` tag emits the collected stylesheet before its own
+files. If there is no later CSS include, place `{% lib flush="css" %}` before
+`</head>`. A JavaScript-only lib tag does not flush CSS; do not rely on the body’s
+`{% script %}` tag or the end-of-page fallback to load head styles.
+
+For existing media, administrators can queue a resumable backfill from Erlang:
+
+```erlang
+z_media_placeholder:backfill(Context).
+```
+
+This requires `use.mod_admin_config`. Rerunning the backfill also regenerates
+placeholders from older generator versions, including previously skipped
+transparent images. Replacement jobs verify the source before
+saving; medium deletion removes the stored placeholder with the medium. Generated
+preview cleanup does not remove these source placeholders.
+
 Arguments
 ---------
 
