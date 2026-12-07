@@ -88,3 +88,34 @@ old_runner_is_excluded_test() ->
             {ok, Value} -> application:set_env(zotonic, media_runner_local_fallback, Value)
         end
     end.
+
+%% Exercise erlexec argument handling, not a mock of the version command.
+local_version_probe_test_() ->
+    case os:type() of
+        {unix, _} -> {timeout, 15, fun local_version_probe/0};
+        _ -> []
+    end.
+
+local_version_probe() ->
+    {ok, _} = application:ensure_all_started(erlexec),
+    Dir = unicode:characters_to_list(z_tempfile:new()) ++ " xberg's tools",
+    File = filename:join(Dir, "xberg"),
+    OldPath = os:getenv("PATH"),
+    ok = file:make_dir(Dir),
+    try
+        ok = file:write_file(File, <<"#!/bin/sh\n"
+            "[ \"$#\" -eq 1 ] && [ \"$1\" = --version ] || exit 2\n"
+            "printf 'xberg 1.5.4\\n'\n">>),
+        ok = file:change_mode(File, 8#755),
+        true = os:putenv("PATH", Dir),
+        ?assertEqual(#{available => true, text_version => 1, version => <<"1.5.4">>},
+            z_media_xberg:local()),
+        ok = file:write_file(File, <<"#!/bin/sh\nprintf 'xberg 1.5.4\\n'\nexit 1\n">>),
+        ?assertEqual(#{available => false}, z_media_xberg:local()),
+        ok = file:delete(File),
+        ?assertEqual(#{available => false}, z_media_xberg:local())
+    after
+        case OldPath of false -> os:unsetenv("PATH"); _ -> os:putenv("PATH", OldPath) end,
+        file:delete(File),
+        file:del_dir(Dir)
+    end.

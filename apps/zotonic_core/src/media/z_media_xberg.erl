@@ -27,8 +27,8 @@ local() ->
     case os:find_executable("xberg") of
         false -> #{available => false};
         Path ->
-            case z_exec:run([z_filelib:os_filename(Path), " --version"],
-                           #{timeout => 5000, max_size => 1024}) of
+            Command = unicode:characters_to_binary([z_filelib:os_filename(Path), " --version"]),
+            case z_exec:run(Command, #{timeout => 5000, max_size => 1024}) of
                 {ok, <<"xberg ", Version/binary>>} ->
                     #{available => true, text_version => 1, version => z_string:trim(Version)};
                 _ -> #{available => false}
