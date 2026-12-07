@@ -42,7 +42,7 @@
 
         <hr>
         <h5>{_ Local tools _}</h5>
-        {% include "_admin_status_media_tools.tpl" imagemagick=media.local_imagemagick exiftool=media.local_exiftool ffmpeg=media.local_ffmpeg %}
+        {% include "_admin_status_media_tools.tpl" imagemagick=media.local_imagemagick exiftool=media.local_exiftool ffmpeg=media.local_ffmpeg xberg=media.local_xberg %}
 
         {% if media.runners %}
             <hr>
@@ -57,7 +57,7 @@
                     </div>
                     {% if runner.reachable %}
                         <div class="panel-body">
-                            {% include "_admin_status_media_tools.tpl" imagemagick=runner.imagemagick exiftool=runner.exiftool ffmpeg=runner.ffmpeg %}
+                            {% include "_admin_status_media_tools.tpl" imagemagick=runner.imagemagick exiftool=runner.exiftool ffmpeg=runner.ffmpeg xberg=runner.xberg %}
                         </div>
                     {% else %}
                         <div class="panel-body text-muted">

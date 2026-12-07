@@ -90,6 +90,22 @@
                     {% endif %}
                 </td>
             </tr>
+            <tr>
+                <th scope="row">
+                    Xberg
+                    {% if xberg.version %}
+                        <div><small class="text-muted">{{ xberg.version|escape }}</small></div>
+                    {% endif %}
+                </th>
+                <td>
+                    {% if xberg.available %}
+                        <span class="label label-success">{_ Available _}</span>
+                    {% else %}
+                        <span class="label label-default">{_ Unavailable _}</span>
+                    {% endif %}
+                </td>
+                <td>{_ PDF and Office text extraction _}</td>
+            </tr>
         </tbody>
     </table>
 </div>

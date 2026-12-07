@@ -255,6 +255,16 @@ The executable must still be found on PATH. Do not grant the media archive,
 home directories or broad writable trees. Native-library read grants do not
 implicitly grant execution of other tools.
 
+## Admin availability checks
+
+The admin Status page lists Xberg availability and versions for the local host
+and each media runner. With `mod_media_text` enabled, the dashboard loads an
+asynchronous warning if local Xberg cannot start, no reachable configured runner
+advertises compatible Xberg support, or the runner configuration is invalid.
+The warning also reports available local fallback when enabled. Text and JSON
+extraction do not need Xberg. These checks probe executable versions and runner
+capabilities; they do not establish that sandboxed extraction succeeds.
+
 ## Verify and troubleshoot
 
 First run the CLI as the service user:

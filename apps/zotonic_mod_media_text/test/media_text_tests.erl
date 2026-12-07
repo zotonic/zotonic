@@ -297,3 +297,40 @@ whitespace_before_truncation_test() ->
     ?assertEqual(<<" ">>, z_media_xberg:text(Padding)),
     Joined = <<"a",16#200D/utf8,"b">>,
     ?assertEqual(Joined, z_media_xberg:text(Joined)).
+
+xberg_status_test() ->
+    Modules = [z_media_runner_pool, z_media_imagemagick, z_media_xberg, z_config],
+    [meck:new(M, [passthrough]) || M <- Modules],
+    Admin = #context{user_id = 1},
+    Status = fun() ->
+        {ok, {Value, []}} = m_media_text:m_get([<<"xberg_status">>], undefined, Admin),
+        Value
+    end,
+    Runner = #{url => <<"https://runner.example/jobs">>, token => <<"secret">>},
+    try
+        ?assertEqual({error, eacces}, m_media_text:m_get([<<"xberg_status">>], undefined, #context{})),
+        ?assertEqual(0, meck:num_calls(z_media_runner_pool, runners, [])),
+        ?assertEqual({error, unknown_path}, m_media_text:m_get([<<"unknown">>], undefined, Admin)),
+        meck:expect(z_media_runner_pool, runners, fun() -> {ok, []} end),
+        meck:expect(z_media_xberg, local, fun() -> #{available => false} end),
+        ?assertMatch(#{mode := local, available := false}, Status()),
+        meck:expect(z_media_xberg, local, fun() -> #{available => true, text_version => 1} end),
+        ?assertMatch(#{mode := local, available := true}, Status()),
+        meck:expect(z_media_runner_pool, runners, fun() -> {ok, [Runner]} end),
+        meck:expect(z_config, get, fun(media_runner_local_fallback, false) -> false end),
+        %% A local installation must not hide missing remote capability.
+        lists:foreach(fun(Reply) ->
+            meck:expect(z_media_imagemagick, installations, fun() -> {ok, [{Runner, Reply}]} end),
+            ?assertMatch(#{mode := remote, available := false, local_fallback_available := false}, Status())
+        end, [{error, timeout}, {ok, #{}}, {ok, #{xberg => #{available => false}}},
+              {ok, #{xberg => #{available => true, text_version => 2}}}]),
+        meck:expect(z_config, get, fun(media_runner_local_fallback, false) -> true end),
+        ?assertMatch(#{available := false, local_fallback_available := true}, Status()),
+        meck:expect(z_media_imagemagick, installations, fun() ->
+            {ok, [{Runner, {ok, #{xberg => #{available => true, text_version => 1}}}}]}
+        end),
+        meck:expect(z_media_xberg, local, fun() -> error(unneeded_local_probe) end),
+        ?assertMatch(#{mode := remote, available := true}, Status()),
+        meck:expect(z_media_runner_pool, runners, fun() -> {error, media_runner_configuration} end),
+        ?assertMatch(#{mode := configuration_error, available := false}, Status())
+    after meck:unload(Modules) end.

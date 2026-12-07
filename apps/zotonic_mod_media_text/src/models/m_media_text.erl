@@ -30,8 +30,14 @@ existing document, text and JSON uploads managed by `mod_media_text`.
 
 ## Calling interface
 
-This model exposes direct Erlang functions. It does not implement template model
-paths or HTTP model routes. Use a context for the target site and the requesting
+The `m.media_text.xberg_status` model path reports Xberg availability for the
+configured execution path and requires `use` permission on `mod_admin`.
+It returns `mode` (`local`, `remote` or `configuration_error`) and `available`.
+Remote mode also reports `local_fallback_available` when fallback is enabled.
+Remote capabilities use the existing bounded cache; a version probe is not a
+full sandboxed extraction check. Unknown paths return `{error, unknown_path}`.
+
+Extraction operations are direct Erlang functions, not HTTP model routes. Use a context for the target site and the requesting
 user; the public queueing functions enforce the permissions described below.
 
 ```erlang
@@ -105,8 +111,44 @@ It returns `ok` for a successful update or a stale result that was discarded,
 and `{error, Reason}` for a database failure. It also reapplies the text limit,
 so internal callers cannot bypass the stored-text bound.
 ").
+-behaviour(zotonic_model).
+-export([m_get/3]).
 -export([reindex/2, reindex_all/1, backfill/3, enqueue/3, run/4, identity/1, supported/1, store/4]).
 -include_lib("zotonic_core/include/zotonic.hrl").
+
+%% Restrict tool probes and operational status to administrators.
+-spec m_get(Path, Msg, Context) -> Result when
+    Path :: list(binary()), Msg :: zotonic_model:opt_msg(),
+    Context :: z:context(), Result :: zotonic_model:return().
+m_get([<<"xberg_status">> | Rest], _Msg, Context) ->
+    case z_acl:is_allowed(use, mod_admin, Context) of
+        true -> {ok, {xberg_status(), Rest}};
+        false -> {error, eacces}
+    end;
+m_get(_, _, _) -> {error, unknown_path}.
+
+xberg_status() ->
+    case z_media_runner_pool:runners() of
+        {ok, []} -> #{mode => local, available => local_xberg_available()};
+        {ok, Runners} ->
+            Available = case z_media_imagemagick:installations() of
+                {ok, Installed} ->
+                    lists:any(fun
+                        ({Runner, {ok, #{xberg := #{available := true, text_version := 1}}}}) ->
+                            lists:member(Runner, Runners);
+                        (_) -> false
+                    end, Installed);
+                {error, _} -> false
+            end,
+            Fallback = not Available
+                andalso z_config:get(media_runner_local_fallback, false) =:= true
+                andalso local_xberg_available(),
+            #{mode => remote, available => Available, local_fallback_available => Fallback};
+        {error, _} -> #{mode => configuration_error, available => false}
+    end.
+
+local_xberg_available() ->
+    maps:get(available, z_media_xberg:local(), false).
 
 %% Site-wide maintenance is restricted to administrators with configuration access.
 %% Capture an upper bound so ongoing uploads cannot extend this pass indefinitely.
