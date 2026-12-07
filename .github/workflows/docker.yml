@@ -31,6 +31,11 @@ jobs:
         run: |
           docker run --rm -i --network none --entrypoint /bin/bash \
             zotonic-docker-test -s < docker/test-entrypoint.sh
+      - name: Test Xberg PDF and Office extraction
+        run: |
+          docker run --rm -i --network none --entrypoint /bin/sh \
+            --mount "type=bind,source=$PWD/apps/zotonic_mod_media_text/test/data,target=/fixtures,readonly" \
+            zotonic-docker-test -s < docker/test-xberg.sh
       - name: Test Docker bind-mount ownership
         run: bash docker/test-bind-mount.sh docker
       - name: Install Podman

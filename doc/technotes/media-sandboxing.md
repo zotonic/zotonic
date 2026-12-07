@@ -3,7 +3,7 @@
 Media commands use `z_exec:run(Profile, Command, Options)`. Existing `run/1,2`
 callers keep their existing behavior; backups and other server commands are not
 assigned a media policy. Profiles are `file`, `imagemagick`, `imagemagick_pdf`,
-`ffmpeg`, `ffmpeg_preview`, `ffprobe`, `exiftool`, and `exiftool_strip`.
+`ffmpeg`, `ffmpeg_preview`, `ffprobe`, `exiftool`, `exiftool_strip`, and `xberg`.
 
 `ffmpeg_preview` marks lightweight video thumbnails and audio artwork extraction
 for the media runner's general worker pool. Full `ffmpeg` conversions use its
@@ -250,3 +250,14 @@ Run the opt-in native tests with `ZOTONIC_EXIFTOOL_TESTS=1` and ExifTool install
 `z_media_exiftool_tests` and `z_media_strip_check_tests`. The latter also exercises
 runner upload/output transport with all three image formats. These tests require
 a host that permits Zotonic's native sandbox to initialize.
+
+## Document text extraction
+
+The `xberg` profile runs the optional Xberg CLI for `mod_media_text`. It grants
+execution to Xberg and reads to adjacent native libraries, retains the first
+128 KiB of stdout (normalized and limited to 30 KiB before storage), and waits for command completion. Stderr overflow and nonzero
+exits remain errors. On Linux, only this profile permits anonymous `AF_UNIX`
+socket pairs for the CLI runtime's signal handler. Creating network sockets,
+connecting to host Unix sockets and passing descriptors remain denied.
+See [installation and behavior](../guides/media-text.md)
+for macOS, Linux, BSD, service PATH and media-runner instructions.
