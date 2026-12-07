@@ -324,6 +324,7 @@ media_processing() ->
         sandbox => Sandbox,
         sandbox_mode => SandboxMode,
         local_exiftool => z_media_exiftool:local(),
+        local_xberg => z_media_xberg:local(),
         local_ffmpeg => z_media_ffmpeg:local(),
         local_imagemagick => maps:with([available, version], z_media_imagemagick:local())
     },
@@ -337,6 +338,7 @@ media_processing() ->
 media_runner_status(#{url := Url}, {ok, Info}) ->
     #{url => Url, reachable => true,
         exiftool => maps:get(exiftool, Info, #{}),
+        xberg => maps:get(xberg, Info, #{}),
         ffmpeg => maps:get(ffmpeg, Info, #{reported => false}),
         imagemagick => maps:with([available, version, major], Info)};
 media_runner_status(#{url := Url}, {error, _}) ->

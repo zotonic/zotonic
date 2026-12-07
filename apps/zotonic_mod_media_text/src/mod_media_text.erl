@@ -56,6 +56,20 @@ Linux and BSD deployment, media runners, sandbox requirements and troubleshootin
 The module does not declare per-site configuration settings. Executable paths
 and sandbox overrides are administrator-controlled system configuration.
 
+## Admin status
+
+The admin Status page lists local and remote Xberg availability and versions.
+When this module is enabled, the dashboard checks availability asynchronously
+on page load, like the virus-scanner check. Local execution checks the local
+executable; remote execution checks for at least one reachable runner advertising
+compatible Xberg text support. A warning identifies missing remote support even
+when local fallback is enabled, and reports whether local Xberg is available as
+fallback. Invalid runner configuration also produces a warning. Text and JSON
+extraction remain independent of Xberg.
+
+This is an executable/capability check, not a document extraction or sandbox
+self-test. Consult the media processing status for sandbox availability.
+
 ## Existing documents
 
 Existing uploads are not processed automatically when the module is enabled.

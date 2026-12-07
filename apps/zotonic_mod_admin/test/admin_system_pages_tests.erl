@@ -1,6 +1,7 @@
 %% @doc Read-only rendering checks for the system administration pages.
 -module(admin_system_pages_tests).
 -include_lib("eunit/include/eunit.hrl").
+-include_lib("zotonic_core/include/zotonic.hrl").
 -export([check/1]).
 
 system_pages_test() ->
@@ -98,3 +99,39 @@ system_info_without_development_test() ->
     after
         meck:unload([m_modules, m_development])
     end.
+
+media_xberg_status_test() ->
+    Modules = [z_exec, z_media_runner_pool, z_media_imagemagick,
+        z_media_exiftool, z_media_ffmpeg, z_media_xberg],
+    [meck:new(M, [passthrough]) || M <- Modules],
+    try
+        meck:expect(z_exec, sandbox_mode, fun() -> required end),
+        meck:expect(z_exec, sandbox_status, fun() -> {ok, linux} end),
+        meck:expect(z_media_runner_pool, configured, fun() -> true end),
+        [meck:expect(M, local, fun() -> #{available => false} end)
+            || M <- [z_media_imagemagick, z_media_exiftool, z_media_ffmpeg]],
+        Xberg = #{available => true, text_version => 1, version => <<"<1.5.4>">>},
+        meck:expect(z_media_xberg, local, fun() -> Xberg end),
+        meck:expect(z_media_imagemagick, installations, fun() ->
+            {ok, [{#{url => <<"https://runner.example/jobs">>, token => <<"secret">>},
+                   {ok, #{xberg => Xberg}}}]}
+        end),
+        %% The public model guards access before probing tools.
+        ?assertEqual({error, eacces}, m_admin_status:m_get([<<"media_processing">>], undefined,
+             #context{})),
+        Admin = #context{user_id = 1},
+        {ok, {Status, []}} = m_admin_status:m_get([<<"media_processing">>], undefined, Admin),
+        ?assertEqual(Xberg, maps:get(local_xberg, Status)),
+        [Runner] = maps:get(runners, Status),
+        ?assertEqual(Xberg, maps:get(xberg, Runner)),
+        ?assertNot(maps:is_key(token, Runner)),
+        {ok, _} = application:ensure_all_started(template_compiler),
+        {ok, _} = application:ensure_all_started(zotonic_notifier),
+        {ok, Source} = file:read_file("apps/zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl"),
+        {ok, Template} = template_compiler:compile_binary(Source, <<"xberg_tools_test.tpl">>,
+            [{runtime, z_template_compiler_runtime}], Admin),
+        Html = iolist_to_binary(Template:render(#{xberg => Xberg}, #{}, Admin)),
+        ?assertNotEqual(nomatch, binary:match(Html, <<"Xberg">>)),
+        ?assertNotEqual(nomatch, binary:match(Html, <<"&lt;1.5.4&gt;">>)),
+        ?assertNotEqual(nomatch, binary:match(Html, <<"PDF and Office text extraction">>))
+    after meck:unload(Modules) end.
