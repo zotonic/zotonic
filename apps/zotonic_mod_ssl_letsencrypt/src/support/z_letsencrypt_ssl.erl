@@ -15,10 +15,16 @@
 -module(z_letsencrypt_ssl).
 -author("Guillaume Bour <guillaume@bour.cc>").
 
--export([private_key/2, cert_request/3, cert_autosigned/3, certificate/3]).
+-export([rsa_key_bits/0, private_key/2, cert_request/3, cert_autosigned/3, certificate/3]).
 
 -include_lib("public_key/include/public_key.hrl").
 -include_lib("kernel/include/logger.hrl").
+
+%% @doc Default size for new account and certificate RSA keys, following
+%% Let's Encrypt's RSA certificate recommendation of December 2026.
+-spec rsa_key_bits() -> pos_integer().
+rsa_key_bits() ->
+    3072.
 
 % create key
 -spec private_key(undefined|{new, file:filename_all()}|file:filename_all(), file:filename_all()) -> z_letsencrypt:ssl_privatekey().
@@ -27,7 +33,8 @@ private_key(undefined, CertsPath) ->
 
 private_key({new, KeyFile}, CertsPath) ->
     FileName = filename:join(CertsPath, KeyFile),
-    Cmd = "openssl genrsa -out '" ++ z_letsencrypt_utils:str(FileName) ++ "' 2048",
+    Cmd = "openssl genrsa -out '" ++ z_letsencrypt_utils:str(FileName)
+        ++ "' " ++ integer_to_list(rsa_key_bits()),
     _R = os:cmd(Cmd),
     private_key(FileName, CertsPath);
 
