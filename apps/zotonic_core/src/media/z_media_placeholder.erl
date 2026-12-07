@@ -132,8 +132,7 @@ generate(Id, Filename, Attempt, Context) ->
                 {ok, Hash} ->
                     m_cafs:with_local_file(Hash, fun(File) -> convert(File, Context) end, Context);
                 {error, enoent} ->
-                    convert_legacy(Filename, Context);
-                {error, _} = Error -> Error
+                    convert_legacy(Filename, Context)
             end,
             case Result of
                 {ok, Url} -> save(Id, Filename, Url, Context);

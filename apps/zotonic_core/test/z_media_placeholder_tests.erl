@@ -72,11 +72,13 @@ queue_test() ->
                 ?assert(is_binary(Key)), {ok, 1}
             end),
         C = #context{site = zotonic_core},
-        ok = mod_base:observe_media_update_done(#media_update_done{id = 123, action = insert}, C),
+        ok = mod_base:observe_media_update_done(#media_update_done{
+            id = 123, action = insert, pre_is_a = [], post_is_a = []}, C),
         ?assertEqual(1, meck:num_calls(z_pivot_rsc, insert_task_after_transaction, '_')),
         meck:expect(m_media, get, fun(_, _) -> medium() end),
         ok = z_media_placeholder:queue(123, C),
-        ok = mod_base:observe_media_update_done(#media_update_done{id = 123, action = delete}, C),
+        ok = mod_base:observe_media_update_done(#media_update_done{
+            id = 123, action = delete, pre_is_a = [], post_is_a = []}, C),
         ?assertEqual(1, meck:num_calls(z_pivot_rsc, insert_task_after_transaction, '_')),
         meck:expect(m_media, get, fun(_, _) -> (medium())#{<<"placeholder_version">> => 1} end),
         ok = z_media_placeholder:queue(123, C),
