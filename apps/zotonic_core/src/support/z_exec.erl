@@ -308,7 +308,7 @@ profile(exiftool) ->
     (profile(ffprobe))#{max_size => 1024 * 1024};
 profile(xberg) ->
     #{timeout => 60000, cpu => 60, memory => ?PROBE_MEMORY,
-      file_size => ?PROBE_FILE_SIZE, max_size => 30 * 1024, truncate_stdout => true};
+      file_size => ?PROBE_FILE_SIZE, max_size => 128 * 1024, truncate_stdout => true};
 profile(file) ->
     #{
         timeout => ?FILE_TIMEOUT,

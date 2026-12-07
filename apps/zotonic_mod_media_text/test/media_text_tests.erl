@@ -1,7 +1,26 @@
-%% Copyright 2026 Marc Worrell. SPDX-License-Identifier: Apache-2.0
+%% @author Marc Worrell <marc@worrell.nl>
+%% @copyright 2026 Marc Worrell
+%% @doc Tests for document text extraction, maintenance and pivot integration.
+%% @end
+
+%% Copyright 2026 Marc Worrell
+%%
+%% Licensed under the Apache License, Version 2.0 (the "License");
+%% you may not use this file except in compliance with the License.
+%% You may obtain a copy of the License at
+%%
+%%     http://www.apache.org/licenses/LICENSE-2.0
+%%
+%% Unless required by applicable law or agreed to in writing, software
+%% distributed under the License is distributed on an "AS IS" BASIS,
+%% WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%% See the License for the specific language governing permissions and
+%% limitations under the License.
+
 -module(media_text_tests).
 -include_lib("eunit/include/eunit.hrl").
 -include_lib("zotonic_core/include/zotonic.hrl").
+-include_lib("zotonic_core/include/zotonic_file.hrl").
 
 backfill_authorization_test() ->
     meck:new(z_db, [passthrough]),
@@ -22,14 +41,18 @@ backfill_authorization_test() ->
 
 backfill_batches_test() ->
     Context = #context{db = {media_text_test_pool, z_db_pgsql}},
-    Medium = #{<<"id">> => 42, <<"filename">> => <<"document.pdf">>,
-        <<"mime">> => <<"application/pdf">>},
+    Medium = #{<<"id">> => 42, <<"filename">> => <<"document.csv">>,
+        <<"mime">> => <<"text/csv">>},
     meck:new(z_db, [passthrough]),
     meck:new(z_pivot_rsc, [passthrough]),
     try
         meck:expect(z_db, qmap_props, fun(Sql, [After, 100, Mimes], [{keys, binary}], _) ->
             ?assertNotEqual(nomatch, binary:match(iolist_to_binary(Sql), <<"limit 100">>)),
             ?assert(lists:all(fun m_media_text:supported/1, Mimes)),
+            ?assert(lists:member(<<"application/json">>, Mimes)),
+            ?assert(lists:member(<<"application/x-ndjson">>, Mimes)),
+            ?assertNotEqual(nomatch, binary:match(iolist_to_binary(Sql), <<"mime like 'text/_%'">>)),
+            ?assertNotEqual(nomatch, binary:match(iolist_to_binary(Sql), <<"mime like 'application/_%+json'">>)),
             case After of 0 -> {ok, [Medium]}; 42 -> {ok, []} end
         end),
         meck:expect(z_pivot_rsc, insert_task, fun(m_media_text, run, _, [42, Identity, 0], _) ->
@@ -105,7 +128,7 @@ stale_result_test() ->
         end),
         meck:expect(z_depcache, flush, fun(_, _) -> ok end),
         meck:expect(z_pivot_rsc, insert_queue, fun(42, _) -> ok end),
-        ?assertEqual(ok, m_media_text:store(42, Original, <<"new result">>, Context)),
+        ?assertEqual(ok, m_media_text:store(42, Original, <<"new  \nresult">>, Context)),
         ?assertEqual(1, meck:num_calls(z_db, update, '_')),
         ?assertEqual(1, meck:num_calls(z_pivot_rsc, insert_queue, '_'))
     after
@@ -113,7 +136,7 @@ stale_result_test() ->
     end.
 
 queue_lifecycle_test() ->
-    Medium = #{<<"filename">> => <<"document.pdf">>, <<"mime">> => <<"application/pdf">>},
+    Medium = #{<<"filename">> => <<"document.txt">>, <<"mime">> => <<"text/plain">>},
     meck:new(z_pivot_rsc, [passthrough]),
     try
         meck:expect(z_pivot_rsc, insert_queue, fun(_, _) -> ok end),
@@ -168,3 +191,109 @@ xberg_integration() ->
             {"sample.pptx", [<<"Slide1Sentinel">>, <<"Slide2Sentinel">>]}
         ])
     after meck:unload(z_media_runner) end.
+
+text_mime_selection_test() ->
+    lists:foreach(fun(Mime) -> ?assert(m_media_text:supported(Mime)) end,
+        [<<"text/plain">>, <<"text/html">>, <<"text/xml">>, <<"text/rtf">>,
+         <<"text/markdown">>, <<"text/csv">>, <<"text/x-custom">>,
+         <<"application/json">>, <<"application/ld+json">>, <<"application/x-ndjson">>]),
+    lists:foreach(fun(Mime) -> ?assertNot(m_media_text:supported(Mime)) end,
+        [undefined, <<"text/">>, <<"application/+json">>, <<"application/json-seq">>,
+         <<"image/png">>, <<"application/octet-stream">>]).
+
+native_text_content_test() ->
+    Text = <<"café €"/utf8>>,
+    lists:foreach(fun({Bom, Encoding}) ->
+        Bytes = unicode:characters_to_binary(Text, utf8, Encoding),
+        ?assertEqual(Text, extract_text(<<Bom/binary, Bytes/binary>>, <<"text/plain">>))
+    end, [{<<>>, utf8}, {<<239,187,191>>, utf8},
+          {<<255,254>>, {utf16,little}}, {<<254,255>>, {utf16,big}},
+          {<<255,254,0,0>>, {utf32,little}}, {<<0,0,254,255>>, {utf32,big}}]),
+    ?assertEqual(<<"a b">>, extract_text(<<"a",255,"b">>, <<"text/plain">>)),
+    ?assertEqual(<<"a">>, extract_text(<<"a",226,130>>, <<"text/plain">>)),
+    ?assertEqual(<<>>, extract_text(<<>>, <<"text/plain">>)),
+    ?assertEqual(<<"a b">>, extract_text(<<"a",0,"b">>, <<"text/plain">>)),
+    ?assertEqual(<<"a">>, extract_text(<<255,254,97,0,42>>, <<"text/plain">>)),
+    ?assertEqual(<<" b">>, extract_text(<<255,254,0,220,98,0>>, <<"text/plain">>)),
+    Json = <<"{\"key\":\"<literal> & value\",\"unfinished\":" >>,
+    ?assertEqual(Json, extract_text(Json, <<"application/json">>)),
+    ?assertEqual(Json, extract_text(Json, <<"application/ld+json">>)),
+    ?assertEqual(<<"{\\rtf1 raw}">>, extract_text(<<"{\\rtf1 raw}">>, <<"text/rtf">>)).
+
+native_markup_test() ->
+    Html = <<"<P>Visible &amp; readable</P><SCRIPT>SecretScript</SCRIPT>"
+             "<style>SecretStyle</style><!-- SecretComment --><p>Second</p>">>,
+    Text = extract_text(Html, <<"text/html">>),
+    ?assertNotEqual(nomatch, binary:match(Text, <<"Visible & readable">>)),
+    ?assertNotEqual(nomatch, binary:match(Text, <<"Second">>)),
+    ?assertEqual(nomatch, binary:match(Text, <<"Secret">>)),
+    Full = extract_text(<<"<!DOCTYPE html><html><head><style>Hidden</style></head>"
+                          "<body><p>DocumentBody</p></body></html>">>, <<"text/html">>),
+    ?assertNotEqual(nomatch, binary:match(Full, <<"DocumentBody">>)),
+    ?assertEqual(nomatch, binary:match(Full, <<"Hidden">>)),
+    Xml = extract_text(<<"<root><name>A &amp; B</name><name>C</name></root>">>, <<"text/xml">>),
+    ?assertNotEqual(nomatch, binary:match(Xml, <<"A & B">>)),
+    ?assertEqual(nomatch, binary:match(Xml, <<"<name>">>)),
+    ?assert(is_binary(extract_text(<<"<p>truncated <b" >>, <<"text/html">>))).
+
+native_limits_test() ->
+    Prefix = binary:copy(<<"a">>, 30719),
+    ?assertEqual(Prefix, extract_text(<<Prefix/binary,"€tail"/utf8>>, <<"text/plain">>)),
+    Padding = binary:copy(<<" ">>, 128 * 1024),
+    %% Text beyond the input budget is never parsed, even if output is empty.
+    ?assertEqual(nomatch, binary:match(
+        extract_text(<<"<!--",Padding/binary,"--><p>OutsideBudget</p>">>, <<"text/html">>),
+        <<"OutsideBudget">>)),
+    ?assertEqual(30720, byte_size(extract_text(binary:copy(<<"é"/utf8>>, 100000), <<"text/plain">>))).
+
+extract_text(Bytes, Mime) ->
+    File = filename:join(z_tempfile:temppath(),
+        "media-text-" ++ integer_to_list(erlang:unique_integer([positive, monotonic]))),
+    ok = file:write_file(File, Bytes),
+    try
+        {ok, Text} = media_text_extract:extract(File, Mime),
+        Text
+    after file:delete(File) end.
+
+native_job_without_xberg_test() ->
+    File = z_tempfile:new(),
+    ok = file:write_file(File, <<"{\"title\":\"Native text\"}">>),
+    Medium = #{<<"filename">> => <<"data.json">>, <<"mime">> => <<"application/json">>},
+    Modules = [m_media, z_file_request, z_media_xberg, z_db, z_depcache, z_pivot_rsc],
+    lists:foreach(fun(M) -> meck:new(M, [passthrough]) end, Modules),
+    try
+        meck:expect(m_media, get, fun(42, _) -> Medium end),
+        meck:expect(z_file_request, lookup_file, fun(_, _) -> {ok, #z_file_info{modifiedUTC = {{2026, 1, 1}, {0, 0, 0}},
+            mime = <<"application/json">>, size = 23, acls = [], encodings = []}} end),
+        meck:expect(z_file_request, content_file, fun(_, _) -> {ok, File} end),
+        meck:expect(z_media_xberg, extract, fun(_, _) -> error(xberg_must_not_run) end),
+        meck:expect(z_db, transaction, fun(F, C) -> F(C) end),
+        meck:expect(z_db, qmap_props_row, fun(_, [42], _, _) -> {ok, Medium} end),
+        meck:expect(z_db, update, fun(medium, 42, Props, _) ->
+            ?assertEqual(<<"{\"title\":\"Native text\"}">>, maps:get(<<"media_text">>, Props)),
+            {ok, 1}
+        end),
+        meck:expect(z_depcache, flush, fun(_, _) -> ok end),
+        meck:expect(z_pivot_rsc, insert_queue, fun(42, _) -> ok end),
+        ?assertEqual(ok, m_media_text:run(42, Medium, 0, #context{})),
+        ?assertEqual(0, meck:num_calls(z_media_xberg, extract, '_')),
+        ?assertEqual(1, meck:num_calls(z_db, update, '_')),
+        ok = file:delete(File),
+        ?assertMatch({delay, 300, _}, m_media_text:run(42, Medium, 0, #context{}))
+    after meck:unload(Modules), file:delete(File) end.
+
+
+whitespace_before_truncation_test() ->
+    Input = <<"a \t\r\n", 160/utf8, 16#1680/utf8, 16#2003/utf8, 16#2028/utf8, " b">>,
+    ?assertEqual(<<"a b">>, z_media_xberg:text(Input)),
+    ?assertEqual(<<"a b">>, extract_text(Input, <<"text/plain">>)),
+    ?assertEqual(<<"a b">>, extract_text(Input, <<"application/json">>)),
+    Padding = binary:copy(<<" \n\t">>, 12000),
+    ?assertEqual(<<"a tail">>, z_media_xberg:text(<<"a",Padding/binary,"tail">>)),
+    ?assertEqual(<<"a tail">>, extract_text(<<"a",Padding/binary,"tail">>, <<"text/plain">>)),
+    Prefix = binary:copy(<<"x">>, 30718),
+    ?assertEqual(<<Prefix/binary," z">>, z_media_xberg:text(<<Prefix/binary,Padding/binary,"zmore">>)),
+    ?assertEqual(<<Prefix/binary," ">>, z_media_xberg:text(<<Prefix/binary,Padding/binary,"€"/utf8>>)),
+    ?assertEqual(<<" ">>, z_media_xberg:text(Padding)),
+    Joined = <<"a",16#200D/utf8,"b">>,
+    ?assertEqual(Joined, z_media_xberg:text(Joined)).

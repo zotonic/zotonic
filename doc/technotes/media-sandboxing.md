@@ -255,7 +255,7 @@ a host that permits Zotonic's native sandbox to initialize.
 
 The `xberg` profile runs the optional Xberg CLI for `mod_media_text`. It grants
 execution to Xberg and reads to adjacent native libraries, retains the first
-30 KiB of stdout, and waits for command completion. Stderr overflow and nonzero
+128 KiB of stdout (normalized and limited to 30 KiB before storage), and waits for command completion. Stderr overflow and nonzero
 exits remain errors. On Linux, only this profile permits anonymous `AF_UNIX`
 socket pairs for the CLI runtime's signal handler. Creating network sockets,
 connecting to host Unix sockets and passing descriptors remain denied.

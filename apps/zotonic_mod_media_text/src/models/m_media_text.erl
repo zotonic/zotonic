@@ -1,6 +1,110 @@
-%% Copyright 2026 Marc Worrell. SPDX-License-Identifier: Apache-2.0
+%% @author Marc Worrell <marc@worrell.nl>
+%% @copyright 2026 Marc Worrell
+%% @doc Queue, extract and persist document text, including existing media.
+%% @end
+
+%% Copyright 2026 Marc Worrell
+%%
+%% Licensed under the Apache License, Version 2.0 (the "License");
+%% you may not use this file except in compliance with the License.
+%% You may obtain a copy of the License at
+%%
+%%     http://www.apache.org/licenses/LICENSE-2.0
+%%
+%% Unless required by applicable law or agreed to in writing, software
+%% distributed under the License is distributed on an "AS IS" BASIS,
+%% WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%% See the License for the specific language governing permissions and
+%% limitations under the License.
+
 -module(m_media_text).
--moduledoc("Queue and persist derived document text. reindex/2 checks resource edit\npermission; reindex_all/1 checks configuration-maintenance permission and queues\na persistent scan of existing media. backfill/3, enqueue/3 and run/4 are internal\ncallbacks, not HTTP model routes. Updates lock the medium and compare its file\nidentity, so a deleted or replaced upload never receives an old job's text.").
+-moduledoc(#{
+    zotonic_keywords => [
+        "reference", "backend_developer", "model", "media_management", "pivot_index"
+    ]
+}).
+-moduledoc("
+Queues document text extraction and persists the resulting text on a resource's
+medium. Use this model to refresh a single document or schedule a pass over
+existing document, text and JSON uploads managed by `mod_media_text`.
+
+## Calling interface
+
+This model exposes direct Erlang functions. It does not implement template model
+paths or HTTP model routes. Use a context for the target site and the requesting
+user; the public queueing functions enforce the permissions described below.
+
+```erlang
+m_media_text:reindex(ResourceId, Context).
+m_media_text:reindex_all(Context).
+```
+
+Both calls return after queueing work, before extraction or search indexing has
+finished. `ok` does not establish that extraction will succeed or, for PDF/Office
+files, that Xberg is installed. Check task progress and extraction warnings when
+diagnosing failures.
+
+| Function | Behavior and result |
+| --- | --- |
+| `reindex/2` | Checks resource edit permission and queues extraction for the current supported medium. Returns `ok`, `{error, eacces}`, or a queue insertion error. An absent medium, unsupported MIME type or missing filename is a successful no-op after authorization. |
+| `reindex_all/1` | Requires `use` permission on `mod_admin_config` and a context that is not read-only. Queues a persistent scan of existing supported media, including documents with previously extracted text. Returns `ok`, `{error, eacces}`, or a queue insertion error. |
+| `supported/1` | Returns whether a MIME value belongs to the supported document, text and JSON MIME types. This does not inspect a file or check parser availability. |
+
+For example, check a MIME value before offering document-specific functionality:
+
+```erlang
+m_media_text:supported(<<\"application/pdf\">>). % true
+m_media_text:supported(<<\"image/jpeg\">>).      % false
+```
+
+## Reading extracted text
+
+Runs of ASCII or Unicode whitespace become a single space before the 30 KiB
+limit is applied. This normalization applies to every extraction format.
+
+Read `media_text` through the existing medium interface. For example, in a
+resource template:
+
+```django
+{{ id.medium.media_text|escape }}
+```
+
+The property can be absent while work is pending or when no text has been stored.
+It contains plain, untrusted UTF-8 text capped at 30 KiB (30,720 bytes), with no
+partial trailing character. An empty successful extraction stores empty text.
+Direct text/JSON extraction reads at most 128 KiB before applying the output
+limit. UTF-8 and BOM-marked UTF-16/32 are supported; HTML/XML text is extracted
+with the markup parser. Other text, including RTF and JSON, remains source text.
+See `mod_media_text` for encoding and conversion limitations.
+The property is not an extraction status field. The standard pivot template
+already includes it after page-block text; custom templates must escape it too.
+
+## Task lifecycle and consistency
+
+The maintenance scan captures an upper resource ID and queues batches of 100.
+Individual tasks are keyed by resource and file identity, allowing separate file
+generations to be handled without replacing an executing task. Identity consists
+of filename, digest, creation time and MIME type.
+
+Tasks retrieve files through the storage abstraction. Text and JSON are read
+directly in Erlang; PDF and Office files use Xberg through the media sandbox.
+Extraction or storage failures are retried twice, after five and ten minutes. A successful store flushes medium/resource caches and queues a
+resource pivot. A stale task whose medium was replaced or deleted completes
+without writing its result.
+
+## Internal entry points
+
+`enqueue/3`, `backfill/3`, `run/4`, `identity/1` and `store/4` support upload hooks,
+the task queue and persistence. They are exported for trusted internal callers;
+they do not enforce the public resource-edit or maintenance ACL checks. Do not
+expose them directly as user-triggered operations. Use `reindex/2` or
+`reindex_all/1` at an authorization boundary.
+
+`store/4` locks and rechecks the medium's identity before updating `media_text`.
+It returns `ok` for a successful update or a stale result that was discarded,
+and `{error, Reason}` for a database failure. It also reapplies the text limit,
+so internal callers cannot bypass the stored-text bound.
+").
 -export([reindex/2, reindex_all/1, backfill/3, enqueue/3, run/4, identity/1, supported/1, store/4]).
 -include_lib("zotonic_core/include/zotonic.hrl").
 
@@ -25,7 +129,9 @@ reindex_all(Context) ->
 backfill(AfterId, LastId, Context) ->
     {ok, Media} = z_db:qmap_props("
         select * from medium
-        where id > $1 and id <= $2 and mime = any($3::varchar[])
+        where id > $1 and id <= $2 and (mime = any($3::varchar[])
+            or mime like 'text/_%'
+            or mime like 'application/_%+json')
           and filename is not null and filename <> ''
         order by id limit 100",
         [AfterId, LastId, supported_mimes()], [{keys, binary}], Context),
@@ -72,12 +178,16 @@ identity(_) -> #{}.
 
 -spec supported(Mime) -> boolean() when Mime :: term().
 supported(Mime) ->
-    lists:member(Mime, supported_mimes()).
+    media_text_extract:is_text(Mime) orelse lists:member(Mime, supported_mimes()).
 
 supported_mimes() ->
     [
-        <<"application/pdf">>, <<"application/msword">>,
-        <<"application/vnd.ms-excel">>, <<"application/vnd.ms-powerpoint">>,
+        <<"application/json">>,
+        <<"application/x-ndjson">>,
+        <<"application/pdf">>,
+        <<"application/msword">>,
+        <<"application/vnd.ms-excel">>,
+        <<"application/vnd.ms-powerpoint">>,
         <<"application/vnd.openxmlformats-officedocument.wordprocessingml.document">>,
         <<"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">>,
         <<"application/vnd.openxmlformats-officedocument.presentationml.presentation">>,
@@ -94,7 +204,12 @@ run(Id, Identity, Attempt, Context) ->
             Result = case z_file_request:lookup_file(maps:get(<<"filename">>, Identity), Context) of
                 {ok, Info} ->
                     case z_file_request:content_file(Info, Context) of
-                        {ok, File} -> z_media_xberg:extract(File, Context);
+                        {ok, File} ->
+                            Mime = maps:get(<<"mime">>, Identity),
+                            case media_text_extract:is_text(Mime) of
+                                true -> media_text_extract:extract(File, Mime);
+                                false -> z_media_xberg:extract(File, Context)
+                            end;
                         {error, _} = Error -> Error
                     end;
                 {error, _} = Error -> Error

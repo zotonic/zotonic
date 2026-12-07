@@ -7,15 +7,18 @@ keywords:
 module: mod_media_text
 ---
 
-# Index text from uploaded PDF and Office documents
+# Index text from uploaded documents, text and JSON files
 
 Enable **Document text** (`mod_media_text`) on the content site. Its application
-is `zotonic_mod_media_text`, in `apps/zotonic_mod_media_text`. Install the **Xberg CLI**
+is `zotonic_mod_media_text`, in `apps/zotonic_mod_media_text`. For PDF and Office
+extraction, install the **Xberg CLI**
 on the machine executing media jobs: either the Zotonic host or every eligible
 [media runner](mediarunner.md). No Xberg HTTP server is needed.
 
 The module supports PDF, DOC/DOCX, XLS/XLSX, PPT/PPTX and OpenDocument
-ODT/ODS/ODP MIME types. OCR is disabled: image-only scanned pages do not become
+ODT/ODS/ODP MIME types, plus `text/*`, `application/json`, `application/*+json`
+and `application/x-ndjson`. Text and JSON are handled directly in Erlang and do
+not require Xberg or a media runner. OCR is disabled: image-only scanned pages do not become
 searchable. Password-protected and malformed documents can fail extraction.
 
 ## Behavior and limits
@@ -28,25 +31,27 @@ an earlier job's result. Transient failures are retried twice, after five and te
 minutes; final failures are logged and leave the upload usable.
 
 `medium.media_text` holds plain, untrusted UTF-8 text: at most **30 KiB (30,720
-bytes)**, ending on a complete Unicode character. Upload-supplied values of this
+bytes)**, ending on a complete Unicode character. Runs of ASCII or Unicode whitespace
+are collapsed to a single space before this stored-text limit is applied. Upload-supplied values of this
 property are discarded. `pivot/_block_text.tpl` escapes and includes it in weighted
 block C, after page-block content. Successful extraction schedules repivoting.
 The existing pivoter additionally limits each weighted block to 30,000 characters,
 so page blocks retain priority and only the remaining space is used for document
 text. Not every stored character necessarily reaches the index.
 
-The `xberg` sandbox profile retains only the first 30 KiB of stdout, discards later
+For PDF and Office files, the `xberg` sandbox profile retains only the first 128 KiB of stdout, discards later
 stdout, and waits for successful exit. This bounds retained text, **not the number
 of pages parsed**. Xberg may still read the entire document. Errors after the text
 limit are not treated as success. The profile defaults to 60 seconds wall time,
 60 seconds CPU time, 2 GiB address space on Linux and 1 MiB per output file.
-Stderr is separately limited to 30 KiB. No OCR, layout models, configuration
+The retained stdout is normalized and then limited to 30 KiB for storage.
+Stderr is separately limited to 128 KiB. No OCR, layout models, configuration
 discovery, image extraction or persistent extraction cache are enabled.
 
 Existing uploads are not automatically backfilled. To process them, open
 **System → Maintenance → Media → Document text** and click **Extract document text**.
 This requires configuration-maintenance permission and a writable admin session.
-The persistent task scans existing PDF/Office media in batches of 100 and queues
+The persistent task scans existing supported document, text and JSON media in batches of 100 and queues
 the usual extraction jobs. It also refreshes previously extracted text. New
 uploads continue through the normal upload hook. Follow queued work on the
 **Status** page. Clicking again starts a new pass over the existing media.
@@ -59,6 +64,30 @@ m_media_text:reindex(ResourceId, Context).
 
 This checks edit permission. Queue selected existing resources in bounded batches;
 there is no need to re-upload their files. Reindex after upgrading Xberg if desired.
+
+## Text and JSON without Xberg
+
+The native reader reads at most **128 KiB** from the local file, converts the
+prefix and stores at most **30 KiB** of UTF-8 text. Remote filestore retrieval
+can still materialize the complete file before this bounded read. No executable
+is started, and the same task retries, stale-file checks and pivot priority apply.
+
+UTF-8 is the default. UTF-8, UTF-16LE/BE and UTF-32LE/BE byte-order marks are
+recognized and removed. Invalid code units become spaces;
+an incomplete final unit is discarded. Other legacy encodings are not detected.
+MIME charset parameters and HTML/XML declarations do not override this policy.
+
+For `text/html` and `text/xml`, Zotonic's parser removes markup, comments, scripts
+and styles, retaining text and decoding character references. It does not fetch
+external entities or resources. Parsing is limited to the input prefix, so a
+large comment or markup section can leave little or no indexable text.
+
+Other `text/*` files are retained as source text, including Markdown, CSV and RTF.
+There is no native RTF conversion. JSON and NDJSON likewise retain source keys,
+values, punctuation and escapes: the reader does not parse, validate, pretty-print
+or unescape JSON. A truncated or malformed JSON document can still contribute
+searchable source text. Medium MIME values are expected to be canonical lowercase
+types without parameters, as for the existing document allow-list.
 
 ## Choose and verify a release
 

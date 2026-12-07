@@ -1,4 +1,22 @@
-%% Copyright 2026 Marc Worrell. SPDX-License-Identifier: Apache-2.0
+%% @author Marc Worrell <marc@worrell.nl>
+%% @copyright 2026 Marc Worrell
+%% @doc Tests for Xberg text extraction, sandbox permissions and output limits.
+%% @end
+
+%% Copyright 2026 Marc Worrell
+%%
+%% Licensed under the Apache License, Version 2.0 (the "License");
+%% you may not use this file except in compliance with the License.
+%% You may obtain a copy of the License at
+%%
+%%     http://www.apache.org/licenses/LICENSE-2.0
+%%
+%% Unless required by applicable law or agreed to in writing, software
+%% distributed under the License is distributed on an "AS IS" BASIS,
+%% WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%% See the License for the specific language governing permissions and
+%% limitations under the License.
+
 -module(z_media_xberg_tests).
 -include_lib("eunit/include/eunit.hrl").
 -include_lib("zotonic_core/include/zotonic.hrl").
@@ -15,7 +33,7 @@ lean_cli_command_test() ->
             ?assertNotEqual(nomatch, binary:match(Cmd, <<"--ocr false">>)),
             ?assertNotEqual(nomatch, binary:match(Cmd, iolist_to_binary(z_filelib:os_filename(File)))),
             case binary:match(Cmd, <<"--layout">>) of
-                nomatch -> {ok, <<"extracted text">>};
+                nomatch -> {ok, <<"extracted  \ntext">>};
                 _ -> {error, {unsupported_cli_option, layout}}
             end
         end),
@@ -24,7 +42,7 @@ lean_cli_command_test() ->
 
 profile_test() ->
     ?assertEqual(xberg, z_media_runner_protocol:profile(<<"xberg">>)),
-    ?assertMatch(#{max_size := 30720, truncate_stdout := true}, z_exec:profile(xberg)).
+    ?assertMatch(#{max_size := 131072, truncate_stdout := true}, z_exec:profile(xberg)).
 
 %% Opt in on a host permitting the native sandbox. No Xberg installation needed.
 stdout_policy_test_() ->
