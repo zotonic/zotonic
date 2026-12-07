@@ -149,7 +149,6 @@ Delegate callbacks:
 -include_lib("zotonic_core/include/zotonic.hrl").
 
 -define(SNI_CACHE_TIME, 60).
--define(KEY_BITS, 2048).
 -define(CA_CERT_URL, "https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem").
 
 -ifdef(TEST).
@@ -691,7 +690,7 @@ ensure_key_file(Context) ->
             Cmd = "openssl genrsa -out "
                     ++ Escaped
                     ++ " "
-                    ++ z_convert:to_list(?KEY_BITS),
+                    ++ integer_to_list(z_letsencrypt_ssl:rsa_key_bits()),
             Result = os:cmd(Cmd),
             case filelib:is_file(KeyFile) of
                 true ->
