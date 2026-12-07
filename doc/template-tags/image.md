@@ -96,10 +96,26 @@ medium's `preview_filename`, or its image `filename` when there is no preview.
 Use normal resource visibility checks and validate imported values before
 inserting them into CSS.
 
-The `placeholder` image-tag option continues to use the GIF. It does not apply
-`placeholder_color` automatically: a solid background would fill transparent
-areas of the loaded image. Color extraction shares the GIF conversion, storage,
-source checks and cache invalidation; it requires no additional image conversion.
+Use the `placeholder_color` image-tag option to display a solid background:
+
+```django
+{% image id placeholder_color loading="lazy" style="border-radius: 4px;" %}
+```
+
+This prepends `background-color:#RRGGBB;` to the existing `style` attribute.
+Caller declarations come last, so an explicit `background-color` or `background`
+style takes precedence. The tag checks resource visibility, source identity and
+hex color syntax. Missing, stale or invalid colors add no style. This option
+needs no JavaScript or placeholder stylesheet; CSP must permit inline styles.
+
+`placeholder` continues to use the GIF. Both options can be combined to put the
+GIF over the solid color. A solid color remains behind the loaded image and fills
+its transparent areas, so use `placeholder_color` only when that is intended.
+Neither option changes image URLs, `srcset` or native lazy loading. Set
+`placeholder_color=false` to disable the color background.
+
+Color extraction shares the GIF conversion, storage, source checks and cache
+invalidation; it requires no additional image conversion.
 
 ### Include the placeholder stylesheet
 

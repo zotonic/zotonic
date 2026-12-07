@@ -358,22 +358,31 @@ attributes1(MediaRef, Filename, Options, Context) ->
 
 %% Inline bytes must obey the same visibility boundary as serving the image.
 with_placeholder(#{<<"id">> := Id} = Medium, Filename, Options, Attrs, Context) ->
-    case z_convert:to_bool(proplists:get_value(placeholder, Options, false))
-        andalso z_acl:rsc_visible(Id, Context)
-    of
+    Image = z_convert:to_bool(proplists:get_value(placeholder, Options, false)),
+    Color = z_convert:to_bool(proplists:get_value(placeholder_color, Options, false)),
+    case (Image orelse Color) andalso z_acl:rsc_visible(Id, Context) of
         true ->
-            case z_media_placeholder:data_url(Medium, Filename) of
-                undefined -> Attrs;
-                Url ->
-                    Style = z_convert:to_binary(proplists:get_value(style, Attrs, <<>>)),
+            Background = case Color andalso z_media_placeholder:color(Medium, Filename) of
+                Hex when is_binary(Hex) -> <<"background-color:", Hex/binary, ";">>;
+                _ -> <<>>
+            end,
+            case Image andalso z_media_placeholder:data_url(Medium, Filename) of
+                Url when is_binary(Url) ->
                     Class = z_convert:to_binary(proplists:get_value(class, Attrs, <<>>)),
-                    [{style, z_html:escape_check(<<"background-image:url(", Url/binary, ");", Style/binary>>)},
-                     {class, <<"z-image-placeholder ", Class/binary>>}
-                     | proplists:delete(style, proplists:delete(class, Attrs))]
+                    Attrs1 = [{class, <<"z-image-placeholder ", Class/binary>>}
+                        | proplists:delete(class, Attrs)],
+                    prepend_style(<<Background/binary, "background-image:url(", Url/binary, ");">>, Attrs1);
+                _ -> prepend_style(Background, Attrs)
             end;
         false -> Attrs
     end;
 with_placeholder(_, _, _, Attrs, _) -> Attrs.
+
+prepend_style(<<>>, Attrs) -> Attrs;
+prepend_style(Background, Attrs) ->
+    Style = z_convert:to_binary(proplists:get_value(style, Attrs, <<>>)),
+    [{style, z_html:escape_check(<<Background/binary, Style/binary>>)}
+        | proplists:delete(style, Attrs)].
 
 %% @doc If resizing from animated GIF to a GIF, then use the original
 %% file for large animated GIFs.
@@ -688,6 +697,8 @@ filter_options(Options) ->
     lists:filter(
         fun
             (is_data_url) -> false;
+            (placeholder_color) -> false;
+            ({placeholder_color, _}) -> false;
             (placeholder) -> false;
             ({placeholder, _}) -> false;
             (_) -> true

@@ -82,8 +82,12 @@ Read it with `m_media:get/2` from Erlang or `m.media[id].placeholder_color` in a
 template, subject to normal media access checks. Like the GIF, use it only when
 `placeholder_source` matches `source(Medium)`. It may be absent until generation
 finishes. Backfill regenerates older placeholders to add the color.
-The image tag does not automatically apply a solid background: doing so would
-fill transparent areas of the loaded image.
+Use `{% image id placeholder_color %}` to apply the color as an inline background.
+Caller style declarations come last and take precedence. This option needs no
+placeholder stylesheet. It can be combined with `placeholder` to set both color
+and GIF backgrounds. A solid background fills transparent areas of the loaded
+image, so it is only applied when explicitly requested. Rendering checks visibility,
+source identity and the hex format; missing or invalid colors add no style.
 
 Storage and lifecycle
 ---------------------
@@ -99,7 +103,7 @@ make older placeholders ineligible for rendering; deleting the medium removes
 its properties. Resized-preview cleanup does not affect these source placeholders.
 ").
 
--export([queue/2, generate/4, backfill/1, backfill/3, source/1, data_url/2]).
+-export([queue/2, generate/4, backfill/1, backfill/3, source/1, data_url/2, color/2]).
 
 -include_lib("zotonic.hrl").
 
@@ -139,6 +143,17 @@ data_url(#{<<"placeholder_source">> := Filename, <<"placeholder_version">> := Ve
         nomatch -> undefined
     end;
 data_url(_, _) -> undefined.
+
+%% Reject stale and untrusted imported values before including them in CSS.
+-spec color(Medium, Filename) -> binary() | undefined
+    when Medium :: term(), Filename :: binary().
+color(#{<<"placeholder_source">> := Filename, <<"placeholder_version">> := ?VERSION,
+        <<"placeholder_color">> := <<"#", Hex:6/binary>> = Color}, Filename) ->
+    case re:run(Hex, <<"^[0-9A-Fa-f]{6}$">>, [{capture, none}]) of
+        match -> Color;
+        nomatch -> undefined
+    end;
+color(_, _) -> undefined.
 
 -spec generate(Id, Filename, Attempt, Context) -> ok | {delay, integer(), list()}
     when Id :: integer(), Filename :: binary(), Attempt :: non_neg_integer(), Context :: z:context().

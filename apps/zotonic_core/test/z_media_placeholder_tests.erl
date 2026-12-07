@@ -37,6 +37,15 @@ stored_url_test() ->
     ?assertEqual(undefined, z_media_placeholder:data_url(M, <<"replaced.jpg">>)),
     ?assertEqual(undefined, z_media_placeholder:data_url(M#{<<"placeholder_data_url">> => <<"data:image/gif;base64,');color:red;/*">>}, <<"photo.jpg">>)).
 
+stored_color_test() ->
+    M = medium(),
+    ?assertEqual(<<"#FF4000">>, z_media_placeholder:color(M, <<"photo.jpg">>)),
+    ?assertEqual(undefined, z_media_placeholder:color(M, <<"old.jpg">>)),
+    lists:foreach(fun(Color) ->
+        ?assertEqual(undefined, z_media_placeholder:color(
+            M#{<<"placeholder_color">> => Color}, <<"photo.jpg">>))
+    end, [undefined, <<"#12345">>, <<"#GGGGGG">>, <<"#123456;background:red">>]).
+
 tag_test() ->
     Modules = [z_acl, z_mediaclass, z_dispatcher, z_media_preview, z_notifier],
     lists:foreach(fun(M) -> meck:new(M, [passthrough, no_link]) end, Modules),
@@ -60,7 +69,33 @@ tag_test() ->
         ?assertEqual(nomatch, binary:match(Html, <<"&amp;quot;">>)),
         {ok, Plain} = z_media_tag:attributes(medium(), [{original, true}, {placeholder, false}], C),
         ?assertEqual(undefined, proplists:get_value(style, Plain)),
+        ColorOpts = [{original, true}, placeholder_color, {class, <<"rounded">>},
+            {style, <<"background-color:white;font-family: &quot;Example&quot;">>}],
+        {ok, ColorAttrs} = z_media_tag:attributes(medium(), ColorOpts, C),
+        ?assertEqual(<<"background-color:#FF4000;background-color:white;font-family: &quot;Example&quot;">>,
+            proplists:get_value(style, ColorAttrs)),
+        ?assertEqual(1, length([S || {style, S} <- ColorAttrs])),
+        ?assertEqual(<<"rounded">>, proplists:get_value(class, ColorAttrs)),
+        ?assertEqual(undefined, proplists:get_value(placeholder_color, ColorAttrs)),
+        {ok, Both} = z_media_tag:attributes(medium(), [placeholder | ColorOpts], C),
+        ?assertMatch(<<"background-color:#FF4000;background-image:url(", _/binary>>,
+            proplists:get_value(style, Both)),
+        ?assertEqual(1, length([S || {style, S} <- Both])),
+        {ok, Disabled} = z_media_tag:attributes(medium(),
+            [{placeholder_color, false} | ColorOpts], C),
+        ?assertEqual(proplists:get_value(style, ColorOpts), proplists:get_value(style, Disabled)),
+        lists:foreach(fun(M) ->
+            {ok, Missing} = z_media_tag:attributes(M, ColorOpts, C),
+            ?assertEqual(proplists:get_value(style, ColorOpts), proplists:get_value(style, Missing))
+        end, [maps:remove(<<"placeholder_color">>, medium()),
+              (medium())#{<<"placeholder_color">> => <<"red;background:url(evil)">>},
+              (medium())#{<<"placeholder_source">> => <<"old.jpg">>}]),
+        {ok, ColorHtml} = z_media_tag:tag(medium(), ColorOpts, C),
+        ?assertNotEqual(nomatch, binary:match(ColorHtml, <<"&quot;Example&quot;">>)),
+        ?assertEqual(nomatch, binary:match(ColorHtml, <<"&amp;quot;">>)),
         meck:expect(z_acl, rsc_visible, fun(_, _) -> false end),
+        {ok, PrivateColor} = z_media_tag:attributes(medium(), ColorOpts, C),
+        ?assertEqual(proplists:get_value(style, ColorOpts), proplists:get_value(style, PrivateColor)),
         {ok, Private} = z_media_tag:attributes(medium(), Opts, C),
         ?assertEqual(<<"background-image:none;color:red">>, proplists:get_value(style, Private))
     after lists:foreach(fun meck:unload/1, Modules) end.
@@ -228,4 +263,5 @@ lifecycle() ->
 medium() -> #{<<"id">> => 123, <<"mime">> => <<"image/jpeg">>,
     <<"filename">> => <<"photo.jpg">>, <<"width">> => 100, <<"height">> => 75,
     <<"placeholder_source">> => <<"photo.jpg">>, <<"placeholder_version">> => 3,
+    <<"placeholder_color">> => <<"#FF4000">>,
     <<"placeholder_data_url">> => <<"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">>}.
