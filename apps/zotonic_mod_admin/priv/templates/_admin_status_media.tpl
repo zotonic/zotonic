@@ -17,6 +17,10 @@
             <p>{_ Media commands run locally. _}</p>
         {% endif %}
 
+        {% if media.remote and not media.local_fallback %}
+            <details>
+                <summary>{_ Local sandbox and tools (local processing disabled) _}</summary>
+        {% endif %}
         <h5>{_ Local sandbox _}</h5>
         {% if media.sandbox == `available` and media.sandbox_mode == `required` %}
             <p class="text-success">
@@ -43,6 +47,9 @@
         <hr>
         <h5>{_ Local tools _}</h5>
         {% include "_admin_status_media_tools.tpl" imagemagick=media.local_imagemagick exiftool=media.local_exiftool ffmpeg=media.local_ffmpeg xberg=media.local_xberg %}
+        {% if media.remote and not media.local_fallback %}
+            </details>
+        {% endif %}
 
         {% if media.runners %}
             <hr>
