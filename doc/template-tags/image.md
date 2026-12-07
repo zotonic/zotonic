@@ -75,16 +75,48 @@ not reproduced. For responsive images the same placeholder is used for all sizes
 
 The generated background image is merged into the existing `style` attribute,
 before caller declarations so that caller styles take precedence. Existing classes
-are preserved. The standard site/admin head includes `css/z.image-placeholder.css`
-for centered, non-repeating, covering backgrounds. Sites with custom head includes
-must include this stylesheet themselves. CSP must allow inline style attributes
-and `data:` image sources. The feature needs no JavaScript and does not change
-`src`, `srcset` or native lazy loading.
+are preserved. The feature needs no JavaScript and does not change `src`, `srcset`
+or native lazy loading. CSP must allow inline style attributes and `data:` image
+sources.
+
+### Include the placeholder stylesheet
+
+The standard `base.tpl`, `base_simple.tpl` and `admin_base.tpl` already include
+`css/z.image-placeholder.css` in their CSS bundles. The `_html_head.tpl` and
+`_html_head_admin.tpl` module includes do **not** load it.
+
+If your site overrides the base template, add `css/z.image-placeholder.css` to its
+existing `{% lib %}` CSS list inside `<head>`, preferably before your site's own
+styles so they can override the defaults:
+
+```django
+{% lib
+    "css/z.image-placeholder.css"
+    "css/site.css"
+%}
+```
+
+The stylesheet gives `img.z-image-placeholder` a centered, non-repeating background
+with `background-size: cover`. The image tag adds this class and the image-specific
+inline background only when a stored placeholder is available. The stylesheet is
+required for the intended sizing and positioning; the inline data URL alone does
+not supply these defaults.
+
+When declaring the stylesheet from a shared partial, you can collect it instead:
+
+```django
+{% lib "css/z.image-placeholder.css" collect %}
+```
+
+A later ordinary CSS `{% lib %}` tag emits the collected stylesheet before its own
+files. If there is no later CSS include, place `{% lib flush="css" %}` before
+`</head>`. A JavaScript-only lib tag does not flush CSS; do not rely on the body’s
+`{% script %}` tag or the end-of-page fallback to load head styles.
 
 For existing media, administrators can queue a resumable backfill from Erlang:
 
 ```erlang
-m_media_placeholder:backfill(Context).
+z_media_placeholder:backfill(Context).
 ```
 
 This requires `use.mod_admin_config`. Rerunning the backfill also regenerates

@@ -400,7 +400,7 @@ This module handles the following notifier callbacks:
 %% @doc Queue the source placeholder after uploads and extracted-preview updates.
 observe_media_update_done(#media_update_done{action = delete}, _Context) -> ok;
 observe_media_update_done(#media_update_done{id = Id}, Context) ->
-    m_media_placeholder:queue(Id, Context).
+    z_media_placeholder:queue(Id, Context).
 
 %% @doc Add an extra content-type to the 'id' controller.
 observe_content_types_dispatch(#content_types_dispatch{ id = _Id }, Acc, Context) ->

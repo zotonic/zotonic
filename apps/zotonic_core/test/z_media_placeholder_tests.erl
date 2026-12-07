@@ -17,21 +17,21 @@
 %% See the License for the specific language governing permissions and
 %% limitations under the License.
 
--module(m_media_placeholder_tests).
+-module(z_media_placeholder_tests).
 -include_lib("eunit/include/eunit.hrl").
 -include_lib("zotonic_core/include/zotonic.hrl").
 
 source_test() ->
-    ?assertEqual(undefined, m_media_placeholder:source(undefined)),
-    ?assertEqual(undefined, m_media_placeholder:source(#{<<"mime">> => <<"video/mp4">>, <<"filename">> => <<"movie.mp4">>})),
-    ?assertEqual(<<"poster.jpg">>, m_media_placeholder:source(#{<<"preview_filename">> => <<"poster.jpg">>, <<"filename">> => <<"movie.mp4">>})),
-    ?assertEqual(<<"photo.jpg">>, m_media_placeholder:source(#{<<"mime">> => <<"image/jpeg">>, <<"filename">> => <<"photo.jpg">>})).
+    ?assertEqual(undefined, z_media_placeholder:source(undefined)),
+    ?assertEqual(undefined, z_media_placeholder:source(#{<<"mime">> => <<"video/mp4">>, <<"filename">> => <<"movie.mp4">>})),
+    ?assertEqual(<<"poster.jpg">>, z_media_placeholder:source(#{<<"preview_filename">> => <<"poster.jpg">>, <<"filename">> => <<"movie.mp4">>})),
+    ?assertEqual(<<"photo.jpg">>, z_media_placeholder:source(#{<<"mime">> => <<"image/jpeg">>, <<"filename">> => <<"photo.jpg">>})).
 
 stored_url_test() ->
     M = medium(),
-    ?assertMatch(<<"data:image/gif;base64,", _/binary>>, m_media_placeholder:data_url(M, <<"photo.jpg">>)),
-    ?assertEqual(undefined, m_media_placeholder:data_url(M, <<"replaced.jpg">>)),
-    ?assertEqual(undefined, m_media_placeholder:data_url(M#{<<"placeholder_data_url">> => <<"data:image/gif;base64,');color:red;/*">>}, <<"photo.jpg">>)).
+    ?assertMatch(<<"data:image/gif;base64,", _/binary>>, z_media_placeholder:data_url(M, <<"photo.jpg">>)),
+    ?assertEqual(undefined, z_media_placeholder:data_url(M, <<"replaced.jpg">>)),
+    ?assertEqual(undefined, z_media_placeholder:data_url(M#{<<"placeholder_data_url">> => <<"data:image/gif;base64,');color:red;/*">>}, <<"photo.jpg">>)).
 
 tag_test() ->
     Modules = [z_acl, z_mediaclass, z_dispatcher, z_media_preview, z_notifier],
@@ -68,18 +68,18 @@ queue_test() ->
         meck:expect(m_media, get, fun(_, _) -> maps:without(
             [<<"placeholder_source">>, <<"placeholder_version">>, <<"placeholder_data_url">>], medium()) end),
         meck:expect(z_pivot_rsc, insert_task_after_transaction,
-            fun(0, m_media_placeholder, generate, Key, [123, <<"photo.jpg">>, 0], _) ->
+            fun(0, z_media_placeholder, generate, Key, [123, <<"photo.jpg">>, 0], _) ->
                 ?assert(is_binary(Key)), {ok, 1}
             end),
         C = #context{site = zotonic_core},
         ok = mod_base:observe_media_update_done(#media_update_done{id = 123, action = insert}, C),
         ?assertEqual(1, meck:num_calls(z_pivot_rsc, insert_task_after_transaction, '_')),
         meck:expect(m_media, get, fun(_, _) -> medium() end),
-        ok = m_media_placeholder:queue(123, C),
+        ok = z_media_placeholder:queue(123, C),
         ok = mod_base:observe_media_update_done(#media_update_done{id = 123, action = delete}, C),
         ?assertEqual(1, meck:num_calls(z_pivot_rsc, insert_task_after_transaction, '_')),
         meck:expect(m_media, get, fun(_, _) -> (medium())#{<<"placeholder_version">> => 1} end),
-        ok = m_media_placeholder:queue(123, C),
+        ok = z_media_placeholder:queue(123, C),
         ?assertEqual(2, meck:num_calls(z_pivot_rsc, insert_task_after_transaction, '_'))
     after lists:foreach(fun meck:unload/1, Modules) end.
 
@@ -120,9 +120,9 @@ worker() ->
         end),
         meck:expect(z_depcache, flush, fun(_, _) -> ok end),
         meck:expect(m_edge, subjects, fun(_, depiction, _) -> [] end),
-        ok = m_media_placeholder:generate(123, <<"photo.jpg">>, 0, C),
+        ok = z_media_placeholder:generate(123, <<"photo.jpg">>, 0, C),
         M = ets:lookup_element(State, medium, 2),
-        <<"data:image/gif;base64,", Encoded/binary>> = m_media_placeholder:data_url(M, <<"photo.jpg">>),
+        <<"data:image/gif;base64,", Encoded/binary>> = z_media_placeholder:data_url(M, <<"photo.jpg">>),
         <<"GIF", _:3/binary, W:16/little, H:16/little, Packed:8, _/binary>> = base64:decode(Encoded),
         ?assert(W =< 8 andalso H =< 8),
         ?assert((1 bsl ((Packed band 7) + 1)) =< 8),
@@ -137,7 +137,7 @@ worker() ->
             ets:insert(State, {medium, Changed}),
             Result
         end),
-        ok = m_media_placeholder:generate(123, <<"photo.jpg">>, 0, C),
+        ok = z_media_placeholder:generate(123, <<"photo.jpg">>, 0, C),
         ?assertEqual(Changed, ets:lookup_element(State, medium, 2)),
         %% An RGBA source keeps a single transparent palette entry in the GIF.
         %% Four alpha levels also exercise the explicit 50% threshold.
@@ -147,9 +147,9 @@ worker() ->
             <<255,0,0,0, 255,0,0,64, 255,0,0,192, 255,0,0,255,
               0,255,0,255, 0,0,255,255, 255,255,0,255, 0,255,255,255>>]),
         meck:expect(z_exec, run, fun(Profile, Cmd, Options, _) -> z_exec:run_local(Profile, Cmd, Options) end),
-        ok = m_media_placeholder:generate(123, <<"photo.jpg">>, 0, C),
+        ok = z_media_placeholder:generate(123, <<"photo.jpg">>, 0, C),
         <<"data:image/gif;base64,", AlphaEncoded/binary>> =
-            m_media_placeholder:data_url(ets:lookup_element(State, medium, 2), <<"photo.jpg">>),
+            z_media_placeholder:data_url(ets:lookup_element(State, medium, 2), <<"photo.jpg">>),
         AlphaGif = base64:decode(AlphaEncoded),
         <<"GIF", _:3/binary, 8:16/little, 1:16/little, AlphaPacked:8, _/binary>> = AlphaGif,
         ?assert((1 bsl ((AlphaPacked band 7) + 1)) =< 8),
@@ -168,9 +168,9 @@ worker() ->
             inspect_pixels(File, "%[hex:p{4,0}] %[hex:p{5,0}]")),
         %% Decoder failures still retry.
         meck:expect(z_exec, run, fun(_, _, _, _) -> {error, decoder_failed} end),
-        ?assertEqual({delay, 60, [123, <<"photo.jpg">>, 1]}, m_media_placeholder:generate(123, <<"photo.jpg">>, 0, C)),
+        ?assertEqual({delay, 60, [123, <<"photo.jpg">>, 1]}, z_media_placeholder:generate(123, <<"photo.jpg">>, 0, C)),
         ets:insert(State, {medium, undefined}),
-        ok = m_media_placeholder:generate(123, <<"photo.jpg">>, 0, C)
+        ok = z_media_placeholder:generate(123, <<"photo.jpg">>, 0, C)
     after
         file:delete(File), file:delete(ColorFile), ets:delete(State),
         lists:foreach(fun meck:unload/1, Modules)
@@ -190,20 +190,20 @@ lifecycle() ->
     File = filename:join(code:priv_dir(zotonic_site_testsandbox), "files/archive/koe.jpg"),
     {ok, Id} = m_media:insert_file(File, C),
     try
-        Filename = m_media_placeholder:source(m_media:get(Id, C)),
-        ok = m_media_placeholder:generate(Id, Filename, 0, C),
+        Filename = z_media_placeholder:source(m_media:get(Id, C)),
+        ok = z_media_placeholder:generate(Id, Filename, 0, C),
         M = m_media:get(Id, C),
-        <<"data:image/gif;base64,", Encoded/binary>> = m_media_placeholder:data_url(M, Filename),
+        <<"data:image/gif;base64,", Encoded/binary>> = z_media_placeholder:data_url(M, Filename),
         Data = base64:decode(Encoded),
         <<"GIF", _:3/binary, Width:16/little, Height:16/little, Packed:8, _/binary>> = Data,
         ?assert(Width =< 8 andalso Height =< 8),
         ?assert((1 bsl ((Packed band 7) + 1)) =< 8),
         ?assert(byte_size(Data) =< 512),
         %% Obsolete tasks must not overwrite the current value or recreate deleted media.
-        ok = m_media_placeholder:generate(Id, <<"old.jpg">>, 0, C),
+        ok = z_media_placeholder:generate(Id, <<"old.jpg">>, 0, C),
         ?assertEqual(M, m_media:get(Id, C)),
         ok = m_rsc:delete(Id, C),
-        ok = m_media_placeholder:generate(Id, Filename, 0, C),
+        ok = z_media_placeholder:generate(Id, Filename, 0, C),
         ?assertEqual(undefined, m_media:get(Id, C))
     after m_rsc:delete(Id, C) end.
 

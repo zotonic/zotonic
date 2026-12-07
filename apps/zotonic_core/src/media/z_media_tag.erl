@@ -362,7 +362,7 @@ with_placeholder(#{<<"id">> := Id} = Medium, Filename, Options, Attrs, Context) 
         andalso z_acl:rsc_visible(Id, Context)
     of
         true ->
-            case m_media_placeholder:data_url(Medium, Filename) of
+            case z_media_placeholder:data_url(Medium, Filename) of
                 undefined -> Attrs;
                 Url ->
                     Style = z_convert:to_binary(proplists:get_value(style, Attrs, <<>>)),

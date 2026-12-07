@@ -17,10 +17,10 @@
 %% See the License for the specific language governing permissions and
 %% limitations under the License.
 
--module(m_media_placeholder).
+-module(z_media_placeholder).
 -moduledoc(#{
     zotonic_keywords => [
-        "reference", "backend_developer", "frontend_developer", "model",
+        "reference", "backend_developer", "frontend_developer",
         "media_management", "image_management", "media_resource"
     ]
 }).
@@ -37,9 +37,13 @@ Use the image tag's `placeholder` option:
 ```
 
 The image tag merges the background into its existing style, with caller styles
-last, and checks resource visibility before including the inline image. Standard
-site/admin head templates include the supporting CSS. Custom heads must include
-`css/z.image-placeholder.css`. CSP must permit inline styles and `data:` images.
+last, and checks resource visibility before including the inline image. The CSS
+bundles in `base.tpl`, `base_simple.tpl` and `admin_base.tpl` include the supporting
+stylesheet. Custom base templates must add `css/z.image-placeholder.css` to their
+head CSS bundle, preferably before site styles. The shared `_html_head.tpl` and
+`_html_head_admin.tpl` includes do not load it. If using `lib collect`, follow it
+with an ordinary CSS lib tag or `lib flush=\"css\"` before closing the head.
+CSP must permit inline styles and `data:` images.
 No JavaScript is needed. The placeholder is source-specific: mediaclass crops,
 image edits and other transformations are not reproduced. Its background remains
 behind the loaded image, including transparent areas.
@@ -56,12 +60,12 @@ leaves the normal image tag unchanged.
 For existing media, queue a resumable backfill:
 
 ```erlang
-m_media_placeholder:backfill(Context).
+z_media_placeholder:backfill(Context).
 ```
 
 `backfill/1` requires `use mod_admin_config`, returning `ok` or `{error, eacces}`.
 Rerunning it also queues older generator versions. `queue/2`, `generate/4` and
-`backfill/3` are trusted internal task APIs without ACL checks. This model has no
+`backfill/3` are trusted internal task APIs without ACL checks. This utility module has no
 template, HTTP or MQTT model routes.
 
 Storage and lifecycle
@@ -84,7 +88,7 @@ its properties. Resized-preview cleanup does not affect these source placeholder
 
 -define(VERSION, 2).
 
-%% These are trusted internal task APIs, deliberately not exposed via m_get/m_post.
+%% Trusted internal task API; callers are responsible for authorization.
 -spec queue(Id, Context) -> ok when Id :: integer(), Context :: z:context().
 queue(Id, Context) ->
     Medium = m_media:get(Id, Context),
