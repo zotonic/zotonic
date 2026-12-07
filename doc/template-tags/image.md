@@ -79,6 +79,28 @@ are preserved. The feature needs no JavaScript and does not change `src`, `srcse
 or native lazy loading. CSP must allow inline style attributes and `data:` image
 sources.
 
+### Representative color
+
+The same asynchronous job stores `placeholder_color` in the medium properties.
+It is an uppercase `#RRGGBB` string containing the arithmetic average of the
+8-pixel placeholder's visible RGB pixels after quantization. Transparent pixels
+are excluded; fully transparent placeholders have no replacement color. This is
+an approximation of the source's average color, not its dominant color, and does
+not account for individual mediaclass crops.
+
+Read the value as `m.media[id].placeholder_color` in templates or from the map
+returned by `m_media:get(Id, Context)` in Erlang. It can be absent while generation
+is pending or for older placeholders; run the backfill below to populate it.
+When using stored values, verify that `placeholder_source` still matches the
+medium's `preview_filename`, or its image `filename` when there is no preview.
+Use normal resource visibility checks and validate imported values before
+inserting them into CSS.
+
+The `placeholder` image-tag option continues to use the GIF. It does not apply
+`placeholder_color` automatically: a solid background would fill transparent
+areas of the loaded image. Color extraction shares the GIF conversion, storage,
+source checks and cache invalidation; it requires no additional image conversion.
+
 ### Include the placeholder stylesheet
 
 The standard `base.tpl`, `base_simple.tpl` and `admin_base.tpl` already include

@@ -30,6 +30,10 @@ source_test() ->
 stored_url_test() ->
     M = medium(),
     ?assertMatch(<<"data:image/gif;base64,", _/binary>>, z_media_placeholder:data_url(M, <<"photo.jpg">>)),
+    lists:foreach(fun(V) ->
+        ?assertMatch(<<"data:image/gif;base64,", _/binary>>,
+            z_media_placeholder:data_url(M#{<<"placeholder_version">> => V}, <<"photo.jpg">>))
+    end, [1, 2]),
     ?assertEqual(undefined, z_media_placeholder:data_url(M, <<"replaced.jpg">>)),
     ?assertEqual(undefined, z_media_placeholder:data_url(M#{<<"placeholder_data_url">> => <<"data:image/gif;base64,');color:red;/*">>}, <<"photo.jpg">>)).
 
@@ -131,6 +135,7 @@ worker() ->
         %% Quantization and alpha handling must not turn RGB into grayscale.
         ok = file:write_file(ColorFile, base64:decode(Encoded)),
         ?assertEqual({ok, <<"FF4000">>}, inspect_pixels(ColorFile, "%[hex:p{0,0}]")),
+        ?assertEqual(<<"#FF4000">>, maps:get(<<"placeholder_color">>, M)),
         %% Replacement while the converter runs must not publish the old image.
         Changed = Initial#{<<"filename">> => <<"replacement.jpg">>},
         ets:insert(State, {medium, Initial}),
@@ -152,6 +157,8 @@ worker() ->
         ok = z_media_placeholder:generate(123, <<"photo.jpg">>, 0, C),
         <<"data:image/gif;base64,", AlphaEncoded/binary>> =
             z_media_placeholder:data_url(ets:lookup_element(State, medium, 2), <<"photo.jpg">>),
+        ?assertEqual(<<"#808055">>, maps:get(<<"placeholder_color">>,
+            ets:lookup_element(State, medium, 2))),
         AlphaGif = base64:decode(AlphaEncoded),
         <<"GIF", _:3/binary, 8:16/little, 1:16/little, AlphaPacked:8, _/binary>> = AlphaGif,
         ?assert((1 bsl ((AlphaPacked band 7) + 1)) =< 8),
@@ -168,6 +175,13 @@ worker() ->
             #{read => [File], max_size => 1024})),
         ?assertEqual({ok, <<"00FF00 0000FF">>},
             inspect_pixels(File, "%[hex:p{4,0}] %[hex:p{5,0}]")),
+        %% Fully transparent input clears a previously stored color.
+        ok = file:write_file(File, [
+            <<"P7\nWIDTH 1\nHEIGHT 1\nDEPTH 4\nMAXVAL 255\nTUPLTYPE RGB_ALPHA\nENDHDR\n">>,
+            <<255,0,0,0>>]),
+        ok = z_media_placeholder:generate(123, <<"photo.jpg">>, 0, C),
+        ?assertEqual(undefined, maps:get(<<"placeholder_color">>,
+            ets:lookup_element(State, medium, 2))),
         %% Decoder failures still retry.
         meck:expect(z_exec, run, fun(_, _, _, _) -> {error, decoder_failed} end),
         ?assertEqual({delay, 60, [123, <<"photo.jpg">>, 1]}, z_media_placeholder:generate(123, <<"photo.jpg">>, 0, C)),
@@ -201,6 +215,8 @@ lifecycle() ->
         ?assert(Width =< 8 andalso Height =< 8),
         ?assert((1 bsl ((Packed band 7) + 1)) =< 8),
         ?assert(byte_size(Data) =< 512),
+        ?assertMatch({match, _}, re:run(maps:get(<<"placeholder_color">>, M),
+            <<"^#[0-9A-F]{6}$">>)),
         %% Obsolete tasks must not overwrite the current value or recreate deleted media.
         ok = z_media_placeholder:generate(Id, <<"old.jpg">>, 0, C),
         ?assertEqual(M, m_media:get(Id, C)),
@@ -211,5 +227,5 @@ lifecycle() ->
 
 medium() -> #{<<"id">> => 123, <<"mime">> => <<"image/jpeg">>,
     <<"filename">> => <<"photo.jpg">>, <<"width">> => 100, <<"height">> => 75,
-    <<"placeholder_source">> => <<"photo.jpg">>, <<"placeholder_version">> => 2,
+    <<"placeholder_source">> => <<"photo.jpg">>, <<"placeholder_version">> => 3,
     <<"placeholder_data_url">> => <<"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">>}.

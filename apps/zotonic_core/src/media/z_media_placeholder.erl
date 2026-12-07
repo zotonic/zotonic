@@ -68,10 +68,27 @@ Rerunning it also queues older generator versions. `queue/2`, `generate/4` and
 `backfill/3` are trusted internal task APIs without ACL checks. This utility module has no
 template, HTTP or MQTT model routes.
 
+Representative color
+--------------------
+
+`placeholder_color` is the arithmetic mean of the quantized placeholder's visible
+RGB pixels, rounded to an uppercase `#RRGGBB` value. Transparent pixels are ignored;
+a fully transparent placeholder has no color (`undefined`). This approximates the
+source's average color, not its most frequent color or a mediaclass crop.
+The same ImageMagick invocation writes the GIF and returns at most 256 RGBA bytes
+for averaging in Erlang. No extra conversion or source read is needed.
+
+Read it with `m_media:get/2` from Erlang or `m.media[id].placeholder_color` in a
+template, subject to normal media access checks. Like the GIF, use it only when
+`placeholder_source` matches `source(Medium)`. It may be absent until generation
+finishes. Backfill regenerates older placeholders to add the color.
+The image tag does not automatically apply a solid background: doing so would
+fill transparent areas of the loaded image.
+
 Storage and lifecycle
 ---------------------
 
-The medium properties `placeholder_data_url`, `placeholder_source` and
+The medium properties `placeholder_data_url`, `placeholder_color`, `placeholder_source` and
 `placeholder_version` hold the completed result. Jobs are deduplicated by medium,
 source filename and generator version. Conversion uses the media preview job
 queue and sandboxed ImageMagick, with bounded retries on conversion errors.
@@ -86,7 +103,7 @@ its properties. Resized-preview cleanup does not affect these source placeholder
 
 -include_lib("zotonic.hrl").
 
--define(VERSION, 2).
+-define(VERSION, 3).
 
 %% Trusted internal task API; callers are responsible for authorization.
 -spec queue(Id, Context) -> ok when Id :: integer(), Context :: z:context().
@@ -116,7 +133,7 @@ source(_) -> undefined.
     when Medium :: term(), Filename :: binary().
 data_url(#{<<"placeholder_source">> := Filename, <<"placeholder_version">> := Version,
         <<"placeholder_data_url">> := <<"data:image/gif;base64,", Encoded/binary>> = Url}, Filename)
-    when (Version =:= 1 orelse Version =:= ?VERSION), byte_size(Url) =< 1024 ->
+    when (Version =:= 1 orelse Version =:= 2 orelse Version =:= ?VERSION), byte_size(Url) =< 1024 ->
     case re:run(Encoded, <<"^[A-Za-z0-9+/]+={0,2}$">>, [{capture, none}]) of
         match -> Url;
         nomatch -> undefined
@@ -135,7 +152,7 @@ generate(Id, Filename, Attempt, Context) ->
                     convert_legacy(Filename, Context)
             end,
             case Result of
-                {ok, Url} -> save(Id, Filename, Url, Context);
+                {ok, Url, Color} -> save(Id, Filename, Url, Color, Context);
                 {error, Reason} when Attempt < 3 ->
                     ?LOG_WARNING(#{text => <<"Retrying image placeholder generation">>,
                         in => zotonic_core, rsc_id => Id, result => error, reason => Reason}),
@@ -177,24 +194,39 @@ convert(File, Out, Installation, Context) ->
         maps:get(cmd, Installation), " ",
         z_filelib:os_filename(z_convert:to_list(File) ++ "[0]"),
         " -auto-orient -resize '8x8>' -channel A -threshold 50% +channel",
-        " +dither -colors 8 -strip ", z_filelib:os_filename(z_convert:to_list(Out))
+        " +dither -colors 8 -strip -write ", z_filelib:os_filename(z_convert:to_list(Out)),
+        " -depth 8 rgba:-"
     ]),
     Options = #{read => [File], write => [Out], max_size => 1024,
         media_runner_imagemagick => maps:with([major, tool], Installation)},
     case z_exec:run(imagemagick, Cmd, Options, Context) of
-        {ok, _} -> read_placeholder(Out);
+        {ok, Pixels} when byte_size(Pixels) > 0, byte_size(Pixels) =< 256,
+                byte_size(Pixels) rem 4 =:= 0 ->
+            read_placeholder(Out, average_color(Pixels, 0, 0, 0, 0));
+        {ok, _} -> {error, invalid_placeholder_pixels};
         {error, _} = Error -> Error
     end.
 
-read_placeholder(File) ->
+%% Average the quantized RGB channels, counting only visible pixels. The alpha
+%% threshold above makes every pixel either fully transparent or fully opaque.
+average_color(<<_, _, _, 0, Rest/binary>>, R, G, B, N) ->
+    average_color(Rest, R, G, B, N);
+average_color(<<R0, G0, B0, _, Rest/binary>>, R, G, B, N) ->
+    average_color(Rest, R + R0, G + G0, B + B0, N + 1);
+average_color(<<>>, _, _, _, 0) -> undefined;
+average_color(<<>>, R, G, B, N) ->
+    Hex = binary:encode_hex(<<(round(R / N)), (round(G / N)), (round(B / N))>>),
+    <<"#", Hex/binary>>.
+
+read_placeholder(File, Color) ->
     case file:read_file(File) of
         {ok, <<"GIF", _/binary>> = Data} when byte_size(Data) =< 512 ->
-            {ok, <<"data:image/gif;base64,", (base64:encode(Data))/binary>>};
+            {ok, <<"data:image/gif;base64,", (base64:encode(Data))/binary>>, Color};
         {ok, _} -> {error, invalid_placeholder};
         {error, _} = Error -> Error
     end.
 
-save(Id, Filename, Url, Context) ->
+save(Id, Filename, Url, Color, Context) ->
     Result = z_db:transaction(fun(Ctx) ->
         case z_db:qmap_props_row("select * from medium where id=$1 for update", [Id], Ctx) of
             {ok, Medium} ->
@@ -203,7 +235,8 @@ save(Id, Filename, Url, Context) ->
                         {ok, 1} = z_db:update(medium, Id, #{
                             <<"placeholder_source">> => Filename,
                             <<"placeholder_version">> => ?VERSION,
-                            <<"placeholder_data_url">> => Url
+                            <<"placeholder_data_url">> => Url,
+                            <<"placeholder_color">> => Color
                         }, Ctx),
                         saved;
                     _ -> stale
