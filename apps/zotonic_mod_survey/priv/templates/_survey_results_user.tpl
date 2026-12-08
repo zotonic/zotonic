@@ -1,8 +1,9 @@
 {# Personal results #}
 
 {% with m.survey.did_survey_results[id] as result %}
-    {% if id.survey_test_percentage %}
-        {% if id|survey_test_max_points as max_points %}
+    {# A form with a pass percentage but no questions with points is no test: show the answers #}
+    {% if id.survey_test_percentage and id|survey_test_max_points %}
+        {% with id|survey_test_max_points as max_points %}
             {% with result.points >= max_points * (id.survey_test_percentage / 100) as is_passed %}
                 <h2>
                     {{ (result.points / max_points * 100)|round }}% &ndash;
@@ -38,7 +39,7 @@
                     {% endfor %}
                 {% endif %}
             {% endwith %}
-        {% endif %}
+        {% endwith %}
     {% else %}
         {% for blk in id.blocks %}
             {% if blk.is_hide_result %}
