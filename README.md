@@ -66,6 +66,7 @@ You can find out more about Zotonic on http://zotonic.com, including:
 
 * [**Official documentation**](https://zotonic.com/developer-guide).
 * [**Release notes**](https://zotonic.com/docs/1643/release-notes).
+* [**Release procedure for maintainers**](release/README.md).
 
 Contributing
 ------------
