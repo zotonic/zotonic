@@ -751,9 +751,20 @@
 
 .survey-tools .survey-outline-controls {
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.3rem;
   flex-shrink: 0;
-  padding: 0 1rem 0.8rem;
+  padding: 0 0.75rem 0.65rem;
+}
+.survey-tools .survey-outline-controls > .btn {
+  min-width: 0;
+  min-height: 28px;
+  margin: 0;
+  padding: 0.25rem 0.45rem;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 .survey-tools .survey-outline-page-header {
   display: flex;
@@ -1463,21 +1474,33 @@ ol.pages > li {
 }
 .question-list > .block > .block-options .question-options:has(> .checkbox), .question-list > .block > .block-options .survey-question-settings {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  gap: 0.6rem 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.2rem 0.8rem;
+}
+.question-list > .block > .block-options .question-options:has(> .checkbox) > .form-group, .question-list > .block > .block-options .survey-question-settings > .form-group {
+  grid-column: 1/-1;
 }
 .question-list > .block > .block-options .survey-question-settings {
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--z-admin-table-border);
 }
-.question-list > .block > .block-options .survey-question-options-section > summary {
-  cursor: pointer;
-  padding-bottom: 0.4rem;
+.question-list > .block > .block-options .survey-question-options-section .form-group {
+  margin-bottom: 0.5rem;
 }
-.question-list > .block > .block-options .survey-question-options-section > summary:focus-visible {
-  outline: 2px solid var(--bs-primary);
-  outline-offset: 3px;
+.question-list > .block > .block-options .survey-question-options-section .checkbox {
+  margin: 0.15rem 0;
+}
+.question-list > .block > .block-options .survey-question-options-section .checkbox label, .question-list > .block > .block-options .survey-question-options-section label.checkbox {
+  min-height: 0;
+  padding-inline-start: 1.35rem;
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+.question-list > .block > .block-options .survey-question-options-section .checkbox input[type=checkbox] {
+  width: 1rem;
+  height: 1rem;
+  top: 0.15em;
 }
 .question-list > .block > .block-options .survey-question-options-section .survey-question-settings {
   margin-top: 0;

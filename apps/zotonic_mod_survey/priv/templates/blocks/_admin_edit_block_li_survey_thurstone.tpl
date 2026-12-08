@@ -124,8 +124,8 @@
         });
     {% endjavascript %}
 
-    <details class="survey-question-options-section">
-        <summary class="survey-question-section-title">{_ Question options _}</summary>
+    <section class="survey-question-options-section">
+        <h4 class="survey-question-section-title">{_ Question options _}</h4>
         <div class="row">
             <div class="col-md-6">
                 <div class="form-group view-expanded">
@@ -173,6 +173,6 @@
                 </label>
             </div>
         </div>
-    </details>
+    </section>
 {% endwith %}
 {% endblock %}
