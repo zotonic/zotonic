@@ -115,10 +115,6 @@ ZSurveyEditor.prototype.action = function(e) {
 			this.jump_go($(e.target).closest(".page-jump"));
 			e.preventDefault();
 			break;
-		case '#outline-toggle':
-			$("#survey-questions").toggleClass("hide-expanded");
-			e.preventDefault();
-			break;
 		case '#page-preview':
 		case '#question-preview':
 			// Collect args

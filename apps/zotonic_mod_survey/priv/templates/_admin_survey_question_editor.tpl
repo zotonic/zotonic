@@ -22,7 +22,7 @@
         <p class="survey-no-pages">{_ No question pages _}</p>
         </div>
 		<ul class="survey-add-actions">
-			<li><a href="#page-append" class="btn btn-default survey-add-action">{_ Add page _}</a></li>
+			<li><a href="#page-append" class="btn btn-default survey-add-action">{_ Add question page _}</a></li>
 		</ul>
         </section>
 	</div>

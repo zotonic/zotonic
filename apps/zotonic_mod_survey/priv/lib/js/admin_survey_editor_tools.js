@@ -389,7 +389,6 @@
 
     ZSurveyEditorTools.prototype.go = function (node) {
         if (!node?.isConnected) return;
-        document.getElementById('survey-questions')?.classList.remove('hide-expanded');
         this.pages.querySelector('.survey-current')?.classList.remove('survey-current');
         const block = node.closest('.block, .page-jump') || node;
         if (!block.matches('.page')) block.classList.add('survey-current');

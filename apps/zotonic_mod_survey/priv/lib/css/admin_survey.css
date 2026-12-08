@@ -1533,17 +1533,9 @@ ol.pages > li {
   margin-top: 0.5rem;
 }
 
-.hide-expanded .question-list > .block > .block-options .view-expanded {
-  display: none;
-}
-
 label.block-type {
   padding: 4px;
   color: var(--z-admin-text-light);
-}
-
-.hide-expanded .view-expanded {
-  display: none;
 }
 
 #survey .shortanswer input,
