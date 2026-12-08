@@ -7,3 +7,4 @@
 !rebar*
 !src/
 !VERSION
+!tools/
