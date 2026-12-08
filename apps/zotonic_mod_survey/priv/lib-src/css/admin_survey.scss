@@ -311,18 +311,29 @@ ol.pages {
     }
     .question-options:has(> .checkbox), .survey-question-settings {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-        gap: 0.6rem 1.2rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: 0.2rem 0.8rem;
+        > .form-group { grid-column: 1 / -1; }
     }
     .survey-question-settings {
         margin-top: 1rem;
         padding-top: 1rem;
         border-top: 1px solid var(--z-admin-table-border);
     }
-    .survey-question-options-section > summary {
-        cursor: pointer;
-        padding-bottom: 0.4rem;
-        &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 3px; }
+    .survey-question-options-section {
+        .form-group { margin-bottom: 0.5rem; }
+        .checkbox { margin: 0.15rem 0; }
+        .checkbox label, label.checkbox {
+            min-height: 0;
+            padding-inline-start: 1.35rem;
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+        .checkbox input[type="checkbox"] {
+            width: 1rem;
+            height: 1rem;
+            top: 0.15em;
+        }
     }
     .survey-question-options-section .survey-question-settings {
         margin-top: 0;

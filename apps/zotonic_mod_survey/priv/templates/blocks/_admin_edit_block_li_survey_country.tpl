@@ -22,10 +22,10 @@
 {% endblock %}
 
 {% block widget_content_nolang %}
-    <details class="survey-question-options-section view-expanded">
-        <summary class="survey-question-section-title">{_ Question options _}</summary>
+    <section class="survey-question-options-section view-expanded">
+        <h4 class="survey-question-section-title">{_ Question options _}</h4>
         <div class="survey-question-settings">
             {% include "blocks/_admin_survey_question_options.tpl" %}
         </div>
-    </details>
+    </section>
 {% endblock %}

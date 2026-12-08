@@ -32,6 +32,9 @@
         <textarea class="form-control" id="block-{{name}}-choices" name="blocks[].choices" rows="4">{{ blk.choices }}</textarea>
     </div>
 
+
+    <section class="survey-question-options-section">
+        <h4 class="survey-question-section-title">{_ Question options _}</h4>
     <div class="form-group view-expanded question-options">
         <div class="checkbox">
             <label>
@@ -42,4 +45,5 @@
 
         {% include "blocks/_admin_survey_question_options.tpl" %}
     </div>
+    </section>
 {% endblock %}

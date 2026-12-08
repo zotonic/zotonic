@@ -30,6 +30,9 @@
 {% endblock %}
 
 {% block widget_content_nolang %}
+    <section class="survey-question-options-section">
+        <h4 class="survey-question-section-title">{_ Question options _}</h4>
+
 <div class="row">
     <div class="col-md-5 form-group view-expanded">
         <label class="control-label" for="block-{{name}}-style">{_ Button style _}</label>
@@ -74,5 +77,6 @@
     </div>
 </div>
 
+    </section>
 {% endblock %}
 
