@@ -61,8 +61,8 @@
 
 <div class="form-group view-expanded question-options label-floating">
     <input class="form-control" type="text" id="block-{{name}}-target" name="blocks[].target" value="{{ blk.target }}" placeholder="{_ Question label _}" />
-    <label class="control-label" for="block-{{name}}-target">{_ Jump to this question label (must be on an other page below) _}</label>
-    <p class="help-block">{_ Jump to a question on a next page. _} {% trans "Use “{submit}” to create a submit button, or “{stop}” to create a stop button." submit="submit" stop="stop" %}</p>
+    <label class="control-label" for="block-{{name}}-target">{_ Jump to this question label _}</label>
+    <p class="help-block">{_ The first matching question is used, searching from the start of the survey. _} {% trans "Use “{submit}” to create a submit button, or “{stop}” to create a stop button." submit="submit" stop="stop" %}</p>
 </div>
 
 <div class="form-group question-options">

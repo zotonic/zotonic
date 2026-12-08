@@ -1,4 +1,5 @@
 {% include "_js_include_jquery.tpl" %}
+{% include "_admin_undo.tpl" %}
 
 {% lib
     "js/bootstrap3/bootstrap.min.js"
@@ -19,6 +20,8 @@
     "js/apps/admin-common.js"
     "js/admin-validation.js"
     "js/admin-dropdown.js"
+    "js/admin-undo.js"
+    "js/admin-edit-language-scroll.js"
 
     "js/jquery.ui.nestedSortable.js"
 

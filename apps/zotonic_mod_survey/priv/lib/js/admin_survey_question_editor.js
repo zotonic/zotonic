@@ -6,33 +6,11 @@ function ZSurveyEditor() {
 	var self = this;
 	$('#admin-survey-questions').on('click', 'a', function(e) { self.action(e); });
 
-	$(".pages").sortable({
-		//helper: 'clone',
-		handle: '.page-header',
-		revert: 'invalid',
-		axis: 'y',
-		start: function(event, ui) {
-			z_editor_save(ui.item);
-			z_editor_remove(ui.item);
-		},
-		stop: function(event, ui) {
-			z_editor_add(ui.item);
-		}
-	});
 
 	this.set_page_sorters($(".pages"));
 
-	$('#modal-question .col-md-4').hover(
-		function () {
-			$(this).addClass("hover");
-		},
-		function() {
-			$(this).removeClass("hover");
-		});
-
-	$('#modal-question .col-md-4').on('click', function(e) {
+	$('#modal-question [data-block-type]').on('click', function() {
 		$('#modal-question').modal('hide');
-		$('#modal-question .hover').removeClass('hover');
 		self.question_add_select($(this).attr('data-block-type'));
 	});
 
@@ -61,16 +39,18 @@ ZSurveyEditor.prototype.action = function(e) {
 		case '#question-up':
 		case '#question-down':
 			e.preventDefault();
-		    event.stopPropagation();
+		    e.stopPropagation();
 		    let $block = $(e.target).closest('.block');
+		    const node = $block[0];
+		    const move = {node, parent: node.parentElement, next: node.nextElementSibling, previous: node.previousElementSibling};
 		    let top = $block.offset().top;
-		    let $editcol = $('#editcol-wrapper');
+		    let $editcol = $block.closest('#editcol-wrapper');
 		    let etop = $editcol.scrollTop();
 		    z_editor_save($block);
 		    z_editor_remove($block);
 		    if ($(e.target).attr('href') == '#question-down') {
 			    if ($block.next('.block').length == 0) {
-			    	// Last of page, move to bottom of previous page
+				// Last of page, move to top of next page
 			    	let page = $(e.target).closest('.page').next('.page');
 			    	if (page.length > 0) {
 			    		page.find(".question-list").prepend($block);
@@ -90,12 +70,15 @@ ZSurveyEditor.prototype.action = function(e) {
 				}
 			}
 		    z_editor_add($block);
+		    if (node.parentElement !== move.parent || node.nextElementSibling !== move.next) {
+			$block.trigger('survey:reordered', [move]);
+		    }
 		    $block.closest('form').trigger('change');
 		    $block.effect("highlight", {}, 1000)
 		    	.find(".widget").effect("highlight", {}, 1000);
 		    let delta = $block.offset().top - top;
 		    if ($editcol.length) {
-			    $('#editcol-wrapper').scrollTop(etop + delta);
+			    $editcol.scrollTop(etop + delta);
 			} else {
 				window.scrollTo({ top: window.scrollY + delta, behavior: 'smooth' });
 			}
@@ -151,6 +134,7 @@ ZSurveyEditor.prototype.action = function(e) {
 
 
 ZSurveyEditor.prototype.question_new = function(e, where) {
+    window.z_survey_editor_tools?.setQuestionPageExpanded($(e.target).closest('.page')[0], true);
 	this._event_target = e.target;
 	this._event_where = where;
 	$('#modal-question').modal();
@@ -199,18 +183,20 @@ ZSurveyEditor.prototype.question_add_select = function(block) {
 	});
 };
 
-ZSurveyEditor.prototype.question_delete = function(id) {
-	z_dialog_confirm({
-		text: z_translate("Are you sure you want to delete this question?"),
-		ok: z_translate("Delete"),
-		on_confirm: function() {
-					$('#'+id).fadeOut('fast',
-							function() {
-								z_editor_remove($(this));
-								this.remove();
-							});
-					}
+// Deletions are reversible through the shared undo banner.
+ZSurveyEditor.prototype.delete_item = function(id) {
+	$('#'+id).fadeOut('fast', function() {
+		if (window.z_survey_editor_tools) {
+			window.z_survey_editor_tools.deleteItem(this);
+		} else {
+			z_editor_remove($(this));
+			this.remove();
+		}
 	});
+};
+
+ZSurveyEditor.prototype.question_delete = function(id) {
+	this.delete_item(id);
 };
 
 ZSurveyEditor.prototype.page_new = function(e, where) {
@@ -237,41 +223,31 @@ ZSurveyEditor.prototype.page_new = function(e, where) {
 };
 
 ZSurveyEditor.prototype.set_page_sorters = function(p) {
-	$(".question-list", p).sortable({
-		//helper: 'clone',
-		handle: '.drag-handle',
-		revert: 'invalid',
-		axis: 'y',
-		connectWith: ".question-list",
-		start: function(event, ui) {
-			z_editor_save(ui.item);
-			z_editor_remove(ui.item);
-		},
-		stop: function(event, ui) {
-			z_editor_add(ui.item);
-		}
-	});
 	$(".jump-list", p).sortable({
 		helper: 'clone',
 		handle: '.drag-handle',
 		revert: 'invalid',
 		connectWith: ".jump-list",
-		axis: 'y'
+		axis: 'y',
+		start: function(event, ui) {
+			const node = ui.item[0];
+			ui.item.data('survey-move', {node, parent: node.parentElement,
+				next: ui.item.nextAll('.page-jump').first()[0] || null,
+				previous: ui.item.prevAll('.page-jump').first()[0] || null});
+		},
+		stop: function(event, ui) {
+			const move = ui.item.data('survey-move');
+			ui.item.removeData('survey-move');
+			if (move && (move.node.parentElement !== move.parent || (ui.item.nextAll('.page-jump').first()[0] || null) !== move.next)) {
+				ui.item.trigger('survey:reordered', [move]);
+				ui.item.closest('form').trigger('z:editorChange');
+			}
+		}
 	});
 };
 
 ZSurveyEditor.prototype.page_delete = function(id) {
-	z_dialog_confirm({
-		text: z_translate("Are you sure you want to delete this page?<br/>This also deletes all questions on this page."),
-		ok: z_translate("Delete"),
-		on_confirm: function() {
-					$('#'+id).fadeOut('fast',
-							function() {
-								z_editor_remove($(this));
-								this.remove();
-							});
-					}
-	});
+	this.delete_item(id);
 };
 
 ZSurveyEditor.prototype.jump_new = function(e) {
@@ -287,6 +263,8 @@ ZSurveyEditor.prototype.jump_new = function(e) {
 		.attr('name', 'jump-target-'+id)
 		.attr('id', 'jump-target-'+id)
 		.removeClass('nosubmit');
+    $(".page-jump-condition > label", g).attr('for', 'jump-condition-'+id);
+    $(".page-jump-destination > label", g).attr('for', 'jump-target-'+id);
 	$(e.target)
 		.closest('.jumps')
 		.children('.jump-list')
@@ -294,15 +272,15 @@ ZSurveyEditor.prototype.jump_new = function(e) {
 };
 
 ZSurveyEditor.prototype.jump_delete = function(id) {
-	z_dialog_confirm({
-		text: z_translate("Are you sure you want to delete this page jump?"),
-		ok: z_translate("Delete"),
-		on_confirm: function() { $('#'+id).fadeOut('fast', function() { this.remove(); }); }
-	});
+	this.delete_item(id);
 };
 
 ZSurveyEditor.prototype.jump_go = function($jump) {
 	var $target_input = $(".jump-target", $jump);
+	if (window.z_survey_editor_tools) {
+		window.z_survey_editor_tools.goTarget($target_input[0]);
+		return;
+	}
 	var target_name = $target_input.val();
 	var $target = $('input.block-name').filter(function() { return $(this).val() == target_name; });
 
