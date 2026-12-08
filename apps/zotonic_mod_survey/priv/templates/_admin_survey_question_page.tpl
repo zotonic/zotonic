@@ -6,15 +6,13 @@
 		<ul class="dropdown-menu dropdown-menu-right" role="menu">
 			<li><a tabindex="-1" href="#question-prepend">{_ Add question _}</a></li>
 			<li class="divider"></li>
-			<li><a tabindex="-1" href="#page-above">{_ Add page above _}</a></li>
-			<li><a tabindex="-1" href="#page-below">{_ Add page below _}</a></li>
+			<li><a tabindex="-1" href="#page-above">{_ Add question page above _}</a></li>
+			<li><a tabindex="-1" href="#page-below">{_ Add question page below _}</a></li>
 			<li class="divider"></li>
-			<li><a tabindex="-1" href="#page-delete">{_ Delete page _}</a></li>
+			<li><a tabindex="-1" href="#page-delete">{_ Delete question page _}</a></li>
 			<li class="divider"></li>
             <li><a tabindex="-1" href="#questions-expand-all" class="survey-questions-expand-all">{_ Expand all _}</a></li>
             <li><a tabindex="-1" href="#questions-collapse-all" class="survey-questions-collapse-all">{_ Collapse all _}</a></li>
-            <li class="divider"></li>
-			<li><a tabindex="-1" href="#outline-toggle">{_ Toggle outline view _}</a></li>
 		</ul>
         </div>
     </header>
