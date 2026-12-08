@@ -253,8 +253,6 @@ schema() -> [
         retired_at timestamptz
     )",
     "create index if not exists filename_cafs_hash on filename_cafs(hash)",
-    "create index if not exists medium_upload_digest on medium(digest, size)
-        where is_deletable_file and digest is not null",
     "create table if not exists cafs_pin (
         owner varchar(200) not null,
         hash varchar(64) not null references cafs(hash),

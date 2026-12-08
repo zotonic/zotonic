@@ -342,6 +342,9 @@ model_pgsql() ->
     )",
 
     "CREATE INDEX IF NOT EXISTS medium_rootname_key ON medium (rootname)",
+    "CREATE INDEX IF NOT EXISTS medium_preview_filename_key ON medium (preview_filename)",
+    "CREATE INDEX IF NOT EXISTS medium_upload_digest ON medium (digest, size)
+        WHERE is_deletable_file AND digest IS NOT NULL",
 
     % Table: predicate_category
     % Defines which categories are valid for a predicate as subject or object

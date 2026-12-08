@@ -366,6 +366,8 @@ upgrade(C, Database, Schema) ->
     ok = pivot_page_path(C, Database, Schema),
     ok = medium_update_function_check(C, Database, Schema),
     ok = medium_digest_field(C, Database, Schema),
+    ok = medium_preview_filename_index(C),
+    ok = medium_upload_digest_index(C),
     ok.
 
 
@@ -1113,6 +1115,19 @@ medium_size_bigint(C, Database, Schema) ->
             {ok,[],[]} = epgsql:squery(C, "alter table medium alter column size type bigint"),
             ok
     end.
+
+%% Index preview references for media lookup and legacy file cleanup.
+medium_preview_filename_index(C) ->
+    {ok, [], []} = epgsql:squery(C,
+        "CREATE INDEX IF NOT EXISTS medium_preview_filename_key ON medium (preview_filename)"),
+    ok.
+
+%% Index owned originals for upload deduplication by digest and size.
+medium_upload_digest_index(C) ->
+    {ok, [], []} = epgsql:squery(C,
+        "CREATE INDEX IF NOT EXISTS medium_upload_digest ON medium (digest, size) "
+        "WHERE is_deletable_file AND digest IS NOT NULL"),
+    ok.
 
 medium_digest_field(C, Database, Schema) ->
     case has_column(C, "medium", "sha1", Database, Schema) of
