@@ -2033,6 +2033,7 @@ delete_failed_messages(StatusSites) ->
                          QEmail#email_queue.recipient,
                          QEmail#email_queue.retry,
                          QEmail#email_queue.last_error,
+                         QEmail#email_queue.email,
                          QEmail#email_queue.pickled_context};
                     {ok, _} ->
                         false;
@@ -2048,15 +2049,35 @@ delete_failed_messages(StatusSites) ->
         {atomic, NotifyList} ->
             lists:foreach(
                 fun
-                    ({Id, Recipient, RetryCt, LastError, PickledContext}) ->
+                    ({Id, Recipient, RetryCt, LastError, Email, PickledContext}) ->
+                        Context = z_context:depickle(PickledContext),
+                        Status = exhausted_status(LastError),
                         z_notifier:notify(#email_failed{
                             message_nr=Id,
                             recipient=Recipient,
                             is_final=true,
                             reason=retry,
                             retry_ct=RetryCt,
-                            status= exhausted_status(LastError)
-                        }, z_context:depickle(PickledContext));
+                            status=Status
+                        }, Context),
+                        % Log after the transaction commits, just like send failures.
+                        z_notifier:notify(#zlog{
+                            user_id = z_acl:user(Context),
+                            props = #log_email{
+                                severity = ?LOG_LEVEL_ERROR,
+                                mailer_status = error,
+                                mailer_message = Status,
+                                message_nr = Id,
+                                envelop_to = recipient_email_address(Recipient),
+                                envelop_from = <<>>,
+                                to_id = proplists:get_value(recipient_id, Email#email.vars),
+                                from_id = z_acl:user(Context),
+                                content_id = proplists:get_value(id, Email#email.vars),
+                                other_id = proplists:get_value(list_id, Email#email.vars),
+                                message_template = Email#email.html_tpl,
+                                props = [{reason, retries_exceeded}, {retry_ct, RetryCt}]
+                            }
+                        }, Context);
                     (false) ->
                         ok
                 end,
