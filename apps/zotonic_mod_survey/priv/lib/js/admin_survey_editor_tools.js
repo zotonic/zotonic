@@ -1,0 +1,1109 @@
+/* global cotonic, jQuery, z_editor_save, z_editor_remove, z_editor_add */
+/* Survey authoring aids. The existing named inputs remain the source of truth. */
+(function () {
+    'use strict';
+
+    const targetSelector = 'input.jump-target, input[name="blocks[].target"]';
+    const normalize = text => text.toLocaleLowerCase().trim();
+    let decoder;
+    function plainText(text) {
+        decoder ||= document.createElement('textarea');
+        // Decode entities as text, never insert survey content into the live DOM.
+        decoder.innerHTML = text.replace(/<[^>]*>/g, ' ');
+        return decoder.value.replace(/\s+/g, ' ').trim();
+    }
+    const fieldValue = field => (field.id ? window.tinymce?.get(field.id)?.getContent() : undefined) ?? field.value;
+    const matches = (entry, query) => normalize(entry.search).includes(normalize(query));
+    const counts = entries => entries.reduce((result, entry) => {
+        result.set(entry.name, (result.get(entry.name) || 0) + 1);
+        return result;
+    }, new Map());
+
+    function destinations(entries) {
+        return entries.filter(entry => entry.name
+            && !['stop', 'submit'].includes(entry.name));
+    }
+
+    // Build routes from the current editor state without evaluating expressions.
+    function flowRoutes(pages, entries) {
+        const resolve = target => {
+            if (['stop', 'submit'].includes(target)) return {terminal: target};
+            const entry = entries.find(candidate => candidate.name === target);
+            return {entry, page: entry?.page, issue: target ? targetIssue(entries, target) : 'missing'};
+        };
+        return pages.map((page, index) => {
+            let unconditional = false;
+            const rules = page.rules.map(rule => {
+                const route = {...rule, kind: 'rule', ...resolve(rule.target), shadowed: unconditional};
+                if (rule.target && !rule.condition) unconditional = true;
+                return route;
+            });
+            const buttons = page.buttons.map(control => ({...control, kind: 'button', ...resolve(control.target)}));
+            const fallback = unconditional ? [] : [{kind: 'next',
+                ...(index + 1 < pages.length ? {page: index + 2} : {terminal: 'submit'})}];
+            return [...buttons, ...rules, ...fallback];
+        });
+    }
+
+    // Quote DOT strings, including backslashes, so survey text stays literal labels.
+    const dotString = value => JSON.stringify(String(value));
+    const shortLabel = value => value.length > 65 ? value.slice(0, 62) + '…' : value;
+    function flowRouteLabel(route, page, text) {
+        if (route.kind === 'button') return `${text.flowButton}: ${route.source?.name || text.unnamed}`;
+        if (route.kind === 'rule') return route.condition || text.flowAlways;
+        return page.rules.length ? text.flowOtherwise : text.flowNext;
+    }
+
+    function flowDot(pages, routes, text) {
+        const lines = ['digraph survey {',
+            'graph [rankdir=TB, bgcolor="transparent", nodesep=0.4, ranksep=0.7];',
+            'node [shape=box, style="rounded,filled", fillcolor="#eaf6fc", color="#139bc4", fontname="Arial", fontsize=12];',
+            'edge [fontname="Arial", fontsize=10, arrowsize=0.7];'];
+        pages.forEach((page, index) => {
+            const label = `${text.page} ${index + 1}\n${shortLabel(page.entries.map(entry => entry.name || text.unnamed).join(', '))}`;
+            lines.push(`p${index + 1} [id="flow-page-${index + 1}", label=${dotString(label)}];`);
+        });
+        const terminals = new Set();
+        routes.forEach((edges, index) => edges.forEach((route, edgeIndex) => {
+            const target = route.page ? `p${route.page}` : route.terminal || `missing_${index}_${edgeIndex}`;
+            if (!route.page && !terminals.has(target)) {
+                terminals.add(target);
+                lines.push(`${target} [shape=oval, fillcolor="${route.terminal ? '#eef4e8' : '#fff3cd'}", label=${dotString(route.terminal ? text[route.terminal] : (route.target || text.clear) + '\n' + text.missing)}];`);
+            }
+            const label = flowRouteLabel(route, pages[index], text);
+            const color = route.issue || route.shadowed ? '#b87400' : route.kind === 'button' ? '#8054b3' : '#1685ad';
+            const style = route.shadowed ? 'dotted' : route.kind === 'next' ? 'dashed' : 'solid';
+            lines.push(`p${index + 1} -> ${target} [id="flow-edge-${index}-${edgeIndex}", label=${dotString(shortLabel(label))}, color="${color}", style="${style}", constraint=${route.page && route.page <= index + 1 ? 'false' : 'true'}];`);
+        }));
+        return lines.concat('}').join('\n');
+    }
+
+    let vizScript;
+    function loadFlowViz(url) {
+        if (typeof window.Viz === 'function') return Promise.resolve(window.Viz);
+        if (!vizScript) {
+            vizScript = new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = url;
+                script.onload = () => typeof window.Viz === 'function' ? resolve(window.Viz) : reject(new Error('Viz unavailable'));
+                script.onerror = () => { script.remove(); reject(new Error('Viz failed to load')); };
+                document.head.append(script);
+            }).catch(error => { vizScript = undefined; throw error; });
+        }
+        return vizScript;
+    }
+
+    function targetIssue(entries, name) {
+        if (!name || ['stop', 'submit'].includes(name)) return null;
+        const found = entries.filter(entry => entry.name === name);
+        if (!found.length) return 'missing';
+        if (found.length > 1) return 'ambiguous';
+        return null;
+    }
+
+    // Pixels per second; a stationary pointer continues scrolling at the edge.
+    function outlineScrollSpeed(rect, x, y) {
+        if (x < rect.left || x > rect.right || y < rect.top || y > rect.bottom) return 0;
+        const edge = Math.min(60, (rect.bottom - rect.top) / 3);
+        if (edge <= 0) return 0;
+        if (y < rect.top + edge) return -600 * (1 - (y - rect.top) / edge);
+        if (y > rect.bottom - edge) return 600 * (1 - (rect.bottom - y) / edge);
+        return 0;
+    }
+
+    function button(text, action) {
+        const element = document.createElement('button');
+        element.type = 'button';
+        element.className = 'btn btn-default';
+        element.textContent = text;
+        element.addEventListener('click', action);
+        return element;
+    }
+
+    function appendQuestionLabel(control, name, title) {
+        const label = document.createElement('strong');
+        label.className = 'survey-item-name';
+        label.textContent = name;
+        control.append(label);
+        if (title) {
+            const caption = document.createElement('span');
+            caption.className = 'survey-item-caption';
+            caption.textContent = title;
+            control.append(caption);
+        }
+    }
+
+    function ZSurveyEditorTools(root) {
+        if (!root) return;
+        const tools = root.querySelector('.survey-tools');
+        const pages = root.querySelector('ol.pages');
+        if (!tools || !pages) return;
+        this.root = root;
+        this.tools = tools;
+        this.pages = pages;
+        this.text = tools.dataset;
+        this.cache = new Map();
+        this.entries = [];
+        this.collapsedPages = new WeakSet();
+        this.manuallyExpandedPages = new WeakSet();
+        this.dialogTemplate = tools.querySelector('.survey-destination-template');
+        this.outlineSearch = tools.querySelector('#survey-outline-search');
+        tools.hidden = false;
+        root.classList.add('survey-with-tools');
+        const layout = () => {
+            cancelAnimationFrame(this.layoutFrame);
+            this.layoutFrame = requestAnimationFrame(() => {
+                this.resizeColumns();
+                this.trackCurrentQuestion();
+            });
+        };
+        window.addEventListener('resize', layout);
+        window.visualViewport?.addEventListener('resize', layout);
+        window.visualViewport?.addEventListener('scroll', layout);
+        window.addEventListener('scroll', event => {
+            if (!root.contains(event.target)) layout();
+        }, {capture: true, passive: true});
+        this.resizeObserver = new ResizeObserver(layout);
+        // Opening a tab or loading an editor can move the survey without resizing it.
+        // Observe its surrounding layout as well as the sticky header stack.
+        for (let element = root; element; element = element.parentElement) {
+            this.resizeObserver.observe(element);
+        }
+        document.querySelectorAll('.navbar-fixed-top, #translation-tabs').forEach(header => {
+            this.resizeObserver.observe(header);
+        });
+        jQuery(document).on('shown.bs.tab.surveyColumns', layout);
+        pages.addEventListener('click', event => {
+            const toggle = event.target.closest('.survey-page-toggle');
+            if (toggle) {
+                const page = toggle.closest('.page');
+                this.setQuestionPageExpanded(page, page.classList.contains('survey-page-collapsed'));
+                layout();
+            }
+        });
+        // Delegate so cloned/new pages get the same menu actions.
+        pages.addEventListener('click', event => {
+            const control = event.target.closest('.survey-questions-expand-all, .survey-questions-collapse-all');
+            if (!control) return;
+            event.preventDefault();
+            const expanded = control.classList.contains('survey-questions-expand-all');
+            this.setQuestionPagesExpanded(expanded, control.closest('.page'));
+            layout();
+        });
+        pages.addEventListener('focusin', event => this.selectOutline(event.target.closest('.block, .page-jump')));
+        layout();
+
+        this.outlineSearch.addEventListener('input', () => this.renderOutline());
+        tools.querySelector('.survey-show-flow').addEventListener('click', () => this.openFlow());
+        this.tools.querySelector('.survey-expand-all').addEventListener('click', () => this.setAllPagesExpanded(true));
+        this.tools.querySelector('.survey-collapse-all').addEventListener('click', () => this.setAllPagesExpanded(false));
+        // Search is not survey content, and Enter must not submit the resource form.
+        ['input', 'change'].forEach(type => tools.addEventListener(type, event => event.stopPropagation()));
+        tools.addEventListener('keydown', event => {
+            if (event.key === 'Enter' && event.target.matches('input[type="search"]')) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+        });
+        tools.querySelector('.survey-check').addEventListener('click', () => {
+            this.cache = new Map();
+            this.refresh();
+        });
+        pages.addEventListener('input', () => this.schedule());
+        pages.addEventListener('change', () => this.schedule());
+        jQuery(pages).on('sortupdate', () => this.schedule());
+        jQuery(pages).on('survey:reordered', (event, move) => this.offerMoveUndo(move));
+        jQuery(root.closest('form')).on('z:editorChange.surveyTools', () => this.schedule());
+        jQuery(document).on('shown.bs.tab.surveyTools', '.language-tabs a', () => this.schedule());
+
+        // Observe structure only, ignoring TinyMCE and our own diagnostic elements.
+        this.observer = new MutationObserver(records => {
+            const structural = node => node.nodeType === 1 && (
+                node.matches('.page, .block, .page-jump, .block-name')
+                || node.querySelector('.page, .block, .page-jump, .block-name'));
+            if (records.some(record => [...record.addedNodes, ...record.removedNodes].some(structural))) {
+                this.schedule();
+            }
+        });
+        this.observer.observe(pages, {childList: true, subtree: true});
+        this.refresh();
+    }
+
+    ZSurveyEditorTools.prototype.schedule = function () {
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => this.refresh(), 250);
+    };
+
+    // Questions determine document height; only navigation is bounded by the viewport.
+    ZSurveyEditorTools.prototype.resizeColumns = function () {
+        if (!this.root.isConnected || !this.root.getClientRects().length) return;
+        const viewport = window.visualViewport;
+        let top = viewport?.offsetTop || 0;
+        let bottom = top + (viewport?.height || window.innerHeight);
+        let scrollportTop = 0;
+        this.scrollContainer = window;
+        for (let parent = this.root.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+            if (/(auto|scroll)/.test(getComputedStyle(parent).overflowY)) {
+                const rect = parent.getBoundingClientRect();
+                scrollportTop = rect.top + parent.clientTop;
+                top = Math.max(top, scrollportTop);
+                bottom = Math.min(bottom, scrollportTop + parent.clientHeight);
+                this.scrollContainer = parent;
+                break;
+            }
+        }
+        // Account for the admin bar and wrapped sticky language tabs.
+        document.querySelectorAll('.navbar-fixed-top, #translation-tabs').forEach(header => {
+            if (!header.getClientRects().length) return;
+            const style = getComputedStyle(header);
+            if (style.position === 'fixed' || style.position === 'sticky') {
+                top = Math.max(top, (parseFloat(style.top) || 0) + header.getBoundingClientRect().height);
+            }
+        });
+        // The measured header stack already includes the full sticky offset.
+        this.viewable = {top, bottom};
+        const height = Math.max(0, Math.floor(bottom - Math.max(this.viewable.top, this.root.getBoundingClientRect().top) - 16));
+        // Sticky insets use scrollport coordinates; navigation uses viewport coordinates.
+        // Frontend editor panels already start below their toolbar.
+        const values = {'--survey-outline-top': Math.max(0, top - scrollportTop) + 'px', '--survey-outline-height': height + 'px'};
+        Object.entries(values).forEach(([name, value]) => {
+            if (this.root.style.getPropertyValue(name) !== value) this.root.style.setProperty(name, value);
+        });
+        this.root.classList.toggle('survey-compact', this.root.clientWidth < 640);
+    };
+
+    ZSurveyEditorTools.prototype.selectOutline = function (node) {
+        if (!node) return;
+        this.currentNode = node;
+        const page = node.closest('.page');
+        this.outlineButtons?.forEach((control, target) => {
+            const active = target === node || target === page;
+            control.classList.toggle('is-current', active);
+            if (active) control.setAttribute('aria-current', 'true');
+            else control.removeAttribute('aria-current');
+        });
+    };
+
+    // Leave room for the sticky page header when following or navigating to questions.
+    ZSurveyEditorTools.prototype.questionViewportTop = function (node) {
+        const header = node.closest('.page')?.querySelector(':scope > .survey-page-header');
+        return this.viewable.top + (header?.getBoundingClientRect().height || 0);
+    };
+
+    ZSurveyEditorTools.prototype.trackCurrentQuestion = function () {
+        const viewport = this.viewable;
+        if (!viewport) return;
+        const entry = this.entries.find(({node}) => {
+            const rect = node.getBoundingClientRect();
+            return rect.bottom > this.questionViewportTop(node) + 24 && rect.top < viewport.bottom;
+        });
+        if (entry) {
+            this.selectOutline(entry.node);
+            this.revealOutlineQuestion(entry.node);
+        }
+    };
+
+    // Scroll only the navigation pane; never move the question being read.
+    ZSurveyEditorTools.prototype.revealOutlineQuestion = function (node) {
+        if (this.outlineDragging || this.outlineSearch.value.trim()) return;
+        const control = this.outlineButtons.get(node);
+        if (!control) return;
+        const page = node.closest('.page');
+        const previous = this.followedPage;
+        if (previous && previous !== page && !this.manuallyExpandedPages.has(previous)) {
+            this.setPageExpanded(previous, false, false);
+        }
+        this.followedPage = page;
+        if (this.collapsedPages.has(page)) this.setPageExpanded(page, true, false);
+        const nav = this.tools.querySelector('.survey-outline');
+        const viewport = nav.getBoundingClientRect();
+        if (!nav.clientHeight) return;
+        const rect = control.getBoundingClientRect();
+        const top = viewport.top + nav.clientTop + 4;
+        const bottom = viewport.top + nav.clientTop + nav.clientHeight - 4;
+        if (rect.top < top) nav.scrollTop += rect.top - top;
+        else if (rect.bottom > bottom) nav.scrollTop += Math.min(rect.bottom - bottom, rect.top - top);
+    };
+
+    ZSurveyEditorTools.prototype.pageNumber = function (node) {
+        return [...this.pages.children].indexOf(node.closest('.page')) + 1;
+    };
+
+    ZSurveyEditorTools.prototype.setQuestionPagesExpanded = function (expanded, anchor) {
+        this.resizeColumns();
+        const header = anchor.querySelector(':scope > .survey-page-header');
+        const top = Math.max(this.viewable.top, header.getBoundingClientRect().top);
+        [...this.pages.children].forEach(page => this.setQuestionPageExpanded(page, expanded));
+        // Use the page's natural position: a sticky header's rectangle can stay
+        // unchanged even though expanding earlier pages moved its content far away.
+        this.scrollContainer.scrollBy({
+            top: anchor.getBoundingClientRect().top - top,
+            behavior: 'instant'
+        });
+        this.selectOutline(anchor);
+        header.querySelector('.dropdown-toggle')?.focus({preventScroll: true});
+    };
+
+    // Hide content without disabling or recreating form fields or rich-text editors.
+    ZSurveyEditorTools.prototype.setQuestionPageExpanded = function (page, expanded) {
+        if (!page) return;
+        page.classList.toggle('survey-page-collapsed', !expanded);
+        const sections = [...page.children].filter(section => section.matches('.questions, .jumps'));
+        sections.forEach(section => {
+            section.id = page.id + (section.matches('.questions') ? '-questions' : '-jumps');
+            section.hidden = !expanded;
+        });
+        const toggle = page.querySelector('.survey-page-toggle');
+        toggle.setAttribute('aria-expanded', String(expanded));
+        toggle.setAttribute('aria-controls', sections.map(section => section.id).join(' '));
+    };
+
+    ZSurveyEditorTools.prototype.refresh = function () {
+        if (this.outlineDragging) { this.schedule(); return; }
+        [...this.pages.children].forEach(page => {
+            this.setQuestionPageExpanded(page, !page.classList.contains('survey-page-collapsed'));
+        });
+        const language = document.querySelector('#translation-tabs li.active[lang], .language-tabs li.active[lang]')?.getAttribute('lang');
+        this.entries = [...this.pages.querySelectorAll('.question-list > .block')].map(node => {
+            const name = node.querySelector('input.block-name')?.value || '';
+            const fields = [...node.querySelectorAll('input[name], textarea[name]')]
+                .filter(field => /blocks\[\]\.((prompt|body|title|explanation)(\$|$)|answers\[\]\.option)/.test(field.name));
+            const captions = fields.filter(field => /\.(prompt|body|title)(\$|$)/.test(field.name));
+            const caption = captions.find(field => field.name.endsWith('$' + language) && fieldValue(field))
+                || captions.find(field => fieldValue(field));
+            const title = plainText(caption ? fieldValue(caption) : '');
+            const page = this.pageNumber(node);
+            return {node, name, title: title.slice(0, 120), page,
+                search: [page, name, ...fields.map(field => plainText(fieldValue(field)))].join(' ')};
+        });
+        this.pages.querySelectorAll(targetSelector).forEach(input => this.enhanceTarget(input));
+        this.renderOutline();
+        this.renderProblems();
+        this.validateConditions();
+        if (this.dialog?.open) this.renderDestinations();
+    };
+
+    ZSurveyEditorTools.prototype.caption = function (entry) {
+        return `${this.text.page} ${entry.page} · ${entry.name || this.text.unnamed}${entry.title ? ' · ' + entry.title : ''}`;
+    };
+
+    ZSurveyEditorTools.prototype.go = function (node) {
+        if (!node?.isConnected) return;
+        document.getElementById('survey-questions')?.classList.remove('hide-expanded');
+        this.pages.querySelector('.survey-current')?.classList.remove('survey-current');
+        const block = node.closest('.block, .page-jump') || node;
+        if (!block.matches('.page')) block.classList.add('survey-current');
+        this.setQuestionPageExpanded(block.closest('.page'), true);
+        this.resizeColumns();
+        this.scrollContainer.scrollBy({
+            top: block.getBoundingClientRect().top
+                - (block.matches('.page') ? this.viewable.top : this.questionViewportTop(block)) - 16,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+        });
+        this.selectOutline(block);
+        const focus = node.matches('input, textarea, button') ? node : node.querySelector('input.block-name, input');
+        focus?.focus({preventScroll: true});
+    };
+
+    ZSurveyEditorTools.prototype.goTarget = function (input) {
+        const entry = this.entries.find(candidate => candidate.name === input.value.trim());
+        if (entry && !['stop', 'submit'].includes(input.value)) this.go(entry.node);
+    };
+
+    ZSurveyEditorTools.prototype.renderOutline = function () {
+        if (this.outlineDragging) return;
+        const nav = this.tools.querySelector('.survey-outline');
+        const scrollTop = nav.scrollTop;
+        const list = document.createElement('ul');
+        const query = this.outlineSearch.value;
+        this.outlineButtons = new Map();
+        let matched = 0;
+        [...this.pages.children].forEach((page, index) => {
+            const entries = this.entries.filter(entry => entry.node.closest('.page') === page && matches(entry, query));
+            if (query && !entries.length && !String(index + 1).includes(query.trim())) return;
+            const item = document.createElement('li');
+            item.className = 'survey-outline-page';
+            jQuery(item).data('survey-node', page);
+            const pageButton = button('', () => this.go(page));
+            pageButton.className = 'survey-outline-page-button';
+            const number = document.createElement('span');
+            number.className = 'survey-outline-page-number';
+            number.textContent = index + 1;
+            const label = document.createElement('span');
+            label.textContent = `${this.text.page} ${index + 1}`;
+            const count = document.createElement('span');
+            count.className = 'survey-outline-page-count';
+            count.textContent = entries.length;
+            pageButton.append(number, label, count);
+            this.outlineButtons.set(page, pageButton);
+            const header = document.createElement('div');
+            header.className = 'survey-outline-page-header';
+            const toggle = button('', () => {
+                this.setPageExpanded(page, this.collapsedPages.has(page));
+            });
+            toggle.className = 'survey-outline-toggle';
+            toggle.disabled = !!query.trim();
+            header.append(toggle, pageButton);
+            item.append(header);
+            const questions = document.createElement('ul');
+            questions.className = 'survey-outline-questions';
+            questions.id = 'survey-outline-questions-' + page.id;
+            toggle.setAttribute('aria-controls', questions.id);
+            const expanded = !!query.trim() || !this.collapsedPages.has(page);
+            this.updatePageDisclosure(toggle, questions, expanded, index + 1);
+            jQuery(questions).data('survey-node', page.querySelector('.question-list'));
+            if (!page.querySelector('.question-list > li')) {
+                const empty = document.createElement('li');
+                empty.className = 'survey-outline-empty';
+                empty.textContent = this.text.noQuestions;
+                questions.append(empty);
+            }
+            entries.forEach(entry => {
+                const question = document.createElement('li');
+                jQuery(question).data('survey-node', entry.node);
+                const control = button('', () => this.go(entry.node));
+                control.className = 'survey-outline-question';
+                control.title = `${entry.name || this.text.unnamed}${entry.title ? ' · ' + entry.title : ''}`;
+                const name = document.createElement('span');
+                name.className = 'survey-outline-name';
+                name.textContent = entry.name || this.text.unnamed;
+                const title = document.createElement('span');
+                title.className = 'survey-outline-title';
+                title.textContent = entry.title;
+                control.append(name, title);
+                this.outlineButtons.set(entry.node, control);
+                question.append(control);
+                questions.append(question);
+                matched++;
+            });
+            item.append(questions);
+            list.append(item);
+        });
+        // Release sortable handlers before replacing the generated outline.
+        jQuery(nav).find('.ui-sortable').sortable('destroy');
+        nav.replaceChildren(list);
+        if (!query.trim()) this.enableOutlineSorting(list);
+        if (!list.children.length) {
+            const empty = document.createElement('p');
+            empty.className = 'survey-outline-empty';
+            empty.textContent = this.pages.children.length ? this.text.empty : this.text.noPages;
+            nav.replaceChildren(empty);
+        }
+        nav.scrollTop = scrollTop;
+        this.tools.querySelectorAll('.survey-outline-controls button').forEach(control => {
+            control.disabled = !!query.trim();
+        });
+        this.tools.querySelector('.survey-outline-count').textContent = `${matched} / ${this.entries.length}`;
+        this.selectOutline(this.currentNode?.isConnected ? this.currentNode : this.entries[0]?.node);
+    };
+
+    ZSurveyEditorTools.prototype.updatePageDisclosure = function (toggle, questions, expanded, number) {
+        questions.hidden = !expanded;
+        toggle.textContent = expanded ? '▾' : '▸';
+        toggle.setAttribute('aria-expanded', String(expanded));
+        toggle.setAttribute('aria-label', `${expanded ? this.text.collapse : this.text.expand} ${number}`);
+    };
+
+    // Remember page nodes rather than page numbers, so reordering keeps their state.
+    ZSurveyEditorTools.prototype.setPageExpanded = function (page, expanded, manual = true) {
+        // Explicit disclosure controls (including Expand all) override scroll following.
+        if (manual) {
+            if (expanded) this.manuallyExpandedPages.add(page);
+            else this.manuallyExpandedPages.delete(page);
+        }
+        if (expanded) this.collapsedPages.delete(page);
+        else this.collapsedPages.add(page);
+        const header = this.outlineButtons.get(page)?.parentElement;
+        if (!header) return;
+        this.updatePageDisclosure(header.querySelector('.survey-outline-toggle'),
+            header.nextElementSibling, expanded, this.pageNumber(page));
+    };
+
+    ZSurveyEditorTools.prototype.setAllPagesExpanded = function (expanded) {
+        [...this.pages.children].forEach(page => this.setPageExpanded(page, expanded));
+    };
+
+    ZSurveyEditorTools.prototype.deleteItem = function (node, afterChange) {
+        if (!this.pages.contains(node)) return;
+        const change = {node, parent: node.parentElement, next: node.nextElementSibling,
+            previous: node.previousElementSibling, deleted: true, afterChange};
+        const content = jQuery(node);
+        z_editor_save(content);
+        z_editor_remove(content);
+        content.detach();
+        node.style.display = '';
+        afterChange?.();
+        jQuery(this.root.closest('form')).trigger('z:editorChange');
+        this.schedule();
+        this.offerMoveUndo(change);
+    };
+
+    // Editors retain the nodes; the shared admin banner owns timing and dismissal.
+    ZSurveyEditorTools.prototype.offerMoveUndo = function (move) {
+        window.zAdminUndo.show({
+            message: move.deleted
+                ? this.text[move.node.matches('.page') ? 'pageDeleted'
+                    : move.node.matches('.page-jump') ? 'jumpDeleted'
+                    : move.node.matches('.survey-answer-option') ? 'answerDeleted' : 'questionDeleted'] : this.text.moved,
+            undone: move.deleted ? this.text.restored : this.text.undone,
+            undo: () => this.undoMove(move),
+            discard: () => { if (move.deleted) jQuery(move.node).remove(); }
+        });
+    };
+
+    ZSurveyEditorTools.prototype.undoMove = function (move) {
+        if (!move || (!move.deleted && !this.pages.contains(move.node)) || !this.pages.contains(move.parent)) return false;
+        const content = jQuery(move.node);
+        if (!move.deleted) {
+            z_editor_save(content);
+            z_editor_remove(content);
+        }
+        const next = move.next?.parentElement === move.parent ? move.next
+            : move.previous?.parentElement === move.parent ? move.previous.nextElementSibling : null;
+        move.parent.insertBefore(move.node, next);
+        z_editor_add(content);
+        move.afterChange?.();
+        jQuery(this.root.closest('form')).trigger('z:editorChange');
+        this.schedule();
+        return true;
+    };
+
+    // Sort lightweight outline rows, then move the original form nodes once on drop.
+    // Saving/removing/readding rich-text editors preserves unsaved translated content.
+    ZSurveyEditorTools.prototype.enableOutlineSorting = function (list) {
+        let hoverPage;
+        let hoverTimer;
+        let scrollFrame;
+        let pointer;
+        let lastFrame;
+        const nav = list.parentElement;
+        const trackPointer = event => {
+            pointer = {x: event.pageX - window.scrollX, y: event.pageY - window.scrollY};
+        };
+        const scrollOutline = time => {
+            if (!this.outlineDragging || !nav.isConnected) return;
+            const elapsed = lastFrame === undefined ? 0 : Math.min(time - lastFrame, 50);
+            lastFrame = time;
+            if (pointer) {
+                const speed = outlineScrollSpeed(nav.getBoundingClientRect(), pointer.x, pointer.y);
+                const previous = nav.scrollTop;
+                nav.scrollTop += speed * elapsed / 1000;
+                if (nav.scrollTop !== previous) {
+                    jQuery(list).sortable('refreshPositions');
+                    jQuery(list).find('.survey-outline-questions').sortable('refreshPositions');
+                    // Reposition the helper and drop placeholder even without pointer movement.
+                    jQuery(document).trigger(jQuery.Event('mousemove', {
+                        pageX: pointer.x + window.scrollX,
+                        pageY: pointer.y + window.scrollY,
+                        which: 1
+                    }));
+                }
+            }
+            scrollFrame = requestAnimationFrame(scrollOutline);
+        };
+        const stopScrolling = () => {
+            cancelAnimationFrame(scrollFrame);
+            pointer = null;
+            lastFrame = undefined;
+        };
+        const clearHover = () => {
+            clearTimeout(hoverTimer);
+            hoverPage = null;
+        };
+        const expandHoveredPage = event => {
+            const nav = list.parentElement.getBoundingClientRect();
+            const x = event.pageX - window.scrollX;
+            const y = event.pageY - window.scrollY;
+            // Hit-test headers directly: the dragged helper covers the pointer target.
+            const item = x >= nav.left && x <= nav.right && y >= nav.top && y <= nav.bottom
+                ? [...list.children].find(row => {
+                    const header = row.querySelector('.survey-outline-page-header');
+                    const rect = header.getBoundingClientRect();
+                    return y >= rect.top && y <= rect.bottom;
+                }) : null;
+            const page = item && jQuery(item).data('survey-node');
+            const collapsed = page && this.collapsedPages.has(page) ? page : null;
+            if (collapsed === hoverPage) return;
+            clearHover();
+            if (!collapsed) return;
+            hoverPage = collapsed;
+            // A short dwell avoids expanding every page while passing through it.
+            hoverTimer = setTimeout(() => {
+                this.setPageExpanded(collapsed, true, false);
+                jQuery(list).find('.survey-outline-questions').sortable('refresh');
+                clearHover();
+            }, 350);
+        };
+        const stop = (event, ui) => {
+            stopScrolling();
+            clearHover();
+            const node = ui.item.data('survey-node');
+            const next = ui.item.next().data('survey-node');
+            const parent = ui.item.parent().data('survey-node');
+            if (node && parent && (node.parentElement !== parent || node.nextElementSibling !== (next || null))) {
+                const move = {node, parent: node.parentElement, next: node.nextElementSibling, previous: node.previousElementSibling};
+                const content = jQuery(node);
+                z_editor_save(content);
+                z_editor_remove(content);
+                parent.insertBefore(node, next || null);
+                z_editor_add(content);
+                jQuery(this.root.closest('form')).trigger('z:editorChange');
+                this.offerMoveUndo(move);
+            }
+            this.outlineDragging = false;
+            // Let sortable finish cleaning up before rebuilding its DOM.
+            this.schedule();
+        };
+        const options = {
+            axis: 'y',
+            distance: 6,
+            cancel: 'input, textarea, select, option',
+            tolerance: 'pointer',
+            placeholder: 'survey-outline-placeholder',
+            forcePlaceholderSize: true,
+            // Own the overview scroll loop instead of scrolling the document.
+            scroll: false,
+            start: event => {
+                this.outlineDragging = true;
+                trackPointer(event);
+                lastFrame = undefined;
+                scrollFrame = requestAnimationFrame(scrollOutline);
+            },
+            sort: trackPointer,
+            deactivate: () => { stopScrolling(); clearHover(); },
+            stop
+        };
+        jQuery(list).data('survey-node', this.pages).sortable({
+            ...options,
+            items: '> .survey-outline-page',
+            handle: '.survey-outline-page-button'
+        });
+        jQuery(list).find('.survey-outline-questions').sortable({
+            ...options,
+            items: '> li:not(.survey-outline-empty)',
+            handle: '.survey-outline-question',
+            connectWith: '#admin-survey-questions .survey-outline-questions',
+            sort: event => { trackPointer(event); expandHoveredPage(event); }
+        });
+    };
+
+    ZSurveyEditorTools.prototype.openFlow = function () {
+        this.refresh();
+        const pages = [...this.pages.children].map((node, index) => ({
+            node,
+            entries: this.entries.filter(entry => entry.page === index + 1),
+            rules: [...node.querySelectorAll('.page-jump')].map(jump => ({
+                node: jump,
+                condition: jump.querySelector('.jump-condition').value.trim(),
+                target: jump.querySelector('.jump-target').value.trim()
+            })).filter(rule => rule.condition || rule.target),
+            buttons: [...node.querySelectorAll('input[name="blocks[].target"]')]
+                .filter(input => input.value).map(input => ({
+                    node: input.closest('.block'), target: input.value,
+                    source: this.entries.find(entry => entry.node === input.closest('.block'))
+                }))
+        }));
+        const routes = flowRoutes(pages, this.entries);
+        const dialog = jQuery.dialogAdd({
+            title: jQuery('<span>').text(this.text.flow).html(),
+            text: this.tools.querySelector('.survey-flow-template').innerHTML,
+            addclass: 'survey-flow-dialog', width: 'large', center: false, level: 'top'
+        });
+        if (!dialog) return;
+        const content = dialog[0].querySelector('.survey-flow-pages');
+        dialog[0].querySelector('.modal-header').append(dialog[0].querySelector('.survey-flow-view-controls'));
+        dialog[0].querySelector('.modal-content').append(dialog[0].querySelector('.survey-flow-footer'));
+        const edit = node => { dialog.modal('hide'); this.go(node); };
+        const note = (parent, text, warning = false) => {
+            const element = document.createElement('p');
+            element.className = warning ? 'survey-flow-warning' : 'help-block';
+            element.textContent = text;
+            parent.append(element);
+        };
+        const cards = pages.map((page, index) => {
+            const card = document.createElement('section');
+            card.className = 'survey-flow-page';
+            card.tabIndex = -1;
+            card.setAttribute('aria-label', `${this.text.page} ${index + 1}`);
+            const header = document.createElement('header');
+            const title = document.createElement('h4');
+            title.textContent = `${this.text.page} ${index + 1}`;
+            header.append(title, button(this.text.flowEdit, () => edit(page.node)));
+            card.append(header);
+            const questions = document.createElement('details');
+            const summary = document.createElement('summary');
+            summary.textContent = `${this.text.flowQuestions} (${page.entries.length})`;
+            questions.append(summary);
+            page.entries.forEach(entry => {
+                const control = button('', () => edit(entry.node));
+                appendQuestionLabel(control, entry.name || this.text.unnamed, entry.title);
+                questions.append(control);
+            });
+            card.append(questions);
+            if (page.node.querySelector('[name="page-options-is_stop_page"]')?.checked) note(card, this.text.flowNoNext);
+            if (page.node.querySelector('[name="page-options-is_no_back"]')?.checked) note(card, this.text.flowNoBack);
+            content.append(card);
+            return card;
+        });
+        routes.forEach((edges, index) => {
+            const list = document.createElement('ol');
+            list.className = 'survey-flow-routes';
+            edges.forEach(route => {
+                const row = document.createElement('li');
+                const source = document.createElement('div');
+                source.className = 'survey-flow-source';
+                if (route.kind === 'button') {
+                    appendQuestionLabel(source, `${this.text.flowButton}: ${route.source?.name || this.text.unnamed}`, route.source?.title);
+                } else if (route.kind === 'rule') {
+                    const condition = document.createElement('code');
+                    condition.textContent = route.condition || this.text.flowAlways;
+                    source.append(condition);
+                } else {
+                    source.textContent = pages[index].rules.length ? this.text.flowOtherwise : this.text.flowNext;
+                }
+                const destination = document.createElement('div');
+                destination.className = 'survey-flow-destination';
+                const label = route.terminal ? this.text[route.terminal]
+                    : route.page ? `${this.text.page} ${route.page}${route.entry ? ' · ' + route.entry.name : ''}`
+                    : route.target || this.text.clear;
+                if (route.page) {
+                    const link = button(`→ ${label}`, () => {
+                        cards[route.page - 1].scrollIntoView({block: 'nearest'});
+                        cards[route.page - 1].focus({preventScroll: true});
+                    });
+                    destination.append(link);
+                } else {
+                    const terminal = document.createElement('strong');
+                    terminal.textContent = `→ ${label}`;
+                    destination.append(terminal);
+                    if (route.terminal) note(destination, this.text[route.terminal + 'Description']);
+                }
+                if (route.issue) note(destination, route.issue === 'ambiguous'
+                    ? this.text.duplicateDestinationFirst : this.text.missing, true);
+                if (route.shadowed) {
+                    row.classList.add('survey-flow-shadowed');
+                    note(source, this.text.shadowed, true);
+                }
+                row.append(source, destination);
+                list.append(row);
+            });
+            cards[index].append(list);
+        });
+        const graphPanel = dialog[0].querySelector('.survey-flow-graph');
+        const graphButton = dialog[0].querySelector('.survey-flow-graph-view');
+        const listButton = dialog[0].querySelector('.survey-flow-list-view');
+        const canvas = dialog[0].querySelector('.survey-flow-graph-canvas');
+        const status = dialog[0].querySelector('.survey-flow-graph-status');
+        const zoomControls = dialog[0].querySelector('.survey-flow-graph-controls');
+        let svg, scale = 1, drawing = false;
+        const resize = next => {
+            if (!svg) return;
+            scale = Math.max(0.01, next);
+            svg.style.width = svg.viewBox.baseVal.width * scale + 'px';
+            svg.style.height = svg.viewBox.baseVal.height * scale + 'px';
+        };
+        const fit = (maxScale = Infinity) => {
+            if (!svg) return;
+            const style = getComputedStyle(canvas);
+            const width = canvas.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+            resize(Math.min(maxScale, width / svg.viewBox.baseVal.width));
+        };
+        const showList = () => {
+            graphPanel.hidden = true;
+            zoomControls.hidden = true;
+            content.hidden = false;
+            graphButton.setAttribute('aria-pressed', 'false');
+            listButton.setAttribute('aria-pressed', 'true');
+        };
+        const showGraph = async () => {
+            content.hidden = true;
+            graphPanel.hidden = false;
+            zoomControls.hidden = false;
+            graphButton.setAttribute('aria-pressed', 'true');
+            listButton.setAttribute('aria-pressed', 'false');
+            if (svg || drawing) return;
+            drawing = true;
+            status.textContent = this.text.flowLoading;
+            try {
+                const Viz = await loadFlowViz(this.text.flowVizUrl);
+                // Allow the loading state to paint before the synchronous layout.
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                if (!dialog[0].isConnected) return;
+                const result = Viz(flowDot(pages, routes, this.text), 'svg');
+                const documentSvg = new DOMParser().parseFromString(result, 'image/svg+xml');
+                if (documentSvg.querySelector('parsererror') || documentSvg.documentElement.localName !== 'svg') throw new Error('Invalid graph');
+                svg = document.importNode(documentSvg.documentElement, true);
+                svg.setAttribute('role', 'group');
+                svg.setAttribute('aria-label', this.text.flow);
+                pages.forEach((page, index) => {
+                    const node = svg.querySelector(`#flow-page-${index + 1}`);
+                    if (!node) return;
+                    node.setAttribute('tabindex', '0');
+                    node.setAttribute('role', 'button');
+                    node.setAttribute('aria-label', `${this.text.page} ${index + 1}: ${page.entries.map(entry => entry.name || this.text.unnamed).join(', ')}`);
+                    const select = () => {
+                        showList();
+                        cards[index].scrollIntoView({block: 'nearest'});
+                        cards[index].focus({preventScroll: true});
+                    };
+                    node.addEventListener('click', select);
+                    node.addEventListener('keydown', event => {
+                        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(); }
+                    });
+                });
+                routes.forEach((edges, index) => edges.forEach((route, edgeIndex) => {
+                    const edge = svg.querySelector(`#flow-edge-${index}-${edgeIndex}`);
+                    if (!edge) return;
+                    edge.querySelector('title')?.remove();
+                    const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+                    title.textContent = flowRouteLabel(route, pages[index], this.text)
+                        + ' → ' + (route.terminal ? this.text[route.terminal] : route.target || `${this.text.page} ${route.page}`)
+                        + (route.issue ? ' · ' + this.text[route.issue] : '')
+                        + (route.shadowed ? ' · ' + this.text.shadowed : '');
+                    edge.prepend(title);
+                }));
+                canvas.replaceChildren(svg);
+                status.textContent = '';
+                // Fit wide graphs without enlarging the text of narrow graphs.
+                fit(1);
+            } catch (error) {
+                console.warn('Survey flow graph could not be drawn', error);
+                status.textContent = this.text.flowError;
+            } finally {
+                drawing = false;
+            }
+        };
+        listButton.addEventListener('click', showList);
+        graphButton.addEventListener('click', showGraph);
+        dialog[0].querySelector('.survey-flow-zoom-in').addEventListener('click', () => resize(scale * 1.3));
+        dialog[0].querySelector('.survey-flow-zoom-out').addEventListener('click', () => resize(scale / 1.3));
+        dialog[0].querySelector('.survey-flow-fit').addEventListener('click', () => fit());
+    };
+
+    ZSurveyEditorTools.prototype.enhanceTarget = function (input) {
+        if (input.dataset.surveyPicker) return;
+        input.dataset.surveyPicker = 'true';
+        input.readOnly = true;
+        input.setAttribute('aria-haspopup', 'dialog');
+        const open = () => {
+            this.target = input;
+            const dialog = jQuery.dialogAdd({
+                title: jQuery('<span>').text(this.text.choose).html(),
+                text: this.dialogTemplate.innerHTML,
+                addclass: 'survey-destination-dialog',
+                width: 640,
+                center: false,
+                level: 'top'
+            });
+            if (!dialog) return;
+            this.dialog = dialog[0];
+            // z.dialog wraps template content in .modal-body; keep the footer outside its padding.
+            this.dialog.querySelector('.modal-content').append(
+                this.dialog.querySelector('.survey-destination-footer'));
+            this.destinationSearch = this.dialog.querySelector('#survey-destination-search');
+            this.destinationSearch.addEventListener('input', () => this.renderDestinations());
+            this.renderDestinations();
+            this.destinationSearch.focus();
+        };
+        input.addEventListener('click', open);
+        input.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                open();
+            }
+        });
+        const choose = button(input.classList.contains('jump-target') ? this.text.chooseShort : this.text.choose, open);
+        choose.setAttribute('aria-label', this.text.choose);
+        choose.classList.add('survey-choose-destination');
+        input.after(choose);
+    };
+
+    ZSurveyEditorTools.prototype.renderDestinations = function () {
+        const list = this.dialog.querySelector('.survey-destination-options');
+        list.replaceChildren();
+        if (!this.target?.isConnected) {
+            jQuery(this.dialog).modal('hide');
+            return;
+        }
+        const select = value => {
+            this.target.value = value;
+            this.target.dispatchEvent(new Event('input', {bubbles: true}));
+            this.target.dispatchEvent(new Event('change', {bubbles: true}));
+            jQuery(this.dialog).modal('hide');
+            this.target.focus();
+            this.refresh();
+        };
+        // The serialized values are still the runtime's names and reserved actions.
+        const actions = document.createElement('div');
+        actions.className = 'survey-destination-actions';
+        [
+            ['', this.text.clear, this.text.clearDescription],
+            ['stop', this.text.stop, this.text.stopDescription],
+            ['submit', this.text.submit, this.text.submitDescription]
+        ].forEach(([value, label, description]) => {
+            if (matches({search: `${value} ${label} ${description}`}, this.destinationSearch.value)) {
+                const control = button('', () => select(value));
+                appendQuestionLabel(control, label, description);
+                if (value === this.target.value.trim()) control.setAttribute('aria-current', 'true');
+                actions.append(control);
+            }
+        });
+        if (actions.children.length) list.append(actions);
+        const groups = new Map();
+        // Count before filtering so searching cannot hide an ambiguity.
+        const names = counts(this.entries);
+        destinations(this.entries)
+            .filter(entry => matches(entry, this.destinationSearch.value))
+            .forEach(entry => {
+                if (!groups.has(entry.page)) {
+                    const section = document.createElement('section');
+                    section.className = 'survey-destination-page';
+                    const heading = document.createElement('h4');
+                    heading.className = 'survey-destination-page-heading';
+                    const number = document.createElement('span');
+                    number.className = 'survey-destination-page-number';
+                    number.textContent = entry.page;
+                    heading.append(number, document.createTextNode(`${this.text.page} ${entry.page}`));
+                    const questions = document.createElement('div');
+                    questions.className = 'survey-destination-questions';
+                    section.append(heading, questions);
+                    list.append(section);
+                    groups.set(entry.page, questions);
+                }
+                const control = button('', () => select(entry.name));
+                appendQuestionLabel(control, entry.name, entry.title);
+                if (names.get(entry.name) > 1) {
+                    const warning = document.createElement('span');
+                    warning.className = 'survey-destination-warning';
+                    warning.textContent = this.entries.find(candidate => candidate.name === entry.name) === entry
+                        ? this.text.duplicateDestinationFirst
+                        : this.text.duplicateDestinationLater;
+                    control.append(warning);
+                }
+                if (entry.name === this.target.value.trim()) control.setAttribute('aria-current', 'true');
+                groups.get(entry.page).append(control);
+            });
+        if (!list.children.length) list.textContent = this.text.empty;
+    };
+
+    ZSurveyEditorTools.prototype.message = function (input, message, error) {
+        let output = input.parentElement.querySelector(':scope > .survey-field-message');
+        if (!output) {
+            output = document.createElement('p');
+            output.className = 'help-block survey-field-message';
+            output.id = 'survey-message-' + input.id;
+            input.parentElement.append(output);
+            input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), output.id].filter(Boolean).join(' '));
+        }
+        output.textContent = message;
+        output.classList.toggle('text-danger', error);
+        input.setAttribute('aria-invalid', error ? 'true' : 'false');
+    };
+
+    ZSurveyEditorTools.prototype.renderProblems = function () {
+        const problems = [];
+        const add = (input, message) => problems.push({input, message});
+        const names = counts(this.entries);
+        this.entries.forEach(entry => {
+            if (names.get(entry.name) > 1) add(entry.node, this.text.duplicate);
+            if (['stop', 'submit'].includes(entry.name)) add(entry.node, this.text.reserved);
+        });
+        this.pages.querySelectorAll(targetSelector).forEach(input => {
+            const name = input.classList.contains('jump-target') ? input.value.trim() : input.value;
+            const issue = targetIssue(this.entries, name);
+            this.message(input, issue ? this.text[issue] : '', Boolean(issue));
+            if (issue) add(input, `${input.value}: ${this.text[issue]}`);
+        });
+        this.pages.querySelectorAll('.jump-list').forEach(list => {
+            let unconditional = false;
+            list.querySelectorAll('.jump-condition').forEach(input => {
+                const target = input.closest('.page-jump').querySelector('.jump-target').value.trim();
+                const result = this.cache.get(input.value);
+                const messages = [];
+                if (unconditional) messages.push(this.text.shadowed);
+                if (!target && input.value.trim()) messages.push(this.text.missing);
+                if (input.value.trim()) {
+                    (result?.diagnostics || []).forEach(diagnostic => {
+                        const key = {syntax: 'syntax', unknown_filter: 'unknownFilter', filter_arguments: 'filterArguments', too_long: 'tooLong'}[diagnostic.code];
+                        messages.push(`${this.text[key] || this.text.syntax}${diagnostic.detail ? ': ' + diagnostic.detail : ''}`);
+                    });
+                    (result?.variables || []).filter(name => !names.has(name)).forEach(name => {
+                        messages.push(`${this.text.unknownVariable}: ${name}`);
+                    });
+                }
+                messages.forEach(message => add(input, message));
+                const status = !input.value.trim() ? (target ? this.text.unconditional : '')
+                    : result?.status === 'ok' ? this.text.valid
+                    : result?.status === 'unavailable' ? this.text.unavailable : this.text.pending;
+                this.message(input, messages.join(' ') || status, result?.status === 'error');
+                if (!input.value.trim() && target) unconditional = true;
+            });
+        });
+        const list = this.tools.querySelector('.survey-problem-list');
+        list.replaceChildren(...problems.map(({input, message}) => {
+            const item = document.createElement('li');
+            const control = button('', () => this.go(input));
+            const page = document.createElement('span');
+            page.className = 'survey-problem-page';
+            page.textContent = `${this.text.page} ${this.pageNumber(input)}`;
+            control.append(page);
+            const entry = this.entries.find(candidate => candidate.node === input.closest('.block'));
+            if (entry) {
+                appendQuestionLabel(control, entry.name || this.text.unnamed, entry.title);
+            } else {
+                const jump = input.closest('.page-jump');
+                const target = jump?.querySelector('.jump-target').value.trim();
+                appendQuestionLabel(control, this.text.pageJump, target ? `→ ${target}` : '');
+            }
+            const detail = document.createElement('span');
+            detail.className = 'survey-problem-detail';
+            detail.textContent = message;
+            control.append(detail);
+            item.append(control);
+            return item;
+        }));
+        this.tools.querySelector('.survey-problem-count').textContent = `(${problems.length})`;
+        const results = [...this.pages.querySelectorAll('.jump-condition')]
+            .filter(input => input.value.trim()).map(input => this.cache.get(input.value));
+        this.tools.querySelector('.survey-validation-status').textContent = results.some(result => result?.status === 'unavailable')
+            ? this.text.unavailable : results.some(result => !result || result.status === 'pending') ? this.text.pending : '';
+    };
+
+    ZSurveyEditorTools.prototype.validateConditions = async function () {
+        const expressions = [...new Set([...this.pages.querySelectorAll('.jump-condition')]
+            .map(input => input.value).filter(value => value.trim() && !this.cache.has(value)))];
+        if (!expressions.length) return;
+        const batch = expressions.slice(0, 128);
+        const request = batch.filter(expression => {
+            if (new TextEncoder().encode(expression).length > 4096) {
+                this.cache.set(expression, {status: 'error', diagnostics: [{code: 'too_long'}]});
+                return false;
+            }
+            this.cache.set(expression, {status: 'pending'});
+            return true;
+        });
+        // Capture the cache so a manual recheck cannot be overwritten by an older reply.
+        const cache = this.cache;
+        try {
+            if (request.length) {
+                await cotonic.ready;
+                const response = await cotonic.broker.call(
+                    `bridge/origin/model/survey_editor/get/validate/${this.root.dataset.surveyId}`,
+                    {expressions: request}, {timeout: 15000});
+                if (response.payload.status !== 'ok') throw new Error('validation unavailable');
+                request.forEach((expression, index) => cache.set(expression, response.payload.result[index]));
+            }
+        } catch (_) {
+            request.forEach(expression => cache.set(expression, {status: 'unavailable'}));
+        }
+        if (!this.root.isConnected) return;
+        this.renderProblems();
+        if (expressions.length > batch.length) this.validateConditions();
+    };
+
+    if (typeof module !== 'undefined' && module.exports) {
+        module.exports = {destinations, targetIssue, matches, outlineScrollSpeed, flowRoutes, flowDot};
+    } else {
+        window.ZSurveyEditorTools = ZSurveyEditorTools;
+    }
+}());

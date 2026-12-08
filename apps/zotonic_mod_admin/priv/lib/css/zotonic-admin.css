@@ -1149,6 +1149,36 @@ ul.blocks.ui-sortable > li > .widget > .widget {
   grid-row: 2;
 }
 
+.block-page .page-connect[hidden], .block-page .page-disconnect[hidden] {
+  display: none;
+}
+
+.admin-undo-banner:not([hidden]) {
+  position: fixed;
+  z-index: 1040;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--bs-primary);
+  border-radius: 6px;
+  background: var(--z-admin-surface);
+  color: var(--z-admin-text);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.2);
+}
+.admin-undo-banner:not([hidden]) .admin-undo-action {
+  color: var(--bs-primary);
+  font-weight: 600;
+}
+
+.admin-undo-banner [hidden] {
+  display: none;
+}
+
 .admin-edit-media {
   position: relative;
 }
@@ -2582,9 +2612,13 @@ ul.tree-list.connections-list-detailed .connection-detail {
 }
 
 .admin-parent-collections {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-bottom: 12px;
 }
-.admin-parent-collections:empty {
+.admin-parent-collections:not(:has(> a)) {
   display: none;
 }
 

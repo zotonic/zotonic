@@ -317,6 +317,7 @@ postbacks, and the `survey_next`, `survey_answer_status`, and
 %% Testing
 -export([
     drop_till_page/2,
+    go_page/5,
     page_has_feedback_view/2
 ]).
 
@@ -1430,7 +1431,7 @@ go_button_target(Submitter, Questions, Answers, Context) ->
     TargetName = maps:get(<<"target">>, Button, <<>>),
     % The target might be a jump block, evaluate any jump conditions at
     % the block, or just skip if the jump target is a normal question block.
-    case eval_page_jumps(fetch_question_name(Questions, TargetName, 1, in_q), Answers, Context) of
+    case resolve_jump(TargetName, Questions, Answers, [], Context) of
         stop -> stop;
         submit -> submit;
         {error, _} = Error -> Error;
@@ -1449,7 +1450,7 @@ go_page(Nr, Qs, _Answers, exact, _Context) ->
 go_page(Nr, Qs, Answers, forward, Context) ->
     {PrevPageStart, _Nr1} = drop_till_page(Nr - 1, Qs),
     PrevPageEnd = lists:dropwhile(fun(B) -> not is_page_end(B) end, PrevPageStart),
-    case eval_page_jumps({PrevPageEnd, Nr}, Answers, Context) of
+    case eval_page_jumps({PrevPageEnd, Nr}, Qs, Answers, [], Context) of
         stop -> stop;
         submit -> submit;
         {error, _} = Error -> Error;
@@ -1459,28 +1460,35 @@ go_page(Nr, Qs, Answers, forward, Context) ->
     end.
 
 
-eval_page_jumps(stop, _Answers, _Context) ->
+%% Both button and page jumps resolve the first matching name in the complete
+%% survey. Track destinations within this evaluation, allowing backward jumps
+%% to questions but rejecting cycles through page-break rules.
+resolve_jump(Name, Questions, Answers, Visited, Context) ->
+    Target = z_convert:to_binary(Name),
+    case lists:member(Target, Visited) of
+        true ->
+            {error, {jump_cycle, Target}};
+        false ->
+            case fetch_question_name(Questions, Target, 1, in_q) of
+                {[], _Nr} -> {error, {not_found, Name}};
+                NextQsNr -> eval_page_jumps(NextQsNr, Questions, Answers, [Target | Visited], Context)
+            end
+    end.
+
+eval_page_jumps(stop, _Questions, _Answers, _Visited, _Context) ->
     stop;
-eval_page_jumps(submit, _Answers, _Context) ->
+eval_page_jumps(submit, _Questions, _Answers, _Visited, _Context) ->
     submit;
-eval_page_jumps({[], _Nr}, _Answers, _Context) ->
+eval_page_jumps({[], _Nr}, _Questions, _Answers, _Visited, _Context) ->
     submit;
-eval_page_jumps({[Q|L], Nr} = QsNr, Answers, Context) ->
+eval_page_jumps({[Q|L], Nr} = QsNr, Questions, Answers, Visited, Context) ->
     case is_page_end(Q) of
         true ->
             case test(Q, Answers, Context) of
                 ok ->
-                    eval_page_jumps({L, Nr}, Answers, Context);
+                    eval_page_jumps({L, Nr}, Questions, Answers, Visited, Context);
                 {jump, Name} ->
-                    % Go to question 'name', count pagebreaks in between for the new page nr
-                    % Only allow jumping forward to prevent endless loops.
-                    case fetch_question_name(L, z_convert:to_binary(Name), Nr, in_pagebreak) of
-                        stop -> stop;
-                        submit -> submit;
-                        {[], _Nr} -> {error, {not_found, Name}};
-                        NextQsNr ->
-                            eval_page_jumps(NextQsNr, Answers, Context)
-                    end;
+                    resolve_jump(Name, Questions, Answers, Visited, Context);
                 {error, Reason} ->
                     {error, Reason}
             end;
