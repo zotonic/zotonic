@@ -713,10 +713,164 @@
         [...this.pages.children].forEach(page => this.setPageExpanded(page, expanded));
     };
 
-    ZSurveyEditorTools.prototype.deleteItem = function (node, afterChange) {
+    ZSurveyEditorTools.prototype.offerDeleteQuestion = function (node, afterChange) {
+        this.refresh();
+        const entry = this.entries.find(entry => entry.node === node);
+        if (!entry?.name) return false;
+        const targets = this.entries.find(candidate => candidate.name === entry.name) === entry
+            ? [...this.pages.querySelectorAll(targetSelector)].filter(input =>
+                !node.contains(input) && input.value.trim() === entry.name) : [];
+        const conditions = [...this.pages.querySelectorAll('.jump-condition')].filter(input =>
+            !node.contains(input) && (this.cache.get(input.value)?.variables?.includes(entry.name)
+                || renameCondition(input.value, entry.name, entry.name + '_reference') !== input.value));
+        if (!targets.length && !conditions.length) return false;
+        const escape = value => jQuery('<span>').text(value).html();
+        const select = document.createElement('select');
+        select.className = 'form-control';
+        select.id = 'survey-delete-reference-target';
+        const option = (value, label) => {
+            const item = document.createElement('option');
+            item.value = value;
+            item.textContent = label;
+            select.append(item);
+        };
+        option('', this.text.deleteKeepTargets);
+        const enabledNeighbour = direction => {
+            for (let neighbour = node[direction]; neighbour; neighbour = neighbour[direction]) {
+                if (neighbour.parentElement !== node.parentElement) break;
+                if (this.entries.some(entry => entry.node === neighbour)
+                    && !neighbour.querySelector('input[name="blocks[].is_disabled"]:checked')) return neighbour;
+            }
+        };
+        const neighbours = [
+            [enabledNeighbour('nextElementSibling'), this.text.deleteNext],
+            [enabledNeighbour('previousElementSibling'), this.text.deletePrevious]
+        ];
+        neighbours.forEach(([neighbour, direction]) => {
+            const candidate = this.entries.find(entry => entry.node === neighbour);
+            // Only offer destinations that resolve to this exact neighbouring question.
+            if (candidate?.name && !['stop', 'submit'].includes(candidate.name)
+                && this.entries.find(entry => entry.name === candidate.name) === candidate) {
+                option(candidate.name, `${direction}: ${candidate.name}`);
+            }
+        });
+        let destination = '';
+        let message = `<p>${escape(this.text.deleteReferences)}</p><ul>`;
+        if (targets.length) message += `<li>${escape(this.text.renameJumpsTargets)}: <strong>${targets.length}</strong></li>`;
+        if (conditions.length) message += `<li>${escape(this.text.renameJumpsConditions)}: <strong>${conditions.length}</strong></li>`;
+        message += '</ul>';
+        if (conditions.length) message += `<p>${escape(this.text.deleteConditions)}</p>`;
+        if (targets.length && select.options.length > 1) {
+            message += `<label for="${select.id}">${escape(this.text.deleteRedirect)}</label>${select.outerHTML}`;
+        }
+        window.z_dialog_confirm({
+            title: escape(this.text.deleteReferencedTitle), text: message,
+            ok: escape(this.text.deleteQuestion), cancel: escape(this.text.deleteCancel),
+            on_confirm: () => {
+                if (!this.pages.contains(node) || node.querySelector('input.block-name')?.value.trim() !== entry.name) return;
+                const candidate = neighbours.map(([node]) => node).find(neighbour =>
+                    neighbour && [enabledNeighbour('nextElementSibling'), enabledNeighbour('previousElementSibling')].includes(neighbour)
+                    && neighbour.querySelector('input.block-name')?.value.trim() === destination);
+                const first = [...this.pages.querySelectorAll('.question-list > .block')].find(block =>
+                    block.querySelector('input.block-name')?.value.trim() === destination);
+                const original = [...this.pages.querySelectorAll('.question-list > .block')].find(block =>
+                    block.querySelector('input.block-name')?.value.trim() === entry.name);
+                const changes = destination && candidate === first && original === node ? targets.filter(target =>
+                    this.pages.contains(target) && target.value.trim() === entry.name)
+                    .map(target => ({target, value: target.value, next: destination})) : [];
+                changes.forEach(({target, next}) => { target.value = next; });
+                this.deleteItem(node, afterChange, changes);
+            }
+        });
+        document.getElementById(select.id)?.addEventListener('change', event => { destination = event.target.value; });
+        return true;
+    };
+
+    ZSurveyEditorTools.prototype.offerDeletePage = function (node, afterChange) {
+        this.refresh();
+        const names = new Set(this.entries.filter(entry => node.contains(entry.node))
+            .map(entry => entry.name).filter(Boolean));
+        if (!names.size) return false;
+        // References on the deleted page disappear with it and need no warning.
+        const targets = [...this.pages.querySelectorAll(targetSelector)].filter(input => {
+            const name = input.value.trim();
+            if (node.contains(input) || ['stop', 'submit'].includes(name)) return false;
+            const destination = this.entries.find(entry => entry.name === name);
+            return destination && node.contains(destination.node);
+        });
+        const conditions = [...this.pages.querySelectorAll('.jump-condition')].filter(input =>
+            !node.contains(input) && [...names].some(name =>
+                this.cache.get(input.value)?.variables?.includes(name)
+                || renameCondition(input.value, name, name + '_reference') !== input.value));
+        if (!targets.length && !conditions.length) return false;
+        const escape = value => jQuery('<span>').text(value).html();
+        const firstEnabled = page => page && [...page.querySelectorAll('.question-list > .block')]
+            .find(question => !question.querySelector('input[name="blocks[].is_disabled"]:checked'));
+        const enabledPage = direction => {
+            for (let page = node[direction]; page; page = page[direction]) {
+                if (firstEnabled(page)) return page;
+            }
+        };
+        const neighbours = [
+            ['nextElementSibling', this.text.deleteNextPage],
+            ['previousElementSibling', this.text.deletePreviousPage]
+        ].flatMap(([direction, label]) => {
+            const page = enabledPage(direction);
+            const question = firstEnabled(page);
+            const entry = this.entries.find(entry => entry.node === question);
+            return entry?.name && !['stop', 'submit'].includes(entry.name)
+                && this.entries.find(candidate => candidate.name === entry.name) === entry
+                ? [{page, question, name: entry.name, label, direction}] : [];
+        });
+        const snapshots = targets.map(target => ({target, value: target.value}));
+        let selected;
+        let picker;
+        if (targets.length && neighbours.length) {
+            picker = document.createElement('select');
+            picker.id = 'survey-delete-page-reference-target';
+            picker.className = 'form-control';
+            const options = [{name: '', label: this.text.deleteKeepTargets}, ...neighbours];
+            options.forEach((entry, index) => {
+                const option = document.createElement('option');
+                option.value = String(index);
+                option.textContent = entry.name ? `${entry.label}: ${entry.name}` : entry.label;
+                picker.append(option);
+            });
+        }
+        let message = `<p>${escape(this.text.deletePageReferences)}</p><ul>`;
+        if (targets.length) message += `<li>${escape(this.text.renameJumpsTargets)}: <strong>${targets.length}</strong></li>`;
+        if (conditions.length) message += `<li>${escape(this.text.renameJumpsConditions)}: <strong>${conditions.length}</strong></li>`;
+        message += `</ul><p>${escape(this.text.deletePageReview)}</p>`;
+        if (picker) message += `<label for="${picker.id}">${escape(this.text.deleteRedirect)}</label>${picker.outerHTML}`;
+        window.z_dialog_confirm({
+            title: escape(this.text.deleteReferencedPageTitle), text: message,
+            ok: escape(this.text.deletePage), cancel: escape(this.text.deleteCancel),
+            on_confirm: () => {
+                if (!this.pages.contains(node)) return;
+                const blocks = [...this.pages.querySelectorAll('.question-list > .block')];
+                const first = name => blocks.find(block => block.querySelector('input.block-name')?.value.trim() === name);
+                const valid = selected && enabledPage(selected.direction) === selected.page
+                    && firstEnabled(selected.page) === selected.question
+                    && first(selected.name) === selected.question;
+                const changes = valid ? snapshots.filter(({target, value}) => this.pages.contains(target)
+                    && !node.contains(target) && target.value === value && node.contains(first(value.trim())))
+                    .map(change => ({...change, next: selected.name})) : [];
+                changes.forEach(({target, next}) => { target.value = next; });
+                this.deleteItem(node, afterChange, changes);
+            }
+        });
+        if (picker) document.getElementById(picker.id)?.addEventListener('change', event => {
+            selected = neighbours[Number(event.target.value) - 1];
+        });
+        return true;
+    };
+
+    ZSurveyEditorTools.prototype.deleteItem = function (node, afterChange, referenceChanges) {
         if (!this.pages.contains(node)) return;
+        if (referenceChanges === undefined && node.matches('.block') && this.offerDeleteQuestion(node, afterChange)) return;
+        if (referenceChanges === undefined && node.matches('.page') && this.offerDeletePage(node, afterChange)) return;
         const change = {node, parent: node.parentElement, next: node.nextElementSibling,
-            previous: node.previousElementSibling, deleted: true, afterChange};
+            previous: node.previousElementSibling, deleted: true, afterChange, referenceChanges};
         const content = jQuery(node);
         z_editor_save(content);
         z_editor_remove(content);
@@ -743,6 +897,7 @@
 
     ZSurveyEditorTools.prototype.undoMove = function (move) {
         if (!move || (!move.deleted && !this.pages.contains(move.node)) || !this.pages.contains(move.parent)) return false;
+        if (move.referenceChanges?.some(({target, next}) => !this.pages.contains(target) || target.value !== next)) return false;
         const content = jQuery(move.node);
         if (!move.deleted) {
             z_editor_save(content);
@@ -752,6 +907,7 @@
             : move.previous?.parentElement === move.parent ? move.previous.nextElementSibling : null;
         move.parent.insertBefore(move.node, next);
         z_editor_add(content);
+        move.referenceChanges?.forEach(({target, value}) => { target.value = value; });
         move.afterChange?.();
         jQuery(this.root.closest('form')).trigger('z:editorChange');
         this.schedule();

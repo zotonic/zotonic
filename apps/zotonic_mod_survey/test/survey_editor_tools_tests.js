@@ -353,7 +353,7 @@ test('deletion undo retains the complete page, question, jump or answer and rest
             attached = true;
         }};
         const next = {parentElement: parent};
-        const node = {kind, parentElement: parent, nextElementSibling: next,
+        const node = {kind, matches: selector => selector === '.block' && kind === 'question', parentElement: parent, nextElementSibling: next,
             style: {display: 'none'}, children: [{value: 'unsaved translated content'}]};
         const context = {window: {}, document: {}, setTimeout: () => 1, clearTimeout() {},
             jQuery: item => ({detach() { assert.equal(item, node); attached = false; }, trigger() {}}),
@@ -362,13 +362,20 @@ test('deletion undo retains the complete page, question, jump or answer and rest
         vm.createContext(context);
         vm.runInContext(fs.readFileSync(require.resolve('../priv/lib/js/admin_survey_editor_tools.js'), 'utf8'), context);
         const prototype = context.window.ZSurveyEditorTools.prototype;
-        const editor = {pages: {contains: item => item === parent || (item === node && attached)},
-            root: {closest: () => ({})}, schedule() {}, offerMoveUndo(value) { change = value; }};
+        const target = {value: 'next'};
+        const editor = {pages: {contains: item => item === target || item === parent || (item === node && attached)},
+            root: {closest: () => ({})}, offerDeleteQuestion() { return false; }, schedule() {}, offerMoveUndo(value) { change = value; }};
         prototype.deleteItem.call(editor, node, () => renumbered++);
         assert.equal(attached, false);
         assert.equal(node.style.display, '');
         assert.deepEqual(calls, ['save', 'remove']);
+        change.referenceChanges = [{target, value: 'original', next: 'next'}];
+        target.value = 'later';
+        assert.equal(prototype.undoMove.call(editor, change), false);
+        assert.equal(attached, false);
+        target.value = 'next';
         assert.equal(prototype.undoMove.call(editor, change), true);
+        assert.equal(target.value, 'original');
         assert.equal(attached, true);
         assert.equal(node.children[0].value, 'unsaved translated content');
         assert.deepEqual(calls, ['save', 'remove', 'add']);
@@ -571,4 +578,160 @@ test('reserved question names are rejected before updating references', () => {
         assert.equal(alert.text, 'Choose another name.');
     }
     assert.equal(refreshed, 3);
+});
+
+test('referenced deletion offers only neighbouring destinations and preserves later target edits', () => {
+    const vm = require('node:vm');
+    const fs = require('node:fs');
+    for (const action of ['next', 'previous', 'keep', 'cancel', 'edited', 'no-neighbours', 'conditions-only', 'all-disabled', 'disabled-after-open']) {
+        let prompt, selection, deleted;
+        const document = {createElement(tag) {
+            return {options: [], append(option) { this.options.push(option); }, outerHTML: '<select></select>',
+                addEventListener(type, callback) { selection = callback; }};
+        }, getElementById() { return {addEventListener(type, callback) { selection = callback; }}; }};
+        const context = {window: {z_dialog_confirm(options) { prompt = options; }}, document,
+            jQuery() { return {text(value) { this.value = value; return this; }, html() { return this.value; }}; }};
+        vm.createContext(context);
+        vm.runInContext(fs.readFileSync(require.resolve('../priv/lib/js/admin_survey_editor_tools.js'), 'utf8'), context);
+        const parent = {};
+        const block = (name, disabled = false) => ({parentElement: parent, contains: () => false, disabled,
+            querySelector(selector) { return selector === 'input.block-name' ? {value: name} : this.disabled ? {} : null; }});
+        const previous = block('previous'), node = block('question'), next = block('next');
+        if (action !== 'no-neighbours') {
+            node.previousElementSibling = block('disabledPrevious', true);
+            node.previousElementSibling.previousElementSibling = previous;
+            node.nextElementSibling = block('disabledNext', true);
+            node.nextElementSibling.nextElementSibling = next;
+        }
+        if (action === 'all-disabled') previous.disabled = next.disabled = true;
+        const target = {value: ' question '};
+        const condition = {value: 'question == 1'};
+        const entries = [previous, node.previousElementSibling, node, node.nextElementSibling, next].filter(Boolean)
+            .map(node => ({node, name: node.querySelector('input.block-name').value}));
+        const editor = {entries, refresh() {}, cache: new Map(),
+            pages: {contains: () => true, querySelectorAll: selector =>
+                selector === '.question-list > .block' ? [previous, node, next]
+                : selector === '.jump-condition' ? [condition] : action === 'conditions-only' ? [] : [target]},
+            text: {deleteKeepTargets: 'Keep', deleteNext: 'Next', deletePrevious: 'Previous',
+                deleteReferences: 'References', renameJumpsTargets: 'Jumps', renameJumpsConditions: 'Conditions',
+                deleteConditions: 'Review expressions', deleteRedirect: 'Redirect', deleteReferencedTitle: 'Delete?',
+                deleteQuestion: 'Delete', deleteCancel: 'Cancel'},
+            deleteItem(node, afterChange, changes) { deleted = changes; }};
+        const offered = context.window.ZSurveyEditorTools.prototype.offerDeleteQuestion.call(editor, node);
+        assert.equal(offered, true);
+        assert(prompt.text.includes('Review expressions'));
+        assert.equal(prompt.text.includes('<select>'), !['no-neighbours', 'conditions-only', 'all-disabled'].includes(action));
+        selection({target: {value: ['next', 'edited', 'disabled-after-open', 'all-disabled'].includes(action) ? 'next' : action === 'previous' ? 'previous' : ''}});
+        if (action === 'disabled-after-open') next.disabled = true;
+        if (action === 'edited') target.value = 'changed';
+        if (action !== 'cancel') prompt.on_confirm();
+        assert.equal(target.value, ['next', 'previous'].includes(action) ? action
+            : action === 'edited' ? 'changed' : ' question ');
+        assert.equal(condition.value, 'question == 1');
+        if (action === 'cancel') assert.equal(deleted, undefined);
+        else assert.equal(deleted.length, ['next', 'previous'].includes(action) ? 1 : 0);
+        if (deleted?.length) assert.equal(deleted[0].value, ' question ');
+    }
+});
+
+test('page deletion warns about external references only and waits for confirmation', () => {
+    const vm = require('node:vm');
+    const fs = require('node:fs');
+    for (const scenario of ['both', 'jump', 'condition', 'internal', 'duplicate', 'none']) {
+        let prompt, deleted;
+        const context = {window: {z_dialog_confirm(options) { prompt = options; }},
+            jQuery() { return {text(value) { this.value = value; return this; }, html() { return this.value; }}; }};
+        vm.createContext(context);
+        vm.runInContext(fs.readFileSync(require.resolve('../priv/lib/js/admin_survey_editor_tools.js'), 'utf8'), context);
+        const question = {}, other = {};
+        const jump = {value: 'question'}, internalJump = {value: 'question'};
+        const condition = {value: 'question == 1'}, internalCondition = {value: 'question == 2'};
+        const page = {contains: node => [question, internalJump, internalCondition].includes(node)};
+        const entries = [{name: 'question', node: question}];
+        if (scenario === 'duplicate') entries.unshift({name: 'question', node: other});
+        const editor = {entries, refresh() {}, cache: new Map(),
+            pages: {contains: () => true, querySelectorAll: selector => selector === '.jump-condition'
+                ? ['both', 'condition'].includes(scenario) ? [condition, internalCondition] : [internalCondition]
+                : ['both', 'jump', 'duplicate'].includes(scenario) ? [jump, internalJump] : [internalJump]},
+            text: {deletePageReferences: 'References', renameJumpsTargets: 'Jumps',
+                renameJumpsConditions: 'Conditions', deletePageReview: 'Review references',
+                deleteReferencedPageTitle: 'Delete page?', deletePage: 'Delete', deleteCancel: 'Cancel'},
+            deleteItem(...args) { deleted = args; }};
+        const afterChange = () => {};
+        const offered = context.window.ZSurveyEditorTools.prototype.offerDeletePage.call(editor, page, afterChange);
+        assert.equal(offered, ['both', 'jump', 'condition'].includes(scenario));
+        assert.equal(deleted, undefined);
+        if (offered) {
+            assert.equal(prompt.text.includes('Jumps'), scenario !== 'condition');
+            assert.equal(prompt.text.includes('Conditions'), scenario !== 'jump');
+            assert(!prompt.text.includes('<strong>2</strong>'));
+            prompt.on_confirm();
+            assert.equal(deleted[0], page);
+            assert.equal(deleted[1], afterChange);
+            assert.equal(deleted[2].length, 0);
+        }
+    }
+});
+
+test('page deletion skips empty and disabled-only pages to redirect to enabled questions and records original targets for Undo', () => {
+    const vm = require('node:vm');
+    const fs = require('node:fs');
+    for (const action of ['next', 'previous', 'keep', 'cancel', 'edited-target', 'renamed-destination', 'empty', 'duplicate', 'all-disabled', 'disabled-after-open', 'enabled-between-after-open']) {
+        let prompt, select, onSelect, deleted;
+        const document = {createElement(tag) {
+            const element = {options: [], append(option) { this.options.push(option); }, outerHTML: '<select></select>'};
+            if (tag === 'select') select = element;
+            return element;
+        }, getElementById() { return {addEventListener(type, callback) { onSelect = callback; }}; }};
+        const context = {window: {z_dialog_confirm(options) { prompt = options; }}, document,
+            jQuery() { return {text(value) { this.value = value; return this; }, html() { return this.value; }}; }};
+        vm.createContext(context);
+        vm.runInContext(fs.readFileSync(require.resolve('../priv/lib/js/admin_survey_editor_tools.js'), 'utf8'), context);
+        const block = (name, disabled = false) => ({input: {value: name}, disabled,
+            querySelector(selector) { return selector === 'input.block-name' ? this.input : this.disabled ? {} : null; }});
+        const previous = block('previous'), question = block('question'), second = block('second'), next = block('next');
+        const disabledPrevious = block('disabledPrevious', true), disabledNext = block('disabledNext', true);
+        const previousPage = {querySelectorAll: () => action === 'empty' ? [] : [disabledPrevious, previous]};
+        const nextPage = {querySelectorAll: () => action === 'empty' ? [] : [disabledNext, next]};
+        if (action === 'all-disabled') previous.disabled = next.disabled = true;
+        const skippedPrevious = block('skippedPrevious', true), skippedNext = block('skippedNext', true);
+        const disabledPreviousPage = {querySelectorAll: () => [skippedPrevious], previousElementSibling: previousPage};
+        const disabledNextPage = {querySelectorAll: () => [skippedNext], nextElementSibling: nextPage};
+        const emptyPreviousPage = {querySelectorAll: () => [], previousElementSibling: disabledPreviousPage};
+        const emptyNextPage = {querySelectorAll: () => [], nextElementSibling: disabledNextPage};
+        const page = {contains: node => [question, second].includes(node),
+            previousElementSibling: emptyPreviousPage, nextElementSibling: emptyNextPage};
+        const blocks = [disabledPrevious, previous, question, second, disabledNext, next];
+        if (action === 'duplicate') blocks.unshift(block('next'), block('previous'));
+        const entries = blocks.map(node => ({node, name: node.input.value}));
+        const targets = [{value: ' question '}, {value: 'second'}];
+        const editor = {entries, refresh() {}, cache: new Map(),
+            pages: {contains: () => true, querySelectorAll: selector => selector === '.question-list > .block'
+                ? blocks : selector === '.jump-condition' ? [] : targets},
+            text: {deleteNextPage: 'Next', deletePreviousPage: 'Previous', deleteKeepTargets: 'Keep',
+                deletePageReferences: 'References', renameJumpsTargets: 'Jumps', deletePageReview: 'Review',
+                deleteRedirect: 'Redirect', deleteReferencedPageTitle: 'Delete?', deletePage: 'Delete', deleteCancel: 'Cancel'},
+            deleteItem(node, afterChange, changes) { deleted = changes; }};
+        context.window.ZSurveyEditorTools.prototype.offerDeletePage.call(editor, page);
+        assert.equal(Boolean(select), !['empty', 'duplicate', 'all-disabled'].includes(action));
+        if (select) {
+            assert.deepEqual(select.options.map(option => option.textContent), ['Keep', 'Next: next', 'Previous: previous']);
+            onSelect({target: {value: action === 'previous' ? '2' : action === 'keep' ? '0' : '1'}});
+        }
+        if (action === 'edited-target') targets[0].value = 'later';
+        if (action === 'enabled-between-after-open') skippedNext.disabled = false;
+        if (action === 'disabled-after-open') next.disabled = true;
+        if (action === 'renamed-destination') next.input.value = 'changed';
+        assert.equal(deleted, undefined);
+        if (action !== 'cancel') prompt.on_confirm();
+        const redirected = ['next', 'previous', 'edited-target'].includes(action);
+        assert.deepEqual(targets.map(target => target.value), redirected
+            ? [action === 'edited-target' ? 'later' : action, action === 'previous' ? 'previous' : 'next']
+            : [' question ', 'second']);
+        if (action === 'cancel') assert.equal(deleted, undefined);
+        else {
+            assert.equal(deleted.length, redirected ? action === 'edited-target' ? 1 : 2 : 0);
+            if (deleted.length === 2) assert.deepEqual(Array.from(deleted, change => change.value), [' question ', 'second']);
+        }
+    }
 });
