@@ -539,3 +539,26 @@ test('condition renaming changes whole root variables, preserving strings, filte
         assert.equal(renameCondition('old == 1', 'old', name), 'old == 1');
     }
 });
+
+test('reserved question names are rejected before updating references', () => {
+    const vm = require('node:vm');
+    const fs = require('node:fs');
+    let alert, refreshed = 0;
+    const context = {
+        window: {z_dialog_alert(options) { alert = options; }},
+        jQuery() { return {text(value) { this.value = value; return this; }, html() { return this.value; }}; }
+    };
+    vm.createContext(context);
+    vm.runInContext(fs.readFileSync(require.resolve('../priv/lib/js/admin_survey_editor_tools.js'), 'utf8'), context);
+    for (const name of ['stop', 'submit', ' stop ']) {
+        const input = {value: name};
+        const editor = {questionNames: new WeakMap([[input, 'original']]),
+            text: {reservedTitle: 'Reserved', reserved: 'Choose another name.'},
+            refresh() { refreshed++; }};
+        context.window.ZSurveyEditorTools.prototype.offerRenameJumps.call(editor, input);
+        assert.equal(input.value, 'original');
+        assert.equal(editor.questionNames.get(input), 'original');
+        assert.equal(alert.text, 'Choose another name.');
+    }
+    assert.equal(refreshed, 3);
+});

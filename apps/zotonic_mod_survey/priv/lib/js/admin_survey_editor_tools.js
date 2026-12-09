@@ -445,6 +445,15 @@
     ZSurveyEditorTools.prototype.offerRenameJumps = function (input) {
         const oldName = this.questionNames.get(input);
         const newName = input.value.trim();
+        if (['stop', 'submit'].includes(newName)) {
+            input.value = oldName && !['stop', 'submit'].includes(oldName) ? oldName : '';
+            this.refresh();
+            window.z_dialog_alert({
+                title: jQuery('<span>').text(this.text.reservedTitle).html(),
+                text: jQuery('<span>').text(this.text.reserved).html()
+            });
+            return;
+        }
         this.questionNames.set(input, newName);
         const node = input.closest('.block');
         const entries = () => [...this.pages.querySelectorAll('.question-list > .block')].map(node => ({
@@ -621,6 +630,14 @@
                 const name = document.createElement('span');
                 name.className = 'survey-outline-name';
                 name.textContent = entry.name || this.text.unnamed;
+                if (entry.node.querySelector('input[name="blocks[].is_disabled"]:checked')) {
+                    control.classList.add('is-disabled');
+                    const disabled = document.createElement('span');
+                    disabled.className = 'survey-outline-disabled';
+                    disabled.textContent = this.text.disabled;
+                    name.append(disabled);
+                    control.title += ` · ${this.text.disabled}`;
+                }
                 const sources = this.incomingJumps?.get(entry);
                 if (sources?.size) {
                     const indicator = document.createElement('span');

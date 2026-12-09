@@ -83,6 +83,22 @@
         .survey-outline-page-count { margin-inline-start: auto; font-size: 0.8em; color: var(--z-admin-text-light); }
         .survey-outline-page > ul { margin-inline-start: 1.2rem; border-inline-start: 1px solid var(--z-admin-table-border); padding-inline-start: 0.6rem; }
         .survey-outline-question { padding: 0.6rem 0.8rem; margin: 0.2rem 0; }
+        .survey-outline-question.is-disabled {
+            color: var(--z-admin-text-light);
+            &:not(.is-current):not(:hover) { background: var(--z-admin-surface-muted); }
+            .survey-outline-name { font-weight: 400; }
+        }
+        .survey-outline-disabled {
+            display: inline-block;
+            margin-inline-start: 0.4rem;
+            padding: 0.05rem 0.3rem;
+            border: 1px solid var(--z-admin-table-border);
+            border-radius: 3px;
+            background: var(--z-admin-surface);
+            color: var(--z-admin-text-light);
+            font-size: 0.85em;
+            font-weight: 500;
+        }
         .survey-outline-empty { padding: 0.6rem 0.8rem; color: var(--z-admin-text-light); font-size: 0.85em; }
         .survey-outline-questions:has(> li:not(.survey-outline-empty)) > .survey-outline-empty { display: none; }
         .survey-outline-name { display: block; font-size: 0.85em; font-weight: 600; overflow-wrap: anywhere; }

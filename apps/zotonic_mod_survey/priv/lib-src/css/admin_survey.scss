@@ -284,9 +284,26 @@ ol.pages {
     display: inline-block;
 }
 
+.survey-disabled-marker {
+    display: none;
+    margin-inline-start: 0.6rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    background: var(--z-admin-surface);
+    color: var(--z-admin-text-light);
+    border: 1px solid var(--z-admin-table-border);
+    font-size: 0.9em;
+    font-weight: 600;
+}
+.question-list > .block:has(input[name="blocks[].is_disabled"]:checked) {
+    background: var(--z-admin-surface-muted);
+
+    > .survey-question-heading .survey-disabled-marker { display: inline-block; }
+}
+
 // Scope the denser controls to survey questions, not other admin widgets.
 .question-list > .block > .block-options {
-    .widget { margin-bottom: 0; border: 0; box-shadow: none; }
+    .widget { margin-bottom: 0; border: 0; box-shadow: none; background: transparent; }
     // Leave a useful writing area below wrapped rich-text toolbars.
     .tox-tinymce:not(.tox-fullscreen),
     .z-tiptap:not(.is-fullscreen) { min-height: clamp(280px, 38vh, 380px); }

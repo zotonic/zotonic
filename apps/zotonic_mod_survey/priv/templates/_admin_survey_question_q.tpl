@@ -12,7 +12,7 @@
     <header class="survey-question-heading">
         <span class="survey-question-type">{{ blk.type|default:block_type|replace:"survey_":""|replace:"_":" "|escape }}</span>
         <div class="survey-question-name">
-            <label for="block-{{ #s }}-name">{_ Question name _} <span class="survey-required-marker">{_ Required _}</span></label>
+            <label for="block-{{ #s }}-name">{_ Question name _} <span class="survey-required-marker">{_ Required _}</span> <span class="survey-disabled-marker">{_ Disabled _}</span></label>
             <input name="blocks[].name" id="block-{{ #s }}-name" type="text"
                    class="form-control block-name" placeholder="{_ name _}"
                    value="{{ blk.name|escape }}" autocomplete="off" data-1p-ignore="true" noautocomplete required>
