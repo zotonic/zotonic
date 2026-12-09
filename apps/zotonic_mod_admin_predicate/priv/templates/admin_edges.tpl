@@ -15,6 +15,17 @@
                 <form id="{{ #form }}" method="GET" action="{% url admin_edges %}" class="form-inline">
                     <input type="hidden" name="qhassubject" value="{{ q.qhassubject|escape }}">
                     <input type="hidden" name="qhasobject" value="{{ q.qhasobject|escape }}">
+                    <div class="form-group">
+                        <label class="sr-only" for="{{ #search }}">{_ Search connections _}</label>
+                        <input id="{{ #search }}" class="form-control" type="search" name="qs" value="{{ q.qs|escape }}" placeholder="{_ Search connections _}">
+                        <label class="sr-only" for="{{ #search_in }}">{_ Search in _}</label>
+                        <select id="{{ #search_in }}" class="form-control" name="qsearch_in">
+                            <option value="either">{_ Subject or object _}</option>
+                            <option value="subject" {% if q.qsearch_in == "subject" %}selected{% endif %}>{_ Subject _}</option>
+                            <option value="object" {% if q.qsearch_in == "object" %}selected{% endif %}>{_ Object _}</option>
+                        </select>
+                        <button class="btn btn-default" type="submit">{_ Search _}</button>
+                    </div>
                     <div class="btn-group pull-right">
                         <div class="btn-group">
                             {% include "_admin_button_dropdown.tpl"
@@ -85,6 +96,8 @@
             </div>
 
             {% with m.search.paged[{edges
+                    text=q.qs
+                    search_in=q.qsearch_in
                     hassubject=q.qhassubject
                     hasobject=q.qhasobject
                     predicate=q.qpredicate
