@@ -151,8 +151,9 @@ plural_catalog_render_test() ->
         ok = file:write_file(File, binary:replace(Catalog, <<"n<=4">>, <<"n<=5">>)),
         ok = z_trans_server:load_translations(Context),
         _ = sys:get_state(Server),
-        {ok, Mod} = template_compiler:compile_binary(Template, File ++ ".tpl", Options, Context),
-        ?assertEqual(<<"hodiny">>, iolist_to_binary(Mod:render(#{hours => 5}, #{}, Context))),
+        {ok, UpdatedMod} = template_compiler:compile_binary(Template, File ++ ".tpl", Options, Context),
+        ?assertNotEqual(Mod, UpdatedMod),
+        ?assertEqual(<<"hodiny">>, iolist_to_binary(UpdatedMod:render(#{hours => 5}, #{}, Context))),
         ?assertEqual(2, meck:num_calls(z_template, reset, [plural_catalog_test])),
         % An invalid header must not prevent loading the singular translations.
         ok = file:write_file(File, binary:replace(Catalog, <<"n<=4">>, <<"invalid(n)">>)),
