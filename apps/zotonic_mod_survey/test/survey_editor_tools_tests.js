@@ -609,10 +609,14 @@ test('referenced deletion offers only neighbouring destinations and preserves la
         const entries = [previous, node.previousElementSibling, node, node.nextElementSibling, next].filter(Boolean)
             .map(node => ({node, name: node.querySelector('input.block-name').value}));
         const editor = {entries, refresh() {}, cache: new Map(),
+            caption: context.window.ZSurveyEditorTools.prototype.caption,
+            deletionReferenceSummary: context.window.ZSurveyEditorTools.prototype.deletionReferenceSummary,
+            redirectChoicesHtml: context.window.ZSurveyEditorTools.prototype.redirectChoicesHtml,
+            pageNumber: field => field.page || 1,
             pages: {contains: () => true, querySelectorAll: selector =>
                 selector === '.question-list > .block' ? [previous, node, next]
                 : selector === '.jump-condition' ? [condition] : action === 'conditions-only' ? [] : [target]},
-            text: {deleteKeepTargets: 'Keep', deleteNext: 'Next', deletePrevious: 'Previous',
+            text: {page: 'Page', deleteKeepTargets: 'Keep', deleteNext: 'Next', deletePrevious: 'Previous',
                 deleteReferences: 'References', renameJumpsTargets: 'Jumps', renameJumpsConditions: 'Conditions',
                 deleteConditions: 'Review expressions', deleteRedirect: 'Redirect', deleteReferencedTitle: 'Delete?',
                 deleteQuestion: 'Delete', deleteCancel: 'Cancel'},
@@ -620,8 +624,8 @@ test('referenced deletion offers only neighbouring destinations and preserves la
         const offered = context.window.ZSurveyEditorTools.prototype.offerDeleteQuestion.call(editor, node);
         assert.equal(offered, true);
         assert(prompt.text.includes('Review expressions'));
-        assert.equal(prompt.text.includes('<select>'), !['no-neighbours', 'conditions-only', 'all-disabled'].includes(action));
-        selection({target: {value: ['next', 'edited', 'disabled-after-open', 'all-disabled'].includes(action) ? 'next' : action === 'previous' ? 'previous' : ''}});
+        assert.equal(prompt.text.includes('type="radio"'), !['no-neighbours', 'conditions-only', 'all-disabled'].includes(action));
+        selection({target: {value: ['next', 'edited', 'disabled-after-open', 'all-disabled'].includes(action) ? '1' : action === 'previous' ? '2' : '0'}});
         if (action === 'disabled-after-open') next.disabled = true;
         if (action === 'edited') target.value = 'changed';
         if (action !== 'cancel') prompt.on_confirm();
@@ -650,6 +654,10 @@ test('page deletion warns about external references only and waits for confirmat
         const entries = [{name: 'question', node: question}];
         if (scenario === 'duplicate') entries.unshift({name: 'question', node: other});
         const editor = {entries, refresh() {}, cache: new Map(),
+            caption: context.window.ZSurveyEditorTools.prototype.caption,
+            deletionReferenceSummary: context.window.ZSurveyEditorTools.prototype.deletionReferenceSummary,
+            redirectChoicesHtml: context.window.ZSurveyEditorTools.prototype.redirectChoicesHtml,
+            pageNumber: field => field.page || 1,
             pages: {contains: () => true, querySelectorAll: selector => selector === '.jump-condition'
                 ? ['both', 'condition'].includes(scenario) ? [condition, internalCondition] : [internalCondition]
                 : ['both', 'jump', 'duplicate'].includes(scenario) ? [jump, internalJump] : [internalJump]},
@@ -703,19 +711,28 @@ test('page deletion skips empty and disabled-only pages to redirect to enabled q
             previousElementSibling: emptyPreviousPage, nextElementSibling: emptyNextPage};
         const blocks = [disabledPrevious, previous, question, second, disabledNext, next];
         if (action === 'duplicate') blocks.unshift(block('next'), block('previous'));
-        const entries = blocks.map(node => ({node, name: node.input.value}));
+        const entries = blocks.map(node => ({node, name: node.input.value,
+            page: node === next ? 8 : 2, title: node === next ? 'Where do you live?' : 'What is your age?'}));
         const targets = [{value: ' question '}, {value: 'second'}];
         const editor = {entries, refresh() {}, cache: new Map(),
+            caption: context.window.ZSurveyEditorTools.prototype.caption,
+            deletionReferenceSummary: context.window.ZSurveyEditorTools.prototype.deletionReferenceSummary,
+            redirectChoicesHtml: context.window.ZSurveyEditorTools.prototype.redirectChoicesHtml,
+            pageNumber: field => field.page || 1,
             pages: {contains: () => true, querySelectorAll: selector => selector === '.question-list > .block'
                 ? blocks : selector === '.jump-condition' ? [] : targets},
-            text: {deleteNextPage: 'Next', deletePreviousPage: 'Previous', deleteKeepTargets: 'Keep',
+            text: {page: 'Page', deleteNextPage: 'Next', deletePreviousPage: 'Previous', deleteKeepTargets: 'Keep',
                 deletePageReferences: 'References', renameJumpsTargets: 'Jumps', deletePageReview: 'Review',
                 deleteRedirect: 'Redirect', deleteReferencedPageTitle: 'Delete?', deletePage: 'Delete', deleteCancel: 'Cancel'},
             deleteItem(node, afterChange, changes) { deleted = changes; }};
         context.window.ZSurveyEditorTools.prototype.offerDeletePage.call(editor, page);
-        assert.equal(Boolean(select), !['empty', 'duplicate', 'all-disabled'].includes(action));
-        if (select) {
-            assert.deepEqual(select.options.map(option => option.textContent), ['Keep', 'Next: next', 'Previous: previous']);
+        assert.equal(prompt.text.includes('type="radio"'), !['empty', 'duplicate', 'all-disabled'].includes(action));
+        if (prompt.text.includes('type="radio"')) {
+            assert(prompt.text.includes('value="0" checked'));
+            assert(prompt.text.includes('Next: Page 8 · next</span>'));
+            assert(prompt.text.includes('<span class="survey-redirect-question-text">Where do you live?</span>'));
+            assert(prompt.text.includes('Previous: Page 2 · previous</span>'));
+            assert(prompt.text.includes('<span class="survey-redirect-question-text">What is your age?</span>'));
             onSelect({target: {value: action === 'previous' ? '2' : action === 'keep' ? '0' : '1'}});
         }
         if (action === 'edited-target') targets[0].value = 'later';
@@ -733,5 +750,46 @@ test('page deletion skips empty and disabled-only pages to redirect to enabled q
             assert.equal(deleted.length, redirected ? action === 'edited-target' ? 1 : 2 : 0);
             if (deleted.length === 2) assert.deepEqual(Array.from(deleted, change => change.value), [' question ', 'second']);
         }
+    }
+});
+
+test('deletion reference summaries list distinct source pages in numeric order for each reference type', () => {
+    const vm = require('node:vm');
+    const fs = require('node:fs');
+    const context = {window: {}, jQuery() { return {
+        text(value) { this.value = value; return this; },
+        html() { return this.value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'); }
+    }; }};
+    vm.createContext(context);
+    vm.runInContext(fs.readFileSync(require.resolve('../priv/lib/js/admin_survey_editor_tools.js'), 'utf8'), context);
+    const editor = {text: {page: 'Page', renameJumpsTargets: 'Incoming jumps', renameJumpsConditions: '<Conditions>'},
+        pageNumber: field => field.page};
+    const summary = context.window.ZSurveyEditorTools.prototype.deletionReferenceSummary;
+    const html = summary.call(editor, [{page: 10}, {page: 2}, {page: 2}], [{page: 5}, {page: 1}]);
+    assert(html.includes('Incoming jumps: <strong>3</strong> — Page 2, Page 10'));
+    assert(html.includes('&lt;Conditions&gt;: <strong>2</strong> — Page 1, Page 5'));
+    assert(!summary.call(editor, [{page: 4}], []).includes('Conditions'));
+});
+
+test('question and page deletion leave the item visible while a reference warning is pending or cancelled', () => {
+    const vm = require('node:vm');
+    const fs = require('node:fs');
+    for (const action of ['question_delete', 'page_delete']) {
+        const node = {style: {display: ''}, isConnected: true};
+        let requested;
+        const context = {
+            window: {z_survey_editor_tools: {deleteItem(item) { requested = item; }}},
+            document: {getElementById: id => id === 'question' ? node : null},
+            $() { throw new Error('Must not fade out before the reference warning is confirmed'); }
+        };
+        vm.createContext(context);
+        vm.runInContext(fs.readFileSync(require.resolve('../priv/lib/js/admin_survey_question_editor.js'), 'utf8'), context);
+        const editor = Object.create(context.ZSurveyEditor.prototype);
+        editor[action]('question');
+        assert.equal(requested, node);
+        // Cancelling leaves the deferred deletion unapplied.
+        assert.equal(node.style.display, '');
+        assert.equal(node.isConnected, true);
+        editor[action]('missing');
     }
 });

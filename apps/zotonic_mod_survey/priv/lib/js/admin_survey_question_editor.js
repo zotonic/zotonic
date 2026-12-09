@@ -181,14 +181,17 @@ ZSurveyEditor.prototype.question_add_select = function(block) {
 
 // Deletions are reversible through the shared undo banner.
 ZSurveyEditor.prototype.delete_item = function(id) {
-	$('#'+id).fadeOut('fast', function() {
-		if (window.z_survey_editor_tools) {
-			window.z_survey_editor_tools.deleteItem(this);
-		} else {
-			z_editor_remove($(this));
-			this.remove();
-		}
-	});
+    const node = document.getElementById(id);
+    if (!node) return;
+    if (window.z_survey_editor_tools) {
+        // Keep the item visible until any reference warning has been confirmed.
+        window.z_survey_editor_tools.deleteItem(node);
+    } else {
+        $(node).fadeOut('fast', function() {
+            z_editor_remove($(this));
+            this.remove();
+        });
+    }
 };
 
 ZSurveyEditor.prototype.question_delete = function(id) {

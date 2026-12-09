@@ -713,6 +713,29 @@
         [...this.pages.children].forEach(page => this.setPageExpanded(page, expanded));
     };
 
+    ZSurveyEditorTools.prototype.redirectChoicesHtml = function (id, choices) {
+        const escape = value => jQuery('<span>').text(value).html();
+        // IDs are fixed internal strings; option values are numeric indexes.
+        return `<fieldset id="${id}" class="survey-redirect-choices"><legend>${escape(this.text.deleteRedirect)}</legend>`
+            + choices.map((choice, index) => {
+                const caption = choice.title ? `<span class="survey-redirect-question-text">${escape(choice.title)}</span>` : '';
+                return `<label><input type="radio" name="${id}" value="${index}"${index === 0 ? ' checked' : ''}><span><span class="survey-redirect-summary">${escape(choice.label)}</span>${caption}</span></label>`;
+            }).join('')
+            + '</fieldset>';
+    };
+
+    ZSurveyEditorTools.prototype.deletionReferenceSummary = function (targets, conditions) {
+        const escape = value => jQuery('<span>').text(value).html();
+        return '<ul>' + [
+            [targets, this.text.renameJumpsTargets],
+            [conditions, this.text.renameJumpsConditions]
+        ].filter(([fields]) => fields.length).map(([fields, label]) => {
+            const pages = [...new Set(fields.map(field => this.pageNumber(field)))]
+                .sort((a, b) => a - b).map(page => `${this.text.page} ${page}`).join(', ');
+            return `<li>${escape(label)}: <strong>${fields.length}</strong> — ${escape(pages)}</li>`;
+        }).join('') + '</ul>';
+    };
+
     ZSurveyEditorTools.prototype.offerDeleteQuestion = function (node, afterChange) {
         this.refresh();
         const entry = this.entries.find(entry => entry.node === node);
@@ -725,16 +748,8 @@
                 || renameCondition(input.value, entry.name, entry.name + '_reference') !== input.value));
         if (!targets.length && !conditions.length) return false;
         const escape = value => jQuery('<span>').text(value).html();
-        const select = document.createElement('select');
-        select.className = 'form-control';
-        select.id = 'survey-delete-reference-target';
-        const option = (value, label) => {
-            const item = document.createElement('option');
-            item.value = value;
-            item.textContent = label;
-            select.append(item);
-        };
-        option('', this.text.deleteKeepTargets);
+        const pickerId = 'survey-delete-reference-target';
+        const choices = [{value: '', label: this.text.deleteKeepTargets}];
         const enabledNeighbour = direction => {
             for (let neighbour = node[direction]; neighbour; neighbour = neighbour[direction]) {
                 if (neighbour.parentElement !== node.parentElement) break;
@@ -751,17 +766,17 @@
             // Only offer destinations that resolve to this exact neighbouring question.
             if (candidate?.name && !['stop', 'submit'].includes(candidate.name)
                 && this.entries.find(entry => entry.name === candidate.name) === candidate) {
-                option(candidate.name, `${direction}: ${candidate.name}`);
+                choices.push({value: candidate.name, label: `${direction}: ${this.caption({...candidate, title: ''})}`, title: candidate.title});
             }
         });
         let destination = '';
-        let message = `<p>${escape(this.text.deleteReferences)}</p><ul>`;
-        if (targets.length) message += `<li>${escape(this.text.renameJumpsTargets)}: <strong>${targets.length}</strong></li>`;
-        if (conditions.length) message += `<li>${escape(this.text.renameJumpsConditions)}: <strong>${conditions.length}</strong></li>`;
-        message += '</ul>';
+        let message = `<div class="survey-delete-question"><strong>${escape(entry.name)}</strong>`
+            + (entry.title ? `<span>${escape(entry.title)}</span>` : '') + '</div>'
+            + `<p>${escape(this.text.deleteReferences)}</p>`
+            + this.deletionReferenceSummary(targets, conditions);
         if (conditions.length) message += `<p>${escape(this.text.deleteConditions)}</p>`;
-        if (targets.length && select.options.length > 1) {
-            message += `<label for="${select.id}">${escape(this.text.deleteRedirect)}</label>${select.outerHTML}`;
+        if (targets.length && choices.length > 1) {
+            message += this.redirectChoicesHtml(pickerId, choices);
         }
         window.z_dialog_confirm({
             title: escape(this.text.deleteReferencedTitle), text: message,
@@ -782,7 +797,9 @@
                 this.deleteItem(node, afterChange, changes);
             }
         });
-        document.getElementById(select.id)?.addEventListener('change', event => { destination = event.target.value; });
+        document.getElementById(pickerId)?.addEventListener('change', event => {
+            destination = choices[Number(event.target.value)]?.value || '';
+        });
         return true;
     };
 
@@ -820,28 +837,18 @@
             const entry = this.entries.find(entry => entry.node === question);
             return entry?.name && !['stop', 'submit'].includes(entry.name)
                 && this.entries.find(candidate => candidate.name === entry.name) === entry
-                ? [{page, question, name: entry.name, label, direction}] : [];
+                ? [{page, question, name: entry.name, caption: this.caption({...entry, title: ''}), title: entry.title, label, direction}] : [];
         });
         const snapshots = targets.map(target => ({target, value: target.value}));
         let selected;
-        let picker;
-        if (targets.length && neighbours.length) {
-            picker = document.createElement('select');
-            picker.id = 'survey-delete-page-reference-target';
-            picker.className = 'form-control';
-            const options = [{name: '', label: this.text.deleteKeepTargets}, ...neighbours];
-            options.forEach((entry, index) => {
-                const option = document.createElement('option');
-                option.value = String(index);
-                option.textContent = entry.name ? `${entry.label}: ${entry.name}` : entry.label;
-                picker.append(option);
-            });
-        }
-        let message = `<p>${escape(this.text.deletePageReferences)}</p><ul>`;
-        if (targets.length) message += `<li>${escape(this.text.renameJumpsTargets)}: <strong>${targets.length}</strong></li>`;
-        if (conditions.length) message += `<li>${escape(this.text.renameJumpsConditions)}: <strong>${conditions.length}</strong></li>`;
-        message += `</ul><p>${escape(this.text.deletePageReview)}</p>`;
-        if (picker) message += `<label for="${picker.id}">${escape(this.text.deleteRedirect)}</label>${picker.outerHTML}`;
+        const pickerId = 'survey-delete-page-reference-target';
+        const choices = [{label: this.text.deleteKeepTargets}, ...neighbours.map(entry => ({
+            label: `${entry.label}: ${entry.caption}`, title: entry.title
+        }))];
+        let message = `<p>${escape(this.text.deletePageReferences)}</p>`
+            + this.deletionReferenceSummary(targets, conditions)
+            + `<p>${escape(this.text.deletePageReview)}</p>`;
+        if (targets.length && neighbours.length) message += this.redirectChoicesHtml(pickerId, choices);
         window.z_dialog_confirm({
             title: escape(this.text.deleteReferencedPageTitle), text: message,
             ok: escape(this.text.deletePage), cancel: escape(this.text.deleteCancel),
@@ -859,7 +866,7 @@
                 this.deleteItem(node, afterChange, changes);
             }
         });
-        if (picker) document.getElementById(picker.id)?.addEventListener('change', event => {
+        if (targets.length && neighbours.length) document.getElementById(pickerId)?.addEventListener('change', event => {
             selected = neighbours[Number(event.target.value) - 1];
         });
         return true;
