@@ -465,22 +465,30 @@
         const entries = () => [...this.pages.querySelectorAll('.question-list > .block')].map(node => ({
             node, name: node.querySelector('input.block-name').value.trim()
         }));
-        const targets = renamedJumpTargets(entries(), node, oldName, newName,
-            [...this.pages.querySelectorAll(targetSelector)]);
-        const conditions = renamedJumpTargets(entries(), node, oldName, newName, [{value: oldName || ''}]).length
-            ? [...this.pages.querySelectorAll('.jump-condition')].map(target => ({
-                target, value: target.value, next: renameCondition(target.value, oldName, newName)
-            })).filter(change => change.value !== change.next) : [];
+        if (!oldName || oldName === newName || !newName) return;
+        const duplicate = entries().some(entry => entry.node !== node && [oldName, newName].includes(entry.name));
+        const matchingTargets = targets => duplicate
+            // With explicit consent, references to a duplicate can follow this renamed occurrence.
+            ? entries().find(entry => entry.name === newName)?.node === node
+                ? targets.filter(target => target.value.trim() === oldName) : []
+            : renamedJumpTargets(entries(), node, oldName, newName, targets);
+        const targets = matchingTargets([...this.pages.querySelectorAll(targetSelector)]);
+        const conditions = [...this.pages.querySelectorAll('.jump-condition')].map(target => ({
+            target, value: target.value, next: renameCondition(target.value, oldName, newName)
+        })).filter(change => change.value !== change.next);
+        let updateTargets = !duplicate;
+        let updateConditions = !duplicate;
         if (!targets.length && !conditions.length) return;
         const escape = value => jQuery('<span>').text(value).html();
         const references = [
-            [targets.length, this.text.renameJumpsTargets],
-            [conditions.length, this.text.renameJumpsConditions]
+            [targets.length, this.text.renameJumpsTargets, 'survey-rename-targets'],
+            [conditions.length, this.text.renameJumpsConditions, 'survey-rename-conditions']
         ].filter(([count]) => count > 0);
         const message = `<p><code>${escape(oldName)}</code> → <code>${escape(newName)}</code></p>`
             + `<p>${escape(this.text.renameJumpsText)}</p>`
-            + '<ul>' + references.map(([count, label]) =>
-                `<li>${escape(label)}: <strong>${count}</strong></li>`).join('') + '</ul>';
+            + (duplicate ? `<p>${escape(this.text.renameDuplicateReferences)}</p>` : '')
+            + '<div class="survey-rename-choices">' + references.map(([count, label, id]) =>
+                `<label><input id="${id}" type="checkbox"${duplicate ? '' : ' checked'}> <span>${escape(label)}: <strong>${count}</strong></span></label>`).join('') + '</div>';
         window.z_dialog_confirm({
             title: escape(this.text.renameJumpsTitle),
             text: message,
@@ -488,10 +496,10 @@
             cancel: escape(this.text.renameJumpsKeep),
             on_confirm: () => {
                 if (!input.isConnected || input.value.trim() !== newName) return;
-                const updated = renamedJumpTargets(entries(), node, oldName, newName, targets)
+                const updated = (updateTargets ? matchingTargets(targets) : [])
                     .filter(target => target.isConnected && this.pages.contains(target))
                     .map(target => ({target, value: target.value, next: newName}));
-                if (renamedJumpTargets(entries(), node, oldName, newName, [{value: oldName}]).length) {
+                if (updateConditions) {
                     updated.push(...conditions.filter(({target, value}) => target.isConnected
                         && this.pages.contains(target) && target.value === value));
                 }
@@ -524,6 +532,8 @@
                 });
             }
         });
+        document.getElementById('survey-rename-targets')?.addEventListener('change', event => { updateTargets = event.target.checked; });
+        document.getElementById('survey-rename-conditions')?.addEventListener('change', event => { updateConditions = event.target.checked; });
     };
 
     ZSurveyEditorTools.prototype.renderIncomingJumps = function () {
