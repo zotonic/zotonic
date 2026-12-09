@@ -28,6 +28,11 @@ services:
         build:
             dockerfile: docker/Dockerfile.dev
             context: .
+        # Allow enough open files and sockets, matching the mediarunner deployment.
+        ulimits:
+            nofile:
+                soft: 65536
+                hard: 65536
         environment:
             ZOTONIC_PORT: 8000
             ZOTONIC_SSL_PORT: 8443

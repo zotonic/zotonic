@@ -59,6 +59,11 @@ non-zero decimal numbers. Existing image groups are reused, while a UID belongin
 to another image account is rejected. Overrides do not change host checkout
 ownership; Docker user-namespace remapping can require additional host-side setup.
 
+Compose sets the soft and hard open-file limits to 65,536 for Zotonic. When
+starting the image directly with `docker run`, pass `--ulimit nofile=65536:65536`.
+These are runtime settings; rebuilding an image does not change existing
+containers' limits. Recreate containers to apply a changed limit.
+
 Documentation
 -------------
 
