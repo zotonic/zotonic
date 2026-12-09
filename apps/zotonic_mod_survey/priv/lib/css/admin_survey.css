@@ -469,6 +469,13 @@
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+.survey-tools .survey-outline .survey-outline-incoming {
+  float: inline-end;
+  margin-inline-start: 0.4rem;
+  color: var(--bs-primary);
+  font-size: 1.1em;
+  line-height: 1.2;
+}
 .survey-tools .survey-outline .survey-outline-title {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -1366,6 +1373,23 @@ ol.pages > li {
   color: var(--z-admin-text-light);
   font-size: 0.8em;
   overflow-wrap: anywhere;
+}
+
+.survey-incoming-jumps {
+  flex: 0 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.4rem;
+  font-size: 0.8em;
+  color: var(--z-admin-text-light);
+}
+.survey-incoming-jumps > .btn {
+  margin: 0;
+  padding: 0.1rem 0.4rem;
+  min-height: 0;
+  font-size: inherit;
+  line-height: 1.4;
 }
 
 .survey-question-name {
