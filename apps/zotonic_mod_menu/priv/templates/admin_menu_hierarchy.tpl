@@ -2,6 +2,8 @@
 
 {% block bodyclass %}{% with m.rsc[q.name].id as id %}{% if id.is_a.category and m.category[id].is_a.meta %}system-content{% endif %}{% endwith %}{% endblock %}
 
+{% block title %}{% catinclude "_admin_menu_hierarchy_title.tpl" m.rsc[q.name].id %}{% endblock %}
+
 {% block content %}
 {% with m.rsc[q.name].id as id %}
 	{% if id.is_a.category %}
@@ -11,8 +13,8 @@
         {% endif %}
 
         <div class="admin-header">
-			<h2>{_ Hierarchy for _}: {{ id.title }}</h2>
-		<div>
+			<h2>{% catinclude "_admin_menu_hierarchy_title.tpl" id %}</h2>
+		</div>
 
 		<div class="row">
 			{# For now demand mod_admin_config rights #}
@@ -44,11 +46,12 @@
                         <div class="widget">
                             <h3 class="widget-header">{_ How does this work? _}</h3>
                             <div class="widget-content">
+                                {% catinclude "_admin_menu_hierarchy_help.tpl" id %}
                                 <p>
-                                    {_ Create an (optionally) nested navigation menu for this site. _}
+                                    {_ Organize these items in a hierarchy. _}
                                 </p>
                                 <p>
-                                    {_ Drag pages to the place where you want them in the hierarchy. _}
+                                    {_ Drag items to change their order. Indent an item to place it below a parent. _}
                                 </p>
                             </div>
                         </div>
