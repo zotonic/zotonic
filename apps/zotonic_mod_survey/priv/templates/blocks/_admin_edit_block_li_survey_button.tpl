@@ -69,6 +69,7 @@
 </div>
 
 <div class="form-group question-options">
+    {% include "blocks/_admin_survey_question_disabled.tpl" %}
     <div class="checkbox">
         <label>
             <input type="checkbox" id="block-{{name}}-is_hide_result" name="blocks[].is_hide_result" value="1" {% if blk.is_hide_result %}checked="checked"{% endif %} />

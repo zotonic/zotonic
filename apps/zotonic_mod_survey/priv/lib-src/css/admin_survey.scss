@@ -245,6 +245,22 @@ ol.pages {
     font-size: 0.8em;
     overflow-wrap: anywhere;
 }
+.survey-incoming-jumps {
+    flex: 0 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.4rem;
+    font-size: 0.8em;
+    color: var(--z-admin-text-light);
+    > .btn {
+        margin: 0;
+        padding: 0.1rem 0.4rem;
+        min-height: 0;
+        font-size: inherit;
+        line-height: 1.4;
+    }
+}
 .survey-question-name {
     flex: 1 1 16rem;
     min-width: 0;

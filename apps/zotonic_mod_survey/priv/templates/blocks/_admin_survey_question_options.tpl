@@ -20,3 +20,5 @@
         </label>
     </div>
 {% endif %}
+
+{% include "blocks/_admin_survey_question_disabled.tpl" %}

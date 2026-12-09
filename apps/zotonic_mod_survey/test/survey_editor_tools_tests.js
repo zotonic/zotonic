@@ -2,6 +2,17 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {destinations, targetIssue, matches, outlineScrollSpeed} = require('../priv/lib/js/admin_survey_editor_tools.js');
 
+test('recommended question identifiers start with an ASCII letter and contain only letters, digits and underscores', () => {
+    const {isQuestionIdentifier} = require('../priv/lib/js/admin_survey_editor_tools.js');
+    for (const name of ['a', 'Z', 'question1', 'Question_2', 'a_b_C09']) {
+        assert.equal(isQuestionIdentifier(name), true, name);
+    }
+    for (const name of ['', '1question', '_question', 'question-name', 'question.name',
+        'two words', 'école', ' question', 'question ', 'question\n']) {
+        assert.equal(isQuestionIdentifier(name), false, JSON.stringify(name));
+    }
+});
+
 test('destinations include duplicates on all pages but exclude reserved actions and empty names', () => {
     const entries = [
         {name: 'early', page: 1}, {name: 'next', page: 2},
@@ -380,5 +391,151 @@ test('sticky survey offsets are relative to the frontend scrollport, while navig
         assert.equal(editor.viewable.top, nested ? 52 : 50);
         assert.equal(editor.viewable.bottom, 800);
         assert.equal(properties.get('--survey-outline-height'), nested ? '732px' : '734px');
+    }
+});
+
+test('incoming jumps group source pages and resolve duplicate names from the start', () => {
+    const {incomingJumps} = require('../priv/lib/js/admin_survey_editor_tools.js');
+    const first = {name: 'destination'}, duplicate = {name: 'destination'}, other = {name: 'other'};
+    const jumps = [
+        {target: 'destination', page: 1, node: 'page jump'},
+        {target: ' destination ', page: 1, node: 'button jump'},
+        {target: 'destination', page: 3, node: 'conditional jump'},
+        {target: 'other', page: 2},
+        ...['', 'stop', 'submit', 'missing'].map(target => ({target, page: 4}))
+    ];
+    const incoming = incomingJumps([first, duplicate, other], jumps);
+    assert.deepEqual([...incoming.get(first).keys()], [1, 3]);
+    assert.equal(incoming.get(first).get(1).node, 'page jump');
+    assert.equal(incoming.has(duplicate), false);
+    assert.equal(incoming.size, 2);
+    assert.equal(incomingJumps([first, other], [{target: 'other', page: 5}]).has(first), false);
+    assert.equal(incomingJumps([duplicate, first], jumps).has(first), false);
+});
+
+test('renaming jump targets respects first-match destinations and rejects invalid replacements', () => {
+    const {renamedJumpTargets} = require('../priv/lib/js/admin_survey_editor_tools.js');
+    const node = {}, duplicate = {}, other = {};
+    const targets = [{value: 'old'}, {value: ' old '}, {value: 'elsewhere'}];
+    const entries = [{node, name: 'new'}, {node: duplicate, name: 'old'}];
+    assert.deepEqual(renamedJumpTargets(entries, node, 'old', 'new', targets), targets.slice(0, 2));
+    assert.deepEqual(renamedJumpTargets([{node: duplicate, name: 'old'}, ...entries], node, 'old', 'new', targets), []);
+    assert.deepEqual(renamedJumpTargets([{node: other, name: 'new'}, ...entries], node, 'old', 'new', targets), []);
+    for (const name of ['', 'old', 'stop', 'submit']) {
+        assert.deepEqual(renamedJumpTargets(entries, node, 'old', name, targets), []);
+    }
+});
+
+test('rename prompt updates targets only after confirmation and preserves later edits', () => {
+    const vm = require('node:vm');
+    const fs = require('node:fs');
+    for (const action of ['confirm', 'decline', 'target-edited', 'question-edited', 'target-deleted', 'condition-edited', 'condition-only']) {
+        let prompt, refreshed = 0;
+        const events = [];
+        const context = {
+            window: {z_dialog_confirm(options) { prompt = options; }, zAdminUndo: {show() {}}},
+            Event: class { constructor(type) { this.type = type; } },
+            jQuery() { return {text(value) { this.value = value; return this; },
+                html() { return this.value.replaceAll('<', '&lt;').replaceAll('>', '&gt;'); }}; }
+        };
+        vm.createContext(context);
+        vm.runInContext(fs.readFileSync(require.resolve('../priv/lib/js/admin_survey_editor_tools.js'), 'utf8'), context);
+        const node = {querySelector: () => input};
+        const input = {value: '<new>', isConnected: true, closest: () => node};
+        const target = {value: 'old', isConnected: true, dispatchEvent(event) { events.push(event.type); }};
+        const condition = {value: 'old == 1', isConnected: true, dispatchEvent() {}};
+        if (action.startsWith('condition')) input.value = 'new';
+        const editor = {questionNames: new WeakMap([[input, 'old']]),
+            pages: {querySelectorAll: selector => selector === '.question-list > .block' ? [node]
+                : selector === '.jump-condition' ? [condition] : action === 'condition-only' ? [] : [target],
+                contains: () => true},
+            text: {renameJumpsTitle: 'Update?', renameJumpsText: 'Update these references?',
+                renameJumpsTargets: 'Incoming jumps', renameJumpsConditions: 'Condition expressions',
+                renameJumpsUpdate: 'Update', renameJumpsKeep: 'Keep'}, refresh() { refreshed++; }};
+        context.window.ZSurveyEditorTools.prototype.offerRenameJumps.call(editor, input);
+        assert(prompt.text.includes(action.startsWith('condition')
+            ? '<code>new</code>' : '<code>&lt;new&gt;</code>'));
+        assert.equal(prompt.text.includes('Incoming jumps'), action !== 'condition-only');
+        assert.equal(prompt.text.includes('Condition expressions'), action.startsWith('condition'));
+        assert(!prompt.text.includes('<strong>0</strong>'));
+        assert.equal(target.value, 'old');
+        if (action === 'condition-edited') condition.value = 'later == 1';
+        if (action === 'target-edited') target.value = 'different';
+        if (action === 'question-edited') input.value = 'later';
+        if (action === 'target-deleted') target.isConnected = false;
+        if (action !== 'decline') prompt.on_confirm();
+        assert.equal(target.value, action === 'condition-edited' ? 'new' : action === 'confirm' ? '<new>' : action === 'target-edited' ? 'different' : 'old');
+        assert.deepEqual(events, ['confirm', 'condition-edited'].includes(action) ? ['input', 'change'] : []);
+        assert.equal(condition.value, action === 'condition-only' ? 'new == 1'
+            : action === 'condition-edited' ? 'later == 1' : 'old == 1');
+        if (action === 'decline') assert.equal(refreshed, 0);
+    }
+});
+
+test('rename Undo restores the label and all targets together without another prompt or overwriting later edits', () => {
+    const vm = require('node:vm');
+    const fs = require('node:fs');
+    for (const conflict of [null, 'label', 'target', 'condition', 'deleted']) {
+        let prompt, operation, prompts = 0;
+        const events = [];
+        const context = {
+            window: {z_dialog_confirm(options) { prompt = options; prompts++; },
+                zAdminUndo: {show(value) { operation = value; }}},
+            Event: class { constructor(type) { this.type = type; } },
+            jQuery() { return {text(value) { this.value = value; return this; }, html() { return this.value; }}; }
+        };
+        vm.createContext(context);
+        vm.runInContext(fs.readFileSync(require.resolve('../priv/lib/js/admin_survey_editor_tools.js'), 'utf8'), context);
+        const offer = context.window.ZSurveyEditorTools.prototype.offerRenameJumps;
+        const node = {querySelector: () => input};
+        const input = {value: 'new', isConnected: true, closest: () => node,
+            dispatchEvent(event) {
+                events.push(['label', event.type]);
+                if (event.type === 'change') offer.call(editor, input);
+            }};
+        const targets = ['old', ' old '].map(value => ({value, isConnected: true,
+            dispatchEvent(event) { events.push(['target', event.type]); }}));
+        const conditions = [{value: 'old == \"old\"', isConnected: true, dispatchEvent() {}}];
+        const editor = {questionNames: new WeakMap([[input, 'old']]),
+            pages: {querySelectorAll: selector => selector === '.question-list > .block' ? [node] : selector === '.jump-condition' ? conditions : targets,
+                contains: field => field.isConnected},
+            text: {renameJumpsTitle: 'Update?', renameJumpsText: 'Update these references?',
+                renameJumpsTargets: 'Incoming jumps', renameJumpsConditions: 'Condition expressions',
+                renameJumpsUpdate: 'Update', renameJumpsKeep: 'Keep',
+                renameJumpsDone: 'Renamed', renameJumpsUndone: 'Restored'}, refresh() {}};
+        offer.call(editor, input);
+        prompt.on_confirm();
+        assert.equal(operation.message, 'Renamed');
+        assert.deepEqual(targets.map(target => target.value), ['new', 'new']);
+        assert.equal(conditions[0].value, 'new == \"old\"');
+        if (conflict === 'condition') conditions[0].value = 'later';
+        if (conflict === 'label') input.value = 'later';
+        if (conflict === 'target') targets[0].value = 'later';
+        if (conflict === 'deleted') targets[0].isConnected = false;
+        const before = [input.value, ...targets.map(target => target.value)];
+        assert.equal(operation.undo(), !conflict);
+        assert.deepEqual([input.value, ...targets.map(target => target.value)],
+            conflict ? before : ['old', 'old', ' old ']);
+        assert.equal(conditions[0].value, conflict === 'condition' ? 'later' : conflict ? 'new == \"old\"' : 'old == \"old\"');
+        assert.equal(prompts, 1);
+        if (!conflict) {
+            assert.equal(editor.questionNames.get(input), 'old');
+            assert(events.some(([field, type]) => field === 'label' && type === 'change'));
+        }
+    }
+});
+
+
+test('condition renaming changes whole root variables, preserving strings, filters and properties', () => {
+    const {renameCondition} = require('../priv/lib/js/admin_survey_editor_tools.js');
+    assert.equal(renameCondition('old == "old" and older != old_2 or old|default:old', 'old', 'new'),
+        'new == "old" and older != old_2 or new|default:new');
+    assert.equal(renameCondition('old.old == other[old] and other|old == `old`', 'old', 'new'),
+        'new.old == other[new] and other|old == `old`');
+    for (const expression of ['old == "unfinished', 'old == &quot;old&quot;', '{old key=old}', '#old']) {
+        assert.equal(renameCondition(expression, 'old', 'new'), expression);
+    }
+    for (const name of ['bad-name', 'and', '1new']) {
+        assert.equal(renameCondition('old == 1', 'old', name), 'old == 1');
     }
 });
