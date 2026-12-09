@@ -1138,6 +1138,27 @@ dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
   margin-top: 0.15rem;
   color: var(--z-admin-text);
 }
+.survey-redirect-choices .survey-delete-replacement {
+  display: none;
+  margin-inline-start: 1.5rem;
+  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.survey-redirect-choices .survey-delete-replacement input.form-control {
+  margin: 0;
+}
+.survey-redirect-choices .survey-delete-replacement .survey-choose-destination {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+}
+.survey-redirect-choices .survey-delete-replacement label {
+  grid-column: 1/-1;
+  font-size: 0.9em;
+}
+.survey-redirect-choices:has(.survey-replacement-radio:checked) .survey-delete-replacement {
+  display: grid;
+}
 
 .survey-delete-question {
   margin-bottom: 1rem;

@@ -612,11 +612,12 @@ test('referenced deletion offers only neighbouring destinations and preserves la
             caption: context.window.ZSurveyEditorTools.prototype.caption,
             deletionReferenceSummary: context.window.ZSurveyEditorTools.prototype.deletionReferenceSummary,
             redirectChoicesHtml: context.window.ZSurveyEditorTools.prototype.redirectChoicesHtml,
+            setupDeletionReplacement: () => ({changes: () => []}),
             pageNumber: field => field.page || 1,
             pages: {contains: () => true, querySelectorAll: selector =>
                 selector === '.question-list > .block' ? [previous, node, next]
                 : selector === '.jump-condition' ? [condition] : action === 'conditions-only' ? [] : [target]},
-            text: {page: 'Page', deleteKeepTargets: 'Keep', deleteNext: 'Next', deletePrevious: 'Previous',
+            text: {chooseReplacement: 'Choose another', page: 'Page', deleteKeepTargets: 'Keep', deleteNext: 'Next', deletePrevious: 'Previous',
                 deleteReferences: 'References', renameJumpsTargets: 'Jumps', renameJumpsConditions: 'Conditions',
                 deleteConditions: 'Review expressions', deleteRedirect: 'Redirect', deleteReferencedTitle: 'Delete?',
                 deleteQuestion: 'Delete', deleteCancel: 'Cancel'},
@@ -624,7 +625,7 @@ test('referenced deletion offers only neighbouring destinations and preserves la
         const offered = context.window.ZSurveyEditorTools.prototype.offerDeleteQuestion.call(editor, node);
         assert.equal(offered, true);
         assert(prompt.text.includes('Review expressions'));
-        assert.equal(prompt.text.includes('type="radio"'), !['no-neighbours', 'conditions-only', 'all-disabled'].includes(action));
+        assert(prompt.text.includes('type="radio"'));
         selection({target: {value: ['next', 'edited', 'disabled-after-open', 'all-disabled'].includes(action) ? '1' : action === 'previous' ? '2' : '0'}});
         if (action === 'disabled-after-open') next.disabled = true;
         if (action === 'edited') target.value = 'changed';
@@ -643,7 +644,7 @@ test('page deletion warns about external references only and waits for confirmat
     const fs = require('node:fs');
     for (const scenario of ['both', 'jump', 'condition', 'internal', 'duplicate', 'none']) {
         let prompt, deleted;
-        const context = {window: {z_dialog_confirm(options) { prompt = options; }},
+        const context = {document: {getElementById: () => null}, window: {z_dialog_confirm(options) { prompt = options; }},
             jQuery() { return {text(value) { this.value = value; return this; }, html() { return this.value; }}; }};
         vm.createContext(context);
         vm.runInContext(fs.readFileSync(require.resolve('../priv/lib/js/admin_survey_editor_tools.js'), 'utf8'), context);
@@ -657,11 +658,12 @@ test('page deletion warns about external references only and waits for confirmat
             caption: context.window.ZSurveyEditorTools.prototype.caption,
             deletionReferenceSummary: context.window.ZSurveyEditorTools.prototype.deletionReferenceSummary,
             redirectChoicesHtml: context.window.ZSurveyEditorTools.prototype.redirectChoicesHtml,
+            setupDeletionReplacement: () => ({changes: () => []}),
             pageNumber: field => field.page || 1,
             pages: {contains: () => true, querySelectorAll: selector => selector === '.jump-condition'
                 ? ['both', 'condition'].includes(scenario) ? [condition, internalCondition] : [internalCondition]
                 : ['both', 'jump', 'duplicate'].includes(scenario) ? [jump, internalJump] : [internalJump]},
-            text: {deletePageReferences: 'References', renameJumpsTargets: 'Jumps',
+            text: {chooseReplacement: 'Choose another', deleteRedirect: 'Redirect', deleteKeepTargets: 'Keep', deletePageReferences: 'References', renameJumpsTargets: 'Jumps',
                 renameJumpsConditions: 'Conditions', deletePageReview: 'Review references',
                 deleteReferencedPageTitle: 'Delete page?', deletePage: 'Delete', deleteCancel: 'Cancel'},
             deleteItem(...args) { deleted = args; }};
@@ -718,16 +720,17 @@ test('page deletion skips empty and disabled-only pages to redirect to enabled q
             caption: context.window.ZSurveyEditorTools.prototype.caption,
             deletionReferenceSummary: context.window.ZSurveyEditorTools.prototype.deletionReferenceSummary,
             redirectChoicesHtml: context.window.ZSurveyEditorTools.prototype.redirectChoicesHtml,
+            setupDeletionReplacement: () => ({changes: () => []}),
             pageNumber: field => field.page || 1,
             pages: {contains: () => true, querySelectorAll: selector => selector === '.question-list > .block'
                 ? blocks : selector === '.jump-condition' ? [] : targets},
-            text: {page: 'Page', deleteNextPage: 'Next', deletePreviousPage: 'Previous', deleteKeepTargets: 'Keep',
+            text: {chooseReplacement: 'Choose another', page: 'Page', deleteNextPage: 'Next', deletePreviousPage: 'Previous', deleteKeepTargets: 'Keep',
                 deletePageReferences: 'References', renameJumpsTargets: 'Jumps', deletePageReview: 'Review',
                 deleteRedirect: 'Redirect', deleteReferencedPageTitle: 'Delete?', deletePage: 'Delete', deleteCancel: 'Cancel'},
             deleteItem(node, afterChange, changes) { deleted = changes; }};
         context.window.ZSurveyEditorTools.prototype.offerDeletePage.call(editor, page);
-        assert.equal(prompt.text.includes('type="radio"'), !['empty', 'duplicate', 'all-disabled'].includes(action));
-        if (prompt.text.includes('type="radio"')) {
+        assert(prompt.text.includes('type="radio"'));
+        if (!['empty', 'duplicate', 'all-disabled'].includes(action)) {
             assert(prompt.text.includes('value="0" checked'));
             assert(prompt.text.includes('Next: Page 8 · next</span>'));
             assert(prompt.text.includes('<span class="survey-redirect-question-text">Where do you live?</span>'));
