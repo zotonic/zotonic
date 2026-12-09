@@ -37,7 +37,9 @@ inspect_expression(Expr) ->
                     case lists:usort(filters(Tree)) of
                         [] ->
                             case z_expression:parse(Expr) of
-                                {ok, Parsed} -> result(ok, lists:usort(variables(Parsed)), []);
+                                % The simplified runtime tree loses the distinction between
+                                % literal properties and dynamic indexes. Inspect the source tree.
+                                {ok, _Parsed} -> result(ok, lists:usort(variables(Tree)), []);
                                 {error, Reason} -> syntax_error(Reason)
                             end;
                         Diagnostics -> result(error, [], Diagnostics)
@@ -84,10 +86,15 @@ filter_diagnostics(Name, Arity) ->
         error:badarg -> [diagnostic(unknown_filter, Name)]
     end.
 
-variables({variable, Name}) -> [Name];
+variables({find_value, [{identifier, _, Name} | Path]}) ->
+    [Name | lists:flatmap(fun path_variables/1, Path)];
 variables(Tuple) when is_tuple(Tuple) -> variables(tuple_to_list(Tuple));
 variables(List) when is_list(List) -> lists:flatmap(fun variables/1, List);
 variables(_) -> [].
+
+% A dotted identifier is a literal property; bracketed expressions can use variables.
+path_variables({expr, Expression}) -> variables(Expression);
+path_variables(_) -> [].
 
 result(Status, Variables, Diagnostics) ->
     #{status => Status, variables => Variables, diagnostics => Diagnostics}.

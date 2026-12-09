@@ -28,6 +28,8 @@
        data-delete-conditions="{_ Choose another question to also update condition references. Review any expressions left unchanged after deletion. _}"
        data-choose-replacement="{_ Choose another question _}"
        data-delete-choose-valid-replacement="{_ Nothing was deleted. Please select an enabled replacement question before deleting. _}"
+       data-delete-unchecked-conditions="{_ Some conditions could not be checked yet. They may refer to this question or page. Review them before continuing. _}"
+       data-delete-unrewritable-conditions="{_ Nothing was deleted. The conditions below could not be updated safely. Choose a question name that can be used in expressions, edit these conditions, or retry with condition updates turned off. _}"
        data-delete-update-conditions="{_ Also update references in condition expressions _}"
        data-delete-redirect="{_ Redirect incoming jumps _}"
        data-delete-keep-targets="{_ Keep existing jump targets _}"
