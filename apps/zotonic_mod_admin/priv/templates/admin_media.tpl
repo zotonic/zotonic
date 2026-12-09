@@ -166,7 +166,7 @@
                                             </td>
                                             <td>{% image medium mediaclass="admin-list-overview" class="thumb" %}</td>
                                             <td>
-                                                {% include "_admin_overview_list_title.tpl" %}
+                                                {% catinclude "_admin_overview_list_title.tpl" id %}
                                                 <br />
                                                 {% if id.medium.filename|split:"/"|last as filename %}
                                                     <span class="text-muted">

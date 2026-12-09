@@ -40,7 +40,7 @@ qcat
                         {% if id.is_visible %}
                             <tr class="{% if not id.is_published %}unpublished{% endif %}" data-href="{% url admin_edit_rsc id=id %}">
                                 <td>
-                                    {% include "_admin_overview_list_title.tpl" %}
+                                    {% catinclude "_admin_overview_list_title.tpl" id %}
                                 </td>
                                 <td>
                                     {% if qcat %}
@@ -118,7 +118,7 @@ qcat
                 <input type="checkbox" value="{{ id }}" name="csel">
             </td>
             <td>
-                {% include "_admin_overview_list_title.tpl" %}
+                {% catinclude "_admin_overview_list_title.tpl" id %}
             </td>
             <td>
                 {% if qcat %}
