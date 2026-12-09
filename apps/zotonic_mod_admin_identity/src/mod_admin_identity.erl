@@ -135,6 +135,11 @@ as literal characters and returns each resource only once.
 The optional `sort` argument accepts `title`, `created`, or `modified`, with a leading
 `-` for descending order. An omitted or unrecognized sort retains the default order.
 
+The optional `user_group` argument filters assigned groups, including the default
+Members membership and the administrator’s Managers membership. It requires
+`use mod_admin_identity` permission and a visible user-group resource. Inherited
+permissions and dynamic site-specific memberships are not included.
+
 Accepted Events
 ---------------
 
@@ -537,6 +542,7 @@ search({users, QArgs}, _OffsetLimit, Context) ->
                 false ->
                     {Where, Args}
               end,
+    {Where2, Args2} = user_group_filter(proplists:get_value(user_group, QArgs), Where1, Args1, Context),
     Cats = case UsersOnly of
                 true -> [];
                 false -> [{"r", [person, institution]}]
@@ -544,9 +550,9 @@ search({users, QArgs}, _OffsetLimit, Context) ->
     #search_sql{
        select="r.id",
        from="rsc r " ++ TSJoin,
-       where=Where1,
+       where=Where2,
        order=user_search_order(proplists:get_value(sort, QArgs), Order),
-       args=Args1,
+       args=Args2,
        cats=Cats,
        tables=[{rsc,"r"}]
       };
@@ -583,3 +589,44 @@ user_search_order(<<"-created">>, _) -> "r.created desc, r.id";
 user_search_order(<<"modified">>, _) -> "r.modified, r.id";
 user_search_order(<<"-modified">>, _) -> "r.modified desc, r.id";
 user_search_order(_, Default) -> Default ++ ", r.id".
+
+%% Filter direct assignments, including the built-in fallback memberships.
+%% Dynamic memberships from site observers and inherited permissions are not assignments.
+-spec user_group_filter(term(), iodata(), list(), z:context()) -> {iodata(), list()}.
+user_group_filter(Group, Where, Args, _Context) when Group =:= undefined; Group =:= <<>> ->
+    {Where, Args};
+user_group_filter(Group, Where, Args, Context) ->
+    Id = m_rsc:rid(Group, Context),
+    Allowed = is_integer(Id)
+        andalso z_acl:is_allowed(use, mod_admin_identity, Context)
+        andalso m_rsc:is_visible(Id, Context)
+        andalso m_rsc:is_a(Id, acl_user_group, Context),
+    Clause = case Allowed of
+        false -> "false";
+        true ->
+            N = length(Args),
+            G = ["$", integer_to_list(N + 1)],
+            P = ["$", integer_to_list(N + 2)],
+            Explicit = ["exists (select 1 from edge ug where ug.subject_id = r.id "
+                        "and ug.predicate_id = ", P, " and ug.object_id = ", G, ")"],
+            case m_rsc:p(Id, name, Context) of
+                <<"acl_user_group_members">> ->
+                    ["(", Explicit, " or (r.id <> 1 and not exists (select 1 from edge ug "
+                     "where ug.subject_id = r.id and ug.predicate_id = ", P,
+                     ") and exists (select 1 from identity ui where ui.rsc_id = r.id "
+                     "and ui.type = any($", integer_to_list(N + 3), "))))"];
+                <<"acl_user_group_managers">> -> ["(", Explicit, " or r.id = 1)"];
+                _ -> Explicit
+            end
+    end,
+    ExtraArgs = case Allowed of
+        false -> [];
+        true ->
+            Base = [Id, m_rsc:rid(hasusergroup, Context)],
+            case m_rsc:p(Id, name, Context) of
+                <<"acl_user_group_members">> -> Base ++ [m_identity:user_types(Context)];
+                _ -> Base
+            end
+    end,
+    Prefix = case iolist_size(Where) of 0 -> []; _ -> [Where, " and "] end,
+    {[Prefix, Clause], Args ++ ExtraArgs}.

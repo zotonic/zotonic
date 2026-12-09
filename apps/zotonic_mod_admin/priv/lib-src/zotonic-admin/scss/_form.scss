@@ -139,12 +139,12 @@ fieldset,
         }
     }
 
+    &__select,
     &__sort {
         display: flex;
         align-items: center;
         gap: 8px;
         max-width: 100%;
-        margin-inline-start: auto;
 
         label {
             flex-shrink: 0;
@@ -159,11 +159,16 @@ fieldset,
         }
     }
 
+    &__sort {
+        margin-inline-start: auto;
+    }
+
     @media (max-width: 600px) {
         &__search {
             flex-basis: 100%;
         }
 
+        &__select,
         &__sort {
             width: 100%;
             margin-inline-start: 0;

@@ -40,6 +40,8 @@
                 {_ Also show persons without user account _}
             </label>
 
+            {% all include "_admin_user_group_filter.tpl" %}
+
             <div class="admin-filter-bar__sort">
                 <label for="admin-users-sort">{_ Sort by _}</label>
                 <select id="admin-users-sort" name="qsort" class="form-control">
@@ -66,7 +68,7 @@
             {% endjavascript %}
         </form>
 
-        {% with m.search.paged[{users text=q.qs page=q.page users_only=not(q.persons) sort=q.qsort}] as result %}
+        {% with m.search.paged[{users text=q.qs page=q.page users_only=not(q.persons) sort=q.qsort user_group=q.user_group}] as result %}
 
             <table class="table table-striped do_adminLinkedTable">
                 <thead>
@@ -74,6 +76,7 @@
                         <th width="20%">{_ Display name _}</th>
                         <th width="20%">{_ Username _}</th>
                         <th></th>
+                        {% all include "_admin_user_group_header.tpl" %}
                         <th>{_ Last logon _}</th>
                         <th>{_ Created on _}</th>
                         <th>{_ Modified on _}</th>
@@ -95,6 +98,7 @@
                                 {% endif %}
                             </td>
                             <td>{% all include "_admin_user_info.tpl" id=id %}</td>
+                            {% all include "_admin_user_group_cell.tpl" id=id %}
                             <td>{{ user_info.visited|date:_"d M Y, H:i" }}</td>
                             <td>{{ id.created|date:_"d M Y, H:i" }}</td>
                             <td>{{ id.modified|date:_"d M Y, H:i" }}</td>
@@ -114,7 +118,7 @@
                     {% endwith %}
                     {% empty %}
                         <tr>
-                            <td colspan="7">
+                            <td colspan="{% if m.modules.active.mod_acl_user_groups %}8{% else %}7{% endif %}">
                                 {_ No users found. _}
                             </td>
                         </tr>
