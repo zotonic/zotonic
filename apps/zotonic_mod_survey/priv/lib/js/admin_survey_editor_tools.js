@@ -633,7 +633,7 @@
                 if (entry.node.querySelector('input[name="blocks[].is_disabled"]:checked')) {
                     control.classList.add('is-disabled');
                     const disabled = document.createElement('span');
-                    disabled.className = 'survey-outline-disabled';
+                    disabled.className = 'survey-disabled-label';
                     disabled.textContent = this.text.disabled;
                     name.append(disabled);
                     control.title += ` · ${this.text.disabled}`;
@@ -1156,6 +1156,13 @@
                 }
                 const control = button('', () => select(entry.name));
                 appendQuestionLabel(control, entry.name, entry.title);
+                if (entry.node.querySelector('input[name="blocks[].is_disabled"]:checked')) {
+                    control.classList.add('is-disabled');
+                    const disabled = document.createElement('span');
+                    disabled.className = 'survey-disabled-label';
+                    disabled.textContent = this.text.disabled;
+                    control.querySelector('.survey-item-name').append(disabled);
+                }
                 if (names.get(entry.name) > 1) {
                     const warning = document.createElement('span');
                     warning.className = 'survey-destination-warning';

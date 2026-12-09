@@ -88,17 +88,7 @@
             &:not(.is-current):not(:hover) { background: var(--z-admin-surface-muted); }
             .survey-outline-name { font-weight: 400; }
         }
-        .survey-outline-disabled {
-            display: inline-block;
-            margin-inline-start: 0.4rem;
-            padding: 0.05rem 0.3rem;
-            border: 1px solid var(--z-admin-table-border);
-            border-radius: 3px;
-            background: var(--z-admin-surface);
-            color: var(--z-admin-text-light);
-            font-size: 0.85em;
-            font-weight: 500;
-        }
+
         .survey-outline-empty { padding: 0.6rem 0.8rem; color: var(--z-admin-text-light); font-size: 0.85em; }
         .survey-outline-questions:has(> li:not(.survey-outline-empty)) > .survey-outline-empty { display: none; }
         .survey-outline-name { display: block; font-size: 0.85em; font-weight: 600; overflow-wrap: anywhere; }
@@ -210,6 +200,11 @@
             &:hover { background: var(--z-admin-surface-hover); }
             &[aria-current="true"] { background: color-mix(in srgb, var(--bs-primary) 12%, var(--z-admin-surface)); }
             &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: -2px; }
+        }
+        .btn.is-disabled {
+            color: var(--z-admin-text-light);
+            &:not([aria-current="true"]):not(:hover) { background: var(--z-admin-surface-muted); }
+            .survey-item-name { color: inherit; font-weight: 400; }
         }
         .survey-destination-actions {
             display: grid;
@@ -416,3 +411,15 @@ dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
     .survey-flow-graph-status:empty { display: none; }
 }
 
+
+.survey-disabled-label {
+    display: inline-block;
+    margin-inline-start: 0.4rem;
+    padding: 0.05rem 0.3rem;
+    border: 1px solid var(--z-admin-table-border);
+    border-radius: 3px;
+    background: var(--z-admin-surface);
+    color: var(--z-admin-text-light);
+    font-size: 0.85em;
+    font-weight: 500;
+}
