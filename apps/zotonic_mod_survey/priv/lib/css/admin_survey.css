@@ -464,17 +464,6 @@
 .survey-tools .survey-outline .survey-outline-question.is-disabled .survey-outline-name {
   font-weight: 400;
 }
-.survey-tools .survey-outline .survey-outline-disabled {
-  display: inline-block;
-  margin-inline-start: 0.4rem;
-  padding: 0.05rem 0.3rem;
-  border: 1px solid var(--z-admin-table-border);
-  border-radius: 3px;
-  background: var(--z-admin-surface);
-  color: var(--z-admin-text-light);
-  font-size: 0.85em;
-  font-weight: 500;
-}
 .survey-tools .survey-outline .survey-outline-empty {
   padding: 0.6rem 0.8rem;
   color: var(--z-admin-text-light);
@@ -662,6 +651,16 @@
 .survey-destination-dialog .survey-destination-options .btn:focus-visible {
   outline: 2px solid var(--bs-primary);
   outline-offset: -2px;
+}
+.survey-destination-dialog .survey-destination-options .btn.is-disabled {
+  color: var(--z-admin-text-light);
+}
+.survey-destination-dialog .survey-destination-options .btn.is-disabled:not([aria-current=true]):not(:hover) {
+  background: var(--z-admin-surface-muted);
+}
+.survey-destination-dialog .survey-destination-options .btn.is-disabled .survey-item-name {
+  color: inherit;
+  font-weight: 400;
 }
 .survey-destination-dialog .survey-destination-options .survey-destination-actions {
   display: grid;
@@ -1079,6 +1078,18 @@ dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
 }
 .survey-flow-dialog .survey-flow-graph-status:empty {
   display: none;
+}
+
+.survey-disabled-label {
+  display: inline-block;
+  margin-inline-start: 0.4rem;
+  padding: 0.05rem 0.3rem;
+  border: 1px solid var(--z-admin-table-border);
+  border-radius: 3px;
+  background: var(--z-admin-surface);
+  color: var(--z-admin-text-light);
+  font-size: 0.85em;
+  font-weight: 500;
 }
 
 .table .survey-status-cell {
