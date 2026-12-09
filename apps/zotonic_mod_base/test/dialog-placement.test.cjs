@@ -518,3 +518,29 @@ test('blank custom-button and conditional-jump destinations are problems, but un
         assert.equal(panel.querySelectorAll('li').length, 0);
     }
 });
+
+test('conditions show linked question names and text while preserving unchanged controls', async t => {
+    const f = await fixture(t);
+    const {window} = f;
+    window.eval(readFileSync(join(__dirname, '../../zotonic_mod_survey/priv/lib/js/admin_survey_editor_tools.js'), 'utf8'));
+    const parent = window.document.createElement('div');
+    const input = window.document.createElement('input');
+    parent.append(input);
+    const node = window.document.createElement('li');
+    let destination;
+    const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
+        text: {page: 'Page', questionsUsed: 'Questions used:'}, go(question) { destination = question; }
+    });
+    const entries = [{node, name: 'age', page: 3, title: 'What is your age? <not markup>'}];
+    tools.renderConditionQuestions(input, entries);
+    const control = parent.querySelector('button');
+    assert.equal(control.querySelector('.survey-item-name').textContent, 'Page 3 · age');
+    assert.equal(control.querySelector('.survey-item-caption').textContent, entries[0].title);
+    assert.equal(control.querySelector('not'), null);
+    control.click();
+    assert.equal(destination, node);
+    tools.renderConditionQuestions(input, entries);
+    assert.equal(parent.querySelector('button'), control);
+    tools.renderConditionQuestions(input, []);
+    assert.equal(parent.querySelector('.survey-condition-questions'), null);
+});

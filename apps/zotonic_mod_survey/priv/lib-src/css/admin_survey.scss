@@ -200,6 +200,14 @@ ol.pages {
         }
         .survey-field-message { margin: 0.3rem 0 0; font-size: 0.8em; line-height: 1.4; }
         .survey-field-message:empty { display: none; }
+        .survey-condition-questions {
+            margin-top: 0.4rem;
+            font-size: 0.8em;
+            .survey-condition-questions-label { display: block; color: var(--z-admin-text-light); }
+            .btn { display: block; width: 100%; margin-top: 0.25rem; padding: 0.25rem 0.4rem; text-align: start; white-space: normal; font-size: inherit; }
+            .survey-item-name { display: block; font-weight: 600; }
+            .survey-item-caption { display: block; margin-top: 0.1rem; color: var(--z-admin-text-light); overflow-wrap: anywhere; }
+        }
         .page-jump-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 0.4rem; }
     }
 }
