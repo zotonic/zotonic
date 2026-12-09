@@ -6,6 +6,11 @@
 
 {% block search_placeholder %}{_ Search users _}{% endblock %}
 
+{% block search_extra_fields %}
+    <input type="hidden" name="qsort" value="{{ q.qsort|escape }}" />
+    {% if q.persons %}<input type="hidden" name="persons" value="1" />{% endif %}
+{% endblock %}
+
 {% block content %}
     {% with m.acl.is_allowed.use.mod_admin_identity as is_users_editable %}
 
@@ -39,12 +44,27 @@
                 {_ Also show persons without user account _}
             </label>
 
+            <label for="admin-users-sort">{_ Sort by _}</label>
+            <select id="admin-users-sort" name="qsort" class="form-control">
+                <option value="">{_ Default order _}</option>
+                {% for value, label in [
+                    ["title", _"Display name (A–Z)"],
+                    ["-title", _"Display name (Z–A)"],
+                    ["-created", _"Newest accounts first"],
+                    ["created", _"Oldest accounts first"],
+                    ["-modified", _"Recently modified first"],
+                    ["modified", _"Least recently modified first"]
+                ] %}
+                    <option value="{{ value }}" {% if q.qsort == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+
             {% javascript %}
                 $('#admin-users-filter').on('change', function(e) { $(this).submit(); });
             {% endjavascript %}
         </form>
 
-        {% with m.search.paged[{users text=q.qs page=q.page users_only=not(q.persons)}] as result %}
+        {% with m.search.paged[{users text=q.qs page=q.page users_only=not(q.persons) sort=q.qsort}] as result %}
 
             <table class="table table-striped do_adminLinkedTable">
                 <thead>
@@ -92,7 +112,7 @@
                     {% endwith %}
                     {% empty %}
                         <tr>
-                            <td colspan="4">
+                            <td colspan="7">
                                 {_ No users found. _}
                             </td>
                         </tr>
