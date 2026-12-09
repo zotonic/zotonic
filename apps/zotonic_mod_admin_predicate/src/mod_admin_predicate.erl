@@ -237,7 +237,7 @@ observe_search_query(#search_query{ search={edges, Args} }, Context) ->
     PredId = rid(predicate, Args, Context),
     SubjectId = rid(hassubject, Args, Context),
     ObjectId = rid(hasobject, Args, Context),
-    search_query(SubjectId, PredId, ObjectId);
+    search_text(search_query(SubjectId, PredId, ObjectId), Args, Context);
 observe_search_query(_, _Context) ->
     undefined.
 
@@ -273,3 +273,22 @@ map_empty("") -> undefined;
 map_empty(null) -> undefined;
 map_empty(false) -> undefined;
 map_empty(A) -> A.
+
+%% Text is bound as a parameter; the selected side is a fixed SQL allowlist.
+search_text(Sql, Args, Context) ->
+    case z_string:trim(z_convert:to_binary(proplists:get_value(text, Args, <<>>))) of
+        <<>> -> Sql;
+        Text ->
+            N = length(Sql#search_sql.args),
+            Query = "plainto_tsquery($" ++ integer_to_list(N + 1)
+                ++ "::regconfig, $" ++ integer_to_list(N + 2) ++ ")",
+            Where = case proplists:get_value(search_in, Args) of
+                <<"subject">> -> "s.pivot_tsv @@ " ++ Query;
+                <<"object">> -> "o.pivot_tsv @@ " ++ Query;
+                _ -> "(s.pivot_tsv @@ " ++ Query ++ " or o.pivot_tsv @@ " ++ Query ++ ")"
+            end,
+            Sql#search_sql{
+                where = append_where(Sql#search_sql.where, Where),
+                args = Sql#search_sql.args ++ [z_pivot_rsc:stemmer_language(Context), Text]
+            }
+    end.

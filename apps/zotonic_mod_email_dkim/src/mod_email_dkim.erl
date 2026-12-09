@@ -93,6 +93,7 @@ This module handles the following notifier callbacks:
 
 -export([
     init/1,
+    event/2,
     observe_email_dkim_options/2
 ]).
 
@@ -104,3 +105,9 @@ init(Context) ->
 
 observe_email_dkim_options(#email_dkim_options{}, Context) ->
     z_email_dkim:mimemail_options(Context).
+
+%% @doc Explicit user action: do not perform DNS queries during page rendering.
+event(#postback{message={check_dns, Args}}, Context) ->
+    Target = proplists:get_value(target, Args),
+    Result = m_email_dkim:check_dns(Context),
+    z_render:update(Target, #render{template="_email_dkim_dns_result.tpl", vars=[{result, Result}]}, Context).

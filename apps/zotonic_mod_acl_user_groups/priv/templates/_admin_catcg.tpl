@@ -18,6 +18,12 @@
     <div id="{{ #cgwrapper }}">
         {% include "_admin_content_group_dropdown.tpl" cgsel_id=#cgsel %}
 
+        {% if not no_collab and id.content_group_id.is_editable %}
+            <p class="help-block">
+                <a href="{% url admin_edit_rsc id=id.content_group_id %}">{_ Edit content group _}</a>
+            </p>
+        {% endif %}
+
         {% if not no_collab and m.search::%{ cat: 'acl_collaboration_group', pagelen: 1 } %}
             <br/>
             <button type="button" class="btn btn-default" id="{{ #collab_select }}">

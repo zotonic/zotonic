@@ -49,6 +49,7 @@ Available Model API Paths
 -export([
     m_get/3,
 
+    check_dns/1,
     admin_info/1
 ]).
 
@@ -75,3 +76,14 @@ admin_info(Context) ->
         <<"dns_entry_domain">> => z_convert:to_binary(z_email_dkim:dns_entry_domain(Context)),
         <<"dns_entry">> => z_convert:to_binary(z_email_dkim:dns_entry(Context))
     }.
+
+%% @doc Check the configured key against authoritative DNS. Only site operators
+%% may trigger network lookups; the name is derived from site configuration.
+-spec check_dns(z:context()) -> ok | {error, atom()}.
+check_dns(Context) ->
+    case z_acl:is_allowed(use, mod_email_dkim, Context) of
+        true ->
+            z_email_dkim_dns:check(z_email_dkim:dns_entry_domain(Context), z_email_dkim:dns_entry(Context));
+        false ->
+            {error, eacces}
+    end.

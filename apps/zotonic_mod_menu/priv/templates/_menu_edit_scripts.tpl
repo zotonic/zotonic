@@ -25,6 +25,8 @@
                 title=_"Add item"
                 callback="window.zMenuEditDone"
                 category=cat_id
+                tabs_enabled=["new", "find"]
+                tab="new"
                 nocatselect
                 in_sorter=in_sorter
                 center=0

@@ -53,6 +53,10 @@
             </tr>
         </table>
 
+        {% button text=_"Check DNS" class="btn btn-default"
+            postback={check_dns target=#dns_result} delegate="mod_email_dkim" %}
+        <div id="{{ #dns_result }}" role="status" aria-live="polite"></div>
+
         <p class="help-block">
             <span class="glyphicon glyphicon-info-sign"></span>
             {_ When all is setup, you can use the <a target="_blank" rel="noreferrer noopener" href="https://dkimcore.org/c/keycheck">DKIM keycheck</a> website to verify your domain’s DKIM record. _}
