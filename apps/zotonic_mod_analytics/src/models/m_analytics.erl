@@ -309,15 +309,23 @@ report_base(Col,Period,Context) ->
         false -> z_analytics_chart:series(Rows,Start,End,R,N,Groups,Col,Context)
     end,
     Interval=z_analytics_chart:interval(R,N),
-    {IntervalUnit,IntervalCount}=case Interval of
+    {IntervalUnit,IntervalCount} = case Interval of
         I when I rem 86400 =:= 0 -> {day,I div 86400};
         I when I rem 3600 =:= 0 -> {hour,I div 3600};
         I -> {minute,I div 60}
     end,
-    #{chart=>Chart,chart_interval_unit=>IntervalUnit,chart_interval_count=>IntervalCount,
-      groups=>lists:sublist(Groups,100),popular=>Popular,error=>Error,
-      total=>Total,resolution=>R,from=>Start,until=>Now,
-      incomplete=>length(Rows)<N orelse lists:any(fun(X)->not maps:get(complete,X) end,Rows)}.
+    #{
+        chart=>Chart,
+        chart_interval_unit=>IntervalUnit,
+        chart_interval_count=>IntervalCount,
+        groups=>lists:sublist(Groups,100),
+        popular=>Popular,error=>Error,
+        total=>Total,
+        resolution=>R,
+        from=>Start,
+        until=>Now,
+        incomplete=>length(Rows)<N orelse lists:any(fun(X)->not maps:get(complete,X) end,Rows)
+    }.
 
 %% Only expose edit-link targets for resources visible to the reporting user.
 popular_resource_id(<<"v:",Id/binary>>,Context) ->
@@ -344,9 +352,9 @@ label(<<"v:",Id/binary>>,#{dimension:= <<"page">>},Context) ->
             case m_rsc:is_visible(N,Context) of
                 true ->
                     %% Labels are plain text; templates and charts escape their output.
-                    Title = case z_trans:lookup_fallback(m_rsc:p(N,title,Context),Context) of
+                    Title = case z_trans:lookup_fallback(m_rsc:p(N, <<"title">>, Context), Context) of
                         <<>> ->
-                            z_trans:lookup_fallback(m_rsc:p(N,short_title,Context),Context);
+                            z_trans:lookup_fallback(m_rsc:p(N, <<"short_title">>, Context), Context);
                         T -> T
                     end,
                     z_html:unescape(Title);
@@ -356,6 +364,7 @@ label(<<"v:",Id/binary>>,#{dimension:= <<"page">>},Context) ->
     end;
 label(<<"v:",V/binary>>,_,_) -> V;
 label(_,_,_) -> <<"Unknown">>.
+
 period(<<"hour">>)->{60,60};
 period(<<"24hours">>)->{900,96};
 period(<<"week">>)->{900,672};
@@ -363,6 +372,7 @@ period(<<"month">>)->{3600,720};
 period(<<"year">>)->{86400,365};
 period(<<"years">>)->{86400,1826};
 period(_)->{60,360}.
+
 to_id(I) when is_integer(I) -> I;
 to_id(B) when is_binary(B),byte_size(B)<12 -> try binary_to_integer(B) catch _:_ -> undefined end;
 to_id(_) -> undefined.
@@ -528,8 +538,12 @@ store_upgrade_traffic_groups(Context) ->
                             [Id, z_analytics:encode(D)], Tx),
                         Used + Extra;
                     false ->
-                        ?LOG_WARNING(#{text => <<"Traffic recording upgrade skipped: analytics row budget exhausted">>,
-                            in => mod_analytics, collector_id => Id, extra_rows => Extra}),
+                        ?LOG_WARNING(#{
+                            text => <<"Traffic recording upgrade skipped: analytics row budget exhausted">>,
+                            in => mod_analytics,
+                            collector_id => Id,
+                            extra_rows => Extra
+                        }),
                         Used
                 end;
             (_, Used) -> Used
