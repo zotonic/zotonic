@@ -15,7 +15,7 @@
             <input type="text"
                    class="block-name form-control form-control-small"
                    name="blocks[].name"
-                   value="{{ blk.name|escape }}"
+                   value="{{ blk.name|unescape|escape }}"
                    title="{_ Block name _}"
                    placeholder="{_ name _}"
                    autocomplete="off"
