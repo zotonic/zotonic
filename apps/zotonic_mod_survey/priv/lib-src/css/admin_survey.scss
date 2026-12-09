@@ -268,9 +268,11 @@ ol.pages {
     .form-control { width: 100%; margin: 0; }
 }
 
-// Follow the actual setting, including unsaved edits and newly inserted questions.
+// Reserve badge space so toggling settings does not change header height or wrapping.
+// Visibility follows the actual setting, including unsaved edits and new questions.
 .survey-required-marker {
-    display: none;
+    display: inline-block;
+    visibility: hidden;
     margin-inline-start: 0.6rem;
     padding: 0.1rem 0.4rem;
     border-radius: 3px;
@@ -281,11 +283,12 @@ ol.pages {
     font-weight: 600;
 }
 .question-list > .block:has(input[name="blocks[].is_required"]:checked) > .survey-question-heading .survey-required-marker {
-    display: inline-block;
+    visibility: visible;
 }
 
 .survey-disabled-marker {
-    display: none;
+    display: inline-block;
+    visibility: hidden;
     margin-inline-start: 0.6rem;
     padding: 0.1rem 0.4rem;
     border-radius: 3px;
@@ -298,7 +301,7 @@ ol.pages {
 .question-list > .block:has(input[name="blocks[].is_disabled"]:checked) {
     background: var(--z-admin-surface-muted);
 
-    > .survey-question-heading .survey-disabled-marker { display: inline-block; }
+    > .survey-question-heading .survey-disabled-marker { visibility: visible; }
 }
 
 // Scope the denser controls to survey questions, not other admin widgets.

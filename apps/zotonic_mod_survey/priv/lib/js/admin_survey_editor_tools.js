@@ -112,7 +112,11 @@
             'edge [fontname="Arial", fontsize=10, arrowsize=0.7];'];
         pages.forEach((page, index) => {
             const label = `${text.page} ${index + 1}\n${shortLabel(page.entries.map(entry => entry.name || text.unnamed).join(', '))}`;
-            lines.push(`p${index + 1} [id="flow-page-${index + 1}", label=${dotString(label)}];`);
+            const hasDisabled = page.entries.some(entry => entry.disabled);
+            const questionLabel = entry => shortLabel(entry.name || text.unnamed).replace(/[\r\n]/g, ' ')
+                + (entry.disabled ? ` [${text.disabled}]` : '');
+            const detailed = `${text.page} ${index + 1}\n${page.entries.map(questionLabel).join('\n')}`;
+            lines.push(`p${index + 1} [id="flow-page-${index + 1}", label=${dotString(hasDisabled ? detailed : label)}];`);
         });
         const terminals = new Set();
         routes.forEach((edges, index) => edges.forEach((route, edgeIndex) => {
@@ -121,9 +125,10 @@
                 terminals.add(target);
                 lines.push(`${target} [shape=oval, fillcolor="${route.terminal ? '#eef4e8' : '#fff3cd'}", label=${dotString(route.terminal ? text[route.terminal] : (route.target || text.clear) + '\n' + text.missing)}];`);
             }
-            const label = flowRouteLabel(route, pages[index], text);
-            const color = route.issue || route.shadowed ? '#b87400' : route.kind === 'button' ? '#8054b3' : '#1685ad';
-            const style = route.shadowed ? 'dotted' : route.kind === 'next' ? 'dashed' : 'solid';
+            const disabled = route.kind === 'button' && route.source?.disabled;
+            const label = flowRouteLabel(route, pages[index], text) + (disabled ? ` [${text.disabled}]` : '');
+            const color = disabled ? '#888888' : route.issue || route.shadowed ? '#b87400' : route.kind === 'button' ? '#8054b3' : '#1685ad';
+            const style = disabled ? 'dotted' : route.shadowed ? 'dotted' : route.kind === 'next' ? 'dashed' : 'solid';
             lines.push(`p${index + 1} -> ${target} [id="flow-edge-${index}-${edgeIndex}", label=${dotString(shortLabel(label))}, color="${color}", style="${style}", constraint=${route.page && route.page <= index + 1 ? 'false' : 'true'}];`);
         }));
         return lines.concat('}').join('\n');
@@ -429,6 +434,7 @@
             const title = plainText(caption ? fieldValue(caption) : '');
             const page = this.pageNumber(node);
             return {node, name, title: title.slice(0, 120), page,
+                disabled: Boolean(node.querySelector('input[name="blocks[].is_disabled"]:checked')),
                 search: [page, name, ...fields.map(field => plainText(fieldValue(field)))].join(' ')};
         });
         this.pages.querySelectorAll(targetSelector).forEach(input => this.enhanceTarget(input));
@@ -904,6 +910,14 @@
             element.textContent = text;
             parent.append(element);
         };
+        const markDisabled = (control, entry) => {
+            if (!entry?.disabled) return;
+            control.classList.add('survey-flow-disabled');
+            const label = document.createElement('span');
+            label.className = 'survey-disabled-label';
+            label.textContent = this.text.disabled;
+            (control.querySelector('.survey-item-name') || control).append(label);
+        };
         const cards = pages.map((page, index) => {
             const card = document.createElement('section');
             card.className = 'survey-flow-page';
@@ -921,6 +935,7 @@
             page.entries.forEach(entry => {
                 const control = button('', () => edit(entry.node));
                 appendQuestionLabel(control, entry.name || this.text.unnamed, entry.title);
+                markDisabled(control, entry);
                 questions.append(control);
             });
             card.append(questions);
@@ -938,6 +953,7 @@
                 source.className = 'survey-flow-source';
                 if (route.kind === 'button') {
                     appendQuestionLabel(source, `${this.text.flowButton}: ${route.source?.name || this.text.unnamed}`, route.source?.title);
+                    markDisabled(source, route.source);
                 } else if (route.kind === 'rule') {
                     const condition = document.createElement('code');
                     condition.textContent = route.condition || this.text.flowAlways;
@@ -955,6 +971,7 @@
                         cards[route.page - 1].scrollIntoView({block: 'nearest'});
                         cards[route.page - 1].focus({preventScroll: true});
                     });
+                    markDisabled(link, route.entry);
                     destination.append(link);
                 } else {
                     const terminal = document.createElement('strong');
@@ -1022,9 +1039,23 @@
                 pages.forEach((page, index) => {
                     const node = svg.querySelector(`#flow-page-${index + 1}`);
                     if (!node) return;
+                    if (page.entries.some(entry => entry.disabled)) {
+                        const labels = [...node.querySelectorAll('text')].slice(1);
+                        page.entries.forEach((entry, questionIndex) => {
+                            const label = labels[questionIndex];
+                            if (!entry.disabled || !label) return;
+                            label.setAttribute('fill', '#777777');
+                            const suffix = ` [${this.text.disabled}]`;
+                            label.textContent = label.textContent.slice(0, -suffix.length);
+                            const badge = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+                            badge.setAttribute('font-size', '10');
+                            badge.textContent = suffix;
+                            label.append(badge);
+                        });
+                    }
                     node.setAttribute('tabindex', '0');
                     node.setAttribute('role', 'button');
-                    node.setAttribute('aria-label', `${this.text.page} ${index + 1}: ${page.entries.map(entry => entry.name || this.text.unnamed).join(', ')}`);
+                    node.setAttribute('aria-label', `${this.text.page} ${index + 1}: ${page.entries.map(entry => (entry.name || this.text.unnamed) + (entry.disabled ? ` (${this.text.disabled})` : '')).join(', ')}`);
                     const select = () => {
                         showList();
                         cards[index].scrollIntoView({block: 'nearest'});
