@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+# Ensure the script runs on Linux
+if [[ "$(uname -s)" != "Linux" ]]; then
+  echo "Error: zotonic-beam-cap only supports Linux." >&2
+  exit 1
+fi
+
+COMMAND="${1:-apply}"
+
+case "$COMMAND" in
+  apply|show|remove)
+    ;;
+  -h|--help|help)
+    echo "Usage: zotonic-beam-cap [apply|show|remove]"
+    echo ""
+    echo "  apply   Grant BEAM permission to bind privileged ports (default)"
+    echo "  show    Display current capabilities"
+    echo "  remove  Remove the capability"
+    exit 0
+    ;;
+  *)
+    echo "Error: Unknown command '$COMMAND'" >&2
+    echo "Run 'zotonic-beam-cap --help' for usage." >&2
+    exit 1
+    ;;
+esac
+
+# Check dependencies
+for cmd in erl getcap setcap; do
+  if ! command -v "$cmd" >/dev/null 2>&1; then
+    echo "Error: Required command '$cmd' not found." >&2
+    exit 1
+  fi
+done
+
+# Locate the Erlang BEAM executable
+ZOTONIC_BEAM="$(erl -noshell -eval \
+  'io:format("~s/erts-~s/bin/beam.smp", [code:root_dir(), erlang:system_info(version)]), halt().')"
+
+if [[ ! -f "$ZOTONIC_BEAM" ]]; then
+  echo "Error: BEAM executable not found: $ZOTONIC_BEAM" >&2
+  exit 1
+fi
+
+echo "BEAM executable: $ZOTONIC_BEAM"
+
+# Execute requested action
+case "$COMMAND" in
+  apply)
+    sudo setcap 'cap_net_bind_service=+ep' "$ZOTONIC_BEAM"
+    echo "Capabilities applied."
+    getcap "$ZOTONIC_BEAM"
+    ;;
+  show)
+    getcap "$ZOTONIC_BEAM"
+    ;;
+  remove)
+    sudo setcap -r "$ZOTONIC_BEAM"
+    echo "Capabilities removed."
+    getcap "$ZOTONIC_BEAM" || true
+    ;;
+esac
+
