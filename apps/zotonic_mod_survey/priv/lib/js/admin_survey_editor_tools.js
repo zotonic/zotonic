@@ -1559,10 +1559,38 @@
         input.setAttribute('aria-invalid', error ? 'true' : 'false');
     };
 
+    ZSurveyEditorTools.prototype.renderConditionQuestions = function (input, entries) {
+        this.conditionQuestionRows ||= new WeakMap();
+        const rows = entries.map(({node, name, title, page}) => ({node, name, title, page}));
+        const previous = this.conditionQuestionRows.get(input);
+        if (previous?.length === rows.length && rows.every((row, index) =>
+            ['node', 'name', 'title', 'page'].every(key => row[key] === previous[index][key]))) return;
+        this.conditionQuestionRows.set(input, rows);
+        input.parentElement.querySelector(':scope > .survey-condition-questions')?.remove();
+        if (!rows.length) return;
+        const group = document.createElement('div');
+        group.className = 'survey-condition-questions';
+        const label = document.createElement('span');
+        label.className = 'survey-condition-questions-label';
+        label.textContent = this.text.questionsUsed;
+        group.append(label);
+        rows.forEach(entry => {
+            const control = button('', () => this.go(entry.node));
+            appendQuestionLabel(control, `${this.text.page} ${entry.page} · ${entry.name}`, entry.title);
+            group.append(control);
+        });
+        input.parentElement.append(group);
+    };
+
     ZSurveyEditorTools.prototype.renderProblems = function () {
         const problems = [];
         const add = (input, message) => problems.push({input, message});
         const names = counts(this.entries);
+        const questionsByName = new Map();
+        this.entries.forEach(entry => {
+            if (!questionsByName.has(entry.name)) questionsByName.set(entry.name, []);
+            questionsByName.get(entry.name).push(entry);
+        });
         this.entries.forEach(entry => {
             const input = entry.node.querySelector('input.block-name');
             const duplicate = names.get(entry.name) > 1
@@ -1607,6 +1635,8 @@
                     : result?.status === 'ok' ? this.text.valid
                     : result?.status === 'unavailable' ? this.text.unavailable : this.text.pending;
                 this.message(input, messages.join(' ') || status, result?.status === 'error');
+                this.renderConditionQuestions(input, [...new Set(result?.variables || [])]
+                    .flatMap(name => questionsByName.get(name) || []));
                 if (!input.value.trim() && target) unconditional = true;
             });
         });

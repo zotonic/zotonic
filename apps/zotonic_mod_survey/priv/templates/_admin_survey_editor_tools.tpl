@@ -4,6 +4,7 @@
        data-collapse="{_ Collapse page _}"
        data-page-jump="{_ Page jump _}"
        data-page="{_ Page _}"
+       data-questions-used="{_ Questions used: _}"
        data-conditions-from="{_ Conditions on: _}"
        data-incoming-condition-help="{_ Go to a condition that refers to this question. _}"
        data-jumps-from="{_ Jumps from: _}"

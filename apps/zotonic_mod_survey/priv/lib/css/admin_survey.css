@@ -1485,6 +1485,33 @@ ol.pages > li {
 .jump-list .page-jump .survey-field-message:empty {
   display: none;
 }
+.jump-list .page-jump .survey-condition-questions {
+  margin-top: 0.4rem;
+  font-size: 0.8em;
+}
+.jump-list .page-jump .survey-condition-questions .survey-condition-questions-label {
+  display: block;
+  color: var(--z-admin-text-light);
+}
+.jump-list .page-jump .survey-condition-questions .btn {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.4rem;
+  text-align: start;
+  white-space: normal;
+  font-size: inherit;
+}
+.jump-list .page-jump .survey-condition-questions .survey-item-name {
+  display: block;
+  font-weight: 600;
+}
+.jump-list .page-jump .survey-condition-questions .survey-item-caption {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--z-admin-text-light);
+  overflow-wrap: anywhere;
+}
 .jump-list .page-jump .page-jump-actions {
   grid-column: 1/-1;
   display: flex;
