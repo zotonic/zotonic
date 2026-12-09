@@ -58,6 +58,17 @@
         return incoming;
     }
 
+    function deletionConditions(inputs, node, names, cache) {
+        return inputs.filter(input => {
+            if (node.contains(input) || !input.value.trim()) return false;
+            const result = cache.get(input.value);
+            // Unknown references are not evidence of no references. Warn conservatively
+            // while validation is pending, unavailable, or reports an invalid expression.
+            if (!result || !['ok', 'unconditional'].includes(result.status)) return true;
+            return (result.variables || []).some(name => names.includes(name));
+        });
+    }
+
     function renamedJumpTargets(entries, node, oldName, newName, targets) {
         if (!oldName || oldName === newName || !newName
             || [oldName, newName].some(name => ['stop', 'submit'].includes(name))) return [];
@@ -875,14 +886,32 @@
                 return null;
             }
             const oldNames = names.filter(name => node.contains(blocks.find(block => nameOf(block) === name)));
-            return snapshots.filter(({target, value}) => this.pages.contains(target)
+            const unresolved = [];
+            const changes = snapshots.filter(({target, value}) => this.pages.contains(target)
                 && !node.contains(target) && target.value === value).flatMap(change => {
-                const next = targets.includes(change.target)
-                    ? oldNames.includes(change.value.trim()) ? input.value : change.value
-                    : update.checked ? oldNames.reduce((expression, name) =>
-                        renameCondition(expression, name, input.value), change.value) : change.value;
+                let next = change.value;
+                if (targets.includes(change.target)) {
+                    if (oldNames.includes(change.value.trim())) next = input.value;
+                } else if (update.checked) {
+                    const parsed = this.cache.get(change.value);
+                    const referenced = names.filter(name => parsed?.variables?.includes(name));
+                    if (parsed?.status !== 'ok' || referenced.some(name => !oldNames.includes(name)
+                        || renameCondition(change.value, name, input.value) === change.value)) {
+                        unresolved.push(change);
+                    } else {
+                        next = referenced.reduce((expression, name) =>
+                            renameCondition(expression, name, input.value), change.value);
+                    }
+                }
                 return next === change.value ? [] : [{...change, next}];
             });
+            if (unresolved.length) {
+                const escape = value => jQuery('<span>').text(value).html();
+                window.z_dialog_alert({text: `<p>${escape(this.text.deleteUnrewritableConditions)}</p><ul>`
+                    + unresolved.map(({target, value}) => `<li>${escape(this.text.page)} ${this.pageNumber(target)}: <code>${escape(value)}</code></li>`).join('') + '</ul>'});
+                return null;
+            }
+            return changes;
         };
         return state;
     };
@@ -905,9 +934,8 @@
         const targets = this.entries.find(candidate => candidate.name === entry.name) === entry
             ? [...this.pages.querySelectorAll(targetSelector)].filter(input =>
                 !node.contains(input) && input.value.trim() === entry.name) : [];
-        const conditions = [...this.pages.querySelectorAll('.jump-condition')].filter(input =>
-            !node.contains(input) && (this.cache.get(input.value)?.variables?.includes(entry.name)
-                || renameCondition(input.value, entry.name, entry.name + '_reference') !== input.value));
+        const conditions = deletionConditions([...this.pages.querySelectorAll('.jump-condition')],
+            node, [entry.name], this.cache);
         if (!targets.length && !conditions.length) return false;
         const escape = value => jQuery('<span>').text(value).html();
         const pickerId = 'survey-delete-reference-target';
@@ -939,6 +967,7 @@
             + `<p>${escape(this.text.deleteReferences)}</p>`
             + this.deletionReferenceSummary(targets, conditions);
         if (conditions.length) message += `<p>${escape(this.text.deleteConditions)}</p>`;
+        if (conditions.some(input => this.cache.get(input.value)?.status !== 'ok')) message += `<p>${escape(this.text.deleteUncheckedConditions)}</p>`;
         if (choices.length > 1) {
             message += this.redirectChoicesHtml(pickerId, choices);
         }
@@ -983,10 +1012,8 @@
             const destination = this.entries.find(entry => entry.name === name);
             return destination && node.contains(destination.node);
         });
-        const conditions = [...this.pages.querySelectorAll('.jump-condition')].filter(input =>
-            !node.contains(input) && [...names].some(name =>
-                this.cache.get(input.value)?.variables?.includes(name)
-                || renameCondition(input.value, name, name + '_reference') !== input.value));
+        const conditions = deletionConditions([...this.pages.querySelectorAll('.jump-condition')],
+            node, [...names], this.cache);
         if (!targets.length && !conditions.length) return false;
         const escape = value => jQuery('<span>').text(value).html();
         const firstEnabled = page => page && [...page.querySelectorAll('.question-list > .block')]
@@ -1017,6 +1044,7 @@
         let message = `<p>${escape(this.text.deletePageReferences)}</p>`
             + this.deletionReferenceSummary(targets, conditions)
             + `<p>${escape(this.text.deletePageReview)}</p>`;
+        if (conditions.some(input => this.cache.get(input.value)?.status !== 'ok')) message += `<p>${escape(this.text.deleteUncheckedConditions)}</p>`;
         message += this.redirectChoicesHtml(pickerId, choices);
         window.z_dialog_confirm({
             title: escape(this.text.deleteReferencedPageTitle), text: message,
@@ -1705,7 +1733,7 @@
     };
 
     if (typeof module !== 'undefined' && module.exports) {
-        module.exports = {destinations, incomingJumps, incomingConditions, renamedJumpTargets, renameCondition, targetIssue, matches, isQuestionIdentifier, outlineScrollSpeed, flowRoutes, flowDot};
+        module.exports = {destinations, incomingJumps, incomingConditions, deletionConditions, renamedJumpTargets, renameCondition, targetIssue, matches, isQuestionIdentifier, outlineScrollSpeed, flowRoutes, flowDot};
     } else {
         window.ZSurveyEditorTools = ZSurveyEditorTools;
     }

@@ -323,7 +323,7 @@ test('survey deletion warnings leave questions, pages and references unchanged o
             window.document.body.append(form);
             const root = form.firstElementChild;
             const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
-                root, pages: root.firstElementChild, cache: new Map(), refresh() {}, schedule() {},
+                root, pages: root.firstElementChild, cache: new Map([['question == 1', {status: 'ok', variables: ['question']}]]), refresh() {}, schedule() {},
                 entries: [...root.querySelectorAll('.block')].map((node, index) => ({
                     node, name: node.querySelector('.block-name').value, page: index + 1, title: 'Question text'
                 })),
@@ -543,4 +543,103 @@ test('conditions show linked question names and text while preserving unchanged 
     assert.equal(parent.querySelector('button'), control);
     tools.renderConditionQuestions(input, []);
     assert.equal(parent.querySelector('.survey-condition-questions'), null);
+});
+
+async function surveyDeletionFixture(t, {expression = 'question == 1', result, replacement = 'replacement'} = {}) {
+    const f = await fixture(t);
+    const {window, $} = f;
+    window.eval(readFileSync(join(__dirname, '../../zotonic_mod_survey/priv/lib/js/admin_survey_editor_tools.js'), 'utf8'));
+    const form = window.document.createElement('form');
+    form.innerHTML = '<div><ol><li class="page" id="deleted-page"><ul class="question-list">'
+        + '<li class="block" id="deleted-question"><input class="block-name" value="question"></li></ul></li>'
+        + '<li class="page"><ul class="question-list"><li class="block" id="replacement"><input class="block-name"></li></ul>'
+        + '<div class="page-jump"><input class="jump-target" value="question"><input class="jump-condition"></div></li></ol></div>';
+    window.document.body.append(form);
+    const root = form.firstElementChild, pages = root.firstElementChild;
+    const target = pages.querySelector('.jump-target'), condition = pages.querySelector('.jump-condition');
+    const question = pages.querySelector('#deleted-question'), page = pages.querySelector('#deleted-page');
+    pages.querySelector('#replacement input').value = replacement;
+    condition.value = expression;
+    let undo;
+    window.z_editor_save = window.z_editor_remove = window.z_editor_add = () => {};
+    window.zAdminUndo = {show(value) { undo = value; }};
+    const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
+        root, pages, cache: new Map(result ? [[expression, result]] : []), refresh() {}, schedule() {},
+        entries: [...pages.querySelectorAll('.block')].map((node, index) => ({
+            node, name: node.querySelector('.block-name').value, page: index + 1, title: 'Question text'
+        })),
+        text: {page: 'Page', chooseReplacement: 'Choose another question', deleteUpdateConditions: 'Update conditions',
+            deleteUncheckedConditions: 'Some conditions could not be checked yet.',
+            deleteUnrewritableConditions: 'Nothing was deleted. These expressions could not be updated safely.',
+            deleteChooseValidReplacement: 'Nothing was deleted. Choose a valid replacement.',
+            deleteRedirect: 'Redirect', deleteKeepTargets: 'Keep', deleteNext: 'Next', deletePrevious: 'Previous',
+            deleteNextPage: 'Next page', deletePreviousPage: 'Previous page', deleteReferences: 'References', deletePageReferences: 'References',
+            renameJumpsTargets: 'Jumps', renameJumpsConditions: 'Conditions', deleteConditions: 'Review', deletePageReview: 'Review',
+            deleteReferencedTitle: 'Delete?', deleteReferencedPageTitle: 'Delete page?', deleteQuestion: 'Delete', deletePage: 'Delete page', deleteCancel: 'Cancel'}
+    });
+    const topDialog = () => [...window.document.querySelectorAll('dialog[open]')].at(-1);
+    return {...f, form, tools, target, condition, question, page, topDialog, undo: () => undo};
+}
+
+test('deleting questions or pages warns about encoded conditions before validation completes or fails', async t => {
+    for (const kind of ['question', 'page']) {
+        for (const status of [undefined, 'pending', 'unavailable', 'error']) {
+            const f = await surveyDeletionFixture(t, {expression: 'question == &#39;yes&#39;', result: status ? {status} : undefined});
+            // No incoming jump: the uncertain condition must be sufficient to stop deletion.
+            f.target.value = 'submit';
+            f.tools.deleteItem(f[kind]);
+            const dialog = f.topDialog();
+            assert(dialog.textContent.includes('Some conditions could not be checked yet.'));
+            assert(dialog.textContent.includes('Conditions'));
+            assert.equal(f[kind].isConnected, true);
+            f.$(dialog).find('.z-dialog-cancel-button').trigger('click');
+            assert.equal(f[kind].isConnected, true);
+            assert.equal(f.condition.value, 'question == &#39;yes&#39;');
+            assert.equal(f.undo(), undefined);
+        }
+    }
+});
+
+test('unrewritable selected condition updates block deletion and all jump changes atomically', async t => {
+    const cases = [
+        {replacement: 'new-name', expression: 'question > 1', result: {status: 'ok', variables: ['question']}},
+        {replacement: 'and', expression: 'question > 1', result: {status: 'ok', variables: ['question']}},
+        {replacement: 'replacement', expression: 'question == &#39;yes&#39;', result: {status: 'ok', variables: ['question']}},
+        {replacement: 'replacement', expression: 'question > 1', result: {status: 'pending'}}
+    ];
+    for (const kind of ['question', 'page']) {
+        for (const options of cases) {
+            const f = await surveyDeletionFixture(t, options);
+            f.tools.deleteItem(f[kind]);
+            let dialog = f.topDialog();
+            const input = dialog.querySelector('.survey-delete-replacement input[type="text"]');
+            input.value = options.replacement;
+            input.dispatchEvent(new f.window.Event('change', {bubbles: true}));
+            assert(dialog.querySelector('.survey-delete-replacement input[type="checkbox"]').checked);
+            f.$(dialog).find('.z-dialog-ok-button').trigger('click');
+            assert.equal(f[kind].isConnected, true);
+            assert.equal(f.target.value, 'question');
+            assert.equal(f.condition.value, options.expression);
+            assert.equal(f.undo(), undefined);
+            dialog = f.topDialog();
+            assert(dialog.textContent.includes('Nothing was deleted.'));
+            assert(dialog.textContent.includes(options.expression));
+            assert(dialog.textContent.includes('Page 2'));
+            // Explicitly leaving conditions unchanged remains available on retry.
+            f.$(dialog).find('.z-dialog-ok-button').trigger('click');
+            f.tools.deleteItem(f[kind]);
+            dialog = f.topDialog();
+            const retryInput = dialog.querySelector('.survey-delete-replacement input[type="text"]');
+            retryInput.value = options.replacement;
+            retryInput.dispatchEvent(new f.window.Event('change', {bubbles: true}));
+            dialog.querySelector('.survey-delete-replacement input[type="checkbox"]').checked = false;
+            f.$(dialog).find('.z-dialog-ok-button').trigger('click');
+            assert.equal(f[kind].isConnected, false);
+            assert.equal(f.target.value, options.replacement);
+            assert.equal(f.condition.value, options.expression);
+            assert.equal(f.undo().undo(), true);
+            assert.equal(f[kind].isConnected, true);
+            assert.equal(f.target.value, 'question');
+        }
+    }
 });

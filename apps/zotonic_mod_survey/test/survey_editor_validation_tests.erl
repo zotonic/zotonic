@@ -42,3 +42,18 @@ limits_test() ->
     ?assertEqual({error, badarg}, survey_editor_validation:validate([1])),
     ?assertEqual({error, badarg}, survey_editor_validation:validate(lists:duplicate(129, <<>>))),
     ?assertEqual({error, badarg}, survey_editor_validation:validate([binary:copy(<<"a">>, 4097)])).
+
+reference_variables_test() ->
+    Cases = [
+        {<<"profile.country == 1">>, [<<"profile">>]},
+        {<<"profile.country == country">>, [<<"country">>, <<"profile">>]},
+        {<<"answers[country].value == 1">>, [<<"answers">>, <<"country">>]},
+        {<<"answers[profile.country] == 1">>, [<<"answers">>, <<"profile">>]},
+        {<<"profile.country|default:country == 1">>, [<<"country">>, <<"profile">>]},
+        {<<"profile['country'] == 'country'">>, [<<"profile">>]},
+        {<<"country == &#39;za&#39;">>, [<<"country">>]}
+    ],
+    lists:foreach(fun({Expression, Variables}) ->
+        ?assertMatch({ok, [#{status := ok, variables := Variables}]},
+            survey_editor_validation:validate([Expression]))
+    end, Cases).

@@ -856,3 +856,20 @@ test('incoming conditions index cached variable references once and deduplicate 
     assert.equal(index.get('country').size, 1);
     assert.equal(index.has('quoted-answer'), false);
 });
+
+test('deletion treats unchecked conditions as possible references, never as proof of no references', () => {
+    const {deletionConditions} = require('../priv/lib/js/admin_survey_editor_tools.js');
+    const expression = {value: 'country == &#39;za&#39;'};
+    const internal = {value: expression.value};
+    const blank = {value: '   '};
+    const node = {contains: input => input === internal};
+    for (const result of [undefined, {status: 'pending'}, {status: 'unavailable'}, {status: 'error'}]) {
+        const cache = new Map(result ? [[expression.value, result]] : []);
+        assert.deepEqual(deletionConditions([expression, internal, blank], node, ['country'], cache), [expression]);
+    }
+    for (const result of [{status: 'ok', variables: ['profile']}, {status: 'unconditional', variables: []}]) {
+        assert.deepEqual(deletionConditions([expression], node, ['country'], new Map([[expression.value, result]])), []);
+    }
+    assert.deepEqual(deletionConditions([expression], node, ['country'],
+        new Map([[expression.value, {status: 'ok', variables: ['country']}]])), [expression]);
+});
