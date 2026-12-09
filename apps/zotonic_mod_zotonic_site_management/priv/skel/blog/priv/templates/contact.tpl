@@ -2,7 +2,7 @@
 
 {% block below_body %}
 
-    {% wire id="contact-form" type="submit" postback={contact} delegate="controller_default_contact" %}
+    {% wire id="contact-form" type="submit" postback={contact} delegate=m.site.site %}
     <form id="contact-form" method="post" action="postback" class="form">
 
 	    <div class="form-group row">
