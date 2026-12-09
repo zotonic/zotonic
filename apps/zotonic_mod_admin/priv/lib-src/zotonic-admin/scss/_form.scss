@@ -174,3 +174,59 @@ fieldset,
         }
     }
 }
+
+// Search and filter controls belong together directly above the connections.
+.admin-connections-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-bottom: 20px;
+
+    .admin-connections-search {
+        display: flex;
+        flex: 0 1 620px;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+
+        input[type="search"] {
+            flex: 1 1 240px;
+            width: auto;
+            min-width: 0;
+        }
+
+        select {
+            flex: 0 1 auto;
+            width: auto;
+            max-width: 100%;
+        }
+
+        .form-control {
+            margin: 0;
+        }
+    }
+
+    .admin-connections-options {
+        margin-left: auto;
+    }
+
+    @media (max-width: 600px) {
+        .admin-connections-search {
+            flex-basis: 100%;
+
+            input[type="search"] {
+                flex-basis: 100%;
+            }
+
+            select {
+                flex-grow: 1;
+            }
+        }
+
+        .admin-connections-options {
+            margin-left: 0;
+        }
+    }
+}
