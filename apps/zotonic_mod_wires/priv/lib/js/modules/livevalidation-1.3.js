@@ -407,6 +407,12 @@ LiveValidation.prototype = {
     getValue: function() {
         switch (this.elementType) {
         case LiveValidation.SELECT:
+            if (this.element.multiple) {
+                return Array.from(this.element.options)
+                    .filter(option => option.selected && !option.disabled
+                        && !(option.parentElement.tagName === 'OPTGROUP' && option.parentElement.disabled))
+                    .map(option => option.value);
+            }
             if (this.element.selectedIndex >= 0) return this.element.options[this.element.selectedIndex].value;
             else return "";
         case LiveValidation.RADIO:
@@ -973,7 +979,8 @@ var Validate = {
      */
     Presence: function(value, paramsObj){
         paramsObj = paramsObj || {};
-        if(value === '' || value === null || value === undefined){
+        if(value === '' || value === null || value === undefined
+            || (Array.isArray(value) && !value.some(item => String(item).trim() !== ''))){
             Validate.fail(paramsObj.failureMessage || "");
         }
         return true;

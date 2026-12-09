@@ -57,6 +57,11 @@ validate(presence, Id, undefined, _Args, Context) ->
     {{error, Id, novalue}, Context};
 validate(presence, Id, [], _Args, Context) ->
     {{error, Id, novalue}, Context};
+validate(presence, Id, [V|_] = Values, Args, Context) when is_binary(V) ->
+    case lists:any(fun(Value) -> z_string:trim(Value) =/= <<>> end, Values) of
+        true -> {{ok, Values}, Context};
+        false -> validate(presence, Id, [], Args, Context)
+    end;
 validate(presence, _Id, #upload{} = Value, _Args, Context) ->
     {{ok, Value}, Context};
 validate(presence, Id, Value, _Args, Context) ->
