@@ -1530,32 +1530,34 @@ fieldset > label.checkbox > input[type=radio],
   flex-shrink: 0;
   margin: 0;
 }
-.admin-filter-bar__sort {
+.admin-filter-bar__select, .admin-filter-bar__sort {
   display: flex;
   align-items: center;
   gap: 8px;
   max-width: 100%;
-  margin-inline-start: auto;
 }
-.admin-filter-bar__sort label {
+.admin-filter-bar__select label, .admin-filter-bar__sort label {
   flex-shrink: 0;
   margin: 0;
   font-weight: normal;
 }
-.admin-filter-bar__sort select.form-control {
+.admin-filter-bar__select select.form-control, .admin-filter-bar__sort select.form-control {
   width: auto;
   min-width: 0;
   max-width: 100%;
+}
+.admin-filter-bar__sort {
+  margin-inline-start: auto;
 }
 @media (max-width: 600px) {
   .admin-filter-bar__search {
     flex-basis: 100%;
   }
-  .admin-filter-bar__sort {
+  .admin-filter-bar__select, .admin-filter-bar__sort {
     width: 100%;
     margin-inline-start: 0;
   }
-  .admin-filter-bar__sort select.form-control {
+  .admin-filter-bar__select select.form-control, .admin-filter-bar__sort select.form-control {
     flex: 1;
   }
 }

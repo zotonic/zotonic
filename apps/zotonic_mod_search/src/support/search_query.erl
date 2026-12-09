@@ -223,6 +223,14 @@ qterm(#{ <<"term">> := <<"content_group">>, <<"value">> := ContentGroups}, _IsNe
                 args = [ GroupsAndSubgroups ]
             }
     end;
+qterm(#{ <<"term">> := <<"content_group_category">>, <<"value">> := Category}, _IsNested, Context) ->
+    %% Match the category of the content group, including its subcategories.
+    {Left, Right} = m_category:get_range(Category, Context),
+    #search_sql_term{
+        where = [<<"exists (select 1 from rsc cg where cg.id = rsc.content_group_id "
+                   "and cg.pivot_category_nr between ">>, '$1', <<" and ">>, '$2', <<")">>],
+        args = [Left, Right]
+    };
 qterm(#{ <<"term">> := <<"content_group_exclude">>, <<"value">> := ContentGroup}, IsNested, Context) when not is_list(ContentGroup) ->
     %% content_group_exclude=id
     case rid(ContentGroup, Context) of
@@ -764,6 +772,15 @@ qterm(#{ <<"term">> := <<"creator_id">>, <<"value">> := Id}, _IsNested, Context)
         args = [
             m_rsc:rid(Id, Context)
         ]
+    };
+qterm(#{ <<"term">> := <<"creator_or_author_id">>, <<"value">> := Id}, _IsNested, Context) ->
+    %% EXISTS keeps resources with both creator and author matches unique.
+    #search_sql_term{
+        where = [<<"(rsc.creator_id = ">>, '$1',
+                 <<" or exists (select 1 from edge author_edge where author_edge.subject_id = rsc.id "
+                   "and author_edge.object_id = ">>, '$1',
+                 <<" and author_edge.predicate_id = ">>, '$2', <<"))">>],
+        args = [m_rsc:rid(Id, Context), m_rsc:rid(author, Context)]
     };
 qterm(#{ <<"term">> := <<"modifier_id">>, <<"value">> := Id}, _IsNested, Context) ->
     %% modifier_id=<rsc id>

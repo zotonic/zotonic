@@ -13,7 +13,7 @@
             {query page=1 pagelen=20
                     text=text
                     cat=cat
-                    creator_id=creator_id
+                    creator_or_author_id=creator_id
                     content_group=content_group
                     cat_exclude=cat_exclude
                     is_published=`all`

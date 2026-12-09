@@ -28,6 +28,36 @@ information. It also provides an easy way to fetch edges from pages without need
 `model#edge` directly.
 
 
+Looking up resources by unique name
+----------------------------------
+
+Give a resource a unique name in the admin edit page's Advanced section to refer
+to it without hard-coding its numeric id. Names are unique within a site and are
+independent of the title, language and page path. Use lowercase letters, digits
+and underscores, for example `page_home`.
+
+```django
+{{ m.rsc.page_home.title }}
+<a href=\"{{ m.rsc.page_home.page_url }}\">Home</a>
+{% with m.rsc.page_home.id as home_id %}
+    {% include \"_summary.tpl\" id=home_id %}
+{% endwith %}
+```
+
+For a name stored in a template variable, use brackets:
+
+```django
+{% if m.rsc[resource_name].is_visible %}
+    {{ m.rsc[resource_name].title }}
+{% endif %}
+```
+
+An unknown name returns `undefined`; `.exists` tests whether a resource exists,
+while `.is_visible` checks whether the visitor may view it. Name lookups do not
+bypass access control. Renaming a resource requires updating templates that use
+its old name. In Erlang, resolve a name with `m_rsc:rid(page_home, Context)`;
+this returns the numeric id or `undefined`.
+
 Properties of the resource model
 --------------------------------
 

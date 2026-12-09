@@ -297,7 +297,7 @@
         		<input type="checkbox" class="nosubmit" id="{{ #find_me }}"
         			   name="find_creator_id" value="{{ m.acl.user }}"
         			   {% if m.admin.connect_created_me %}checked{% endif %}>
-        		{_ Created by me _}
+                {_ Created by me or authored by me _}
         	</label>
 
         	{% javascript %}

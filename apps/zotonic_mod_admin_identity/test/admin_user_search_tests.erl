@@ -77,3 +77,31 @@ user_search_form_test() ->
     ?assertNotEqual(nomatch, binary:match(Form, <<"value=\"demo\"">>)),
     ?assertNotEqual(nomatch, binary:match(Form, <<"value=\"-created\" selected">>)),
     ?assertNotEqual(nomatch, binary:match(Form, <<"checked=\"checked\"">>)).
+
+user_group_filter_test() ->
+    C = z_acl:sudo(z_context:new(zotonic_site_testsandbox)),
+    Result = z_db:transaction(fun(Ctx) ->
+        {ok, Group} = m_rsc:insert(#{category_id => acl_user_group}, Ctx),
+        {ok, A} = m_rsc:insert(#{category_id => person}, Ctx),
+        {ok, B} = m_rsc:insert(#{category_id => person}, Ctx),
+        {ok, _} = m_identity:insert(A, username_pw, <<"group-filter-1273-a">>, Ctx),
+        {ok, _} = m_identity:insert(B, username_pw, <<"group-filter-1273-b">>, Ctx),
+        {ok, _} = m_edge:insert(A, hasusergroup, Group, Ctx),
+        F = fun(G) ->
+            #search_result{result=Ids} = z_search:search(
+                {users, [{text, <<"group-filter-1273">>}, {user_group, G}]}, {1,1000}, Ctx),
+            Ids
+        end,
+        ?assertEqual([A], F(Group)),
+        ?assertEqual([B], F(acl_user_group_members)),
+        ?assertEqual([], F(<<"missing-group-1273">>)),
+        ?assertEqual([], F(A)),
+        {rollback, tested}
+    end, C),
+    ?assertEqual({rollback, tested}, Result).
+
+user_group_permission_test() ->
+    C = z_context:new(zotonic_site_testsandbox),
+    #search_sql{where=Where} = mod_admin_identity:observe_search_query(
+        #search_query{search={users, [{user_group, acl_user_group_members}]}, offsetlimit={1, 1000}}, C),
+    ?assertNotEqual(nomatch, binary:match(iolist_to_binary(Where), <<"false">>)).
