@@ -303,3 +303,61 @@ test('level close works across Bootstrap and native dialogs in descending order'
     assert.equal(f.window.document.querySelectorAll('dialog[open], .modal-backdrop').length, 0);
     assert.equal(f.window.document.body.classList.contains('modal-open'), false);
 });
+
+test('survey deletion warnings leave questions, pages and references unchanged on Cancel, X and Escape', async t => {
+    for (const kind of ['question', 'page']) {
+        for (const dismissal of ['cancel', 'close', 'escape']) {
+            const f = await fixture(t);
+            const {window, $} = f;
+            const surveyLib = join(__dirname, '../../zotonic_mod_survey/priv/lib/js');
+            window.eval(readFileSync(join(surveyLib, 'admin_survey_editor_tools.js'), 'utf8'));
+            window.eval(readFileSync(join(surveyLib, 'admin_survey_question_editor.js'), 'utf8'));
+            const form = window.document.createElement('form');
+            form.innerHTML = '<div id="survey"><ol class="pages">'
+                + '<li class="page" id="page"><ul class="question-list"><li class="block" id="question">'
+                + '<input class="block-name" value="question"></li><li class="block"><input class="block-name" value="neighbour"></li></ul></li>'
+                + '<li class="page"><ul class="question-list"><li class="block" id="destination">'
+                + '<input class="block-name" value="destination"></li></ul>'
+                + '<input class="jump-target" value="question"><input class="jump-condition" value="question == 1"></li>'
+                + '</ol></div>';
+            window.document.body.append(form);
+            const root = form.firstElementChild;
+            const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
+                root, pages: root.firstElementChild, cache: new Map(), refresh() {},
+                entries: [...root.querySelectorAll('.block')].map((node, index) => ({
+                    node, name: node.querySelector('.block-name').value, page: index + 1, title: 'Question text'
+                })),
+                text: {page: 'Page', deleteRedirect: 'Redirect', deleteKeepTargets: 'Keep',
+                    deleteNext: 'Next', deletePrevious: 'Previous', deleteNextPage: 'Next page', deletePreviousPage: 'Previous page',
+                    deleteReferences: 'References', deletePageReferences: 'References', renameJumpsTargets: 'Jumps',
+                    renameJumpsConditions: 'Conditions', deleteConditions: 'Review', deletePageReview: 'Review',
+                    deleteReferencedTitle: 'Delete?', deleteReferencedPageTitle: 'Delete page?',
+                    deleteQuestion: 'Delete', deletePage: 'Delete page', deleteCancel: 'Cancel'}
+            });
+            window.z_survey_editor_tools = tools;
+            window.z_editor_save = () => assert.fail('Dismissal must not start deletion');
+            const editor = Object.create(window.ZSurveyEditor.prototype);
+            const before = form.innerHTML;
+            editor[kind + '_delete'](kind);
+            const dialog = [...window.document.querySelectorAll('dialog[open]')].at(-1);
+            assert(dialog.textContent.includes('References'));
+            if (kind === 'question') {
+                const heading = dialog.querySelector('.survey-delete-question');
+                assert.equal(heading.querySelector('strong').textContent, 'question');
+                assert.equal(heading.querySelector('span').textContent, 'Question text');
+                assert.equal(dialog.querySelector('.confirm').firstElementChild, heading);
+            }
+            // Selecting a redirect must not apply it before explicit confirmation.
+            const radio = dialog.querySelector('input[type="radio"][value="1"]');
+            assert(radio);
+            radio.checked = true;
+            radio.dispatchEvent(new window.Event('change', {bubbles: true}));
+            assert.equal(form.innerHTML, before);
+            if (dismissal === 'escape') dialog.dispatchEvent(new window.Event('cancel', {cancelable: true}));
+            else $(dialog).find(dismissal === 'cancel' ? '.z-dialog-cancel-button' : '.close').trigger('click');
+            assert.equal(dialog.open, false);
+            assert.equal(form.innerHTML, before);
+            assert.equal(root.querySelector('#' + kind).isConnected, true);
+        }
+    }
+});
