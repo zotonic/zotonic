@@ -844,3 +844,15 @@ test('duplicate-name renames default to keeping references and allow independent
         }
     }
 });
+
+test('incoming conditions index cached variable references once and deduplicate each source page', () => {
+    const {incomingConditions} = require('../priv/lib/js/admin_survey_editor_tools.js');
+    const first = {page: 2, variables: ['age', 'country', 'age'], node: 'first'};
+    const repeated = {page: 2, variables: ['age'], node: 'second'};
+    const other = {page: 10, variables: ['age'], node: 'third'};
+    const index = incomingConditions([first, repeated, other, {page: 3}]);
+    assert.deepEqual([...index.get('age').keys()], [2, 10]);
+    assert.equal(index.get('age').get(2), first);
+    assert.equal(index.get('country').size, 1);
+    assert.equal(index.has('quoted-answer'), false);
+});

@@ -478,11 +478,30 @@
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-.survey-tools .survey-outline .survey-outline-incoming {
-  float: inline-end;
-  margin-inline-start: 0.4rem;
+.survey-tools .survey-outline .survey-outline-question-row {
+  position: relative;
+}
+.survey-tools .survey-outline .survey-outline-question-row:has(.survey-outline-references) .survey-outline-name {
+  padding-inline-end: 2rem;
+}
+.survey-tools .survey-outline .survey-outline-question-row:has(.survey-outline-references > :nth-child(2)) .survey-outline-name {
+  padding-inline-end: 4rem;
+}
+.survey-tools .survey-outline .survey-outline-references {
+  position: absolute;
+  inset-inline-end: 0.3rem;
+  top: 0.5rem;
+  display: flex;
+  gap: 0.2rem;
+}
+.survey-tools .survey-outline .survey-outline-references button {
+  width: auto;
+  min-width: 1.6rem;
+  padding: 0.1rem 0.3rem;
+  border: 1px solid var(--z-admin-table-border);
+  background: var(--z-admin-surface);
   color: var(--bs-primary);
-  font-size: 1.1em;
+  font-size: 0.9em;
   line-height: 1.2;
 }
 .survey-tools .survey-outline .survey-outline-title {
@@ -1193,6 +1212,28 @@ dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
   margin: 0;
 }
 
+.survey-reference-list {
+  max-height: 60vh;
+  overflow: auto;
+}
+.survey-reference-list .btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  text-align: start;
+  white-space: normal;
+}
+.survey-reference-list .survey-item-name {
+  display: block;
+}
+.survey-reference-list .survey-item-caption {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.9em;
+  color: var(--z-admin-text-light);
+  overflow-wrap: anywhere;
+}
+
 .table .survey-status-cell {
   min-width: 8em;
   padding: 0;
@@ -1507,7 +1548,7 @@ ol.pages > li {
   overflow-wrap: anywhere;
 }
 
-.survey-incoming-jumps {
+.survey-incoming-jumps, .survey-incoming-conditions {
   flex: 0 0 100%;
   display: flex;
   flex-wrap: wrap;
@@ -1516,7 +1557,7 @@ ol.pages > li {
   font-size: 0.8em;
   color: var(--z-admin-text-light);
 }
-.survey-incoming-jumps > .btn {
+.survey-incoming-jumps > .btn, .survey-incoming-conditions > .btn {
   margin: 0;
   padding: 0.1rem 0.4rem;
   min-height: 0;

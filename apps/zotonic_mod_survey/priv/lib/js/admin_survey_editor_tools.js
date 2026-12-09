@@ -31,14 +31,29 @@
     // List configured jumps, without evaluating their conditions.
     function incomingJumps(entries, jumps) {
         const incoming = new Map();
+        const first = new Map();
+        entries.forEach(entry => { if (!first.has(entry.name)) first.set(entry.name, entry); });
         jumps.forEach(jump => {
             const target = jump.target.trim();
             if (!target || ['stop', 'submit'].includes(target)) return;
-            const entry = entries.find(candidate => candidate.name === target);
+            const entry = first.get(target);
             if (!entry) return;
             if (!incoming.has(entry)) incoming.set(entry, new Map());
             const pages = incoming.get(entry);
             if (!pages.has(jump.page)) pages.set(jump.page, jump);
+        });
+        return incoming;
+    }
+
+    // Index cached parser variables once, rather than scan every condition per question.
+    function incomingConditions(conditions) {
+        const incoming = new Map();
+        conditions.forEach(condition => {
+            (condition.variables || []).forEach(name => {
+                if (!incoming.has(name)) incoming.set(name, new Map());
+                const pages = incoming.get(name);
+                if (!pages.has(condition.page)) pages.set(condition.page, condition);
+            });
         });
         return incoming;
     }
@@ -539,29 +554,119 @@
     };
 
     ZSurveyEditorTools.prototype.renderIncomingJumps = function () {
-        const jumps = [...this.pages.querySelectorAll(targetSelector)].map(input => ({
-            target: input.value,
-            page: this.pageNumber(input),
+        const pageNumbers = new Map([...this.pages.children].map((page, index) => [page, index + 1]));
+        const source = input => ({
+            page: pageNumbers.get(input.closest('.page')),
             node: input.closest('.page-jump, .block')
+        });
+        const jumps = [...this.pages.querySelectorAll(targetSelector)].map(input => ({
+            target: input.value, ...source(input)
         }));
         const incoming = incomingJumps(this.entries, jumps);
+        const conditions = incomingConditions([...this.pages.querySelectorAll('.jump-condition')].map(input => ({
+            variables: this.cache.get(input.value)?.variables, ...source(input)
+        })));
         this.incomingJumps = incoming;
+        this.incomingConditionSources = conditions;
+        this.referenceRows ||= new WeakMap();
         this.entries.forEach(entry => {
-            entry.node.querySelector('.survey-incoming-jumps')?.remove();
-            const sources = incoming.get(entry);
             const heading = entry.node.querySelector('.survey-question-heading');
-            if (!sources?.size || !heading) return;
-            const group = document.createElement('div');
-            group.className = 'survey-incoming-jumps';
-            const label = document.createElement('span');
-            label.textContent = this.text.jumpsFrom;
-            group.append(label);
-            [...sources.values()].sort((a, b) => a.page - b.page).forEach(source => {
-                const control = button(`${this.text.page} ${source.page}`, () => this.go(source.node));
-                control.title = this.text.incomingJumpHelp;
+            if (!heading) return;
+            const rows = [
+                {kind: 'jumps', label: this.text.jumpsFrom, help: this.text.incomingJumpHelp, sources: incoming.get(entry)},
+                {kind: 'conditions', label: this.text.conditionsFrom, help: this.text.incomingConditionHelp, sources: conditions.get(entry.name)}
+            ].flatMap(row => [...(row.sources?.values() || [])].sort((a, b) => a.page - b.page)
+                .map(source => ({...source, kind: row.kind, label: row.label, help: row.help})));
+            const previous = this.referenceRows.get(entry.node);
+            // Preserve existing controls and focus when only unrelated fields changed.
+            if (previous?.heading === heading && previous.rows.length === rows.length
+                && rows.every((row, index) => ['kind', 'page', 'node', 'label', 'help']
+                    .every(key => row[key] === previous.rows[index][key]))) return;
+            this.referenceRows.set(entry.node, {heading, rows});
+            heading.querySelectorAll('.survey-incoming-jumps, .survey-incoming-conditions').forEach(row => row.remove());
+            let group, kind;
+            rows.forEach(row => {
+                if (kind !== row.kind) {
+                    kind = row.kind;
+                    group = document.createElement('div');
+                    group.className = `survey-incoming-${kind}`;
+                    const label = document.createElement('span');
+                    label.textContent = row.label;
+                    group.append(label);
+                    heading.append(group);
+                }
+                const control = button(`${this.text.page} ${row.page}`, () => this.go(row.node));
+                control.title = row.help;
                 group.append(control);
             });
-            heading.append(group);
+        });
+    };
+
+    ZSurveyEditorTools.prototype.updateOutlineReferences = function () {
+        this.entries.forEach(entry => {
+            const control = this.outlineButtons?.get(entry.node);
+            const row = control?.parentElement;
+            if (!row) return;
+            let group = row.querySelector('.survey-outline-references');
+            [
+                ['incoming', '↪', this.text.jumpsFrom, this.incomingJumps?.get(entry)],
+                ['condition', 'ƒ', this.text.conditionsFrom, this.incomingConditionSources?.get(entry.name)]
+            ].forEach(([kind, symbol, label, sources]) => {
+                let indicator = group?.querySelector(`.survey-outline-${kind}`);
+                const description = sources?.size ? `${label} ${[...sources.keys()]
+                    .sort((a, b) => a - b).map(page => `${this.text.page} ${page}`).join(', ')}` : '';
+                if (!description) { indicator?.remove(); return; }
+                if (indicator?.title === description) return;
+                if (!group) {
+                    group = document.createElement('span');
+                    group.className = 'survey-outline-references';
+                    row.append(group);
+                }
+                if (!indicator) {
+                    indicator = button(symbol, () => this.openReferences(entry.node, kind));
+                    indicator.className = `survey-outline-${kind}`;
+                    group.append(indicator);
+                }
+                indicator.title = description;
+                indicator.setAttribute('aria-label', description);
+                indicator.setAttribute('aria-haspopup', 'dialog');
+            });
+            if (group && !group.children.length) group.remove();
+        });
+    };
+
+    ZSurveyEditorTools.prototype.openReferences = function (node, kind) {
+        const name = node.querySelector('input.block-name')?.value || '';
+        const isCondition = kind === 'condition';
+        const inputs = [...this.pages.querySelectorAll(isCondition ? '.jump-condition' : targetSelector)];
+        const first = this.entries.find(entry => entry.name === name);
+        const references = inputs.filter(input => isCondition
+            ? this.cache.get(input.value)?.variables?.includes(name)
+            : first?.node === node && input.value.trim() === name);
+        const content = document.createElement('div');
+        content.className = 'survey-reference-list';
+        references.forEach((input, index) => {
+            const jump = input.closest('.page-jump');
+            const block = input.closest('.block');
+            const label = jump ? this.text.pageJump : block?.querySelector('input.block-name')?.value || this.text.unnamed;
+            const control = button('', () => {});
+            control.dataset.referenceIndex = index;
+            appendQuestionLabel(control, `${this.text.page} ${this.pageNumber(input)} · ${label}`,
+                isCondition ? input.value : jump?.querySelector('.jump-condition')?.value || this.text.unconditional);
+            content.append(control);
+        });
+        if (!references.length) content.textContent = this.text.noReferences;
+        const dialog = jQuery.dialogAdd({
+            title: jQuery('<span>').text(`${isCondition ? this.text.renameJumpsConditions : this.text.renameJumpsTargets}: ${name}`).html(),
+            text: content.outerHTML, width: 640, level: 'top'
+        });
+        if (!dialog) return;
+        dialog[0].querySelectorAll('[data-reference-index]').forEach(control => {
+            control.addEventListener('click', () => {
+                const input = references[Number(control.dataset.referenceIndex)];
+                dialog.modal('hide');
+                this.go(input);
+            });
         });
     };
 
@@ -641,6 +746,7 @@
             }
             entries.forEach(entry => {
                 const question = document.createElement('li');
+                question.className = 'survey-outline-question-row';
                 jQuery(question).data('survey-node', entry.node);
                 const control = button('', () => this.go(entry.node));
                 control.className = 'survey-outline-question';
@@ -655,19 +761,6 @@
                     disabled.textContent = this.text.disabled;
                     name.append(disabled);
                     control.title += ` · ${this.text.disabled}`;
-                }
-                const sources = this.incomingJumps?.get(entry);
-                if (sources?.size) {
-                    const indicator = document.createElement('span');
-                    indicator.className = 'survey-outline-incoming';
-                    indicator.textContent = '↪';
-                    const description = `${this.text.jumpsFrom} ${[...sources.keys()]
-                        .sort((a, b) => a - b).map(page => `${this.text.page} ${page}`).join(', ')}`;
-                    indicator.title = description;
-                    indicator.setAttribute('role', 'img');
-                    indicator.setAttribute('aria-label', description);
-                    name.prepend(indicator);
-                    control.title += `\n${description}`;
                 }
                 const title = document.createElement('span');
                 title.className = 'survey-outline-title';
@@ -684,6 +777,7 @@
         // Release sortable handlers before replacing the generated outline.
         jQuery(nav).find('.ui-sortable').sortable('destroy');
         nav.replaceChildren(list);
+        this.updateOutlineReferences();
         if (!query.trim()) this.enableOutlineSorting(list);
         if (!list.children.length) {
             const empty = document.createElement('p');
@@ -1485,10 +1579,12 @@
             if (['stop', 'submit'].includes(entry.name)) add(entry.node, this.text.reserved);
         });
         this.pages.querySelectorAll(targetSelector).forEach(input => {
-            const name = input.classList.contains('jump-target') ? input.value.trim() : input.value;
-            const issue = targetIssue(this.entries, name);
+            const name = input.value.trim();
+            const required = !input.classList.contains('jump-target')
+                || Boolean(input.closest('.page-jump')?.querySelector('.jump-condition')?.value.trim());
+            const issue = !name && required ? 'missingDestination' : targetIssue(this.entries, name);
             this.message(input, issue ? this.text[issue] : '', Boolean(issue));
-            if (issue) add(input, `${input.value}: ${this.text[issue]}`);
+            if (issue) add(input, name ? `${name}: ${this.text[issue]}` : this.text[issue]);
         });
         this.pages.querySelectorAll('.jump-list').forEach(list => {
             let unconditional = false;
@@ -1497,7 +1593,6 @@
                 const result = this.cache.get(input.value);
                 const messages = [];
                 if (unconditional) messages.push(this.text.shadowed);
-                if (!target && input.value.trim()) messages.push(this.text.missing);
                 if (input.value.trim()) {
                     (result?.diagnostics || []).forEach(diagnostic => {
                         const key = {syntax: 'syntax', unknown_filter: 'unknownFilter', filter_arguments: 'filterArguments', too_long: 'tooLong'}[diagnostic.code];
@@ -1574,11 +1669,13 @@
         }
         if (!this.root.isConnected) return;
         this.renderProblems();
+        this.renderIncomingJumps();
+        this.updateOutlineReferences();
         if (expressions.length > batch.length) this.validateConditions();
     };
 
     if (typeof module !== 'undefined' && module.exports) {
-        module.exports = {destinations, incomingJumps, renamedJumpTargets, renameCondition, targetIssue, matches, isQuestionIdentifier, outlineScrollSpeed, flowRoutes, flowDot};
+        module.exports = {destinations, incomingJumps, incomingConditions, renamedJumpTargets, renameCondition, targetIssue, matches, isQuestionIdentifier, outlineScrollSpeed, flowRoutes, flowDot};
     } else {
         window.ZSurveyEditorTools = ZSurveyEditorTools;
     }
