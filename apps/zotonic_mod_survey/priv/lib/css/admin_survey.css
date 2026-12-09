@@ -455,6 +455,26 @@
   padding: 0.6rem 0.8rem;
   margin: 0.2rem 0;
 }
+.survey-tools .survey-outline .survey-outline-question.is-disabled {
+  color: var(--z-admin-text-light);
+}
+.survey-tools .survey-outline .survey-outline-question.is-disabled:not(.is-current):not(:hover) {
+  background: var(--z-admin-surface-muted);
+}
+.survey-tools .survey-outline .survey-outline-question.is-disabled .survey-outline-name {
+  font-weight: 400;
+}
+.survey-tools .survey-outline .survey-outline-disabled {
+  display: inline-block;
+  margin-inline-start: 0.4rem;
+  padding: 0.05rem 0.3rem;
+  border: 1px solid var(--z-admin-table-border);
+  border-radius: 3px;
+  background: var(--z-admin-surface);
+  color: var(--z-admin-text-light);
+  font-size: 0.85em;
+  font-weight: 500;
+}
 .survey-tools .survey-outline .survey-outline-empty {
   padding: 0.6rem 0.8rem;
   color: var(--z-admin-text-light);
@@ -1423,10 +1443,30 @@ ol.pages > li {
   display: inline-block;
 }
 
+.survey-disabled-marker {
+  display: none;
+  margin-inline-start: 0.6rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  background: var(--z-admin-surface);
+  color: var(--z-admin-text-light);
+  border: 1px solid var(--z-admin-table-border);
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.question-list > .block:has(input[name="blocks[].is_disabled"]:checked) {
+  background: var(--z-admin-surface-muted);
+}
+.question-list > .block:has(input[name="blocks[].is_disabled"]:checked) > .survey-question-heading .survey-disabled-marker {
+  display: inline-block;
+}
+
 .question-list > .block > .block-options .widget {
   margin-bottom: 0;
   border: 0;
   box-shadow: none;
+  background: transparent;
 }
 .question-list > .block > .block-options .tox-tinymce:not(.tox-fullscreen),
 .question-list > .block > .block-options .z-tiptap:not(.is-fullscreen) {
