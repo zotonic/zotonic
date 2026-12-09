@@ -13,12 +13,7 @@
 
 {% block widget_content %}
 <fieldset>
-	<p class="help-block">
-		{_ Here you can edit the arguments of the search query. Every argument goes on its own line. For more information, see the <a href="https://zotonic.com/en/latest/developer-guide/search.html#query-arguments">documentation on the query arguments</a> on the Zotonic website. _}
-	</p>
-    <p class="help-block">
-        {_ Define the query using the query arguments or JSON. _}
-    </p>
+    {% include "_admin_edit_content_query_help.tpl" %}
 
     <div class="form-group">
     	<label class="control-label" for="query">{_ Query _}</label>

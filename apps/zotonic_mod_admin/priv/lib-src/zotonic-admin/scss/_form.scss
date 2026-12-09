@@ -105,3 +105,72 @@ fieldset,
         margin-top: 6px;
     }
 }
+
+// Compact overview controls, with room for translated labels and narrow screens.
+.admin-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-bottom: 20px;
+
+    &__search {
+        display: flex;
+        gap: 8px;
+        flex: 0 1 320px;
+        min-width: 0;
+        max-width: 100%;
+
+        input.form-control {
+            min-width: 0;
+        }
+    }
+
+    &__checkbox {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-weight: normal;
+
+        input[type="checkbox"] {
+            flex-shrink: 0;
+            margin: 0;
+        }
+    }
+
+    &__sort {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        max-width: 100%;
+        margin-inline-start: auto;
+
+        label {
+            flex-shrink: 0;
+            margin: 0;
+            font-weight: normal;
+        }
+
+        select.form-control {
+            width: auto;
+            min-width: 0;
+            max-width: 100%;
+        }
+    }
+
+    @media (max-width: 600px) {
+        &__search {
+            flex-basis: 100%;
+        }
+
+        &__sort {
+            width: 100%;
+            margin-inline-start: 0;
+
+            select.form-control {
+                flex: 1;
+            }
+        }
+    }
+}

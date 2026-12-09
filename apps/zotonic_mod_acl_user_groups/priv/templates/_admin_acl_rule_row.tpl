@@ -39,6 +39,13 @@
         {% endfor %}
     </td>
     <td>
+        {% if rule.managed_by %}
+            {{ m.modules.info[rule.managed_by].title|default:rule.managed_by|escape }}
+        {% else %}
+            {_ Manually added _}
+        {% endif %}
+    </td>
+    <td>
         {% if is_editable %}
             <a class="btn btn-primary btn-xs" id="{{ #edit }}">{_ Edit Rule _}</a>
             {% wire id=#edit

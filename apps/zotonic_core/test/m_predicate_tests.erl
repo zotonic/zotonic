@@ -5,7 +5,7 @@
 predicate_test_() ->
     z_test_support:isolated({foreach, fun setup/0, fun cleanup/1, [
         fun minimal_maps/0, fun caller_visibility/0, fun guarded_routes/0,
-        fun usage_requires_edit/0, fun hidden_categories/0, fun category_validation/0,
+        fun usage_requires_edit/0, fun batch_usage_permissions/0, fun hidden_categories/0, fun category_validation/0,
         fun internal_dependency_policy/0, fun unknown_name/0, fun property_visibility/0
     ]}).
 
@@ -108,3 +108,21 @@ property_visibility() ->
 %% Use real context records so mocked calls also satisfy the production contracts.
 anonymous_context() -> #context{}.
 admin_context() -> #context{user_id = 1}.
+
+
+batch_usage_permissions() ->
+    meck:expect(z_db, q, fun
+        (_, [1, 2], _) -> [{10, <<"public">>}, {20, <<"private">>}];
+        (_, [Ids], _) -> [{Id, Id =:= 10} || Id <- Ids]
+    end),
+    ?assertEqual({ok, {#{}, []}},
+        m_predicate:m_get([<<"usage">>], undefined, anonymous_context())),
+    ?assertEqual(1, meck:num_calls(z_db, q, '_')),
+    ?assertEqual({ok, {#{10 => true, 20 => false}, []}},
+        m_predicate:m_get([<<"usage">>], undefined, admin_context())),
+    ?assertEqual(3, meck:num_calls(z_db, q, '_')),
+    % Visibility and edit permission are both required; omit denied predicates.
+    meck:expect(z_acl, rsc_editable, fun(10, _) -> true; (_, _) -> false end),
+    ?assertEqual(#{10 => true}, m_predicate:usage(admin_context())),
+    meck:expect(z_acl, rsc_editable, fun(_, _) -> true end),
+    ?assertEqual(#{10 => true}, m_predicate:usage(anonymous_context())).

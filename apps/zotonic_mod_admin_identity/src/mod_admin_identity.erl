@@ -125,6 +125,16 @@ This checks the password against the old MD5 format. The `{ok,
 rehash}` return value indicates that the user’s password hash will be updated by Zotonic, and as such, this method is
 only called once per user, as the next time the password is stored using Zotonic’s internal hashing scheme.
 
+User search
+-----------
+
+The `users` search matches resource text and, for callers with `use mod_admin_identity`
+permission, case-insensitive username substrings. Username matching treats `%` and `_`
+as literal characters and returns each resource only once.
+
+The optional `sort` argument accepts `title`, `created`, or `modified`, with a leading
+`-` for descending order. An omitted or unrecognized sort retains the default order.
+
 Accepted Events
 ---------------
 
@@ -508,7 +518,7 @@ search({users, QArgs}, _OffsetLimit, Context) ->
                             {"", "", [], "r.pivot_title"};
                         false ->
                             {", plainto_tsquery($2, $1) query",
-                             "query @@ r.pivot_tsv",
+                             user_search_where(Context),
                              [QueryText, z_pivot_rsc:stemmer_language(Context)],
                              "ts_rank_cd(pivot_tsv, query, 32)"}
                      end,
@@ -535,10 +545,41 @@ search({users, QArgs}, _OffsetLimit, Context) ->
        select="r.id",
        from="rsc r " ++ TSJoin,
        where=Where1,
-       order=Order,
+       order=user_search_order(proplists:get_value(sort, QArgs), Order),
        args=Args1,
        cats=Cats,
        tables=[{rsc,"r"}]
       };
 search(_, _, _) ->
     undefined.
+
+
+%% Keep identity matching behind the same permission as the admin user controls.
+%% EXISTS avoids duplicates; strpos treats SQL wildcard characters literally.
+-spec user_search_where(Context) -> Where when
+    Context :: z:context(),
+    Where :: string().
+user_search_where(Context) ->
+    case z_acl:is_allowed(use, mod_admin_identity, Context) of
+        true ->
+            "(query @@ r.pivot_tsv or exists (select 1 from identity username "
+            "where username.rsc_id = r.id and username.type = 'username_pw' "
+            "and strpos(lower(username.key), lower($1)) > 0))";
+        false ->
+            "query @@ r.pivot_tsv"
+    end.
+
+%% Only allow known columns and directions; never interpolate request values.
+-spec user_search_order(Sort, Default) -> Order when
+    Sort :: term(),
+    Default :: string(),
+    Order :: string().
+user_search_order(Sort, Default) when is_list(Sort) ->
+    user_search_order(z_convert:to_binary(Sort), Default);
+user_search_order(<<"title">>, _) -> "r.pivot_title, r.id";
+user_search_order(<<"-title">>, _) -> "r.pivot_title desc, r.id";
+user_search_order(<<"created">>, _) -> "r.created, r.id";
+user_search_order(<<"-created">>, _) -> "r.created desc, r.id";
+user_search_order(<<"modified">>, _) -> "r.modified, r.id";
+user_search_order(<<"-modified">>, _) -> "r.modified desc, r.id";
+user_search_order(_, Default) -> Default ++ ", r.id".

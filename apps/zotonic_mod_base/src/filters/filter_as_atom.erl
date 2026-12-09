@@ -24,7 +24,7 @@
 -moduledoc("
 Convert a value to an Erlang atom.
 
-Atoms are represented in the template language as strings between backticks, `` `like this` ``. Some template function
+Atoms are represented in the template language as strings between backticks, `` `like this` ``. Some template functions
 require their arguments to be atoms, and this filter helps in converting any value to such an atom:
 
 
@@ -33,6 +33,28 @@ require their arguments to be atoms, and this filter helps in converting any val
 ```
 
 evaluates to the atom `foobar`.
+
+Security warning
+----------------
+
+Use this filter only with a bounded set of trusted values. Never apply it to
+query arguments (`q`), form fields, URL paths, uploaded data, or other untrusted
+input. Each distinct value can create a new atom. Erlang atoms are not garbage
+collected, and exhausting the atom table crashes the entire Erlang VM, affecting
+all sites running in it.
+
+Prefer binaries when the receiving API accepts them. If an atom is required,
+map the input to an explicit allowlist of literal atoms instead of converting it:
+
+```django
+{% if q.kind == \"article\" %}
+    {% include \"_items.tpl\" category=`article` %}
+{% elseif q.kind == \"event\" %}
+    {% include \"_items.tpl\" category=`event` %}
+{% endif %}
+```
+
+This selects from two fixed atoms; arbitrary input cannot create new ones.
 ").
 -export([as_atom/2]).
 

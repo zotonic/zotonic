@@ -21,12 +21,14 @@
 </div>
 {% endif %}
 
+{% with m.predicate.usage as usage %}
 <table class="table table-striped do_adminLinkedTable">
     <thead>
         <tr>
             <th width="20%">{_ Title _}</th>
             <th width="20%">{_ Unique name _}</th>
-            <th width="40%">{_ URI _}</th>
+            <th>{_ URI _}</th>
+            <th>{_ Usage _}</th>
             <th width="20%">&nbsp;</th>
         </tr>
     </thead>
@@ -37,6 +39,15 @@
             <td>{{ p.title|default:"&nbsp;" }}</td>
             <td>{{ p.name|default:"&nbsp;" }}</td>
             <td>{{ p.uri|default:"&nbsp;" }}</td>
+            <td>
+                {% if usage[p.id] == true %}
+                    <span class="label label-success"><span aria-hidden="true">&#10003;</span> {_ In use _}</span>
+                {% elseif usage[p.id] == false %}
+                    <span class="label label-default"><span aria-hidden="true">&times;</span> {_ No connections _}</span>
+                {% else %}
+                    &mdash;
+                {% endif %}
+            </td>
             <td>
                 <div class="pull-right buttons">
                     {% if m.acl.is_allowed.delete[p.id] %}
@@ -51,12 +62,14 @@
         </tr>
         {% empty %}
         <tr>
-            {_ No predicates found. _}
+            <td colspan="5">{_ No predicates found. _}</td>
         </tr>
         {% endfor %}
     </tbody>
 
 </table>
+<p class="help-block">{_ Predicates without connections may still be used in templates or code. _}</p>
+{% endwith %}
 {% endwith %}
 
 {% javascript %}

@@ -47,6 +47,9 @@ via `m.rsc[p.id]`. Use `object_category` and `subject_category` for
 restriction lists (lists of integer category IDs). Model routes reject hidden
 predicates/categories. The `is_used` model route additionally requires edit
 permission because it inspects connections irrespective of their visibility.
+`usage/1` and `m.predicate.usage` return a map of predicate IDs to usage booleans,
+including only visible predicates the caller may edit. Usage means that at least
+one edge exists; a predicate without edges may still be referenced in code.
 
 Available Model API Paths
 -------------------------
@@ -55,6 +58,7 @@ Available Model API Paths
 | --- | --- | --- |
 | `get` | `/` | Return minimal visible predicate maps (same as `/all`), keyed by binary name. |
 | `get` | `/all/...` | Return minimal visible predicate maps with binary `id`, `name`, `uri`, `title`, `summary` and `reversed` keys. |
+| `get` | `/usage/...` | Return usage booleans keyed by ID for visible, editable predicates, using one batched edge query. |
 | `get` | `/is_used/+pred/...` | Return whether predicate `+pred` is referenced by at least one row in `edge`. |
 | `get` | `/object_resources/+key/...` | Return visible/published resources allowed as objects for predicate `+key`, bucketed by matching valid object category and title-sorted. |
 | `get` | `/object_category/+key/...` | Return list of valid object category ids for predicate `+key` (empty means unrestricted). |
@@ -80,6 +84,7 @@ Available Model API Paths
     object_resources/2,
     is_predicate/2,
     is_used/2,
+    usage/1,
     id_to_name/2,
     name_to_id/2,
     objects/2,
@@ -101,6 +106,7 @@ Available Model API Paths
 
 %% @doc Fetch the value for the key from a model source
 -spec m_get( list(), zotonic_model:opt_msg(), z:context() ) -> zotonic_model:return().
+m_get([<<"usage">> | Rest], _Msg, Context) -> {ok, {usage(Context), Rest}};
 m_get([], Msg, Context) -> m_get_visible([], Msg, Context);
 m_get([<<"all">> | _] = Path, Msg, Context) -> m_get_visible(Path, Msg, Context);
 m_get(Path, Msg, Context) ->
@@ -299,6 +305,25 @@ is_used(Predicate, Context) ->
         Id ->
             is_integer(z_db:q1("select id from edge where predicate_id = $1 limit 1", [Id], Context))
     end.
+
+%% @doc Check edge usage in one query, restricted to visible predicate editors.
+%% Do not cache this result: both permissions and connections can change.
+-spec usage(Context) -> Usage when
+    Context :: z:context(),
+    Usage :: #{m_rsc:resource_id() => boolean()}.
+usage(Context) ->
+    Ids = [Id || Id <- maps:keys(catalogue(Context)),
+                 z_acl:rsc_visible(Id, Context),
+                 z_acl:rsc_editable(Id, Context)],
+    case Ids of
+        [] -> #{};
+        _ ->
+            maps:from_list(z_db:q(
+                "select p.id, exists(select 1 from edge e where e.predicate_id = p.id) "
+                "from unnest($1::integer[]) as p(id)",
+                [Ids], Context))
+    end.
+
 
 is_valid_object_in_category(Predicate, Category, Context) ->
     case is_valid_object_category(Predicate, Category, true, Context) of
