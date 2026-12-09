@@ -292,6 +292,7 @@ common_properties_test() ->
     true = is_list(Props),
     true = length(Props) > 0,
     true = lists:all(fun is_binary/1, Props),
+    true = lists:member(<<"id">>, Props),
     true = lists:member(<<"title">>, Props),
     true = lists:member(<<"is_published">>, Props),
     true = lists:member(<<"body">>, Props),

@@ -122,6 +122,7 @@ to_binary(K) -> K.
 -spec common_properties() -> [binary()].
 common_properties() ->
     [
+        <<"id">>,
         <<"title">>,
 
         <<"category_id">>,
