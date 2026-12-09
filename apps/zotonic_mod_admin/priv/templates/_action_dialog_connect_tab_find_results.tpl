@@ -15,7 +15,7 @@
 
     {% with m.search.paged[
             {query text=text cat=cat page=1 pagelen=(6*3)
-                   creator_id=creator_id content_group=content_group
+                   creator_or_author_id=creator_id content_group=content_group
                    is_published=`all`
                    zsort="-created"
             }]

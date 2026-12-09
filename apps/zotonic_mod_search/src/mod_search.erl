@@ -28,6 +28,14 @@
 -moduledoc("
 mod_search implements various ways of searching through the main resource table using `model#search`.
 
+Additional query terms:
+
+* `creator_or_author_id`: resources created by the given person or connected to
+  them with an `author` edge. Matching both conditions does not duplicate results.
+* `content_group_category`: resources whose content group belongs to the given
+  category or a subcategory, for example `acl_collaboration_group`. This filters
+  results without relaxing the normal resource visibility and content-group ACLs.
+
 The following searches are implemented in mod_search:
 
 | Name                         | Description                                                                      | Required arguments           |
