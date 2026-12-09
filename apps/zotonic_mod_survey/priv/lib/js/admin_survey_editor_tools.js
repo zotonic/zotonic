@@ -724,6 +724,63 @@
             + '</fieldset>';
     };
 
+    ZSurveyEditorTools.prototype.setupDeletionReplacement = function (id, node, targets, conditions, names) {
+        const fieldset = document.getElementById(id);
+        const state = {changes: () => []};
+        if (!fieldset) return state;
+        const radios = fieldset.querySelectorAll('input[type="radio"]');
+        const custom = radios[radios.length - 1];
+        custom.classList.add('survey-replacement-radio');
+        const group = document.createElement('div');
+        group.className = 'survey-delete-replacement';
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'form-control';
+        input.setAttribute('aria-label', this.text.chooseReplacement);
+        input.setAttribute('autocomplete', 'off');
+        input.setAttribute('data-1p-ignore', 'true');
+        group.append(input);
+        const update = document.createElement('input');
+        update.type = 'checkbox';
+        update.checked = true;
+        if (conditions.length) {
+            const label = document.createElement('label');
+            label.append(update, document.createTextNode(this.text.deleteUpdateConditions));
+            group.append(label);
+        }
+        fieldset.append(group);
+        input.surveyDestinationFilter = entry => !node.contains(entry.node) && !entry.disabled
+            && this.entries.filter(candidate => candidate.name === entry.name).length === 1;
+        this.enhanceTarget(input);
+        input.addEventListener('change', () => {
+            custom.checked = true;
+            custom.dispatchEvent(new Event('change', {bubbles: true}));
+        });
+        const snapshots = [...targets, ...conditions].map(target => ({target, value: target.value}));
+        state.changes = () => {
+            if (!custom.checked) return [];
+            const blocks = [...this.pages.querySelectorAll('.question-list > .block')];
+            const nameOf = block => block.querySelector('input.block-name')?.value.trim();
+            const candidates = blocks.filter(block => nameOf(block) === input.value);
+            const replacement = candidates[0];
+            if (!input.value || ['stop', 'submit'].includes(input.value) || candidates.length !== 1
+                || node.contains(replacement) || replacement.querySelector('input[name="blocks[].is_disabled"]:checked')) {
+                window.z_dialog_alert({text: jQuery('<span>').text(this.text.deleteChooseValidReplacement).html()});
+                return null;
+            }
+            const oldNames = names.filter(name => node.contains(blocks.find(block => nameOf(block) === name)));
+            return snapshots.filter(({target, value}) => this.pages.contains(target)
+                && !node.contains(target) && target.value === value).flatMap(change => {
+                const next = targets.includes(change.target)
+                    ? oldNames.includes(change.value.trim()) ? input.value : change.value
+                    : update.checked ? oldNames.reduce((expression, name) =>
+                        renameCondition(expression, name, input.value), change.value) : change.value;
+                return next === change.value ? [] : [{...change, next}];
+            });
+        };
+        return state;
+    };
+
     ZSurveyEditorTools.prototype.deletionReferenceSummary = function (targets, conditions) {
         const escape = value => jQuery('<span>').text(value).html();
         return '<ul>' + [
@@ -769,13 +826,15 @@
                 choices.push({value: candidate.name, label: `${direction}: ${this.caption({...candidate, title: ''})}`, title: candidate.title});
             }
         });
+        choices.push({value: '', label: this.text.chooseReplacement});
+        let replacement;
         let destination = '';
         let message = `<div class="survey-delete-question"><strong>${escape(entry.name)}</strong>`
             + (entry.title ? `<span>${escape(entry.title)}</span>` : '') + '</div>'
             + `<p>${escape(this.text.deleteReferences)}</p>`
             + this.deletionReferenceSummary(targets, conditions);
         if (conditions.length) message += `<p>${escape(this.text.deleteConditions)}</p>`;
-        if (targets.length && choices.length > 1) {
+        if (choices.length > 1) {
             message += this.redirectChoicesHtml(pickerId, choices);
         }
         window.z_dialog_confirm({
@@ -790,9 +849,12 @@
                     block.querySelector('input.block-name')?.value.trim() === destination);
                 const original = [...this.pages.querySelectorAll('.question-list > .block')].find(block =>
                     block.querySelector('input.block-name')?.value.trim() === entry.name);
-                const changes = destination && candidate === first && original === node ? targets.filter(target =>
+                const changes = destination && candidate && candidate === first && original === node ? targets.filter(target =>
                     this.pages.contains(target) && target.value.trim() === entry.name)
                     .map(target => ({target, value: target.value, next: destination})) : [];
+                const replacements = replacement?.changes();
+                if (replacements === null) return;
+                changes.push(...(replacements || []));
                 changes.forEach(({target, next}) => { target.value = next; });
                 this.deleteItem(node, afterChange, changes);
             }
@@ -800,6 +862,7 @@
         document.getElementById(pickerId)?.addEventListener('change', event => {
             destination = choices[Number(event.target.value)]?.value || '';
         });
+        replacement = this.setupDeletionReplacement(pickerId, node, targets, conditions, [entry.name]);
         return true;
     };
 
@@ -841,14 +904,15 @@
         });
         const snapshots = targets.map(target => ({target, value: target.value}));
         let selected;
+        let replacement;
         const pickerId = 'survey-delete-page-reference-target';
         const choices = [{label: this.text.deleteKeepTargets}, ...neighbours.map(entry => ({
             label: `${entry.label}: ${entry.caption}`, title: entry.title
-        }))];
+        })), {label: this.text.chooseReplacement}];
         let message = `<p>${escape(this.text.deletePageReferences)}</p>`
             + this.deletionReferenceSummary(targets, conditions)
             + `<p>${escape(this.text.deletePageReview)}</p>`;
-        if (targets.length && neighbours.length) message += this.redirectChoicesHtml(pickerId, choices);
+        message += this.redirectChoicesHtml(pickerId, choices);
         window.z_dialog_confirm({
             title: escape(this.text.deleteReferencedPageTitle), text: message,
             ok: escape(this.text.deletePage), cancel: escape(this.text.deleteCancel),
@@ -862,13 +926,17 @@
                 const changes = valid ? snapshots.filter(({target, value}) => this.pages.contains(target)
                     && !node.contains(target) && target.value === value && node.contains(first(value.trim())))
                     .map(change => ({...change, next: selected.name})) : [];
+                const replacements = replacement?.changes();
+                if (replacements === null) return;
+                changes.push(...(replacements || []));
                 changes.forEach(({target, next}) => { target.value = next; });
                 this.deleteItem(node, afterChange, changes);
             }
         });
-        if (targets.length && neighbours.length) document.getElementById(pickerId)?.addEventListener('change', event => {
+        document.getElementById(pickerId)?.addEventListener('change', event => {
             selected = neighbours[Number(event.target.value) - 1];
         });
+        replacement = this.setupDeletionReplacement(pickerId, node, targets, conditions, [...names]);
         return true;
     };
 
@@ -1319,7 +1387,7 @@
             ['stop', this.text.stop, this.text.stopDescription],
             ['submit', this.text.submit, this.text.submitDescription]
         ].forEach(([value, label, description]) => {
-            if (matches({search: `${value} ${label} ${description}`}, this.destinationSearch.value)) {
+            if (!this.target.surveyDestinationFilter && matches({search: `${value} ${label} ${description}`}, this.destinationSearch.value)) {
                 const control = button('', () => select(value));
                 appendQuestionLabel(control, label, description);
                 if (value === this.target.value.trim()) control.setAttribute('aria-current', 'true');
@@ -1331,6 +1399,7 @@
         // Count before filtering so searching cannot hide an ambiguity.
         const names = counts(this.entries);
         destinations(this.entries)
+            .filter(entry => !this.target.surveyDestinationFilter || this.target.surveyDestinationFilter(entry))
             .filter(entry => matches(entry, this.destinationSearch.value))
             .forEach(entry => {
                 if (!groups.has(entry.page)) {

@@ -439,6 +439,16 @@ dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
     .survey-redirect-summary { display: block; }
     .survey-redirect-summary:has(+ .survey-redirect-question-text) { font-size: 0.85em; color: var(--z-admin-text-light); }
     .survey-redirect-question-text { display: block; margin-top: 0.15rem; color: var(--z-admin-text); }
+    .survey-delete-replacement {
+        display: none;
+        margin-inline-start: 1.5rem;
+        gap: 0.5rem;
+        grid-template-columns: minmax(0, 1fr) auto;
+        input.form-control { margin: 0; }
+        .survey-choose-destination { grid-column: 2; grid-row: 1; margin: 0; }
+        label { grid-column: 1 / -1; font-size: 0.9em; }
+    }
+    &:has(.survey-replacement-radio:checked) .survey-delete-replacement { display: grid; }
 }
 
 .survey-delete-question {

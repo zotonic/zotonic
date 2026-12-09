@@ -306,7 +306,7 @@ test('level close works across Bootstrap and native dialogs in descending order'
 
 test('survey deletion warnings leave questions, pages and references unchanged on Cancel, X and Escape', async t => {
     for (const kind of ['question', 'page']) {
-        for (const dismissal of ['cancel', 'close', 'escape']) {
+        for (const dismissal of ['cancel', 'close', 'escape', 'custom', 'custom-jumps-only']) {
             const f = await fixture(t);
             const {window, $} = f;
             const surveyLib = join(__dirname, '../../zotonic_mod_survey/priv/lib/js');
@@ -323,11 +323,11 @@ test('survey deletion warnings leave questions, pages and references unchanged o
             window.document.body.append(form);
             const root = form.firstElementChild;
             const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
-                root, pages: root.firstElementChild, cache: new Map(), refresh() {},
+                root, pages: root.firstElementChild, cache: new Map(), refresh() {}, schedule() {},
                 entries: [...root.querySelectorAll('.block')].map((node, index) => ({
                     node, name: node.querySelector('.block-name').value, page: index + 1, title: 'Question text'
                 })),
-                text: {page: 'Page', deleteRedirect: 'Redirect', deleteKeepTargets: 'Keep',
+                text: {chooseReplacement: 'Choose another question', deleteUpdateConditions: 'Update conditions', page: 'Page', deleteRedirect: 'Redirect', deleteKeepTargets: 'Keep',
                     deleteNext: 'Next', deletePrevious: 'Previous', deleteNextPage: 'Next page', deletePreviousPage: 'Previous page',
                     deleteReferences: 'References', deletePageReferences: 'References', renameJumpsTargets: 'Jumps',
                     renameJumpsConditions: 'Conditions', deleteConditions: 'Review', deletePageReview: 'Review',
@@ -335,7 +335,11 @@ test('survey deletion warnings leave questions, pages and references unchanged o
                     deleteQuestion: 'Delete', deletePage: 'Delete page', deleteCancel: 'Cancel'}
             });
             window.z_survey_editor_tools = tools;
-            window.z_editor_save = () => assert.fail('Dismissal must not start deletion');
+            let undo;
+            window.zAdminUndo = {show(operation) { undo = operation; }};
+            window.z_editor_save = () => {
+                if (!dismissal.startsWith('custom')) assert.fail('Dismissal must not start deletion');
+            };
             const editor = Object.create(window.ZSurveyEditor.prototype);
             const before = form.innerHTML;
             editor[kind + '_delete'](kind);
@@ -353,6 +357,23 @@ test('survey deletion warnings leave questions, pages and references unchanged o
             radio.checked = true;
             radio.dispatchEvent(new window.Event('change', {bubbles: true}));
             assert.equal(form.innerHTML, before);
+            if (dismissal.startsWith('custom')) {
+                const replacement = dialog.querySelector('.survey-delete-replacement input[type="text"]');
+                replacement.value = 'destination';
+                replacement.dispatchEvent(new window.Event('change', {bubbles: true}));
+                if (dismissal === 'custom-jumps-only') dialog.querySelector('.survey-delete-replacement input[type="checkbox"]').checked = false;
+                const deletedNode = root.querySelector('#' + kind);
+                $(dialog).find('.z-dialog-ok-button').trigger('click');
+                assert.equal(deletedNode.isConnected, false);
+                assert.equal(root.querySelector('.jump-target').value, 'destination');
+                assert.equal(root.querySelector('.jump-condition').value,
+                    dismissal === 'custom' ? 'destination == 1' : 'question == 1');
+                assert.equal(undo.undo(), true);
+                assert.equal(deletedNode.isConnected, true);
+                assert.equal(root.querySelector('.jump-target').value, 'question');
+                assert.equal(root.querySelector('.jump-condition').value, 'question == 1');
+                continue;
+            }
             if (dismissal === 'escape') dialog.dispatchEvent(new window.Event('cancel', {cancelable: true}));
             else $(dialog).find(dismissal === 'cancel' ? '.z-dialog-cancel-button' : '.close').trigger('click');
             assert.equal(dialog.open, false);
