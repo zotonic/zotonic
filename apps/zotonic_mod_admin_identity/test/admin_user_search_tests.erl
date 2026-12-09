@@ -35,7 +35,7 @@ user_search_test() ->
 username_permission_test() ->
     C = z_context:new(zotonic_site_testsandbox),
     #search_sql{where=Where} = mod_admin_identity:observe_search_query(
-        #search_query{search={users, [{text, <<"someone">>}]}}, C),
+        #search_query{search={users, [{text, <<"someone">>}]}, offsetlimit={1, 1000}}, C),
     ?assertEqual(nomatch, binary:match(iolist_to_binary(Where), <<"username.key">>)).
 
 users(Text, Sort, C) ->
