@@ -297,6 +297,16 @@ test('flow graph renders with bundled Viz and safely quotes labels, loops and wa
     assert(svg.includes('flow&#45;edge&#45;0&#45;0'));
     assert(!svg.includes('<script>'));
     assert(svg.includes('&lt;script&gt;'));
+    entries[0].disabled = true;
+    entries[1].disabled = true;
+    pages[1].buttons[0].source = entries[1];
+    const disabledDot = flowDot(pages, flowRoutes(pages, entries), {...text, disabled: 'Disabled'});
+    const disabledSvg = context.Viz(disabledDot, 'svg');
+    assert(disabledSvg.includes('[Disabled]'));
+    assert(disabledSvg.includes('[Disabled]'));
+    assert(disabledDot.includes('color="#888888", style="dotted"'));
+    assert(disabledSvg.includes('&lt;script&gt;'));
+    assert(!disabledSvg.includes('<script>'));
 });
 
 test('move undo restores original nodes and preserves later edits, without resurrecting deleted items', () => {

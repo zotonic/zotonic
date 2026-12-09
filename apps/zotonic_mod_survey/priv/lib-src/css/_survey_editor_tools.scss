@@ -387,6 +387,12 @@ dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
     }
     .survey-flow-warning { color: var(--bs-warning-text-emphasis, #664d03); background: var(--bs-warning-bg-subtle, #fff3cd); padding: 0.3rem 0.5rem; border-radius: 3px; }
     .survey-flow-shadowed { border-inline-start: 3px solid var(--bs-warning-border-subtle, #ffe69c); }
+    .survey-flow-disabled {
+        color: var(--z-admin-text-light);
+        background: var(--z-admin-surface-muted);
+        border-radius: 3px;
+        .survey-item-name { color: inherit; font-weight: 400; }
+    }
     .survey-item-name { display: block; font-weight: 600; }
     .survey-item-caption { display: block; font-size: 0.9em; color: var(--z-admin-text-light); }
 }

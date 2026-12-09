@@ -1019,6 +1019,15 @@ dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
 .survey-flow-dialog .survey-flow-shadowed {
   border-inline-start: 3px solid var(--bs-warning-border-subtle, #ffe69c);
 }
+.survey-flow-dialog .survey-flow-disabled {
+  color: var(--z-admin-text-light);
+  background: var(--z-admin-surface-muted);
+  border-radius: 3px;
+}
+.survey-flow-dialog .survey-flow-disabled .survey-item-name {
+  color: inherit;
+  font-weight: 400;
+}
 .survey-flow-dialog .survey-item-name {
   display: block;
   font-weight: 600;
@@ -1439,7 +1448,8 @@ ol.pages > li {
 }
 
 .survey-required-marker {
-  display: none;
+  display: inline-block;
+  visibility: hidden;
   margin-inline-start: 0.6rem;
   padding: 0.1rem 0.4rem;
   border-radius: 3px;
@@ -1451,11 +1461,12 @@ ol.pages > li {
 }
 
 .question-list > .block:has(input[name="blocks[].is_required"]:checked) > .survey-question-heading .survey-required-marker {
-  display: inline-block;
+  visibility: visible;
 }
 
 .survey-disabled-marker {
-  display: none;
+  display: inline-block;
+  visibility: hidden;
   margin-inline-start: 0.6rem;
   padding: 0.1rem 0.4rem;
   border-radius: 3px;
@@ -1470,7 +1481,7 @@ ol.pages > li {
   background: var(--z-admin-surface-muted);
 }
 .question-list > .block:has(input[name="blocks[].is_disabled"]:checked) > .survey-question-heading .survey-disabled-marker {
-  display: inline-block;
+  visibility: visible;
 }
 
 .question-list > .block > .block-options .widget {
