@@ -14,6 +14,8 @@
     }
     const fieldValue = field => (field.id ? window.tinymce?.get(field.id)?.getContent() : undefined) ?? field.value;
     const matches = (entry, query) => normalize(entry.search).includes(normalize(query));
+    const referencePages = (fields, pageNumber, pageLabel) => [...new Set(fields.map(pageNumber))]
+        .sort((a, b) => a - b).map(page => `${pageLabel} ${page}`).join(', ');
     const isQuestionIdentifier = name => /^[A-Za-z][A-Za-z0-9_]*$/.test(name);
     const counts = entries => entries.reduce((result, entry) => {
         result.set(entry.name, (result.get(entry.name) || 0) + 1);
@@ -481,14 +483,14 @@
         if (!targets.length && !conditions.length) return;
         const escape = value => jQuery('<span>').text(value).html();
         const references = [
-            [targets.length, this.text.renameJumpsTargets, 'survey-rename-targets'],
-            [conditions.length, this.text.renameJumpsConditions, 'survey-rename-conditions']
-        ].filter(([count]) => count > 0);
+            [targets, this.text.renameJumpsTargets, 'survey-rename-targets'],
+            [conditions.map(change => change.target), this.text.renameJumpsConditions, 'survey-rename-conditions']
+        ].filter(([fields]) => fields.length > 0);
         const message = `<p><code>${escape(oldName)}</code> → <code>${escape(newName)}</code></p>`
             + `<p>${escape(this.text.renameJumpsText)}</p>`
             + (duplicate ? `<p>${escape(this.text.renameDuplicateReferences)}</p>` : '')
-            + '<div class="survey-rename-choices">' + references.map(([count, label, id]) =>
-                `<label><input id="${id}" type="checkbox"${duplicate ? '' : ' checked'}> <span>${escape(label)}: <strong>${count}</strong></span></label>`).join('') + '</div>';
+            + '<div class="survey-rename-choices">' + references.map(([fields, label, id]) =>
+                `<label><input id="${id}" type="checkbox"${duplicate ? '' : ' checked'}> <span>${escape(label)}: <strong>${fields.length}</strong> — ${escape(referencePages(fields, field => this.pageNumber(field), this.text.page))}</span></label>`).join('') + '</div>';
         window.z_dialog_confirm({
             title: escape(this.text.renameJumpsTitle),
             text: message,
@@ -797,8 +799,7 @@
             [targets, this.text.renameJumpsTargets],
             [conditions, this.text.renameJumpsConditions]
         ].filter(([fields]) => fields.length).map(([fields, label]) => {
-            const pages = [...new Set(fields.map(field => this.pageNumber(field)))]
-                .sort((a, b) => a - b).map(page => `${this.text.page} ${page}`).join(', ');
+            const pages = referencePages(fields, field => this.pageNumber(field), this.text.page);
             return `<li>${escape(label)}: <strong>${fields.length}</strong> — ${escape(pages)}</li>`;
         }).join('') + '</ul>';
     };

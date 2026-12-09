@@ -462,7 +462,7 @@ test('rename prompt updates targets only after confirmation and preserves later 
         const target = {value: 'old', isConnected: true, dispatchEvent(event) { events.push(event.type); }};
         const condition = {value: 'old == 1', isConnected: true, dispatchEvent() {}};
         if (action.startsWith('condition')) input.value = 'new';
-        const editor = {questionNames: new WeakMap([[input, 'old']]),
+        const editor = {pageNumber: field => field.page || 1, questionNames: new WeakMap([[input, 'old']]),
             pages: {querySelectorAll: selector => selector === '.question-list > .block' ? [node]
                 : selector === '.jump-condition' ? [condition] : action === 'condition-only' ? [] : [target],
                 contains: () => true},
@@ -513,7 +513,7 @@ test('rename Undo restores the label and all targets together without another pr
         const targets = ['old', ' old '].map(value => ({value, isConnected: true,
             dispatchEvent(event) { events.push(['target', event.type]); }}));
         const conditions = [{value: 'old == \"old\"', isConnected: true, dispatchEvent() {}}];
-        const editor = {questionNames: new WeakMap([[input, 'old']]),
+        const editor = {pageNumber: field => field.page || 1, questionNames: new WeakMap([[input, 'old']]),
             pages: {querySelectorAll: selector => selector === '.question-list > .block' ? [node] : selector === '.jump-condition' ? conditions : targets,
                 contains: field => field.isConnected},
             text: {renameJumpsTitle: 'Update?', renameJumpsText: 'Update these references?',
@@ -815,16 +815,18 @@ test('duplicate-name renames default to keeping references and allow independent
             const node = {querySelector: () => input};
             const input = {value: 'new', isConnected: true, closest: () => node, dispatchEvent() {}};
             const other = {querySelector: () => ({value: 'old'})};
-            const jump = {value: 'old', isConnected: true, dispatchEvent() {}};
-            const condition = {value: 'old == "old"', isConnected: true, dispatchEvent() {}};
-            const editor = {questionNames: new WeakMap([[input, 'old']]), refresh() {},
+            const jump = {page: 10, value: 'old', isConnected: true, dispatchEvent() {}};
+            const condition = {page: 2, value: 'old == "old"', isConnected: true, dispatchEvent() {}};
+            const editor = {pageNumber: field => field.page || 1, questionNames: new WeakMap([[input, 'old']]), refresh() {},
                 pages: {contains: () => true, querySelectorAll: selector => selector === '.question-list > .block'
                     ? later ? [other, node] : [node, other] : selector === '.jump-condition' ? [condition] : [jump]},
-                text: {renameJumpsTitle: 'Update?', renameJumpsText: 'Choose references', renameJumpsTargets: 'Jumps',
+                text: {page: 'Page', renameJumpsTitle: 'Update?', renameJumpsText: 'Choose references', renameJumpsTargets: 'Jumps',
                     renameJumpsConditions: 'Conditions', renameDuplicateReferences: 'Duplicate name',
                     renameJumpsUpdate: 'Update', renameJumpsKeep: 'Keep', renameJumpsDone: 'Updated', renameJumpsUndone: 'Restored'}};
             context.window.ZSurveyEditorTools.prototype.offerRenameJumps.call(editor, input);
             assert(prompt.text.includes('Duplicate name'));
+            assert(prompt.text.includes('Jumps: <strong>1</strong> — Page 10'));
+            assert(prompt.text.includes('Conditions: <strong>1</strong> — Page 2'));
             assert(!prompt.text.includes(' checked'));
             const jumps = ['jumps', 'both'].includes(selection), conditions = ['conditions', 'both'].includes(selection);
             if (jumps) handlers['survey-rename-targets']({target: {checked: true}});
