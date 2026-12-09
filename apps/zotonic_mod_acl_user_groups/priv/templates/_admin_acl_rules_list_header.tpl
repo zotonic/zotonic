@@ -13,5 +13,6 @@
         <th>{_ Module _}</th>
     {% endif %}
     <th>{_ Permissions _}</th>
+    <th>{_ Source _}</th>
     <th></th>
 </tr>
