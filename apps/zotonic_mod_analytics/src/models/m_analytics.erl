@@ -344,7 +344,11 @@ label(<<"v:",Id/binary>>,#{dimension:= <<"page">>},Context) ->
             case m_rsc:is_visible(N,Context) of
                 true ->
                     %% Labels are plain text; templates and charts escape their output.
-                    Title = z_trans:lookup_fallback(m_rsc:p(N,title,Context),Context),
+                    Title = case z_trans:lookup_fallback(m_rsc:p(N,title,Context),Context) of
+                        <<>> ->
+                            z_trans:lookup_fallback(m_rsc:p(N,short_title,Context),Context);
+                        T -> T
+                    end,
                     z_html:unescape(Title);
                 false -> ?__("Unavailable content",Context)
             end;
