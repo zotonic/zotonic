@@ -31,8 +31,9 @@ administrator account cannot be changed with this action.
 
 The dialog can change only the username by leaving the password empty, or set
 both username and password. An administrator may optionally send the welcome
-email. Administrators and the user editing their own account are authorized to
-set credentials; username deletion has stricter safeguards.
+email. The separate “Send welcome email” button resends the saved account
+details without saving the form or changing credentials. Administrators and the
+user editing their own account are authorized to set credentials; username deletion has stricter safeguards.
 
 ```django
 {% button text=\"Set login\" action={dialog_set_username_password id=id on_delete={reload}} %}
@@ -107,6 +108,16 @@ event(#postback{message={delete_username, Args}}, Context) ->
             end;
         {false, false, _} ->
             z_render:growl_error(?__("Only an administrator or the user him/herself can set a password.", Context), Context)
+    end;
+
+event(#postback{message={send_welcome, Args}}, Context) ->
+    Id = proplists:get_value(id, Args),
+    case m_admin_identity:send_welcome(Id, Context) of
+        {ok, _} -> z_render:growl(?__("The welcome email has been queued.", Context), Context);
+        {error, no_email} -> z_render:growl_error(?__("This user has no email address.", Context), Context);
+        {error, no_username} -> z_render:growl_error(?__("This user has no username.", Context), Context);
+        {error, eacces} -> z_render:growl_error(?__("You are not allowed to send a welcome email to this user.", Context), Context);
+        {error, _} -> z_render:growl_error(?__("The welcome email could not be queued. Please try again later.", Context), Context)
     end;
 
 event(#submit{message=set_username_password}, Context) ->
