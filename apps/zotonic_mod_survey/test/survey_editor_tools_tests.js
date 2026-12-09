@@ -449,7 +449,7 @@ test('rename prompt updates targets only after confirmation and preserves later 
     for (const action of ['confirm', 'decline', 'target-edited', 'question-edited', 'target-deleted', 'condition-edited', 'condition-only']) {
         let prompt, refreshed = 0;
         const events = [];
-        const context = {
+        const context = {document: {getElementById: () => null},
             window: {z_dialog_confirm(options) { prompt = options; }, zAdminUndo: {show() {}}},
             Event: class { constructor(type) { this.type = type; } },
             jQuery() { return {text(value) { this.value = value; return this; },
@@ -495,7 +495,7 @@ test('rename Undo restores the label and all targets together without another pr
     for (const conflict of [null, 'label', 'target', 'condition', 'deleted']) {
         let prompt, operation, prompts = 0;
         const events = [];
-        const context = {
+        const context = {document: {getElementById: () => null},
             window: {z_dialog_confirm(options) { prompt = options; prompts++; },
                 zAdminUndo: {show(value) { operation = value; }}},
             Event: class { constructor(type) { this.type = type; } },
@@ -794,5 +794,51 @@ test('question and page deletion leave the item visible while a reference warnin
         assert.equal(node.style.display, '');
         assert.equal(node.isConnected, true);
         editor[action]('missing');
+    }
+});
+
+test('duplicate-name renames default to keeping references and allow independent jump and condition updates', () => {
+    const vm = require('node:vm');
+    const fs = require('node:fs');
+    for (const later of [false, true]) {
+        for (const selection of ['neither', 'jumps', 'conditions', 'both']) {
+            let prompt, undo;
+            const handlers = {};
+            const context = {
+                document: {getElementById: id => ({addEventListener(type, callback) { handlers[id] = callback; }})},
+                window: {z_dialog_confirm(options) { prompt = options; }, zAdminUndo: {show(value) { undo = value; }}},
+                Event: class { constructor(type) { this.type = type; } },
+                jQuery() { return {text(value) { this.value = value; return this; }, html() { return this.value; }}; }
+            };
+            vm.createContext(context);
+            vm.runInContext(fs.readFileSync(require.resolve('../priv/lib/js/admin_survey_editor_tools.js'), 'utf8'), context);
+            const node = {querySelector: () => input};
+            const input = {value: 'new', isConnected: true, closest: () => node, dispatchEvent() {}};
+            const other = {querySelector: () => ({value: 'old'})};
+            const jump = {value: 'old', isConnected: true, dispatchEvent() {}};
+            const condition = {value: 'old == "old"', isConnected: true, dispatchEvent() {}};
+            const editor = {questionNames: new WeakMap([[input, 'old']]), refresh() {},
+                pages: {contains: () => true, querySelectorAll: selector => selector === '.question-list > .block'
+                    ? later ? [other, node] : [node, other] : selector === '.jump-condition' ? [condition] : [jump]},
+                text: {renameJumpsTitle: 'Update?', renameJumpsText: 'Choose references', renameJumpsTargets: 'Jumps',
+                    renameJumpsConditions: 'Conditions', renameDuplicateReferences: 'Duplicate name',
+                    renameJumpsUpdate: 'Update', renameJumpsKeep: 'Keep', renameJumpsDone: 'Updated', renameJumpsUndone: 'Restored'}};
+            context.window.ZSurveyEditorTools.prototype.offerRenameJumps.call(editor, input);
+            assert(prompt.text.includes('Duplicate name'));
+            assert(!prompt.text.includes(' checked'));
+            const jumps = ['jumps', 'both'].includes(selection), conditions = ['conditions', 'both'].includes(selection);
+            if (jumps) handlers['survey-rename-targets']({target: {checked: true}});
+            if (conditions) handlers['survey-rename-conditions']({target: {checked: true}});
+            prompt.on_confirm();
+            assert.equal(jump.value, jumps ? 'new' : 'old');
+            assert.equal(condition.value, conditions ? 'new == "old"' : 'old == "old"');
+            if (selection === 'neither') assert.equal(undo, undefined);
+            else {
+                assert.equal(undo.undo(), true);
+                assert.equal(input.value, 'old');
+                assert.equal(jump.value, 'old');
+                assert.equal(condition.value, 'old == "old"');
+            }
+        }
     }
 });
