@@ -32,13 +32,23 @@ Example:
 ```
 
 After clicking the button the page will reload and the current user will be signed out.
+Use `action={logoff p=\"/\"}` to return to another page on the same site.
+External return URLs are rejected by the logoff controller.
 ").
 -include_lib("zotonic_core/include/zotonic.hrl").
 -export([render_action/4, event/2]).
 
-render_action(TriggerId, TargetId, _Args, Context) ->
-	{PostbackMsgJS, _PickledPostback} = z_render:make_postback(logoff, undefined, TriggerId, TargetId, ?MODULE, Context),
-	{[PostbackMsgJS], Context}.
+render_action(_TriggerId, _TargetId, Args, Context) ->
+    %% Capture the browser URL at click time, including query and fragment.
+    %% controller_logoff validates the return URL and clears authentication cookies.
+    Url = z_dispatcher:url_for(logoff, Context),
+    Return = case proplists:get_value(p, Args) of
+        undefined -> <<"window.location.pathname + window.location.search + window.location.hash">>;
+        Path -> [<<"\"">>, z_utils:js_escape(Path), <<"\"">>]
+    end,
+    {[<<"(function() { const url = new URL(\"">>, z_utils:js_escape(Url),
+      <<"\", window.location.origin); url.searchParams.set(\"p\", ">>, Return,
+      <<"); window.location = url.href; })();">>], Context}.
 
 event(#postback{message=logoff}, Context) ->
     z_render:wire({redirect, [{dispatch, logoff}]}, Context).
