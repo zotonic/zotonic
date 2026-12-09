@@ -2,15 +2,6 @@
 
 {% block title %}{_ Users _}{% endblock %}
 
-{% block search_target %}{% url admin_user %}{% endblock %}
-
-{% block search_placeholder %}{_ Search users _}{% endblock %}
-
-{% block search_extra_fields %}
-    <input type="hidden" name="qsort" value="{{ q.qsort|escape }}" />
-    {% if q.persons %}<input type="hidden" name="persons" value="1" />{% endif %}
-{% endblock %}
-
 {% block content %}
     {% with m.acl.is_allowed.use.mod_admin_identity as is_users_editable %}
 
@@ -37,30 +28,41 @@
 
     {% with m.acl.user as me %}
 
-        <form method="GET" id="admin-users-filter" action="{% url admin_users %}">
-            <label style="font-weight: normal; margin: 0; margin: 0 0 20px 0">
-                <input type="hidden" name="qs" value="{{ q.qs|escape }}" />
+        <form method="GET" id="admin-users-filter" class="admin-filter-bar" action="{% url admin_user %}">
+            <div class="admin-filter-bar__search">
+                <label for="admin-users-search" class="sr-only">{_ Search users _}</label>
+                <input id="admin-users-search" type="search" name="qs" class="form-control"
+                       value="{{ q.qs|escape }}" placeholder="{_ Name or username _}">
+                <button type="submit" class="btn btn-default">{_ Search _}</button>
+            </div>
+            <label class="admin-filter-bar__checkbox">
                 <input type="checkbox" name="persons" value="1" {% if q.persons %}checked="checked"{% endif %}>
                 {_ Also show persons without user account _}
             </label>
 
-            <label for="admin-users-sort">{_ Sort by _}</label>
-            <select id="admin-users-sort" name="qsort" class="form-control">
-                <option value="">{_ Default order _}</option>
-                {% for value, label in [
-                    ["title", _"Display name (A–Z)"],
-                    ["-title", _"Display name (Z–A)"],
-                    ["-created", _"Newest accounts first"],
-                    ["created", _"Oldest accounts first"],
-                    ["-modified", _"Recently modified first"],
-                    ["modified", _"Least recently modified first"]
-                ] %}
-                    <option value="{{ value }}" {% if q.qsort == value %}selected{% endif %}>{{ label }}</option>
-                {% endfor %}
-            </select>
+            <div class="admin-filter-bar__sort">
+                <label for="admin-users-sort">{_ Sort by _}</label>
+                <select id="admin-users-sort" name="qsort" class="form-control">
+                    <option value="">{_ Default order _}</option>
+                    {% for value, label in [
+                        ["title", _"Display name (A–Z)"],
+                        ["-title", _"Display name (Z–A)"],
+                        ["-created", _"Newest accounts first"],
+                        ["created", _"Oldest accounts first"],
+                        ["-modified", _"Recently modified first"],
+                        ["modified", _"Least recently modified first"]
+                    ] %}
+                        <option value="{{ value }}" {% if q.qsort == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
 
             {% javascript %}
-                $('#admin-users-filter').on('change', function(e) { $(this).submit(); });
+                document.getElementById('admin-users-filter').addEventListener('change', function(event) {
+                    if (event.target.matches('select, input[type="checkbox"]')) {
+                        this.requestSubmit();
+                    }
+                });
             {% endjavascript %}
         </form>
 

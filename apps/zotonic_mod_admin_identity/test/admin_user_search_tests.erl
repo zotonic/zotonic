@@ -61,3 +61,19 @@ admin_templates_compile_test() ->
         {zotonic_mod_acl_user_groups, ["_admin_acl_rule_row.tpl",
                                      "_admin_acl_rules_list_header.tpl"]}
     ]).
+
+user_search_form_test() ->
+    C = z_acl:sudo(z_context:new(zotonic_site_testsandbox)),
+    C1 = z_context:set_q([{<<"qs">>, <<"demo">>}, {<<"qsort">>, <<"-created">>},
+                         {<<"persons">>, <<"1">>}], C),
+    Content = z_template:render_block(content, "admin_users.tpl", [], C1),
+    {Html, _} = z_render:render_to_iolist(Content, C1),
+    {match, [Form]} = re:run(iolist_to_binary(Html),
+        "<form[^>]*id=\"admin-users-filter\".*?</form>",
+        [dotall, {capture, first, binary}]),
+    Action = iolist_to_binary(["action=\"", z_dispatcher:url_for(admin_user, C1), "\""]),
+    ?assertNotEqual(nomatch, binary:match(Form, Action)),
+    ?assertNotEqual(nomatch, binary:match(Form, <<"type=\"search\" name=\"qs\"">>)),
+    ?assertNotEqual(nomatch, binary:match(Form, <<"value=\"demo\"">>)),
+    ?assertNotEqual(nomatch, binary:match(Form, <<"value=\"-created\" selected">>)),
+    ?assertNotEqual(nomatch, binary:match(Form, <<"checked=\"checked\"">>)).
