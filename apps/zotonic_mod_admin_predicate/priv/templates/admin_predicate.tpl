@@ -41,9 +41,9 @@
             <td>{{ p.uri|default:"&nbsp;" }}</td>
             <td>
                 {% if usage[p.id] == true %}
-                    {_ In use _}
+                    <span class="label label-success"><span aria-hidden="true">&#10003;</span> {_ In use _}</span>
                 {% elseif usage[p.id] == false %}
-                    <span class="label label-default">{_ No connections _}</span>
+                    <span class="label label-default"><span aria-hidden="true">&times;</span> {_ No connections _}</span>
                 {% else %}
                     &mdash;
                 {% endif %}
