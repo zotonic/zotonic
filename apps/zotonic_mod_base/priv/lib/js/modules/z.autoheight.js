@@ -28,13 +28,35 @@ limitations under the License.
      */
     const cssPixels = value => Number.parseFloat(value) || 0;
 
+    /**
+     * Remember the scroll position of every scrolled ancestor, including the page.
+     * Setting the height to "auto" shrinks the textarea for a moment, which makes
+     * browsers like Firefox clamp the scroll position of a scrolled dialog or page.
+     */
+    const saveScrollPositions = element => {
+        const positions = [];
+        for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+            if (parent.scrollTop > 0) {
+                positions.push([parent, parent.scrollTop]);
+            }
+        }
+        return positions;
+    };
+
+    const restoreScrollPositions = positions => {
+        positions.forEach(([element, scrollTop]) => {
+            if (element.scrollTop !== scrollTop) {
+                element.scrollTop = scrollTop;
+            }
+        });
+    };
+
     const resizeTextarea = (textarea, maxHeight) => {
         if (textarea.getClientRects().length === 0) {
             return;
         }
 
-        const scrollContainer = textarea.closest(".scroll");
-        const scrollTop = scrollContainer?.scrollTop;
+        const scrollPositions = saveScrollPositions(textarea);
         const style = window.getComputedStyle(textarea);
         const padding = cssPixels(style.paddingTop) + cssPixels(style.paddingBottom);
         const border = cssPixels(style.borderTopWidth) + cssPixels(style.borderBottomWidth);
@@ -52,9 +74,7 @@ limitations under the License.
         textarea.style.height = `${Math.ceil(height)}px`;
         textarea.style.overflowY = naturalHeight > height ? "auto" : "hidden";
 
-        if (scrollContainer) {
-            scrollContainer.scrollTop = scrollTop;
-        }
+        restoreScrollPositions(scrollPositions);
     };
 
     $.widget("ui.autoheight", {
