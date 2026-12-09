@@ -382,3 +382,139 @@ test('survey deletion warnings leave questions, pages and references unchanged o
         }
     }
 });
+
+test('survey condition-reference rows update from cached validation without rebuilding unchanged controls', async t => {
+    const f = await fixture(t);
+    const {window} = f;
+    window.eval(readFileSync(join(__dirname, '../../zotonic_mod_survey/priv/lib/js/admin_survey_editor_tools.js'), 'utf8'));
+    const pages = window.document.createElement('ol');
+    pages.innerHTML = '<li class="page"><ul class="question-list"><li class="block">'
+        + '<header class="survey-question-heading"></header></li></ul></li>'
+        + '<li class="page"><div class="page-jump"><input class="jump-condition" value="age &gt; 18"></div></li>';
+    window.document.body.append(pages);
+    const question = pages.querySelector('.block'), condition = pages.querySelector('input');
+    let destination;
+    const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
+        pages, entries: [{node: question, name: 'age'}], cache: new Map(),
+        text: {page: 'Page', conditionsFrom: 'Conditions on:', incomingConditionHelp: 'Go to condition'},
+        go(node) { destination = node; }
+    });
+    tools.renderIncomingJumps();
+    assert.equal(question.querySelector('.survey-incoming-conditions'), null);
+    tools.cache.set(condition.value, {variables: ['age']});
+    tools.renderIncomingJumps();
+    const control = question.querySelector('.survey-incoming-conditions button');
+    assert.equal(control.textContent, 'Page 2');
+    control.click();
+    assert.equal(destination, condition.parentElement);
+    tools.renderIncomingJumps();
+    assert.equal(question.querySelector('button'), control);
+    condition.value = 'country == "age"';
+    tools.cache.set(condition.value, {variables: ['country']});
+    tools.renderIncomingJumps();
+    assert.equal(question.querySelector('.survey-incoming-conditions'), null);
+});
+
+test('outline condition indicators update in place with accessible source pages', async t => {
+    const f = await fixture(t);
+    const {window} = f;
+    window.eval(readFileSync(join(__dirname, '../../zotonic_mod_survey/priv/lib/js/admin_survey_editor_tools.js'), 'utf8'));
+    const node = window.document.createElement('li');
+    const control = window.document.createElement('button');
+    control.title = 'age';
+    control.innerHTML = '<span class="survey-outline-name">age</span>';
+    const row = window.document.createElement('li');
+    row.append(control);
+    const entry = {node, name: 'age'};
+    let opened;
+    const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
+        entries: [entry], incomingJumps: new Map([[entry, new Map([[1, {}]])]]),
+        openReferences(node, kind) { opened = kind; }, outlineButtons: new Map([[node, control]]),
+        incomingConditionSources: new Map([['age', new Map([[10, {}], [2, {}]])]]),
+        text: {page: 'Page', jumpsFrom: 'Jumps from:', conditionsFrom: 'Conditions on:'}
+    });
+    tools.updateOutlineReferences();
+    const indicator = row.querySelector('.survey-outline-condition');
+    assert.equal(indicator.getAttribute('aria-label'), 'Conditions on: Page 2, Page 10');
+    assert(row.querySelector('.survey-outline-incoming'));
+    tools.updateOutlineReferences();
+    assert.equal(row.querySelector('.survey-outline-condition'), indicator);
+    assert.equal(indicator.tagName, 'BUTTON');
+    indicator.click();
+    assert.equal(opened, 'condition');
+    row.querySelector('.survey-outline-incoming').click();
+    assert.equal(opened, 'incoming');
+    assert.equal(control.querySelector('button'), null);
+    tools.incomingConditionSources.clear();
+    tools.updateOutlineReferences();
+    assert.equal(row.querySelector('.survey-outline-condition'), null);
+    assert.equal(control.title, 'age');
+});
+
+test('outline reference dialogs list every source and navigate to the selected jump or condition', async t => {
+    const f = await fixture(t);
+    const {window} = f;
+    window.eval(readFileSync(join(__dirname, '../../zotonic_mod_survey/priv/lib/js/admin_survey_editor_tools.js'), 'utf8'));
+    const pages = window.document.createElement('ol');
+    pages.innerHTML = '<li class="page"><ul><li class="block"><input class="block-name" value="age"></li></ul></li>'
+        + '<li class="page"><div class="page-jump"><input class="jump-target" value="age"><input class="jump-condition" value="age &gt; 18"></div>'
+        + '<div class="page-jump"><input class="jump-target" value="age"><input class="jump-condition" value="age &lt; 10"></div></li>';
+    window.document.body.append(pages);
+    const node = pages.querySelector('.block');
+    let destination;
+    const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
+        pages, entries: [{node, name: 'age'}],
+        cache: new Map([['age > 18', {variables: ['age']}], ['age < 10', {variables: ['age']}]]),
+        text: {page: 'Page', pageJump: 'Page jump', renameJumpsTargets: 'Incoming jumps', renameJumpsConditions: 'Conditions'},
+        go(input) { destination = input; }
+    });
+    for (const kind of ['incoming', 'condition']) {
+        tools.openReferences(node, kind);
+        const dialog = [...window.document.querySelectorAll('dialog[open]')].at(-1);
+        const links = dialog.querySelectorAll('[data-reference-index]');
+        assert.equal(links.length, 2);
+        assert(links[1].textContent.includes('Page 2'));
+        assert(links[1].textContent.includes('age < 10'));
+        links[1].click();
+        assert.equal(destination, pages.querySelectorAll(kind === 'condition' ? '.jump-condition' : '.jump-target')[1]);
+        assert.equal(dialog.open, false);
+    }
+});
+
+test('blank custom-button and conditional-jump destinations are problems, but unused jump rows are allowed', async t => {
+    const f = await fixture(t);
+    const {window} = f;
+    window.eval(readFileSync(join(__dirname, '../../zotonic_mod_survey/priv/lib/js/admin_survey_editor_tools.js'), 'utf8'));
+    const pages = window.document.createElement('ol');
+    pages.innerHTML = '<li class="page"><ul><li class="block"><input class="block-name" value="button">'
+        + '<div><input id="button-target" name="blocks[].target"></div></li></ul>'
+        + '<div class="jump-list"><div class="page-jump"><div><input id="condition" class="jump-condition" value="true"></div>'
+        + '<div><input id="jump-target" class="jump-target"></div></div></div></li>';
+    window.document.body.append(pages);
+    const panel = window.document.createElement('aside');
+    panel.innerHTML = '<ul class="survey-problem-list"></ul><span class="survey-problem-count"></span><span class="survey-validation-status"></span>';
+    const block = pages.querySelector('.block');
+    const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
+        pages, tools: panel, entries: [{node: block, name: 'button', page: 1}],
+        cache: new Map([['true', {status: 'ok', variables: []}]]),
+        text: {missingDestination: 'Choose a destination.', page: 'Page', pageJump: 'Page jump', valid: 'Valid'}
+    });
+    const buttonTarget = pages.querySelector('#button-target'), jumpTarget = pages.querySelector('#jump-target');
+    for (const empty of ['', '   ']) {
+        buttonTarget.value = jumpTarget.value = empty;
+        tools.renderProblems();
+        assert.equal(panel.querySelectorAll('li').length, 2);
+        assert.equal(buttonTarget.getAttribute('aria-invalid'), 'true');
+        assert.equal(jumpTarget.getAttribute('aria-invalid'), 'true');
+    }
+    buttonTarget.value = 'submit';
+    pages.querySelector('.jump-condition').value = '   ';
+    tools.renderProblems();
+    assert.equal(panel.querySelectorAll('li').length, 0);
+    assert.equal(jumpTarget.getAttribute('aria-invalid'), 'false');
+    for (const value of ['stop', 'submit', 'button']) {
+        buttonTarget.value = jumpTarget.value = value;
+        tools.renderProblems();
+        assert.equal(panel.querySelectorAll('li').length, 0);
+    }
+});
