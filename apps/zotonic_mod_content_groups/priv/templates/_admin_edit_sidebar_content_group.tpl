@@ -19,5 +19,10 @@
 			</option>
 		{% endfor %}
 	</select>
+    {% if id.content_group_id.is_editable %}
+        <p class="help-block">
+            <a href="{% url admin_edit_rsc id=id.content_group_id %}">{_ Edit content group _}</a>
+        </p>
+    {% endif %}
 
 {% endblock %}
