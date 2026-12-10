@@ -277,13 +277,13 @@ to_dt({_,_,_} = D, _Now) -> {D, {0,0,0}};
 to_dt(<<"now">>, Now) -> Now;
 to_dt(<<"today">>, Now) -> Now;
 to_dt(<<"tomorrow">>, Now) -> relative_time(1, '+', [<<"day">>], Now);
-to_dt(<<"yesterday">>, Now) -> relative_time(1, '+', [<<"day">>], Now);
+to_dt(<<"yesterday">>, Now) -> relative_time(1, '-', [<<"day">>], Now);
 to_dt(<<"+", Relative/binary>>, Now) -> to_relative_time('+', Relative, Now);
 to_dt(<<"-", Relative/binary>>, Now) -> to_relative_time('-', Relative, Now);
 to_dt("now", Now) -> Now;
 to_dt("today", Now) -> Now;
 to_dt("tomorrow", Now) -> relative_time(1, '+', [<<"day">>], Now);
-to_dt("yesterday", Now) -> relative_time(1, '+', [<<"day">>], Now);
+to_dt("yesterday", Now) -> relative_time(1, '-', [<<"day">>], Now);
 to_dt("+"++Relative, Now) -> to_relative_time('+', Relative, Now);
 to_dt("-"++Relative, Now) -> to_relative_time('-', Relative, Now);
 to_dt(DT, _Now) -> z_convert:to_datetime(DT).
