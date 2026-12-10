@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-10 14:30\n"
+"PO-Revision-Date: 2026-12-10 16:01\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
 "MIME-Version: 1.0\n"
@@ -181,25 +181,25 @@ msgstr[3] "{n} lety"
 #: zotonic_core/src/support/z_validation.erl:51
 msgid "Must be {n} character long."
 msgid_plural "Must be {n} characters long."
-msgstr[0] "Musí mít délku {n} znaků."
-msgstr[1] "Musí mít délku {n} znaků."
-msgstr[2] "Musí mít délku {n} znaků."
+msgstr[0] "Musí obsahovat přesně {n} znak."
+msgstr[1] "Musí obsahovat přesně {n} znaky."
+msgstr[2] "Musí obsahovat přesně {n} znaku."
 msgstr[3] "Musí mít délku {n} znaků."
 
 #: zotonic_core/src/support/z_validation.erl:55
 msgid "Must not be less than {n} character long."
 msgid_plural "Must not be less than {n} characters long."
-msgstr[0] "Délka nesmí být menší než {n} znaků."
-msgstr[1] "Délka nesmí být menší než {n} znaků."
-msgstr[2] "Délka nesmí být menší než {n} znaků."
+msgstr[0] "Musí obsahovat alespoň {n} znak."
+msgstr[1] "Musí obsahovat alespoň {n} znaky."
+msgstr[2] "Musí obsahovat alespoň {n} znaku."
 msgstr[3] "Délka nesmí být menší než {n} znaků."
 
 #: zotonic_core/src/support/z_validation.erl:59
 msgid "Must not be more than {n} character long."
 msgid_plural "Must not be more than {n} characters long."
-msgstr[0] "Délka nesmí přesáhnout {n} znaků."
-msgstr[1] "Délka nesmí přesáhnout {n} znaků."
-msgstr[2] "Délka nesmí přesáhnout {n} znaků."
+msgstr[0] "Smí obsahovat nejvýše {n} znak."
+msgstr[1] "Smí obsahovat nejvýše {n} znaky."
+msgstr[2] "Smí obsahovat nejvýše {n} znaku."
 msgstr[3] "Délka nesmí přesáhnout {n} znaků."
 
 #: zotonic_core/src/support/z_fetch.erl:230
@@ -3362,7 +3362,7 @@ msgstr "Orientace"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:107
 msgid "PDF and Office text extraction"
-msgstr "Extrakce textu z souborů PDF a Office"
+msgstr "Extrakce textu ze souborů PDF a Office"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:75
 msgid "PDF metadata extraction"
@@ -8376,7 +8376,7 @@ msgstr "Pokračovat"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:13
 msgid "Could not save your agreement. Please try again."
-msgstr "Nepodařilo se uložit vaši dohodu. Zkuste to prosím znovu."
+msgstr "Nepodařilo se uložit váš souhlas. Zkuste to prosím znovu."
 
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:2
 msgid "Current password"
@@ -11802,15 +11802,15 @@ msgstr "Nastavení podepisování e-mailů DKIM"
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:10
 msgid "More than one TXT record was found. Publish a single DKIM record for this selector."
-msgstr "Bylo nalezeno více než jeden záznam typu TXT. Pro tento selektor zveřejněte pouze jeden záznam DKIM."
+msgstr "Byl nalezen více než jeden záznam typu TXT. Pro tento selektor zveřejněte pouze jeden záznam DKIM."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:6
 msgid "No DKIM TXT record was found. Add the DNS record shown above."
-msgstr "Nebylo nalezeno žádný záznam DKIM typu TXT. Přidejte výše uvedený záznam DNS."
+msgstr "Nebyl nalezen žádný záznam DKIM typu TXT. Přidejte výše uvedený záznam DNS."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:14
 msgid "The DNS check could not be completed. Please try again later."
-msgstr "Kontrola DNS se nepodařilo dokončit. Zkuste to prosím později."
+msgstr "Kontrolu DNS se nepodařilo dokončit. Zkuste to prosím později."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:8
 msgid "The DNS record does not match this site's DKIM key. Check the name and value shown above."
@@ -16557,7 +16557,7 @@ msgstr "Žádný dostupný mediální server nehlásí kompatibilní podporu Xbe
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:12
 msgid "The media runner configuration is invalid. Check the media processing status."
-msgstr "Konfigurace podavače médií je neplatná. Zkontrolujte stav zpracování médií."
+msgstr "Konfigurace serveru pro zpracování médií je neplatná. Zkontrolujte stav zpracování médií."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:16
 msgid "This affects PDF and Office documents. Text and JSON extraction do not require Xberg."
@@ -16573,7 +16573,7 @@ msgstr "Xberg je k dispozici v místním prostředí."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
 msgid "Xberg is available on a media runner."
-msgstr "Xberg je k dispozici na mediálním nosiči."
+msgstr "Xberg je k dispozici na serveru pro zpracování médií."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:5
 msgid "Xberg unavailable"
