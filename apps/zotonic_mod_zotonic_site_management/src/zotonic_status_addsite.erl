@@ -102,12 +102,20 @@ addsite_check_db(Name, Options, Context) ->
 -spec addsite_check_userdir(binary(), list(), z:context()) ->
     {ok, {atom(), list()}} | {error, term()}.
 addsite_check_userdir(Name, Options, Context) ->
-    SiteDir = site_root_dir(Name),
-    case file:make_dir(SiteDir) of
-        ok ->
-            addsite_check_git(Name, Options, Context);
-        {error, Error} ->
-            report_error(Error, SiteDir, Context)
+    SiteDir = source_root_dir(Name, Options),
+    case proplists:get_value(site_dir, Options) of
+        undefined ->
+            case file:make_dir(SiteDir) of
+                ok -> addsite_check_git(Name, Options, Context);
+                {error, Error} -> report_error(Error, SiteDir, Context)
+            end;
+        _ ->
+            % -L must never overwrite files in the caller's current directory.
+            case file:list_dir(SiteDir) of
+                {ok, []} -> addsite_check_git(Name, Options, Context);
+                {ok, _} -> {error, ?__(<<"The local site directory must be empty when using -L.">>, Context)};
+                {error, Error} -> report_error(Error, SiteDir, Context)
+            end
     end.
 
 % If Git: checkout from Git
@@ -116,7 +124,7 @@ addsite_check_userdir(Name, Options, Context) ->
 addsite_check_git(Name, Options, Context) ->
     case z_string:trim( z_convert:to_binary( proplists:get_value(git, Options, <<>>) ) ) of
         <<>> ->
-            SiteDir = site_root_dir(Name),
+            SiteDir = source_root_dir(Name, Options),
             Cmd = lists:flatten([
                 "git init -q ",
                 z_filelib:os_filename(SiteDir)
@@ -125,14 +133,14 @@ addsite_check_git(Name, Options, Context) ->
             create_gitignore(SiteDir),
             addsite_check_skel(Name, Options, Context);
         Git ->
-            case file:del_dir(site_root_dir(Name)) of
+            case prepare_git_directory(Name, Options) of
                 ok ->
                     mod_zotonic_site_management:progress(Name, ?__(<<"Git checkout ...">>, Context), Context),
                     Cmd = lists:flatten([
                         "git clone -q --recurse-submodules ",
                         z_filelib:os_filename(Git),
                         " ",
-                        z_filelib:os_filename(site_root_dir(Name))
+                        z_filelib:os_filename(source_root_dir(Name, Options))
                         ]),
                     case os:cmd(Cmd) of
                         [] ->
@@ -143,7 +151,7 @@ addsite_check_git(Name, Options, Context) ->
                                 in => zotonic_mod_zotonic_site_management,
                                 site => Name,
                                 git_url => Git,
-                                site_dir => site_root_dir(Name),
+                                site_dir => source_root_dir(Name, Options),
                                 result => error,
                                 reason => Error
                             }),
@@ -154,6 +162,13 @@ addsite_check_git(Name, Options, Context) ->
                     {error, [   ?__(<<"Could not delete the site dir for the Git checkout:">>, Context),
                                 " ", z_convert:to_binary(Error)]}
             end
+    end.
+
+% Git can clone into an existing empty local directory; never remove the cwd.
+prepare_git_directory(Name, Options) ->
+    case proplists:get_value(site_dir, Options) of
+        undefined -> file:del_dir(source_root_dir(Name, Options));
+        _ -> ok
     end.
 
 % Make directory, copy 'priv/skel/<skel> skeleton, replace config.in and SITE.erl on the fly
@@ -191,10 +206,24 @@ addsite_copy_skel(Name, Options, Context) ->
                     end,
                     case copy_skeleton_dir(SkelDir, SiteDir, Options2, Context) of
                         ok ->
-                            addsite_compile(Name, Options2, Context);
+                            addsite_link(Name, Options2, Context);
                         {error, _} = Error ->
                             Error
                     end
+            end
+    end.
+
+% Link a completed local skeleton into the directory scanned by Zotonic.
+addsite_link(Name, Options, Context) ->
+    Root = source_root_dir(Name, Options),
+    SiteOptions = [{created_site_dir, guess_site_dir(Name, Options)} | Options],
+    case proplists:get_value(site_dir, Options) of
+        undefined -> addsite_compile(Name, SiteOptions, Context);
+        _ ->
+            Link = site_root_dir(Name),
+            case file:make_symlink(Root, Link) of
+                ok -> addsite_compile(Name, [{site_link, Link} | SiteOptions], Context);
+                {error, Reason} -> report_error(Reason, Link, Context)
             end
     end.
 
@@ -385,9 +414,9 @@ site_ebin_dir(Name) ->
     z_convert:to_list(Dir).
 
 site_dirs(Name, Options) ->
-    Tokens = site_dir_tokens(Name, Options),
-    BaseDir = z_path:zotonic_apps(),
-    do_site_dirs(Tokens, BaseDir, []).
+    [_Name | Tokens] = site_dir_tokens(Name, Options),
+    Root = source_root_dir(Name, Options),
+    [Root | do_site_dirs(Tokens, Root, [])].
 
 do_site_dirs([Token | Tokens], Prev, Acc) ->
     Dir = filename:join(Prev, Token),
@@ -404,11 +433,13 @@ site_dir_tokens(Name, Options) ->
     end.
 
 guess_site_dir(Name, Options) ->
-    case proplists:get_value(umbrella, Options, false) of
-        true ->
-            site_umbrella_dir(Name);
-        false ->
-            site_root_dir(Name)
+    [_Name | Tokens] = site_dir_tokens(Name, Options),
+    z_convert:to_list(filename:join([source_root_dir(Name, Options) | Tokens])).
+
+source_root_dir(Name, Options) ->
+    case proplists:get_value(site_dir, Options) of
+        undefined -> site_root_dir(Name);
+        Dir -> z_convert:to_list(filename:absname(Dir))
     end.
 
 site_root_dir_tokens(Name) ->
@@ -419,9 +450,6 @@ site_umbrella_dir_tokens(Name) ->
 
 site_root_dir(Name) ->
     do_site_dir(site_root_dir_tokens(Name)).
-
-site_umbrella_dir(Name) ->
-    do_site_dir(site_umbrella_dir_tokens(Name)).
 
 do_site_dir(Tokens) ->
     z_convert:to_list(filename:join([ z_path:zotonic_apps() | Tokens ])).
