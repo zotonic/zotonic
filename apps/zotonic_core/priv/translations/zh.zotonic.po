@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-10 14:29\n"
+"PO-Revision-Date: 2026-12-10 16:01\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "MIME-Version: 1.0\n"
@@ -127,17 +127,17 @@ msgstr[0] "{n} 年"
 #: zotonic_core/src/support/z_validation.erl:51
 msgid "Must be {n} character long."
 msgid_plural "Must be {n} characters long."
-msgstr[0] ""
+msgstr[0] "长度必须为 {n} 个字符。"
 
 #: zotonic_core/src/support/z_validation.erl:55
 msgid "Must not be less than {n} character long."
 msgid_plural "Must not be less than {n} characters long."
-msgstr[0] ""
+msgstr[0] "长度不得少于 {n} 个字符。"
 
 #: zotonic_core/src/support/z_validation.erl:59
 msgid "Must not be more than {n} character long."
 msgid_plural "Must not be more than {n} characters long."
-msgstr[0] ""
+msgstr[0] "长度不得超过 {n} 个字符。"
 
 #: zotonic_core/src/support/z_fetch.erl:230
 msgid "Could not fetch the remote resource URL."
@@ -145,7 +145,7 @@ msgstr "无法获取远程资源 URL。"
 
 #: zotonic_core/src/support/z_validation.erl:74
 msgid "Does not match."
-msgstr ""
+msgstr "不匹配。"
 
 #: zotonic_core/src/support/z_fetch.erl:216
 msgid "Forbidden to access the remote resource URL."
@@ -153,31 +153,31 @@ msgstr "禁止访问远程资源 URL。"
 
 #: zotonic_core/src/support/z_validation.erl:72
 msgid "Incorrect date."
-msgstr ""
+msgstr "日期不正确。"
 
 #: zotonic_core/src/support/z_validation.erl:66
 msgid "Must be a number."
-msgstr ""
+msgstr "必须是一个数字。"
 
 #: zotonic_core/src/support/z_validation.erl:76
 msgid "Must be accepted."
-msgstr ""
+msgstr "必须接受。"
 
 #: zotonic_core/src/support/z_validation.erl:67
 msgid "Must be an integer."
-msgstr ""
+msgstr "必须是整数。"
 
 #: zotonic_core/src/support/z_validation.erl:68
 msgid "Must be {n}."
-msgstr ""
+msgstr "必须是 {n}。"
 
 #: zotonic_core/src/support/z_validation.erl:69
 msgid "Must not be less than {n}."
-msgstr ""
+msgstr "不得小于 {n}。"
 
 #: zotonic_core/src/support/z_validation.erl:70
 msgid "Must not be more than {n}."
-msgstr ""
+msgstr "该值不得超过 {n}。"
 
 #: zotonic_core/src/media/z_media_import.erl:334
 msgid "Page Import"
@@ -345,7 +345,7 @@ msgstr "所有普通内容群组"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_filter.tpl:4
 msgid "All user groups"
-msgstr ""
+msgstr "所有用户组"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:28
 msgid "Allowed file and mime types, separate with ',' — type 'none' if no extra types allowed, leave empty for the default"
@@ -371,7 +371,7 @@ msgstr "确定要将所有 ACL 规则恢复为当前已发布的版本吗？"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_header.tpl:1
 msgid "Assigned groups, including default memberships. Inherited permissions are not listed."
-msgstr ""
+msgstr "已分配的组，包括默认成员资格。继承的权限未列出。"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_change_category.tpl:16
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_delete_rsc.acl_user_group.tpl:36
@@ -695,7 +695,7 @@ msgstr "编辑规则"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:27
 #: zotonic_mod_content_groups/priv/templates/_admin_edit_sidebar_content_group.tpl:24
 msgid "Edit content group"
-msgstr ""
+msgstr "编辑内容组"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:47
 msgid "Edit the collaboration group"
@@ -776,7 +776,7 @@ msgstr "管理自己的资源"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:45
 msgid "Manually added"
-msgstr ""
+msgstr "手动添加"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:6
 msgid "Maximum file upload size per user group. This restricts file uploads for users."
@@ -792,7 +792,7 @@ msgstr "成员"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_menu_hierarchy_help.name.acl_user_group.tpl:1
 msgid "Members of a user group also belong to all its parent groups. Moving a group changes which access rules apply to its members."
-msgstr ""
+msgstr "用户组的成员同时也属于该用户组的所有父组。移动一个组会改变对其成员适用的访问规则。"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_content_acl.tpl:31
 msgid "Members of same user group"
@@ -1024,7 +1024,7 @@ msgstr "抱歉，你没有权限将此分类的页面添加到所选内容群组
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:16
 msgid "Source"
-msgstr ""
+msgstr "来源"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_collab_select.tpl:33
 msgid "System content groups"
@@ -2116,7 +2116,7 @@ msgstr "创建者"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:300
 msgid "Created by me or authored by me"
-msgstr ""
+msgstr "由我创建或由我撰写"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:102
@@ -2855,7 +2855,7 @@ msgstr "本地沙盒"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:22
 msgid "Local sandbox and tools (local processing disabled)"
-msgstr ""
+msgstr "本地沙箱和工具（本地处理已禁用）"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:48
 msgid "Local tools"
@@ -3287,7 +3287,7 @@ msgstr "图像方向"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:107
 msgid "PDF and Office text extraction"
-msgstr ""
+msgstr "PDF 和 Office 文档中的文本提取"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:75
 msgid "PDF metadata extraction"
@@ -4682,7 +4682,7 @@ msgstr "查看格式（在新标签页中打开）"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
 msgid "View page in new tab"
-msgstr ""
+msgstr "在新标签页中查看该页面"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:34
@@ -5711,7 +5711,7 @@ msgstr "添加新用户"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:36
 msgid "Add an email address to this user to send a welcome email."
-msgstr ""
+msgstr "为该用户添加一个电子邮箱地址，以便发送欢迎邮件。"
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:9
 msgid "Add e-mail address"
@@ -5769,7 +5769,7 @@ msgstr "无法创建用户。"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:48
 msgid "Default order"
-msgstr ""
+msgstr "默认顺序"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:21
 msgid "Delete Username"
@@ -5796,11 +5796,11 @@ msgstr "显示名称"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:50
 msgid "Display name (A–Z)"
-msgstr ""
+msgstr "显示名称（A–Z）"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:51
 msgid "Display name (Z–A)"
-msgstr ""
+msgstr "显示名称（Z–A）"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:124
 msgid "Duplicate username, please choose another username."
@@ -5886,7 +5886,7 @@ msgstr "上次登录"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:55
 msgid "Least recently modified first"
-msgstr ""
+msgstr "最久未修改的优先"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:36
 msgid "Leave empty to not change the password."
@@ -5915,7 +5915,7 @@ msgstr "名字和 e-mail 地址"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:35
 msgid "Name or username"
-msgstr ""
+msgstr "姓名或用户名"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:26
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:27
@@ -5926,7 +5926,7 @@ msgstr "新密码"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:52
 msgid "Newest accounts first"
-msgstr ""
+msgstr "最新账号优先"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:122
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_results.tpl:12
@@ -5943,7 +5943,7 @@ msgstr "没有经过验证的电子邮件地址。请在下面添加一个。"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:53
 msgid "Oldest accounts first"
-msgstr ""
+msgstr "最早创建的账号优先"
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:12
 #: zotonic_mod_signup/priv/templates/signup_confirm.tpl:9
@@ -5979,7 +5979,7 @@ msgstr "随机安全密码："
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:54
 msgid "Recently modified first"
-msgstr ""
+msgstr "最近修改的优先显示"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:33
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:7
@@ -5988,7 +5988,7 @@ msgstr "搜索用户"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:31
 msgid "Send the saved username and login instructions without changing the password."
-msgstr ""
+msgstr "请发送已保存的用户名和登录说明，但不要更改密码。"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:23
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:46
@@ -6001,7 +6001,7 @@ msgstr "发送欢迎邮件"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:33
 msgid "Send welcome email"
-msgstr ""
+msgstr "发送欢迎邮件"
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:284
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:295
@@ -6072,11 +6072,11 @@ msgstr "用户名已经被使用，请使用其他名字。"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:120
 msgid "The welcome email could not be queued. Please try again later."
-msgstr ""
+msgstr "无法将欢迎邮件加入队列。请稍后再试。"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:116
 msgid "The welcome email has been queued."
-msgstr ""
+msgstr "欢迎邮件已加入队列。"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_delete_username.erl:61
 msgid "There is no username coupled to this person."
@@ -6100,11 +6100,11 @@ msgstr "该人员不是站点用户。"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:117
 msgid "This user has no email address."
-msgstr ""
+msgstr "该用户没有电子邮箱地址。"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:118
 msgid "This user has no username."
-msgstr ""
+msgstr "该用户没有用户名。"
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:29
 msgid "This verification key is unknown."
@@ -6199,7 +6199,7 @@ msgstr "你不允许编辑身份。"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:119
 msgid "You are not allowed to send a welcome email to this user."
-msgstr ""
+msgstr "你无权向该用户发送欢迎邮件。"
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:416
 msgid "You are not allowed to switch users."
@@ -6859,7 +6859,7 @@ msgstr "在清理相关页面时，请忽略这些链接。"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:44
 msgid "In use"
-msgstr ""
+msgstr "正在使用中"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:85
 msgid "Insert new connections before existing connections."
@@ -6880,7 +6880,7 @@ msgstr "创建谓词"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:46
 msgid "No connections"
-msgstr ""
+msgstr "无连接"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:107
 msgid "No page connections found."
@@ -6940,7 +6940,7 @@ msgstr "谓词"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:71
 msgid "Predicates without connections may still be used in templates or code."
-msgstr ""
+msgstr "没有关联的谓词仍可在模板或代码中使用。"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15
@@ -6962,11 +6962,11 @@ msgstr "移除来源筛选器"
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:58
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:59
 msgid "Search connections"
-msgstr ""
+msgstr "搜索连接"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:60
 msgid "Search in"
-msgstr ""
+msgstr "在……中搜索"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:3
 msgid "Selected page"
@@ -7012,7 +7012,7 @@ msgstr "主体"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:62
 msgid "Subject or object"
-msgstr ""
+msgstr "主语或宾语"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:115
 msgid "The direction (from/to) of this predicate is reversed from the normal definition."
@@ -8194,7 +8194,7 @@ msgstr "之后，系统会要求你重新登录。"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:16
 msgid "Agree and continue"
-msgstr ""
+msgstr "同意并继续"
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:107
 msgid "Already connected"
@@ -8300,7 +8300,7 @@ msgstr "继续"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:13
 msgid "Could not save your agreement. Please try again."
-msgstr ""
+msgstr "无法保存你的同意状态。请重试。"
 
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:2
 msgid "Current password"
@@ -8743,7 +8743,7 @@ msgstr "这就是你"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:4
 msgid "To continue, please agree to the updated Terms of Service and Privacy policies."
-msgstr ""
+msgstr "如需继续，请同意更新后的《服务条款》和《隐私政策》。"
 
 #: zotonic_mod_authentication/priv/templates/logon_error/message.set_passcode.tpl:2
 msgid "To sign in you must have two-factor authentication enabled."
@@ -11710,7 +11710,7 @@ msgstr "已生成一对RSA密钥对，用于对发出的电子邮件进行签名
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:56
 msgid "Check DNS"
-msgstr ""
+msgstr "检查 DNS"
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:40
 msgid "Copy the DNS TXT record value to the clipboard."
@@ -11726,23 +11726,23 @@ msgstr "DKIM电子邮件签名设置"
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:10
 msgid "More than one TXT record was found. Publish a single DKIM record for this selector."
-msgstr ""
+msgstr "找到多个 TXT 记录。请为此选择器发布一个 DKIM 记录。"
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:6
 msgid "No DKIM TXT record was found. Add the DNS record shown above."
-msgstr ""
+msgstr "未找到 DKIM TXT 记录。请添加上文所示的 DNS 记录。"
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:14
 msgid "The DNS check could not be completed. Please try again later."
-msgstr ""
+msgstr "无法完成 DNS 检查。请稍后重试。"
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:8
 msgid "The DNS record does not match this site's DKIM key. Check the name and value shown above."
-msgstr ""
+msgstr "该 DNS 记录与本网站的 DKIM 密钥不匹配。请检查上方显示的名称和值。"
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:2
 msgid "The authoritative DNS record matches this site's DKIM key."
-msgstr ""
+msgstr "权威DNS记录与该网站的DKIM密钥相匹配。"
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:16
 msgid "To complete the DKIM setup, add a TXT record to your domain’s DNS settings using the name and value below."
@@ -11754,7 +11754,7 @@ msgstr "全部设置完成后，你可以使用 <a target=\"_blank\" rel=\"noref
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:12
 msgid "You do not have permission to check the DKIM configuration."
-msgstr ""
+msgstr "你无权检查 DKIM 配置。"
 
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:35
 msgid "Complete URL of the API on the relaying Zotonic server."
@@ -16449,63 +16449,63 @@ msgstr "你无权更改这些设置。"
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:151
 msgid "Could not queue document text extraction. Check the logs."
-msgstr ""
+msgstr "无法将文档文本提取任务加入队列。请检查日志。"
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
 msgid "Document text"
-msgstr ""
+msgstr "文档正文"
 
 #: zotonic_mod_media_text/priv/templates/_admin_status_alert.tpl:3
 msgid "Document text extraction"
-msgstr ""
+msgstr "文档文本提取"
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:145
 msgid "Document text extraction has been queued. Follow progress on the Status page."
-msgstr ""
+msgstr "文档文本提取任务已加入队列。请在“状态”页面查看进度。"
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:4
 msgid "Extract document text"
-msgstr ""
+msgstr "提取文档文本"
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
 msgid "Extract text from all existing PDF, Office, text and JSON files for search indexing. Existing extracted text is refreshed. This runs in the background and can take a long time on large sites."
-msgstr ""
+msgstr "从所有现有的 PDF、Office、文本和 JSON 文件中提取文本，以便进行搜索索引。已提取的文本将自动更新。此操作在后台运行，对于大型网站可能需要较长时间。"
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:9
 msgid "Local Xberg is available and local fallback is enabled."
-msgstr ""
+msgstr "本地 Xberg 可用，且已启用本地备用方案。"
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:7
 msgid "No reachable media runner reports compatible Xberg support. Install Xberg on a media runner and check its connection."
-msgstr ""
+msgstr "没有可访问的媒体运行器报告支持 Xberg。请在媒体运行器上安装 Xberg，并检查其连接情况。"
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:12
 msgid "The media runner configuration is invalid. Check the media processing status."
-msgstr ""
+msgstr "媒体运行器的配置无效。请检查媒体处理状态。"
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:16
 msgid "This affects PDF and Office documents. Text and JSON extraction do not require Xberg."
-msgstr ""
+msgstr "这会影响 PDF 和 Office 文档。文本和 JSON 提取无需使用 Xberg。"
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:14
 msgid "Xberg could not be found or started locally. Install Xberg on the Zotonic host and make it available on the service PATH."
-msgstr ""
+msgstr "无法在本地找到或启动 Xberg。请在 Zotonic 主机上安装 Xberg，并确保可通过服务的 PATH 找到它。"
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
 msgid "Xberg is available locally."
-msgstr ""
+msgstr "Xberg 可在本地使用。"
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
 msgid "Xberg is available on a media runner."
-msgstr ""
+msgstr "Xberg 可在媒体运行器上使用。"
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:5
 msgid "Xberg unavailable"
-msgstr ""
+msgstr "Xberg 无法使用"
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:147
 msgid "You do not have permission to perform this action."
-msgstr ""
+msgstr "你无权执行此操作。"
 
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
@@ -16582,7 +16582,7 @@ msgstr "拖动元素到这里来删除"
 
 #: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:54
 msgid "Drag items to change their order. Indent an item to place it below a parent."
-msgstr ""
+msgstr "拖动项目以更改其顺序。将项目向内缩进，即可将其置于父项下方。"
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:21
 msgid "Drag menu items in the menu up, down, left or right to structure the menu."
@@ -16607,7 +16607,7 @@ msgstr "菜单维护"
 
 #: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:51
 msgid "Organize these items in a hierarchy."
-msgstr ""
+msgstr "将这些项目按层次结构进行整理。"
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_maintenance.tpl:3
 msgid "Rebuild menu connections"
@@ -17930,7 +17930,7 @@ msgstr "你输入的电子邮件地址与上一步提供的地址不符。请检
 
 #: zotonic_mod_signup/src/controllers/controller_signup.erl:641
 msgid "The terms have changed. Please reload this page and review them before signing up."
-msgstr ""
+msgstr "条款已更新。请重新加载此页面，并在注册前仔细阅读。"
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:204
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:213
@@ -21211,7 +21211,7 @@ msgstr "主机名未知，请检查你的 DNS 或 /etc/hosts 文件"
 
 #: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:116
 msgid "The local site directory must be empty when using -L."
-msgstr ""
+msgstr "使用 -L 选项时，本地站点目录必须为空。"
 
 #: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:582
 msgid "The parent directory does not exist:"
