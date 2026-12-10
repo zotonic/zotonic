@@ -58,6 +58,14 @@
                 {_ More _} <span class="caret"></span>
             </button>
             <ul class="dropdown-menu dropdown-menu-right">
+                {% if id.page_url as page_url %}
+                    <li>
+                        <a href="{{ page_url }}" target="_blank" rel="noopener" role="menuitem">
+                            <span class="glyphicon glyphicon-new-window" aria-hidden="true"></span> {_ View page in new tab _}
+                        </a>
+                    </li>
+                    <li role="separator" class="divider"></li>
+                {% endif %}
                 {% block more_actions %}
                     {% if m.acl.insert[id.category.name] %}
                         <li>

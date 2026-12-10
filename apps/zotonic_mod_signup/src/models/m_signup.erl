@@ -48,6 +48,7 @@ Available Model API Paths
 | Method | Path pattern | Description |
 | --- | --- | --- |
 | `get` | `/confirm_redirect/...` | Return the same-site post-signup URL: notifier result, user `page_url`, or `home`. Public; uses the current user and consumes no pending destination. |
+| `get` | `/config/show_signup_name_first/...`, `/config/show_signup_name_prefix/...`, `/config/show_signup_name_last/...` | Whether to show and collect each name field (default `true`). |
 | `get` | `/config/email_unique/...` | Return `mod_signup.email_unique` boolean setting (default `true`). If enabled, signup e-mail addresses must be unique among user accounts and must not match another resource's e-mail identity when that identity is marked `is_unique`. Non-account resources with non-unique e-mail identities do not block signup. |
 | `get` | `/config/username_equals_email/...` | Return `mod_signup.username_equals_email` boolean setting (default `true`) indicating whether signup usernames must equal email addresses. |
 
@@ -58,6 +59,7 @@ Available Model API Paths
 
 -export([
     m_get/3,
+    name_fields/2,
     confirm_redirect/1,
     confirm_redirect/2,
     normalize_redirect/2,
@@ -77,8 +79,30 @@ m_get([ <<"config">>, <<"username_equals_email">> | Rest ], _Msg, Context) ->
 m_get([ <<"config">>, <<"email_unique">> | Rest ], _Msg, Context) ->
     V = m_config:get_boolean(mod_signup, email_unique, true, Context),
     {ok, {V, Rest}};
+m_get([ <<"config">>, Key | Rest ], _Msg, Context)
+    when Key =:= <<"show_signup_name_first">>;
+         Key =:= <<"show_signup_name_prefix">>;
+         Key =:= <<"show_signup_name_last">> ->
+    V = m_config:get_boolean(mod_signup, Key, true, Context),
+    {ok, {V, Rest}};
 m_get(_Path, _Msg, _Context) ->
     {error, unknown_path}.
+
+%% @doc Default name fields for the signup form. Overrides come from signed
+%% postback arguments, never from the submitted form's query parameters.
+-spec name_fields(Args, Context) -> Fields when
+    Args :: proplists:proplist(),
+    Context :: z:context(),
+    Fields :: [{atom(), boolean()}].
+name_fields(Args, Context) ->
+    [ {Field, Validate}
+      || {Setting, Field, Validate} <- [
+          {show_signup_name_first, name_first, true},
+          {show_signup_name_prefix, name_surname_prefix, false},
+          {show_signup_name_last, name_surname, true}
+      ],
+      z_convert:to_bool(proplists:get_value(Setting, Args,
+          m_config:get_boolean(mod_signup, Setting, true, Context))) ].
 
 %% @doc Resolve the post-signup destination for the authenticated user.
 -spec confirm_redirect(z:context()) -> binary().

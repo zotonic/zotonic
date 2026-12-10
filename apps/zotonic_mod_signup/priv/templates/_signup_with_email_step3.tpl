@@ -14,9 +14,16 @@
 </p>
 
 {% block signup_form_step3 %}
+    {% with show_signup_name_first|default_if_none:m.signup.config.show_signup_name_first,
+            show_signup_name_prefix|default_if_none:m.signup.config.show_signup_name_prefix,
+            show_signup_name_last|default_if_none:m.signup.config.show_signup_name_last
+       as show_signup_name_first, show_signup_name_prefix, show_signup_name_last %}
     {% wire id="signup_form_step3"
             type="submit"
-            postback={signup_email_step3 email=email page=page props=props signup_props=signup_props form_fields=signup_form_fields}
+            postback={signup_email_step3 email=email page=page props=props signup_props=signup_props form_fields=signup_form_fields
+                show_signup_name_first=show_signup_name_first
+                show_signup_name_prefix=show_signup_name_prefix
+                show_signup_name_last=show_signup_name_last}
             delegate=`controller_signup`
     %}
 
@@ -26,7 +33,7 @@
         {% block signup_form_fields %}
             {% block signup_form_fields_name %}
                 <div class="signup-name">
-                    {% if show_signup_name_first|default_if_none:true %}
+                    {% if show_signup_name_first %}
                         <div class="form-group" id="signup_name_first">
                             <label for="name_first" class="control-label">{_ First name _}</label>
 
@@ -42,7 +49,7 @@
                         </div>
                     {% endif %}
 
-                    {% if show_signup_name_prefix|default_if_none:true %}
+                    {% if show_signup_name_prefix %}
                         <div class="form-group" id="signup_surname_prefix">
                             <label for="surprefix" class="control-label">{_ Surname prefix _}</label>
 
@@ -50,7 +57,7 @@
                         </div>
                     {% endif %}
 
-                    {% if show_signup_name_last|default_if_none:true %}
+                    {% if show_signup_name_last %}
                         <div class="form-group" id="signup_name_surname">
                             <label for="name_surname" class="control-label">{_ Last name _}</label>
 
@@ -222,5 +229,6 @@
             </div>
         {% endblock %}
     </form>
+    {% endwith %}
 {% endblock %}
 

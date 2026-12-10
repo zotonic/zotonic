@@ -43,3 +43,19 @@ tag_test() ->
 
 
 
+
+uncollapse_without_checksum_test() ->
+    ?assertEqual([<<"js/a.js">>], z_lib_include:uncollapse(<<"js/a.js">>)),
+    ?assertEqual([<<"js/a.js">>, <<"js/b.js">>],
+        z_lib_include:uncollapse(<<"js/a~b.js">>)),
+    ?assertEqual([<<"js/a.js">>, <<"js/sub/b.js">>, <<"/other/c.js">>],
+        z_lib_include:uncollapse(<<"js/a~sub/b~/other/c.js">>)),
+    ?assertEqual([<<"css/a.min.css">>, <<"css/b.min.css">>],
+        z_lib_include:uncollapse(<<"css/a.min~b.min.css">>)).
+
+has_checksum_test() ->
+    lists:foreach(fun(Path) -> ?assert(z_lib_include:has_checksum(Path)) end,
+        [<<"js/a~123.js">>, "css/a~b~123.css"]),
+    lists:foreach(fun(Path) -> ?assertNot(z_lib_include:has_checksum(Path)) end,
+        [<<>>, <<"123.js">>, <<"js/a.js">>, <<"js/a~b.js">>,
+         <<"js/a~.js">>, <<"js/a~-123.js">>, <<"js/a~123x.js">>, <<"js/a~123">>]).
