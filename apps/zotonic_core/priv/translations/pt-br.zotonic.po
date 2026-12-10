@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 15:46\n"
+"PO-Revision-Date: 2026-12-10 16:01\n"
 "Last-Translator: \n"
 "Language-Team: Portuguese, Brazilian\n"
 "MIME-Version: 1.0\n"
@@ -142,13 +142,63 @@ msgid_plural "{n} years"
 msgstr[0] "{n} ano"
 msgstr[1] "{n} anos"
 
+#: zotonic_core/src/support/z_validation.erl:51
+msgid "Must be {n} character long."
+msgid_plural "Must be {n} characters long."
+msgstr[0] "Deve ter {n} caractere."
+msgstr[1] "Deve ter {n} caracteres."
+
+#: zotonic_core/src/support/z_validation.erl:55
+msgid "Must not be less than {n} character long."
+msgid_plural "Must not be less than {n} characters long."
+msgstr[0] "Não pode ter menos de {n} caractere."
+msgstr[1] "Não deve ter menos de {n} caracteres."
+
+#: zotonic_core/src/support/z_validation.erl:59
+msgid "Must not be more than {n} character long."
+msgid_plural "Must not be more than {n} characters long."
+msgstr[0] "Não pode ter mais de {n} caractere."
+msgstr[1] "Não deve ter mais do que {n} caracteres."
+
 #: zotonic_core/src/support/z_fetch.erl:230
 msgid "Could not fetch the remote resource URL."
 msgstr "Não foi possível buscar o URL do recurso remoto."
 
+#: zotonic_core/src/support/z_validation.erl:74
+msgid "Does not match."
+msgstr "Não corresponde."
+
 #: zotonic_core/src/support/z_fetch.erl:216
 msgid "Forbidden to access the remote resource URL."
 msgstr "Proibido acessar o URL do recurso remoto."
+
+#: zotonic_core/src/support/z_validation.erl:72
+msgid "Incorrect date."
+msgstr "Data incorreta."
+
+#: zotonic_core/src/support/z_validation.erl:66
+msgid "Must be a number."
+msgstr "Deve ser um número."
+
+#: zotonic_core/src/support/z_validation.erl:76
+msgid "Must be accepted."
+msgstr "Deve ser aceito."
+
+#: zotonic_core/src/support/z_validation.erl:67
+msgid "Must be an integer."
+msgstr "Deve ser um número inteiro."
+
+#: zotonic_core/src/support/z_validation.erl:68
+msgid "Must be {n}."
+msgstr "Deve ser {n}."
+
+#: zotonic_core/src/support/z_validation.erl:69
+msgid "Must not be less than {n}."
+msgstr "Não deve ser inferior a {n}."
+
+#: zotonic_core/src/support/z_validation.erl:70
+msgid "Must not be more than {n}."
+msgstr "Não deve ser maior que {n}."
 
 #: zotonic_core/src/media/z_media_import.erl:334
 msgid "Page Import"
@@ -314,6 +364,10 @@ msgstr "Todos os grupos de colaboração"
 msgid "All normal content groups"
 msgstr "Todos os grupos de conteúdo normais"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_filter.tpl:4
+msgid "All user groups"
+msgstr "Todos os grupos de usuários"
+
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:28
 msgid "Allowed file and mime types, separate with ',' — type 'none' if no extra types allowed, leave empty for the default"
 msgstr "Tipos de arquivo e mime permitidos, separados com ',' — digite 'none' se nenhum tipo extra for permitido, deixe em branco para o padrão"
@@ -335,6 +389,10 @@ msgstr "Tem certeza de que deseja tornar todas as regras permanentes?"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:38
 msgid "Are you sure you want to restore all ACL rules to their currently published version?"
 msgstr "Tem certeza de que deseja restaurar todas as regras de ACL para a versão publicada atualmente?"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_header.tpl:1
+msgid "Assigned groups, including default memberships. Inherited permissions are not listed."
+msgstr "Grupos atribuídos, incluindo associações padrão. As permissões herdadas não estão listadas."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_change_category.tpl:16
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_delete_rsc.acl_user_group.tpl:36
@@ -411,8 +469,8 @@ msgstr "Tem certeza de que deseja restaurar todas as regras de ACL para a versã
 #: zotonic_mod_site_update/priv/templates/_dialog_site_deploy.tpl:60
 #: zotonic_mod_site_update/priv/templates/_dialog_site_deploy_loading.tpl:11
 #: zotonic_mod_site_update/priv/templates/_dialog_site_reset.tpl:24
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:229
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:237
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:228
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:236
 #: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:70
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:160
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person.tpl:100
@@ -593,7 +651,7 @@ msgstr "Não foi possível mover para o grupo de colaboração."
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:78
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:30
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:53
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:330
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:345
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_delete_rsc.predicate.tpl:47
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:26
 #: zotonic_mod_content_groups/priv/templates/_action_dialog_delete_rsc.content_group.tpl:51
@@ -649,10 +707,16 @@ msgid "Edit &amp; link rights on the collaboration groups"
 msgstr "Permissões de edição e de criação de links nos grupos de colaboração"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:5
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:43
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:47
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:50
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:54
 msgid "Edit Rule"
 msgstr "Editar regra"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:23
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:27
+#: zotonic_mod_content_groups/priv/templates/_admin_edit_sidebar_content_group.tpl:24
+msgid "Edit content group"
+msgstr "Editar grupo de conteúdo"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:47
 msgid "Edit the collaboration group"
@@ -731,6 +795,10 @@ msgstr "Manter"
 msgid "Manage own"
 msgstr "Gerenciar recursos próprios"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:45
+msgid "Manually added"
+msgstr "Adicionado manualmente"
+
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:6
 msgid "Maximum file upload size per user group. This restricts file uploads for users."
 msgstr "Tamanho máximo de upload de arquivo por grupo de usuários. Isso restringe uploads de arquivos para usuários."
@@ -742,6 +810,10 @@ msgstr "Tamanho máximo de upload"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_content_acl.tpl:29
 msgid "Members"
 msgstr "Membros"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_menu_hierarchy_help.name.acl_user_group.tpl:1
+msgid "Members of a user group also belong to all its parent groups. Moving a group changes which access rules apply to its members."
+msgstr "Os membros de um grupo de usuários também pertencem a todos os seus grupos superiores. Ao mover um grupo, as regras de acesso aplicáveis aos seus membros são alteradas."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_content_acl.tpl:31
 msgid "Members of same user group"
@@ -782,8 +854,8 @@ msgstr "Módulos"
 msgid "Move all users within these user groups to:"
 msgstr "Mova todos os usuários desses grupos de usuários para:"
 
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:24
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:29
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:30
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:34
 msgid "Move to {title}…"
 msgstr "Mover para {title}…"
 
@@ -928,8 +1000,8 @@ msgstr "Salvar Permissões de Upload"
 msgid "Saved collaboration group settings"
 msgstr "Configurações de grupo de colaboração salvas"
 
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:32
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:38
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:38
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:43
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:263
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_results_item.tpl:45
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_connection.tpl:22
@@ -967,9 +1039,13 @@ msgstr "Mostre este grupo de usuários ACL primeiro:"
 msgid "Sorry, you are not allowed to delete this."
 msgstr "Desculpe, você não tem permissão para excluir isso."
 
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:46
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:52
 msgid "Sorry, you are not allowed to insert pages of this category into the selected content group."
 msgstr "Desculpe, você não tem permissão para inserir páginas desta categoria no grupo de conteúdo selecionado."
+
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:16
+msgid "Source"
+msgstr "Fonte"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_collab_select.tpl:33
 msgid "System content groups"
@@ -1028,7 +1104,7 @@ msgstr "Para iniciar os testes, use um link de teste válido fornecido por um ed
 msgid "Try ACL rules"
 msgstr "Testar as regras de ACL"
 
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:47
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:53
 msgid "Try a different combination of category and content group."
 msgstr "Tente uma combinação diferente de categoria e grupo de conteúdo."
 
@@ -1048,8 +1124,15 @@ msgstr "Faça upload do arquivo de regras de ACL que você exportou anteriorment
 msgid "Use the following URL to test the access control rules before publishing them."
 msgstr "Use o seguinte URL para testar as regras de controle de acesso antes de publicá-las."
 
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_filter.tpl:2
+#: zotonic_mod_auth2fa/priv/templates/admin_auth2fa_config.tpl:84
+msgid "User group"
+msgstr "Grupo de usuários"
+
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_user_add.tpl:8
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_basics_user_extra.tpl:3
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_menu_hierarchy_title.name.acl_user_group.tpl:1
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_header.tpl:1
 #: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:980
 msgid "User groups"
 msgstr "Grupos de usuários"
@@ -1077,7 +1160,7 @@ msgid "You can:"
 msgstr "Você pode:"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:88
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:61
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:27
 msgid "all"
 msgstr "tudo"
 
@@ -1454,10 +1537,10 @@ msgstr "+ adicionar bloco de página"
 msgid "1 item"
 msgstr "1 item"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_list_title.tpl:2
+#: zotonic_mod_admin/priv/templates/_admin_overview_list_title.tpl:4
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:32
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:55
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:252
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:254
 #: zotonic_mod_translation/priv/templates/admin_translation_texts.tpl:33
 msgid "<em>Untitled</em>"
 msgstr "<em>Sem título</em>"
@@ -1486,7 +1569,7 @@ msgstr "Sobre categorias"
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:220
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:140
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:56
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:97
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:111
 msgid "About {n} items found."
 msgstr "Cerca de {n} itens encontrados."
 
@@ -1614,14 +1697,14 @@ msgstr "Dia todo"
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_buttons.tpl:14
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:110
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:112
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:83
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:49
 msgid "All media"
 msgstr "Todas as mídias"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_buttons.tpl:13
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:109
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:111
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:82
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:48
 msgid "All pages"
 msgstr "Todas as páginas"
 
@@ -1751,6 +1834,7 @@ msgstr "Buscar atualizações automaticamente no site original."
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:20
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:44
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:68
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:102
 msgid "Available"
 msgstr "Disponível"
 
@@ -1807,7 +1891,7 @@ msgstr "Os caches foram limpos."
 msgid "Capabilities"
 msgstr "Recursos"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:64
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:71
 msgid "Capabilities and versions could not be retrieved."
 msgstr "Não foi possível recuperar as funcionalidades e versões."
 
@@ -1937,7 +2021,7 @@ msgstr "Conectar"
 msgid "Connect a page"
 msgstr "Conectar uma página"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:54
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:61
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:229
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:240
 msgid "Connected"
@@ -1988,7 +2072,7 @@ msgstr "Link de download copiado para a área de transferência"
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:60
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:91
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:119
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:120
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:127
 #: zotonic_mod_video_embed/priv/templates/_admin_edit_media_metadata_extra.tpl:46
 #: zotonic_mod_video_embed/priv/templates/_admin_edit_media_metadata_extra.tpl:62
 #: zotonic_mod_video_embed/priv/templates/_admin_edit_media_metadata_extra.tpl:78
@@ -2056,14 +2140,14 @@ msgid "Created by"
 msgstr "Criado por"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:300
-msgid "Created by me"
-msgstr "Criado por mim"
+msgid "Created by me or authored by me"
+msgstr "Criado por mim ou de autoria minha"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:102
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:9
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:12
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:56
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:81
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:51
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps_tokens.tpl:44
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:44
@@ -2118,7 +2202,7 @@ msgstr "Data início/fim"
 msgid "Deduplicate media files"
 msgstr "Remover arquivos de mídia duplicados"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:20
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_query_help.tpl:6
 msgid "Define the query using the query arguments or JSON."
 msgstr "Defina a consulta usando os argumentos da consulta ou JSON."
 
@@ -2150,11 +2234,11 @@ msgid "Delete selected pages"
 msgstr "Excluir páginas selecionadas"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:51
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:73
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:81
 msgid "Delete this page."
 msgstr "Excluir essa página."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:74
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:82
 msgid "Delete this page..."
 msgstr "Excluir esta página..."
 
@@ -2254,7 +2338,7 @@ msgstr "Duplicar página"
 msgid "Duplicate this page."
 msgstr "Duplicar esta página."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:65
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:73
 msgid "Duplicate this page..."
 msgstr "Duplicar esta página..."
 
@@ -2534,8 +2618,8 @@ msgstr "Finalizado"
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:15
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:16
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_subscribe_form.tpl:46
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:31
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:34
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:38
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:41
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:14
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:15
 msgid "First name"
@@ -2601,7 +2685,7 @@ msgstr "Estado de funcionamento, trabalho em segundo plano e serviços de"
 msgid "Help"
 msgstr "Ajuda"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:17
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_query_help.tpl:3
 msgid "Here you can edit the arguments of the search query. Every argument goes on its own line. For more information, see the <a href=\"https://zotonic.com/en/latest/developer-guide/search.html#query-arguments\">documentation on the query arguments</a> on the Zotonic website."
 msgstr "Aqui você pode editar os argumentos da consulta de pesquisa. Cada argumento vai em sua própria linha. Para mais informações, veja a documentação <a href=\"https://zotonic.com/en/latest/developer-guide/search.html#query-arguments\">sobre os argumentos da consulta</a> no site da Zotonic."
 
@@ -2716,7 +2800,7 @@ msgstr "Integrações"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:85
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:74
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:41
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:91
 msgid "Items per page"
 msgstr "itens por página"
 
@@ -2765,7 +2849,7 @@ msgstr "Luz"
 msgid "Link selected page"
 msgstr "Criar link para a página selecionada"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:38
+#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:33
 msgid "Live query, send notifications when matching items are updated or inserted."
 msgstr "Consulta ao vivo, envie notificações quando os itens correspondentes forem atualizados ou inseridos."
 
@@ -2790,11 +2874,15 @@ msgstr "O recurso de fallback local está desativado."
 msgid "Local fallback is enabled."
 msgstr "O fallback local está ativado."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:20
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:24
 msgid "Local sandbox"
 msgstr "Ambiente isolado local"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:44
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:22
+msgid "Local sandbox and tools (local processing disabled)"
+msgstr "Sandbox e ferramentas locais (processamento local desativado)"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:48
 msgid "Local tools"
 msgstr "Ferramentas locais"
 
@@ -2833,7 +2921,7 @@ msgstr "Manutenção"
 msgid "Make"
 msgstr "Criar"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:72
 msgid "Make a duplicate of this page."
 msgstr "Faça uma cópia desta página."
 
@@ -2847,7 +2935,7 @@ msgstr "Criar uma nova página"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:101
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:72
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:38
 msgid "Make a new page or media"
 msgstr "Criar uma nova página ou item de mídia"
 
@@ -2933,7 +3021,7 @@ msgstr "Mídia nesta página"
 msgid "Media processing"
 msgstr "Processamento de mídia"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:49
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:56
 msgid "Media runners"
 msgstr "Executores de mídia"
 
@@ -2949,7 +3037,7 @@ msgstr "Não foi possível remover os metadados desta imagem com segurança. O e
 msgid "Metadata stripping"
 msgstr "Remoção de metadados"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:72
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:79
 msgid "Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped."
 msgstr "A remoção de metadados é compatível apenas com imagens. Os metadados dos PDFs podem ser extraídos, mas os arquivos PDF não têm seus metadados removidos."
 
@@ -3011,7 +3099,7 @@ msgstr "Modificado por"
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:105
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:24
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:13
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:57
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:82
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:34
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:50
 msgid "Modified on"
@@ -3222,6 +3310,10 @@ msgstr "Abrir painel"
 msgid "Orientation"
 msgstr "Orientação"
 
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:107
+msgid "PDF and Office text extraction"
+msgstr "Extração de texto de arquivos PDF e do Office"
+
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:75
 msgid "PDF metadata extraction"
 msgstr "Extração de metadados de PDF"
@@ -3428,7 +3520,7 @@ msgstr "Publicado em, mais antigo primeiro"
 msgid "Queries"
 msgstr "Consultas"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:24
+#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:19
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:19
 msgid "Query"
 msgstr "Consulta"
@@ -3528,7 +3620,7 @@ msgstr "Apenas serviços de processamento remotos"
 msgid "Remote runners with local fallback"
 msgstr "Serviços de processamento remotos com processamento local como alternativa"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:70
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:77
 msgid "Remote sandbox isolation and queue details are available on each runner’s dashboard."
 msgstr "Os detalhes sobre o isolamento da sandbox remota e da fila estão disponíveis no painel de controle de cada executor."
 
@@ -3536,7 +3628,7 @@ msgstr "Os detalhes sobre o isolamento da sandbox remota e da fila estão dispon
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_connection.tpl:4
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:79
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:35
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:277
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:279
 #: zotonic_mod_translation/priv/templates/_dialog_language_delete.tpl:7
 #: zotonic_mod_translation/priv/templates/_translation_language_status.tpl:34
 msgid "Remove"
@@ -3600,7 +3692,7 @@ msgstr "Deseja executar novamente a instalação do modelo de dados principal do
 msgid "Run the site's schema installation again. The site will stop and restart."
 msgstr "Execute novamente a instalação do esquema do site. O site será interrompido e reiniciado."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:69
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:76
 msgid "Runner availability and tool capabilities are cached for up to one minute. Failed probes are retried after five seconds. Refresh this page to check again."
 msgstr "A disponibilidade dos executores e os recursos das ferramentas ficam armazenados em cache por até um minuto. As verificações com falha são repetidas após cinco segundos. Atualize esta página para verificar novamente."
 
@@ -3624,23 +3716,23 @@ msgstr "Soma de verificação SHA-256"
 msgid "SSL Application uses Erlang defaults, it is recommended to change this configuration in your <tt>erlang.config</tt>."
 msgstr "O aplicativo SSL usa os padrões Erlang, é recomendável alterar esta configuração em seu <tt>erlang.config</tt>."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:35
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:39
 msgid "Sandbox isolation cannot be used on this system and is disabled. Media processing commands run without isolation, reducing protection against malicious media files."
 msgstr "O isolamento em sandbox não pode ser usado neste sistema e está desativado. Os comandos de processamento de mídia são executados sem isolamento, reduzindo a proteção contra arquivos de mídia maliciosos."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:39
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:43
 msgid "Sandbox isolation cannot be used on this system, and media processing commands will not run."
 msgstr "O isolamento em sandbox não pode ser usado neste sistema, e os comandos de processamento de mídia não serão executados."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:23
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:27
 msgid "Sandbox isolation is available and required. Media processing commands that run locally use a restricted environment for additional security."
 msgstr "O isolamento em sandbox está disponível e é obrigatório. Os comandos de processamento de mídia executados localmente utilizam um ambiente restrito para garantir segurança adicional."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:27
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:31
 msgid "Sandbox isolation is available but disabled. Media processing commands run without sandbox protection, reducing protection against malicious uploads."
 msgstr "O isolamento em sandbox está disponível, mas desativado. Os comandos de processamento de mídia são executados sem a proteção da sandbox, o que reduz a proteção contra uploads maliciosos."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:35
 msgid "Sandbox isolation is not supported on this system. Local media commands run without isolation."
 msgstr "O isolamento do sandbox não é compatível com este sistema. Os comandos de mídia local são executados sem isolamento."
 
@@ -3680,6 +3772,8 @@ msgstr "Tarefas agendadas"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:294
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:38
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:36
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:66
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:9
 msgid "Search"
 msgstr "Procurar"
@@ -3918,6 +4012,7 @@ msgid "Sorry, you have no permission to delete the connection."
 msgstr "Desculpe, você não tem permissão para excluir a conexão."
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:256
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:46
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:49
 msgid "Sort by"
 msgstr "Ordenar por"
@@ -4038,7 +4133,7 @@ msgstr "Sobrenome"
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:22
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:23
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_subscribe_form.tpl:53
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:47
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:54
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:18
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:19
 msgid "Surname prefix"
@@ -4091,7 +4186,7 @@ msgstr "Telefone"
 msgid "Templates will be recompiled."
 msgstr "Os modelos serão recompilados."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:26
 #: zotonic_mod_mailinglist/priv/templates/_admin_edit_content_mailinglist.tpl:116
 msgid "Test query"
 msgstr "Testar consulta"
@@ -4352,7 +4447,7 @@ msgstr "Tempo limite ao tentar buscar dados do site."
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:21
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_predicate_new.tpl:9
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_predicate_new.tpl:11
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:27
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:28
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:25
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:39
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailinglist_overview.tpl:6
@@ -4402,6 +4497,7 @@ msgstr "Digite para filtrar a lista abaixo."
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:22
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:46
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:70
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:104
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:22
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:31
 msgid "Unavailable"
@@ -4415,7 +4511,7 @@ msgstr "Indisponível"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:80
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:83
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:247
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:28
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:29
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer_new.tpl:13
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer_new.tpl:14
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:38
@@ -4440,7 +4536,7 @@ msgstr "Ilimitado"
 msgid "Unpublished"
 msgstr "Não publicado"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:54
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:61
 msgid "Unreachable"
 msgstr "Inacessível"
 
@@ -4453,9 +4549,9 @@ msgstr "Inacessível"
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:182
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:9
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:43
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:54
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:57
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:60
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:20
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:23
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:26
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:52
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:58
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:39
@@ -4605,9 +4701,13 @@ msgstr "Ver todos os referenciadores"
 msgid "View connection graph"
 msgstr "Exibir grafo de conexões"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:81
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:89
 msgid "View format (opens in a new tab)"
 msgstr "Formato de visualização (abre em uma nova aba)"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
+msgid "View page in new tab"
+msgstr "Abrir a página em uma nova aba"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:34
@@ -4768,9 +4868,9 @@ msgstr "de"
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:81
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:32
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:33
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:76
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:77
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:78
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:102
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:103
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:104
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:59
 #: zotonic_mod_comment/priv/templates/admin_comments.tpl:31
 #: zotonic_mod_oauth2/priv/templates/_oauth2_apps_list.tpl:14
@@ -4784,7 +4884,7 @@ msgid "d M Y, H:i"
 msgstr "d M Y, H:i"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:192
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:43
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:54
 #: zotonic_mod_comment/priv/templates/admin_comments.tpl:39
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:99
 msgid "delete"
@@ -4801,8 +4901,8 @@ msgstr "por exemplo, pode mudar"
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:69
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:77
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:38
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:87
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:46
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:113
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:57
 #: zotonic_mod_search/priv/templates/_search_view_list_item.media.tpl:21
 #: zotonic_mod_search/priv/templates/_search_view_list_item.tpl:16
 msgid "edit"
@@ -4829,7 +4929,7 @@ msgid "in content group"
 msgstr "no grupo de conteúdo"
 
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:84
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:15
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:11
 msgid "matching"
 msgstr "Coincidindo"
 
@@ -4911,7 +5011,7 @@ msgstr "{count} itens"
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:221
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:141
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:57
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:98
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:112
 msgid "{n} items found."
 msgstr "{n} itens encontrados."
 
@@ -4950,7 +5050,7 @@ msgid "Drag categories to the place where you want them in the hierarchy."
 msgstr "Arraste as categorias para o local onde você as deseja na hierarquia."
 
 #: zotonic_mod_admin_category/priv/templates/admin_category_sorter.tpl:21
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:45
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:47
 msgid "How does this work?"
 msgstr "Como é que isso funciona?"
 
@@ -5279,7 +5379,7 @@ msgstr "Abra o certificado importado, expanda a opção “Confiança” e selec
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:151
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:155
 #: zotonic_mod_authentication/priv/templates/logon_confirm_form.tpl:15
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:97
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:104
 #: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:202
 msgid "Password"
 msgstr "Senha"
@@ -5367,7 +5467,7 @@ msgid "Self signed certificate"
 msgstr "Certificado autoassinado"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:193
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:255
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:270
 #: zotonic_mod_authentication/priv/templates/_logon_reminder_admin_form_fields.tpl:21
 #: zotonic_mod_authentication/priv/templates/_logon_reminder_form_fields.tpl:17
 #: zotonic_mod_comment/priv/templates/_comments_form.tpl:49
@@ -5484,11 +5584,11 @@ msgstr "Usar retransmissão para enviar e-mail"
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:88
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:2
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:3
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:53
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:77
 #: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:81
 #: zotonic_mod_authentication/priv/templates/email_password_reset.tpl:21
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:77
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:79
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:84
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:86
 msgid "Username"
 msgstr "Nome do usuário"
 
@@ -5616,7 +5716,7 @@ msgstr "Sim, descartar alterações"
 msgid "till"
 msgstr "até"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:72
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:97
 msgid "(that's you)"
 msgstr "(é você)"
 
@@ -5625,7 +5725,7 @@ msgid "A secure password is prefilled, replace if needed."
 msgstr "Uma senha segura é pré-preenchida, substitua se necessário."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:11
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:26
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:28
 #: zotonic_mod_translation/priv/templates/_dialog_language_edit_detail_item.tpl:25
 msgid "Add"
 msgstr "Adicionar"
@@ -5633,6 +5733,10 @@ msgstr "Adicionar"
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:63
 msgid "Add a new user"
 msgstr "Adicionar um novo usuário"
+
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:36
+msgid "Add an email address to this user to send a welcome email."
+msgstr "Adicione um endereço de e-mail a este usuário para enviar um e-mail de boas-vindas."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:9
 msgid "Add e-mail address"
@@ -5642,7 +5746,7 @@ msgstr "Adicionar endereço de e-mail"
 msgid "Add user"
 msgstr "Adicionar usuário"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:39
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:40
 msgid "Also show persons without user account"
 msgstr "Mostrar também pessoas sem conta de usuário"
 
@@ -5650,7 +5754,7 @@ msgstr "Mostrar também pessoas sem conta de usuário"
 msgid "Are you sure you want to delete the username from"
 msgstr "Tem certeza de que deseja excluir o nome de usuário de"
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:329
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:344
 msgid "Are you sure you want to delete this entry?"
 msgstr "Tem certeza de que deseja excluir esta entrada?"
 
@@ -5663,7 +5767,7 @@ msgstr "Tem certeza de que deseja excluir esta entrada?"
 msgid "Blocked"
 msgstr "Bloqueado"
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:129
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:140
 msgid "Changed the username."
 msgstr "Nome de usuário alterado."
 
@@ -5688,6 +5792,10 @@ msgstr "Confirmar exclusão do usuário"
 msgid "Could not create the user. Sorry."
 msgstr "Não foi possível criar o usuário. Desculpe."
 
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:48
+msgid "Default order"
+msgstr "Ordem padrão"
+
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:21
 msgid "Delete Username"
 msgstr "Excluir nome de usuário"
@@ -5702,14 +5810,22 @@ msgstr "Excluir este endereço de e-mail"
 msgid "Delete username"
 msgstr "Excluir nome de usuário"
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:103
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:104
 msgid "Deleted the user account."
 msgstr "Conta de usuário excluída."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:9
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:52
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:76
 msgid "Display name"
 msgstr "Nome de exibição"
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:50
+msgid "Display name (A–Z)"
+msgstr "Nome de exibição (A–Z)"
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:51
+msgid "Display name (Z–A)"
+msgstr "Nome de exibição (Z–A)"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:124
 msgid "Duplicate username, please choose another username."
@@ -5750,7 +5866,7 @@ msgstr "Status do e-mail"
 msgid "Enter a unique username and password. Usernames and passwords are case sensitive, so be careful when entering them."
 msgstr "Digite um nome de usuário e senha exclusivos. Nomes de usuário e senhas diferenciam maiúsculas de minúsculas, portanto, tenha cuidado ao digitá-los."
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:21
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:17
 msgid "Every page/person can be made into a user on the edit page. The difference between a user and a normal page is only that the former has logon credentials attached to its page record."
 msgstr "Cada página/pessoa pode ser transformada em usuário na página de edição. A diferença entre um usuário e uma página normal é apenas que o primeiro tem credenciais de logon anexadas ao registro da página."
 
@@ -5789,9 +5905,13 @@ msgstr "Se você não conhece este site, ignore este e-mail. Talvez alguém tenh
 msgid "If you don’t know your password, click on <i>Forgot your password?</i> at the login."
 msgstr "Caso não saiba sua senha, clique em <i>Esqueceu sua senha?</i> no login."
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:55
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:80
 msgid "Last logon"
 msgstr "Último logon"
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:55
+msgid "Least recently modified first"
+msgstr "Primeiro o menos modificado recentemente"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:36
 msgid "Leave empty to not change the password."
@@ -5802,7 +5922,7 @@ msgstr "Deixe em branco para não alterar a senha."
 msgid "Log on as this user"
 msgstr "Faça logon como este usuário"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:27
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:23
 msgid "Make a new user"
 msgstr "Criar um novo usuário"
 
@@ -5818,6 +5938,10 @@ msgstr "Minha página"
 msgid "Name and e-mail address"
 msgstr "Nome e endereço de e-mail"
 
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:35
+msgid "Name or username"
+msgstr "Nome ou nome de usuário"
+
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:26
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:27
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:17
@@ -5825,7 +5949,11 @@ msgstr "Nome e endereço de e-mail"
 msgid "New password"
 msgstr "Nova Senha"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:96
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:52
+msgid "Newest accounts first"
+msgstr "Contas mais recentes primeiro"
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:122
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_results.tpl:12
 msgid "No users found."
 msgstr "Usuários não encontrados."
@@ -5837,6 +5965,10 @@ msgstr "Nenhum endereço de e-mail verificado."
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:66
 msgid "No verified e-mail addresses. Please add one below."
 msgstr "Nenhum endereço de e-mail verificado. Adicione um abaixo."
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:53
+msgid "Oldest accounts first"
+msgstr "Primeiro as contas mais antigas"
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:12
 #: zotonic_mod_signup/priv/templates/signup_confirm.tpl:9
@@ -5856,9 +5988,9 @@ msgstr "Somente administradores podem excluir nomes de usuário."
 msgid "Only an administrator can delete usernames."
 msgstr "Apenas um administrador pode excluir nomes de usuário."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:95
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:109
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:155
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:96
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:110
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:166
 msgid "Only an administrator or the user him/herself can set a password."
 msgstr "Somente um administrador ou o próprio usuário pode definir uma senha."
 
@@ -5870,10 +6002,18 @@ msgstr "por favor verifique seu endereço de email"
 msgid "Random secure password:"
 msgstr "Senha segura aleatória:"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:7
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:54
+msgid "Recently modified first"
+msgstr "Modificações mais recentes em primeiro lugar"
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:33
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:7
 msgid "Search users"
 msgstr "Pesquisar usuários"
+
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:31
+msgid "Send the saved username and login instructions without changing the password."
+msgstr "Envie o nome de usuário salvo e as instruções de login sem alterar a senha."
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:23
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:46
@@ -5884,14 +6024,18 @@ msgstr "Enviar e-mail de verificação"
 msgid "Send welcome e-mail"
 msgstr "Enviar e-mail de boas-vindas"
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:269
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:280
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:33
+msgid "Send welcome email"
+msgstr "Enviar e-mail de boas-vindas"
+
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:284
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:295
 msgid "Sent verification e-mail."
 msgstr "E-mail de verificação enviado."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_basics_user.tpl:9
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:7
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:89
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:90
 msgid "Set username / password"
 msgstr "Definir nome de usuário/senha"
 
@@ -5908,11 +6052,11 @@ msgstr "Desculpe"
 msgid "Sorry, this username is already in use. Please try another one."
 msgstr "Desculpe, este nome de usuário já está em uso. Por favor, tente outro."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:289
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:304
 msgid "Sorry, you are not allowed to verify this email address."
 msgstr "Desculpe, você não tem permissão para verificar este endereço de e-mail."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:97
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:98
 msgid "Sorry, you cannot remove your own username."
 msgstr "Desculpe, você não pode excluir seu próprio nome de usuário."
 
@@ -5922,15 +6066,15 @@ msgstr "Desculpe, você não pode excluir seu próprio nome de usuário."
 msgid "Thank you"
 msgstr "Obrigada"
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:377
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:392
 msgid "The address is invalid."
 msgstr "O endereço é inválido."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:99
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:100
 msgid "The admin user cannot be removed."
 msgstr "O usuário “admin” não pode ser removido."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:282
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:297
 msgid "The e-mail address has been verified."
 msgstr "O endereço de e-mail foi verificado."
 
@@ -5938,7 +6082,7 @@ msgstr "O endereço de e-mail foi verificado."
 msgid "The email address {email} was added to your personal information on {site}."
 msgstr "O endereço de e-mail {email} foi adicionado às suas informações pessoais no site {site}."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:150
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:161
 msgid "The new username/ password has been set."
 msgstr "O novo nome de usuário/senha foi definido."
 
@@ -5946,10 +6090,18 @@ msgstr "O novo nome de usuário/senha foi definido."
 msgid "The password of the admin user cannot be changed in the database. Please edit your site’s configuration file in <tt>priv/zotonic_site.config</tt> if you want to change the admin password."
 msgstr "A senha do usuário administrador não pode ser alterada no banco de dados. Edite o arquivo de configuração do seu site em <tt>priv/zotonic_site.config</tt> se desejar alterar a senha do administrador."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:132
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:138
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:143
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:149
 msgid "The username is already in use, please try another."
 msgstr "O nome de usuário já está em uso, tente outro."
+
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:120
+msgid "The welcome email could not be queued. Please try again later."
+msgstr "Não foi possível colocar o e-mail de boas-vindas na fila. Tente novamente mais tarde."
+
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:116
+msgid "The welcome email has been queued."
+msgstr "O e-mail de boas-vindas foi colocado na fila."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_delete_username.erl:61
 msgid "There is no username coupled to this person."
@@ -5959,7 +6111,7 @@ msgstr "Não há nome de usuário associado a esta pessoa."
 msgid "This can't be undone. The username and password will be lost forever."
 msgstr "Isso não pode ser desfeito. O nome de usuário e a senha serão perdidos para sempre."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:316
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:331
 msgid "This is not a valid e-mail address."
 msgstr "Este não é um endereço de e-mail válido."
 
@@ -5971,11 +6123,19 @@ msgstr "Essa pessoa também é um usuário."
 msgid "This person is not yet a user."
 msgstr "Esta pessoa ainda não é um usuário."
 
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:117
+msgid "This user has no email address."
+msgstr "Esse usuário não possui endereço de e-mail."
+
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:118
+msgid "This user has no username."
+msgstr "Este usuário não tem nome de usuário."
+
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:29
 msgid "This verification key is unknown."
 msgstr "Esta chave de verificação é desconhecida."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:252
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:267
 msgid "This will send a verification e-mail to "
 msgstr "Isso enviará um e-mail de verificação para "
 
@@ -6017,12 +6177,12 @@ msgid "Username has been deleted."
 msgstr "O nome de usuário foi excluído."
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:3
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:15
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:236
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:11
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:251
 msgid "Users"
 msgstr "Usuários"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:17
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:13
 msgid "Users Overview"
 msgstr "Visão geral dos usuários"
 
@@ -6052,17 +6212,21 @@ msgstr "Quando você adiciona credenciais a uma pessoa, a pessoa se torna um usu
 msgid "You are not allowed to create the person page."
 msgstr "Você não tem permissão para criar a página pessoal."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:106
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:107
 msgid "You are not allowed to delete this user account."
 msgstr "Você não tem permissão para excluir esta conta de usuário."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:323
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:350
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:384
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:338
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:365
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:399
 msgid "You are not allowed to edit identities."
 msgstr "Você não tem permissão para editar identidades."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:401
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:119
+msgid "You are not allowed to send a welcome email to this user."
+msgstr "Você não tem permissão para enviar um e-mail de boas-vindas a este usuário."
+
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:416
 msgid "You are not allowed to switch users."
 msgstr "Você não tem permissão para trocar de usuário."
 
@@ -6079,7 +6243,7 @@ msgstr "Agora você pode fazer login no administrador, no seguinte URL:"
 msgid "You have been granted access to"
 msgstr "Você recebeu acesso a"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:30
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:26
 msgid "You need to be an administrator to add users."
 msgstr "Você precisa ser um administrador para adicionar usuários."
 
@@ -6106,7 +6270,7 @@ msgstr "Seus dados de login para"
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:19
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:42
 #: zotonic_mod_authentication/priv/templates/logon_error/message.tooshort.tpl:1
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:108
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:115
 msgid "Your new password is too short or not strong enough. Use a: uppercase letter, lowercase letter, number, and symbol."
 msgstr "Sua nova senha é muito curta ou não é forte o suficiente. Use uma letra maiúscula, uma letra minúscula, um número e um símbolo."
 
@@ -6114,7 +6278,7 @@ msgstr "Sua nova senha é muito curta ou não é forte o suficiente. Use uma let
 msgid "Your username is:"
 msgstr "Seu nome de usuário é:"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:84
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:110
 msgid "set username / password"
 msgstr "definir nome de usuário/senha"
 
@@ -6300,6 +6464,7 @@ msgid "This site does not have a keyword category."
 msgstr "Este site não possui uma categoria de palavras-chave."
 
 #: zotonic_mod_admin_keyword/priv/templates/admin_keyword.tpl:127
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:31
 msgid "Usage"
 msgstr "Uso"
 
@@ -6574,7 +6739,7 @@ msgid "Search modules…"
 msgstr "Pesquisar módulos…"
 
 #: zotonic_mod_admin_modules/src/controllers/controller_admin_module_manager.erl:82
-#: zotonic_mod_search/src/mod_search.erl:201
+#: zotonic_mod_search/src/mod_search.erl:209
 #: zotonic_mod_survey/src/support/survey_admin.erl:40
 #: zotonic_mod_survey/src/support/survey_admin.erl:62
 #: zotonic_mod_survey/src/support/survey_admin.erl:107
@@ -6618,7 +6783,7 @@ msgid "A predicate denotes traits or aspects of a page and expresses a relations
 msgstr "Um predicado denota traços ou aspectos de uma página e expressa uma relação entre duas páginas.\n"
 "    A relação é sempre dirigida, do sujeito ao objeto.<br/>Predicados são definidos em ontologias como <a href=\"http://sioc-project.org/\">SIOC</a>. Nesta página você pode definir os predicados conhecidos do Zotonic."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:25
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:75
 msgid "All Predicates"
 msgstr "Todos os predicados"
 
@@ -6677,7 +6842,7 @@ msgstr "Não mostrar na lista de conexões da página de edição do recurso."
 msgid "Enter the title of the new predicate:"
 msgstr "Digite o título do novo predicado:"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:28
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:78
 msgid "Filter on predicate"
 msgstr "Filtrar por predicado"
 
@@ -6717,6 +6882,10 @@ msgstr "Ocultar páginas e conexões adicionadas anteriormente."
 msgid "Ignore these connections when cleaning up dependent pages."
 msgstr "Ignore essas conexões ao limpar páginas dependentes."
 
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:44
+msgid "In use"
+msgstr "Em uso"
+
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:85
 msgid "Insert new connections before existing connections."
 msgstr "Insira novas conexões antes das conexões existentes."
@@ -6734,6 +6903,10 @@ msgstr "Faça um novo predicado"
 msgid "Make predicate"
 msgstr "Fazer predicado"
 
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:46
+msgid "No connections"
+msgstr "Sem conexões"
+
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:107
 msgid "No page connections found."
 msgstr "Nenhuma conexão de página encontrada."
@@ -6742,7 +6915,7 @@ msgstr "Nenhuma conexão de página encontrada."
 msgid "No page connections with the predicate:"
 msgstr "Nenhuma conexão de página com o predicado:"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:54
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:65
 msgid "No predicates found."
 msgstr "Nenhum predicado encontrado."
 
@@ -6752,6 +6925,7 @@ msgid "No such page or page not visible."
 msgstr "Não existe tal página ou a página não está visível."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:21
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:64
 msgid "Object"
 msgstr "Objeto"
 
@@ -6772,7 +6946,7 @@ msgstr "Ou clique em <strong>Excluir todas as conexões</strong> para excluir to
 msgid "Page connections graph"
 msgstr "Grafo de conexões entre páginas"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:49
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:15
 msgid "Page connections overview"
 msgstr "Visão geral das conexões de página"
 
@@ -6788,6 +6962,10 @@ msgstr "Caminho"
 #: zotonic_mod_admin_predicate/src/mod_admin_predicate.erl:226
 msgid "Predicates"
 msgstr "Predicados"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:71
+msgid "Predicates without connections may still be used in templates or code."
+msgstr "Os predicados sem conexões ainda podem ser usados em modelos ou no código."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15
@@ -6805,6 +6983,15 @@ msgstr "Remover filtro de predicado"
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:7
 msgid "Remove subject filter"
 msgstr "Remover filtro de sujeito"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:58
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:59
+msgid "Search connections"
+msgstr "Pesquisar conexões"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:60
+msgid "Search in"
+msgstr "Pesquisar em"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:3
 msgid "Selected page"
@@ -6844,8 +7031,13 @@ msgid "Step back"
 msgstr "Dê um passo para trás"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:5
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:63
 msgid "Subject"
 msgstr "Sujeito"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:62
+msgid "Subject or object"
+msgstr "Sujeito ou objeto"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:115
 msgid "The direction (from/to) of this predicate is reversed from the normal definition."
@@ -6891,7 +7083,7 @@ msgstr "Para categoria"
 msgid "Too many connections"
 msgstr "Excesso de conexões"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:29
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:30
 msgid "URI"
 msgstr "URI"
 
@@ -6907,7 +7099,7 @@ msgstr "Geralmente novas conexões são inseridas após conexões existentes. Ma
 msgid "Valid between"
 msgstr "Válido entre"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:52
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:18
 msgid "View {predicate} references from {subject} to {object}."
 msgstr "Veja as referências de {predicate} de {subject} a {object}."
 
@@ -6927,11 +7119,11 @@ msgstr "Ampliar"
 msgid "Zoom Out"
 msgstr "Reduzir o zoom"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:58
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:24
 msgid "any object"
 msgstr "qualquer objeto"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:55
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:21
 msgid "any subject"
 msgstr "qualquer sujeito"
 
@@ -7372,7 +7564,7 @@ msgstr "Detalhes e retenção do histórico"
 msgid "Includes incomplete or unrecorded intervals"
 msgstr "Inclui intervalos incompletos ou não registrados"
 
-#: zotonic_mod_analytics/src/models/m_analytics.erl:351
+#: zotonic_mod_analytics/src/models/m_analytics.erl:363
 msgid "Invalid resource reference"
 msgstr "Referência inválida ao recurso"
 
@@ -7489,7 +7681,7 @@ msgstr "Solicitações de páginas — páginas HTML públicas exibidas com suce
 msgid "Page — public resource ID"
 msgstr "Página — ID do recurso público"
 
-#: zotonic_mod_analytics/src/models/m_analytics.erl:338
+#: zotonic_mod_analytics/src/models/m_analytics.erl:346
 msgid "Pages without a resource ID"
 msgstr "Páginas sem um ID de recurso"
 
@@ -7671,7 +7863,7 @@ msgstr "Este esquema de evento não está disponível."
 msgid "Traffic — crawler, other or unknown"
 msgstr "Tráfego — robô de rastreamento, outro ou desconhecido"
 
-#: zotonic_mod_analytics/src/models/m_analytics.erl:349
+#: zotonic_mod_analytics/src/models/m_analytics.erl:361
 msgid "Unavailable content"
 msgstr "Conteúdo indisponível"
 
@@ -7991,10 +8183,6 @@ msgstr "Código de verificação de dois fatores"
 msgid "Type the code generated by your app"
 msgstr "Digite o código gerado pelo seu aplicativo"
 
-#: zotonic_mod_auth2fa/priv/templates/admin_auth2fa_config.tpl:84
-msgid "User group"
-msgstr "Grupo de usuários"
-
 #: zotonic_mod_auth2fa/priv/templates/admin_auth2fa_config.tpl:77
 msgid "User group configuration"
 msgstr "Configuração do grupo de usuários"
@@ -8028,6 +8216,10 @@ msgstr "Sessões ativas na última hora"
 #: zotonic_mod_authentication/priv/templates/_dialog_session_close.tpl:4
 msgid "Afterwards, you'll be asked to log in again."
 msgstr "Depois, você será solicitado a efetuar login novamente."
+
+#: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:16
+msgid "Agree and continue"
+msgstr "Concordar e continuar"
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:107
 msgid "Already connected"
@@ -8131,6 +8323,10 @@ msgstr "Falha de confirmação"
 msgid "Continue"
 msgstr "Continuar"
 
+#: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:13
+msgid "Could not save your agreement. Please try again."
+msgstr "Não foi possível salvar seu consentimento. Tente novamente."
+
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:2
 msgid "Current password"
 msgstr "Senha atual"
@@ -8197,7 +8393,7 @@ msgstr "Esperava outra conta"
 
 #: zotonic_mod_authentication/priv/templates/admin_authentication_services.tpl:3
 #: zotonic_mod_authentication/priv/templates/admin_authentication_services.tpl:7
-#: zotonic_mod_authentication/src/mod_authentication.erl:416
+#: zotonic_mod_authentication/src/mod_authentication.erl:451
 msgid "External Services"
 msgstr "Serviços externos"
 
@@ -8267,8 +8463,9 @@ msgstr "Como redefinir sua senha"
 msgid "However this email address does not belong to one of our users or you have simply not added a password yet so that you will not be able to change it."
 msgstr "No entanto, esse endereço de e-mail não pertence a um de nossos usuários ou você simplesmente ainda não adicionou uma senha e, portanto, não poderá alterá-la."
 
+#: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:11
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:33
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:155
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:163
 msgid "I agree to the Terms of Service and the Privacy policies."
 msgstr "Concordo com os Termos de Serviço e com as Políticas de Privacidade."
 
@@ -8328,8 +8525,8 @@ msgstr "Visto pela última vez"
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:197
 #: zotonic_mod_authentication/priv/templates/_logon_off.tpl:4
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:22
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:199
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:208
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:207
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:216
 msgid "Log in"
 msgstr "Conecte-se"
 
@@ -8347,6 +8544,7 @@ msgstr "Faça login com sua conta {site} existente para conectar as contas. Voc�
 msgid "Log on with"
 msgstr "Faça logon com"
 
+#: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:15
 #: zotonic_mod_authentication/priv/templates/_logon_off.tpl:2
 #: zotonic_mod_authentication/priv/templates/logon.tpl:41
 msgid "Log out"
@@ -8453,7 +8651,7 @@ msgid "Please use a different method to sign in. You can’t sign in using a use
 msgstr "Use um método diferente para fazer login. Você não pode fazer login usando um nome de usuário e uma senha."
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:44
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:167
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:175
 msgid "Privacy policies"
 msgstr "Políticas de privacidade"
 
@@ -8528,7 +8726,7 @@ msgid "Stay logged on unless I log off."
 msgstr "Fique conectado a menos que eu faça logoff."
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:41
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:164
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:172
 msgid "Terms of Service"
 msgstr "Termos de serviço"
 
@@ -8567,6 +8765,10 @@ msgstr "Ocorreu um problema ao autenticar com {service}."
 #: zotonic_mod_authentication/priv/templates/sessions.tpl:144
 msgid "This is you"
 msgstr "Este é você"
+
+#: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:4
+msgid "To continue, please agree to the updated Terms of Service and Privacy policies."
+msgstr "Para continuar, aceite os Termos de Serviço e as Políticas de Privacidade atualizados."
 
 #: zotonic_mod_authentication/priv/templates/logon_error/message.set_passcode.tpl:2
 msgid "To sign in you must have two-factor authentication enabled."
@@ -8653,7 +8855,7 @@ msgid "You can log in using the following external service"
 msgstr "Você pode fazer login usando o seguinte serviço externo"
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:39
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:162
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:170
 msgid "You can read them here:"
 msgstr "Você pode lê-los aqui:"
 
@@ -11531,6 +11733,10 @@ msgstr "Você não tem permissão para visualizar este arquivo de mídia."
 msgid "An RSA key pair has been generated to sign outgoing email."
 msgstr "Foi gerado um par de chaves RSA para assinar e-mails enviados."
 
+#: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:56
+msgid "Check DNS"
+msgstr "Verificar o DNS"
+
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:40
 msgid "Copy the DNS TXT record value to the clipboard."
 msgstr "Copie o valor do registro TXT do DNS para a área de transferência."
@@ -11543,13 +11749,37 @@ msgstr "Copie o nome DNS para a área de transferência."
 msgid "DKIM e-mail signing setup"
 msgstr "Configuração de assinatura de e-mail DKIM"
 
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:10
+msgid "More than one TXT record was found. Publish a single DKIM record for this selector."
+msgstr "Foi encontrado mais de um registro TXT. Publique um único registro DKIM para este seletor."
+
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:6
+msgid "No DKIM TXT record was found. Add the DNS record shown above."
+msgstr "Não foi encontrado nenhum registro TXT do DKIM. Adicione o registro DNS mostrado acima."
+
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:14
+msgid "The DNS check could not be completed. Please try again later."
+msgstr "Não foi possível concluir a verificação do DNS. Tente novamente mais tarde."
+
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:8
+msgid "The DNS record does not match this site's DKIM key. Check the name and value shown above."
+msgstr "O registro DNS não corresponde à chave DKIM deste site. Verifique o nome e o valor exibidos acima."
+
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:2
+msgid "The authoritative DNS record matches this site's DKIM key."
+msgstr "O registro DNS de referência corresponde à chave DKIM deste site."
+
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:16
 msgid "To complete the DKIM setup, add a TXT record to your domain’s DNS settings using the name and value below."
 msgstr "Para concluir a configuração do DKIM, adicione um registro TXT às configurações de DNS do seu domínio usando o nome e o valor abaixo."
 
-#: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:58
+#: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:62
 msgid "When all is setup, you can use the <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://dkimcore.org/c/keycheck\">DKIM keycheck</a> website to verify your domain’s DKIM record."
 msgstr "Quando tudo estiver configurado, você poderá usar o site <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://dkimcore.org/c/keycheck\">DKIM Keycheck</a> para verificar o registro DKIM do seu domínio."
+
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:12
+msgid "You do not have permission to check the DKIM configuration."
+msgstr "Você não tem permissão para verificar a configuração do DKIM."
 
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:35
 msgid "Complete URL of the API on the relaying Zotonic server."
@@ -13886,7 +14116,7 @@ msgstr "Explicação do status do e-mail"
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_status.tpl:14
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:112
 #: zotonic_mod_survey/priv/templates/_survey_result_test_score.tpl:14
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:12
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:13
 #: zotonic_mod_survey/priv/templates/email_survey_result.tpl:54
 #: zotonic_mod_translation/priv/templates/_translation_tree_init.tpl:14
 #: zotonic_site_status/priv/templates/_sites.tpl:17
@@ -16242,6 +16472,66 @@ msgstr "Links de licenças XMP, declarações de direitos e termos de uso. Com o
 msgid "You do not have permission to change these settings."
 msgstr "Você não tem permissão para alterar essas configurações."
 
+#: zotonic_mod_media_text/src/mod_media_text.erl:151
+msgid "Could not queue document text extraction. Check the logs."
+msgstr "Não foi possível colocar a extração do texto do documento na fila. Verifique os registros."
+
+#: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
+msgid "Document text"
+msgstr "Texto do documento"
+
+#: zotonic_mod_media_text/priv/templates/_admin_status_alert.tpl:3
+msgid "Document text extraction"
+msgstr "Extração de texto de documentos"
+
+#: zotonic_mod_media_text/src/mod_media_text.erl:145
+msgid "Document text extraction has been queued. Follow progress on the Status page."
+msgstr "A extração do texto do documento foi colocada na fila. Acompanhe o andamento na página “Status”."
+
+#: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:4
+msgid "Extract document text"
+msgstr "Extrair o texto do documento"
+
+#: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
+msgid "Extract text from all existing PDF, Office, text and JSON files for search indexing. Existing extracted text is refreshed. This runs in the background and can take a long time on large sites."
+msgstr "Extraia o texto de todos os arquivos PDF, Office, de texto e JSON existentes para indexação de pesquisa. O texto já extraído é atualizado. Esse processo é executado em segundo plano e pode demorar bastante em sites de grande porte."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:9
+msgid "Local Xberg is available and local fallback is enabled."
+msgstr "O Xberg local está disponível e o fallback local está ativado."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:7
+msgid "No reachable media runner reports compatible Xberg support. Install Xberg on a media runner and check its connection."
+msgstr "Nenhum media runner acessível indica compatibilidade com o Xberg. Instale o Xberg em um media runner e verifique sua conexão."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:12
+msgid "The media runner configuration is invalid. Check the media processing status."
+msgstr "A configuração do media runner é inválida. Verifique o status do processamento de mídia."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:16
+msgid "This affects PDF and Office documents. Text and JSON extraction do not require Xberg."
+msgstr "Isso afeta documentos em PDF e do Office. A extração de texto e JSON não requer o Xberg."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:14
+msgid "Xberg could not be found or started locally. Install Xberg on the Zotonic host and make it available on the service PATH."
+msgstr "Não foi possível localizar ou iniciar o Xberg localmente. Instale o Xberg no host do Zotonic e torne-o disponível no PATH de serviços."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
+msgid "Xberg is available locally."
+msgstr "O Xberg está disponível localmente."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
+msgid "Xberg is available on a media runner."
+msgstr "O Xberg está disponível em um media runner."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:5
+msgid "Xberg unavailable"
+msgstr "Xberg indisponível"
+
+#: zotonic_mod_media_text/src/mod_media_text.erl:147
+msgid "You do not have permission to perform this action."
+msgstr "Você não tem permissão para realizar essa ação."
+
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
 msgstr "Adicionar depois"
@@ -16255,7 +16545,7 @@ msgid "Add below"
 msgstr "Adicionar abaixo"
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:14
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:30
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:32
 msgid "Add bottom"
 msgstr "Adicionar ao final"
 
@@ -16268,16 +16558,16 @@ msgid "Add item"
 msgstr "Adicionar Item"
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:10
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:43
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:45
 msgid "Add menu item"
 msgstr "Adicionar item de menu"
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:13
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:29
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:31
 msgid "Add top"
 msgstr "Adicionar ao início"
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:274
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:276
 msgid "Are you sure you want to remove <b>{title}</b> and all indented items below it?"
 msgstr "Tem certeza de que deseja remover <b>{title}</b> e todos os itens recuados abaixo dele?"
 
@@ -16298,20 +16588,16 @@ msgstr "Clique em <strong>Adicionar item de menu</strong> ou <strong>Item de men
 msgid "Copy of:"
 msgstr "Cópia de:"
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:288
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:290
 msgid "Could not check the selected items. Please try again."
 msgstr "Não foi possível verificar os itens selecionados. Tente novamente."
 
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:48
-msgid "Create an (optionally) nested navigation menu for this site."
-msgstr "Crie um menu de navegação aninhado (opcionalmente) para este site."
-
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:263
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:265
 msgid "Deleted dependent pages can be recovered from the deleted pages overview."
 msgstr "As páginas dependentes excluídas podem ser recuperadas na visão geral das páginas excluídas."
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:262
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:263
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:264
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:265
 msgid "Dependent pages may also be deleted."
 msgstr "As páginas dependentes também podem ser excluídas."
 
@@ -16319,25 +16605,21 @@ msgstr "As páginas dependentes também podem ser excluídas."
 msgid "Drag elements here to remove them"
 msgstr "Arraste os elementos aqui para removê-los"
 
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:54
+msgid "Drag items to change their order. Indent an item to place it below a parent."
+msgstr "Arraste os itens para alterar sua ordem. Recue um item para colocá-lo abaixo de um item pai."
+
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:21
 msgid "Drag menu items in the menu up, down, left or right to structure the menu."
 msgstr "Arraste os itens do menu para cima, para baixo, para a esquerda ou para a direita para estruturar o menu."
 
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:51
-msgid "Drag pages to the place where you want them in the hierarchy."
-msgstr "Arraste as páginas para o local onde você as deseja na hierarquia."
-
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:63
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:66
 msgid "Empty hierarchy"
 msgstr "Hierarquia vazia"
 
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:74
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:77
 msgid "Hierarchies can be defined for any existing category."
 msgstr "As hierarquias podem ser definidas para qualquer categoria existente."
-
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:14
-msgid "Hierarchy for"
-msgstr "Hierarquia para"
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:3
 #: zotonic_mod_menu/src/mod_menu.erl:152
@@ -16348,6 +16630,10 @@ msgstr "Menu"
 msgid "Menu maintenance"
 msgstr "Manutenção do menu"
 
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:51
+msgid "Organize these items in a hierarchy."
+msgstr "Organize esses itens em uma hierarquia."
+
 #: zotonic_mod_menu/priv/templates/_admin_menu_maintenance.tpl:3
 msgid "Rebuild menu connections"
 msgstr "Recriar conexões do menu"
@@ -16356,20 +16642,20 @@ msgstr "Recriar conexões do menu"
 msgid "Sorry, can’t copy that page."
 msgstr "Não é possível copiar essa página."
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:262
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:264
 msgid "THIS CAN NOT BE UNDONE!"
 msgstr "ISTO NÃO PODE SER DESFEITO!"
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:153
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:155
 msgid "This item is already in the hierarchy. Every item can only occur once."
 msgstr "Este item já está na hierarquia. Cada item só pode ocorrer uma vez."
 
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:73
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:76
 msgid "Unknown category"
 msgstr "Categoria desconhecida"
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:261
 #: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:263
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:265
 msgid "You can undo this change by restoring a previous revision."
 msgstr "Você pode desfazer essa alteração restaurando uma revisão anterior."
 
@@ -17185,7 +17471,7 @@ msgstr "Reconstruir facetas de pesquisa"
 msgid "Rebuild the faceted search table by reindexing all pages."
 msgstr "Recrie a tabela de pesquisa facetada reindexando todas as páginas."
 
-#: zotonic_mod_search/src/mod_search.erl:199
+#: zotonic_mod_search/src/mod_search.erl:207
 msgid "Rebuilding the faceted search table."
 msgstr "Reconstruindo a tabela de pesquisa facetada."
 
@@ -17536,7 +17822,7 @@ msgstr "Confirme minha conta."
 msgid "Confirming..."
 msgstr "Confirmando..."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:119
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:126
 msgid "Copy the password to the clipboard."
 msgstr "Copie a senha para a área de transferência."
 
@@ -17556,15 +17842,15 @@ msgstr "Não foi você quem iniciou esse cadastro?"
 msgid "Didn’t receive the email?"
 msgstr "Não recebeu o e-mail?"
 
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:664
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:671
 msgid "Email address mismatch"
 msgstr "Discrepância no endereço de e-mail"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:106
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:113
 msgid "Enter a password"
 msgstr "insira uma senha"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:82
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:89
 msgid "Enter a username"
 msgstr "Digite um nome de usuário"
 
@@ -17572,11 +17858,11 @@ msgstr "Digite um nome de usuário"
 msgid "Enter code"
 msgstr "Digite o código"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:37
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:44
 msgid "Enter first name"
 msgstr "Digite o nome"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:60
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:67
 msgid "Enter last name"
 msgstr "Digite o sobrenome"
 
@@ -17584,11 +17870,11 @@ msgstr "Digite o sobrenome"
 msgid "Enter the code only on the signup page. Do not share it with anyone."
 msgstr "Digite o código apenas na página de cadastro. Não o compartilhe com ninguém."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:115
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:122
 msgid "Generate a new and secure password."
 msgstr "Crie uma senha nova e segura."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:116
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:123
 msgid "Generate a secure password"
 msgstr "Gerar uma senha segura"
 
@@ -17600,8 +17886,8 @@ msgstr "Espero vê-lo em breve."
 msgid "If you already have an account, <a href=\"{url}\" id=\"back_to_logon\">log in now</a>."
 msgstr "Se você já tem uma conta, <a href=\"{url}\" id=\"back_to_logon\">faça login agora</a>."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:55
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:58
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:62
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:65
 msgid "Last name"
 msgstr "Sobrenome"
 
@@ -17630,7 +17916,7 @@ msgid "Resend code"
 msgstr "Reenviar código"
 
 #: zotonic_mod_signup/priv/templates/_signup_box.tpl:13
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:189
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:197
 #: zotonic_mod_signup/priv/templates/signup.tpl:3
 msgid "Sign Up"
 msgstr "Inscrever-se"
@@ -17643,11 +17929,11 @@ msgstr "Inscrever-se"
 msgid "Something went wrong, please retry again later."
 msgstr "Ocorreu um erro. Por favor, tente novamente mais tarde."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:213
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:221
 msgid "Something went wrong. Please try again later."
 msgstr "Ocorreu um erro. Por favor, tente novamente mais tarde."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:219
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:227
 msgid "Sorry, you already have an account. Maybe your account here was suspended."
 msgstr "Desculpe, você já tem uma conta. Talvez sua conta aqui tenha sido suspensa."
 
@@ -17663,16 +17949,20 @@ msgstr "Obrigado por se cadastrar. Confirme seu endereço de e-mail para ativar 
 msgid "The code you entered is incorrect. Please try again."
 msgstr "O código digitado está incorreto. Por favor, tente novamente."
 
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:665
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:672
 msgid "The email address you entered does not match the email address you provided in the previous step. Please check your input and try again."
 msgstr "O endereço de e-mail que você digitou não corresponde ao endereço de e-mail fornecido na etapa anterior. Verifique o que digitou e tente novamente."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:196
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:205
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:641
+msgid "The terms have changed. Please reload this page and review them before signing up."
+msgstr "Os termos foram alterados. Por favor, atualize esta página e leia-os antes de se cadastrar."
+
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:204
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:213
 msgid "There is already an account connected to your email address."
 msgstr "Já existe uma conta vinculada ao seu endereço de e-mail."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:89
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:96
 msgid "There is already an account with this username."
 msgstr "Já existe uma conta com esse nome de usuário."
 
@@ -17684,7 +17974,7 @@ msgstr "Este código expira em 10 minutos."
 msgid "To continue, enter this code on the signup page:"
 msgstr "Para continuar, insira este código na página de cadastro:"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:182
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:190
 msgid "To sign up you must agree with the Terms of Service and Privacy policies."
 msgstr "Para se inscrever, você deve concordar com os Termos de Serviço e as políticas de privacidade."
 
@@ -17700,7 +17990,7 @@ msgstr "Código de verificação"
 msgid "We have sent a code to <strong>{email}</strong> to confirm your email address."
 msgstr "Enviamos um código para <strong>{email}</strong> para confirmar seu endereço de e-mail."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:148
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:156
 msgid "We will be very careful with all the information given to us and will never give your name or address away without your permission. We do have some rules that we need you to agree with."
 msgstr "Seremos muito cuidadosos com todas as informações que nos forem fornecidas e nunca divulgaremos seu nome ou endereço sem sua permissão. Temos algumas regras com as quais precisamos que você concorde."
 
@@ -17736,7 +18026,7 @@ msgstr "Você pode se cadastrar usando o serviço externo a seguir."
 msgid "You might have confirmed your account twice so that the account is already confirmed. If so, try logging in.<br>If that doesn’t work, make sure you copied the link correctly and try again."
 msgstr "Você pode ter confirmado sua conta duas vezes para que a conta já esteja confirmada. Se sim, tente fazer login.<br>Se isso não funcionar, certifique-se de ter copiado o link corretamente e tente novamente."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:175
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:183
 msgid "You must agree to the Terms in order to sign up."
 msgstr "Você deve concordar com os Termos para se inscrever."
 
@@ -17995,7 +18285,7 @@ msgstr "Os certificados são renovados automaticamente antes de expirarem."
 msgid "Check the following urls:"
 msgstr "Verifique os seguintes urls:"
 
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:228
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:227
 msgid "Could not start fetching the SSL certificate. Try again later."
 msgstr "Não foi possível iniciar a busca do certificado SSL. Tente mais tarde."
 
@@ -18040,7 +18330,7 @@ msgstr "Solicitar certificado"
 msgid "Requesting a certificate from Let’s Encrypt for"
 msgstr "Solicitando um certificado da Let's Encrypt para"
 
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:216
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:215
 msgid "Requesting certificates"
 msgstr "Solicitando certificados"
 
@@ -18048,8 +18338,8 @@ msgstr "Solicitando certificados"
 msgid "Retry the request below."
 msgstr "Repita a solicitação abaixo."
 
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:227
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:235
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:226
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:234
 msgid "SSL Let’s Encrypt Certificate"
 msgstr "Certificado SSL Let's Encrypt"
 
@@ -18097,7 +18387,7 @@ msgstr "Você pode alterar isso configurando <tt>port</tt> no arquivo de configu
 msgid "You can change this by setting <tt>ssl_port</tt> in the <tt>zotonic.config</tt> configuration file."
 msgstr "Você pode alterar isso configurando <tt>ssl_port</tt> no arquivo de configuração <tt>zotonic.config</tt>."
 
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:236
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:235
 msgid "You need to be an administrator to request certificates."
 msgstr "Você precisa ser um administrador para solicitar certificados."
 
@@ -18763,7 +19053,7 @@ msgstr "Várias vezes - cada vez com novos resultados"
 msgid "Narrative"
 msgstr "Narrativa"
 
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:22
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:23
 #: zotonic_mod_survey/priv/templates/email_survey_result.tpl:64
 msgid "Needed for pass"
 msgstr "Mínimo para aprovação"
@@ -18857,7 +19147,7 @@ msgstr "Aprovado?"
 
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:110
 #: zotonic_mod_survey/priv/templates/_survey_result_test_score.tpl:14
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:10
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:11
 #: zotonic_mod_survey/priv/templates/email_survey_result.tpl:52
 #: zotonic_mod_survey/src/models/m_survey.erl:989
 msgid "Passed"
@@ -18897,7 +19187,7 @@ msgid "Please upload your image."
 msgstr "Por favor, carregue sua imagem."
 
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:25
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:18
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:19
 #: zotonic_mod_survey/priv/templates/email_survey_result.tpl:60
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_thurstone.tpl:80
 msgid "Points"
@@ -19493,7 +19783,7 @@ msgstr "Você começou a preencher isso e continuará de onde parou."
 msgid "Your answers will be saved so that you can return later to submit them."
 msgstr "Suas respostas serão salvas para que você possa retornar mais tarde para enviá-las."
 
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:26
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:27
 #: zotonic_mod_survey/priv/templates/email_survey_result.tpl:68
 msgid "Your result"
 msgstr "Seu resultado"
@@ -20740,7 +21030,7 @@ msgstr "Imagem anterior"
 msgid "<b>Note that Zotonic only handles initial check out</b>, after which it is expected that you will handle further git interactions yourself.)"
 msgstr "<b>O Zotonic só realiza o checkout inicial</b>; depois, você terá de gerenciar as demais operações do Git."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:564
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:592
 msgid "A component of the path is not a directory:"
 msgstr "Um componente do caminho não é um diretório:"
 
@@ -20783,11 +21073,11 @@ msgstr "Configurar conexão de banco de dados PostgreSQL"
 msgid "Congratulations, your site has been created and is now running."
 msgstr "Parabéns, seu site foi criado e está em execução."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:170
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:185
 msgid "Copy skeleton files ..."
 msgstr "Copiar arquivos de esqueleto..."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:150
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:158
 msgid "Could not check out Git repository:"
 msgstr "Não foi possível obter uma cópia de trabalho do repositório Git:"
 
@@ -20795,11 +21085,11 @@ msgstr "Não foi possível obter uma cópia de trabalho do repositório Git:"
 msgid "Could not connect to 'postgres' database or create the database."
 msgstr "Não foi possível conectar ao banco de dados 'postgres' ou criar o banco de dados."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:275
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:304
 msgid "Could not create the directory"
 msgstr "Não foi possível criar o diretório"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:569
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:597
 msgid "Could not create the file:"
 msgstr "Não foi possível criar o arquivo:"
 
@@ -20807,15 +21097,15 @@ msgstr "Não foi possível criar o arquivo:"
 msgid "Could not create the schema in the database."
 msgstr "Não foi possível criar o esquema no banco de dados."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:461
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:489
 msgid "Could not create the site directory"
 msgstr "Não foi possível criar o diretório do site"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:154
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:162
 msgid "Could not delete the site dir for the Git checkout:"
 msgstr "Não foi possível excluir o diretório do site para o checkout do Git:"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:559
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:587
 msgid "Disk full creating:"
 msgstr "Disco cheio ao criar:"
 
@@ -20831,7 +21121,7 @@ msgstr "Site vazio, sem modelos etc."
 msgid "Enter a valid hostname like \"www.example.com\" or \"test.local\"."
 msgstr "Insira um nome de host válido, como \"www.example.com\" ou \"test.local\"."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:211
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:240
 msgid "Force compile all Erlang files ..."
 msgstr "Força a compilação de todos os arquivos Erlang ..."
 
@@ -20839,7 +21129,7 @@ msgstr "Força a compilação de todos os arquivos Erlang ..."
 msgid "Git URL"
 msgstr "URL do Git"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:130
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:138
 msgid "Git checkout ..."
 msgstr "Git checkout..."
 
@@ -20867,11 +21157,11 @@ msgstr "Faça logon com nome de usuário <b>admin</b> e senha"
 msgid "Make sure that this hostname has a valid DNS entry or is added to your <tt>/etc/hosts</tt> file."
 msgstr "Certifique-se de que este nome de host tenha uma entrada DNS válida ou seja adicionado ao seu arquivo <tt>/etc/hosts</tt>."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:544
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:572
 msgid "No permission to create the site directory at:"
 msgstr "Sem permissão para criar o diretório do site em:"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:456
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:484
 msgid "Not allowed to create the site directory"
 msgstr "Não é permitido criar o diretório do site"
 
@@ -20936,7 +21226,7 @@ msgstr "O arquivo de configuração em <tt>priv/zotonic_site.config</tt> será s
 msgid "The default database for the schema is <b>{db}</b>."
 msgstr "O banco de dados padrão para o esquema é <b>{db}</b>."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:549
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:577
 msgid "The file or directory already exists:"
 msgstr "O arquivo ou diretório já existe:"
 
@@ -20944,7 +21234,11 @@ msgstr "O arquivo ou diretório já existe:"
 msgid "The hostname is unknown, check your DNS or /etc/hosts file"
 msgstr "O nome do host é desconhecido, verifique seu arquivo DNS ou /etc/hosts"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:554
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:116
+msgid "The local site directory must be empty when using -L."
+msgstr "O diretório local do site deve estar vazio ao usar a opção -L."
+
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:582
 msgid "The parent directory does not exist:"
 msgstr "O diretório pai não existe:"
 
@@ -20960,11 +21254,11 @@ msgstr "O esqueleto fornece modelos e conteúdo para um site."
 msgid "There is already a file or directory named"
 msgstr "Já existe um arquivo ou diretório chamado"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:516
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:544
 msgid "This name is reserved"
 msgstr "Este nome está reservado"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:520
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:548
 msgid "This name is taken by another Erlang module"
 msgstr "Este nome é usado por outro módulo Erlang"
 

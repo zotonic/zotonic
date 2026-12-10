@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 15:47\n"
+"PO-Revision-Date: 2026-12-10 16:01\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
 "MIME-Version: 1.0\n"
@@ -178,13 +178,69 @@ msgstr[1] "{n} roky"
 msgstr[2] "{n} roku"
 msgstr[3] "{n} lety"
 
+#: zotonic_core/src/support/z_validation.erl:51
+msgid "Must be {n} character long."
+msgid_plural "Must be {n} characters long."
+msgstr[0] "Musí obsahovat přesně {n} znak."
+msgstr[1] "Musí obsahovat přesně {n} znaky."
+msgstr[2] "Musí obsahovat přesně {n} znaku."
+msgstr[3] "Musí mít délku {n} znaků."
+
+#: zotonic_core/src/support/z_validation.erl:55
+msgid "Must not be less than {n} character long."
+msgid_plural "Must not be less than {n} characters long."
+msgstr[0] "Musí obsahovat alespoň {n} znak."
+msgstr[1] "Musí obsahovat alespoň {n} znaky."
+msgstr[2] "Musí obsahovat alespoň {n} znaku."
+msgstr[3] "Délka nesmí být menší než {n} znaků."
+
+#: zotonic_core/src/support/z_validation.erl:59
+msgid "Must not be more than {n} character long."
+msgid_plural "Must not be more than {n} characters long."
+msgstr[0] "Smí obsahovat nejvýše {n} znak."
+msgstr[1] "Smí obsahovat nejvýše {n} znaky."
+msgstr[2] "Smí obsahovat nejvýše {n} znaku."
+msgstr[3] "Délka nesmí přesáhnout {n} znaků."
+
 #: zotonic_core/src/support/z_fetch.erl:230
 msgid "Could not fetch the remote resource URL."
 msgstr "Nepodařilo se načíst adresu URL vzdáleného zdroje."
 
+#: zotonic_core/src/support/z_validation.erl:74
+msgid "Does not match."
+msgstr "Neshoduje se."
+
 #: zotonic_core/src/support/z_fetch.erl:216
 msgid "Forbidden to access the remote resource URL."
 msgstr "Přístup k adrese URL vzdáleného zdroje je zakázán."
+
+#: zotonic_core/src/support/z_validation.erl:72
+msgid "Incorrect date."
+msgstr "Nesprávné datum."
+
+#: zotonic_core/src/support/z_validation.erl:66
+msgid "Must be a number."
+msgstr "Musí to být číslo."
+
+#: zotonic_core/src/support/z_validation.erl:76
+msgid "Must be accepted."
+msgstr "Musí být přijato."
+
+#: zotonic_core/src/support/z_validation.erl:67
+msgid "Must be an integer."
+msgstr "Musí to být celé číslo."
+
+#: zotonic_core/src/support/z_validation.erl:68
+msgid "Must be {n}."
+msgstr "Musí to být {n}."
+
+#: zotonic_core/src/support/z_validation.erl:69
+msgid "Must not be less than {n}."
+msgstr "Nesmí být menší než {n}."
+
+#: zotonic_core/src/support/z_validation.erl:70
+msgid "Must not be more than {n}."
+msgstr "Nesmí být větší než {n}."
 
 #: zotonic_core/src/media/z_media_import.erl:334
 msgid "Page Import"
@@ -350,6 +406,10 @@ msgstr "Všechny skupiny spolupráce"
 msgid "All normal content groups"
 msgstr "Všechny běžné skupiny obsahu"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_filter.tpl:4
+msgid "All user groups"
+msgstr "Všechny skupiny uživatelů"
+
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:28
 msgid "Allowed file and mime types, separate with ',' — type 'none' if no extra types allowed, leave empty for the default"
 msgstr "Povolené typy souborů a MIME typy oddělte čárkou ',' — pokud nejsou povoleny žádné další typy, zadejte 'none'; pro výchozí nastavení ponechte prázdné"
@@ -371,6 +431,10 @@ msgstr "Opravdu chcete všechna pravidla uložit natrvalo?"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:38
 msgid "Are you sure you want to restore all ACL rules to their currently published version?"
 msgstr "Opravdu chcete obnovit aktuálně publikovanou verzi všech pravidel ACL?"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_header.tpl:1
+msgid "Assigned groups, including default memberships. Inherited permissions are not listed."
+msgstr "Přiřazené skupiny, včetně výchozího členství. Zděděná oprávnění nejsou uvedena."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_change_category.tpl:16
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_delete_rsc.acl_user_group.tpl:36
@@ -447,8 +511,8 @@ msgstr "Opravdu chcete obnovit aktuálně publikovanou verzi všech pravidel ACL
 #: zotonic_mod_site_update/priv/templates/_dialog_site_deploy.tpl:60
 #: zotonic_mod_site_update/priv/templates/_dialog_site_deploy_loading.tpl:11
 #: zotonic_mod_site_update/priv/templates/_dialog_site_reset.tpl:24
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:229
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:237
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:228
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:236
 #: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:70
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:160
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person.tpl:100
@@ -629,7 +693,7 @@ msgstr "Přesun do skupiny spolupráce se nezdařil."
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:78
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:30
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:53
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:330
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:345
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_delete_rsc.predicate.tpl:47
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:26
 #: zotonic_mod_content_groups/priv/templates/_action_dialog_delete_rsc.content_group.tpl:51
@@ -685,10 +749,16 @@ msgid "Edit &amp; link rights on the collaboration groups"
 msgstr "Oprávnění k úpravám a propojování skupin spolupráce"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:5
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:43
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:47
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:50
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:54
 msgid "Edit Rule"
 msgstr "Upravit pravidlo"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:23
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:27
+#: zotonic_mod_content_groups/priv/templates/_admin_edit_sidebar_content_group.tpl:24
+msgid "Edit content group"
+msgstr "Upravit skupinu obsahu"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:47
 msgid "Edit the collaboration group"
@@ -767,6 +837,10 @@ msgstr "Ponechat"
 msgid "Manage own"
 msgstr "Spravovat vlastní"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:45
+msgid "Manually added"
+msgstr "Přidáno ručně"
+
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:6
 msgid "Maximum file upload size per user group. This restricts file uploads for users."
 msgstr "Maximální velikost nahrávaného souboru pro skupinu uživatelů. Omezuje velikost souborů, které mohou uživatelé nahrávat."
@@ -778,6 +852,10 @@ msgstr "Maximální velikost nahrávaného souboru"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_content_acl.tpl:29
 msgid "Members"
 msgstr "Členové"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_menu_hierarchy_help.name.acl_user_group.tpl:1
+msgid "Members of a user group also belong to all its parent groups. Moving a group changes which access rules apply to its members."
+msgstr "Členové uživatelské skupiny patří také do všech jejích nadřazených skupin. Přesunutím skupiny se změní pravidla přístupu, která se na její členy vztahují."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_content_acl.tpl:31
 msgid "Members of same user group"
@@ -818,8 +896,8 @@ msgstr "Moduly"
 msgid "Move all users within these user groups to:"
 msgstr "Přesunout všechny uživatele z těchto skupin uživatelů do:"
 
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:24
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:29
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:30
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:34
 msgid "Move to {title}…"
 msgstr "Přesunout na {title}…"
 
@@ -964,8 +1042,8 @@ msgstr "Uložit oprávnění k nahrávání"
 msgid "Saved collaboration group settings"
 msgstr "Nastavení skupiny spolupráce bylo uloženo"
 
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:32
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:38
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:38
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:43
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:263
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_results_item.tpl:45
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_connection.tpl:22
@@ -1003,9 +1081,13 @@ msgstr "Zobrazit tuto skupinu uživatelů ACL jako první:"
 msgid "Sorry, you are not allowed to delete this."
 msgstr "Tuto položku nemáte oprávnění odstranit."
 
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:46
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:52
 msgid "Sorry, you are not allowed to insert pages of this category into the selected content group."
 msgstr "Nemáte oprávnění vkládat stránky této kategorie do vybrané skupiny obsahu."
+
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:16
+msgid "Source"
+msgstr "Zdroj"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_collab_select.tpl:33
 msgid "System content groups"
@@ -1064,7 +1146,7 @@ msgstr "Pro zahájení testování použijte platný testovací odkaz poskytnut�
 msgid "Try ACL rules"
 msgstr "Vyzkoušet pravidla ACL"
 
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:47
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:53
 msgid "Try a different combination of category and content group."
 msgstr "Zkuste jinou kombinaci kategorie a skupiny obsahu."
 
@@ -1084,8 +1166,15 @@ msgstr "Nahrajte soubor pravidel ACL, který jste dříve exportovali. Poznámka
 msgid "Use the following URL to test the access control rules before publishing them."
 msgstr "Před publikováním otestujte pravidla řízení přístupu pomocí následující adresy URL."
 
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_filter.tpl:2
+#: zotonic_mod_auth2fa/priv/templates/admin_auth2fa_config.tpl:84
+msgid "User group"
+msgstr "Skupina uživatelů"
+
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_user_add.tpl:8
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_basics_user_extra.tpl:3
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_menu_hierarchy_title.name.acl_user_group.tpl:1
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_header.tpl:1
 #: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:980
 msgid "User groups"
 msgstr "Skupiny uživatelů"
@@ -1113,7 +1202,7 @@ msgid "You can:"
 msgstr "Můžete:"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:88
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:61
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:27
 msgid "all"
 msgstr "vše"
 
@@ -1498,10 +1587,10 @@ msgstr "+ přidat blok stránky"
 msgid "1 item"
 msgstr "1 položka"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_list_title.tpl:2
+#: zotonic_mod_admin/priv/templates/_admin_overview_list_title.tpl:4
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:32
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:55
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:252
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:254
 #: zotonic_mod_translation/priv/templates/admin_translation_texts.tpl:33
 msgid "<em>Untitled</em>"
 msgstr "<em>Bez názvu</em>"
@@ -1530,7 +1619,7 @@ msgstr "O kategoriích"
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:220
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:140
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:56
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:97
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:111
 msgid "About {n} items found."
 msgstr "Přibližný počet nalezených položek: {n}."
 
@@ -1658,14 +1747,14 @@ msgstr "Celý den"
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_buttons.tpl:14
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:110
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:112
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:83
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:49
 msgid "All media"
 msgstr "Všechna média"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_buttons.tpl:13
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:109
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:111
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:82
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:48
 msgid "All pages"
 msgstr "Všechny stránky"
 
@@ -1795,6 +1884,7 @@ msgstr "Automaticky načítat aktualizace z původního webu."
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:20
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:44
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:68
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:102
 msgid "Available"
 msgstr "K dispozici"
 
@@ -1851,7 +1941,7 @@ msgstr "Mezipaměti byly vyprázdněny."
 msgid "Capabilities"
 msgstr "Možnosti"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:64
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:71
 msgid "Capabilities and versions could not be retrieved."
 msgstr "Nedařilo se načíst informace o funkcích a verzích."
 
@@ -1981,7 +2071,7 @@ msgstr "Propojit"
 msgid "Connect a page"
 msgstr "Propojit stránku"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:54
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:61
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:229
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:240
 msgid "Connected"
@@ -2032,7 +2122,7 @@ msgstr "Odkaz ke stažení byl zkopírován do schránky"
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:60
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:91
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:119
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:120
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:127
 #: zotonic_mod_video_embed/priv/templates/_admin_edit_media_metadata_extra.tpl:46
 #: zotonic_mod_video_embed/priv/templates/_admin_edit_media_metadata_extra.tpl:62
 #: zotonic_mod_video_embed/priv/templates/_admin_edit_media_metadata_extra.tpl:78
@@ -2100,14 +2190,14 @@ msgid "Created by"
 msgstr "Vytvořil"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:300
-msgid "Created by me"
-msgstr "Vytvořeno mnou"
+msgid "Created by me or authored by me"
+msgstr "Vytvořil jsem to já nebo jsem autorem tohoto díla"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:102
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:9
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:12
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:56
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:81
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:51
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps_tokens.tpl:44
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:44
@@ -2162,7 +2252,7 @@ msgstr "Datum zahájení/konce"
 msgid "Deduplicate media files"
 msgstr "Odstranit duplicitní mediální soubory"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:20
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_query_help.tpl:6
 msgid "Define the query using the query arguments or JSON."
 msgstr "Definujte dotaz pomocí argumentů dotazu nebo JSON."
 
@@ -2194,11 +2284,11 @@ msgid "Delete selected pages"
 msgstr "Smazat vybrané stránky"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:51
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:73
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:81
 msgid "Delete this page."
 msgstr "Odstranit tuto stránku."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:74
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:82
 msgid "Delete this page..."
 msgstr "Smazat tuto stránku..."
 
@@ -2298,7 +2388,7 @@ msgstr "Duplikovat stránku"
 msgid "Duplicate this page."
 msgstr "Duplikovat tuto stránku."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:65
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:73
 msgid "Duplicate this page..."
 msgstr "Duplikovat tuto stránku..."
 
@@ -2578,8 +2668,8 @@ msgstr "Dokončeno"
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:15
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:16
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_subscribe_form.tpl:46
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:31
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:34
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:38
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:41
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:14
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:15
 msgid "First name"
@@ -2645,7 +2735,7 @@ msgstr "Stav, úlohy na pozadí a služby pro"
 msgid "Help"
 msgstr "Nápověda"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:17
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_query_help.tpl:3
 msgid "Here you can edit the arguments of the search query. Every argument goes on its own line. For more information, see the <a href=\"https://zotonic.com/en/latest/developer-guide/search.html#query-arguments\">documentation on the query arguments</a> on the Zotonic website."
 msgstr "Zde můžete upravit argumenty vyhledávacího dotazu. Každý argument patří na samostatný řádek. Další informace najdete v <a href=\"https://zotonic.com/en/latest/developer-guide/search.html#query-arguments\">dokumentaci argumentů dotazu</a> na webu Zotonicu."
 
@@ -2760,7 +2850,7 @@ msgstr "Integrace"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:85
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:74
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:41
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:91
 msgid "Items per page"
 msgstr "Položek na stránku"
 
@@ -2809,7 +2899,7 @@ msgstr "Světlo"
 msgid "Link selected page"
 msgstr "Propojit vybranou stránku"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:38
+#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:33
 msgid "Live query, send notifications when matching items are updated or inserted."
 msgstr "Živý dotaz: odesílat oznámení při aktualizaci nebo vložení odpovídajících položek."
 
@@ -2834,11 +2924,15 @@ msgstr "Lokální záložní funkce je zakázána."
 msgid "Local fallback is enabled."
 msgstr "Místní záložní funkce je povolena."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:20
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:24
 msgid "Local sandbox"
 msgstr "Místní sandbox"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:44
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:22
+msgid "Local sandbox and tools (local processing disabled)"
+msgstr "Lokální testovací prostředí a nástroje (lokální zpracování je deaktivováno)"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:48
 msgid "Local tools"
 msgstr "Místní nástroje"
 
@@ -2877,7 +2971,7 @@ msgstr "Údržba"
 msgid "Make"
 msgstr "Vytvořit"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:72
 msgid "Make a duplicate of this page."
 msgstr "Vytvořte duplikát této stránky."
 
@@ -2891,7 +2985,7 @@ msgstr "Vytvořit novou stránku"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:101
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:72
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:38
 msgid "Make a new page or media"
 msgstr "Vytvořit novou stránku nebo médium"
 
@@ -2977,7 +3071,7 @@ msgstr "Média na této stránce"
 msgid "Media processing"
 msgstr "Zpracování médií"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:49
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:56
 msgid "Media runners"
 msgstr "Spouštěče pro zpracování médií"
 
@@ -2993,7 +3087,7 @@ msgstr "Metadata nebylo možné z tohoto obrázku bezpečně odstranit. Nahráv�
 msgid "Metadata stripping"
 msgstr "Odstranění metadat"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:72
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:79
 msgid "Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped."
 msgstr "Odstranění metadat je podporováno pouze u obrázků. Metadata z PDF lze extrahovat, ale ze souborů PDF se neodstraňují."
 
@@ -3055,7 +3149,7 @@ msgstr "Změnil"
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:105
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:24
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:13
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:57
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:82
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:34
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:50
 msgid "Modified on"
@@ -3266,6 +3360,10 @@ msgstr "Otevřít panel"
 msgid "Orientation"
 msgstr "Orientace"
 
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:107
+msgid "PDF and Office text extraction"
+msgstr "Extrakce textu ze souborů PDF a Office"
+
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:75
 msgid "PDF metadata extraction"
 msgstr "Extrakce metadat z PDF"
@@ -3472,7 +3570,7 @@ msgstr "Publikováno dne, od nejstarších"
 msgid "Queries"
 msgstr "Dotazy"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:24
+#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:19
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:19
 msgid "Query"
 msgstr "Dotaz"
@@ -3572,7 +3670,7 @@ msgstr "Pouze vzdálené spouštěče"
 msgid "Remote runners with local fallback"
 msgstr "Vzdálené spouštěče se záložním místním zpracováním"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:70
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:77
 msgid "Remote sandbox isolation and queue details are available on each runner’s dashboard."
 msgstr "Podrobnosti o izolaci vzdáleného sandboxu a frontě najdete na přehledovém panelu každého spouštěče."
 
@@ -3580,7 +3678,7 @@ msgstr "Podrobnosti o izolaci vzdáleného sandboxu a frontě najdete na přehle
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_connection.tpl:4
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:79
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:35
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:277
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:279
 #: zotonic_mod_translation/priv/templates/_dialog_language_delete.tpl:7
 #: zotonic_mod_translation/priv/templates/_translation_language_status.tpl:34
 msgid "Remove"
@@ -3644,7 +3742,7 @@ msgstr "Chcete znovu spustit instalaci základního datového modelu Zotonic pro
 msgid "Run the site's schema installation again. The site will stop and restart."
 msgstr "Znovu spusťte instalaci schématu webu. Web se zastaví a znovu spustí."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:69
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:76
 msgid "Runner availability and tool capabilities are cached for up to one minute. Failed probes are retried after five seconds. Refresh this page to check again."
 msgstr "Informace o dostupnosti procesů a možnostech nástrojů se ukládají do mezipaměti na dobu až jedné minuty. Neúspěšné dotazy se opakují po pěti sekundách. Pro kontrolu znovu obnovte tuto stránku."
 
@@ -3668,23 +3766,23 @@ msgstr "Kontrolní součet SHA-256"
 msgid "SSL Application uses Erlang defaults, it is recommended to change this configuration in your <tt>erlang.config</tt>."
 msgstr "Aplikace SSL používá výchozí nastavení Erlangu. Doporučujeme tuto konfiguraci změnit v souboru <tt>erlang.config</tt>."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:35
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:39
 msgid "Sandbox isolation cannot be used on this system and is disabled. Media processing commands run without isolation, reducing protection against malicious media files."
 msgstr "Izolaci sandboxu nelze v tomto systému použít a je zakázána. Příkazy pro zpracování médií se spouštějí bez izolace, což snižuje ochranu před škodlivými mediálními soubory."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:39
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:43
 msgid "Sandbox isolation cannot be used on this system, and media processing commands will not run."
 msgstr "V tomto systému nelze použít izolaci sandboxu a příkazy pro zpracování médií se nespustí."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:23
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:27
 msgid "Sandbox isolation is available and required. Media processing commands that run locally use a restricted environment for additional security."
 msgstr "Izolace sandboxu je k dispozici a je vyžadována. Příkazy pro zpracování médií, které se spouští lokálně, používají pro zvýšení zabezpečení omezené prostředí."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:27
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:31
 msgid "Sandbox isolation is available but disabled. Media processing commands run without sandbox protection, reducing protection against malicious uploads."
 msgstr "Izolace sandboxu je k dispozici, ale je zakázána. Příkazy pro zpracování médií se spouštějí bez ochrany sandboxu, což snižuje ochranu před škodlivými nahráváními."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:35
 msgid "Sandbox isolation is not supported on this system. Local media commands run without isolation."
 msgstr "Izolace sandboxu není v tomto systému podporována. Příkazy pro lokální média se spouštějí bez izolace."
 
@@ -3724,6 +3822,8 @@ msgstr "Naplánované úkoly"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:294
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:38
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:36
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:66
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:9
 msgid "Search"
 msgstr "Vyhledat"
@@ -3962,6 +4062,7 @@ msgid "Sorry, you have no permission to delete the connection."
 msgstr "Nemáte oprávnění odstranit toto propojení."
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:256
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:46
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:49
 msgid "Sort by"
 msgstr "Seřadit podle"
@@ -4082,7 +4183,7 @@ msgstr "Příjmení"
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:22
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:23
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_subscribe_form.tpl:53
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:47
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:54
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:18
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:19
 msgid "Surname prefix"
@@ -4135,7 +4236,7 @@ msgstr "Telefon"
 msgid "Templates will be recompiled."
 msgstr "Šablony budou znovu zkompilovány."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:26
 #: zotonic_mod_mailinglist/priv/templates/_admin_edit_content_mailinglist.tpl:116
 msgid "Test query"
 msgstr "Otestovat dotaz"
@@ -4396,7 +4497,7 @@ msgstr "Při získávání dat z webu vypršel časový limit."
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:21
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_predicate_new.tpl:9
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_predicate_new.tpl:11
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:27
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:28
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:25
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:39
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailinglist_overview.tpl:6
@@ -4446,6 +4547,7 @@ msgstr "Zadejte text pro filtrování seznamu níže."
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:22
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:46
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:70
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:104
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:22
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:31
 msgid "Unavailable"
@@ -4459,7 +4561,7 @@ msgstr "Nedostupné"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:80
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:83
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:247
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:28
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:29
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer_new.tpl:13
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer_new.tpl:14
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:38
@@ -4484,7 +4586,7 @@ msgstr "Neomezený"
 msgid "Unpublished"
 msgstr "Nepublikovaný"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:54
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:61
 msgid "Unreachable"
 msgstr "Nedosažitelné"
 
@@ -4497,9 +4599,9 @@ msgstr "Nedosažitelné"
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:182
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:9
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:43
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:54
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:57
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:60
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:20
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:23
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:26
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:52
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:58
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:39
@@ -4649,9 +4751,13 @@ msgstr "Zobrazit všechny odkazující stránky"
 msgid "View connection graph"
 msgstr "Zobrazit graf propojení"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:81
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:89
 msgid "View format (opens in a new tab)"
 msgstr "Zobrazit formát (otevře se v nové kartě)"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
+msgid "View page in new tab"
+msgstr "Zobrazit stránku v nové záložce"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:34
@@ -4812,9 +4918,9 @@ msgstr "autor:"
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:81
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:32
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:33
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:76
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:77
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:78
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:102
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:103
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:104
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:59
 #: zotonic_mod_comment/priv/templates/admin_comments.tpl:31
 #: zotonic_mod_oauth2/priv/templates/_oauth2_apps_list.tpl:14
@@ -4828,7 +4934,7 @@ msgid "d M Y, H:i"
 msgstr "d M Y, H:i"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:192
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:43
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:54
 #: zotonic_mod_comment/priv/templates/admin_comments.tpl:39
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:99
 msgid "delete"
@@ -4845,8 +4951,8 @@ msgstr "např. se může změnit"
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:69
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:77
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:38
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:87
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:46
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:113
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:57
 #: zotonic_mod_search/priv/templates/_search_view_list_item.media.tpl:21
 #: zotonic_mod_search/priv/templates/_search_view_list_item.tpl:16
 msgid "edit"
@@ -4873,7 +4979,7 @@ msgid "in content group"
 msgstr "ve skupině obsahu"
 
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:84
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:15
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:11
 msgid "matching"
 msgstr "odpovídající"
 
@@ -4955,7 +5061,7 @@ msgstr "{count} položky"
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:221
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:141
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:57
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:98
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:112
 msgid "{n} items found."
 msgstr "Počet nalezených položek: {n}."
 
@@ -4994,7 +5100,7 @@ msgid "Drag categories to the place where you want them in the hierarchy."
 msgstr "Přetáhněte kategorie na požadované místo v hierarchii."
 
 #: zotonic_mod_admin_category/priv/templates/admin_category_sorter.tpl:21
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:45
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:47
 msgid "How does this work?"
 msgstr "Jak to funguje?"
 
@@ -5323,7 +5429,7 @@ msgstr "Otevřete importovaný certifikát, rozbalte Důvěřovat a vyberte Vžd
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:151
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:155
 #: zotonic_mod_authentication/priv/templates/logon_confirm_form.tpl:15
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:97
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:104
 #: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:202
 msgid "Password"
 msgstr "Heslo"
@@ -5411,7 +5517,7 @@ msgid "Self signed certificate"
 msgstr "Certifikát podepsaný svým vlastníkem"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:193
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:255
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:270
 #: zotonic_mod_authentication/priv/templates/_logon_reminder_admin_form_fields.tpl:21
 #: zotonic_mod_authentication/priv/templates/_logon_reminder_form_fields.tpl:17
 #: zotonic_mod_comment/priv/templates/_comments_form.tpl:49
@@ -5528,11 +5634,11 @@ msgstr "Používat přeposílací server k odesílání e-mailů"
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:88
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:2
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:3
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:53
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:77
 #: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:81
 #: zotonic_mod_authentication/priv/templates/email_password_reset.tpl:21
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:77
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:79
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:84
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:86
 msgid "Username"
 msgstr "Uživatelské jméno"
 
@@ -5660,7 +5766,7 @@ msgstr "Ano, zahodit změny"
 msgid "till"
 msgstr "do"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:72
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:97
 msgid "(that's you)"
 msgstr "(to jste vy)"
 
@@ -5669,7 +5775,7 @@ msgid "A secure password is prefilled, replace if needed."
 msgstr "Je předvyplněno bezpečné heslo. V případě potřeby je změňte."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:11
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:26
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:28
 #: zotonic_mod_translation/priv/templates/_dialog_language_edit_detail_item.tpl:25
 msgid "Add"
 msgstr "Přidat"
@@ -5677,6 +5783,10 @@ msgstr "Přidat"
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:63
 msgid "Add a new user"
 msgstr "Přidat nového uživatele"
+
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:36
+msgid "Add an email address to this user to send a welcome email."
+msgstr "Přidejte tomuto uživateli e-mailovou adresu, abyste mu mohli zaslat uvítací e-mail."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:9
 msgid "Add e-mail address"
@@ -5686,7 +5796,7 @@ msgstr "Přidat e-mailovou adresu"
 msgid "Add user"
 msgstr "Přidat uživatele"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:39
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:40
 msgid "Also show persons without user account"
 msgstr "Zobrazit také osoby bez uživatelského účtu"
 
@@ -5694,7 +5804,7 @@ msgstr "Zobrazit také osoby bez uživatelského účtu"
 msgid "Are you sure you want to delete the username from"
 msgstr "Opravdu chcete odstranit uživatelské jméno této osoby:"
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:329
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:344
 msgid "Are you sure you want to delete this entry?"
 msgstr "Opravdu chcete odstranit tuto položku?"
 
@@ -5707,7 +5817,7 @@ msgstr "Opravdu chcete odstranit tuto položku?"
 msgid "Blocked"
 msgstr "Zablokováno"
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:129
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:140
 msgid "Changed the username."
 msgstr "Uživatelské jméno bylo změněno."
 
@@ -5732,6 +5842,10 @@ msgstr "Potvrdit odstranění uživatele"
 msgid "Could not create the user. Sorry."
 msgstr "Uživatele se nepodařilo vytvořit."
 
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:48
+msgid "Default order"
+msgstr "Výchozí pořadí"
+
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:21
 msgid "Delete Username"
 msgstr "Smazat uživatelské jméno"
@@ -5746,14 +5860,22 @@ msgstr "Odstranit tuto e-mailovou adresu"
 msgid "Delete username"
 msgstr "Smazat uživatelské jméno"
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:103
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:104
 msgid "Deleted the user account."
 msgstr "Uživatelský účet byl odstraněn."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:9
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:52
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:76
 msgid "Display name"
 msgstr "Zobrazovaný název"
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:50
+msgid "Display name (A–Z)"
+msgstr "Zobrazované jméno (A–Z)"
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:51
+msgid "Display name (Z–A)"
+msgstr "Zobrazované jméno (Z–A)"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:124
 msgid "Duplicate username, please choose another username."
@@ -5794,7 +5916,7 @@ msgstr "Stav e-mailu"
 msgid "Enter a unique username and password. Usernames and passwords are case sensitive, so be careful when entering them."
 msgstr "Zadejte jedinečné uživatelské jméno a heslo. V uživatelských jménech a heslech se rozlišují velká a malá písmena, proto je zadávejte pozorně."
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:21
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:17
 msgid "Every page/person can be made into a user on the edit page. The difference between a user and a normal page is only that the former has logon credentials attached to its page record."
 msgstr "Každou stránku či osobu lze na stránce úprav změnit na uživatele. Uživatel se od běžné stránky liší pouze tím, že má k záznamu stránky přiřazené přihlašovací údaje."
 
@@ -5833,9 +5955,13 @@ msgstr "Pokud tuto stránku neznáte, ignorujte prosím tento e-mail. Možná se
 msgid "If you don’t know your password, click on <i>Forgot your password?</i> at the login."
 msgstr "Pokud neznáte své heslo, klikněte na <i>Zapomněli jste heslo?</i> při přihlášení."
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:55
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:80
 msgid "Last logon"
 msgstr "Poslední přihlášení"
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:55
+msgid "Least recently modified first"
+msgstr "Nejprve položky s nejstaršími úpravami"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:36
 msgid "Leave empty to not change the password."
@@ -5846,7 +5972,7 @@ msgstr "Ponechte prázdné, pokud heslo nechcete změnit."
 msgid "Log on as this user"
 msgstr "Přihlásit se jako tento uživatel"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:27
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:23
 msgid "Make a new user"
 msgstr "Vytvořit nového uživatele"
 
@@ -5862,6 +5988,10 @@ msgstr "Moje stránka"
 msgid "Name and e-mail address"
 msgstr "Jméno a e-mailová adresa"
 
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:35
+msgid "Name or username"
+msgstr "Jméno nebo uživatelské jméno"
+
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:26
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:27
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:17
@@ -5869,7 +5999,11 @@ msgstr "Jméno a e-mailová adresa"
 msgid "New password"
 msgstr "Nové heslo"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:96
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:52
+msgid "Newest accounts first"
+msgstr "Nejnovější účty jako první"
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:122
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_results.tpl:12
 msgid "No users found."
 msgstr "Nebyli nalezeni žádní uživatelé."
@@ -5881,6 +6015,10 @@ msgstr "Žádné ověřené e-mailové adresy."
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:66
 msgid "No verified e-mail addresses. Please add one below."
 msgstr "Žádné ověřené e-mailové adresy. Přidejte adresu níže."
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:53
+msgid "Oldest accounts first"
+msgstr "Nejstarší účty jako první"
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:12
 #: zotonic_mod_signup/priv/templates/signup_confirm.tpl:9
@@ -5900,9 +6038,9 @@ msgstr "Uživatelská jména mohou odstraňovat pouze správci."
 msgid "Only an administrator can delete usernames."
 msgstr "Uživatelská jména může odstraňovat pouze správce."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:95
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:109
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:155
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:96
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:110
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:166
 msgid "Only an administrator or the user him/herself can set a password."
 msgstr "Heslo může nastavit pouze správce nebo samotný uživatel."
 
@@ -5914,10 +6052,18 @@ msgstr "Ověřte prosím svou e-mailovou adresu"
 msgid "Random secure password:"
 msgstr "Náhodné bezpečné heslo:"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:7
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:54
+msgid "Recently modified first"
+msgstr "Nejprve nedávno upravené položky"
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:33
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:7
 msgid "Search users"
 msgstr "Hledat uživatele"
+
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:31
+msgid "Send the saved username and login instructions without changing the password."
+msgstr "Zašlete uložené uživatelské jméno a pokyny k přihlášení, aniž byste měnili heslo."
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:23
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:46
@@ -5928,14 +6074,18 @@ msgstr "Odeslat ověřovací e-mail"
 msgid "Send welcome e-mail"
 msgstr "Odeslat uvítací e-mail"
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:269
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:280
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:33
+msgid "Send welcome email"
+msgstr "Odeslat uvítací e-mail"
+
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:284
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:295
 msgid "Sent verification e-mail."
 msgstr "Ověřovací e-mail byl odeslán."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_basics_user.tpl:9
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:7
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:89
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:90
 msgid "Set username / password"
 msgstr "Nastavit uživatelské jméno / heslo"
 
@@ -5952,11 +6102,11 @@ msgstr "Omlouváme se"
 msgid "Sorry, this username is already in use. Please try another one."
 msgstr "Toto uživatelské jméno se již používá. Zkuste jiné."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:289
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:304
 msgid "Sorry, you are not allowed to verify this email address."
 msgstr "Je nám líto, ale tuto e-mailovou adresu nemůžete ověřit."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:97
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:98
 msgid "Sorry, you cannot remove your own username."
 msgstr "Je nám líto, ale své vlastní uživatelské jméno nemůžete odstranit."
 
@@ -5966,15 +6116,15 @@ msgstr "Je nám líto, ale své vlastní uživatelské jméno nemůžete odstran
 msgid "Thank you"
 msgstr "Děkujeme"
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:377
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:392
 msgid "The address is invalid."
 msgstr "Adresa je neplatná."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:99
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:100
 msgid "The admin user cannot be removed."
 msgstr "Uživatele admin nelze odebrat."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:282
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:297
 msgid "The e-mail address has been verified."
 msgstr "E-mailová adresa byla ověřena."
 
@@ -5982,7 +6132,7 @@ msgstr "E-mailová adresa byla ověřena."
 msgid "The email address {email} was added to your personal information on {site}."
 msgstr "E-mailová adresa {email} byla přidána k vašim osobním údajům na webu {site}."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:150
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:161
 msgid "The new username/ password has been set."
 msgstr "Nové uživatelské jméno a heslo byly nastaveny."
 
@@ -5990,10 +6140,18 @@ msgstr "Nové uživatelské jméno a heslo byly nastaveny."
 msgid "The password of the admin user cannot be changed in the database. Please edit your site’s configuration file in <tt>priv/zotonic_site.config</tt> if you want to change the admin password."
 msgstr "Heslo administrátora nelze v databázi změnit. Pokud chcete změnit heslo administrátora, upravte prosím konfigurační soubor vašeho webu v souboru <tt>priv/zotonic_site.config</tt>."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:132
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:138
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:143
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:149
 msgid "The username is already in use, please try another."
 msgstr "Toto uživatelské jméno se již používá. Zkuste jiné."
+
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:120
+msgid "The welcome email could not be queued. Please try again later."
+msgstr "Uvítací e-mail se nepodařilo zařadit do fronty. Zkuste to prosím později."
+
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:116
+msgid "The welcome email has been queued."
+msgstr "Uvítací e-mail byl zařazen do fronty."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_delete_username.erl:61
 msgid "There is no username coupled to this person."
@@ -6003,7 +6161,7 @@ msgstr "Tato osoba nemá přiřazené uživatelské jméno."
 msgid "This can't be undone. The username and password will be lost forever."
 msgstr "Tuto akci nelze vrátit zpět. Uživatelské jméno a heslo budou nenávratně ztraceny."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:316
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:331
 msgid "This is not a valid e-mail address."
 msgstr "Toto není platná e-mailová adresa."
 
@@ -6015,11 +6173,19 @@ msgstr "Tato osoba je také uživatelem."
 msgid "This person is not yet a user."
 msgstr "Tato osoba zatím není uživatelem."
 
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:117
+msgid "This user has no email address."
+msgstr "Tento uživatel nemá e-mailovou adresu."
+
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:118
+msgid "This user has no username."
+msgstr "Tento uživatel nemá uživatelské jméno."
+
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:29
 msgid "This verification key is unknown."
 msgstr "Tento ověřovací klíč je neznámý."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:252
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:267
 msgid "This will send a verification e-mail to "
 msgstr "Tímto odešlete ověřovací e-mail na adresu "
 
@@ -6061,12 +6227,12 @@ msgid "Username has been deleted."
 msgstr "Uživatelské jméno bylo smazáno."
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:3
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:15
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:236
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:11
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:251
 msgid "Users"
 msgstr "Uživatelé"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:17
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:13
 msgid "Users Overview"
 msgstr "Přehled uživatelů"
 
@@ -6096,17 +6262,21 @@ msgstr "Když přidáte přihlašovací údaje k osobě, stane se z ní uživate
 msgid "You are not allowed to create the person page."
 msgstr "Nemáte oprávnění vytvářet stránku osoby."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:106
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:107
 msgid "You are not allowed to delete this user account."
 msgstr "Tento uživatelský účet nemáte oprávnění smazat."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:323
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:350
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:384
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:338
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:365
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:399
 msgid "You are not allowed to edit identities."
 msgstr "Nemáte povoleno upravovat identity."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:401
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:119
+msgid "You are not allowed to send a welcome email to this user."
+msgstr "Tomuto uživateli nesmíte poslat uvítací e-mail."
+
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:416
 msgid "You are not allowed to switch users."
 msgstr "Nemáte povoleno přepínat uživatele."
 
@@ -6123,7 +6293,7 @@ msgstr "Nyní se můžete přihlásit do administrace na následující URL adre
 msgid "You have been granted access to"
 msgstr "Byl vám udělen přístup k"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:30
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:26
 msgid "You need to be an administrator to add users."
 msgstr "Pro přidávání uživatelů musíte být administrátor."
 
@@ -6150,7 +6320,7 @@ msgstr "Vaše přihlašovací údaje pro"
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:19
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:42
 #: zotonic_mod_authentication/priv/templates/logon_error/message.tooshort.tpl:1
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:108
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:115
 msgid "Your new password is too short or not strong enough. Use a: uppercase letter, lowercase letter, number, and symbol."
 msgstr "Vaše nové heslo je příliš krátké nebo není dostatečně silné. Použijte: velká písmena, malá písmena, číslice a symboly."
 
@@ -6158,7 +6328,7 @@ msgstr "Vaše nové heslo je příliš krátké nebo není dostatečně silné. 
 msgid "Your username is:"
 msgstr "Vaše uživatelské jméno je:"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:84
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:110
 msgid "set username / password"
 msgstr "nastavit uživatelské jméno / heslo"
 
@@ -6344,6 +6514,7 @@ msgid "This site does not have a keyword category."
 msgstr "Tento web nemá kategorii klíčových slov."
 
 #: zotonic_mod_admin_keyword/priv/templates/admin_keyword.tpl:127
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:31
 msgid "Usage"
 msgstr "Využití"
 
@@ -6618,7 +6789,7 @@ msgid "Search modules…"
 msgstr "Hledat moduly…"
 
 #: zotonic_mod_admin_modules/src/controllers/controller_admin_module_manager.erl:82
-#: zotonic_mod_search/src/mod_search.erl:201
+#: zotonic_mod_search/src/mod_search.erl:209
 #: zotonic_mod_survey/src/support/survey_admin.erl:40
 #: zotonic_mod_survey/src/support/survey_admin.erl:62
 #: zotonic_mod_survey/src/support/survey_admin.erl:107
@@ -6661,7 +6832,7 @@ msgid "A predicate denotes traits or aspects of a page and expresses a relations
 msgstr "Predikát označuje vlastnosti nebo aspekty stránky a vyjadřuje vztah mezi dvěma stránkami.\n"
 "    Vztah je vždy směrovaný, od subjektu k objektu.<br/>Predikáty jsou definovány v ontologiích jako <a href=\"http://sioc-project.org/\">SIOC</a>. Na této stránce můžete definovat predikáty známé Zotonicu."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:25
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:75
 msgid "All Predicates"
 msgstr "Všechny predikáty"
 
@@ -6722,7 +6893,7 @@ msgstr "Nezobrazovat v seznamu propojení na stránce pro úpravu zdroje."
 msgid "Enter the title of the new predicate:"
 msgstr "Zadejte název nového predikátu:"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:28
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:78
 msgid "Filter on predicate"
 msgstr "Filtrovat podle predikátu"
 
@@ -6762,6 +6933,10 @@ msgstr "Skrýt dříve přidané stránky a propojení."
 msgid "Ignore these connections when cleaning up dependent pages."
 msgstr "Při úklidu závislých stránek tyto odkazy ignorujte."
 
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:44
+msgid "In use"
+msgstr "V provozu"
+
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:85
 msgid "Insert new connections before existing connections."
 msgstr "Vkládat nová propojení před stávající propojení."
@@ -6779,6 +6954,10 @@ msgstr "Vytvořit nový predikát"
 msgid "Make predicate"
 msgstr "Vytvořit predikát"
 
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:46
+msgid "No connections"
+msgstr "Žádná připojení"
+
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:107
 msgid "No page connections found."
 msgstr "Nebyla nalezena žádná propojení stránek."
@@ -6787,7 +6966,7 @@ msgstr "Nebyla nalezena žádná propojení stránek."
 msgid "No page connections with the predicate:"
 msgstr "Žádná propojení stránek s predikátem:"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:54
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:65
 msgid "No predicates found."
 msgstr "Nebyly nalezeny žádné predikáty."
 
@@ -6797,6 +6976,7 @@ msgid "No such page or page not visible."
 msgstr "Taková stránka neexistuje nebo stránka není viditelná."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:21
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:64
 msgid "Object"
 msgstr "Objekt"
 
@@ -6817,7 +6997,7 @@ msgstr "Nebo klikněte na <strong>Odstranit všechna propojení</strong> a odstr
 msgid "Page connections graph"
 msgstr "Graf propojení stránek"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:49
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:15
 msgid "Page connections overview"
 msgstr "Přehled propojení stránek"
 
@@ -6833,6 +7013,10 @@ msgstr "Cesta"
 #: zotonic_mod_admin_predicate/src/mod_admin_predicate.erl:226
 msgid "Predicates"
 msgstr "Predikáty"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:71
+msgid "Predicates without connections may still be used in templates or code."
+msgstr "Predikáty bez vazeb lze i nadále používat v šablonách nebo v kódu."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15
@@ -6850,6 +7034,15 @@ msgstr "Odebrat predikátový filtr"
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:7
 msgid "Remove subject filter"
 msgstr "Odebrat filtr subjektů"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:58
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:59
+msgid "Search connections"
+msgstr "Vyhledat spojení"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:60
+msgid "Search in"
+msgstr "Hledat v"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:3
 msgid "Selected page"
@@ -6889,8 +7082,13 @@ msgid "Step back"
 msgstr "Krok zpět"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:5
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:63
 msgid "Subject"
 msgstr "Subjekt"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:62
+msgid "Subject or object"
+msgstr "Podmět nebo předmět"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:115
 msgid "The direction (from/to) of this predicate is reversed from the normal definition."
@@ -6936,7 +7134,7 @@ msgstr "Do kategorie"
 msgid "Too many connections"
 msgstr "Příliš mnoho propojení"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:29
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:30
 msgid "URI"
 msgstr "URI"
 
@@ -6952,7 +7150,7 @@ msgstr "Nová propojení se obvykle vkládají za stávající propojení. Zašk
 msgid "Valid between"
 msgstr "Platné mezi"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:52
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:18
 msgid "View {predicate} references from {subject} to {object}."
 msgstr "Zobrazit odkazy typu {predicate} ze subjektu {subject} na objekt {object}."
 
@@ -6972,11 +7170,11 @@ msgstr "Přiblížit"
 msgid "Zoom Out"
 msgstr "Oddálit"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:58
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:24
 msgid "any object"
 msgstr "jakýkoli objekt"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:55
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:21
 msgid "any subject"
 msgstr "jakýkoli subjekt"
 
@@ -7417,7 +7615,7 @@ msgstr "Podrobnosti o historii a uchovávání"
 msgid "Includes incomplete or unrecorded intervals"
 msgstr "Zahrnuje neúplné nebo nezaznamenané intervaly"
 
-#: zotonic_mod_analytics/src/models/m_analytics.erl:351
+#: zotonic_mod_analytics/src/models/m_analytics.erl:363
 msgid "Invalid resource reference"
 msgstr "Neplatný odkaz na zdroj"
 
@@ -7534,7 +7732,7 @@ msgstr "Požadavky na stránky — úspěšně načtené veřejné HTML stránky
 msgid "Page — public resource ID"
 msgstr "Stránka — identifikátor veřejného zdroje"
 
-#: zotonic_mod_analytics/src/models/m_analytics.erl:338
+#: zotonic_mod_analytics/src/models/m_analytics.erl:346
 msgid "Pages without a resource ID"
 msgstr "Stránky bez identifikátoru zdroje"
 
@@ -7716,7 +7914,7 @@ msgstr "Toto schéma události není k dispozici."
 msgid "Traffic — crawler, other or unknown"
 msgstr "Provoz — robot, jiný nebo neznámý"
 
-#: zotonic_mod_analytics/src/models/m_analytics.erl:349
+#: zotonic_mod_analytics/src/models/m_analytics.erl:361
 msgid "Unavailable content"
 msgstr "Obsah není k dispozici"
 
@@ -8036,10 +8234,6 @@ msgstr "Kód dvoufaktorového ověření"
 msgid "Type the code generated by your app"
 msgstr "Zadejte kód vygenerovaný vaší aplikací"
 
-#: zotonic_mod_auth2fa/priv/templates/admin_auth2fa_config.tpl:84
-msgid "User group"
-msgstr "Skupina uživatelů"
-
 #: zotonic_mod_auth2fa/priv/templates/admin_auth2fa_config.tpl:77
 msgid "User group configuration"
 msgstr "Konfigurace uživatelské skupiny"
@@ -8073,6 +8267,10 @@ msgstr "Aktivní relace za poslední hodinu"
 #: zotonic_mod_authentication/priv/templates/_dialog_session_close.tpl:4
 msgid "Afterwards, you'll be asked to log in again."
 msgstr "Poté budete požádáni o opětovné přihlášení."
+
+#: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:16
+msgid "Agree and continue"
+msgstr "Souhlasím a pokračovat"
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:107
 msgid "Already connected"
@@ -8176,6 +8374,10 @@ msgstr "Selhání potvrzení"
 msgid "Continue"
 msgstr "Pokračovat"
 
+#: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:13
+msgid "Could not save your agreement. Please try again."
+msgstr "Nepodařilo se uložit váš souhlas. Zkuste to prosím znovu."
+
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:2
 msgid "Current password"
 msgstr "Aktuální heslo"
@@ -8242,7 +8444,7 @@ msgstr "Očekával se jiný účet"
 
 #: zotonic_mod_authentication/priv/templates/admin_authentication_services.tpl:3
 #: zotonic_mod_authentication/priv/templates/admin_authentication_services.tpl:7
-#: zotonic_mod_authentication/src/mod_authentication.erl:416
+#: zotonic_mod_authentication/src/mod_authentication.erl:451
 msgid "External Services"
 msgstr "Externí služby"
 
@@ -8312,8 +8514,9 @@ msgstr "Jak obnovit heslo"
 msgid "However this email address does not belong to one of our users or you have simply not added a password yet so that you will not be able to change it."
 msgstr "Tato e-mailová adresa však nepatří žádnému z našich uživatelů, nebo jste si jednoduše ještě nepřidali heslo, takže si ho nebudete moci změnit."
 
+#: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:11
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:33
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:155
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:163
 msgid "I agree to the Terms of Service and the Privacy policies."
 msgstr "Souhlasím s Podmínkami služby a Zásadami ochrany osobních údajů."
 
@@ -8373,8 +8576,8 @@ msgstr "Naposledy viděn"
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:197
 #: zotonic_mod_authentication/priv/templates/_logon_off.tpl:4
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:22
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:199
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:208
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:207
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:216
 msgid "Log in"
 msgstr "Přihlásit se"
 
@@ -8392,6 +8595,7 @@ msgstr "Přihlaste se pomocí svého stávajícího účtu {site} a propojte ú�
 msgid "Log on with"
 msgstr "Přihlaste se pomocí"
 
+#: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:15
 #: zotonic_mod_authentication/priv/templates/_logon_off.tpl:2
 #: zotonic_mod_authentication/priv/templates/logon.tpl:41
 msgid "Log out"
@@ -8498,7 +8702,7 @@ msgid "Please use a different method to sign in. You can’t sign in using a use
 msgstr "Použijte prosím jinou metodu přihlášení. Nemůžete se přihlásit pomocí uživatelského jména a hesla."
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:44
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:167
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:175
 msgid "Privacy policies"
 msgstr "Zásady ochrany osobních údajů"
 
@@ -8573,7 +8777,7 @@ msgid "Stay logged on unless I log off."
 msgstr "Zůstat přihlášený, dokud se neodhlásím."
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:41
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:164
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:172
 msgid "Terms of Service"
 msgstr "Podmínky služby"
 
@@ -8612,6 +8816,10 @@ msgstr "Při ověřování u {service} došlo k problému."
 #: zotonic_mod_authentication/priv/templates/sessions.tpl:144
 msgid "This is you"
 msgstr "To jste vy"
+
+#: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:4
+msgid "To continue, please agree to the updated Terms of Service and Privacy policies."
+msgstr "Chcete-li pokračovat, souhlaste prosím s aktualizovanými podmínkami používání a zásadami ochrany osobních údajů."
 
 #: zotonic_mod_authentication/priv/templates/logon_error/message.set_passcode.tpl:2
 msgid "To sign in you must have two-factor authentication enabled."
@@ -8698,7 +8906,7 @@ msgid "You can log in using the following external service"
 msgstr "Můžete se přihlásit pomocí následující externí služby"
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:39
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:162
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:170
 msgid "You can read them here:"
 msgstr "Můžete si je přečíst zde:"
 
@@ -11576,6 +11784,10 @@ msgstr "Nemáte oprávnění k prohlížení tohoto média."
 msgid "An RSA key pair has been generated to sign outgoing email."
 msgstr "Byl vygenerován pár klíčů RSA pro podepisování odchozích e-mailů."
 
+#: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:56
+msgid "Check DNS"
+msgstr "Zkontrolujte DNS"
+
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:40
 msgid "Copy the DNS TXT record value to the clipboard."
 msgstr "Zkopírujte hodnotu TXT záznamu DNS do schránky."
@@ -11588,13 +11800,37 @@ msgstr "Zkopírujte název DNS do schránky."
 msgid "DKIM e-mail signing setup"
 msgstr "Nastavení podepisování e-mailů DKIM"
 
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:10
+msgid "More than one TXT record was found. Publish a single DKIM record for this selector."
+msgstr "Byl nalezen více než jeden záznam typu TXT. Pro tento selektor zveřejněte pouze jeden záznam DKIM."
+
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:6
+msgid "No DKIM TXT record was found. Add the DNS record shown above."
+msgstr "Nebyl nalezen žádný záznam DKIM typu TXT. Přidejte výše uvedený záznam DNS."
+
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:14
+msgid "The DNS check could not be completed. Please try again later."
+msgstr "Kontrolu DNS se nepodařilo dokončit. Zkuste to prosím později."
+
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:8
+msgid "The DNS record does not match this site's DKIM key. Check the name and value shown above."
+msgstr "Záznam DNS neodpovídá klíči DKIM tohoto webu. Zkontrolujte název a hodnotu uvedené výše."
+
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:2
+msgid "The authoritative DNS record matches this site's DKIM key."
+msgstr "Autoritativní záznam DNS odpovídá klíči DKIM tohoto webu."
+
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:16
 msgid "To complete the DKIM setup, add a TXT record to your domain’s DNS settings using the name and value below."
 msgstr "Chcete-li dokončit nastavení DKIM, přidejte do nastavení DNS vaší domény záznam TXT s použitím níže uvedeného názvu a hodnoty."
 
-#: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:58
+#: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:62
 msgid "When all is setup, you can use the <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://dkimcore.org/c/keycheck\">DKIM keycheck</a> website to verify your domain’s DKIM record."
 msgstr "Jakmile je vše nastaveno, můžete k ověření záznamu DKIM vaší domény použít webovou stránku <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://dkimcore.org/c/keycheck\">DKIM keycheck</a>."
+
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:12
+msgid "You do not have permission to check the DKIM configuration."
+msgstr "Nemáte oprávnění ke kontrole konfigurace DKIM."
 
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:35
 msgid "Complete URL of the API on the relaying Zotonic server."
@@ -13931,7 +14167,7 @@ msgstr "Vysvětlení stavu e-mailu"
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_status.tpl:14
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:112
 #: zotonic_mod_survey/priv/templates/_survey_result_test_score.tpl:14
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:12
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:13
 #: zotonic_mod_survey/priv/templates/email_survey_result.tpl:54
 #: zotonic_mod_translation/priv/templates/_translation_tree_init.tpl:14
 #: zotonic_site_status/priv/templates/_sites.tpl:17
@@ -16287,6 +16523,66 @@ msgstr "Odkazy na licence XMP, prohlášení o právech a podmínky použití. J
 msgid "You do not have permission to change these settings."
 msgstr "Nemáte oprávnění k úpravě těchto nastavení."
 
+#: zotonic_mod_media_text/src/mod_media_text.erl:151
+msgid "Could not queue document text extraction. Check the logs."
+msgstr "Nepodařilo se zařadit extrakci textu z dokumentu do fronty. Zkontrolujte protokoly."
+
+#: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
+msgid "Document text"
+msgstr "Text dokumentu"
+
+#: zotonic_mod_media_text/priv/templates/_admin_status_alert.tpl:3
+msgid "Document text extraction"
+msgstr "Extrakce textu z dokumentu"
+
+#: zotonic_mod_media_text/src/mod_media_text.erl:145
+msgid "Document text extraction has been queued. Follow progress on the Status page."
+msgstr "Extrakce textu z dokumentu byla zařazena do fronty. Průběh můžete sledovat na stránce Stav."
+
+#: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:4
+msgid "Extract document text"
+msgstr "Extrahovat text dokumentu"
+
+#: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
+msgid "Extract text from all existing PDF, Office, text and JSON files for search indexing. Existing extracted text is refreshed. This runs in the background and can take a long time on large sites."
+msgstr "Extrahujte text ze všech existujících souborů ve formátech PDF, Office, textových souborů a JSON pro účely indexování pro vyhledávání. Již extrahovaný text se aktualizuje. Tento proces probíhá na pozadí a u rozsáhlých webů může trvat dlouhou dobu."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:9
+msgid "Local Xberg is available and local fallback is enabled."
+msgstr "Je k dispozici lokální Xberg a je povoleno lokální záložní řešení."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:7
+msgid "No reachable media runner reports compatible Xberg support. Install Xberg on a media runner and check its connection."
+msgstr "Žádný dostupný mediální server nehlásí kompatibilní podporu Xbergu. Nainstalujte Xberg na mediální server a zkontrolujte jeho připojení."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:12
+msgid "The media runner configuration is invalid. Check the media processing status."
+msgstr "Konfigurace serveru pro zpracování médií je neplatná. Zkontrolujte stav zpracování médií."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:16
+msgid "This affects PDF and Office documents. Text and JSON extraction do not require Xberg."
+msgstr "Týká se to dokumentů ve formátu PDF a Office. Pro extrakci textu a dat ve formátu JSON není Xberg zapotřebí."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:14
+msgid "Xberg could not be found or started locally. Install Xberg on the Zotonic host and make it available on the service PATH."
+msgstr "Xberg nebyl nalezen ani spuštěn lokálně. Nainstalujte Xberg na hostitelský počítač Zotonic a zajistěte, aby byl k dispozici v cestě k službám (PATH)."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
+msgid "Xberg is available locally."
+msgstr "Xberg je k dispozici v místním prostředí."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
+msgid "Xberg is available on a media runner."
+msgstr "Xberg je k dispozici na serveru pro zpracování médií."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:5
+msgid "Xberg unavailable"
+msgstr "Xberg není k dispozici"
+
+#: zotonic_mod_media_text/src/mod_media_text.erl:147
+msgid "You do not have permission to perform this action."
+msgstr "Nemáte oprávnění k provedení této akce."
+
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
 msgstr "Přidat za"
@@ -16300,7 +16596,7 @@ msgid "Add below"
 msgstr "Přidat níže"
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:14
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:30
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:32
 msgid "Add bottom"
 msgstr "Přidat na konec"
 
@@ -16313,16 +16609,16 @@ msgid "Add item"
 msgstr "Přidat položku"
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:10
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:43
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:45
 msgid "Add menu item"
 msgstr "Přidat položku nabídky"
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:13
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:29
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:31
 msgid "Add top"
 msgstr "Přidat na začátek"
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:274
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:276
 msgid "Are you sure you want to remove <b>{title}</b> and all indented items below it?"
 msgstr "Opravdu chcete odstranit <b>{title}</b> a všechny odsazené položky pod ním?"
 
@@ -16344,20 +16640,16 @@ msgstr "Klikněte na <strong>Přidat položku nabídky</strong> nebo <strong>Pol
 msgid "Copy of:"
 msgstr "Kopie:"
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:288
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:290
 msgid "Could not check the selected items. Please try again."
 msgstr "Vybrané položky se nepodařilo zkontrolovat. Zkuste to prosím znovu."
 
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:48
-msgid "Create an (optionally) nested navigation menu for this site."
-msgstr "Vytvořte pro tento web navigační nabídku s případným vnořením položek."
-
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:263
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:265
 msgid "Deleted dependent pages can be recovered from the deleted pages overview."
 msgstr "Smazané závislé stránky lze obnovit z přehledu smazaných stránek."
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:262
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:263
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:264
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:265
 msgid "Dependent pages may also be deleted."
 msgstr "Závislé stránky mohou být také smazány."
 
@@ -16365,25 +16657,21 @@ msgstr "Závislé stránky mohou být také smazány."
 msgid "Drag elements here to remove them"
 msgstr "Přetáhněte prvky sem, chcete-li je odstranit"
 
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:54
+msgid "Drag items to change their order. Indent an item to place it below a parent."
+msgstr "Přetažením položek změníte jejich pořadí. Odsazením položky ji umístíte pod nadřazenou položku."
+
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:21
 msgid "Drag menu items in the menu up, down, left or right to structure the menu."
 msgstr "Přetažením položek nabídky nahoru, dolů, doleva nebo doprava upravte strukturu nabídky."
 
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:51
-msgid "Drag pages to the place where you want them in the hierarchy."
-msgstr "Přetáhněte stránky na požadované místo v hierarchii."
-
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:63
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:66
 msgid "Empty hierarchy"
 msgstr "Prázdná hierarchie"
 
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:74
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:77
 msgid "Hierarchies can be defined for any existing category."
 msgstr "Hierarchie lze definovat pro jakoukoli existující kategorii."
-
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:14
-msgid "Hierarchy for"
-msgstr "Hierarchie pro"
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:3
 #: zotonic_mod_menu/src/mod_menu.erl:152
@@ -16394,6 +16682,10 @@ msgstr "Nabídka"
 msgid "Menu maintenance"
 msgstr "Údržba nabídky"
 
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:51
+msgid "Organize these items in a hierarchy."
+msgstr "Seřaďte tyto položky do hierarchie."
+
 #: zotonic_mod_menu/priv/templates/_admin_menu_maintenance.tpl:3
 msgid "Rebuild menu connections"
 msgstr "Obnovit propojení v nabídce"
@@ -16402,20 +16694,20 @@ msgstr "Obnovit propojení v nabídce"
 msgid "Sorry, can’t copy that page."
 msgstr "Omlouvám se, ale tu stránku nejde zkopírovat."
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:262
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:264
 msgid "THIS CAN NOT BE UNDONE!"
 msgstr "TUTO AKCI NELZE VRÁTIT ZPĚT!"
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:153
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:155
 msgid "This item is already in the hierarchy. Every item can only occur once."
 msgstr "Tato položka je již v hierarchii. Každá položka se může vyskytnout pouze jednou."
 
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:73
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:76
 msgid "Unknown category"
 msgstr "Neznámá kategorie"
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:261
 #: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:263
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:265
 msgid "You can undo this change by restoring a previous revision."
 msgstr "Tuto změnu můžete vrátit zpět obnovením předchozí verze."
 
@@ -17231,7 +17523,7 @@ msgstr "Znovu vytvořit vyhledávací fasety"
 msgid "Rebuild the faceted search table by reindexing all pages."
 msgstr "Obnovte tabulku pro faceted search pomocí reindexace všech stránek."
 
-#: zotonic_mod_search/src/mod_search.erl:199
+#: zotonic_mod_search/src/mod_search.erl:207
 msgid "Rebuilding the faceted search table."
 msgstr "Probíhá nové vytvoření tabulky fasetového vyhledávání."
 
@@ -17582,7 +17874,7 @@ msgstr "Potvrdit můj účet."
 msgid "Confirming..."
 msgstr "Potvrzování..."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:119
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:126
 msgid "Copy the password to the clipboard."
 msgstr "Zkopírujte heslo do schránky."
 
@@ -17602,15 +17894,15 @@ msgstr "Nezačali jste s touto registrací?"
 msgid "Didn’t receive the email?"
 msgstr "Neobdrželi jste e-mail?"
 
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:664
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:671
 msgid "Email address mismatch"
 msgstr "Neshoda e-mailových adres"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:106
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:113
 msgid "Enter a password"
 msgstr "Zadejte heslo"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:82
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:89
 msgid "Enter a username"
 msgstr "Zadejte uživatelské jméno"
 
@@ -17618,11 +17910,11 @@ msgstr "Zadejte uživatelské jméno"
 msgid "Enter code"
 msgstr "Zadejte kód"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:37
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:44
 msgid "Enter first name"
 msgstr "Zadejte křestní jméno"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:60
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:67
 msgid "Enter last name"
 msgstr "Zadejte příjmení"
 
@@ -17630,11 +17922,11 @@ msgstr "Zadejte příjmení"
 msgid "Enter the code only on the signup page. Do not share it with anyone."
 msgstr "Kód zadejte pouze na registrační stránce. Nesdílejte ho s nikým."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:115
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:122
 msgid "Generate a new and secure password."
 msgstr "Vygenerujte si nové a bezpečné heslo."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:116
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:123
 msgid "Generate a secure password"
 msgstr "Vygenerovat bezpečné heslo"
 
@@ -17646,8 +17938,8 @@ msgstr "Doufám, že se brzy uvidíme."
 msgid "If you already have an account, <a href=\"{url}\" id=\"back_to_logon\">log in now</a>."
 msgstr "Pokud již máte účet, <a href=\"{url}\" id=\"back_to_logon\">přihlaste se nyní</a>."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:55
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:58
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:62
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:65
 msgid "Last name"
 msgstr "Příjmení"
 
@@ -17676,7 +17968,7 @@ msgid "Resend code"
 msgstr "Znovu odeslat kód"
 
 #: zotonic_mod_signup/priv/templates/_signup_box.tpl:13
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:189
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:197
 #: zotonic_mod_signup/priv/templates/signup.tpl:3
 msgid "Sign Up"
 msgstr "Registrovat se"
@@ -17689,11 +17981,11 @@ msgstr "Registrovat se"
 msgid "Something went wrong, please retry again later."
 msgstr "Něco se pokazilo, zkuste to prosím znovu později."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:213
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:221
 msgid "Something went wrong. Please try again later."
 msgstr "Něco se pokazilo. Zkuste to prosím znovu později."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:219
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:227
 msgid "Sorry, you already have an account. Maybe your account here was suspended."
 msgstr "Je nám líto, ale již máte účet. Možná byl váš účet zde pozastaven."
 
@@ -17709,16 +18001,20 @@ msgstr "Děkujeme za registraci. Pro aktivaci účtu prosím potvrďte svou e-ma
 msgid "The code you entered is incorrect. Please try again."
 msgstr "Zadaný kód je nesprávný. Zkuste to prosím znovu."
 
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:665
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:672
 msgid "The email address you entered does not match the email address you provided in the previous step. Please check your input and try again."
 msgstr "Zadaná e-mailová adresa se neshoduje s e-mailovou adresou, kterou jste uvedli v předchozím kroku. Zkontrolujte prosím zadané údaje a zkuste to znovu."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:196
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:205
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:641
+msgid "The terms have changed. Please reload this page and review them before signing up."
+msgstr "Podmínky se změnily. Před registrací prosím tuto stránku znovu načtěte a podmínky si přečtěte."
+
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:204
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:213
 msgid "There is already an account connected to your email address."
 msgstr "K vaší e-mailové adrese již existuje účet propojený."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:89
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:96
 msgid "There is already an account with this username."
 msgstr "Účet s tímto uživatelským jménem již existuje."
 
@@ -17730,7 +18026,7 @@ msgstr "Platnost tohoto kódu vyprší za 10 minut."
 msgid "To continue, enter this code on the signup page:"
 msgstr "Chcete-li pokračovat, zadejte tento kód na registrační stránce:"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:182
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:190
 msgid "To sign up you must agree with the Terms of Service and Privacy policies."
 msgstr "Pro registraci musíte souhlasit s Podmínkami služby a Zásadami ochrany osobních údajů."
 
@@ -17746,7 +18042,7 @@ msgstr "Ověřovací kód"
 msgid "We have sent a code to <strong>{email}</strong> to confirm your email address."
 msgstr "Odeslali jsme kód na adresu <strong>{email}</strong> pro potvrzení vaší e-mailové adresy."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:148
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:156
 msgid "We will be very careful with all the information given to us and will never give your name or address away without your permission. We do have some rules that we need you to agree with."
 msgstr "S veškerými informacemi, které nám poskytnete, budeme zacházet velmi opatrně a nikdy neposkytneme vaše jméno ani adresu bez vašeho svolení. Máme však určitá pravidla, se kterými musíte souhlasit."
 
@@ -17782,7 +18078,7 @@ msgstr "Můžete se zaregistrovat pomocí následující externí služby."
 msgid "You might have confirmed your account twice so that the account is already confirmed. If so, try logging in.<br>If that doesn’t work, make sure you copied the link correctly and try again."
 msgstr "Možná jste svůj účet potvrdili dvakrát, takže účet je již potvrzený. Pokud ano, zkuste se přihlásit.<br>Pokud to nefunguje, ujistěte se, že jste odkaz správně zkopírovali, a zkuste to znovu."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:175
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:183
 msgid "You must agree to the Terms in order to sign up."
 msgstr "Pro registraci musíte souhlasit s Podmínkami."
 
@@ -18041,7 +18337,7 @@ msgstr "Certifikáty se automaticky obnovují před vypršením jejich platnosti
 msgid "Check the following urls:"
 msgstr "Zkontrolujte následující adresy URL:"
 
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:228
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:227
 msgid "Could not start fetching the SSL certificate. Try again later."
 msgstr "Nepodařilo se spustit načítání certifikátu SSL. Zkuste to znovu později."
 
@@ -18086,7 +18382,7 @@ msgstr "Vyžádat certifikát"
 msgid "Requesting a certificate from Let’s Encrypt for"
 msgstr "Žádost o certifikát od Let's Encrypt pro"
 
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:216
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:215
 msgid "Requesting certificates"
 msgstr "Žádost o certifikáty"
 
@@ -18094,8 +18390,8 @@ msgstr "Žádost o certifikáty"
 msgid "Retry the request below."
 msgstr "Zkuste níže uvedený požadavek zopakovat."
 
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:227
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:235
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:226
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:234
 msgid "SSL Let’s Encrypt Certificate"
 msgstr "SSL certifikát Let's Encrypt"
 
@@ -18143,7 +18439,7 @@ msgstr "Toto můžete změnit nastavením <tt>port</tt> v konfiguračním soubor
 msgid "You can change this by setting <tt>ssl_port</tt> in the <tt>zotonic.config</tt> configuration file."
 msgstr "Toto můžete změnit nastavením <tt>ssl_port</tt> v konfiguračním souboru <tt>zotonic.config</tt>."
 
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:236
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:235
 msgid "You need to be an administrator to request certificates."
 msgstr "Pro vyžádání certifikátů musíte být administrátor."
 
@@ -18809,7 +19105,7 @@ msgstr "Několikrát – pokaždé s novými výsledky"
 msgid "Narrative"
 msgstr "Příběh"
 
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:22
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:23
 #: zotonic_mod_survey/priv/templates/email_survey_result.tpl:64
 msgid "Needed for pass"
 msgstr "Nutné pro úspěšné absolvování"
@@ -18903,7 +19199,7 @@ msgstr "Splněno?"
 
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:110
 #: zotonic_mod_survey/priv/templates/_survey_result_test_score.tpl:14
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:10
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:11
 #: zotonic_mod_survey/priv/templates/email_survey_result.tpl:52
 #: zotonic_mod_survey/src/models/m_survey.erl:989
 msgid "Passed"
@@ -18943,7 +19239,7 @@ msgid "Please upload your image."
 msgstr "Prosím, nahrajte svůj obrázek."
 
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:25
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:18
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:19
 #: zotonic_mod_survey/priv/templates/email_survey_result.tpl:60
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_thurstone.tpl:80
 msgid "Points"
@@ -19539,7 +19835,7 @@ msgstr "Tento formulář jste již začali vyplňovat a budete pokračovat tam, 
 msgid "Your answers will be saved so that you can return later to submit them."
 msgstr "Vaše odpovědi budou uloženy, abyste se k nim mohli později vrátit a odeslat je."
 
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:26
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:27
 #: zotonic_mod_survey/priv/templates/email_survey_result.tpl:68
 msgid "Your result"
 msgstr "Váš výsledek"
@@ -20786,7 +21082,7 @@ msgstr "Předchozí obrázek"
 msgid "<b>Note that Zotonic only handles initial check out</b>, after which it is expected that you will handle further git interactions yourself.)"
 msgstr "<b>Zotonic provede pouze počáteční vytvoření pracovní kopie</b>; další operace s Gitem už musíte provádět sami.)"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:564
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:592
 msgid "A component of the path is not a directory:"
 msgstr "Součást cesty není adresář:"
 
@@ -20829,11 +21125,11 @@ msgstr "Konfigurace připojení k databázi PostgreSQL"
 msgid "Congratulations, your site has been created and is now running."
 msgstr "Gratulujeme, vaše stránky byly vytvořeny a nyní fungují."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:170
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:185
 msgid "Copy skeleton files ..."
 msgstr "Kopírování kostrových souborů ..."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:150
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:158
 msgid "Could not check out Git repository:"
 msgstr "Nepodařilo se získat pracovní kopii repozitáře Git:"
 
@@ -20841,11 +21137,11 @@ msgstr "Nepodařilo se získat pracovní kopii repozitáře Git:"
 msgid "Could not connect to 'postgres' database or create the database."
 msgstr "Nelze se připojit k databázi 'postgres' nebo ji vytvořit."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:275
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:304
 msgid "Could not create the directory"
 msgstr "Nepodařilo se vytvořit adresář"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:569
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:597
 msgid "Could not create the file:"
 msgstr "Nepodařilo se vytvořit soubor:"
 
@@ -20853,15 +21149,15 @@ msgstr "Nepodařilo se vytvořit soubor:"
 msgid "Could not create the schema in the database."
 msgstr "Nepodařilo se vytvořit schéma v databázi."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:461
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:489
 msgid "Could not create the site directory"
 msgstr "Nepodařilo se vytvořit adresář webu"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:154
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:162
 msgid "Could not delete the site dir for the Git checkout:"
 msgstr "Nepodařilo se odstranit adresář webu pro pracovní kopii z Gitu:"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:559
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:587
 msgid "Disk full creating:"
 msgstr "Při vytváření došlo místo na disku:"
 
@@ -20877,7 +21173,7 @@ msgstr "Prázdný web, žádné šablony atd."
 msgid "Enter a valid hostname like \"www.example.com\" or \"test.local\"."
 msgstr "Zadejte platný název hostitele, například „www.example.com“ nebo „test.local“."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:211
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:240
 msgid "Force compile all Erlang files ..."
 msgstr "Vynucená kompilace všech souborů Erlang ..."
 
@@ -20885,7 +21181,7 @@ msgstr "Vynucená kompilace všech souborů Erlang ..."
 msgid "Git URL"
 msgstr "URL adresa Gitu"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:130
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:138
 msgid "Git checkout ..."
 msgstr "Vytváření pracovní kopie z Gitu…"
 
@@ -20913,11 +21209,11 @@ msgstr "Přihlaste se s uživatelským jménem <b>admin</b> a heslem"
 msgid "Make sure that this hostname has a valid DNS entry or is added to your <tt>/etc/hosts</tt> file."
 msgstr "Ujistěte se, že tento název hostitele má platný záznam DNS nebo je přidán do souboru <tt>/etc/hosts</tt>."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:544
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:572
 msgid "No permission to create the site directory at:"
 msgstr "Nemáte oprávnění k vytvoření adresáře webu na adrese:"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:456
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:484
 msgid "Not allowed to create the site directory"
 msgstr "Není povoleno vytvářet adresář webu"
 
@@ -20982,7 +21278,7 @@ msgstr "Konfigurační soubor v <tt>priv/zotonic_site.config</tt> bude přepsán
 msgid "The default database for the schema is <b>{db}</b>."
 msgstr "Výchozí databáze pro schéma je <b>{db}</b>."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:549
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:577
 msgid "The file or directory already exists:"
 msgstr "Soubor nebo adresář již existuje:"
 
@@ -20990,7 +21286,11 @@ msgstr "Soubor nebo adresář již existuje:"
 msgid "The hostname is unknown, check your DNS or /etc/hosts file"
 msgstr "Název hostitele je neznámý, zkontrolujte DNS nebo soubor /etc/hosts."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:554
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:116
+msgid "The local site directory must be empty when using -L."
+msgstr "Při použití volby -L musí být adresář s místními soubory prázdný."
+
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:582
 msgid "The parent directory does not exist:"
 msgstr "Nadřazený adresář neexistuje:"
 
@@ -21006,11 +21306,11 @@ msgstr "Kostra poskytuje šablony a obsah pro web."
 msgid "There is already a file or directory named"
 msgstr "Soubor nebo adresář s tímto názvem již existuje:"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:516
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:544
 msgid "This name is reserved"
 msgstr "Toto jméno je rezervováno"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:520
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:548
 msgid "This name is taken by another Erlang module"
 msgstr "Tento název již používá jiný modul Erlangu"
 
