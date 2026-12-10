@@ -1013,21 +1013,29 @@ stats(Context) ->
                             where is_local = true", Context),
 
 
-    % TODO: we need a separate index for this lookup
-    {InCloudOnly, InCloudOnlySize} = z_db:q_row("
-                            select count(*), coalesce(sum(m.size), 0)::bigint
-                            from medium m
-                                    left join filename_cafs c on c.filename = m.filename
-                                    join filestore f
-                                    on f.path = case when c.hash is null
-                                        then 'archive/' || m.filename
-                                        else 'archive/cafs/sha256/' || substr(c.hash,1,2)
-                                            || '/' || substr(c.hash,3,2) || '/' || c.hash end
-                                    and f.is_local = false
-                            where m.filename is not null
-                              and m.filename <> ''
-                              and m.is_deletable_file = true",
-                            Context),
+    % Count physical CAFS objects once, including previews and retained objects.
+    % Mapped medium filenames are logical references, not extra local files.
+    {Local, LocalSize} = z_db:q_row("
+                            select count(*), coalesce(sum(local.size), 0)::bigint
+                            from (
+                                select 'archive/' || m.filename as path, m.size
+                                from medium m
+                                where m.filename is not null
+                                  and m.filename <> ''
+                                  and m.is_deletable_file
+                                  and not exists (
+                                      select 1 from filename_cafs c
+                                      where c.filename = m.filename
+                                  )
+                                union all
+                                select 'archive/cafs/sha256/' || substr(c.hash,1,2)
+                                    || '/' || substr(c.hash,3,2) || '/' || c.hash, c.size
+                                from cafs c
+                            ) local
+                            where not exists (
+                                select 1 from filestore f
+                                where f.path = local.path and f.is_local = false
+                            )", Context),
     #{
         archived => Archived,
         archive_size => ArchiveSize,
@@ -1036,8 +1044,8 @@ stats(Context) ->
         queued_deleted => Deleted + DeletedLocal,
         cloud => Cloud + CloudLocal,
         cloud_size => CloudSize + CloudLocalSize,
-        local => Archived - InCloudOnly,
-        local_size => ArchiveSize - InCloudOnlySize
+        local => Local,
+        local_size => LocalSize
     }.
 
 
