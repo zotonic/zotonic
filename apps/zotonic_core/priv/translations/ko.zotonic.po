@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-10 14:30\n"
+"PO-Revision-Date: 2026-12-10 16:01\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "MIME-Version: 1.0\n"
@@ -1024,7 +1024,7 @@ msgstr "죄송합니다. 선택하신 콘텐츠 그룹에 해당 카테고리의
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:16
 msgid "Source"
-msgstr ""
+msgstr "출처"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_collab_select.tpl:33
 msgid "System content groups"
@@ -2116,7 +2116,7 @@ msgstr "제작자:"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:300
 msgid "Created by me or authored by me"
-msgstr ""
+msgstr "제가 만들었거나 제가 작성한"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:102
@@ -2855,7 +2855,7 @@ msgstr "로컬 샌드박스"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:22
 msgid "Local sandbox and tools (local processing disabled)"
-msgstr ""
+msgstr "로컬 샌드박스 및 도구 (로컬 처리 비활성화됨)"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:48
 msgid "Local tools"
@@ -3287,7 +3287,7 @@ msgstr "방향"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:107
 msgid "PDF and Office text extraction"
-msgstr ""
+msgstr "PDF 및 Office 문서에서 텍스트 추출"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:75
 msgid "PDF metadata extraction"
@@ -4682,7 +4682,7 @@ msgstr "보기 형식 (새 탭에서 열기)"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
 msgid "View page in new tab"
-msgstr ""
+msgstr "새 탭에서 페이지 보기"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:34
@@ -5711,7 +5711,7 @@ msgstr "새 사용자 추가"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:36
 msgid "Add an email address to this user to send a welcome email."
-msgstr ""
+msgstr "이 사용자에게 이메일 주소를 추가하여 환영 이메일을 보내세요."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:9
 msgid "Add e-mail address"
@@ -5769,7 +5769,7 @@ msgstr "사용자를 생성할 수 없습니다. 죄송합니다."
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:48
 msgid "Default order"
-msgstr ""
+msgstr "기본 순서"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:21
 msgid "Delete Username"
@@ -5796,11 +5796,11 @@ msgstr "표시 이름"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:50
 msgid "Display name (A–Z)"
-msgstr ""
+msgstr "표시 이름 (A–Z)"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:51
 msgid "Display name (Z–A)"
-msgstr ""
+msgstr "표시 이름 (Z–A)"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:124
 msgid "Duplicate username, please choose another username."
@@ -5886,7 +5886,7 @@ msgstr "마지막 로그인"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:55
 msgid "Least recently modified first"
-msgstr ""
+msgstr "가장 최근에 수정되지 않은 항목부터"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:36
 msgid "Leave empty to not change the password."
@@ -5915,7 +5915,7 @@ msgstr "이름 및 이메일 주소"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:35
 msgid "Name or username"
-msgstr ""
+msgstr "이름 또는 사용자 이름"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:26
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:27
@@ -5926,7 +5926,7 @@ msgstr "새 비밀번호"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:52
 msgid "Newest accounts first"
-msgstr ""
+msgstr "최신 계정부터 표시"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:122
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_results.tpl:12
@@ -5943,7 +5943,7 @@ msgstr "인증된 이메일 주소가 없습니다. 아래에서 추가하십시
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:53
 msgid "Oldest accounts first"
-msgstr ""
+msgstr "가장 오래된 계정부터"
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:12
 #: zotonic_mod_signup/priv/templates/signup_confirm.tpl:9
@@ -5979,7 +5979,7 @@ msgstr "임의로 생성된 안전한 비밀번호:"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:54
 msgid "Recently modified first"
-msgstr ""
+msgstr "최근에 수정된 항목부터 먼저"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:33
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:7
@@ -5988,7 +5988,7 @@ msgstr "사용자 검색"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:31
 msgid "Send the saved username and login instructions without changing the password."
-msgstr ""
+msgstr "비밀번호는 변경하지 말고, 저장된 사용자 이름과 로그인 방법을 보내주세요."
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:23
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:46
@@ -6001,7 +6001,7 @@ msgstr "환영 이메일 보내기"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:33
 msgid "Send welcome email"
-msgstr ""
+msgstr "환영 이메일 보내기"
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:284
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:295
@@ -6072,11 +6072,11 @@ msgstr "이 사용자 이름은 이미 사용 중입니다. 다른 이름을 입
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:120
 msgid "The welcome email could not be queued. Please try again later."
-msgstr ""
+msgstr "환영 이메일을 대기열에 추가할 수 없습니다. 잠시 후 다시 시도해 주세요."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:116
 msgid "The welcome email has been queued."
-msgstr ""
+msgstr "환영 이메일이 대기열에 추가되었습니다."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_delete_username.erl:61
 msgid "There is no username coupled to this person."
@@ -6100,11 +6100,11 @@ msgstr "이 사람은 아직 사용자가 아닙니다."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:117
 msgid "This user has no email address."
-msgstr ""
+msgstr "이 사용자에게는 이메일 주소가 없습니다."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:118
 msgid "This user has no username."
-msgstr ""
+msgstr "이 사용자는 사용자 이름이 없습니다."
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:29
 msgid "This verification key is unknown."
@@ -6199,7 +6199,7 @@ msgstr "인증 정보를 편집할 권한이 없습니다."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:119
 msgid "You are not allowed to send a welcome email to this user."
-msgstr ""
+msgstr "이 사용자에게 환영 이메일을 보낼 수 없습니다."
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:416
 msgid "You are not allowed to switch users."
@@ -6859,7 +6859,7 @@ msgstr "종속 페이지를 정리할 때는 이러한 연결을 무시하십시
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:44
 msgid "In use"
-msgstr ""
+msgstr "사용 중"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:85
 msgid "Insert new connections before existing connections."
@@ -6880,7 +6880,7 @@ msgstr "술어 만들기"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:46
 msgid "No connections"
-msgstr ""
+msgstr "연결됨이 없음"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:107
 msgid "No page connections found."
@@ -6940,7 +6940,7 @@ msgstr "술어"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:71
 msgid "Predicates without connections may still be used in templates or code."
-msgstr ""
+msgstr "연결 관계가 없는 술어는 템플릿이나 코드에서 여전히 사용할 수 있습니다."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15
@@ -6962,11 +6962,11 @@ msgstr "주어 필터 제거"
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:58
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:59
 msgid "Search connections"
-msgstr ""
+msgstr "연결 검색"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:60
 msgid "Search in"
-msgstr ""
+msgstr "다음에서 검색"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:3
 msgid "Selected page"
@@ -7012,7 +7012,7 @@ msgstr "주어"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:62
 msgid "Subject or object"
-msgstr ""
+msgstr "주어 또는 목적어"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:115
 msgid "The direction (from/to) of this predicate is reversed from the normal definition."
@@ -8194,7 +8194,7 @@ msgstr "그 후 다시 로그인하라는 메시지가 표시됩니다."
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:16
 msgid "Agree and continue"
-msgstr ""
+msgstr "동의하고 계속하기"
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:107
 msgid "Already connected"
@@ -8300,7 +8300,7 @@ msgstr "계속"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:13
 msgid "Could not save your agreement. Please try again."
-msgstr ""
+msgstr "동의 내용을 저장할 수 없습니다. 다시 시도해 주세요."
 
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:2
 msgid "Current password"
@@ -8743,7 +8743,7 @@ msgstr "현재 사용자"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:4
 msgid "To continue, please agree to the updated Terms of Service and Privacy policies."
-msgstr ""
+msgstr "계속 진행하시려면 업데이트된 이용약관 및 개인정보 처리방침에 동의해 주십시오."
 
 #: zotonic_mod_authentication/priv/templates/logon_error/message.set_passcode.tpl:2
 msgid "To sign in you must have two-factor authentication enabled."
@@ -11709,7 +11709,7 @@ msgstr "발신 이메일 서명을 위한 RSA 키 쌍이 생성되었습니다."
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:56
 msgid "Check DNS"
-msgstr ""
+msgstr "DNS 확인"
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:40
 msgid "Copy the DNS TXT record value to the clipboard."
@@ -11725,23 +11725,23 @@ msgstr "DKIM 이메일 서명 설정"
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:10
 msgid "More than one TXT record was found. Publish a single DKIM record for this selector."
-msgstr ""
+msgstr "TXT 레코드가 두 개 이상 발견되었습니다. 이 선택자에 대해 DKIM 레코드를 하나만 게시하십시오."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:6
 msgid "No DKIM TXT record was found. Add the DNS record shown above."
-msgstr ""
+msgstr "DKIM TXT 레코드가 발견되지 않았습니다. 위에 표시된 DNS 레코드를 추가하십시오."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:14
 msgid "The DNS check could not be completed. Please try again later."
-msgstr ""
+msgstr "DNS 확인을 완료할 수 없습니다. 잠시 후 다시 시도해 주십시오."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:8
 msgid "The DNS record does not match this site's DKIM key. Check the name and value shown above."
-msgstr ""
+msgstr "DNS 레코드가 이 사이트의 DKIM 키와 일치하지 않습니다. 위에 표시된 이름과 값을 확인해 주세요."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:2
 msgid "The authoritative DNS record matches this site's DKIM key."
-msgstr ""
+msgstr "권위 DNS 레코드가 이 사이트의 DKIM 키와 일치합니다."
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:16
 msgid "To complete the DKIM setup, add a TXT record to your domain’s DNS settings using the name and value below."
@@ -11753,7 +11753,7 @@ msgstr "모든 설정이 완료되면 <a target=\"_blank\" rel=\"noreferrer noop
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:12
 msgid "You do not have permission to check the DKIM configuration."
-msgstr ""
+msgstr "DKIM 설정을 확인할 수 있는 권한이 없습니다."
 
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:35
 msgid "Complete URL of the API on the relaying Zotonic server."
@@ -16439,63 +16439,63 @@ msgstr "이 설정을 변경할 권한이 없습니다."
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:151
 msgid "Could not queue document text extraction. Check the logs."
-msgstr ""
+msgstr "문서 텍스트 추출 작업을 대기열에 추가할 수 없습니다. 로그를 확인해 주세요."
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
 msgid "Document text"
-msgstr ""
+msgstr "문서 본문"
 
 #: zotonic_mod_media_text/priv/templates/_admin_status_alert.tpl:3
 msgid "Document text extraction"
-msgstr ""
+msgstr "문서 텍스트 추출"
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:145
 msgid "Document text extraction has been queued. Follow progress on the Status page."
-msgstr ""
+msgstr "문서 텍스트 추출 작업이 대기열에 등록되었습니다. 진행 상황은 ‘상태’ 페이지에서 확인하실 수 있습니다."
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:4
 msgid "Extract document text"
-msgstr ""
+msgstr "문서 텍스트 추출"
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
 msgid "Extract text from all existing PDF, Office, text and JSON files for search indexing. Existing extracted text is refreshed. This runs in the background and can take a long time on large sites."
-msgstr ""
+msgstr "검색 색인 생성을 위해 기존 PDF, Office, 텍스트 및 JSON 파일에서 텍스트를 추출합니다. 기존에 추출된 텍스트는 갱신됩니다. 이 작업은 백그라운드에서 실행되며, 대규모 사이트의 경우 시간이 오래 걸릴 수 있습니다."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:9
 msgid "Local Xberg is available and local fallback is enabled."
-msgstr ""
+msgstr "로컬 Xberg가 사용 가능하며 로컬 대체 기능이 활성화되어 있습니다."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:7
 msgid "No reachable media runner reports compatible Xberg support. Install Xberg on a media runner and check its connection."
-msgstr ""
+msgstr "연결 가능한 미디어 러너 중 Xberg를 지원하는 기기가 없습니다. 미디어 러너에 Xberg를 설치한 후 연결 상태를 확인하십시오."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:12
 msgid "The media runner configuration is invalid. Check the media processing status."
-msgstr ""
+msgstr "미디어 러너 구성이 올바르지 않습니다. 미디어 처리 상태를 확인하십시오."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:16
 msgid "This affects PDF and Office documents. Text and JSON extraction do not require Xberg."
-msgstr ""
+msgstr "이는 PDF 및 Office 문서에 적용됩니다. 텍스트 및 JSON 추출에는 Xberg가 필요하지 않습니다."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:14
 msgid "Xberg could not be found or started locally. Install Xberg on the Zotonic host and make it available on the service PATH."
-msgstr ""
+msgstr "로컬에서 Xberg를 찾을 수 없거나 시작할 수 없습니다. Zotonic 호스트에 Xberg를 설치하고 서비스 PATH에 등록하십시오."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
 msgid "Xberg is available locally."
-msgstr ""
+msgstr "Xberg를 로컬에서 사용할 수 있습니다."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
 msgid "Xberg is available on a media runner."
-msgstr ""
+msgstr "Xberg는 미디어 러너에서 이용할 수 있습니다."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:5
 msgid "Xberg unavailable"
-msgstr ""
+msgstr "Xberg 이용 불가"
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:147
 msgid "You do not have permission to perform this action."
-msgstr ""
+msgstr "이 작업을 수행할 권한이 없습니다."
 
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
@@ -16573,7 +16573,7 @@ msgstr "삭제할 항목을 여기로 드래그하십시오"
 
 #: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:54
 msgid "Drag items to change their order. Indent an item to place it below a parent."
-msgstr ""
+msgstr "항목을 드래그하여 순서를 변경하세요. 항목을 들여쓰기하면 상위 항목 아래에 배치할 수 있습니다."
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:21
 msgid "Drag menu items in the menu up, down, left or right to structure the menu."
@@ -16598,7 +16598,7 @@ msgstr "메뉴 관리"
 
 #: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:51
 msgid "Organize these items in a hierarchy."
-msgstr ""
+msgstr "이 항목들을 계층 구조로 정리하세요."
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_maintenance.tpl:3
 msgid "Rebuild menu connections"
@@ -17921,7 +17921,7 @@ msgstr "입력한 이메일 주소가 이전 단계의 이메일 주소와 일�
 
 #: zotonic_mod_signup/src/controllers/controller_signup.erl:641
 msgid "The terms have changed. Please reload this page and review them before signing up."
-msgstr ""
+msgstr "이용 약관이 변경되었습니다. 가입하기 전에 이 페이지를 새로고침한 후 약관을 다시 확인해 주시기 바랍니다."
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:204
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:213
@@ -21202,7 +21202,7 @@ msgstr "호스트 이름을 알 수 없습니다. DNS 또는 /etc/hosts 파일�
 
 #: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:116
 msgid "The local site directory must be empty when using -L."
-msgstr ""
+msgstr "-L 옵션을 사용할 때는 로컬 사이트 디렉터리가 비어 있어야 합니다."
 
 #: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:582
 msgid "The parent directory does not exist:"
