@@ -494,6 +494,8 @@ is_stale_part(#part_file{filepath=Filename, size=Size, modified=MTime}) ->
         _ ->
             true
     end;
+is_stale_part(#part_data{template_dependencies=Dependencies}) ->
+    lists:any(fun({Filename, MTime}) -> z_file_mtime:mtime(Filename) =/= MTime end, Dependencies);
 is_stale_part(_Part) ->
     false.
 
