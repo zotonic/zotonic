@@ -46,3 +46,46 @@ test('single select retains its scalar contract', () => {
     assert.equal(serializer.$.fieldValue(el), 'alpha');
     assert.equal(value(select(false, [])), '');
 });
+
+
+function validate(element, validations) {
+    const validator = Object.create(LiveValidation.prototype);
+    Object.assign(validator, {
+        element, elementType: LiveValidation.SELECT, validations,
+        displayMessageWhenEmpty: false
+    });
+    return validator.doValidations(true);
+}
+
+test('optional empty multi-select passes format validation', () => {
+    const validations = [{ type: Validate.Format, params: { pattern: /^[a-z]+$/ } }];
+    assert.equal(validate(select(true, []), validations), true);
+    assert.equal(validate(select(true, ['']), validations), true);
+    assert.equal(validate(select(true, ['alpha', 'beta']), validations), true);
+    assert.equal(validate(select(true, ['alpha', '123']), validations), false);
+    assert.equal(validate(select(true, []), [
+        ...validations, { type: Validate.Presence, params: {} }
+    ]), false);
+});
+
+test('inclusion validates every selected option', () => {
+    const validations = [{ type: Validate.Inclusion, params: { within: ['alpha', 'beta'] } }];
+    assert.equal(validate(select(true, ['alpha', 'beta']), validations), true);
+    assert.equal(validate(select(true, ['alpha', 'unknown']), validations), false);
+    assert.equal(validate(select(true, []), validations), true);
+    assert.equal(validate(select(false, ['alpha']), validations), true);
+    assert.equal(validate(select(false, ['unknown']), validations), false);
+});
+
+test('custom and asynchronous validators still receive the complete array once', () => {
+    for (const result of [true, false, 'async']) {
+        let calls = 0;
+        const validations = [{ type: Validate.Custom, params: { against: values => {
+            calls++;
+            assert.deepEqual(Array.from(values), ['alpha', 'beta']);
+            return result;
+        } } }];
+        assert.equal(validate(select(true, ['alpha', 'beta']), validations), result);
+        assert.equal(calls, 1);
+    }
+});

@@ -381,14 +381,28 @@ LiveValidation.prototype = {
             }
             let isValid = true;
             try {
-                isValid = validationFunction(value, validationParamsObj, isSubmit, submitTrigger);
+                // Scalar built-ins validate each selected option. Presence, custom
+                // and postback validators need the complete value (and one call).
+                const scalarValidators = [
+                    Validate.Numericality, Validate.Format, Validate.Email,
+                    Validate.Json, Validate.Date, Validate.Length,
+                    Validate.Inclusion, Validate.Exclusion
+                ];
+                if (Array.isArray(value) && scalarValidators.includes(validationFunction)) {
+                    isValid = value
+                        .filter(item => item !== '' || this.displayMessageWhenEmpty)
+                        .every(item => validationFunction(item, validationParamsObj, isSubmit, submitTrigger));
+                } else {
+                    isValid = validationFunction(value, validationParamsObj, isSubmit, submitTrigger);
+                }
                 if (isValid === 'async') {
                     this.validationAsync = true;
                 }
             }
             catch(error) {
                 if(error instanceof Validate.Error){
-                    if( value !== '' || (value === '' && this.displayMessageWhenEmpty) ){
+                    const isEmpty = value === '' || (Array.isArray(value) && value.every(item => item === ''));
+                    if (!isEmpty || this.displayMessageWhenEmpty) {
                         this.validationFailed = true;
                         this.message = error.message;
                         isValid = false;
