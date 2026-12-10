@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-10 14:29\n"
+"PO-Revision-Date: 2026-12-10 16:01\n"
 "Last-Translator: \n"
 "Language-Team: Indonesian\n"
 "MIME-Version: 1.0\n"
@@ -127,17 +127,17 @@ msgstr[0] "{n} tahun"
 #: zotonic_core/src/support/z_validation.erl:51
 msgid "Must be {n} character long."
 msgid_plural "Must be {n} characters long."
-msgstr[0] ""
+msgstr[0] "Harus terdiri dari {n} karakter."
 
 #: zotonic_core/src/support/z_validation.erl:55
 msgid "Must not be less than {n} character long."
 msgid_plural "Must not be less than {n} characters long."
-msgstr[0] ""
+msgstr[0] "Panjangnya tidak boleh kurang dari {n} karakter."
 
 #: zotonic_core/src/support/z_validation.erl:59
 msgid "Must not be more than {n} character long."
 msgid_plural "Must not be more than {n} characters long."
-msgstr[0] ""
+msgstr[0] "Panjangnya tidak boleh melebihi {n} karakter."
 
 #: zotonic_core/src/support/z_fetch.erl:230
 msgid "Could not fetch the remote resource URL."
@@ -145,7 +145,7 @@ msgstr "Tidak dapat mengambil URL sumber daya jarak jauh."
 
 #: zotonic_core/src/support/z_validation.erl:74
 msgid "Does not match."
-msgstr ""
+msgstr "Tidak cocok."
 
 #: zotonic_core/src/support/z_fetch.erl:216
 msgid "Forbidden to access the remote resource URL."
@@ -153,31 +153,31 @@ msgstr "Dilarang mengakses URL sumber daya jarak jauh."
 
 #: zotonic_core/src/support/z_validation.erl:72
 msgid "Incorrect date."
-msgstr ""
+msgstr "Tanggal salah."
 
 #: zotonic_core/src/support/z_validation.erl:66
 msgid "Must be a number."
-msgstr ""
+msgstr "Harus berupa angka."
 
 #: zotonic_core/src/support/z_validation.erl:76
 msgid "Must be accepted."
-msgstr ""
+msgstr "Harus diterima."
 
 #: zotonic_core/src/support/z_validation.erl:67
 msgid "Must be an integer."
-msgstr ""
+msgstr "Harus berupa bilangan bulat."
 
 #: zotonic_core/src/support/z_validation.erl:68
 msgid "Must be {n}."
-msgstr ""
+msgstr "Harus bernilai {n}."
 
 #: zotonic_core/src/support/z_validation.erl:69
 msgid "Must not be less than {n}."
-msgstr ""
+msgstr "Tidak boleh kurang dari {n}."
 
 #: zotonic_core/src/support/z_validation.erl:70
 msgid "Must not be more than {n}."
-msgstr ""
+msgstr "Tidak boleh melebihi {n}."
 
 #: zotonic_core/src/media/z_media_import.erl:334
 msgid "Page Import"
@@ -345,7 +345,7 @@ msgstr "Semua kelompok konten normal"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_filter.tpl:4
 msgid "All user groups"
-msgstr ""
+msgstr "Semua kelompok pengguna"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:28
 msgid "Allowed file and mime types, separate with ',' — type 'none' if no extra types allowed, leave empty for the default"
@@ -371,7 +371,7 @@ msgstr "Apakah Anda yakin ingin mengembalikan semua peraturan ACL ke versi yang 
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_header.tpl:1
 msgid "Assigned groups, including default memberships. Inherited permissions are not listed."
-msgstr ""
+msgstr "Grup yang ditetapkan, termasuk keanggotaan default. Izin yang diwariskan tidak tercantum."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_change_category.tpl:16
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_delete_rsc.acl_user_group.tpl:36
@@ -695,7 +695,7 @@ msgstr "Sunting Aturan"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:27
 #: zotonic_mod_content_groups/priv/templates/_admin_edit_sidebar_content_group.tpl:24
 msgid "Edit content group"
-msgstr ""
+msgstr "Edit grup konten"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:47
 msgid "Edit the collaboration group"
@@ -776,7 +776,7 @@ msgstr "Kelola sumber daya milik sendiri"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:45
 msgid "Manually added"
-msgstr ""
+msgstr "Ditambahkan secara manual"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:6
 msgid "Maximum file upload size per user group. This restricts file uploads for users."
@@ -792,7 +792,7 @@ msgstr "Anggota"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_menu_hierarchy_help.name.acl_user_group.tpl:1
 msgid "Members of a user group also belong to all its parent groups. Moving a group changes which access rules apply to its members."
-msgstr ""
+msgstr "Anggota suatu grup pengguna juga tergabung dalam semua grup induknya. Memindahkan suatu grup akan mengubah aturan akses yang berlaku bagi para anggotanya."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_content_acl.tpl:31
 msgid "Members of same user group"
@@ -1024,7 +1024,7 @@ msgstr "Maaf, Anda tidak diizinkan menambahkan halaman dari kategori ini ke grup
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:16
 msgid "Source"
-msgstr ""
+msgstr "Sumber"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_collab_select.tpl:33
 msgid "System content groups"
@@ -2116,7 +2116,7 @@ msgstr "Dibuat oleh"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:300
 msgid "Created by me or authored by me"
-msgstr ""
+msgstr "Dibuat oleh saya atau ditulis oleh saya"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:102
@@ -2855,7 +2855,7 @@ msgstr "Sandbox lokal"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:22
 msgid "Local sandbox and tools (local processing disabled)"
-msgstr ""
+msgstr "Sandbox dan alat lokal (pemrosesan lokal dinonaktifkan)"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:48
 msgid "Local tools"
@@ -3287,7 +3287,7 @@ msgstr "Orientasi"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:107
 msgid "PDF and Office text extraction"
-msgstr ""
+msgstr "Ekstraksi teks dari file PDF dan Office"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:75
 msgid "PDF metadata extraction"
@@ -4682,7 +4682,7 @@ msgstr "Lihat format (terbuka di tab baru)"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
 msgid "View page in new tab"
-msgstr ""
+msgstr "Lihat halaman ini di tab baru"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:34
@@ -5711,7 +5711,7 @@ msgstr "Tambah pengguna baru"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:36
 msgid "Add an email address to this user to send a welcome email."
-msgstr ""
+msgstr "Tambahkan alamat email ke pengguna ini untuk mengirimkan email selamat datang."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:9
 msgid "Add e-mail address"
@@ -5769,7 +5769,7 @@ msgstr "Tidak dapat membuat pengguna. Maaf."
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:48
 msgid "Default order"
-msgstr ""
+msgstr "Urutan default"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:21
 msgid "Delete Username"
@@ -5796,11 +5796,11 @@ msgstr "Nama tampilan"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:50
 msgid "Display name (A–Z)"
-msgstr ""
+msgstr "Nama tampilan (A–Z)"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:51
 msgid "Display name (Z–A)"
-msgstr ""
+msgstr "Nama tampilan (Z–A)"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:124
 msgid "Duplicate username, please choose another username."
@@ -5886,7 +5886,7 @@ msgstr "logon terakhir"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:55
 msgid "Least recently modified first"
-msgstr ""
+msgstr "Yang paling lama tidak diubah ditampilkan terlebih dahulu"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:36
 msgid "Leave empty to not change the password."
@@ -5915,7 +5915,7 @@ msgstr "Nama dan alamat e-mail"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:35
 msgid "Name or username"
-msgstr ""
+msgstr "Nama atau nama pengguna"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:26
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:27
@@ -5926,7 +5926,7 @@ msgstr "Kata sandi baru"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:52
 msgid "Newest accounts first"
-msgstr ""
+msgstr "Akun terbaru ditampilkan terlebih dahulu"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:122
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_results.tpl:12
@@ -5943,7 +5943,7 @@ msgstr "Tidak ada alamat e-mail terverifikasi. Tolong tambahkan satu di bawah in
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:53
 msgid "Oldest accounts first"
-msgstr ""
+msgstr "Akun tertua terlebih dahulu"
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:12
 #: zotonic_mod_signup/priv/templates/signup_confirm.tpl:9
@@ -5979,7 +5979,7 @@ msgstr "Kata sandi aman acak:"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:54
 msgid "Recently modified first"
-msgstr ""
+msgstr "Yang terakhir diubah ditampilkan terlebih dahulu"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:33
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:7
@@ -5988,7 +5988,7 @@ msgstr "Cari pengguna"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:31
 msgid "Send the saved username and login instructions without changing the password."
-msgstr ""
+msgstr "Kirimkan nama pengguna yang telah disimpan beserta petunjuk masuk tanpa mengubah kata sandi."
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:23
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:46
@@ -6001,7 +6001,7 @@ msgstr "Kirimkan e-mail selamat datang"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:33
 msgid "Send welcome email"
-msgstr ""
+msgstr "Kirim email selamat datang"
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:284
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:295
@@ -6072,11 +6072,11 @@ msgstr "Nama pengguna sudah di pakai, silahkan coba yang lain."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:120
 msgid "The welcome email could not be queued. Please try again later."
-msgstr ""
+msgstr "Email selamat datang tidak dapat dimasukkan ke antrian. Silakan coba lagi nanti."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:116
 msgid "The welcome email has been queued."
-msgstr ""
+msgstr "Email selamat datang telah dimasukkan ke dalam antrian."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_delete_username.erl:61
 msgid "There is no username coupled to this person."
@@ -6100,11 +6100,11 @@ msgstr "Orang ini belum menjadi pengguna."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:117
 msgid "This user has no email address."
-msgstr ""
+msgstr "Pengguna ini tidak memiliki alamat email."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:118
 msgid "This user has no username."
-msgstr ""
+msgstr "Pengguna ini tidak memiliki nama pengguna."
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:29
 msgid "This verification key is unknown."
@@ -6199,7 +6199,7 @@ msgstr "Anda tidak diizinkan untuk menyunting identitas."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:119
 msgid "You are not allowed to send a welcome email to this user."
-msgstr ""
+msgstr "Anda tidak diizinkan mengirim email selamat datang kepada pengguna ini."
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:416
 msgid "You are not allowed to switch users."
@@ -6859,7 +6859,7 @@ msgstr "Abaikan tautan-tautan ini saat membersihkan halaman-halaman yang bergant
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:44
 msgid "In use"
-msgstr ""
+msgstr "Sedang digunakan"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:85
 msgid "Insert new connections before existing connections."
@@ -6880,7 +6880,7 @@ msgstr "Buatlah predikat"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:46
 msgid "No connections"
-msgstr ""
+msgstr "Tidak ada koneksi"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:107
 msgid "No page connections found."
@@ -6940,7 +6940,7 @@ msgstr "Predikat"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:71
 msgid "Predicates without connections may still be used in templates or code."
-msgstr ""
+msgstr "Predikat tanpa koneksi tetap dapat digunakan dalam templat atau kode."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15
@@ -6962,11 +6962,11 @@ msgstr "Menghapus filter subjek"
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:58
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:59
 msgid "Search connections"
-msgstr ""
+msgstr "Cari koneksi"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:60
 msgid "Search in"
-msgstr ""
+msgstr "Cari di"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:3
 msgid "Selected page"
@@ -7012,7 +7012,7 @@ msgstr "Subjek"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:62
 msgid "Subject or object"
-msgstr ""
+msgstr "Subjek atau objek"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:115
 msgid "The direction (from/to) of this predicate is reversed from the normal definition."
@@ -8194,7 +8194,7 @@ msgstr "Setelah itu, Anda akan diminta untuk masuk kembali."
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:16
 msgid "Agree and continue"
-msgstr ""
+msgstr "Setuju dan lanjutkan"
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:107
 msgid "Already connected"
@@ -8300,7 +8300,7 @@ msgstr "Lanjutkan"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:13
 msgid "Could not save your agreement. Please try again."
-msgstr ""
+msgstr "Tidak dapat menyimpan persetujuan Anda. Silakan coba lagi."
 
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:2
 msgid "Current password"
@@ -8743,7 +8743,7 @@ msgstr "Ini Anda"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:4
 msgid "To continue, please agree to the updated Terms of Service and Privacy policies."
-msgstr ""
+msgstr "Untuk melanjutkan, harap setujui Ketentuan Layanan dan Kebijakan Privasi yang telah diperbarui."
 
 #: zotonic_mod_authentication/priv/templates/logon_error/message.set_passcode.tpl:2
 msgid "To sign in you must have two-factor authentication enabled."
@@ -11708,7 +11708,7 @@ msgstr "Sepasang kunci RSA telah dibuat untuk menandatangani email yang dikirim.
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:56
 msgid "Check DNS"
-msgstr ""
+msgstr "Periksa DNS"
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:40
 msgid "Copy the DNS TXT record value to the clipboard."
@@ -11724,23 +11724,23 @@ msgstr "Setup penandatanganan e-mail DKIM"
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:10
 msgid "More than one TXT record was found. Publish a single DKIM record for this selector."
-msgstr ""
+msgstr "Ditemukan lebih dari satu catatan TXT. Publikasikan satu catatan DKIM untuk selektor ini."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:6
 msgid "No DKIM TXT record was found. Add the DNS record shown above."
-msgstr ""
+msgstr "Tidak ditemukan catatan TXT DKIM. Tambahkan catatan DNS yang ditampilkan di atas."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:14
 msgid "The DNS check could not be completed. Please try again later."
-msgstr ""
+msgstr "Pemeriksaan DNS tidak dapat diselesaikan. Silakan coba lagi nanti."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:8
 msgid "The DNS record does not match this site's DKIM key. Check the name and value shown above."
-msgstr ""
+msgstr "Catatan DNS tidak sesuai dengan kunci DKIM situs ini. Periksa nama dan nilainya yang tertera di atas."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:2
 msgid "The authoritative DNS record matches this site's DKIM key."
-msgstr ""
+msgstr "Catatan DNS otoritatif sesuai dengan kunci DKIM situs ini."
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:16
 msgid "To complete the DKIM setup, add a TXT record to your domain’s DNS settings using the name and value below."
@@ -11752,7 +11752,7 @@ msgstr "Setelah semuanya siap, Anda dapat menggunakan situs web <a target=\"_bla
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:12
 msgid "You do not have permission to check the DKIM configuration."
-msgstr ""
+msgstr "Anda tidak memiliki izin untuk memeriksa konfigurasi DKIM."
 
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:35
 msgid "Complete URL of the API on the relaying Zotonic server."
@@ -16447,63 +16447,63 @@ msgstr "Anda tidak memiliki izin untuk mengubah pengaturan ini."
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:151
 msgid "Could not queue document text extraction. Check the logs."
-msgstr ""
+msgstr "Tidak dapat memasukkan ekstraksi teks dokumen ke dalam antrian. Periksa log."
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
 msgid "Document text"
-msgstr ""
+msgstr "Teks dokumen"
 
 #: zotonic_mod_media_text/priv/templates/_admin_status_alert.tpl:3
 msgid "Document text extraction"
-msgstr ""
+msgstr "Ekstraksi teks dari dokumen"
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:145
 msgid "Document text extraction has been queued. Follow progress on the Status page."
-msgstr ""
+msgstr "Ekstraksi teks dokumen telah dimasukkan ke dalam antrian. Pantau perkembangannya di halaman Status."
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:4
 msgid "Extract document text"
-msgstr ""
+msgstr "Ekstrak teks dokumen"
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
 msgid "Extract text from all existing PDF, Office, text and JSON files for search indexing. Existing extracted text is refreshed. This runs in the background and can take a long time on large sites."
-msgstr ""
+msgstr "Ekstrak teks dari semua berkas PDF, Office, teks, dan JSON yang ada untuk pengindeksan pencarian. Teks yang telah diekstrak akan diperbarui. Proses ini berjalan di latar belakang dan dapat memakan waktu lama pada situs yang besar."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:9
 msgid "Local Xberg is available and local fallback is enabled."
-msgstr ""
+msgstr "Xberg lokal tersedia dan opsi cadangan lokal telah diaktifkan."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:7
 msgid "No reachable media runner reports compatible Xberg support. Install Xberg on a media runner and check its connection."
-msgstr ""
+msgstr "Tidak ada media runner yang dapat diakses yang melaporkan dukungan Xberg yang kompatibel. Instal Xberg pada media runner dan periksa koneksinya."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:12
 msgid "The media runner configuration is invalid. Check the media processing status."
-msgstr ""
+msgstr "Konfigurasi media runner tidak valid. Periksa status pemrosesan media."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:16
 msgid "This affects PDF and Office documents. Text and JSON extraction do not require Xberg."
-msgstr ""
+msgstr "Hal ini berlaku untuk dokumen PDF dan Office. Ekstraksi teks dan JSON tidak memerlukan Xberg."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:14
 msgid "Xberg could not be found or started locally. Install Xberg on the Zotonic host and make it available on the service PATH."
-msgstr ""
+msgstr "Xberg tidak dapat ditemukan atau dijalankan secara lokal. Instal Xberg di host Zotonic dan tambahkan ke jalur layanan (PATH)."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
 msgid "Xberg is available locally."
-msgstr ""
+msgstr "Xberg tersedia secara lokal."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
 msgid "Xberg is available on a media runner."
-msgstr ""
+msgstr "Xberg tersedia di media runner."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:5
 msgid "Xberg unavailable"
-msgstr ""
+msgstr "Xberg tidak tersedia"
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:147
 msgid "You do not have permission to perform this action."
-msgstr ""
+msgstr "Anda tidak memiliki izin untuk melakukan tindakan ini."
 
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
@@ -16580,7 +16580,7 @@ msgstr "Seret elemen kesini untuk menghapusnya"
 
 #: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:54
 msgid "Drag items to change their order. Indent an item to place it below a parent."
-msgstr ""
+msgstr "Seret item untuk mengubah urutannya. Masukkan indentasi pada suatu item untuk menempatkannya di bawah item induknya."
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:21
 msgid "Drag menu items in the menu up, down, left or right to structure the menu."
@@ -16605,7 +16605,7 @@ msgstr "Pemeliharaan menu"
 
 #: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:51
 msgid "Organize these items in a hierarchy."
-msgstr ""
+msgstr "Susun item-item ini dalam hierarki."
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_maintenance.tpl:3
 msgid "Rebuild menu connections"
@@ -17928,7 +17928,7 @@ msgstr "Alamat email yang Anda masukkan tidak sesuai dengan alamat email yang An
 
 #: zotonic_mod_signup/src/controllers/controller_signup.erl:641
 msgid "The terms have changed. Please reload this page and review them before signing up."
-msgstr ""
+msgstr "Ketentuan telah berubah. Silakan muat ulang halaman ini dan baca kembali ketentuan tersebut sebelum mendaftar."
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:204
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:213
@@ -21209,7 +21209,7 @@ msgstr "Nama host tidak dikenal, periksa DNS atau berkas /etc/hosts Anda"
 
 #: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:116
 msgid "The local site directory must be empty when using -L."
-msgstr ""
+msgstr "Direktori situs lokal harus kosong saat menggunakan opsi -L."
 
 #: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:582
 msgid "The parent directory does not exist:"
