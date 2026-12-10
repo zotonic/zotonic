@@ -42,6 +42,35 @@ Configuration keys:
 | `mod_authentication.auth_user_secret` | The secret to sign authentication cookies for the identified users if there is no database to store individual secrets. |
 | `mod_authentication.auth_autologon_secret` | The secret to sign *remember me* cookies. This secret is automatically generated. Changing this secret will invalidate all *remember me* cookies for all users. |
 
+Renewed agreement to terms
+--------------------------
+
+Set `mod_authentication.tos_update_agree` to `true` to ask authenticated users
+(including remembered logins) to agree to the published `signup_tos` and
+`signup_privacy` pages. Make those pages publicly readable. Set a new
+`publication_start` date to request renewed agreement; editing text alone does
+not invalidate previous acceptance. Missing, unpublished, expired, future or
+inaccessible policy pages are excluded.
+
+The prompt appears on pages using the standard `_html_body.tpl` or
+`_html_body_admin.tpl` hooks, after authentication and on subsequent auth status
+updates. Reload already-open pages after enabling the setting. Policy pages
+remain readable in a separate tab. Users can agree or log out; the prompt does
+not redirect away from unsaved work. Acceptance in another tab is picked up on
+the next authentication check.
+
+The server stores the exact document ids/publication dates and acceptance time
+in a `terms_agreement` identity. A signed form token prevents accepting a newer
+revision than the one shown or accepting for a different logged-in user. Existing
+users without a recorded agreement are prompted once. Standard email signup
+records its checked agreement; custom signup forms should include
+`m.authentication_terms.signup_token` as `signup_terms_token` and use the
+server-side signup helpers if they record acceptance themselves.
+
+This feature is a website prompt, not an API authorization gate. Applications
+requiring access restrictions can consult `m_authentication_terms:is_agreed/1`
+in their own authorization checks. It does not change login or 2FA policy.
+
 Related configurations:
 
 | Key | Description |
@@ -79,6 +108,12 @@ Delegate callbacks:
 -mod_depends([base, acl]).
 -mod_provides([authentication]).
 -mod_config([
+        #{
+            key => tos_update_agree,
+            type => boolean,
+            default => false,
+            description => "Ask logged-in users to agree again when the publication date of the terms or privacy policy changes."
+        },
         #{
             key => password_min_length,
             type => integer,

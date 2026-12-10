@@ -624,7 +624,12 @@ event(#submit{ message={signup_email_step3, Args} }, Context) ->
                                 Context);
                         true ->
                             % All ok - do the signup
-                            case signup(FormProps1, SignupProps, Page, Context) of
+                            TermsToken = z_context:get_q(<<"signup_terms_token">>, Context),
+                            SignupResult = case m_authentication_terms:validate_signup(TermsToken, Context) of
+                                ok -> signup(FormProps1, SignupProps, Page, Context);
+                                {error, _} -> {error, terms_changed}
+                            end,
+                            case SignupResult of
                                 {ok, ContextSignup} ->
                                     ContextSignup;
                                 {error, #context{} = ContextError} ->
@@ -632,6 +637,8 @@ event(#submit{ message={signup_email_step3, Args} }, Context) ->
                                             {hide, [ {target, <<".signup-error">>} ]},
                                             {fade_in, [ {target, <<"signup_error_generic">>} ]}
                                         ], ContextError);
+                                {error, terms_changed} ->
+                                    z_render:growl_error(?__("The terms have changed. Please reload this page and review them before signing up.", Context), Context);
                                 {error, username} ->
                                     z_render:wire([
                                             {hide, [ {target, <<".signup-error">>} ]},
@@ -846,6 +853,10 @@ signup(Props, SignupProps, Page, Context) ->
         {ok, NewUserId} ->
             ensure_published(NewUserId, z_acl:sudo(Context)),
             {ok, ContextUser} = z_auth:logon(NewUserId, Context),
+            %% Record only the revisions shown in the signup form. If they changed
+            %% during signup (or storing fails), the normal agreement prompt remains.
+            _ = m_authentication_terms:accept_signup(
+                z_context:get_q(<<"signup_terms_token">>, Context), ContextUser),
             Location = m_signup:confirm_redirect(
                 get_redirect_page(SignupProps, Page), ContextUser),
             % Post a onetime-token to the auth worker on the page
