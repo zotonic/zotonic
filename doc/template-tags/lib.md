@@ -24,6 +24,22 @@ The `lib` tag generates `<link>` elements for CSS and `<script>` elements for Ja
 
 The generated URLs include a checksum of the files' modification times, so changing a file changes its URL. Development settings can disable bundling or minification.
 
+## Browser caching
+
+Generated URLs with a checksum are cached for one year. URLs without a checksum
+are cached for one hour, after which the browser can revalidate using
+`Last-Modified`. This applies to both `/lib/` and `/lib-min/`.
+
+For example, `/lib/js/a~b~123.js` has long caching, while `/lib/js/a~b.js`
+serves both files with one-hour caching. A single file such as `/lib/js/a.js`
+also uses one-hour caching. The final tilde-separated decimal component is
+reserved for the checksum.
+
+An explicit `max_age` dispatch option overrides these defaults. The
+`/lib-nocache/` and `/lib-min-nocache/` routes retain their one-second lifetime.
+For immediate updates, use the generated checksum URLs or a nocache route;
+clients may retain an unversioned file for up to one hour.
+
 ## Duplicate inclusions
 
 During a render, libraries already included or queued by an earlier `lib` tag are filtered out. For example:

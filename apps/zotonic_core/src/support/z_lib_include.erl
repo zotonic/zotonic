@@ -58,6 +58,7 @@ all dependencies for loading before initialization, irrespective of collect.
     tag/2, tag/3,
     url/2, url/3,
     uncollapse/1,
+    has_checksum/1,
     filter/4,
     assets/3,
     operation/2,
@@ -357,9 +358,42 @@ url_for_args(Files, Extension, Args, Context) ->
 uncollapse(<<>>) ->
     [];
 uncollapse(Path) when is_binary(Path) ->
-    add_extension( uncollapse_dirs(binary:split(Path, <<?SEP>>, [global])) );
+    Parts = binary:split(Path, <<?SEP>>, [global]),
+    Parts1 = case Parts of
+        [_] -> Parts;
+        _ ->
+            case has_checksum(Path) of
+                true -> Parts;
+                false ->
+                    % Supply the extension separately, keeping the final file.
+                    Ext = filename:extension(Path),
+                    binary:split(filename:rootname(Path, Ext), <<?SEP>>, [global]) ++ [<<"0", Ext/binary>>]
+            end
+    end,
+    add_extension(uncollapse_dirs(Parts1));
 uncollapse(Path) ->
     uncollapse( z_convert:to_binary(Path) ).
+
+%% @doc A generated lib URL ends in a tilde-separated decimal checksum and extension.
+-spec has_checksum(Path) -> boolean() when Path :: binary() | string().
+has_checksum(Path) when is_list(Path) ->
+    has_checksum(unicode:characters_to_binary(Path));
+has_checksum(Path) when is_binary(Path) ->
+    case binary:split(Path, <<?SEP>>, [global]) of
+        [_] -> false;
+        Parts ->
+            Last = lists:last(Parts),
+            filename:extension(Last) =/= <<>>
+                andalso is_checksum(filename:rootname(Last))
+    end.
+
+is_checksum(<<>>) -> false;
+is_checksum(Bin) -> is_checksum_digits(Bin).
+
+is_checksum_digits(<<>>) -> true;
+is_checksum_digits(<<C, Rest/binary>>) when C >= $0, C =< $9 ->
+    is_checksum_digits(Rest);
+is_checksum_digits(_) -> false.
 
 add_extension([]) ->
     [];

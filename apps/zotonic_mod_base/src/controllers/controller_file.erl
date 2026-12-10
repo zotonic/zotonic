@@ -64,7 +64,7 @@ controller_file has the following dispatch options:
 | `path`                | Default file to be served. Used for files like “robots.txt” and “favicon.ico”.   | `{path,\"misc/robots.txt\"}`  |
 | `content_disposition` | If the file should be viewed in the browser or downloaded. Possible values are `inline` and `attachment`. Defaults to the browser’s defaults by not setting the “Content-Disposition” response header. | `{content_disposition, inline}` |
 | `acl`                 | Extra authorization checks to be performed.                                      | See [ACL options](#acl-options).    |
-| `max_age`             | Max age, used for Cache and Expires. Value is an integer, number of secs.        | `{max_age,3600}`              |
+| `max_age`             | Max age, used for Cache and Expires. Defaults to one hour for unchecksummed lib URLs and one year otherwise. Value is an integer, number of secs.        | `{max_age,3600}`              |
 
 
 
@@ -191,12 +191,32 @@ last_modified(Context) ->
 
 expires(Context) ->
     Date = calendar:universal_time(),
-    case z_context:get(max_age, Context, ?MAX_AGE) of
+    case max_age(Context) of
         N when N >= ?MAX_AGE ->
             {z_datetime:next_year(Date), Context};
         MaxAge ->
             NowSecs = calendar:datetime_to_gregorian_seconds(Date),
             {calendar:gregorian_seconds_to_datetime(NowSecs + MaxAge), Context}
+    end.
+
+%% Explicit dispatch settings take precedence. Only lib roots use checksum caching;
+%% media previews and other controller_file routes keep their existing defaults.
+max_age(Context) ->
+    case z_context:get(max_age, Context) of
+        undefined ->
+            case z_context:get(root, Context) of
+                [lib] ->
+                    Path = case z_context:get(path, Context) of
+                        undefined -> maybe_urldecode(rootless(cowmachine_req:disp_path(Context)));
+                        P -> z_convert:to_binary(P)
+                    end,
+                    case z_lib_include:has_checksum(Path) of
+                        true -> ?MAX_AGE;
+                        false -> 3600
+                    end;
+                _ -> ?MAX_AGE
+            end;
+        MaxAge -> MaxAge
     end.
 
 charsets_provided(Context) ->
@@ -233,7 +253,7 @@ process(_Method, _AcceptedCT, _ProvidedCT, Context) ->
             {<<>>, Context};
         #z_file_info{} = Info ->
             Context1 = set_content_dispostion(z_context:get(content_disposition, Context), Context),
-            MaxAge = z_context:get(max_age, Context1, ?MAX_AGE),
+            MaxAge = max_age(Context1),
             Context2 = set_cache_control_public(is_public(Info#z_file_info.acls, Context1), MaxAge, Context1),
             Context3 = set_content_policy(Info, Context2),
             Context4 = z_context:set_resource_headers(maybe_id(Context3), Context3),
