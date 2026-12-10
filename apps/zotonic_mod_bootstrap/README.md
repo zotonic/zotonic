@@ -48,3 +48,10 @@ The compatibility file must be loaded after Bootstrap 5, because it adds Bootstr
 
 Licensing:
 - Bootstrap is licensed under the MIT license. See `BOOTSTRAP-LICENSE` and `BOOTSTRAP-README.md`.
+
+## Updating assets
+
+After replacing the Bootstrap JavaScript, run `make -C priv/lib-src javascript`.
+This removes upstream source-map references: the maps are not distributed and
+the JavaScript files are renamed. CSS builds use `--no-source-map` for the same
+reason. Do not retain source-map references without shipping their targets.
