@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-10 14:30\n"
+"PO-Revision-Date: 2026-12-10 16:01\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "MIME-Version: 1.0\n"
@@ -1024,7 +1024,7 @@ msgstr "Rất tiếc, bạn không được phép thêm trang thuộc danh mục
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:16
 msgid "Source"
-msgstr ""
+msgstr "Nguồn"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_collab_select.tpl:33
 msgid "System content groups"
@@ -2116,7 +2116,7 @@ msgstr "Người tạo"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:300
 msgid "Created by me or authored by me"
-msgstr ""
+msgstr "Do tôi tạo ra hoặc do tôi viết"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:102
@@ -2855,7 +2855,7 @@ msgstr "Môi trường cô lập cục bộ"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:22
 msgid "Local sandbox and tools (local processing disabled)"
-msgstr ""
+msgstr "Môi trường thử nghiệm cục bộ và các công cụ (tính năng xử lý cục bộ bị vô hiệu hóa)"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:48
 msgid "Local tools"
@@ -3287,7 +3287,7 @@ msgstr "Hướng"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:107
 msgid "PDF and Office text extraction"
-msgstr ""
+msgstr "Trích xuất văn bản từ các tệp PDF và Office"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:75
 msgid "PDF metadata extraction"
@@ -4682,7 +4682,7 @@ msgstr "Xem định dạng (mở trong thẻ mới)"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
 msgid "View page in new tab"
-msgstr ""
+msgstr "Xem trang trong tab mới"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:34
@@ -5711,7 +5711,7 @@ msgstr "Thêm người dùng mới"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:36
 msgid "Add an email address to this user to send a welcome email."
-msgstr ""
+msgstr "Thêm địa chỉ email cho người dùng này để gửi email chào mừng."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:9
 msgid "Add e-mail address"
@@ -5769,7 +5769,7 @@ msgstr "Rất tiếc, không thể tạo người dùng."
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:48
 msgid "Default order"
-msgstr ""
+msgstr "Thứ tự mặc định"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:21
 msgid "Delete Username"
@@ -5796,11 +5796,11 @@ msgstr "Tên hiển thị"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:50
 msgid "Display name (A–Z)"
-msgstr ""
+msgstr "Tên hiển thị (A–Z)"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:51
 msgid "Display name (Z–A)"
-msgstr ""
+msgstr "Tên hiển thị (Z–A)"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:124
 msgid "Duplicate username, please choose another username."
@@ -5886,7 +5886,7 @@ msgstr "Lần đăng nhập cuối"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:55
 msgid "Least recently modified first"
-msgstr ""
+msgstr "Hiển thị trước các tài khoản có lần sửa đổi cuối cùng lâu nhất"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:36
 msgid "Leave empty to not change the password."
@@ -5915,7 +5915,7 @@ msgstr "Tên và địa chỉ email"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:35
 msgid "Name or username"
-msgstr ""
+msgstr "Tên hoặc tên người dùng"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:26
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:27
@@ -5926,7 +5926,7 @@ msgstr "Mật khẩu mới"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:52
 msgid "Newest accounts first"
-msgstr ""
+msgstr "Hiển thị các tài khoản mới nhất trước"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:122
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_results.tpl:12
@@ -5943,7 +5943,7 @@ msgstr "Chưa có địa chỉ email được xác minh. Hãy thêm một địa
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:53
 msgid "Oldest accounts first"
-msgstr ""
+msgstr "Hiển thị các tài khoản cũ nhất trước"
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:12
 #: zotonic_mod_signup/priv/templates/signup_confirm.tpl:9
@@ -5979,7 +5979,7 @@ msgstr "Mật khẩu an toàn ngẫu nhiên:"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:54
 msgid "Recently modified first"
-msgstr ""
+msgstr "Hiển thị các bản sửa đổi gần đây nhất trước"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:33
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:7
@@ -5988,7 +5988,7 @@ msgstr "Tìm người dùng"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:31
 msgid "Send the saved username and login instructions without changing the password."
-msgstr ""
+msgstr "Gửi tên người dùng đã lưu và hướng dẫn đăng nhập mà không thay đổi mật khẩu."
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:23
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:46
@@ -6001,7 +6001,7 @@ msgstr "Gửi email chào mừng"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:33
 msgid "Send welcome email"
-msgstr ""
+msgstr "Gửi email chào mừng"
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:284
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:295
@@ -6072,11 +6072,11 @@ msgstr "Tên đăng nhập đã được sử dụng, hãy thử tên khác."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:120
 msgid "The welcome email could not be queued. Please try again later."
-msgstr ""
+msgstr "Không thể đưa email chào mừng vào hàng đợi. Vui lòng thử lại sau."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:116
 msgid "The welcome email has been queued."
-msgstr ""
+msgstr "Email chào mừng đã được đưa vào hàng đợi."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_delete_username.erl:61
 msgid "There is no username coupled to this person."
@@ -6100,11 +6100,11 @@ msgstr "Người này chưa phải là người dùng."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:117
 msgid "This user has no email address."
-msgstr ""
+msgstr "Người dùng này không có địa chỉ email."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:118
 msgid "This user has no username."
-msgstr ""
+msgstr "Người dùng này không có tên người dùng."
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:29
 msgid "This verification key is unknown."
@@ -6199,7 +6199,7 @@ msgstr "Bạn không được phép chỉnh sửa thông tin định danh."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:119
 msgid "You are not allowed to send a welcome email to this user."
-msgstr ""
+msgstr "Bạn không được phép gửi email chào mừng đến người dùng này."
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:416
 msgid "You are not allowed to switch users."
@@ -6857,7 +6857,7 @@ msgstr "Hãy bỏ qua các liên kết này khi dọn dẹp các trang phụ thu
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:44
 msgid "In use"
-msgstr ""
+msgstr "Đang sử dụng"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:85
 msgid "Insert new connections before existing connections."
@@ -6878,7 +6878,7 @@ msgstr "Tạo vị từ"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:46
 msgid "No connections"
-msgstr ""
+msgstr "Không có kết nối"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:107
 msgid "No page connections found."
@@ -6938,7 +6938,7 @@ msgstr "Vị từ"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:71
 msgid "Predicates without connections may still be used in templates or code."
-msgstr ""
+msgstr "Các vị từ không có liên kết vẫn có thể được sử dụng trong mẫu hoặc mã nguồn."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15
@@ -6960,11 +6960,11 @@ msgstr "Gỡ bộ lọc chủ thể"
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:58
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:59
 msgid "Search connections"
-msgstr ""
+msgstr "Tìm kiếm các kết nối"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:60
 msgid "Search in"
-msgstr ""
+msgstr "Tìm kiếm trong"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:3
 msgid "Selected page"
@@ -7010,7 +7010,7 @@ msgstr "Chủ thể"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:62
 msgid "Subject or object"
-msgstr ""
+msgstr "Chủ ngữ hay tân ngữ"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:115
 msgid "The direction (from/to) of this predicate is reversed from the normal definition."
@@ -8192,7 +8192,7 @@ msgstr "Sau đó, bạn sẽ được yêu cầu đăng nhập lại."
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:16
 msgid "Agree and continue"
-msgstr ""
+msgstr "Đồng ý và tiếp tục"
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:107
 msgid "Already connected"
@@ -8298,7 +8298,7 @@ msgstr "Tiếp tục"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:13
 msgid "Could not save your agreement. Please try again."
-msgstr ""
+msgstr "Không thể lưu sự đồng ý của bạn. Vui lòng thử lại."
 
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:2
 msgid "Current password"
@@ -8741,7 +8741,7 @@ msgstr "Đây là bạn"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:4
 msgid "To continue, please agree to the updated Terms of Service and Privacy policies."
-msgstr ""
+msgstr "Để tiếp tục, vui lòng đồng ý với Điều khoản Dịch vụ và Chính sách Bảo mật đã được cập nhật."
 
 #: zotonic_mod_authentication/priv/templates/logon_error/message.set_passcode.tpl:2
 msgid "To sign in you must have two-factor authentication enabled."
@@ -11704,7 +11704,7 @@ msgstr "Đã tạo cặp khóa RSA để ký email gửi đi."
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:56
 msgid "Check DNS"
-msgstr ""
+msgstr "Kiểm tra DNS"
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:40
 msgid "Copy the DNS TXT record value to the clipboard."
@@ -11720,23 +11720,23 @@ msgstr "Thiết lập ký email bằng DKIM"
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:10
 msgid "More than one TXT record was found. Publish a single DKIM record for this selector."
-msgstr ""
+msgstr "Đã tìm thấy nhiều hơn một bản ghi TXT. Hãy xuất bản một bản ghi DKIM duy nhất cho bộ chọn này."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:6
 msgid "No DKIM TXT record was found. Add the DNS record shown above."
-msgstr ""
+msgstr "Không tìm thấy bản ghi TXT DKIM nào. Hãy thêm bản ghi DNS như đã nêu ở trên."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:14
 msgid "The DNS check could not be completed. Please try again later."
-msgstr ""
+msgstr "Không thể hoàn tất quá trình kiểm tra DNS. Vui lòng thử lại sau."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:8
 msgid "The DNS record does not match this site's DKIM key. Check the name and value shown above."
-msgstr ""
+msgstr "Bản ghi DNS không khớp với khóa DKIM của trang web này. Vui lòng kiểm tra tên và giá trị được hiển thị ở trên."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:2
 msgid "The authoritative DNS record matches this site's DKIM key."
-msgstr ""
+msgstr "Bản ghi DNS có thẩm quyền khớp với khóa DKIM của trang web này."
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:16
 msgid "To complete the DKIM setup, add a TXT record to your domain’s DNS settings using the name and value below."
@@ -11748,7 +11748,7 @@ msgstr "Sau khi thiết lập xong, bạn có thể dùng trang web <a target=\"
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:12
 msgid "You do not have permission to check the DKIM configuration."
-msgstr ""
+msgstr "Bạn không có quyền kiểm tra cấu hình DKIM."
 
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:35
 msgid "Complete URL of the API on the relaying Zotonic server."
@@ -16434,63 +16434,63 @@ msgstr "Bạn không có quyền thay đổi các cài đặt này."
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:151
 msgid "Could not queue document text extraction. Check the logs."
-msgstr ""
+msgstr "Không thể đưa quá trình trích xuất văn bản tài liệu vào hàng đợi. Vui lòng kiểm tra nhật ký."
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
 msgid "Document text"
-msgstr ""
+msgstr "Nội dung tài liệu"
 
 #: zotonic_mod_media_text/priv/templates/_admin_status_alert.tpl:3
 msgid "Document text extraction"
-msgstr ""
+msgstr "Trích xuất văn bản từ tài liệu"
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:145
 msgid "Document text extraction has been queued. Follow progress on the Status page."
-msgstr ""
+msgstr "Việc trích xuất văn bản từ tài liệu đã được đưa vào hàng đợi. Hãy theo dõi tiến trình trên trang Trạng thái."
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:4
 msgid "Extract document text"
-msgstr ""
+msgstr "Trích xuất nội dung văn bản"
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
 msgid "Extract text from all existing PDF, Office, text and JSON files for search indexing. Existing extracted text is refreshed. This runs in the background and can take a long time on large sites."
-msgstr ""
+msgstr "Trích xuất văn bản từ tất cả các tệp PDF, Office, văn bản thuần túy và JSON hiện có để lập chỉ mục tìm kiếm. Văn bản đã trích xuất trước đó sẽ được cập nhật. Quá trình này diễn ra ở chế độ nền và có thể mất nhiều thời gian đối với các trang web có quy mô lớn."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:9
 msgid "Local Xberg is available and local fallback is enabled."
-msgstr ""
+msgstr "Xberg cục bộ hiện có sẵn và tính năng dự phòng cục bộ đã được kích hoạt."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:7
 msgid "No reachable media runner reports compatible Xberg support. Install Xberg on a media runner and check its connection."
-msgstr ""
+msgstr "Không có máy chủ xử lý nội dung đa phương tiện nào có thể truy cập báo cáo hỗ trợ tương thích với Xberg. Hãy cài đặt Xberg trên máy chủ xử lý nội dung đa phương tiện và kiểm tra kết nối của nó."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:12
 msgid "The media runner configuration is invalid. Check the media processing status."
-msgstr ""
+msgstr "Cấu hình máy chủ xử lý nội dung đa phương tiện không hợp lệ. Vui lòng kiểm tra trạng thái xử lý nội dung đa phương tiện."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:16
 msgid "This affects PDF and Office documents. Text and JSON extraction do not require Xberg."
-msgstr ""
+msgstr "Điều này ảnh hưởng đến các tài liệu PDF và Office. Việc trích xuất văn bản và JSON không cần đến Xberg."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:14
 msgid "Xberg could not be found or started locally. Install Xberg on the Zotonic host and make it available on the service PATH."
-msgstr ""
+msgstr "Không thể tìm thấy hoặc khởi động Xberg tại máy cục bộ. Hãy cài đặt Xberg trên máy chủ Zotonic và thêm nó vào đường dẫn dịch vụ (PATH)."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
 msgid "Xberg is available locally."
-msgstr ""
+msgstr "Xberg có sẵn trên máy cục bộ."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
 msgid "Xberg is available on a media runner."
-msgstr ""
+msgstr "Xberg hiện có sẵn trên nền tảng Media Runner."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:5
 msgid "Xberg unavailable"
-msgstr ""
+msgstr "Xberg hiện không khả dụng"
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:147
 msgid "You do not have permission to perform this action."
-msgstr ""
+msgstr "Bạn không có quyền thực hiện thao tác này."
 
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
@@ -16567,7 +16567,7 @@ msgstr "Kéo phần tử vào đây để xóa"
 
 #: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:54
 msgid "Drag items to change their order. Indent an item to place it below a parent."
-msgstr ""
+msgstr "Kéo các mục để thay đổi thứ tự của chúng. Lùi vào trong một mục để đặt nó bên dưới mục cha."
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:21
 msgid "Drag menu items in the menu up, down, left or right to structure the menu."
@@ -16592,7 +16592,7 @@ msgstr "Bảo trì menu"
 
 #: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:51
 msgid "Organize these items in a hierarchy."
-msgstr ""
+msgstr "Sắp xếp các mục này theo thứ bậc."
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_maintenance.tpl:3
 msgid "Rebuild menu connections"
@@ -17915,7 +17915,7 @@ msgstr "Địa chỉ email bạn nhập không khớp với địa chỉ đã cu
 
 #: zotonic_mod_signup/src/controllers/controller_signup.erl:641
 msgid "The terms have changed. Please reload this page and review them before signing up."
-msgstr ""
+msgstr "Các điều khoản đã được cập nhật. Vui lòng làm mới trang này và xem lại các điều khoản trước khi đăng ký."
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:204
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:213
@@ -21196,7 +21196,7 @@ msgstr "Tên máy chủ không xác định, hãy kiểm tra DNS hoặc tệp /e
 
 #: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:116
 msgid "The local site directory must be empty when using -L."
-msgstr ""
+msgstr "Thư mục chứa trang web cục bộ phải trống khi sử dụng tùy chọn -L."
 
 #: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:582
 msgid "The parent directory does not exist:"
