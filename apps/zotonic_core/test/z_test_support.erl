@@ -8,13 +8,15 @@
 isolated(Tests) ->
     {setup,
         fun() ->
+            %% Rebar can leave removed temporary directories on its code path.
+            Paths = [P || P <- code:get_path(), filelib:is_dir(P)],
             {ok, Peer, _} = peer:start_link(#{
                 connection => standard_io,
-                args => ["-pa" | code:get_path()]
+                args => ["-pa" | Paths]
             }),
             %% -pa can reorder existing paths. Preserve the parent order exactly,
             %% so the peer does not load an older beam from a dependency directory.
-            true = peer:call(Peer, code, set_path, [code:get_path()]),
+            true = peer:call(Peer, code, set_path, [Paths]),
             Peer
         end,
         fun peer:stop/1,

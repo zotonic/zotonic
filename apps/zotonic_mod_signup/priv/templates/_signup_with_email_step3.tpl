@@ -144,6 +144,7 @@
             {% endblock %}
 
             {% block signup_form_fields_tos %}
+                <input type="hidden" name="signup_terms_token" value="{{ m.authentication_terms.signup_token|escape }}">
                 <p class="help-block">
                     {_ We will be very careful with all the information given to us and will never give your name or address away without your permission. We do have some rules that we need you to agree with. _}
                 </p>
