@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 15:46\n"
+"PO-Revision-Date: 2026-12-10 14:30\n"
 "Last-Translator: \n"
 "Language-Team: Romanian\n"
 "MIME-Version: 1.0\n"
@@ -160,13 +160,66 @@ msgstr[0] "{n} an"
 msgstr[1] "{n} ani"
 msgstr[2] "{n} de ani"
 
+#: zotonic_core/src/support/z_validation.erl:51
+msgid "Must be {n} character long."
+msgid_plural "Must be {n} characters long."
+msgstr[0] "Trebuie să aibă o lungime de {n} caractere."
+msgstr[1] "Trebuie să aibă o lungime de {n} caractere."
+msgstr[2] "Trebuie să aibă o lungime de {n} caractere."
+
+#: zotonic_core/src/support/z_validation.erl:55
+msgid "Must not be less than {n} character long."
+msgid_plural "Must not be less than {n} characters long."
+msgstr[0] "Nu trebuie să aibă o lungime mai mică de {n} caractere."
+msgstr[1] "Nu trebuie să aibă mai puțin de {n} caractere."
+msgstr[2] "Nu trebuie să aibă mai puțin de {n} caractere."
+
+#: zotonic_core/src/support/z_validation.erl:59
+msgid "Must not be more than {n} character long."
+msgid_plural "Must not be more than {n} characters long."
+msgstr[0] "Nu trebuie să depășească lungimea de {n} caractere."
+msgstr[1] "Nu trebuie să depășească {n} caractere."
+msgstr[2] "Nu trebuie să depășească {n} caractere."
+
 #: zotonic_core/src/support/z_fetch.erl:230
 msgid "Could not fetch the remote resource URL."
 msgstr "Resursa de la URL-ul la distanță nu a putut fi preluată."
 
+#: zotonic_core/src/support/z_validation.erl:74
+msgid "Does not match."
+msgstr "Nu se potrivește."
+
 #: zotonic_core/src/support/z_fetch.erl:216
 msgid "Forbidden to access the remote resource URL."
 msgstr "Accesul la URL-ul resursei la distanță este interzis."
+
+#: zotonic_core/src/support/z_validation.erl:72
+msgid "Incorrect date."
+msgstr "Data incorectă."
+
+#: zotonic_core/src/support/z_validation.erl:66
+msgid "Must be a number."
+msgstr "Trebuie să fie un număr."
+
+#: zotonic_core/src/support/z_validation.erl:76
+msgid "Must be accepted."
+msgstr "Trebuie acceptat."
+
+#: zotonic_core/src/support/z_validation.erl:67
+msgid "Must be an integer."
+msgstr "Trebuie să fie un număr întreg."
+
+#: zotonic_core/src/support/z_validation.erl:68
+msgid "Must be {n}."
+msgstr "Trebuie să fie {n}."
+
+#: zotonic_core/src/support/z_validation.erl:69
+msgid "Must not be less than {n}."
+msgstr "Nu trebuie să fie mai mică decât {n}."
+
+#: zotonic_core/src/support/z_validation.erl:70
+msgid "Must not be more than {n}."
+msgstr "Nu trebuie să depășească valoarea de {n}."
 
 #: zotonic_core/src/media/z_media_import.erl:334
 msgid "Page Import"
@@ -332,6 +385,10 @@ msgstr "Toate grupurile de colaborare"
 msgid "All normal content groups"
 msgstr "Toate grupurile obișnuite de conținut"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_filter.tpl:4
+msgid "All user groups"
+msgstr "Toate grupurile de utilizatori"
+
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:28
 msgid "Allowed file and mime types, separate with ',' — type 'none' if no extra types allowed, leave empty for the default"
 msgstr "Tipuri de fișiere și tipuri MIME permise, separate prin „,” — introduceți „none” dacă nu sunt permise tipuri suplimentare; lăsați necompletat pentru valorile implicite"
@@ -353,6 +410,10 @@ msgstr "Sigur doriți să faceți permanente toate regulile?"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:38
 msgid "Are you sure you want to restore all ACL rules to their currently published version?"
 msgstr "Sigur doriți să restabiliți toate regulile ACL la versiunea publicată în prezent?"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_header.tpl:1
+msgid "Assigned groups, including default memberships. Inherited permissions are not listed."
+msgstr "Grupurile atribuite, inclusiv apartenențele implicite. Permisiunile moștenite nu sunt afișate."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_change_category.tpl:16
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_delete_rsc.acl_user_group.tpl:36
@@ -429,8 +490,8 @@ msgstr "Sigur doriți să restabiliți toate regulile ACL la versiunea publicat�
 #: zotonic_mod_site_update/priv/templates/_dialog_site_deploy.tpl:60
 #: zotonic_mod_site_update/priv/templates/_dialog_site_deploy_loading.tpl:11
 #: zotonic_mod_site_update/priv/templates/_dialog_site_reset.tpl:24
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:229
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:237
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:228
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:236
 #: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:70
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:160
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person.tpl:100
@@ -611,7 +672,7 @@ msgstr "Mutarea în grupul de colaborare nu a reușit."
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:78
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:30
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:53
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:330
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:345
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_delete_rsc.predicate.tpl:47
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:26
 #: zotonic_mod_content_groups/priv/templates/_action_dialog_delete_rsc.content_group.tpl:51
@@ -667,10 +728,16 @@ msgid "Edit &amp; link rights on the collaboration groups"
 msgstr "Drepturi de editare &amp; creare de legături pentru grupurile de colaborare"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:5
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:43
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:47
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:50
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:54
 msgid "Edit Rule"
 msgstr "Editați regula"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:23
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:27
+#: zotonic_mod_content_groups/priv/templates/_admin_edit_sidebar_content_group.tpl:24
+msgid "Edit content group"
+msgstr "Editare grup de conținut"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:47
 msgid "Edit the collaboration group"
@@ -749,6 +816,10 @@ msgstr "Păstrați"
 msgid "Manage own"
 msgstr "Gestionarea elementelor proprii"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:45
+msgid "Manually added"
+msgstr "Adăugat manual"
+
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:6
 msgid "Maximum file upload size per user group. This restricts file uploads for users."
 msgstr "Dimensiunea maximă a fișierelor încărcate pentru fiecare grup de utilizatori. Aceasta limitează încărcările de fișiere ale utilizatorilor."
@@ -760,6 +831,10 @@ msgstr "Dimensiunea maximă a fișierelor încărcate"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_content_acl.tpl:29
 msgid "Members"
 msgstr "Membri"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_menu_hierarchy_help.name.acl_user_group.tpl:1
+msgid "Members of a user group also belong to all its parent groups. Moving a group changes which access rules apply to its members."
+msgstr "Membrii unui grup de utilizatori fac parte, de asemenea, din toate grupurile părinte ale acestuia. Mutarea unui grup determină modificarea regulilor de acces aplicabile membrilor săi."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_content_acl.tpl:31
 msgid "Members of same user group"
@@ -800,8 +875,8 @@ msgstr "Module"
 msgid "Move all users within these user groups to:"
 msgstr "Mutați toți utilizatorii din aceste grupuri în:"
 
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:24
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:29
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:30
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:34
 msgid "Move to {title}…"
 msgstr "Mutați în {title}…"
 
@@ -946,8 +1021,8 @@ msgstr "Salvați permisiunile de încărcare"
 msgid "Saved collaboration group settings"
 msgstr "Configurările grupului de colaborare au fost salvate"
 
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:32
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:38
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:38
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:43
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:263
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_results_item.tpl:45
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_connection.tpl:22
@@ -985,9 +1060,13 @@ msgstr "Afișați mai întâi acest grup de utilizatori ACL:"
 msgid "Sorry, you are not allowed to delete this."
 msgstr "Nu aveți permisiunea de a șterge acest element."
 
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:46
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:52
 msgid "Sorry, you are not allowed to insert pages of this category into the selected content group."
 msgstr "Nu aveți permisiunea de a insera pagini din această categorie în grupul de conținut selectat."
+
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:16
+msgid "Source"
+msgstr "Sursă"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_collab_select.tpl:33
 msgid "System content groups"
@@ -1046,7 +1125,7 @@ msgstr "Pentru a începe testarea, folosiți o legătură de test validă furniz
 msgid "Try ACL rules"
 msgstr "Încercați regulile ACL"
 
-#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:47
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:53
 msgid "Try a different combination of category and content group."
 msgstr "Încercați o altă combinație de categorie și grup de conținut."
 
@@ -1066,8 +1145,15 @@ msgstr "Încărcați fișierul de reguli ACL exportat anterior. Notă: toate reg
 msgid "Use the following URL to test the access control rules before publishing them."
 msgstr "Folosiți următorul URL pentru a testa regulile de control al accesului înainte de a le publica."
 
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_filter.tpl:2
+#: zotonic_mod_auth2fa/priv/templates/admin_auth2fa_config.tpl:84
+msgid "User group"
+msgstr "Grup de utilizatori"
+
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_user_add.tpl:8
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_basics_user_extra.tpl:3
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_menu_hierarchy_title.name.acl_user_group.tpl:1
+#: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_header.tpl:1
 #: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:980
 msgid "User groups"
 msgstr "Grupuri de utilizatori"
@@ -1095,7 +1181,7 @@ msgid "You can:"
 msgstr "Puteți:"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:88
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:61
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:27
 msgid "all"
 msgstr "toate"
 
@@ -1476,10 +1562,10 @@ msgstr "+ adăugați un bloc de pagină"
 msgid "1 item"
 msgstr "1 articol"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_list_title.tpl:2
+#: zotonic_mod_admin/priv/templates/_admin_overview_list_title.tpl:4
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:32
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:55
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:252
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:254
 #: zotonic_mod_translation/priv/templates/admin_translation_texts.tpl:33
 msgid "<em>Untitled</em>"
 msgstr "<em>Fără titlu</em>"
@@ -1508,7 +1594,7 @@ msgstr "Despre categorii"
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:220
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:140
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:56
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:97
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:111
 msgid "About {n} items found."
 msgstr "Număr aproximativ de elemente găsite: {n}."
 
@@ -1636,14 +1722,14 @@ msgstr "Toată ziua"
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_buttons.tpl:14
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:110
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:112
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:83
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:49
 msgid "All media"
 msgstr "Toate elementele media"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_buttons.tpl:13
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:109
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:111
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:82
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:48
 msgid "All pages"
 msgstr "Toate paginile"
 
@@ -1773,6 +1859,7 @@ msgstr "Preluați automat actualizările de pe site-ul original."
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:20
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:44
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:68
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:102
 msgid "Available"
 msgstr "Disponibil"
 
@@ -1829,7 +1916,7 @@ msgstr "Memoriile cache au fost golite."
 msgid "Capabilities"
 msgstr "Capacități"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:64
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:71
 msgid "Capabilities and versions could not be retrieved."
 msgstr "Nu s-au putut prelua informațiile privind capacitățile și versiunile."
 
@@ -1959,7 +2046,7 @@ msgstr "Conectați"
 msgid "Connect a page"
 msgstr "Conectați o pagină"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:54
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:61
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:229
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:240
 msgid "Connected"
@@ -2010,7 +2097,7 @@ msgstr "Legătura de descărcare a fost copiată în clipboard"
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:60
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:91
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:119
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:120
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:127
 #: zotonic_mod_video_embed/priv/templates/_admin_edit_media_metadata_extra.tpl:46
 #: zotonic_mod_video_embed/priv/templates/_admin_edit_media_metadata_extra.tpl:62
 #: zotonic_mod_video_embed/priv/templates/_admin_edit_media_metadata_extra.tpl:78
@@ -2078,14 +2165,14 @@ msgid "Created by"
 msgstr "Creat de"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:300
-msgid "Created by me"
-msgstr "Creat de mine"
+msgid "Created by me or authored by me"
+msgstr "Creat de mine sau scris de mine"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:102
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:9
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:12
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:56
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:81
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:51
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps_tokens.tpl:44
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:44
@@ -2140,7 +2227,7 @@ msgstr "Data de început/sfârșit"
 msgid "Deduplicate media files"
 msgstr "Eliminați duplicatele fișierelor media"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:20
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_query_help.tpl:6
 msgid "Define the query using the query arguments or JSON."
 msgstr "Definiți interogarea folosind argumente de interogare sau JSON."
 
@@ -2172,11 +2259,11 @@ msgid "Delete selected pages"
 msgstr "Ștergeți paginile selectate"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:51
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:73
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:81
 msgid "Delete this page."
 msgstr "Ștergeți această pagină."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:74
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:82
 msgid "Delete this page..."
 msgstr "Ștergeți această pagină..."
 
@@ -2276,7 +2363,7 @@ msgstr "Duplicați pagina"
 msgid "Duplicate this page."
 msgstr "Duplicați această pagină."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:65
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:73
 msgid "Duplicate this page..."
 msgstr "Duplicați această pagină..."
 
@@ -2556,8 +2643,8 @@ msgstr "Încheiat"
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:15
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:16
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_subscribe_form.tpl:46
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:31
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:34
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:38
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:41
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:14
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:15
 msgid "First name"
@@ -2623,7 +2710,7 @@ msgstr "Starea de funcționare, activitățile în fundal și serviciile pentru"
 msgid "Help"
 msgstr "Ajutor"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:17
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_query_help.tpl:3
 msgid "Here you can edit the arguments of the search query. Every argument goes on its own line. For more information, see the <a href=\"https://zotonic.com/en/latest/developer-guide/search.html#query-arguments\">documentation on the query arguments</a> on the Zotonic website."
 msgstr "Aici puteți edita argumentele interogării de căutare. Fiecare argument se scrie pe un rând separat. Pentru detalii, consultați <a href=\"https://zotonic.com/en/latest/developer-guide/search.html#query-arguments\">documentația argumentelor de interogare</a> de pe site-ul Zotonic."
 
@@ -2738,7 +2825,7 @@ msgstr "Integrări"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:85
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:74
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:41
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:91
 msgid "Items per page"
 msgstr "Elemente pe pagină"
 
@@ -2787,7 +2874,7 @@ msgstr "Lumină"
 msgid "Link selected page"
 msgstr "Conectați pagina selectată"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:38
+#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:33
 msgid "Live query, send notifications when matching items are updated or inserted."
 msgstr "Interogare în timp real: trimite notificări când sunt actualizate sau inserate elemente care corespund criteriilor."
 
@@ -2812,11 +2899,15 @@ msgstr "Alternativa locală este dezactivată."
 msgid "Local fallback is enabled."
 msgstr "Alternativa locală este activată."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:20
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:24
 msgid "Local sandbox"
 msgstr "Mediu local izolat"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:44
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:22
+msgid "Local sandbox and tools (local processing disabled)"
+msgstr "Sandbox și instrumente locale (procesarea locală este dezactivată)"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:48
 msgid "Local tools"
 msgstr "Instrumente locale"
 
@@ -2855,7 +2946,7 @@ msgstr "Întreținere"
 msgid "Make"
 msgstr "Creați"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:72
 msgid "Make a duplicate of this page."
 msgstr "Creați o copie a acestei pagini."
 
@@ -2869,7 +2960,7 @@ msgstr "Creați o pagină nouă"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:101
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:72
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:38
 msgid "Make a new page or media"
 msgstr "Creați o pagină sau un element media nou"
 
@@ -2955,7 +3046,7 @@ msgstr "Conținut media pe această pagină"
 msgid "Media processing"
 msgstr "Procesare media"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:49
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:56
 msgid "Media runners"
 msgstr "Executori media"
 
@@ -2971,7 +3062,7 @@ msgstr "Metadatele nu au putut fi eliminate în condiții de siguranță din ace
 msgid "Metadata stripping"
 msgstr "Eliminarea metadatelor"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:72
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:79
 msgid "Metadata stripping supports images only. PDF metadata can be extracted, but PDF files are not stripped."
 msgstr "Funcția de eliminare a metadatelor este disponibilă numai pentru imagini. Metadatele din fișierele PDF pot fi extrase, dar fișierele PDF nu sunt curățate de metadate."
 
@@ -3033,7 +3124,7 @@ msgstr "Modificat de"
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:105
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:24
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:13
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:57
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:82
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:34
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:50
 msgid "Modified on"
@@ -3244,6 +3335,10 @@ msgstr "Deschideți panoul"
 msgid "Orientation"
 msgstr "Orientare"
 
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:107
+msgid "PDF and Office text extraction"
+msgstr "Extragerea textului din fișiere PDF și Office"
+
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:75
 msgid "PDF metadata extraction"
 msgstr "Extragerea metadatelor din fișiere PDF"
@@ -3450,7 +3545,7 @@ msgstr "Data publicării, cele mai vechi întâi"
 msgid "Queries"
 msgstr "Interogări"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:24
+#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:19
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:19
 msgid "Query"
 msgstr "Interogare"
@@ -3550,7 +3645,7 @@ msgstr "Doar servicii de prelucrare la distanță"
 msgid "Remote runners with local fallback"
 msgstr "Servicii de prelucrare la distanță cu prelucrare locală de rezervă"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:70
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:77
 msgid "Remote sandbox isolation and queue details are available on each runner’s dashboard."
 msgstr "Detaliile izolării și ale cozii de la distanță sunt disponibile în panoul fiecărui executor."
 
@@ -3558,7 +3653,7 @@ msgstr "Detaliile izolării și ale cozii de la distanță sunt disponibile în 
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_connection.tpl:4
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:79
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:35
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:277
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:279
 #: zotonic_mod_translation/priv/templates/_dialog_language_delete.tpl:7
 #: zotonic_mod_translation/priv/templates/_translation_language_status.tpl:34
 msgid "Remove"
@@ -3622,7 +3717,7 @@ msgstr "Doriți să rulați din nou instalarea modelului de date de bază Zotoni
 msgid "Run the site's schema installation again. The site will stop and restart."
 msgstr "Rulați din nou instalarea schemei site-ului. Site-ul se va opri și va reporni."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:69
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:76
 msgid "Runner availability and tool capabilities are cached for up to one minute. Failed probes are retried after five seconds. Refresh this page to check again."
 msgstr "Disponibilitatea procesorului și capacitățile instrumentelor sunt stocate în cache pentru o perioadă de până la un minut. Sondările eșuate sunt repetate după cinci secunde. Reîmprospătați această pagină pentru a verifica din nou."
 
@@ -3646,23 +3741,23 @@ msgstr "Sumă de control SHA-256"
 msgid "SSL Application uses Erlang defaults, it is recommended to change this configuration in your <tt>erlang.config</tt>."
 msgstr "Aplicația SSL folosește valorile implicite Erlang. Se recomandă schimbarea acestei configurări în <tt>erlang.config</tt>."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:35
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:39
 msgid "Sandbox isolation cannot be used on this system and is disabled. Media processing commands run without isolation, reducing protection against malicious media files."
 msgstr "Izolarea de tip sandbox nu poate fi folosită pe acest sistem și este dezactivată. Comenzile de procesare media rulează fără izolare, reducând protecția împotriva fișierelor media rău intenționate."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:39
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:43
 msgid "Sandbox isolation cannot be used on this system, and media processing commands will not run."
 msgstr "Izolarea de tip sandbox nu poate fi folosită pe acest sistem, iar comenzile de procesare media nu vor rula."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:23
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:27
 msgid "Sandbox isolation is available and required. Media processing commands that run locally use a restricted environment for additional security."
 msgstr "Izolarea de tip sandbox este disponibilă și obligatorie. Comenzile media locale folosesc un mediu restricționat pentru securitate suplimentară."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:27
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:31
 msgid "Sandbox isolation is available but disabled. Media processing commands run without sandbox protection, reducing protection against malicious uploads."
 msgstr "Izolarea de tip sandbox este disponibilă, dar dezactivată. Comenzile de procesare media rulează fără această protecție, reducând protecția împotriva fișierelor încărcate rău intenționate."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:35
 msgid "Sandbox isolation is not supported on this system. Local media commands run without isolation."
 msgstr "Izolarea de tip sandbox nu este acceptată pe acest sistem. Comenzile media locale rulează fără izolare."
 
@@ -3702,6 +3797,8 @@ msgstr "Sarcini programate"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:294
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:38
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:36
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:66
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:9
 msgid "Search"
 msgstr "Căutați"
@@ -3940,6 +4037,7 @@ msgid "Sorry, you have no permission to delete the connection."
 msgstr "Nu aveți permisiunea de a șterge legătura."
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:256
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:46
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:49
 msgid "Sort by"
 msgstr "Sortați după"
@@ -4060,7 +4158,7 @@ msgstr "Nume de familie"
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:22
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:23
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_subscribe_form.tpl:53
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:47
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:54
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:18
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:19
 msgid "Surname prefix"
@@ -4113,7 +4211,7 @@ msgstr "Telefon"
 msgid "Templates will be recompiled."
 msgstr "Șabloanele vor fi recompilate."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:26
 #: zotonic_mod_mailinglist/priv/templates/_admin_edit_content_mailinglist.tpl:116
 msgid "Test query"
 msgstr "Testați interogarea"
@@ -4374,7 +4472,7 @@ msgstr "A expirat timpul de așteptare pentru preluarea datelor de pe site."
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:21
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_predicate_new.tpl:9
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_predicate_new.tpl:11
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:27
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:28
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:25
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:39
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailinglist_overview.tpl:6
@@ -4424,6 +4522,7 @@ msgstr "Tastați pentru a filtra lista de mai jos."
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:22
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:46
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:70
+#: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:104
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:22
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:31
 msgid "Unavailable"
@@ -4437,7 +4536,7 @@ msgstr "Indisponibil"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:80
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:83
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:247
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:28
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:29
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer_new.tpl:13
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer_new.tpl:14
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:38
@@ -4462,7 +4561,7 @@ msgstr "Nelimitat"
 msgid "Unpublished"
 msgstr "Nepublicat"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:54
+#: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:61
 msgid "Unreachable"
 msgstr "Inaccesibil"
 
@@ -4475,9 +4574,9 @@ msgstr "Inaccesibil"
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:182
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:9
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:43
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:54
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:57
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:60
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:20
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:23
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:26
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:52
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:58
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:39
@@ -4627,9 +4726,13 @@ msgstr "Vizualizați toate paginile care fac trimitere"
 msgid "View connection graph"
 msgstr "Vizualizați graful legăturilor"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:81
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:89
 msgid "View format (opens in a new tab)"
 msgstr "Format de vizualizare (se deschide într-o filă nouă)"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
+msgid "View page in new tab"
+msgstr "Afișează pagina într-o filă nouă"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:34
@@ -4790,9 +4893,9 @@ msgstr "de"
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:81
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:32
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:33
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:76
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:77
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:78
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:102
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:103
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:104
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:59
 #: zotonic_mod_comment/priv/templates/admin_comments.tpl:31
 #: zotonic_mod_oauth2/priv/templates/_oauth2_apps_list.tpl:14
@@ -4806,7 +4909,7 @@ msgid "d M Y, H:i"
 msgstr "d M Y, H:i"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:192
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:43
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:54
 #: zotonic_mod_comment/priv/templates/admin_comments.tpl:39
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:99
 msgid "delete"
@@ -4823,8 +4926,8 @@ msgstr "de exemplu, se poate schimba"
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:69
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:77
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:38
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:87
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:46
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:113
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:57
 #: zotonic_mod_search/priv/templates/_search_view_list_item.media.tpl:21
 #: zotonic_mod_search/priv/templates/_search_view_list_item.tpl:16
 msgid "edit"
@@ -4851,7 +4954,7 @@ msgid "in content group"
 msgstr "în grupul de conținut"
 
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:84
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:15
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:11
 msgid "matching"
 msgstr "care corespund"
 
@@ -4933,7 +5036,7 @@ msgstr "{count} articole"
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:221
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:141
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:57
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:98
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:112
 msgid "{n} items found."
 msgstr "Elemente găsite: {n}."
 
@@ -4972,7 +5075,7 @@ msgid "Drag categories to the place where you want them in the hierarchy."
 msgstr "Trageți categoriile în poziția dorită din ierarhie."
 
 #: zotonic_mod_admin_category/priv/templates/admin_category_sorter.tpl:21
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:45
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:47
 msgid "How does this work?"
 msgstr "Cum funcționează?"
 
@@ -5301,7 +5404,7 @@ msgstr "Deschideți certificatul importat, extindeți Încredere și selectați 
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:151
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:155
 #: zotonic_mod_authentication/priv/templates/logon_confirm_form.tpl:15
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:97
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:104
 #: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:202
 msgid "Password"
 msgstr "Parolă"
@@ -5389,7 +5492,7 @@ msgid "Self signed certificate"
 msgstr "Certificat autosemnat"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:193
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:255
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:270
 #: zotonic_mod_authentication/priv/templates/_logon_reminder_admin_form_fields.tpl:21
 #: zotonic_mod_authentication/priv/templates/_logon_reminder_form_fields.tpl:17
 #: zotonic_mod_comment/priv/templates/_comments_form.tpl:49
@@ -5506,11 +5609,11 @@ msgstr "Folosiți un releu pentru a trimite e-mailuri"
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:88
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:2
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:3
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:53
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:77
 #: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:81
 #: zotonic_mod_authentication/priv/templates/email_password_reset.tpl:21
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:77
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:79
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:84
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:86
 msgid "Username"
 msgstr "Nume de utilizator"
 
@@ -5638,7 +5741,7 @@ msgstr "Da, renunțați la modificări"
 msgid "till"
 msgstr "până la"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:72
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:97
 msgid "(that's you)"
 msgstr "(dumneavoastră)"
 
@@ -5647,7 +5750,7 @@ msgid "A secure password is prefilled, replace if needed."
 msgstr "A fost completată automat o parolă sigură. Înlocuiți-o dacă este necesar."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:11
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:26
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:28
 #: zotonic_mod_translation/priv/templates/_dialog_language_edit_detail_item.tpl:25
 msgid "Add"
 msgstr "Adăugați"
@@ -5655,6 +5758,10 @@ msgstr "Adăugați"
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:63
 msgid "Add a new user"
 msgstr "Adăugați un utilizator nou"
+
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:36
+msgid "Add an email address to this user to send a welcome email."
+msgstr "Adaugă o adresă de e-mail pentru acest utilizator, pentru a-i trimite un e-mail de bun venit."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:9
 msgid "Add e-mail address"
@@ -5664,7 +5771,7 @@ msgstr "Adăugați o adresă de e-mail"
 msgid "Add user"
 msgstr "Adăugați un utilizator"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:39
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:40
 msgid "Also show persons without user account"
 msgstr "Afișați și persoanele fără cont de utilizator"
 
@@ -5672,7 +5779,7 @@ msgstr "Afișați și persoanele fără cont de utilizator"
 msgid "Are you sure you want to delete the username from"
 msgstr "Sigur doriți să ștergeți numele de utilizator al persoanei"
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:329
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:344
 msgid "Are you sure you want to delete this entry?"
 msgstr "Sigur doriți să ștergeți această înregistrare?"
 
@@ -5685,7 +5792,7 @@ msgstr "Sigur doriți să ștergeți această înregistrare?"
 msgid "Blocked"
 msgstr "Blocat"
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:129
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:140
 msgid "Changed the username."
 msgstr "Numele de utilizator a fost schimbat."
 
@@ -5710,6 +5817,10 @@ msgstr "Confirmați ștergerea utilizatorului"
 msgid "Could not create the user. Sorry."
 msgstr "Utilizatorul nu a putut fi creat."
 
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:48
+msgid "Default order"
+msgstr "Ordinea implicită"
+
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:21
 msgid "Delete Username"
 msgstr "Ștergeți numele de utilizator"
@@ -5724,14 +5835,22 @@ msgstr "Ștergeți această adresă de e-mail"
 msgid "Delete username"
 msgstr "Ștergeți numele de utilizator"
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:103
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:104
 msgid "Deleted the user account."
 msgstr "Contul de utilizator a fost șters."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:9
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:52
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:76
 msgid "Display name"
 msgstr "Nume afișat"
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:50
+msgid "Display name (A–Z)"
+msgstr "Nume afișat (A–Z)"
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:51
+msgid "Display name (Z–A)"
+msgstr "Nume afișat (Z–A)"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:124
 msgid "Duplicate username, please choose another username."
@@ -5772,7 +5891,7 @@ msgstr "Starea e-mailului"
 msgid "Enter a unique username and password. Usernames and passwords are case sensitive, so be careful when entering them."
 msgstr "Introduceți un nume de utilizator unic și o parolă. Numele de utilizator și parolele diferențiază majusculele de minuscule, așadar introduceți-le cu atenție."
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:21
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:17
 msgid "Every page/person can be made into a user on the edit page. The difference between a user and a normal page is only that the former has logon credentials attached to its page record."
 msgstr "Orice pagină/persoană poate fi transformată în utilizator din pagina de editare. Singura diferență dintre un utilizator și o pagină obișnuită este că utilizatorul are date de autentificare asociate înregistrării paginii."
 
@@ -5811,9 +5930,13 @@ msgstr "Dacă nu cunoașteți acest site, ignorați acest e-mail. Este posibil c
 msgid "If you don’t know your password, click on <i>Forgot your password?</i> at the login."
 msgstr "Dacă nu știți parola, faceți clic pe <i>Ați uitat parola?</i> la autentificare."
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:55
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:80
 msgid "Last logon"
 msgstr "Ultima autentificare"
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:55
+msgid "Least recently modified first"
+msgstr "Mai întâi cele modificate cel mai recent"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:36
 msgid "Leave empty to not change the password."
@@ -5824,7 +5947,7 @@ msgstr "Lăsați necompletat pentru a nu schimba parola."
 msgid "Log on as this user"
 msgstr "Autentificați-vă drept acest utilizator"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:27
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:23
 msgid "Make a new user"
 msgstr "Creați un utilizator nou"
 
@@ -5840,6 +5963,10 @@ msgstr "Pagina mea"
 msgid "Name and e-mail address"
 msgstr "Nume și adresă de e-mail"
 
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:35
+msgid "Name or username"
+msgstr "Nume sau nume de utilizator"
+
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:26
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:27
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:17
@@ -5847,7 +5974,11 @@ msgstr "Nume și adresă de e-mail"
 msgid "New password"
 msgstr "Parolă nouă"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:96
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:52
+msgid "Newest accounts first"
+msgstr "Cele mai recente conturi mai întâi"
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:122
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_results.tpl:12
 msgid "No users found."
 msgstr "Nu au fost găsiți utilizatori."
@@ -5859,6 +5990,10 @@ msgstr "Nu există adrese de e-mail verificate."
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:66
 msgid "No verified e-mail addresses. Please add one below."
 msgstr "Nu există adrese de e-mail verificate. Adăugați una mai jos."
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:53
+msgid "Oldest accounts first"
+msgstr "Mai întâi cele mai vechi înregistrări"
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:12
 #: zotonic_mod_signup/priv/templates/signup_confirm.tpl:9
@@ -5878,9 +6013,9 @@ msgstr "Numai administratorii pot șterge nume de utilizator."
 msgid "Only an administrator can delete usernames."
 msgstr "Numai un administrator poate șterge nume de utilizator."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:95
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:109
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:155
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:96
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:110
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:166
 msgid "Only an administrator or the user him/herself can set a password."
 msgstr "Numai un administrator sau utilizatorul însuși poate stabili o parolă."
 
@@ -5892,10 +6027,18 @@ msgstr "Verificați adresa de e-mail"
 msgid "Random secure password:"
 msgstr "Parolă sigură generată aleatoriu:"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:7
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:54
+msgid "Recently modified first"
+msgstr "Cele modificate recent apar mai întâi"
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:33
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:7
 msgid "Search users"
 msgstr "Căutați utilizatori"
+
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:31
+msgid "Send the saved username and login instructions without changing the password."
+msgstr "Trimiteți numele de utilizator salvat și instrucțiunile de conectare, fără a modifica parola."
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:23
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:46
@@ -5906,14 +6049,18 @@ msgstr "Trimiteți e-mailul de verificare"
 msgid "Send welcome e-mail"
 msgstr "Trimiteți e-mailul de bun venit"
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:269
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:280
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:33
+msgid "Send welcome email"
+msgstr "Trimite un e-mail de bun venit"
+
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:284
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:295
 msgid "Sent verification e-mail."
 msgstr "E-mailul de verificare a fost trimis."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_basics_user.tpl:9
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:7
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:89
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:90
 msgid "Set username / password"
 msgstr "Stabiliți numele de utilizator / parola"
 
@@ -5930,11 +6077,11 @@ msgstr "Ne pare rău"
 msgid "Sorry, this username is already in use. Please try another one."
 msgstr "Acest nume de utilizator este deja folosit. Încercați altul."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:289
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:304
 msgid "Sorry, you are not allowed to verify this email address."
 msgstr "Nu aveți permisiunea de a verifica această adresă de e-mail."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:97
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:98
 msgid "Sorry, you cannot remove your own username."
 msgstr "Nu vă puteți elimina propriul nume de utilizator."
 
@@ -5944,15 +6091,15 @@ msgstr "Nu vă puteți elimina propriul nume de utilizator."
 msgid "Thank you"
 msgstr "Vă mulțumim"
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:377
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:392
 msgid "The address is invalid."
 msgstr "Adresa nu este validă."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:99
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:100
 msgid "The admin user cannot be removed."
 msgstr "Utilizatorul admin nu poate fi eliminat."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:282
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:297
 msgid "The e-mail address has been verified."
 msgstr "Adresa de e-mail a fost verificată."
 
@@ -5960,7 +6107,7 @@ msgstr "Adresa de e-mail a fost verificată."
 msgid "The email address {email} was added to your personal information on {site}."
 msgstr "Adresa de e-mail {email} a fost adăugată la informațiile dumneavoastră personale pe {site}."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:150
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:161
 msgid "The new username/ password has been set."
 msgstr "Numele de utilizator și parola au fost setate."
 
@@ -5968,10 +6115,18 @@ msgstr "Numele de utilizator și parola au fost setate."
 msgid "The password of the admin user cannot be changed in the database. Please edit your site’s configuration file in <tt>priv/zotonic_site.config</tt> if you want to change the admin password."
 msgstr "Parola utilizatorului admin nu poate fi schimbată în baza de date. Pentru a o schimba, editați fișierul de configurare al site-ului <tt>priv/zotonic_site.config</tt>."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:132
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:138
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:143
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:149
 msgid "The username is already in use, please try another."
 msgstr "Numele de utilizator este deja folosit. Încercați altul."
+
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:120
+msgid "The welcome email could not be queued. Please try again later."
+msgstr "E-mailul de bun venit nu a putut fi adăugat în coada de așteptare. Vă rugăm să încercați din nou mai târziu."
+
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:116
+msgid "The welcome email has been queued."
+msgstr "E-mailul de bun venit a fost pus în coada de așteptare."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_delete_username.erl:61
 msgid "There is no username coupled to this person."
@@ -5981,7 +6136,7 @@ msgstr "Această persoană nu are un nume de utilizator asociat."
 msgid "This can't be undone. The username and password will be lost forever."
 msgstr "Această acțiune nu poate fi anulată. Numele de utilizator și parola vor fi pierdute definitiv."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:316
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:331
 msgid "This is not a valid e-mail address."
 msgstr "Aceasta nu este o adresă de e-mail validă."
 
@@ -5993,11 +6148,19 @@ msgstr "Această persoană este și utilizator."
 msgid "This person is not yet a user."
 msgstr "Această persoană nu este încă utilizator."
 
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:117
+msgid "This user has no email address."
+msgstr "Acest utilizator nu are adresă de e-mail."
+
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:118
+msgid "This user has no username."
+msgstr "Acest utilizator nu are un nume de utilizator."
+
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:29
 msgid "This verification key is unknown."
 msgstr "Această cheie de verificare este necunoscută."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:252
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:267
 msgid "This will send a verification e-mail to "
 msgstr "Această acțiune va trimite un e-mail de verificare la "
 
@@ -6039,12 +6202,12 @@ msgid "Username has been deleted."
 msgstr "Numele de utilizator a fost șters."
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:3
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:15
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:236
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:11
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:251
 msgid "Users"
 msgstr "Utilizatori"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:17
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:13
 msgid "Users Overview"
 msgstr "Prezentare generală a utilizatorilor"
 
@@ -6074,17 +6237,21 @@ msgstr "Când adăugați date de autentificare unei persoane, aceasta devine uti
 msgid "You are not allowed to create the person page."
 msgstr "Nu aveți permisiunea de a crea pagina persoanei."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:106
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:107
 msgid "You are not allowed to delete this user account."
 msgstr "Nu aveți permisiunea de a șterge acest cont de utilizator."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:323
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:350
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:384
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:338
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:365
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:399
 msgid "You are not allowed to edit identities."
 msgstr "Nu aveți permisiunea de a edita identități."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:401
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:119
+msgid "You are not allowed to send a welcome email to this user."
+msgstr "Nu ai permisiunea să trimiți un e-mail de bun venit acestui utilizator."
+
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:416
 msgid "You are not allowed to switch users."
 msgstr "Nu aveți permisiunea de a vă autentifica drept alt utilizator."
 
@@ -6101,7 +6268,7 @@ msgstr "Acum vă puteți autentifica în interfața de administrare la următoru
 msgid "You have been granted access to"
 msgstr "Vi s-a acordat acces la"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:30
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:26
 msgid "You need to be an administrator to add users."
 msgstr "Trebuie să fiți administrator pentru a adăuga utilizatori."
 
@@ -6128,7 +6295,7 @@ msgstr "Datele dumneavoastră de autentificare pentru"
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:19
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:42
 #: zotonic_mod_authentication/priv/templates/logon_error/message.tooshort.tpl:1
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:108
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:115
 msgid "Your new password is too short or not strong enough. Use a: uppercase letter, lowercase letter, number, and symbol."
 msgstr "Noua parolă este prea scurtă sau insuficient de sigură. Folosiți o literă mare, o literă mică, o cifră și un simbol."
 
@@ -6136,7 +6303,7 @@ msgstr "Noua parolă este prea scurtă sau insuficient de sigură. Folosiți o l
 msgid "Your username is:"
 msgstr "Numele dumneavoastră de utilizator este:"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:84
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:110
 msgid "set username / password"
 msgstr "stabiliți numele de utilizator / parola"
 
@@ -6322,6 +6489,7 @@ msgid "This site does not have a keyword category."
 msgstr "Acest site nu are o categorie de cuvinte-cheie."
 
 #: zotonic_mod_admin_keyword/priv/templates/admin_keyword.tpl:127
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:31
 msgid "Usage"
 msgstr "Utilizare"
 
@@ -6596,7 +6764,7 @@ msgid "Search modules…"
 msgstr "Căutați module…"
 
 #: zotonic_mod_admin_modules/src/controllers/controller_admin_module_manager.erl:82
-#: zotonic_mod_search/src/mod_search.erl:201
+#: zotonic_mod_search/src/mod_search.erl:209
 #: zotonic_mod_survey/src/support/survey_admin.erl:40
 #: zotonic_mod_survey/src/support/survey_admin.erl:62
 #: zotonic_mod_survey/src/support/survey_admin.erl:107
@@ -6640,7 +6808,7 @@ msgid "A predicate denotes traits or aspects of a page and expresses a relations
 msgstr "Un predicat desemnează trăsături sau aspecte ale unei pagini și exprimă o relație între două pagini.\n"
 "    Relația este întotdeauna orientată, de la subiect la obiect.<br/>Predicatele sunt definite în ontologii precum <a href=\"http://sioc-project.org/\">SIOC</a>. Pe această pagină puteți defini predicatele cunoscute de Zotonic."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:25
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:75
 msgid "All Predicates"
 msgstr "Toate predicatele"
 
@@ -6701,7 +6869,7 @@ msgstr "Nu afișați în lista de legături de pe pagina de editare a resursei."
 msgid "Enter the title of the new predicate:"
 msgstr "Introduceți titlul noului predicat:"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:28
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:78
 msgid "Filter on predicate"
 msgstr "Filtrați după predicat"
 
@@ -6741,6 +6909,10 @@ msgstr "Ascundeți paginile și legăturile adăugate anterior."
 msgid "Ignore these connections when cleaning up dependent pages."
 msgstr "Ignorați aceste legături atunci când curățați paginile dependente."
 
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:44
+msgid "In use"
+msgstr "În uz"
+
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:85
 msgid "Insert new connections before existing connections."
 msgstr "Inserați legăturile noi înaintea celor existente."
@@ -6758,6 +6930,10 @@ msgstr "Creați un predicat nou"
 msgid "Make predicate"
 msgstr "Creați predicatul"
 
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:46
+msgid "No connections"
+msgstr "Nu există conexiuni"
+
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:107
 msgid "No page connections found."
 msgstr "Nu au fost găsite legături între pagini."
@@ -6766,7 +6942,7 @@ msgstr "Nu au fost găsite legături între pagini."
 msgid "No page connections with the predicate:"
 msgstr "Nu există legături între pagini cu predicatul:"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:54
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:65
 msgid "No predicates found."
 msgstr "Nu au fost găsite predicate."
 
@@ -6776,6 +6952,7 @@ msgid "No such page or page not visible."
 msgstr "Pagina nu există sau nu este vizibilă."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:21
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:64
 msgid "Object"
 msgstr "Obiect"
 
@@ -6796,7 +6973,7 @@ msgstr "Sau faceți clic pe <strong>Ștergeți toate legăturile</strong> pentru
 msgid "Page connections graph"
 msgstr "Graful legăturilor dintre pagini"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:49
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:15
 msgid "Page connections overview"
 msgstr "Prezentare generală a legăturilor dintre pagini"
 
@@ -6812,6 +6989,10 @@ msgstr "Cale"
 #: zotonic_mod_admin_predicate/src/mod_admin_predicate.erl:226
 msgid "Predicates"
 msgstr "Predicate"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:71
+msgid "Predicates without connections may still be used in templates or code."
+msgstr "Predicatele fără conexiuni pot fi totuși utilizate în șabloane sau în cod."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15
@@ -6829,6 +7010,15 @@ msgstr "Eliminați filtrul de predicat"
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:7
 msgid "Remove subject filter"
 msgstr "Eliminați filtrul de subiect"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:58
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:59
+msgid "Search connections"
+msgstr "Căutare conexiuni"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:60
+msgid "Search in"
+msgstr "Căutare în"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:3
 msgid "Selected page"
@@ -6868,8 +7058,13 @@ msgid "Step back"
 msgstr "Înapoi cu un pas"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:5
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:63
 msgid "Subject"
 msgstr "Subiect"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:62
+msgid "Subject or object"
+msgstr "Subiect sau obiect"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:115
 msgid "The direction (from/to) of this predicate is reversed from the normal definition."
@@ -6915,7 +7110,7 @@ msgstr "Categoria destinație"
 msgid "Too many connections"
 msgstr "Prea multe legături"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:29
+#: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:30
 msgid "URI"
 msgstr "URI"
 
@@ -6931,7 +7126,7 @@ msgstr "În mod normal, legăturile noi sunt inserate după cele existente. Bifa
 msgid "Valid between"
 msgstr "Valabil între"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:52
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:18
 msgid "View {predicate} references from {subject} to {object}."
 msgstr "Vizualizați referințele {predicate} de la {subject} către {object}."
 
@@ -6951,11 +7146,11 @@ msgstr "Măriți"
 msgid "Zoom Out"
 msgstr "Micșorați"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:58
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:24
 msgid "any object"
 msgstr "orice obiect"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:55
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:21
 msgid "any subject"
 msgstr "orice subiect"
 
@@ -7396,7 +7591,7 @@ msgstr "Detalii și păstrarea istoricului"
 msgid "Includes incomplete or unrecorded intervals"
 msgstr "Include intervalele incomplete sau neînregistrate"
 
-#: zotonic_mod_analytics/src/models/m_analytics.erl:351
+#: zotonic_mod_analytics/src/models/m_analytics.erl:363
 msgid "Invalid resource reference"
 msgstr "Referință nevalidă la o resursă"
 
@@ -7513,7 +7708,7 @@ msgstr "Solicitări de pagini — pagini HTML publice încărcate cu succes"
 msgid "Page — public resource ID"
 msgstr "Pagină — ID-ul resursei publice"
 
-#: zotonic_mod_analytics/src/models/m_analytics.erl:338
+#: zotonic_mod_analytics/src/models/m_analytics.erl:346
 msgid "Pages without a resource ID"
 msgstr "Pagini fără un ID de resursă"
 
@@ -7695,7 +7890,7 @@ msgstr "Această schemă de eveniment nu este disponibilă."
 msgid "Traffic — crawler, other or unknown"
 msgstr "Trafic — crawler, alt tip sau necunoscut"
 
-#: zotonic_mod_analytics/src/models/m_analytics.erl:349
+#: zotonic_mod_analytics/src/models/m_analytics.erl:361
 msgid "Unavailable content"
 msgstr "Conținut indisponibil"
 
@@ -8015,10 +8210,6 @@ msgstr "Cod pentru autentificarea cu doi factori"
 msgid "Type the code generated by your app"
 msgstr "Introduceți codul generat de aplicație"
 
-#: zotonic_mod_auth2fa/priv/templates/admin_auth2fa_config.tpl:84
-msgid "User group"
-msgstr "Grup de utilizatori"
-
 #: zotonic_mod_auth2fa/priv/templates/admin_auth2fa_config.tpl:77
 msgid "User group configuration"
 msgstr "Configurarea grupului de utilizatori"
@@ -8052,6 +8243,10 @@ msgstr "Sesiuni active în ultima oră"
 #: zotonic_mod_authentication/priv/templates/_dialog_session_close.tpl:4
 msgid "Afterwards, you'll be asked to log in again."
 msgstr "Ulterior, vi se va cere să vă autentificați din nou."
+
+#: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:16
+msgid "Agree and continue"
+msgstr "Sunt de acord și continui"
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:107
 msgid "Already connected"
@@ -8155,6 +8350,10 @@ msgstr "Confirmarea a eșuat"
 msgid "Continue"
 msgstr "Continuați"
 
+#: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:13
+msgid "Could not save your agreement. Please try again."
+msgstr "Nu s-a putut salva acordul dumneavoastră. Vă rugăm să încercați din nou."
+
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:2
 msgid "Current password"
 msgstr "Parola actuală"
@@ -8221,7 +8420,7 @@ msgstr "Se aștepta alt cont"
 
 #: zotonic_mod_authentication/priv/templates/admin_authentication_services.tpl:3
 #: zotonic_mod_authentication/priv/templates/admin_authentication_services.tpl:7
-#: zotonic_mod_authentication/src/mod_authentication.erl:416
+#: zotonic_mod_authentication/src/mod_authentication.erl:451
 msgid "External Services"
 msgstr "Servicii externe"
 
@@ -8291,8 +8490,9 @@ msgstr "Cum să resetați parola"
 msgid "However this email address does not belong to one of our users or you have simply not added a password yet so that you will not be able to change it."
 msgstr "Această adresă de e-mail nu aparține unui utilizator al nostru sau nu ați adăugat încă o parolă, astfel încât nu o puteți modifica."
 
+#: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:11
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:33
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:155
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:163
 msgid "I agree to the Terms of Service and the Privacy policies."
 msgstr "Sunt de acord cu condițiile de utilizare și politicile de confidențialitate."
 
@@ -8352,8 +8552,8 @@ msgstr "Ultima activitate"
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:197
 #: zotonic_mod_authentication/priv/templates/_logon_off.tpl:4
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:22
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:199
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:208
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:207
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:216
 msgid "Log in"
 msgstr "Autentificați-vă"
 
@@ -8371,6 +8571,7 @@ msgstr "Autentificați-vă cu contul existent {site} pentru a conecta conturile.
 msgid "Log on with"
 msgstr "Autentificați-vă cu"
 
+#: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:15
 #: zotonic_mod_authentication/priv/templates/_logon_off.tpl:2
 #: zotonic_mod_authentication/priv/templates/logon.tpl:41
 msgid "Log out"
@@ -8477,7 +8678,7 @@ msgid "Please use a different method to sign in. You can’t sign in using a use
 msgstr "Folosiți altă metodă de autentificare. Nu vă puteți autentifica folosind un nume de utilizator și o parolă."
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:44
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:167
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:175
 msgid "Privacy policies"
 msgstr "Politici de confidențialitate"
 
@@ -8552,7 +8753,7 @@ msgid "Stay logged on unless I log off."
 msgstr "Păstrează-mă autentificat până mă deconectez."
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:41
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:164
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:172
 msgid "Terms of Service"
 msgstr "Condiții de utilizare"
 
@@ -8591,6 +8792,10 @@ msgstr "A apărut o problemă la autentificarea prin {service}."
 #: zotonic_mod_authentication/priv/templates/sessions.tpl:144
 msgid "This is you"
 msgstr "Dumneavoastră"
+
+#: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:4
+msgid "To continue, please agree to the updated Terms of Service and Privacy policies."
+msgstr "Pentru a continua, vă rugăm să acceptați Termenii și condițiile de utilizare și Politica de confidențialitate actualizate."
 
 #: zotonic_mod_authentication/priv/templates/logon_error/message.set_passcode.tpl:2
 msgid "To sign in you must have two-factor authentication enabled."
@@ -8677,7 +8882,7 @@ msgid "You can log in using the following external service"
 msgstr "Vă puteți autentifica folosind următorul serviciu extern"
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:39
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:162
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:170
 msgid "You can read them here:"
 msgstr "Le puteți citi aici:"
 
@@ -11555,6 +11760,10 @@ msgstr "Nu aveți permisiunea de a vedea acest conținut media."
 msgid "An RSA key pair has been generated to sign outgoing email."
 msgstr "A fost generată o pereche de chei RSA pentru semnarea e-mailurilor trimise."
 
+#: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:56
+msgid "Check DNS"
+msgstr "Verificați DNS-ul"
+
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:40
 msgid "Copy the DNS TXT record value to the clipboard."
 msgstr "Copiați valoarea înregistrării DNS TXT în clipboard."
@@ -11567,13 +11776,37 @@ msgstr "Copiați numele DNS în clipboard."
 msgid "DKIM e-mail signing setup"
 msgstr "Configurarea semnării e-mailurilor cu DKIM"
 
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:10
+msgid "More than one TXT record was found. Publish a single DKIM record for this selector."
+msgstr "Au fost găsite mai multe înregistrări TXT. Publicați o singură înregistrare DKIM pentru acest selector."
+
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:6
+msgid "No DKIM TXT record was found. Add the DNS record shown above."
+msgstr "Nu s-a găsit nicio înregistrare TXT DKIM. Adăugați înregistrarea DNS prezentată mai sus."
+
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:14
+msgid "The DNS check could not be completed. Please try again later."
+msgstr "Verificarea DNS nu a putut fi finalizată. Vă rugăm să încercați din nou mai târziu."
+
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:8
+msgid "The DNS record does not match this site's DKIM key. Check the name and value shown above."
+msgstr "Înregistrarea DNS nu corespunde cu cheia DKIM a acestui site. Verificați numele și valoarea afișate mai sus."
+
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:2
+msgid "The authoritative DNS record matches this site's DKIM key."
+msgstr "Înregistrarea DNS de referință corespunde cu cheia DKIM a acestui site."
+
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:16
 msgid "To complete the DKIM setup, add a TXT record to your domain’s DNS settings using the name and value below."
 msgstr "Pentru a finaliza configurarea DKIM, adăugați o înregistrare TXT în configurările DNS ale domeniului, folosind numele și valoarea de mai jos."
 
-#: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:58
+#: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:62
 msgid "When all is setup, you can use the <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://dkimcore.org/c/keycheck\">DKIM keycheck</a> website to verify your domain’s DKIM record."
 msgstr "După configurare, puteți folosi site-ul <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://dkimcore.org/c/keycheck\">DKIM keycheck</a> pentru a verifica înregistrarea DKIM a domeniului."
+
+#: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:12
+msgid "You do not have permission to check the DKIM configuration."
+msgstr "Nu aveți permisiunea de a verifica configurația DKIM."
 
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:35
 msgid "Complete URL of the API on the relaying Zotonic server."
@@ -13910,7 +14143,7 @@ msgstr "Explicarea stării e-mailului"
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_status.tpl:14
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:112
 #: zotonic_mod_survey/priv/templates/_survey_result_test_score.tpl:14
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:12
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:13
 #: zotonic_mod_survey/priv/templates/email_survey_result.tpl:54
 #: zotonic_mod_translation/priv/templates/_translation_tree_init.tpl:14
 #: zotonic_site_status/priv/templates/_sites.tpl:17
@@ -16266,6 +16499,66 @@ msgstr "Linkuri către licențele XMP, declarații privind drepturile și condi�
 msgid "You do not have permission to change these settings."
 msgstr "Nu aveți permisiunea de a modifica aceste setări."
 
+#: zotonic_mod_media_text/src/mod_media_text.erl:151
+msgid "Could not queue document text extraction. Check the logs."
+msgstr "Nu s-a putut adăuga în coada de așteptare extragerea textului din document. Verificați jurnalele."
+
+#: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
+msgid "Document text"
+msgstr "Textul documentului"
+
+#: zotonic_mod_media_text/priv/templates/_admin_status_alert.tpl:3
+msgid "Document text extraction"
+msgstr "Extragerea textului dintr-un document"
+
+#: zotonic_mod_media_text/src/mod_media_text.erl:145
+msgid "Document text extraction has been queued. Follow progress on the Status page."
+msgstr "Extragerea textului din document a fost pusă în coada de așteptare. Urmăriți progresul pe pagina „Stare”."
+
+#: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:4
+msgid "Extract document text"
+msgstr "Extrage textul din document"
+
+#: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
+msgid "Extract text from all existing PDF, Office, text and JSON files for search indexing. Existing extracted text is refreshed. This runs in the background and can take a long time on large sites."
+msgstr "Extrage textul din toate fișierele PDF, Office, text și JSON existente în vederea indexării pentru căutare. Textul extras anterior este actualizat. Acest proces se desfășoară în fundal și poate dura mult timp în cazul site-urilor de mari dimensiuni."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:9
+msgid "Local Xberg is available and local fallback is enabled."
+msgstr "Xberg-ul local este disponibil, iar opțiunea de rezervă locală este activată."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:7
+msgid "No reachable media runner reports compatible Xberg support. Install Xberg on a media runner and check its connection."
+msgstr "Niciun media runner accesibil nu raportează compatibilitate cu Xberg. Instalați Xberg pe un media runner și verificați conexiunea acestuia."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:12
+msgid "The media runner configuration is invalid. Check the media processing status."
+msgstr "Configurația dispozitivului de alimentare cu suporturi este nevalidă. Verificați starea procesării suporturilor."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:16
+msgid "This affects PDF and Office documents. Text and JSON extraction do not require Xberg."
+msgstr "Acest lucru se aplică documentelor PDF și Office. Extragerea textului și a datelor JSON nu necesită Xberg."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:14
+msgid "Xberg could not be found or started locally. Install Xberg on the Zotonic host and make it available on the service PATH."
+msgstr "Xberg nu a putut fi găsit sau pornit local. Instalați Xberg pe gazda Zotonic și asigurați-vă că este disponibil în calea de acces a serviciului."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
+msgid "Xberg is available locally."
+msgstr "Xberg este disponibil la nivel local."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
+msgid "Xberg is available on a media runner."
+msgstr "Xberg este disponibil pe un suport media."
+
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:5
+msgid "Xberg unavailable"
+msgstr "Xberg indisponibil"
+
+#: zotonic_mod_media_text/src/mod_media_text.erl:147
+msgid "You do not have permission to perform this action."
+msgstr "Nu aveți permisiunea de a efectua această acțiune."
+
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
 msgstr "Adăugați după"
@@ -16279,7 +16572,7 @@ msgid "Add below"
 msgstr "Adăugați dedesubt"
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:14
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:30
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:32
 msgid "Add bottom"
 msgstr "Adăugați la sfârșit"
 
@@ -16292,16 +16585,16 @@ msgid "Add item"
 msgstr "Adăugați un element"
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:10
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:43
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:45
 msgid "Add menu item"
 msgstr "Adăugați un element de meniu"
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:13
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:29
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:31
 msgid "Add top"
 msgstr "Adăugați la început"
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:274
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:276
 msgid "Are you sure you want to remove <b>{title}</b> and all indented items below it?"
 msgstr "Sigur doriți să eliminați <b>{title}</b> și toate elementele indentate de sub el?"
 
@@ -16323,20 +16616,16 @@ msgstr "Faceți clic pe <strong>Adăugați un element de meniu</strong> sau <str
 msgid "Copy of:"
 msgstr "Copie a:"
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:288
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:290
 msgid "Could not check the selected items. Please try again."
 msgstr "Elementele selectate nu au putut fi verificate. Încercați din nou."
 
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:48
-msgid "Create an (optionally) nested navigation menu for this site."
-msgstr "Creați un meniu de navigare pentru acest site, opțional cu submeniuri."
-
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:263
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:265
 msgid "Deleted dependent pages can be recovered from the deleted pages overview."
 msgstr "Paginile dependente șterse pot fi recuperate din prezentarea paginilor șterse."
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:262
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:263
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:264
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:265
 msgid "Dependent pages may also be deleted."
 msgstr "Pot fi șterse și paginile dependente."
 
@@ -16344,25 +16633,21 @@ msgstr "Pot fi șterse și paginile dependente."
 msgid "Drag elements here to remove them"
 msgstr "Trageți elementele aici pentru a le elimina"
 
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:54
+msgid "Drag items to change their order. Indent an item to place it below a parent."
+msgstr "Trageți elementele pentru a le schimba ordinea. Indentați un element pentru a-l plasa sub un element părinte."
+
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:21
 msgid "Drag menu items in the menu up, down, left or right to structure the menu."
 msgstr "Trageți elementele din meniu în sus, în jos, la stânga sau la dreapta pentru a structura meniul."
 
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:51
-msgid "Drag pages to the place where you want them in the hierarchy."
-msgstr "Trageți paginile în poziția dorită din ierarhie."
-
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:63
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:66
 msgid "Empty hierarchy"
 msgstr "Ierarhie goală"
 
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:74
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:77
 msgid "Hierarchies can be defined for any existing category."
 msgstr "Se pot defini ierarhii pentru orice categorie existentă."
-
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:14
-msgid "Hierarchy for"
-msgstr "Ierarhie pentru"
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:3
 #: zotonic_mod_menu/src/mod_menu.erl:152
@@ -16373,6 +16658,10 @@ msgstr "Meniu"
 msgid "Menu maintenance"
 msgstr "Întreținerea meniului"
 
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:51
+msgid "Organize these items in a hierarchy."
+msgstr "Organizați aceste elemente într-o ierarhie."
+
 #: zotonic_mod_menu/priv/templates/_admin_menu_maintenance.tpl:3
 msgid "Rebuild menu connections"
 msgstr "Reconstruiește conexiunile din meniu"
@@ -16381,20 +16670,20 @@ msgstr "Reconstruiește conexiunile din meniu"
 msgid "Sorry, can’t copy that page."
 msgstr "Pagina nu poate fi copiată."
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:262
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:264
 msgid "THIS CAN NOT BE UNDONE!"
 msgstr "ACEASTĂ ACȚIUNE NU POATE FI ANULATĂ!"
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:153
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:155
 msgid "This item is already in the hierarchy. Every item can only occur once."
 msgstr "Acest element există deja în ierarhie. Fiecare element poate apărea o singură dată."
 
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:73
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:76
 msgid "Unknown category"
 msgstr "Categorie necunoscută"
 
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:261
 #: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:263
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:265
 msgid "You can undo this change by restoring a previous revision."
 msgstr "Puteți anula această modificare restaurând o revizie anterioară."
 
@@ -17210,7 +17499,7 @@ msgstr "Reconstruiți fațetele de căutare"
 msgid "Rebuild the faceted search table by reindexing all pages."
 msgstr "Reconstruiți tabelul de căutare cu filtre prin reindexarea tuturor paginilor."
 
-#: zotonic_mod_search/src/mod_search.erl:199
+#: zotonic_mod_search/src/mod_search.erl:207
 msgid "Rebuilding the faceted search table."
 msgstr "Se reconstruiește tabelul pentru căutarea fațetată."
 
@@ -17561,7 +17850,7 @@ msgstr "Confirmați contul meu."
 msgid "Confirming..."
 msgstr "Se confirmă..."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:119
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:126
 msgid "Copy the password to the clipboard."
 msgstr "Copiați parola în clipboard."
 
@@ -17581,15 +17870,15 @@ msgstr "Nu ați început această înregistrare?"
 msgid "Didn’t receive the email?"
 msgstr "Nu ați primit e-mailul?"
 
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:664
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:671
 msgid "Email address mismatch"
 msgstr "Adresele de e-mail nu coincid"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:106
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:113
 msgid "Enter a password"
 msgstr "Introduceți o parolă"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:82
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:89
 msgid "Enter a username"
 msgstr "Introduceți un nume de utilizator"
 
@@ -17597,11 +17886,11 @@ msgstr "Introduceți un nume de utilizator"
 msgid "Enter code"
 msgstr "Introduceți codul"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:37
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:44
 msgid "Enter first name"
 msgstr "Introduceți prenumele"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:60
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:67
 msgid "Enter last name"
 msgstr "Introduceți numele de familie"
 
@@ -17609,11 +17898,11 @@ msgstr "Introduceți numele de familie"
 msgid "Enter the code only on the signup page. Do not share it with anyone."
 msgstr "Introduceți codul numai pe pagina de înregistrare. Nu îl comunicați nimănui."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:115
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:122
 msgid "Generate a new and secure password."
 msgstr "Generați o parolă nouă și sigură."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:116
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:123
 msgid "Generate a secure password"
 msgstr "Generați o parolă sigură"
 
@@ -17625,8 +17914,8 @@ msgstr "Sperăm să ne revedem curând."
 msgid "If you already have an account, <a href=\"{url}\" id=\"back_to_logon\">log in now</a>."
 msgstr "Dacă aveți deja un cont, <a href=\"{url}\" id=\"back_to_logon\">autentificați-vă acum</a>."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:55
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:58
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:62
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:65
 msgid "Last name"
 msgstr "Nume de familie"
 
@@ -17655,7 +17944,7 @@ msgid "Resend code"
 msgstr "Retrimiteți codul"
 
 #: zotonic_mod_signup/priv/templates/_signup_box.tpl:13
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:189
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:197
 #: zotonic_mod_signup/priv/templates/signup.tpl:3
 msgid "Sign Up"
 msgstr "Înregistrați-vă"
@@ -17668,11 +17957,11 @@ msgstr "Înregistrați-vă"
 msgid "Something went wrong, please retry again later."
 msgstr "A apărut o eroare. Încercați din nou mai târziu."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:213
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:221
 msgid "Something went wrong. Please try again later."
 msgstr "A apărut o eroare. Încercați din nou mai târziu."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:219
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:227
 msgid "Sorry, you already have an account. Maybe your account here was suspended."
 msgstr "Aveți deja un cont. Este posibil ca acesta să fi fost suspendat."
 
@@ -17688,16 +17977,20 @@ msgstr "Vă mulțumim pentru înregistrare. Confirmați adresa de e-mail pentru 
 msgid "The code you entered is incorrect. Please try again."
 msgstr "Codul introdus este incorect. Încercați din nou."
 
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:665
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:672
 msgid "The email address you entered does not match the email address you provided in the previous step. Please check your input and try again."
 msgstr "Adresa de e-mail introdusă nu coincide cu cea furnizată la pasul anterior. Verificați datele și încercați din nou."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:196
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:205
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:641
+msgid "The terms have changed. Please reload this page and review them before signing up."
+msgstr "Condițiile s-au modificat. Vă rugăm să reîncărcați această pagină și să le consultați înainte de a vă înregistra."
+
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:204
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:213
 msgid "There is already an account connected to your email address."
 msgstr "Există deja un cont asociat adresei dumneavoastră de e-mail."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:89
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:96
 msgid "There is already an account with this username."
 msgstr "Există deja un cont cu acest nume de utilizator."
 
@@ -17709,7 +18002,7 @@ msgstr "Acest cod expiră în 10 minute."
 msgid "To continue, enter this code on the signup page:"
 msgstr "Pentru a continua, introduceți acest cod pe pagina de înregistrare:"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:182
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:190
 msgid "To sign up you must agree with the Terms of Service and Privacy policies."
 msgstr "Pentru a vă înregistra, trebuie să acceptați condițiile de utilizare și politicile de confidențialitate."
 
@@ -17725,7 +18018,7 @@ msgstr "Cod de verificare"
 msgid "We have sent a code to <strong>{email}</strong> to confirm your email address."
 msgstr "Am trimis un cod la <strong>{email}</strong> pentru a confirma adresa de e-mail."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:148
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:156
 msgid "We will be very careful with all the information given to us and will never give your name or address away without your permission. We do have some rules that we need you to agree with."
 msgstr "Vom trata cu mare grijă toate informațiile furnizate și nu vom divulga niciodată numele sau adresa dumneavoastră fără permisiune. Avem câteva reguli pe care trebuie să le acceptați."
 
@@ -17761,7 +18054,7 @@ msgstr "Vă puteți înregistra folosind următorul serviciu extern."
 msgid "You might have confirmed your account twice so that the account is already confirmed. If so, try logging in.<br>If that doesn’t work, make sure you copied the link correctly and try again."
 msgstr "Este posibil să fi confirmat contul de două ori, astfel încât acesta este deja confirmat. În acest caz, încercați să vă autentificați.<br>Dacă nu funcționează, asigurați-vă că ați copiat corect legătura și încercați din nou."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:175
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:183
 msgid "You must agree to the Terms in order to sign up."
 msgstr "Trebuie să acceptați condițiile pentru a vă înregistra."
 
@@ -18020,7 +18313,7 @@ msgstr "Certificatele sunt reînnoite automat înainte de expirare."
 msgid "Check the following urls:"
 msgstr "Verificați următoarele URL-uri:"
 
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:228
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:227
 msgid "Could not start fetching the SSL certificate. Try again later."
 msgstr "Preluarea certificatului SSL nu a putut fi pornită. Încercați din nou mai târziu."
 
@@ -18065,7 +18358,7 @@ msgstr "Solicitați certificatul"
 msgid "Requesting a certificate from Let’s Encrypt for"
 msgstr "Se solicită un certificat de la Let’s Encrypt pentru"
 
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:216
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:215
 msgid "Requesting certificates"
 msgstr "Solicitarea certificatelor"
 
@@ -18073,8 +18366,8 @@ msgstr "Solicitarea certificatelor"
 msgid "Retry the request below."
 msgstr "Reîncercați solicitarea mai jos."
 
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:227
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:235
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:226
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:234
 msgid "SSL Let’s Encrypt Certificate"
 msgstr "Certificat SSL Let’s Encrypt"
 
@@ -18122,7 +18415,7 @@ msgstr "Puteți modifica această valoare prin configurarea <tt>port</tt> din fi
 msgid "You can change this by setting <tt>ssl_port</tt> in the <tt>zotonic.config</tt> configuration file."
 msgstr "Puteți modifica această valoare prin configurarea <tt>ssl_port</tt> din fișierul <tt>zotonic.config</tt>."
 
-#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:236
+#: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:235
 msgid "You need to be an administrator to request certificates."
 msgstr "Trebuie să fiți administrator pentru a solicita certificate."
 
@@ -18788,7 +19081,7 @@ msgstr "De mai multe ori — cu rezultate noi de fiecare dată"
 msgid "Narrative"
 msgstr "Text cu spații de completat"
 
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:22
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:23
 #: zotonic_mod_survey/priv/templates/email_survey_result.tpl:64
 msgid "Needed for pass"
 msgstr "Necesar pentru promovare"
@@ -18882,7 +19175,7 @@ msgstr "Promovat?"
 
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:110
 #: zotonic_mod_survey/priv/templates/_survey_result_test_score.tpl:14
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:10
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:11
 #: zotonic_mod_survey/priv/templates/email_survey_result.tpl:52
 #: zotonic_mod_survey/src/models/m_survey.erl:989
 msgid "Passed"
@@ -18922,7 +19215,7 @@ msgid "Please upload your image."
 msgstr "Încărcați imaginea."
 
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:25
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:18
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:19
 #: zotonic_mod_survey/priv/templates/email_survey_result.tpl:60
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_thurstone.tpl:80
 msgid "Points"
@@ -19518,7 +19811,7 @@ msgstr "Ați început completarea și veți continua de unde ați rămas."
 msgid "Your answers will be saved so that you can return later to submit them."
 msgstr "Răspunsurile vor fi salvate pentru a putea reveni mai târziu să le trimiteți."
 
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:26
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:27
 #: zotonic_mod_survey/priv/templates/email_survey_result.tpl:68
 msgid "Your result"
 msgstr "Rezultatul dumneavoastră"
@@ -20765,7 +21058,7 @@ msgstr "Imaginea anterioară"
 msgid "<b>Note that Zotonic only handles initial check out</b>, after which it is expected that you will handle further git interactions yourself.)"
 msgstr "<b>Rețineți că Zotonic efectuează numai preluarea inițială</b>; ulterior, trebuie să gestionați personal celelalte operații git.)"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:564
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:592
 msgid "A component of the path is not a directory:"
 msgstr "O componentă a căii nu este un director:"
 
@@ -20808,11 +21101,11 @@ msgstr "Configurați conexiunea la baza de date PostgreSQL"
 msgid "Congratulations, your site has been created and is now running."
 msgstr "Felicitări! Site-ul a fost creat și rulează acum."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:170
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:185
 msgid "Copy skeleton files ..."
 msgstr "Se copiază fișierele structurii inițiale..."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:150
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:158
 msgid "Could not check out Git repository:"
 msgstr "Depozitul Git nu a putut fi preluat:"
 
@@ -20820,11 +21113,11 @@ msgstr "Depozitul Git nu a putut fi preluat:"
 msgid "Could not connect to 'postgres' database or create the database."
 msgstr "Conectarea la baza de date „postgres” sau crearea bazei de date nu a reușit."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:275
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:304
 msgid "Could not create the directory"
 msgstr "Directorul nu a putut fi creat"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:569
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:597
 msgid "Could not create the file:"
 msgstr "Fișierul nu a putut fi creat:"
 
@@ -20832,15 +21125,15 @@ msgstr "Fișierul nu a putut fi creat:"
 msgid "Could not create the schema in the database."
 msgstr "Schema nu a putut fi creată în baza de date."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:461
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:489
 msgid "Could not create the site directory"
 msgstr "Directorul site-ului nu a putut fi creat"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:154
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:162
 msgid "Could not delete the site dir for the Git checkout:"
 msgstr "Directorul site-ului nu a putut fi șters pentru preluarea din Git:"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:559
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:587
 msgid "Disk full creating:"
 msgstr "Discul este plin la crearea:"
 
@@ -20856,7 +21149,7 @@ msgstr "Site gol, fără șabloane etc."
 msgid "Enter a valid hostname like \"www.example.com\" or \"test.local\"."
 msgstr "Introduceți un nume de gazdă valid, precum „www.example.com” sau „test.local”."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:211
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:240
 msgid "Force compile all Erlang files ..."
 msgstr "Se forțează compilarea tuturor fișierelor Erlang..."
 
@@ -20864,7 +21157,7 @@ msgstr "Se forțează compilarea tuturor fișierelor Erlang..."
 msgid "Git URL"
 msgstr "URL Git"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:130
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:138
 msgid "Git checkout ..."
 msgstr "Se preia din Git..."
 
@@ -20892,11 +21185,11 @@ msgstr "Autentificați-vă cu numele de utilizator <b>admin</b> și parola"
 msgid "Make sure that this hostname has a valid DNS entry or is added to your <tt>/etc/hosts</tt> file."
 msgstr "Asigurați-vă că acest nume de gazdă are o înregistrare DNS validă sau este adăugat în fișierul <tt>/etc/hosts</tt>."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:544
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:572
 msgid "No permission to create the site directory at:"
 msgstr "Nu există permisiunea de a crea directorul site-ului la:"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:456
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:484
 msgid "Not allowed to create the site directory"
 msgstr "Crearea directorului site-ului nu este permisă"
 
@@ -20961,7 +21254,7 @@ msgstr "Fișierul <tt>priv/zotonic_site.config</tt> va fi suprascris cu configur
 msgid "The default database for the schema is <b>{db}</b>."
 msgstr "Baza de date implicită pentru schemă este <b>{db}</b>."
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:549
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:577
 msgid "The file or directory already exists:"
 msgstr "Fișierul sau directorul există deja:"
 
@@ -20969,7 +21262,11 @@ msgstr "Fișierul sau directorul există deja:"
 msgid "The hostname is unknown, check your DNS or /etc/hosts file"
 msgstr "Numele de gazdă este necunoscut. Verificați DNS-ul sau fișierul /etc/hosts"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:554
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:116
+msgid "The local site directory must be empty when using -L."
+msgstr "Directorul local al site-ului trebuie să fie gol atunci când se utilizează opțiunea -L."
+
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:582
 msgid "The parent directory does not exist:"
 msgstr "Directorul părinte nu există:"
 
@@ -20985,11 +21282,11 @@ msgstr "Structura inițială furnizează șabloane și conținut pentru un site.
 msgid "There is already a file or directory named"
 msgstr "Există deja un fișier sau director numit"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:516
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:544
 msgid "This name is reserved"
 msgstr "Acest nume este rezervat"
 
-#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:520
+#: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:548
 msgid "This name is taken by another Erlang module"
 msgstr "Acest nume este folosit de alt modul Erlang"
 
