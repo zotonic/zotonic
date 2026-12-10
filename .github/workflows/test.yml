@@ -77,6 +77,7 @@ jobs:
           cc -Wall -Wextra -Werror -pthread -o /tmp/zotonic-sandbox-probe apps/zotonic_core/test/sandbox_probe.c
           cp /tmp/zotonic-sandbox-probe /usr/lib/zotonic-sandbox-denied-probe
           ERL_LIBS=_build/default/lib erlc +debug_info -o /tmp \
+            apps/zotonic_core/test/z_test_support.erl \
             apps/zotonic_core/test/z_exec_tests.erl apps/zotonic_core/test/z_media_preview_sandbox_tests.erl \
             apps/zotonic_core/test/z_media_exiftool_tests.erl apps/zotonic_core/test/z_media_strip_check_tests.erl \
             apps/zotonic_core/test/z_media_xberg_tests.erl apps/zotonic_mod_media_text/test/media_text_tests.erl
