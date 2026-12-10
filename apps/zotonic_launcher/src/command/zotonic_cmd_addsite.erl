@@ -184,7 +184,13 @@ parse_args([ "-s", Skel | Args ], Acc) ->
 parse_args([ "-H", Host | Args ], Acc) ->
     parse_args(Args, Acc#{ hostname => Host });
 parse_args([ "-L" | Args ], Acc) ->
-    {ok, Cwd} = file:get_cwd(),
+    Cwd = case os:getenv("ZOTONIC_CALLER_DIR", "") of
+        "" ->
+            {ok, Dir} = file:get_cwd(),
+            Dir;
+        Dir ->
+            Dir
+    end,
     parse_args(Args, Acc#{ site_dir => Cwd });
 parse_args([ "-G", GitUrl | Args ], Acc) ->
     parse_args(Args, Acc#{ git => GitUrl });

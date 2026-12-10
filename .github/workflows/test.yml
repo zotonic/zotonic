@@ -54,12 +54,14 @@ jobs:
       - name: Install build dependencies and add user Zotonic
         run: |
           apt-get update
-          apt-get -y install sudo libseccomp-dev imagemagick ghostscript ffmpeg file libimage-exiftool-perl curl ca-certificates
+          apt-get -y install sudo libseccomp-dev imagemagick ghostscript ffmpeg file libimage-exiftool-perl curl ca-certificates python3
           adduser --disabled-login zotonic
       - name: Install pinned Xberg CLI
         run: sh docker/install-xberg.sh
       - name: Compile
         run: make
+      - name: Check addsite launcher directory handoff
+        run: python3 .github/scripts/test_addsite_launcher.py
       - name: Test
         run: |
           ZOTONIC_DBHOST=postgres bin/zotonic connectdb
