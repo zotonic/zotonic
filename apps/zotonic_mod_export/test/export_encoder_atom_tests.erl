@@ -59,7 +59,8 @@ setup() ->
         {ok, #template_file{template = <<"_name.tpl">>, filename = filename:join(
             code:priv_dir(zotonic_mod_base), "templates/_name.tpl")}}
     end),
-    meck:new(z_template, [no_link]),
+    %% Keep runtime hooks (including dependency tracking) available when rendering.
+    meck:new(z_template, [passthrough, no_link]),
     meck:expect(z_template, render_to_iolist, fun render/3),
     ok.
 

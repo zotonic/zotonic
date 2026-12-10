@@ -34,6 +34,8 @@
     render/2,
     render/3,
     render_to_iolist/3,
+    render_to_iolist_with_dependencies/3,
+    track_dependency/2,
     render_to_iolist_context/3,
 
     render_block/3,
@@ -230,6 +232,40 @@ props_to_map(L, Map) ->
 render_to_iolist(File, Vars, Context) ->
     Html = render(File, Vars, Context),
     z_render:render_to_iolist(Html, Context).
+
+%% @doc Render and record the templates actually used, including runtime includes
+%% and inheritance. The private collector is scoped to this synchronous render.
+-spec render_to_iolist_with_dependencies(Template, Vars, Context) -> Result when
+    Template :: template_compiler:template() | #module_index{},
+    Vars :: list() | map(), Context :: z:context(),
+    Result :: {iolist(), z:context(), [{binary(), {ok, calendar:datetime()} | {error, notfound}}]}.
+render_to_iolist_with_dependencies(Template, Vars, Context) ->
+    Ref = make_ref(),
+    put(Ref, #{}),
+    try
+        TrackingContext = z_context:set(template_dependencies, Ref, Context),
+        {Data, RenderContext} = render_to_iolist(Template, Vars, TrackingContext),
+        {Data, z_context:set(template_dependencies, z_context:get(template_dependencies, Context), RenderContext),
+            maps:to_list(get(Ref))}
+    after
+        erase(Ref)
+    end.
+
+%% @doc Runtime hook before a template is rendered. Keep the first timestamp so
+%% a change during rendering invalidates the result instead of caching mixed data.
+-spec track_dependency(Filename, Context) -> ok when
+    Filename :: binary(), Context :: z:context().
+track_dependency(Filename, Context) ->
+    case z_context:get(template_dependencies, Context) of
+        Ref when is_reference(Ref) ->
+            case get(Ref) of
+                Deps when is_map(Deps), not is_map_key(Filename, Deps) ->
+                    put(Ref, Deps#{Filename => z_file_mtime:mtime(Filename)}),
+                    ok;
+                _ -> ok
+            end;
+        _ -> ok
+    end.
 
 %% @doc Render without converting template errors into successful empty output.
 %% Use for representations that must distinguish unavailable content from empty content.

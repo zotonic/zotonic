@@ -813,6 +813,7 @@ trace_debug(SrcPos, Vars, Context) ->
     Before :: iodata(),
     After :: iodata().
 trace_render(Filename, Options, Context) ->
+    z_template:track_dependency(Filename, Context),
     case z_context:get(is_trace_render, Context) of
         true ->
             SrcPos = proplists:get_value(trace_position, Options),

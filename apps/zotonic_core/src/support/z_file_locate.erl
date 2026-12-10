@@ -486,11 +486,12 @@ part_file(Filename, Opts) ->
 
 -spec render(#module_index{}, #context{}) -> #part_data{}.
 render(ModuleIndex, Context) ->
-    {Data, _RenderState} = z_template:render_to_iolist(ModuleIndex, [], Context),
+    {Data, _RenderState, Dependencies} = z_template:render_to_iolist_with_dependencies(ModuleIndex, [], Context),
     #part_data{
         acl=undefined,
         modified=calendar:local_time(),
-        data=iolist_to_binary(Data)
+        data=iolist_to_binary(Data),
+        template_dependencies=Dependencies
     }.
 
 

@@ -109,6 +109,7 @@
         acl,                    % optional associated resource id or module, for acl checks
         modified,               % modification time for this entry
         data,                   % binary data
+        template_dependencies = [], % source timestamps for rendered template files
         mime                    % optional mime type
     }).
 

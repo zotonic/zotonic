@@ -255,7 +255,11 @@ extract_text(Bytes, Mime) ->
         Text
     after file:delete(File) end.
 
-native_job_without_xberg_test() ->
+native_job_without_xberg_test_() ->
+    %% Database mocks must not intercept updates from live testsandbox workers.
+    z_test_support:isolated(fun native_job_without_xberg/0).
+
+native_job_without_xberg() ->
     File = z_tempfile:new(),
     ok = file:write_file(File, <<"{\"title\":\"Native text\"}">>),
     Medium = #{<<"filename">> => <<"data.json">>, <<"mime">> => <<"application/json">>},
