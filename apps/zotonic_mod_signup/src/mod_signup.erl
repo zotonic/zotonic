@@ -105,8 +105,9 @@ Configuring name fields
 The `mod_signup` settings `show_signup_name_first`, `show_signup_name_prefix`,
 and `show_signup_name_last` default to `true`. Set any to `false` to omit that
 field from the standard signup form and its server-side field collection.
-Set all three to `false` for signup without a name. The email address is used
-as the resource title when no name or explicit title is supplied.
+Set all three to `false` for signup without a name. The resource title defaults
+to `Nomen Nescio` when no name or explicit title is supplied, keeping the email
+address out of the display title.
 
 The step-3 template also accepts variables with these names. Their resolved
 values travel in the signed postback, so rendering and validation agree.
@@ -797,7 +798,7 @@ props_to_rsc(Props, IsVerified, Context) when is_map(Props) ->
             {Title, _} = z_template:render_to_iolist("_name.tpl", Vs, Context),
             Props2#{
                 <<"title">> => case z_string:trim(iolist_to_binary(Title)) of
-                    <<>> -> maps:get(<<"email">>, Props2, <<>>);
+                    <<>> -> <<"Nomen Nescio">>;
                     Name -> Name
                 end
             }

@@ -85,7 +85,8 @@ signup_title_test() ->
             m_rsc:delete(Id, Context)
         end
     end, [
-        {#{}, Email},
+        {#{}, <<"Nomen Nescio">>},
+        {#{<<"name_first">> => <<" ">>, <<"name_surname">> => <<" ">>}, <<"Nomen Nescio">>},
         {#{<<"name_first">> => <<"First">>, <<"name_surname">> => <<"Last">>}, <<"First Last">>},
         {#{<<"title">> => <<"Explicit title">>}, <<"Explicit title">>}
     ]).
