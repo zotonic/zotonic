@@ -255,7 +255,8 @@ LiveValidation.prototype = {
      */
     doOnFocus: function(e){
       this.focused = true;
-      this.removeMessageAndFieldClass();
+      // Keep the explanation visible when submission focuses an invalid field.
+      if (!this.validationFailed) this.removeMessageAndFieldClass();
     },
 
     /**
@@ -865,7 +866,7 @@ LiveValidationForm.prototype = {
                 event.stopImmediatePropagation();
                 return false;
             } else if (!result) {
-                self.onInvalid.call(this);
+                self.notifyInvalid();
                 event.stopImmediatePropagation();
                 return false;
             } else {
@@ -874,6 +875,18 @@ LiveValidationForm.prototype = {
             }
         }
     };
+  },
+
+  // Notify integrations even when a form supplies a custom onInvalid callback.
+  notifyInvalid: function() {
+    this.onInvalid.call(this.element);
+    const fields = this.getFields()
+      .filter(field => field.validationFailed && !field.element.disabled)
+      .map(field => field.element);
+    this.element.dispatchEvent(new CustomEvent('z:validation-failed', {
+      bubbles: true,
+      detail: { fields }
+    }));
   },
 
   /**
@@ -949,7 +962,7 @@ LiveValidationForm.prototype = {
                           this.onValid.call(this.element);
                           this.onValidSubmit(event, this.element);
                       } else {
-                          this.onInvalid.call(this.element);
+                          this.notifyInvalid();
                       }
                   }
               }
@@ -957,7 +970,7 @@ LiveValidationForm.prototype = {
               this.submitWaitForAsync = [];
               this.isWaitForFormAsync = false;
               this.submitEvent = undefined;
-              this.onInvalid.call(this.element);
+              this.notifyInvalid();
           }
       }
     }
