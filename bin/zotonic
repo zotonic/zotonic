@@ -1,5 +1,9 @@
 #!/usr/bin/env sh
 
+# Preserve the invocation directory before either launcher changes directory.
+ZOTONIC_CALLER_DIR=$(pwd -P) || exit 1
+export ZOTONIC_CALLER_DIR
+
 readonly ZOTONIC=${ZOTONIC:=$(\cd `\dirname -- "$0"`/..;\pwd)}
 export   ZOTONIC
 

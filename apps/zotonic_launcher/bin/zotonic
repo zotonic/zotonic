@@ -1,5 +1,11 @@
 #!/usr/bin/env sh
 
+# The outer launcher supplies this; also support invoking this script directly.
+if [ -z "${ZOTONIC_CALLER_DIR}" ]; then
+    ZOTONIC_CALLER_DIR=$(pwd -P) || exit 1
+fi
+export ZOTONIC_CALLER_DIR
+
 if [ -z "${ZOTONIC}" ]; then
    readonly ZOTONIC=${ZOTONIC:=$(\cd `dirname -- "$0"`/../../..;\pwd)}
    export ZOTONIC
