@@ -114,6 +114,9 @@ Set `is_disabled` on a question block to omit it when taking the survey.
 Disabled questions do not contribute submitted answers or required-answer
 validation. Their blocks and existing answers remain available in results
 editing and exports (subject to the existing hide-from-results setting).
+When respondents change a submission, disabled answers are carried forward from
+the stored row, never from submitted form values. Survey editors can still
+correct disabled answers through the result editor.
 Question page numbers and named jump destinations are preserved.
 
 Editor-only questions

@@ -386,11 +386,14 @@ replace_survey_submission(SurveyId, {user, UserId}, Answers, Context) ->
             replace_survey_submission(SurveyId, AnswerId, Answers, Context)
     end;
 replace_survey_submission(SurveyId, AnswerId, Answers, Context) when is_integer(AnswerId) ->
+    replace_survey_submission_1(SurveyId, AnswerId, Answers, [], Context).
+
+replace_survey_submission_1(SurveyId, AnswerId, Answers, ProtectedFlags, Context) ->
     ExistingAnswers = case single_result(SurveyId, AnswerId, Context) of
         [] -> [];
         Result -> proplists:get_value(answers, Result, [])
     end,
-    Answers1 = protect_editor_only_answers(SurveyId, Answers, ExistingAnswers, Context),
+    Answers1 = protect_uneditable_answers(SurveyId, Answers, ExistingAnswers, ProtectedFlags, Context),
     {Points, AnswersPoints} = survey_test_results:calc_test_results(SurveyId, Answers1, Context),
     Update = #{
         <<"modified">> => erlang:universaltime(),
@@ -445,12 +448,12 @@ replace_editor_only_submission(SurveyId, AnswerId, Answers, Context) ->
                     SubmittedEditorAnswers = [
                         Answer
                         || Answer <- Answers,
-                           is_editor_only_answer(Answer, EditorOnlyBlocks)
+                           is_block_answer(Answer, EditorOnlyBlocks)
                     ],
                     RespondentAnswers = [
                         Answer
                         || Answer <- ExistingAnswers,
-                           not is_editor_only_answer(Answer, EditorOnlyBlocks)
+                           not is_block_answer(Answer, EditorOnlyBlocks)
                     ],
                     MergedAnswers = RespondentAnswers ++ SubmittedEditorAnswers,
                     case lists:sort(MergedAnswers) =:= lists:sort(ExistingAnswers) of
@@ -528,7 +531,8 @@ insert_survey_submission(SurveyId, UserId, PersistentId, Answers, Context) ->
                 undefined ->
                     insert_survey_submission_1(SurveyId, UserId, PersistentId, Answers, Context);
                 AnsId ->
-                    replace_survey_submission(SurveyId, AnsId, Answers, Context)
+                    %% Taking the survey never submits disabled questions, even for editors.
+                    replace_survey_submission_1(SurveyId, AnsId, Answers, [<<"is_disabled">>], Context)
             end
     end.
 
@@ -610,7 +614,7 @@ do_insert_checked(SurveyId, UserId, PersistentId, Answers, Context) ->
 
 %% @private
 do_insert_unchecked(SurveyId, UserId, PersistentId, Answers, Context) ->
-    Answers1 = protect_editor_only_answers(SurveyId, Answers, [], Context),
+    Answers1 = protect_uneditable_answers(SurveyId, Answers, [], [], Context),
     {Points, AnswersPoints} = survey_test_results:calc_test_results(SurveyId, Answers1, Context),
     z_db:insert(
         survey_answers,
@@ -626,49 +630,59 @@ do_insert_unchecked(SurveyId, UserId, PersistentId, Answers, Context) ->
         },
         Context).
 
-%% @private Non-editors cannot supply values for editor-only questions. When an
-%% answer is replaced, retain the protected values from the stored submission.
-protect_editor_only_answers(SurveyId, Answers, ExistingAnswers, Context) ->
-    case z_acl:rsc_editable(SurveyId, Context) of
-        true ->
+%% @private Respondents cannot supply values for disabled or editor-only questions.
+%% Retain these answers from the stored row, including compound question answers.
+%% Survey editors can still change them through the result editor.
+protect_uneditable_answers(SurveyId, Answers, ExistingAnswers, ProtectedFlags, Context) ->
+    Flags = case z_acl:rsc_editable(SurveyId, Context) of
+        true -> ProtectedFlags;
+        false -> [<<"is_editor_only">>, <<"is_disabled">> | ProtectedFlags]
+    end,
+    case Flags of
+        [] ->
             Answers;
-        false ->
-            EditorOnlyBlocks = editor_only_block_names(SurveyId, Context),
+        _ ->
+            ProtectedBlocks = block_names_with_flags(SurveyId, Flags, Context),
             ExistingProtected = [
                 Answer
                 || Answer <- ExistingAnswers,
-                   is_editor_only_answer(Answer, EditorOnlyBlocks)
+                   is_block_answer(Answer, ProtectedBlocks)
             ],
             ExistingProtectedNames = [ Name || {Name, _} <- ExistingProtected ],
             SubmittedUnprotected = [
                 Answer
                 || {Name, _} = Answer <- Answers,
-                   not is_editor_only_answer(Answer, EditorOnlyBlocks),
+                   not is_block_answer(Answer, ProtectedBlocks),
                    not lists:member(Name, ExistingProtectedNames)
             ],
             SubmittedUnprotected ++ ExistingProtected
     end.
 
 editor_only_block_names(SurveyId, Context) ->
+    block_names_with_flags(SurveyId, [<<"is_editor_only">>], Context).
+
+block_names_with_flags(SurveyId, Flags, Context) ->
     case m_rsc:p_no_acl(SurveyId, <<"blocks">>, Context) of
         Questions when is_list(Questions) ->
             [
                 maps:get(<<"name">>, Question)
                 || Question <- Questions,
                    maps:is_key(<<"name">>, Question),
-                   z_convert:to_bool(maps:get(<<"is_editor_only">>, Question, false))
+                   lists:any(
+                       fun(Flag) -> z_convert:to_bool(maps:get(Flag, Question, false)) end,
+                       Flags)
             ];
         _ ->
             []
     end.
 
-is_editor_only_answer({Name, Props}, EditorOnlyBlocks) when is_list(Props) ->
+is_block_answer({Name, Props}, BlockNames) when is_list(Props) ->
     BlockName = proplists:get_value(
         block,
         Props,
         proplists:get_value(<<"block">>, Props, Name)),
-    lists:member(BlockName, EditorOnlyBlocks) orelse lists:member(Name, EditorOnlyBlocks);
-is_editor_only_answer(_Answer, _EditorOnlyBlocks) ->
+    lists:member(BlockName, BlockNames) orelse lists:member(Name, BlockNames);
+is_block_answer(_Answer, _BlockNames) ->
     false.
 
 %% @private Set the submission date only when a participant edits their own answer.
