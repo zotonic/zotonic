@@ -197,3 +197,75 @@ plural_po() ->
       "\nmsgid \"hour\"\nmsgid_plural \"hours\"\n"
       "msgstr[0] \"hodina\"\nmsgstr[1] \"hodiny\"\nmsgstr[2] \"hodin\"\n"
       "\nmsgid \"Save\"\nmsgstr \"Bewaar\"\n">>.
+
+plural_macros_test() ->
+    S = <<"{name}: {n} hour">>,
+    P = <<"{name}: {n} hours">>,
+    % Use the catalog parser's rule representation, including its validation.
+    [{header, _}, {_, {CatalogRule, _}}, _] = z_gettext:parse_po_bin(plural_po()),
+    Table = ets:new(plural_macros_test, [set]),
+    Context = #context{translation_table=Table, language=[cs, en]},
+    try
+        ets:insert(Table, [
+            {{plural, S, P}, [{cs, {CatalogRule,
+                {<<"{name}: {n} hodina">>, <<"{name}: {n} hodiny">>, <<"{name}: {n} hodin">>}}}]},
+            {{context, <<"past">>, {plural, S, P}}, [{cs, {CatalogRule,
+                {<<"{n} hodinou: {name}">>, <<"{n} hodinami: {name}">>, <<"{n} hodinami: {name}">>}}}]}
+        ]),
+        ?assertEqual(<<"{name}: {n} hodina">>, ?__(S, P, 1, Context)),
+        ?assertEqual(<<"{name}: {n} hodiny">>, ?__(S, P, 3, Context)),
+        ?assertEqual(<<"{name}: {n} hodin">>, ?__(S, P, 5, Context)),
+        ?assertEqual(<<"{n} hodinami: {name}">>, ?__(S, P, 3, <<"past">>, Context)),
+        ?assertEqual(<<"3 hodinami: Ada">>,
+            z_trans:substitute(?__(S, P, 3, <<"past">>, Context), #{name => <<"Ada">>, n => 3})),
+        ?assertEqual(<<"Ada: 3 hodiny">>,
+            z_trans:substitute(?__(S, P, 3, Context), #{<<"name">> => <<"Ada">>, <<"n">> => 3})),
+        ?assertEqual(<<"{n}: 100 hodiny">>, z_trans:substitute(?__(S, P, 3, Context),
+            #{name => <<"{n}">>, n => 99, <<"n">> => 100})),
+        ?assertEqual(<<"{name}: {n} hours">>, ?__(S, P, 3, <<"missing">>, Context)),
+        ?assertEqual(<<"{name}: {n} hours">>, ?__(S, P, 0, Context#context{language=[en]})),
+        ?assertEqual(<<"{n} item">>, ?__("{n} item", "{n} items", 1, Context)),
+        ?assertEqual(z_trans:plural_translations(S, P, Context), ?___(S, P, undefined, Context)),
+        ?assertEqual(z_trans:plural_translations(S, P, <<"past">>, Context), ?___(S, P, <<"past">>, Context)),
+        ets:insert(Table, {{context, <<>>, {plural, S, P}},
+            [{cs, {CatalogRule, {<<"empty {n}">>, <<"empty {n}">>, <<"empty {n}">>}}}]}),
+        ?assertEqual(<<"empty {n}">>, ?__(S, P, 3, <<>>, Context)),
+        ets:insert(Table, {{context, <<"past">>, {plural, S, P}},
+            [{cs, {CatalogRule, {<<"{n} hodinou">>, <<>>, undefined}}}]}),
+        ?assertEqual(<<"Ada: 3 hours">>,
+            z_trans:substitute(?__(S, P, 3, <<"past">>, Context), #{name => <<"Ada">>, n => 3}))
+    after
+        ets:delete(Table)
+    end.
+
+substitution_test() ->
+    ?assertEqual(<<"Ada Ada {missing}">>,
+        z_trans:substitute(<<"{name} {name} {missing}">>, #{name => <<"Ada">>})),
+    ?assertEqual(<<"{other} value">>,
+        z_trans:substitute(<<"{name} {other}">>, #{name => <<"{other}">>, other => <<"value">>})),
+    ?assertEqual(<<"binary">>,
+        z_trans:substitute(<<"{name}">>, #{name => <<"atom">>, <<"name">> => <<"binary">>})),
+    ?assertEqual(<<"unchanged {n}">>, z_trans:substitute(<<"unchanged {n}">>, #{})),
+    ?assertEqual(<<"café 1.5"/utf8>>,
+        z_trans:substitute(<<"{name} {amount}">>, #{name => <<"café"/utf8>>, amount => 1.5})).
+
+singular_substitution_test() ->
+    Table = ets:new(singular_substitution_test, [set]),
+    Context = #context{translation_table=Table, language=[nl, en]},
+    try
+        ets:insert(Table, [
+            {<<"Hello {name}.">>, [{nl, <<"Hallo {name}.">>}]},
+            {{context, <<"greeting">>, <<"Hello {name}.">>}, [{nl, <<"Welkom {name}.">>}]}
+        ]),
+        ?assertEqual(<<"Hallo {name}.">>, ?__(<<"Hello {name}.">>, Context)),
+        ?assertEqual(<<"Hallo Ada.">>,
+            z_trans:substitute(?__(<<"Hello {name}.">>, Context), #{name => <<"Ada">>})),
+        ?assertEqual(<<"Welkom Ada.">>, z_trans:substitute(
+            ?__(<<"Hello {name}.">>, <<"greeting">>, Context), #{<<"name">> => <<"Ada">>})),
+        ?assertEqual(<<"Hello Ada.">>, z_trans:substitute(
+            ?__(<<"Hello {name}.">>, <<"missing">>, Context), #{name => <<"Ada">>})),
+        ?assertEqual(<<"Must be 1.5.">>,
+            z_trans:substitute(?__(<<"Must be {n}.">>, Context), #{n => 1.5}))
+    after
+        ets:delete(Table)
+    end.

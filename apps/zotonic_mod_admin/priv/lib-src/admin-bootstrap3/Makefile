@@ -3,4 +3,4 @@
 	bootstrap-sass-3.4.1/assets/stylesheets/bootstrap/* \
 	admin-bootstrap.scss \
 	zotonic/*
-	sass admin-bootstrap.scss ../../lib/css/admin-bootstrap3.css
+	sass --no-source-map admin-bootstrap.scss ../../lib/css/admin-bootstrap3.css

@@ -23,6 +23,7 @@
     validate_query_args/1,
     report_errors/2,
     rename_args/1,
+    rename_args/3,
     get_q/2
 ]).
 
@@ -32,6 +33,52 @@
 -spec rename_args(proplists:proplist()) -> proplists:proplist().
 rename_args(Args) ->
     rename_args(Args, []).
+
+%% @doc Add translated defaults without replacing explicit validator messages.
+-spec rename_args(Type, Args, Context) -> proplists:proplist() when
+    Type :: atom(),
+    Args :: proplists:proplist(),
+    Context :: z:context().
+rename_args(Type, Args, Context) ->
+    Renamed = rename_args(Args),
+    Defaults = default_messages(Type, Args, Context),
+    Renamed ++ [ {Key, Value} || {Key, Value} <- Defaults,
+                               not proplists:is_defined(Key, Renamed) ].
+
+default_messages(length, Args, Context) ->
+    lists:map(fun
+        ({is, N}) ->
+            {wrongLengthMessage, z_trans:substitute(?__(
+                <<"Must be {n} character long.">>,
+                <<"Must be {n} characters long.">>, N, Context), #{n => N})};
+        ({minimum, N}) ->
+            {tooShortMessage, z_trans:substitute(?__(
+                <<"Must not be less than {n} character long.">>,
+                <<"Must not be less than {n} characters long.">>, N, Context), #{n => N})};
+        ({maximum, N}) ->
+            {tooLongMessage, z_trans:substitute(?__(
+                <<"Must not be more than {n} character long.">>,
+                <<"Must not be more than {n} characters long.">>, N, Context), #{n => N})}
+    end, [ {Key, z_convert:to_integer(Value)}
+           || Key <- [is, minimum, maximum],
+              Value <- [proplists:get_value(Key, Args)], Value =/= undefined ]);
+default_messages(numericality, Args, Context) ->
+    [ {notANumberMessage, ?__(<<"Must be a number.">>, Context)},
+      {notAnIntegerMessage, ?__(<<"Must be an integer.">>, Context)},
+      {wrongNumberMessage, message_number(?__(<<"Must be {n}.">>, Context), is, Args)},
+      {tooLowMessage, message_number(?__(<<"Must not be less than {n}.">>, Context), minimum, Args)},
+      {tooHighMessage, message_number(?__(<<"Must not be more than {n}.">>, Context), maximum, Args)} ];
+default_messages(date, _Args, Context) ->
+    [{failureMessage, ?__(<<"Incorrect date.">>, Context)}];
+default_messages(confirmation, _Args, Context) ->
+    [{failureMessage, ?__(<<"Does not match.">>, Context)}];
+default_messages(acceptance, _Args, Context) ->
+    [{failureMessage, ?__(<<"Must be accepted.">>, Context)}];
+default_messages(_Type, _Args, _Context) ->
+    [].
+
+message_number(Message, Key, Args) ->
+    z_trans:substitute(Message, #{n => proplists:get_value(Key, Args, <<>>)}).
 
 rename_args([], Acc) ->
     Acc;

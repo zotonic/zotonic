@@ -51,10 +51,10 @@ Arguments
 -include_lib("zotonic_core/include/zotonic.hrl").
 -export([render_validator/5, validate/5]).
 
-render_validator(date, TriggerId, _TargetId, Args, _Context)  ->
+render_validator(date, TriggerId, _TargetId, Args, Context)  ->
     Format = proplists:get_value(format, Args, <<"l">>),
     Separator = proplists:get_value(separator, Args, <<"-">>),
-    JsObject = z_utils:js_object(z_validation:rename_args(Args)),
+    JsObject = z_utils:js_object(z_validation:rename_args(date, Args, Context)),
     Script   = [<<"z_add_validator(\"">>,TriggerId,<<"\", \"date\", ">>, JsObject, <<");\n">>],
     {[Format, Separator], Script}.
 

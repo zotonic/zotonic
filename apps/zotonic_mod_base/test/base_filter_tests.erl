@@ -131,9 +131,33 @@ merge_tag_test() ->
     ok.
 
 replace_args_test() ->
-    ok = z_sites_manager:await_startup(zotonic_site_testsandbox),
-    Context = z_context:new(zotonic_site_testsandbox),
+    Context = #context{},
     ?assertEqual(<<"Your €300 donation"/utf8>>, unicode:characters_to_binary(filter_replace_args:replace_args(<<"Your €$1 donation"/utf8>>, ["300"], Context))),
     ?assertEqual(<<"Your €10 donation"/utf8>>, unicode:characters_to_binary(filter_replace_args:replace_args(<<"Your $2$1 donation"/utf8>>, ["10", "€"], Context))),
     ?assertEqual(<<"Your €5.95 donation"/utf8>>, unicode:characters_to_binary(filter_replace_args:replace_args(<<"Your $2$1 donation"/utf8>>, ["5.95", <<"€"/utf8>>], Context))),
     ok.
+
+replace_args_map_test() ->
+    Context = #context{},
+    ?assertEqual(<<"Ada has 3 messages. Ada!">>, filter_replace_args:replace_args(
+        <<"{name} has {n} messages. {name}!">>, #{name => <<"Ada">>, <<"n">> => 3}, Context)),
+    ?assertEqual(<<"café voilà 1.5"/utf8>>, filter_replace_args:replace_args(
+        "café {name} {n}", #{<<"name">> => <<"voilà"/utf8>>, n => 1.5}, Context)),
+    ?assertEqual(<<"{n} 3 {missing} $1">>, filter_replace_args:replace_args(
+        <<"{name} {n} {missing} $1">>, #{name => <<"{n}">>, n => 3}, Context)),
+    ?assertEqual(<<"binary">>, filter_replace_args:replace_args(
+        <<"{name}">>, #{name => <<"atom">>, <<"name">> => <<"binary">>}, Context)),
+    ?assertEqual(<<"{name}">>, filter_replace_args:replace_args(<<"{name}">>, #{}, Context)),
+    ?assertEqual(undefined, filter_replace_args:replace_args(undefined, #{name => <<"Ada">>}, Context)).
+
+replace_args_map_translation_test() ->
+    Text = #trans{tr = [{en, <<"Hello {name}">>}, {nl, <<"Hallo {name}">>}]},
+    ?assertEqual(<<"Hallo Ada">>, filter_replace_args:replace_args(
+        Text, #{name => <<"Ada">>}, #context{language=[nl, en]})),
+    ?assertEqual(<<"Hello Ada">>, filter_replace_args:replace_args(
+        Text, #{name => <<"Ada">>}, #context{language=[en]})).
+
+replace_args_positional_test() ->
+    ?assertEqual(<<"second first first $3 {name} $1">>, unicode:characters_to_binary(
+        filter_replace_args:replace_args(<<"$2 $1 $1 $3 {name} \\$1">>,
+            [<<"first">>, <<"second">>], #context{}))).

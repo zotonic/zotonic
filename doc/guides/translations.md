@@ -73,3 +73,42 @@ Translation reloads invalidate compiled templates.
 See [the extended trans tag](tag#trans_ext) for template syntax
 and [the Erlang translation API](reference#z_trans) for resolving plural
 translations and substituting arguments in Erlang.
+
+### Plural messages in Erlang
+
+Translation and substitution are separate steps. The plural `?__` macros
+select a translated sentence, leaving its placeholders intact:
+
+```erlang
+Text = ?__(<<"Must be {n} character long.">>,
+    <<"Must be {n} characters long.">>, N, Context),
+z_trans:substitute(Text, #{n => N}).
+```
+
+Use a non-negative integer count. A five-argument form adds message context:
+
+```erlang
+Summary = ?__(<<"{name} has {n} message.">>, <<"{name} has {n} messages.">>,
+    N, <<"inbox summary">>, Context),
+z_trans:substitute(Summary, #{name => Name, n => N}).
+```
+
+The substitution function also works with singular messages:
+
+```erlang
+z_trans:substitute(?__(<<"Hello {name}.">>, <<"greeting">>, Context),
+    #{name => Name}).
+```
+
+Placeholder maps accept atom or binary keys. Supply every value explicitly,
+including `{n}`. Values are inserted once, without HTML escaping or interpreting
+placeholders inside those values. Unknown placeholders are retained.
+Keep source strings and message contexts literal so code scanning can generate
+the POT entries, even when the translation call is inside `substitute/2`.
+
+`?___(Singular, Plural, MsgCtxt, Context)` returns an unresolved plural
+`#trans{}` record instead, with no count or substitution. See the
+[Erlang API reference](reference#z_trans) for signatures and fallback behavior.
+
+POT files are generated on master with `bin/zotonic pot zotonic`; PO
+translations are managed through Crowdin.

@@ -50,9 +50,9 @@ Arguments
 -include_lib("zotonic_core/include/zotonic.hrl").
 -export([render_validator/5, validate/5]).
 
-render_validator(confirmation, TriggerId, _TargetId, Args, _Context)  ->
+render_validator(confirmation, TriggerId, _TargetId, Args, Context)  ->
     MatchField = proplists:get_value(match, Args),
-	JsObject   = z_utils:js_object(z_validation:rename_args(Args)),
+	JsObject   = z_utils:js_object(z_validation:rename_args(confirmation, Args, Context)),
 	Script     = [<<"z_add_validator(\"">>,TriggerId,<<"\", \"confirmation\", ">>, JsObject, <<");\n">>],
 	{[MatchField], Script}.
 

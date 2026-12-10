@@ -184,14 +184,18 @@ parse_erl_form_part({call, Line, {remote, _, {atom, _, z_trans}, {atom, _, Fun}}
         S = unicode:characters_to_binary(erl_parse:normalise(Singular)),
         P = unicode:characters_to_binary(erl_parse:normalise(Plural)),
         true = is_binary(S) andalso is_binary(P),
-        Key = case {Fun, Args} of
+        MsgContext = case {Fun, Args} of
             {trans_plural, [_, MsgCtxt, _]} ->
-                {context, unicode:characters_to_binary(erl_parse:normalise(MsgCtxt)), {plural, S, P}};
+                erl_parse:normalise(MsgCtxt);
             {plural_translations, [MsgCtxt, _]} ->
-                {context, unicode:characters_to_binary(erl_parse:normalise(MsgCtxt)), {plural, S, P}};
+                erl_parse:normalise(MsgCtxt);
             {plural_translations, [MsgCtxt, _, _]} ->
-                {context, unicode:characters_to_binary(erl_parse:normalise(MsgCtxt)), {plural, S, P}};
-            _ -> {plural, S, P}
+                erl_parse:normalise(MsgCtxt);
+            _ -> undefined
+        end,
+        Key = case MsgContext of
+            undefined -> {plural, S, P};
+            _ -> {context, unicode:characters_to_binary(MsgContext), {plural, S, P}}
         end,
         [{Key, [], {File, erl_anno:line(Line)}}|Acc]
     catch

@@ -66,7 +66,7 @@ Arguments
 -include_lib("zotonic_core/include/zotonic.hrl").
 -export([render_validator/5, validate/5]).
 
-render_validator(numericality, TriggerId, _TargetId, Args, _Context)  ->
+render_validator(numericality, TriggerId, _TargetId, Args, Context)  ->
     Is = proplists:get_value(is, Args),
     {Min,Max} = case Is of
                     undefined -> { proplists:get_value(minimum, Args), proplists:get_value(maximum, Args) };
@@ -77,7 +77,7 @@ render_validator(numericality, TriggerId, _TargetId, Args, _Context)  ->
               true -> [];
               false -> [{onlyInteger,true}]
           end,
-	JsObject   = z_utils:js_object(Opt ++ z_validation:rename_args(Args)),
+	JsObject   = z_utils:js_object(Opt ++ z_validation:rename_args(numericality, Args, Context)),
 	Script     = [<<"z_add_validator(\"">>,TriggerId,<<"\", \"numericality\", ">>, JsObject, <<");\n">>],
 	{[IsFloat, to_number(Min),to_number(Max)], Script}.
 

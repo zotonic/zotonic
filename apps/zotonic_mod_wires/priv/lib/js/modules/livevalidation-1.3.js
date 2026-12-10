@@ -255,7 +255,8 @@ LiveValidation.prototype = {
      */
     doOnFocus: function(e){
       this.focused = true;
-      this.removeMessageAndFieldClass();
+      // Keep the explanation visible when submission focuses an invalid field.
+      if (!this.validationFailed) this.removeMessageAndFieldClass();
     },
 
     /**
@@ -865,7 +866,7 @@ LiveValidationForm.prototype = {
                 event.stopImmediatePropagation();
                 return false;
             } else if (!result) {
-                self.onInvalid.call(this);
+                self.notifyInvalid();
                 event.stopImmediatePropagation();
                 return false;
             } else {
@@ -874,6 +875,18 @@ LiveValidationForm.prototype = {
             }
         }
     };
+  },
+
+  // Notify integrations even when a form supplies a custom onInvalid callback.
+  notifyInvalid: function() {
+    this.onInvalid.call(this.element);
+    const fields = this.getFields()
+      .filter(field => field.validationFailed && !field.element.disabled)
+      .map(field => field.element);
+    this.element.dispatchEvent(new CustomEvent('z:validation-failed', {
+      bubbles: true,
+      detail: { fields }
+    }));
   },
 
   /**
@@ -949,7 +962,7 @@ LiveValidationForm.prototype = {
                           this.onValid.call(this.element);
                           this.onValidSubmit(event, this.element);
                       } else {
-                          this.onInvalid.call(this.element);
+                          this.notifyInvalid();
                       }
                   }
               }
@@ -957,7 +970,7 @@ LiveValidationForm.prototype = {
               this.submitWaitForAsync = [];
               this.isWaitForFormAsync = false;
               this.submitEvent = undefined;
-              this.onInvalid.call(this.element);
+              this.notifyInvalid();
           }
       }
     }
@@ -995,7 +1008,7 @@ var Validate = {
         paramsObj = paramsObj || {};
         if(value === '' || value === null || value === undefined
             || (Array.isArray(value) && !value.some(item => String(item).trim() !== ''))){
-            Validate.fail(paramsObj.failureMessage || "");
+            Validate.fail(paramsObj.failureMessage ?? "");
         }
         return true;
     },
@@ -1033,11 +1046,11 @@ var Validate = {
         const minimum = ((paramsObj.minimum) || (paramsObj.minimum === 0)) ? paramsObj.minimum : null;
         const maximum = ((paramsObj.maximum) || (paramsObj.maximum === 0)) ? paramsObj.maximum : null;
         const is = ((paramsObj.is) || (paramsObj.is === 0)) ? paramsObj.is : null;
-        const notANumberMessage = paramsObj.notANumberMessage || "Must be a number.";
-        const notAnIntegerMessage = paramsObj.notAnIntegerMessage || "Must be an integer.";
-        const wrongNumberMessage = paramsObj.wrongNumberMessage || "Must be " + is + ".";
-        const tooLowMessage = paramsObj.tooLowMessage || "Must not be less than " + minimum + ".";
-        const tooHighMessage = paramsObj.tooHighMessage || "Must not be more than " + maximum + ".";
+        const notANumberMessage = paramsObj.notANumberMessage ?? "Must be a number.";
+        const notAnIntegerMessage = paramsObj.notAnIntegerMessage ?? "Must be an integer.";
+        const wrongNumberMessage = paramsObj.wrongNumberMessage ?? "Must be " + is + ".";
+        const tooLowMessage = paramsObj.tooLowMessage ?? "Must not be less than " + minimum + ".";
+        const tooHighMessage = paramsObj.tooHighMessage ?? "Must not be more than " + maximum + ".";
 
         if (!isFinite(value))
             Validate.fail(notANumberMessage);
@@ -1082,7 +1095,7 @@ var Validate = {
     Format: function(value, paramsObj){
       value = String(value);
       paramsObj = paramsObj || {};
-      const message = paramsObj.failureMessage || "";
+      const message = paramsObj.failureMessage ?? "";
       const pattern = paramsObj.pattern || /./;
       const negate = paramsObj.negate || false;
       if (!negate && !pattern.test(value)) {
@@ -1106,7 +1119,7 @@ var Validate = {
      */
     Email: function(value, paramsObj){
       paramsObj = paramsObj || {};
-      const message = paramsObj.failureMessage || "";
+      const message = paramsObj.failureMessage ?? "";
       value = $.trim(value);
       // see validator_base_email.erl:43
       const re = /^$|^(("[^"\f\n\r\t\v\b]+")|([\w\!\#\$\%\&\'\*\+\-\~\/\^\`\|\{\}]+(\.[\w\!\#\$\%\&\'\*\+\-\~\/\^\`\|\{\}]+)*))@((([A-Za-z0-9\-])+\.)+[A-Za-z\-]{2,})$/;
@@ -1126,7 +1139,7 @@ var Validate = {
      */
     Json: function(value, paramsObj){
       paramsObj = paramsObj || {};
-      const message = paramsObj.failureMessage || "";
+      const message = paramsObj.failureMessage ?? "";
       value = $.trim(value);
 
       try {
@@ -1163,7 +1176,7 @@ var Validate = {
       }
 
       paramsObj = paramsObj || {};
-      const message = paramsObj.failureMessage || "Incorrect Date";
+      const message = paramsObj.failureMessage ?? "Incorrect Date";
       const format = paramsObj.format || "l";
       const separator = paramsObj.separator || "-";
       value = $.trim(value);
@@ -1229,9 +1242,9 @@ var Validate = {
         const minimum = ((paramsObj.minimum) || (paramsObj.minimum === 0)) ? paramsObj.minimum : null;
         const maximum = ((paramsObj.maximum) || (paramsObj.maximum === 0)) ? paramsObj.maximum : null;
         const is = ((paramsObj.is) || (paramsObj.is === 0)) ? paramsObj.is : null;
-        const wrongLengthMessage = paramsObj.wrongLengthMessage || "Must be " + is + " characters long.";
-        const tooShortMessage = paramsObj.tooShortMessage || "Must not be less than " + minimum + " characters long.";
-        const tooLongMessage = paramsObj.tooLongMessage || "Must not be more than " + maximum + " characters long.";
+        const wrongLengthMessage = paramsObj.wrongLengthMessage ?? "Must be " + is + " characters long.";
+        const tooShortMessage = paramsObj.tooShortMessage ?? "Must not be less than " + minimum + " characters long.";
+        const tooLongMessage = paramsObj.tooLongMessage ?? "Must not be more than " + maximum + " characters long.";
         switch(true){
             case (is !== null):
                 if( value.length != Number(is) ) Validate.fail(wrongLengthMessage);
@@ -1274,7 +1287,7 @@ var Validate = {
      */
     Inclusion: function(value, paramsObj){
       paramsObj = paramsObj || {};
-      const message = paramsObj.failureMessage || "Must be included in the list!";
+      const message = paramsObj.failureMessage ?? "Must be included in the list!";
       const caseSensitive = (paramsObj.caseSensitive === false) ? false : true;
       if(paramsObj.allowNull && value === null)
         return true;
@@ -1330,7 +1343,7 @@ var Validate = {
      */
     Exclusion: function(value, paramsObj){
       paramsObj = paramsObj || {};
-      paramsObj.failureMessage = paramsObj.failureMessage || "Must not be included in the list";
+      paramsObj.failureMessage = paramsObj.failureMessage ?? "Must not be included in the list";
       paramsObj.negate = true;
       Validate.Inclusion(value, paramsObj);
       return true;
@@ -1351,7 +1364,7 @@ var Validate = {
         if(!paramsObj.match)
             throw new Error("Validate::Confirmation - Error validating confirmation: Id of element to match must be provided");
         paramsObj = paramsObj || {};
-        const message = paramsObj.failureMessage || "Does not match.";
+        const message = paramsObj.failureMessage ?? "Does not match.";
         const match = paramsObj.match.nodeName ? paramsObj.match : document.getElementById(paramsObj.match);
         if(!match)
             throw new Error("Validate::Confirmation - There is no reference with name of, or element with id of '" + paramsObj.match + "'");
@@ -1373,7 +1386,7 @@ var Validate = {
      */
     Acceptance: function(value, paramsObj){
         paramsObj = paramsObj || {};
-        const message = paramsObj.failureMessage || "Must be accepted.";
+        const message = paramsObj.failureMessage ?? "Must be accepted.";
         if(!value){
           Validate.fail(message);
         }
@@ -1398,7 +1411,7 @@ var Validate = {
         paramsObj = paramsObj || {};
         const against = paramsObj.against || function(){ return true; };
         const args = paramsObj.args || {};
-        const message = paramsObj.failureMessage || "";
+        const message = paramsObj.failureMessage ?? "";
         let result;
 
         if (typeof against == "string") {
@@ -1423,7 +1436,7 @@ var Validate = {
         paramsObj = paramsObj || {};
         const against = paramsObj.against || function(){ return true; };
         const args = paramsObj.args || {};
-        const message = paramsObj.failureMessage || "";
+        const message = paramsObj.failureMessage ?? "";
 
         if (!against(value, args, isSubmit, submitTrigger)) {
             Validate.fail(message);

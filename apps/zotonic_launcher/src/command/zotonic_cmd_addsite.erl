@@ -38,7 +38,7 @@ usage() ->
     io:format("Usage: zotonic addsite [options] <site_name> ~n~n"),
     io:format(" -s <skel>        Skeleton site (one of 'blog', 'empty', 'nodb'; default: ~s~n", [?SKEL]),
     io:format(" -H <host>        Site's hostname (default: <site_name.test>) ~n"),
-    io:format(" -L               Create the site in the current directory and add a symlink to zotonic app_user~n"),
+    io:format(" -L               Create the site in the empty current directory and add a symlink to Zotonic apps_user~n"),
     io:format(" -G <url>         Clone from this Git url, before copying skeleton~n"),
     io:format(" -h <host>        Database host (default: ~s) ~n", [ z_config:get(dbhost) ]),
     io:format(" -p <port>        Database port (default: ~p) ~n", [ z_config:get(dbport) ]),
@@ -127,6 +127,11 @@ addsite(_Target, Sitename, Options0) ->
                         proplists:get_value(hostname, SiteOpts),
                         proplists:get_value(admin_password, SiteOpts)
                       ]),
+            io:format(" - directory ~ts~n", [proplists:get_value(created_site_dir, SiteOpts)]),
+            case proplists:get_value(site_link, SiteOpts) of
+                undefined -> ok;
+                Link -> io:format(" - symlink ~ts -> ~ts~n", [Link, proplists:get_value(site_dir, SiteOpts)])
+            end,
             case zotonic_command:net_start() of
                 ok ->
                     io:format("Compiling...~n", []),
