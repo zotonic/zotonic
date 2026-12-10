@@ -93,4 +93,74 @@ submission_and_export_test() ->
         meck:unload([m_rsc, z_notifier, z_db])
     end.
 
+
+respondent_edit_preserves_disabled_answer_test() ->
+    respondent_edit_preserves_disabled_answer(false),
+    respondent_edit_preserves_disabled_answer(true).
+
+respondent_edit_preserves_disabled_answer(IsEditor) ->
+    C = z_acl:logon(1, z_context:new(zotonic_site_testsandbox)),
+    Result = z_db:transaction(fun(Admin) ->
+        Questions = [question(<<"old">>), question(<<"active">>)],
+        {ok, SurveyId} = m_rsc:insert(#{category_id => survey,
+            is_published => true, blocks => Questions}, Admin),
+        {ok, PersonId} = m_rsc:insert(#{category_id => person}, Admin),
+        UserId = case IsEditor of true -> 1; false -> PersonId end,
+        Respondent = z_acl:logon(UserId, Admin),
+        ?assertEqual(IsEditor, z_acl:rsc_editable(SurveyId, Respondent)),
+        ok = mod_survey:do_submit(SurveyId, Questions,
+            [{<<"old">>, <<"historical">>}, {<<"active">>, <<"original">>}], Respondent),
+        Original = m_survey:single_result(SurveyId, UserId, undefined, Admin),
+        AnswerId = proplists:get_value(id, Original),
+        DisabledQuestions = [(question(<<"old">>))#{<<"is_disabled">> => true}, question(<<"active">>)],
+        {ok, SurveyId} = m_rsc:update(SurveyId, #{blocks => DisabledQuestions}, Admin),
+        %% The respondent's normal resubmission path replaces their existing row.
+        ok = mod_survey:do_submit(SurveyId, DisabledQuestions,
+            [{<<"active">>, <<"changed">>}, {<<"old">>, <<"forged">>}], Respondent),
+        {Headers, [{AnswerId, Values}]} = m_survey:survey_results(SurveyId, true, Admin),
+        Export = lists:zip(Headers, Values),
+        ?assertEqual(<<"historical">>, proplists:get_value(<<"old">>, Export)),
+        ?assertEqual(<<"changed">>, proplists:get_value(<<"active">>, Export)),
+        {rollback, tested}
+    end, C),
+    ?assertEqual({rollback, tested}, Result).
+
+
+protected_compound_answers_test() ->
+    C = z_acl:logon(1, z_context:new(zotonic_site_testsandbox)),
+    Result = z_db:transaction(fun(Admin) ->
+        Questions = [
+            (question(<<"old">>))#{<<"is_disabled">> => <<"1">>},
+            (question(<<"internal">>))#{<<"is_editor_only">> => true},
+            question(<<"active">>)
+        ],
+        {ok, SurveyId} = m_rsc:insert(#{category_id => survey,
+            is_published => true, blocks => Questions}, Admin),
+        {ok, UserId} = m_rsc:insert(#{category_id => person}, Admin),
+        Respondent = z_acl:logon(UserId, Admin),
+        Stored = [
+            {<<"child">>, [{block, <<"old">>}, {answer, <<"historical">>}]},
+            {<<"internal">>, [{block, <<"internal">>}, {answer, <<"private">>}]}
+        ],
+        {ok, AnswerId} = m_survey:insert_survey_submission(SurveyId, UserId, undefined, Stored, Admin),
+        Submitted = [
+            %% Changing the submitted block cannot overwrite an existing protected name.
+            {<<"child">>, [{block, <<"active">>}, {answer, <<"forged">>}]},
+            {<<"extra">>, [{block, <<"old">>}, {answer, <<"forged">>}]},
+            {<<"internal">>, [{block, <<"internal">>}, {answer, <<"forged">>}]},
+            {<<"active">>, [{block, <<"active">>}, {answer, <<"changed">>}]}
+        ],
+        {ok, AnswerId} = m_survey:replace_survey_submission(SurveyId, AnswerId, Submitted, Respondent),
+        Row = m_survey:single_result(SurveyId, AnswerId, Admin),
+        Expected = [lists:last(Submitted) | Stored],
+        ?assertEqual(lists:sort(Expected), lists:sort(proplists:get_value(answers, Row))),
+        %% Editors retain the ability to correct disabled answers in the result editor.
+        Corrected = [{<<"child">>, [{block, <<"old">>}, {answer, <<"corrected">>}]}],
+        {ok, AnswerId} = m_survey:replace_survey_submission(SurveyId, AnswerId, Corrected, Admin),
+        Edited = m_survey:single_result(SurveyId, AnswerId, Admin),
+        ?assertEqual(Corrected, proplists:get_value(answers, Edited)),
+        {rollback, tested}
+    end, C),
+    ?assertEqual({rollback, tested}, Result).
+
 question(Name) -> #{<<"name">> => Name, <<"type">> => <<"survey_short_answer">>}.
