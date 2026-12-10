@@ -739,12 +739,7 @@ form_props(Args, Context) ->
     XsSignupProps = proplists:get_value(signup_props, Args, []),
     % Call observers to fetch the required signup form fields and if
     % they should be validated.
-    FormFields0 = [
-        % {email, true}, --- Already known from step1, always exclude
-        {name_first, true},
-        {name_surname_prefix, false},
-        {name_surname, true}
-    ],
+    FormFields0 = m_signup:name_fields(Args, Context),
     FormFields = case proplists:get_value(form_fields, Args) of
         FF when is_list(FF) ->
             FF1 = [ {K, z_convert:to_bool(V)} || {K, V} <- FF ],

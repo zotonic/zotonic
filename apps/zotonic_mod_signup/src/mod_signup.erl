@@ -99,6 +99,20 @@ publishes the user resource, marks the account and identity as verified, emits
 `#signup_confirm{id=UserId}`, logs the user on, and redirects to
 `#signup_confirm_redirect{}` or the user's page.
 
+Configuring name fields
+-----------------------
+
+The `mod_signup` settings `show_signup_name_first`, `show_signup_name_prefix`,
+and `show_signup_name_last` default to `true`. Set any to `false` to omit that
+field from the standard signup form and its server-side field collection.
+Set all three to `false` for signup without a name. The email address is used
+as the resource title when no name or explicit title is supplied.
+
+The step-3 template also accepts variables with these names. Their resolved
+values travel in the signed postback, so rendering and validation agree.
+Ordinary submitted query parameters cannot override these settings. Sites can
+still customize the field list with `signup_form_fields` as described below.
+
 Adding fields to the signup form
 --------------------------------
 
@@ -179,7 +193,7 @@ Notifications
 
 ### `signup_form_fields`
 
-Fold for determining which signup fields to validate. This is a list of `{Fieldname, Validate}` tuples, defaulting to:
+Fold for determining which signup fields to validate. This is a list of `{Fieldname, Validate}` tuples, defaulting to the enabled name fields (all enabled by default):
 
 
 ```erlang
@@ -782,7 +796,10 @@ props_to_rsc(Props, IsVerified, Context) when is_map(Props) ->
             ],
             {Title, _} = z_template:render_to_iolist("_name.tpl", Vs, Context),
             Props2#{
-                <<"title">> => iolist_to_binary(Title)
+                <<"title">> => case z_string:trim(iolist_to_binary(Title)) of
+                    <<>> -> maps:get(<<"email">>, Props2, <<>>);
+                    Name -> Name
+                end
             }
     end.
 
