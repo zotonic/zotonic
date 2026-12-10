@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-10 14:29\n"
+"PO-Revision-Date: 2026-12-10 16:00\n"
 "Last-Translator: \n"
 "Language-Team: Turkish\n"
 "MIME-Version: 1.0\n"
@@ -145,20 +145,20 @@ msgstr[1] "{n} yıl"
 #: zotonic_core/src/support/z_validation.erl:51
 msgid "Must be {n} character long."
 msgid_plural "Must be {n} characters long."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} karakter uzunluğunda olmalıdır."
+msgstr[1] "{n} karakter uzunluğunda olmalıdır."
 
 #: zotonic_core/src/support/z_validation.erl:55
 msgid "Must not be less than {n} character long."
 msgid_plural "Must not be less than {n} characters long."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Uzunluğu {n} karakterden az olmamalıdır."
+msgstr[1] "Uzunluğu {n} karakterden az olmamalıdır."
 
 #: zotonic_core/src/support/z_validation.erl:59
 msgid "Must not be more than {n} character long."
 msgid_plural "Must not be more than {n} characters long."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Uzunluğu {n} karakterden fazla olmamalıdır."
+msgstr[1] "Uzunluğu {n} karakterden fazla olmamalıdır."
 
 #: zotonic_core/src/support/z_fetch.erl:230
 msgid "Could not fetch the remote resource URL."
@@ -166,7 +166,7 @@ msgstr "Uzak kaynak URL'si getirilemedi."
 
 #: zotonic_core/src/support/z_validation.erl:74
 msgid "Does not match."
-msgstr ""
+msgstr "Eşleşmiyor."
 
 #: zotonic_core/src/support/z_fetch.erl:216
 msgid "Forbidden to access the remote resource URL."
@@ -174,31 +174,31 @@ msgstr "Uzak kaynak URL'sine erişim yasaktır."
 
 #: zotonic_core/src/support/z_validation.erl:72
 msgid "Incorrect date."
-msgstr ""
+msgstr "Tarih yanlış."
 
 #: zotonic_core/src/support/z_validation.erl:66
 msgid "Must be a number."
-msgstr ""
+msgstr "Bir sayı olmalı."
 
 #: zotonic_core/src/support/z_validation.erl:76
 msgid "Must be accepted."
-msgstr ""
+msgstr "Kabul edilmesi gerekir."
 
 #: zotonic_core/src/support/z_validation.erl:67
 msgid "Must be an integer."
-msgstr ""
+msgstr "Bir tamsayı olmalıdır."
 
 #: zotonic_core/src/support/z_validation.erl:68
 msgid "Must be {n}."
-msgstr ""
+msgstr "Değer {n} olmalıdır."
 
 #: zotonic_core/src/support/z_validation.erl:69
 msgid "Must not be less than {n}."
-msgstr ""
+msgstr "Değer en az {n} olmalıdır."
 
 #: zotonic_core/src/support/z_validation.erl:70
 msgid "Must not be more than {n}."
-msgstr ""
+msgstr "Değer en fazla {n} olmalıdır."
 
 #: zotonic_core/src/media/z_media_import.erl:334
 msgid "Page Import"
@@ -366,7 +366,7 @@ msgstr "Tüm normal içerik grupları"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_filter.tpl:4
 msgid "All user groups"
-msgstr ""
+msgstr "Tüm kullanıcı grupları"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:28
 msgid "Allowed file and mime types, separate with ',' — type 'none' if no extra types allowed, leave empty for the default"
@@ -392,7 +392,7 @@ msgstr "Tüm ACL kurallarını şu anda yayımlanmış sürümlerine geri yükle
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_header.tpl:1
 msgid "Assigned groups, including default memberships. Inherited permissions are not listed."
-msgstr ""
+msgstr "Atanan gruplar (varsayılan üyelikler dahil). Devralınan izinler listede yer almaz."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_change_category.tpl:16
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_delete_rsc.acl_user_group.tpl:36
@@ -716,7 +716,7 @@ msgstr "Kuralı düzenle"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:27
 #: zotonic_mod_content_groups/priv/templates/_admin_edit_sidebar_content_group.tpl:24
 msgid "Edit content group"
-msgstr ""
+msgstr "İçerik grubunu düzenle"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:47
 msgid "Edit the collaboration group"
@@ -797,7 +797,7 @@ msgstr "Kendi kaynaklarını yönet"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:45
 msgid "Manually added"
-msgstr ""
+msgstr "Elle eklenmiş"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:6
 msgid "Maximum file upload size per user group. This restricts file uploads for users."
@@ -813,7 +813,7 @@ msgstr "Üyeler"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_menu_hierarchy_help.name.acl_user_group.tpl:1
 msgid "Members of a user group also belong to all its parent groups. Moving a group changes which access rules apply to its members."
-msgstr ""
+msgstr "Bir kullanıcı grubunun üyeleri, aynı zamanda o grubun tüm üst gruplarına da aittir. Bir grubun taşınması, üyelerine hangi erişim kurallarının uygulanacağını değiştirir."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_content_acl.tpl:31
 msgid "Members of same user group"
@@ -1045,7 +1045,7 @@ msgstr "Üzgünüz, bu kategorinin sayfalarını seçili içerik grubuna yerleş
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:16
 msgid "Source"
-msgstr ""
+msgstr "Kaynak"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_collab_select.tpl:33
 msgid "System content groups"
@@ -2141,7 +2141,7 @@ msgstr "Oluşturan"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:300
 msgid "Created by me or authored by me"
-msgstr ""
+msgstr "Benim tarafımdan oluşturulmuş veya benim tarafımdan yazılmış"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:102
@@ -2880,7 +2880,7 @@ msgstr "Yerel sanal ortam"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:22
 msgid "Local sandbox and tools (local processing disabled)"
-msgstr ""
+msgstr "Yerel sanal ortam ve araçlar (yerel işleme devre dışı)"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:48
 msgid "Local tools"
@@ -3312,7 +3312,7 @@ msgstr "Yön"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:107
 msgid "PDF and Office text extraction"
-msgstr ""
+msgstr "PDF ve Office belgelerinden metin çıkarma"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:75
 msgid "PDF metadata extraction"
@@ -4707,7 +4707,7 @@ msgstr "Görüntüleme biçimi (yeni bir sekmede açılır)"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
 msgid "View page in new tab"
-msgstr ""
+msgstr "Sayfayı yeni sekmede görüntüle"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:34
@@ -5736,7 +5736,7 @@ msgstr "Yeni bir kullanıcı oluştur"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:36
 msgid "Add an email address to this user to send a welcome email."
-msgstr ""
+msgstr "Bu kullanıcıya bir e-posta adresi ekleyerek hoş geldin e-postası gönderin."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:9
 msgid "Add e-mail address"
@@ -5794,7 +5794,7 @@ msgstr "Kullanıcı oluşturulamadı. Üzgünüz."
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:48
 msgid "Default order"
-msgstr ""
+msgstr "Varsayılan sıra"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:21
 msgid "Delete Username"
@@ -5821,11 +5821,11 @@ msgstr "Görünen ad"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:50
 msgid "Display name (A–Z)"
-msgstr ""
+msgstr "Görünen ad (A–Z)"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:51
 msgid "Display name (Z–A)"
-msgstr ""
+msgstr "Görünen ad (Z–A)"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:124
 msgid "Duplicate username, please choose another username."
@@ -5911,7 +5911,7 @@ msgstr "Son oturum açma"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:55
 msgid "Least recently modified first"
-msgstr ""
+msgstr "Son değişiklik tarihi en eski olanlar önce"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:36
 msgid "Leave empty to not change the password."
@@ -5940,7 +5940,7 @@ msgstr "İsim ve e-posta adresi"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:35
 msgid "Name or username"
-msgstr ""
+msgstr "Ad veya kullanıcı adı"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:26
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:27
@@ -5951,7 +5951,7 @@ msgstr "Yeni şifre"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:52
 msgid "Newest accounts first"
-msgstr ""
+msgstr "En yeni hesaplar önce"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:122
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_results.tpl:12
@@ -5968,7 +5968,7 @@ msgstr "Doğrulanmış e-posta adresi yok. Lütfen aşağıya bir tane ekleyin."
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:53
 msgid "Oldest accounts first"
-msgstr ""
+msgstr "En eski hesaplar önce"
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:12
 #: zotonic_mod_signup/priv/templates/signup_confirm.tpl:9
@@ -6004,7 +6004,7 @@ msgstr "Rasgele güvenli şifre:"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:54
 msgid "Recently modified first"
-msgstr ""
+msgstr "En son değiştirilenler önce"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:33
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:7
@@ -6013,7 +6013,7 @@ msgstr "Kullanıcıları ara"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:31
 msgid "Send the saved username and login instructions without changing the password."
-msgstr ""
+msgstr "Şifreyi değiştirmeden, kaydedilmiş kullanıcı adını ve oturum açma talimatlarını gönderin."
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:23
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:46
@@ -6026,7 +6026,7 @@ msgstr "Hoş geldin e-postası gönderin"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:33
 msgid "Send welcome email"
-msgstr ""
+msgstr "Hoş geldiniz e-postası gönder"
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:284
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:295
@@ -6097,11 +6097,11 @@ msgstr "Bu kullanıcı adı kullanılıyor, lütfen başka bir tane deneyin."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:120
 msgid "The welcome email could not be queued. Please try again later."
-msgstr ""
+msgstr "Karşılama e-postası kuyruğa alınamadı. Lütfen daha sonra tekrar deneyin."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:116
 msgid "The welcome email has been queued."
-msgstr ""
+msgstr "Hoş geldiniz e-postası kuyruğa alındı."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_delete_username.erl:61
 msgid "There is no username coupled to this person."
@@ -6125,11 +6125,11 @@ msgstr "Bu kişi henüz bir kullanıcı değil."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:117
 msgid "This user has no email address."
-msgstr ""
+msgstr "Bu kullanıcının e-posta adresi yok."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:118
 msgid "This user has no username."
-msgstr ""
+msgstr "Bu kullanıcının kullanıcı adı yok."
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:29
 msgid "This verification key is unknown."
@@ -6224,7 +6224,7 @@ msgstr "Kimlikleri düzenleme yetkiniz yok."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:119
 msgid "You are not allowed to send a welcome email to this user."
-msgstr ""
+msgstr "Bu kullanıcıya hoş geldin e-postası gönderemezsiniz."
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:416
 msgid "You are not allowed to switch users."
@@ -6883,7 +6883,7 @@ msgstr "Bağımlı sayfaları temizlerken bu bağlantıları göz ardı edin."
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:44
 msgid "In use"
-msgstr ""
+msgstr "Kullanımda"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:85
 msgid "Insert new connections before existing connections."
@@ -6904,7 +6904,7 @@ msgstr "İlişki türü oluştur"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:46
 msgid "No connections"
-msgstr ""
+msgstr "Bağlantı yok"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:107
 msgid "No page connections found."
@@ -6964,7 +6964,7 @@ msgstr "İlişki türleri"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:71
 msgid "Predicates without connections may still be used in templates or code."
-msgstr ""
+msgstr "Bağlantısı olmayan yüklemler, şablonlarda veya kodda yine de kullanılabilir."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15
@@ -6986,11 +6986,11 @@ msgstr "Özne filtresini kaldır"
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:58
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:59
 msgid "Search connections"
-msgstr ""
+msgstr "Bağlantıları ara"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:60
 msgid "Search in"
-msgstr ""
+msgstr "Şurada ara"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:3
 msgid "Selected page"
@@ -7036,7 +7036,7 @@ msgstr "Özne"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:62
 msgid "Subject or object"
-msgstr ""
+msgstr "Özne veya nesne"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:115
 msgid "The direction (from/to) of this predicate is reversed from the normal definition."
@@ -8218,7 +8218,7 @@ msgstr "Daha sonra tekrar giriş yapmanız istenecektir."
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:16
 msgid "Agree and continue"
-msgstr ""
+msgstr "Kabul et ve devam et"
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:107
 msgid "Already connected"
@@ -8324,7 +8324,7 @@ msgstr "Devam et"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:13
 msgid "Could not save your agreement. Please try again."
-msgstr ""
+msgstr "Onayınız kaydedilemedi. Lütfen tekrar deneyin."
 
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:2
 msgid "Current password"
@@ -8767,7 +8767,7 @@ msgstr "Bu sizsiniz"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:4
 msgid "To continue, please agree to the updated Terms of Service and Privacy policies."
-msgstr ""
+msgstr "Devam etmek için lütfen güncellenen Hizmet Şartları ve Gizlilik Politikalarını kabul edin."
 
 #: zotonic_mod_authentication/priv/templates/logon_error/message.set_passcode.tpl:2
 msgid "To sign in you must have two-factor authentication enabled."
@@ -11734,7 +11734,7 @@ msgstr "Giden e-postaları imzalamak için bir RSA anahtar çifti oluşturulmuş
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:56
 msgid "Check DNS"
-msgstr ""
+msgstr "DNS’yi kontrol edin"
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:40
 msgid "Copy the DNS TXT record value to the clipboard."
@@ -11750,23 +11750,23 @@ msgstr "DKIM e-posta imzalama kurulumu"
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:10
 msgid "More than one TXT record was found. Publish a single DKIM record for this selector."
-msgstr ""
+msgstr "Birden fazla TXT kaydı bulundu. Bu seçici için tek bir DKIM kaydı yayınlayın."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:6
 msgid "No DKIM TXT record was found. Add the DNS record shown above."
-msgstr ""
+msgstr "DKIM TXT kaydı bulunamadı. Yukarıda gösterilen DNS kaydını ekleyin."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:14
 msgid "The DNS check could not be completed. Please try again later."
-msgstr ""
+msgstr "DNS kontrolü tamamlanamadı. Lütfen daha sonra tekrar deneyin."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:8
 msgid "The DNS record does not match this site's DKIM key. Check the name and value shown above."
-msgstr ""
+msgstr "DNS kaydı, bu sitenin DKIM anahtarıyla eşleşmiyor. Yukarıda gösterilen adı ve değeri kontrol edin."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:2
 msgid "The authoritative DNS record matches this site's DKIM key."
-msgstr ""
+msgstr "Yetkili DNS kaydı, bu sitenin DKIM anahtarıyla eşleşiyor."
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:16
 msgid "To complete the DKIM setup, add a TXT record to your domain’s DNS settings using the name and value below."
@@ -11778,7 +11778,7 @@ msgstr "Her şey ayarlandıktan sonra, <a target=\"_blank\" rel=\"noreferrer noo
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:12
 msgid "You do not have permission to check the DKIM configuration."
-msgstr ""
+msgstr "DKIM yapılandırmasını kontrol etme izniniz yok."
 
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:35
 msgid "Complete URL of the API on the relaying Zotonic server."
@@ -16473,63 +16473,63 @@ msgstr "Bu ayarları değiştirme izniniz yok."
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:151
 msgid "Could not queue document text extraction. Check the logs."
-msgstr ""
+msgstr "Belge metninin çıkarılması işlemi kuyruğa eklenemedi. Günlükleri kontrol edin."
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
 msgid "Document text"
-msgstr ""
+msgstr "Belge metni"
 
 #: zotonic_mod_media_text/priv/templates/_admin_status_alert.tpl:3
 msgid "Document text extraction"
-msgstr ""
+msgstr "Belge metnini çıkarma"
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:145
 msgid "Document text extraction has been queued. Follow progress on the Status page."
-msgstr ""
+msgstr "Belge metninin çıkarılması işlemi kuyruğa alındı. Durum sayfasından işlemin ilerleyişini takip edebilirsiniz."
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:4
 msgid "Extract document text"
-msgstr ""
+msgstr "Belge metnini ayıklama"
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
 msgid "Extract text from all existing PDF, Office, text and JSON files for search indexing. Existing extracted text is refreshed. This runs in the background and can take a long time on large sites."
-msgstr ""
+msgstr "Arama indekslemesi için mevcut tüm PDF, Office, metin ve JSON dosyalarından metin çıkarılır. Daha önce çıkarılmış metinler güncellenir. Bu işlem arka planda çalışır ve büyük sitelerde uzun sürebilir."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:9
 msgid "Local Xberg is available and local fallback is enabled."
-msgstr ""
+msgstr "Xberg yerel olarak kullanılabilir ve yerel yedek işleme seçeneği etkin."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:7
 msgid "No reachable media runner reports compatible Xberg support. Install Xberg on a media runner and check its connection."
-msgstr ""
+msgstr "Ulaşılabilir hiçbir medya sunucusu, Xberg ile uyumlu olduğunu bildirmiyor. Bir medya sunucusuna Xberg’i kurun ve bağlantısını kontrol edin."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:12
 msgid "The media runner configuration is invalid. Check the media processing status."
-msgstr ""
+msgstr "Medya işleme sunucusunun yapılandırması geçersiz. Medya işleme durumunu kontrol edin."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:16
 msgid "This affects PDF and Office documents. Text and JSON extraction do not require Xberg."
-msgstr ""
+msgstr "Bu durum PDF ve Office belgelerini etkiler. Metin ve JSON çıkarma işlemleri için Xberg gerekmez."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:14
 msgid "Xberg could not be found or started locally. Install Xberg on the Zotonic host and make it available on the service PATH."
-msgstr ""
+msgstr "Xberg yerel olarak bulunamadı veya başlatılamadı. Xberg’i Zotonic ana bilgisayarına yükleyin ve hizmet PATH’inde kullanılabilir hale getirin."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
 msgid "Xberg is available locally."
-msgstr ""
+msgstr "Xberg yerel olarak kullanılabilir."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
 msgid "Xberg is available on a media runner."
-msgstr ""
+msgstr "Xberg bir medya işleme sunucusunda kullanılabilir."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:5
 msgid "Xberg unavailable"
-msgstr ""
+msgstr "Xberg kullanılamıyor"
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:147
 msgid "You do not have permission to perform this action."
-msgstr ""
+msgstr "Bu işlemi gerçekleştirmek için gerekli izniniz yok."
 
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
@@ -16606,7 +16606,7 @@ msgstr "Elemanları kaldırmak için buraya sürükleyin"
 
 #: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:54
 msgid "Drag items to change their order. Indent an item to place it below a parent."
-msgstr ""
+msgstr "Öğeleri sürükleyerek sıralarını değiştirin. Bir öğeyi üst öğenin altına yerleştirmek için girintileme yapın."
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:21
 msgid "Drag menu items in the menu up, down, left or right to structure the menu."
@@ -16631,7 +16631,7 @@ msgstr "Menü bakımı"
 
 #: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:51
 msgid "Organize these items in a hierarchy."
-msgstr ""
+msgstr "Bu öğeleri hiyerarşik bir düzende düzenleyin."
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_maintenance.tpl:3
 msgid "Rebuild menu connections"
@@ -17954,7 +17954,7 @@ msgstr "Girdiğiniz e-posta adresi, önceki adımda verdiğiniz e-posta adresiyl
 
 #: zotonic_mod_signup/src/controllers/controller_signup.erl:641
 msgid "The terms have changed. Please reload this page and review them before signing up."
-msgstr ""
+msgstr "Şartlar değişmiştir. Lütfen bu sayfayı yeniden yükleyin ve kayıt olmadan önce şartları gözden geçirin."
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:204
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:213
@@ -21235,7 +21235,7 @@ msgstr "Ana makine adı bilinmiyor. DNS'i veya /etc/hosts dosyanızı kontrol ed
 
 #: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:116
 msgid "The local site directory must be empty when using -L."
-msgstr ""
+msgstr "-L seçeneği kullanılırken yerel site dizini boş olmalıdır."
 
 #: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:582
 msgid "The parent directory does not exist:"
