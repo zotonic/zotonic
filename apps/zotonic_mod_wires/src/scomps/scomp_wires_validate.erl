@@ -22,6 +22,10 @@
     zotonic_keywords => ["reference", "frontend_developer", "scomp", "template_validator", "forms", "validate"]
 }).
 -moduledoc("
+Default messages for length, numericality, date, confirmation and acceptance
+are translated using the current page language. Explicit message arguments
+continue to override these defaults; an empty message suppresses the text.
+
 The validator tag accepts the following arguments:
 
 | Argument           | Description                                                                      | Example                                 |

@@ -53,10 +53,10 @@ Arguments
 -include_lib("zotonic_core/include/zotonic.hrl").
 -export([render_validator/5, validate/5]).
 
-render_validator(length, TriggerId, _TargetId, Args, _Context)  ->
+render_validator(length, TriggerId, _TargetId, Args, Context)  ->
     Min        = proplists:get_value(minimum, Args),
     Max        = proplists:get_value(maximum, Args),
-	JsObject   = z_utils:js_object(z_validation:rename_args(Args)),
+	JsObject   = z_utils:js_object(z_validation:rename_args(length, Args, Context)),
 	Script     = [<<"z_add_validator(\"">>,TriggerId,<<"\", \"length\", ">>, JsObject, <<");\n">>],
 	{[to_number(Min),to_number(Max)], Script}.
 
