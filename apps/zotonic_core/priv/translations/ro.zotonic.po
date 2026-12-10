@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-10 14:30\n"
+"PO-Revision-Date: 2026-12-10 16:01\n"
 "Last-Translator: \n"
 "Language-Team: Romanian\n"
 "MIME-Version: 1.0\n"
@@ -163,23 +163,23 @@ msgstr[2] "{n} de ani"
 #: zotonic_core/src/support/z_validation.erl:51
 msgid "Must be {n} character long."
 msgid_plural "Must be {n} characters long."
-msgstr[0] "Trebuie să aibă o lungime de {n} caractere."
+msgstr[0] "Trebuie să aibă o lungime de {n} caracter."
 msgstr[1] "Trebuie să aibă o lungime de {n} caractere."
-msgstr[2] "Trebuie să aibă o lungime de {n} caractere."
+msgstr[2] "Trebuie să aibă o lungime de {n} de caractere."
 
 #: zotonic_core/src/support/z_validation.erl:55
 msgid "Must not be less than {n} character long."
 msgid_plural "Must not be less than {n} characters long."
-msgstr[0] "Nu trebuie să aibă o lungime mai mică de {n} caractere."
+msgstr[0] "Trebuie să aibă cel puțin {n} caracter."
 msgstr[1] "Nu trebuie să aibă mai puțin de {n} caractere."
-msgstr[2] "Nu trebuie să aibă mai puțin de {n} caractere."
+msgstr[2] "Trebuie să aibă cel puțin {n} de caractere."
 
 #: zotonic_core/src/support/z_validation.erl:59
 msgid "Must not be more than {n} character long."
 msgid_plural "Must not be more than {n} characters long."
-msgstr[0] "Nu trebuie să depășească lungimea de {n} caractere."
+msgstr[0] "Nu trebuie să depășească {n} caracter."
 msgstr[1] "Nu trebuie să depășească {n} caractere."
-msgstr[2] "Nu trebuie să depășească {n} caractere."
+msgstr[2] "Nu trebuie să depășească {n} de caractere."
 
 #: zotonic_core/src/support/z_fetch.erl:230
 msgid "Could not fetch the remote resource URL."
@@ -5761,7 +5761,7 @@ msgstr "Adăugați un utilizator nou"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:36
 msgid "Add an email address to this user to send a welcome email."
-msgstr "Adaugă o adresă de e-mail pentru acest utilizator, pentru a-i trimite un e-mail de bun venit."
+msgstr "Adăugați o adresă de e-mail pentru acest utilizator, pentru a-i trimite un e-mail de bun venit."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:9
 msgid "Add e-mail address"
@@ -5936,7 +5936,7 @@ msgstr "Ultima autentificare"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:55
 msgid "Least recently modified first"
-msgstr "Mai întâi cele modificate cel mai recent"
+msgstr "Mai întâi conturile cu cele mai vechi modificări"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:36
 msgid "Leave empty to not change the password."
@@ -5993,7 +5993,7 @@ msgstr "Nu există adrese de e-mail verificate. Adăugați una mai jos."
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:53
 msgid "Oldest accounts first"
-msgstr "Mai întâi cele mai vechi înregistrări"
+msgstr "Mai întâi cele mai vechi conturi"
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:12
 #: zotonic_mod_signup/priv/templates/signup_confirm.tpl:9
@@ -6249,7 +6249,7 @@ msgstr "Nu aveți permisiunea de a edita identități."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:119
 msgid "You are not allowed to send a welcome email to this user."
-msgstr "Nu ai permisiunea să trimiți un e-mail de bun venit acestui utilizator."
+msgstr "Nu aveți permisiunea să trimiteți un e-mail de bun venit acestui utilizator."
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:416
 msgid "You are not allowed to switch users."
@@ -16533,7 +16533,7 @@ msgstr "Niciun media runner accesibil nu raportează compatibilitate cu Xberg. I
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:12
 msgid "The media runner configuration is invalid. Check the media processing status."
-msgstr "Configurația dispozitivului de alimentare cu suporturi este nevalidă. Verificați starea procesării suporturilor."
+msgstr "Configurația serverului de procesare media este nevalidă. Verificați starea procesării media."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:16
 msgid "This affects PDF and Office documents. Text and JSON extraction do not require Xberg."
@@ -16541,7 +16541,7 @@ msgstr "Acest lucru se aplică documentelor PDF și Office. Extragerea textului 
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:14
 msgid "Xberg could not be found or started locally. Install Xberg on the Zotonic host and make it available on the service PATH."
-msgstr "Xberg nu a putut fi găsit sau pornit local. Instalați Xberg pe gazda Zotonic și asigurați-vă că este disponibil în calea de acces a serviciului."
+msgstr "Xberg nu a putut fi găsit sau pornit local. Instalați Xberg pe gazda Zotonic și asigurați-vă că este disponibil în PATH-ul serviciului."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
 msgid "Xberg is available locally."
@@ -16549,7 +16549,7 @@ msgstr "Xberg este disponibil la nivel local."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
 msgid "Xberg is available on a media runner."
-msgstr "Xberg este disponibil pe un suport media."
+msgstr "Xberg este disponibil pe un server de procesare media."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:5
 msgid "Xberg unavailable"
