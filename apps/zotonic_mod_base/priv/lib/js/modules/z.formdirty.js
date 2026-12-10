@@ -19,23 +19,44 @@ limitations under the License.
 
 ---------------------------------------------------------- */
 
+// A submit attempt is not a save: keep protecting the form until the server
+// acknowledges success with z:formSaved, and keep edits made while that save
+// was in flight. Failed saves must not emit z:formSaved.
 $.widget("ui.formdirty", {
-    _init: function() {
-        var html = $(this.element).html;
-        var smileys = this.options.smileys;
-
-        this.element.each(function(){
-            var self = $(this);
-            $(this).on('change z:editorChange', function() {
-                self.attr('data-formdirty', 'true');
-            });
-            $(this).on('z:formSubmit', function() {
-                self.removeAttr('data-formdirty');
-            });
+    _create: function() {
+        this.revision = 0;
+        this.submittedRevision = undefined;
+        this._on({
+            input: "changed",
+            change: "changed",
+            "z:editorChange": "changed",
+            "z:formSubmit": "submitted",
+            "z:formSaved": "saved"
         });
+        this._on(this.window, { beforeunload: "beforeUnload" });
+    },
+
+    changed: function() {
+        this.revision++;
+        this.element.attr("data-formdirty", "true");
+    },
+
+    submitted: function() {
+        this.submittedRevision = this.revision;
+    },
+
+    saved: function() {
+        if (this.submittedRevision === this.revision) {
+            this.element.removeAttr("data-formdirty");
+        }
+        this.submittedRevision = undefined;
+    },
+
+    beforeUnload: function(event) {
+        if (this.element[0].isConnected && this.element.is("[data-formdirty]")) {
+            event.preventDefault();
+            // Browsers show their own localized warning, not a custom message.
+            event.originalEvent.returnValue = "";
+        }
     }
 });
-
-$.ui.formdirty.defaults = {
-};
-

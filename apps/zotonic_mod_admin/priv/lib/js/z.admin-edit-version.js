@@ -132,6 +132,7 @@
             if (Number.isInteger(version)) {
                 input.value = String(version);
                 state.dirty = editRevision !== submittedRevision;
+                form.dispatchEvent(new CustomEvent('z:formSaved', { bubbles: true }));
             }
             show();
             check();
