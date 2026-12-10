@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-10 14:28\n"
+"PO-Revision-Date: 2026-12-10 16:00\n"
 "Last-Translator: \n"
 "Language-Team: Arabic\n"
 "MIME-Version: 1.0\n"
@@ -217,32 +217,32 @@ msgstr[5] "{n} سنة"
 #: zotonic_core/src/support/z_validation.erl:51
 msgid "Must be {n} character long."
 msgid_plural "Must be {n} characters long."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "عدد الأحرف المطلوب: {n}."
+msgstr[1] "عدد الأحرف المطلوب: {n}."
+msgstr[2] "عدد الأحرف المطلوب: {n}."
+msgstr[3] "عدد الأحرف المطلوب: {n}."
+msgstr[4] "عدد الأحرف المطلوب: {n}."
+msgstr[5] "عدد الأحرف المطلوب: {n}."
 
 #: zotonic_core/src/support/z_validation.erl:55
 msgid "Must not be less than {n} character long."
 msgid_plural "Must not be less than {n} characters long."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "الحد الأدنى لعدد الأحرف: {n}."
+msgstr[1] "الحد الأدنى لعدد الأحرف: {n}."
+msgstr[2] "الحد الأدنى لعدد الأحرف: {n}."
+msgstr[3] "الحد الأدنى لعدد الأحرف: {n}."
+msgstr[4] "الحد الأدنى لعدد الأحرف: {n}."
+msgstr[5] "الحد الأدنى لعدد الأحرف: {n}."
 
 #: zotonic_core/src/support/z_validation.erl:59
 msgid "Must not be more than {n} character long."
 msgid_plural "Must not be more than {n} characters long."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "الحد الأقصى لعدد الأحرف: {n}."
+msgstr[1] "الحد الأقصى لعدد الأحرف: {n}."
+msgstr[2] "الحد الأقصى لعدد الأحرف: {n}."
+msgstr[3] "الحد الأقصى لعدد الأحرف: {n}."
+msgstr[4] "الحد الأقصى لعدد الأحرف: {n}."
+msgstr[5] "الحد الأقصى لعدد الأحرف: {n}."
 
 #: zotonic_core/src/support/z_fetch.erl:230
 msgid "Could not fetch the remote resource URL."
@@ -250,7 +250,7 @@ msgstr "تعذر جلب عنوان URL للمورد البعيد."
 
 #: zotonic_core/src/support/z_validation.erl:74
 msgid "Does not match."
-msgstr ""
+msgstr "لا يتطابق."
 
 #: zotonic_core/src/support/z_fetch.erl:216
 msgid "Forbidden to access the remote resource URL."
@@ -258,31 +258,31 @@ msgstr "ممنوع الوصول إلى عنوان URL للمصدر البعيد.
 
 #: zotonic_core/src/support/z_validation.erl:72
 msgid "Incorrect date."
-msgstr ""
+msgstr "التاريخ غير صحيح."
 
 #: zotonic_core/src/support/z_validation.erl:66
 msgid "Must be a number."
-msgstr ""
+msgstr "يجب أن يكون رقمًا."
 
 #: zotonic_core/src/support/z_validation.erl:76
 msgid "Must be accepted."
-msgstr ""
+msgstr "يجب قبوله."
 
 #: zotonic_core/src/support/z_validation.erl:67
 msgid "Must be an integer."
-msgstr ""
+msgstr "يجب أن يكون عددًا صحيحًا."
 
 #: zotonic_core/src/support/z_validation.erl:68
 msgid "Must be {n}."
-msgstr ""
+msgstr "يجب أن يكون {n}."
 
 #: zotonic_core/src/support/z_validation.erl:69
 msgid "Must not be less than {n}."
-msgstr ""
+msgstr "يجب ألا تقل عن {n}."
 
 #: zotonic_core/src/support/z_validation.erl:70
 msgid "Must not be more than {n}."
-msgstr ""
+msgstr "يجب ألا يتجاوز الرقم {n}."
 
 #: zotonic_core/src/media/z_media_import.erl:334
 msgid "Page Import"
@@ -450,7 +450,7 @@ msgstr "كل مجموعات المحتوى العادي"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_filter.tpl:4
 msgid "All user groups"
-msgstr ""
+msgstr "جميع مجموعات المستخدمين"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:28
 msgid "Allowed file and mime types, separate with ',' — type 'none' if no extra types allowed, leave empty for the default"
@@ -476,7 +476,7 @@ msgstr "هل أنت متأكد أنك تريد استعادة جميع قواع�
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_header.tpl:1
 msgid "Assigned groups, including default memberships. Inherited permissions are not listed."
-msgstr ""
+msgstr "المجموعات المعينة، بما في ذلك العضويات الافتراضية. لا تظهر الأذونات الموروثة في القائمة."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_change_category.tpl:16
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_delete_rsc.acl_user_group.tpl:36
@@ -800,7 +800,7 @@ msgstr "قم بتعديل القاعدة"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:27
 #: zotonic_mod_content_groups/priv/templates/_admin_edit_sidebar_content_group.tpl:24
 msgid "Edit content group"
-msgstr ""
+msgstr "تحرير مجموعة المحتوى"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:47
 msgid "Edit the collaboration group"
@@ -881,7 +881,7 @@ msgstr "إدارة الموارد المملوكة"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:45
 msgid "Manually added"
-msgstr ""
+msgstr "تمت إضافتها يدويًّا"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:6
 msgid "Maximum file upload size per user group. This restricts file uploads for users."
@@ -897,7 +897,7 @@ msgstr "أعضاء"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_menu_hierarchy_help.name.acl_user_group.tpl:1
 msgid "Members of a user group also belong to all its parent groups. Moving a group changes which access rules apply to its members."
-msgstr ""
+msgstr "ينتمي أعضاء أي مجموعة مستخدمين أيضًا إلى جميع المجموعات الأم التابعة لها. ويؤدي نقل المجموعة إلى تغيير قواعد الوصول التي تنطبق على أعضائها."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_content_acl.tpl:31
 msgid "Members of same user group"
@@ -1129,7 +1129,7 @@ msgstr "عذراً، غير مسموح لك إدراج صفحات من هذه ا
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:16
 msgid "Source"
-msgstr ""
+msgstr "المصدر"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_collab_select.tpl:33
 msgid "System content groups"
@@ -2241,7 +2241,7 @@ msgstr "أُنشئ بواسطة"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:300
 msgid "Created by me or authored by me"
-msgstr ""
+msgstr "من إبداعي أو من تأليفي"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:102
@@ -2980,7 +2980,7 @@ msgstr "بيئة محلية معزولة"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:22
 msgid "Local sandbox and tools (local processing disabled)"
-msgstr ""
+msgstr "بيئة الاختبار المحلية والأدوات (المعالجة المحلية معطلة)"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:48
 msgid "Local tools"
@@ -3412,7 +3412,7 @@ msgstr "التوجيه"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:107
 msgid "PDF and Office text extraction"
-msgstr ""
+msgstr "استخراج النص من ملفات PDF وملفات Office"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:75
 msgid "PDF metadata extraction"
@@ -4807,7 +4807,7 @@ msgstr "عرض التنسيق (يُفتح في علامة تبويب جديدة)
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
 msgid "View page in new tab"
-msgstr ""
+msgstr "عرض الصفحة في علامة تبويب جديدة"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:34
@@ -5836,7 +5836,7 @@ msgstr "إضافة مستخدم جديد"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:36
 msgid "Add an email address to this user to send a welcome email."
-msgstr ""
+msgstr "أضف عنوان بريد إلكتروني لهذا المستخدم لإرسال رسالة ترحيب إليه."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:9
 msgid "Add e-mail address"
@@ -5894,7 +5894,7 @@ msgstr "تعذر إنشاء المستخدم. آسف."
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:48
 msgid "Default order"
-msgstr ""
+msgstr "الترتيب الافتراضي"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:21
 msgid "Delete Username"
@@ -5921,11 +5921,11 @@ msgstr "الاسم المعروض"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:50
 msgid "Display name (A–Z)"
-msgstr ""
+msgstr "الاسم المعروض (أ–ي)"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:51
 msgid "Display name (Z–A)"
-msgstr ""
+msgstr "الاسم المعروض (من Z إلى A)"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:124
 msgid "Duplicate username, please choose another username."
@@ -6011,7 +6011,7 @@ msgstr "آخر تسجيل دخول"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:55
 msgid "Least recently modified first"
-msgstr ""
+msgstr "أقدم تعديل أولاً"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:36
 msgid "Leave empty to not change the password."
@@ -6040,7 +6040,7 @@ msgstr "الاسم وعنوان البريد الإلكتروني"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:35
 msgid "Name or username"
-msgstr ""
+msgstr "الاسم أو اسم المستخدم"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:26
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:27
@@ -6051,7 +6051,7 @@ msgstr "كلمة مرور جديدة"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:52
 msgid "Newest accounts first"
-msgstr ""
+msgstr "أحدث الحسابات أولاً"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:122
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_results.tpl:12
@@ -6068,7 +6068,7 @@ msgstr "لا توجد عناوين بريد إلكتروني تم التحقق �
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:53
 msgid "Oldest accounts first"
-msgstr ""
+msgstr "أقدم الحسابات أولاً"
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:12
 #: zotonic_mod_signup/priv/templates/signup_confirm.tpl:9
@@ -6104,7 +6104,7 @@ msgstr "كلمة مرور عشوائية آمنة:"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:54
 msgid "Recently modified first"
-msgstr ""
+msgstr "الأحدث أولاً"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:33
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:7
@@ -6113,7 +6113,7 @@ msgstr "ابحث عن المستخدمين"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:31
 msgid "Send the saved username and login instructions without changing the password."
-msgstr ""
+msgstr "أرسل اسم المستخدم المحفوظ وتعليمات تسجيل الدخول دون تغيير كلمة المرور."
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:23
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:46
@@ -6126,7 +6126,7 @@ msgstr "أرسل رسالة ترحيب بالبريد الإلكتروني"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:33
 msgid "Send welcome email"
-msgstr ""
+msgstr "إرسال رسالة بريد إلكتروني ترحيبية"
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:284
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:295
@@ -6197,11 +6197,11 @@ msgstr "اسم المستخدم هذا قيد الاستخدام بالفعل، 
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:120
 msgid "The welcome email could not be queued. Please try again later."
-msgstr ""
+msgstr "تعذر إدراج رسالة البريد الإلكتروني الترحيبية في قائمة الانتظار. يرجى المحاولة مرة أخرى لاحقًا."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:116
 msgid "The welcome email has been queued."
-msgstr ""
+msgstr "تم وضع رسالة البريد الإلكتروني الترحيبية في قائمة الانتظار."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_delete_username.erl:61
 msgid "There is no username coupled to this person."
@@ -6225,11 +6225,11 @@ msgstr "هذا الشخص ليس مستخدمًا بعد."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:117
 msgid "This user has no email address."
-msgstr ""
+msgstr "هذا المستخدم ليس لديه عنوان بريد إلكتروني."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:118
 msgid "This user has no username."
-msgstr ""
+msgstr "هذا المستخدم ليس لديه اسم مستخدم."
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:29
 msgid "This verification key is unknown."
@@ -6324,7 +6324,7 @@ msgstr "غير مسموح لك بالتعديل على الهويات."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:119
 msgid "You are not allowed to send a welcome email to this user."
-msgstr ""
+msgstr "لا يُسمح لك بإرسال رسالة بريد إلكتروني ترحيبية إلى هذا المستخدم."
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:416
 msgid "You are not allowed to switch users."
@@ -6986,7 +6986,7 @@ msgstr "تجاهل هذه الروابط عند تنظيف الصفحات الت
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:44
 msgid "In use"
-msgstr ""
+msgstr "قيد الاستخدام"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:85
 msgid "Insert new connections before existing connections."
@@ -7007,7 +7007,7 @@ msgstr "أنشئ مسندًا"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:46
 msgid "No connections"
-msgstr ""
+msgstr "لا توجد اتصالات"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:107
 msgid "No page connections found."
@@ -7067,7 +7067,7 @@ msgstr "المسندات"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:71
 msgid "Predicates without connections may still be used in templates or code."
-msgstr ""
+msgstr "يمكن استخدام المسندات التي لا تحتوي على روابط في القوالب أو في الكود."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15
@@ -7089,11 +7089,11 @@ msgstr "إزالة مرشح مصدر العلاقة"
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:58
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:59
 msgid "Search connections"
-msgstr ""
+msgstr "البحث عن الاتصالات"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:60
 msgid "Search in"
-msgstr ""
+msgstr "البحث في"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:3
 msgid "Selected page"
@@ -7139,7 +7139,7 @@ msgstr "موضوع"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:62
 msgid "Subject or object"
-msgstr ""
+msgstr "الفاعل أو المفعول به"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:115
 msgid "The direction (from/to) of this predicate is reversed from the normal definition."
@@ -8321,7 +8321,7 @@ msgstr "بعد ذلك، سيُطلب منك تسجيل الدخول مرة أخ�
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:16
 msgid "Agree and continue"
-msgstr ""
+msgstr "الموافقة والمتابعة"
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:107
 msgid "Already connected"
@@ -8427,7 +8427,7 @@ msgstr "استمر"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:13
 msgid "Could not save your agreement. Please try again."
-msgstr ""
+msgstr "تعذر حفظ الموافقة. يرجى المحاولة مرة أخرى."
 
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:2
 msgid "Current password"
@@ -8870,7 +8870,7 @@ msgstr "هذا انت"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:4
 msgid "To continue, please agree to the updated Terms of Service and Privacy policies."
-msgstr ""
+msgstr "لمتابعة الإجراءات، يرجى الموافقة على «شروط الخدمة» و«سياسات الخصوصية» المحدثة."
 
 #: zotonic_mod_authentication/priv/templates/logon_error/message.set_passcode.tpl:2
 msgid "To sign in you must have two-factor authentication enabled."
@@ -11836,7 +11836,7 @@ msgstr "تم إنشاء زوج مفاتيح RSA لتوقيع رسائل البر
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:56
 msgid "Check DNS"
-msgstr ""
+msgstr "التحقق من DNS"
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:40
 msgid "Copy the DNS TXT record value to the clipboard."
@@ -11852,23 +11852,23 @@ msgstr "إعداد توقيع البريد الإلكتروني لـ DKIM"
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:10
 msgid "More than one TXT record was found. Publish a single DKIM record for this selector."
-msgstr ""
+msgstr "تم العثور على أكثر من سجل TXT واحد. قم بنشر سجل DKIM واحد لهذا المُحدد."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:6
 msgid "No DKIM TXT record was found. Add the DNS record shown above."
-msgstr ""
+msgstr "لم يتم العثور على سجل TXT لـ DKIM. أضف سجل DNS الموضح أعلاه."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:14
 msgid "The DNS check could not be completed. Please try again later."
-msgstr ""
+msgstr "تعذر إتمام فحص نظام أسماء النطاقات (DNS). يرجى المحاولة مرة أخرى لاحقًا."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:8
 msgid "The DNS record does not match this site's DKIM key. Check the name and value shown above."
-msgstr ""
+msgstr "سجل DNS لا يتطابق مع مفتاح DKIM الخاص بهذا الموقع. يرجى التحقق من الاسم والقيمة الموضحتين أعلاه."
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:2
 msgid "The authoritative DNS record matches this site's DKIM key."
-msgstr ""
+msgstr "يتطابق سجل DNS المرجعي مع مفتاح DKIM الخاص بهذا الموقع."
 
 #: zotonic_mod_email_dkim/priv/templates/_admin_config_email_panel.tpl:16
 msgid "To complete the DKIM setup, add a TXT record to your domain’s DNS settings using the name and value below."
@@ -11880,7 +11880,7 @@ msgstr "عند الانتهاء من إعداد كل شيء، يمكنك است�
 
 #: zotonic_mod_email_dkim/priv/templates/_email_dkim_dns_result.tpl:12
 msgid "You do not have permission to check the DKIM configuration."
-msgstr ""
+msgstr "ليس لديك الإذن للتحقق من إعدادات DKIM."
 
 #: zotonic_mod_email_relay/priv/templates/_admin_config_email_panel.tpl:35
 msgid "Complete URL of the API on the relaying Zotonic server."
@@ -16575,63 +16575,63 @@ msgstr "ليس لديك الإذن لتغيير هذه الإعدادات."
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:151
 msgid "Could not queue document text extraction. Check the logs."
-msgstr ""
+msgstr "تعذر إدراج عملية استخراج نص المستند في قائمة الانتظار. يرجى مراجعة السجلات."
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
 msgid "Document text"
-msgstr ""
+msgstr "نص الوثيقة"
 
 #: zotonic_mod_media_text/priv/templates/_admin_status_alert.tpl:3
 msgid "Document text extraction"
-msgstr ""
+msgstr "استخراج نص المستند"
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:145
 msgid "Document text extraction has been queued. Follow progress on the Status page."
-msgstr ""
+msgstr "تم إدراج عملية استخراج نص المستند في قائمة الانتظار. تابع التقدم المحرز في صفحة الحالة."
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:4
 msgid "Extract document text"
-msgstr ""
+msgstr "استخراج نص المستند"
 
 #: zotonic_mod_media_text/priv/templates/_admin_media_maintenance.tpl:2
 msgid "Extract text from all existing PDF, Office, text and JSON files for search indexing. Existing extracted text is refreshed. This runs in the background and can take a long time on large sites."
-msgstr ""
+msgstr "استخراج النص من جميع ملفات PDF وOffice والنصوص وJSON الموجودة من أجل فهرسة البحث. يتم تحديث النص المستخرج الموجود مسبقًا. تتم هذه العملية في الخلفية وقد تستغرق وقتًا طويلاً في المواقع الكبيرة."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:9
 msgid "Local Xberg is available and local fallback is enabled."
-msgstr ""
+msgstr "يتوفر Xberg المحلي، كما أن ميزة \"الرجوع إلى الخيار المحلي\" مفعَّلة."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:7
 msgid "No reachable media runner reports compatible Xberg support. Install Xberg on a media runner and check its connection."
-msgstr ""
+msgstr "لا يوجد خادم لمعالجة الوسائط يمكن الوصول إليه ويبلغ عن دعم متوافق مع Xberg. ثبّت Xberg على خادم لمعالجة الوسائط وتحقق من اتصاله."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:12
 msgid "The media runner configuration is invalid. Check the media processing status."
-msgstr ""
+msgstr "إعدادات خادم معالجة الوسائط غير صالحة. تحقق من حالة معالجة الوسائط."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:16
 msgid "This affects PDF and Office documents. Text and JSON extraction do not require Xberg."
-msgstr ""
+msgstr "وينطبق هذا على مستندات PDF و Office. ولا يتطلب استخراج النص وملفات JSON استخدام Xberg."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:14
 msgid "Xberg could not be found or started locally. Install Xberg on the Zotonic host and make it available on the service PATH."
-msgstr ""
+msgstr "تعذر العثور على Xberg أو تشغيله محليًّا. قم بتثبيت Xberg على مضيف Zotonic واجعله متاحًا في مسار الخدمة (PATH)."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
 msgid "Xberg is available locally."
-msgstr ""
+msgstr "تتوفر خدمة Xberg محليًّا."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
 msgid "Xberg is available on a media runner."
-msgstr ""
+msgstr "يتوفر Xberg على خادم لمعالجة الوسائط."
 
 #: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:5
 msgid "Xberg unavailable"
-msgstr ""
+msgstr "Xberg غير متاح"
 
 #: zotonic_mod_media_text/src/mod_media_text.erl:147
 msgid "You do not have permission to perform this action."
-msgstr ""
+msgstr "ليس لديك الإذن للقيام بهذا الإجراء."
 
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:30
 msgid "Add after"
@@ -16708,7 +16708,7 @@ msgstr "اسحب العناصر هنا لإزالتها"
 
 #: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:54
 msgid "Drag items to change their order. Indent an item to place it below a parent."
-msgstr ""
+msgstr "اسحب العناصر لتغيير ترتيبها. قم بإدخال مسافة بادئة لعنصر ما لوضعه أسفل عنصر أصل."
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.tpl:21
 msgid "Drag menu items in the menu up, down, left or right to structure the menu."
@@ -16733,7 +16733,7 @@ msgstr "صيانة القائمة"
 
 #: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:51
 msgid "Organize these items in a hierarchy."
-msgstr ""
+msgstr "رتب هذه العناصر في تسلسل هرمي."
 
 #: zotonic_mod_menu/priv/templates/_admin_menu_maintenance.tpl:3
 msgid "Rebuild menu connections"
@@ -18056,7 +18056,7 @@ msgstr "عنوان البريد الإلكتروني الذي أدخلته لا 
 
 #: zotonic_mod_signup/src/controllers/controller_signup.erl:641
 msgid "The terms have changed. Please reload this page and review them before signing up."
-msgstr ""
+msgstr "لقد تغيرت الشروط. يرجى إعادة تحميل هذه الصفحة ومراجعة الشروط قبل التسجيل."
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:204
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:213
@@ -21337,7 +21337,7 @@ msgstr "اسم المضيف غير معروف، تحقّق من DNS أو ملف 
 
 #: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:116
 msgid "The local site directory must be empty when using -L."
-msgstr ""
+msgstr "يجب أن يكون دليل الموقع المحلي فارغًا عند استخدام الخيار -L."
 
 #: zotonic_mod_zotonic_site_management/src/zotonic_status_addsite.erl:582
 msgid "The parent directory does not exist:"
