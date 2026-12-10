@@ -15,7 +15,8 @@ language alternatives. For concepts and catalog authoring, see the
 
 Supply literal English source text and literal message contexts for POT
 extraction. The functions below accept binaries or strings for these arguments;
-selected translations are binaries. They do not substitute placeholders.
+selected translations are binaries. Translation selection leaves placeholders
+intact; use `z_trans:substitute/2` separately to insert values.
 
 ## Singular messages
 
@@ -67,12 +68,67 @@ callers substitute `{n}` and other placeholders separately. The contextual form
 is strict, just like `trans_msgctxt`. Its source pair is extracted into `msgid`
 and `msgid_plural`, with `msgctxt` for the five-argument form.
 
+### Plural macros and placeholders
+
+Use `?__` to select the plural form, then substitute its placeholders:
+
+```erlang
+Text = ?__(<<"{n} hour">>, <<"{n} hours">>, N, Context),
+z_trans:substitute(Text, #{n => N}).
+
+Summary = ?__(<<"{name} has {n} message.">>, <<"{name} has {n} messages.">>,
+    N, <<"inbox summary">>, Context),
+z_trans:substitute(Summary, #{name => Name, n => N}).
+```
+
+The supported plural signatures are:
+
+```erlang
+?__(Singular, Plural, N, Context).
+?__(Singular, Plural, N, MsgCtxt, Context).
+```
+
+These expand to `z_trans:trans_plural/4,5`. Pass `undefined` for
+`MsgCtxt` when no message context is needed. An empty binary is an explicit
+empty gettext context, distinct from `undefined`. Existing two- and
+three-argument singular macros remain unchanged. No macro performs substitution.
+
+`z_trans:substitute(Text, Params)` accepts a map with atom or binary keys:
+`#{name => Name}` and `#{<<"name">> => Name}` both replace `{name}`.
+Binary keys take precedence if both spellings occur. Values are converted using
+`z_convert:to_binary/1`. There are no reserved keys: supply `#{n => N}` explicitly
+when the selected text contains `{n}`. The substitution function does not know
+which count selected the plural form.
+
+Substitution replaces every occurrence, retains unknown placeholders, and never
+substitutes inside inserted values. Values are not HTML escaped; escape the
+result as appropriate when rendering.
+
+The same function works for singular messages, including message context and
+decimal values:
+
+```erlang
+z_trans:substitute(?__(<<"Hello {name}.">>, <<"greeting">>, Context),
+    #{name => Name}).
+z_trans:substitute(?__(<<"Must be {n}.">>, Context), #{n => 1.5}).
+```
+
+Keep source strings and message contexts literal at the macro call site.
+The POT scanner expands macros, including those nested inside a substitution
+call, and extracts `msgid`, `msgid_plural`, and optional `msgctxt`. Counts and
+placeholder maps may be expressions; their values are not part of the catalog.
+
 For all language alternatives, use:
 
 ```erlang
 z_trans:plural_translations(Singular, Plural, Context).
 z_trans:plural_translations(Singular, Plural, MsgCtxt, Context).
+?___(Singular, Plural, MsgCtxt, Context).
 ```
+
+For the four-argument `?___`, pass `undefined` for a contextless message.
+It takes no count or placeholder map: selection and substitution are deferred.
+The existing singular `?___` forms remain unchanged.
 
 The returned `#trans{}` holds plural values, not selected text. Each language's
 value pairs a parsed plural rule with a tuple of forms. Keep the rule and forms

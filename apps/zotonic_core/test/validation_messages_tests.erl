@@ -5,7 +5,10 @@
 translated_defaults_test() ->
     Table = ets:new(validation_messages_test, [set, named_table]),
     ets:insert(Table, [
-        {<<"Must not be less than {n} characters long.">>, [{nl, <<"Minimaal {n} tekens.">>}]},
+        {{plural, <<"Must not be less than {n} character long.">>,
+                   <<"Must not be less than {n} characters long.">>},
+         [{nl, {template_compiler_plural:english(),
+                {<<"Minimaal {n} teken.">>, <<"Minimaal {n} tekens.">>}}}]},
         {<<"Must be a number.">>, [{nl, <<"Vul een getal in.">>}]}
     ]),
     Context = #context{language = [nl], translation_table = Table},
@@ -36,3 +39,20 @@ other_defaults_test() ->
             z_validation:rename_args(Type, [], #context{})))
     end, [{date, <<"Incorrect date.">>}, {confirmation, <<"Does not match.">>},
           {acceptance, <<"Must be accepted.">>}]).
+
+length_plural_defaults_test() ->
+    lists:foreach(fun({Key, MessageKey, Prefix}) ->
+        lists:foreach(fun({N, Suffix}) ->
+            Args = z_validation:rename_args(length, [{Key, N}], #context{}),
+            ?assertEqual(<<Prefix/binary, (integer_to_binary(N))/binary, Suffix/binary>>,
+                proplists:get_value(MessageKey, Args))
+        end, [{0, <<" characters long.">>}, {1, <<" character long.">>},
+              {2, <<" characters long.">>}])
+    end, [{is, wrongLengthMessage, <<"Must be ">>},
+          {minimum, tooShortMessage, <<"Must not be less than ">>},
+          {maximum, tooLongMessage, <<"Must not be more than ">>}]),
+    ?assertEqual([], z_validation:rename_args(length, [], #context{})),
+    BinaryCount = z_validation:rename_args(length, [{is, <<"1">>}], #context{}),
+    ?assertEqual(<<"Must be 1 character long.">>, proplists:get_value(wrongLengthMessage, BinaryCount)),
+    Decimal = z_validation:rename_args(numericality, [{minimum, 1.5}], #context{}),
+    ?assertEqual(<<"Must not be less than 1.5.">>, proplists:get_value(tooLowMessage, Decimal)).

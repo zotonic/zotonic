@@ -1,6 +1,6 @@
 %% @author Andreas Stenius <andreas.stenius@astekk.se>
 %% @copyright 2011 Andreas Stenius
-%% @doc 'replace_args' filter, replace $N in string from a list of replacement values.
+%% @doc 'replace_args' filter, replace $N from a list or {name} from a map.
 %% @end
 
 %% Copyright 2011 Andreas Stenius
@@ -34,7 +34,7 @@
     zotonic_keywords => ["reference", "frontend_developer", "template_filter", "text", "transform"]
 }).
 -moduledoc("
-Replace `$N` placeholders in string from a list of replacement values.
+Replace `$N` placeholders using a list, or `{name}` placeholders using a map.
 
 The input string is searched for any `$N` tags, which is replaced with the N‘th value from the list of arguments
 supplied to the filter.
@@ -63,7 +63,28 @@ When replacing a single tag, the replacement argument may be given directly:
 
 Outputs: “John is the one”
 
-New in version 0.8.
+The positional form was introduced in version 0.8.
+
+## Named placeholders
+
+Pass a map to replace `{name}` placeholders instead of positional `$N` tags:
+
+```django
+{{ \"Hello {name}, you have {n} messages.\"|replace_args:replacements }}
+```
+
+For example, with the Erlang map `#{name => <<\"Ada\">>, n => 3}`, this
+produces “Hello Ada, you have 3 messages.” Atom and binary keys are accepted;
+binary keys take precedence if both spellings are present.
+
+The map form delegates to `z_trans:substitute/2`. It replaces every occurrence,
+leaves unknown placeholders intact, and does not interpret placeholders inside
+inserted values. `$N` tags are left unchanged. Values are converted with
+`z_convert:to_binary/1`; use UTF-8 binaries for non-ASCII replacement text.
+Input can be a binary, a Unicode character list, or a translation record; a
+translation record is resolved using the current language before substitution.
+The map form returns a binary and does not HTML-escape inserted values.
+Use `escape` on the result when rendering untrusted text.
 ").
 -export([
          replace_args/2,
@@ -75,6 +96,12 @@ New in version 0.8.
 replace_args(Input, _Context) ->
     Input.
 
+replace_args(#trans{} = Input, Args, Context) when is_map(Args) ->
+    replace_args(z_trans:lookup_fallback(Input, Context), Args, Context);
+replace_args(Input, Args, _Context) when is_binary(Input), is_map(Args) ->
+    z_trans:substitute(Input, Args);
+replace_args(Input, Args, Context) when is_list(Input), is_map(Args) ->
+    replace_args(unicode:characters_to_binary(Input), Args, Context);
 replace_args(Input, Args, _Context) when is_list(Input) andalso is_list(Args) ->
     do_replace_args(Input, Args, []);
 replace_args(Input, Args, Context) when is_binary(Input) ->

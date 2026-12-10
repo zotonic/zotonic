@@ -46,9 +46,22 @@ rename_args(Type, Args, Context) ->
                                not proplists:is_defined(Key, Renamed) ].
 
 default_messages(length, Args, Context) ->
-    [ {wrongLengthMessage, message_number(?__(<<"Must be {n} characters long.">>, Context), is, Args)},
-      {tooShortMessage, message_number(?__(<<"Must not be less than {n} characters long.">>, Context), minimum, Args)},
-      {tooLongMessage, message_number(?__(<<"Must not be more than {n} characters long.">>, Context), maximum, Args)} ];
+    lists:map(fun
+        ({is, N}) ->
+            {wrongLengthMessage, z_trans:substitute(?__(
+                <<"Must be {n} character long.">>,
+                <<"Must be {n} characters long.">>, N, Context), #{n => N})};
+        ({minimum, N}) ->
+            {tooShortMessage, z_trans:substitute(?__(
+                <<"Must not be less than {n} character long.">>,
+                <<"Must not be less than {n} characters long.">>, N, Context), #{n => N})};
+        ({maximum, N}) ->
+            {tooLongMessage, z_trans:substitute(?__(
+                <<"Must not be more than {n} character long.">>,
+                <<"Must not be more than {n} characters long.">>, N, Context), #{n => N})}
+    end, [ {Key, z_convert:to_integer(Value)}
+           || Key <- [is, minimum, maximum],
+              Value <- [proplists:get_value(Key, Args)], Value =/= undefined ]);
 default_messages(numericality, Args, Context) ->
     [ {notANumberMessage, ?__(<<"Must be a number.">>, Context)},
       {notAnIntegerMessage, ?__(<<"Must be an integer.">>, Context)},
@@ -65,8 +78,7 @@ default_messages(_Type, _Args, _Context) ->
     [].
 
 message_number(Message, Key, Args) ->
-    Number = z_convert:to_binary(proplists:get_value(Key, Args, <<>>)),
-    binary:replace(Message, <<"{n}">>, Number, [global]).
+    z_trans:substitute(Message, #{n => proplists:get_value(Key, Args, <<>>)}).
 
 rename_args([], Acc) ->
     Acc;

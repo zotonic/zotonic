@@ -369,9 +369,15 @@
 -define(__(T,Context), z_trans:trans(T,Context)).
 -define(__(T,MsgCtxt,Context), z_trans:trans_msgctxt(T,MsgCtxt,Context)).
 
+%% @doc Select a plural translation, leaving placeholders intact.
+-define(__(S,P,N,Context), z_trans:trans_plural(S,P,N,Context)).
+-define(__(S,P,N,MsgCtxt,Context), z_trans:trans_plural(S,P,N,MsgCtxt,Context)).
+
 %% @doc Return all translations function for a string
 -define(___(T,Context), z_trans:translations(T,Context)).
 -define(___(T,MsgCtxt,Context), z_trans:translations(T,MsgCtxt,Context)).
+%% @doc Return unresolved plural translations; undefined means no message context.
+-define(___(S,P,MsgCtxt,Context), z_trans:plural_translations(S,P,MsgCtxt,Context)).
 
 %% @doc Extra trans record definition to ease JSON mapping of translatable strings
 %% Plural catalogs are resolved to binary translations before text lookup.

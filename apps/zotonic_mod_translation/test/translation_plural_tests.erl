@@ -132,3 +132,50 @@ with_directory(Fun) ->
     try Fun(Dir)
     after file:del_dir_r(Dir)
     end.
+
+plural_macro_extraction_test() ->
+    with_directory(fun(Dir) ->
+        File = filename:join(Dir, "plural_macros.erl"),
+        ok = file:write_file(File, <<"-module(plural_macros).\n"
+            "-include_lib(\"zotonic_core/include/zotonic.hrl\").\n"
+            "f(N, Params, C) -> ?__(<<\"{n} item\">>, <<\"{n} items\">>, N, C),\n"
+            "?__(\"{n} hour\", \"{n} hours\", N, \"past\", C),\n"
+            "z_trans:substitute(?__(<<\"{name}: {n} item\">>, <<\"{name}: {n} items\">>, N, C), #{name => <<\"Ada\">>, n => N}),\n"
+            "z_trans:substitute(?__(\"{name}: {n} hour\", \"{name}: {n} hours\", N, \"future\", C), #{name => <<\"Ada\">>, n => N}),\n"
+            "?___(\"one\", \"many\", undefined, C),\n"
+            "?___(\"single\", \"multiple\", \"record\", C),\n"
+            "?__(\"empty\", \"empties\", N, <<>>, C),\n"
+            "z_trans:substitute(?__(\"Hello {name}\", C), Params),\n"
+            "z_trans:substitute(?__(\"Hello {name}\", \"greeting\", C), Params).\n">>),
+        {ok, Epp} = epp:open(File, []),
+        Labels = translation_scan:parse_erl(File, Epp),
+        Keys = [Key || {Key, _, _} <- Labels],
+        Expected = [
+            {plural, <<"{n} item">>, <<"{n} items">>},
+            {context, <<"past">>, {plural, <<"{n} hour">>, <<"{n} hours">>}},
+            {plural, <<"{name}: {n} item">>, <<"{name}: {n} items">>},
+            {context, <<"future">>, {plural, <<"{name}: {n} hour">>, <<"{name}: {n} hours">>}},
+            {plural, <<"one">>, <<"many">>},
+            {context, <<"record">>, {plural, <<"single">>, <<"multiple">>}},
+            {context, <<>>, {plural, <<"empty">>, <<"empties">>}},
+            <<"Hello {name}">>,
+            {context, <<"greeting">>, <<"Hello {name}">>}
+        ],
+        ?assertEqual(lists:sort(Expected), lists:sort(Keys)),
+        ?assertMatch({_, [], {File, 3}}, lists:keyfind(hd(Expected), 1, Labels)),
+        Pot = filename:join(Dir, "macros.pot"),
+        ok = z_gettext_compile:generate(Pot, [{Key, <<>>, undefined} || Key <- Keys]),
+        ?assertEqual(lists:sort(Expected),
+            lists:sort([Key || {Key, _} <- z_gettext:parse_pot(Pot), Key =/= header]))
+    end).
+
+validation_extraction_test() ->
+    Core = code:lib_dir(zotonic_core),
+    File = filename:join([Core, "src", "support", "z_validation.erl"]),
+    {ok, Epp} = epp:open(File, [filename:join(Core, "include")]),
+    Labels = translation_scan:parse_erl(File, Epp),
+    lists:foreach(fun(Prefix) ->
+        Key = {plural, <<Prefix/binary, "{n} character long.">>,
+                       <<Prefix/binary, "{n} characters long.">>},
+        ?assertMatch({_, _, _}, lists:keyfind(Key, 1, Labels))
+    end, [<<"Must be ">>, <<"Must not be less than ">>, <<"Must not be more than ">>]).

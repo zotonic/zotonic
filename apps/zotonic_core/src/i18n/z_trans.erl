@@ -32,6 +32,7 @@
     plural_translations/5,
     trans_plural/4,
     trans_plural/5,
+    substitute/2,
     parse_translations/1,
     trans/2,
     trans/3,
@@ -162,7 +163,9 @@ plural_translations(Singular, Plural, Context) ->
 %% different message context: its grammatical case or meaning can be different.
 -spec plural_translations(Singular, Plural, MsgCtxt, Context) -> plural_trans() when
     Singular :: binary() | string(), Plural :: binary() | string(),
-    MsgCtxt :: binary() | string(), Context :: z:context().
+    MsgCtxt :: binary() | string() | undefined, Context :: z:context().
+plural_translations(Singular, Plural, undefined, Context) ->
+    plural_translations(Singular, Plural, Context);
 plural_translations(Singular, Plural, MsgCtxt, Context) ->
     plural_translations(Singular, Plural, MsgCtxt, false, Context).
 
@@ -204,7 +207,9 @@ trans_plural(Singular, Plural, N, Context) ->
 %% @doc Select a plural form within a gettext message context.
 -spec trans_plural(Singular, Plural, N, MsgCtxt, Context) -> binary() when
     Singular :: binary() | string(), Plural :: binary() | string(),
-    N :: non_neg_integer(), MsgCtxt :: binary() | string(), Context :: z:context().
+    N :: non_neg_integer(), MsgCtxt :: binary() | string() | undefined, Context :: z:context().
+trans_plural(Singular, Plural, N, undefined, Context) ->
+    trans_plural(Singular, Plural, N, Context);
 trans_plural(Singular, Plural, N, MsgCtxt, Context) ->
     S = unicode:characters_to_binary(Singular),
     P = unicode:characters_to_binary(Plural),
@@ -213,6 +218,35 @@ trans_plural(Singular, Plural, N, MsgCtxt, Context) ->
         {template_compiler_plural:english(), {S, P}}),
     Text = lookup_fallback(Resolved, Context),
     text_value(Text).
+
+%% @doc Replace named placeholders in one pass. Unknown placeholders are retained;
+%% inserted values are never interpreted as placeholders. Binary keys take
+%% precedence when both atom and binary spellings of a key are supplied.
+%% Values are not HTML escaped.
+-spec substitute(Text, Params) -> binary() when
+    Text :: binary(), Params :: #{atom() | binary() => term()}.
+substitute(Text, Params) ->
+    Atoms = maps:from_list([
+        {atom_to_binary(K, utf8), V} || {K, V} <- maps:to_list(Params), is_atom(K)
+    ]),
+    Binaries = maps:filter(fun(K, _) -> is_binary(K) end, Params),
+    Replacements = maps:from_list([
+        {<<"{", K/binary, "}">>, z_convert:to_binary(V)}
+        || {K, V} <- maps:to_list(maps:merge(Atoms, Binaries))
+    ]),
+    case map_size(Replacements) of
+        0 -> Text;
+        _ ->
+            Matches = binary:matches(Text, maps:keys(Replacements)),
+            iolist_to_binary(substitute_matches(Text, Matches, 0, Replacements))
+    end.
+
+substitute_matches(Text, [], Offset, _Replacements) ->
+    [binary:part(Text, Offset, byte_size(Text) - Offset)];
+substitute_matches(Text, [{Start, Length}|Rest], Offset, Replacements) ->
+    Key = binary:part(Text, Start, Length),
+    [binary:part(Text, Offset, Start - Offset), maps:get(Key, Replacements)
+     | substitute_matches(Text, Rest, Start + Length, Replacements)].
 
 merge_trs([], Acc) ->
     lists:reverse(Acc);
