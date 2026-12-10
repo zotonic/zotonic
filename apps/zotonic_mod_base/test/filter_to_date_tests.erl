@@ -13,3 +13,18 @@ conversion_test() ->
         ?assertEqual(undefined, filter_to_date:to_date(Value, C))
     end, [undefined, <<>>, <<"not a date">>, <<"2023-02-29">>, {2023,2,29},
           {{2024,1,1},{24,0,0}}, #{}, false]).
+
+
+yesterday_year_boundary_test() ->
+    Now = {{2026,1,1},{12,30,0}},
+    Yesterday = {{2025,12,31},{12,30,0}},
+    ok = meck:new(calendar, [unstick, passthrough, no_link]),
+    ok = meck:expect(calendar, universal_time, fun() -> Now end),
+    try
+        lists:foreach(fun(Value) ->
+            ?assertEqual(Yesterday, z_datetime:to_datetime(Value)),
+            ?assertEqual(Yesterday, filter_to_date:to_date(Value, #context{}))
+        end, [<<"yesterday">>, "yesterday"])
+    after
+        meck:unload(calendar)
+    end.

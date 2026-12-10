@@ -2468,7 +2468,8 @@ function z_jquery_init() {
       const max = one ? index + 1 : ops.length;
       for (let i = one ? index : 0; i < max; i++) {
         const op = ops[i];
-        if (op.selected) {
+        if (op.selected && (!successful || (!op.disabled
+            && !(op.parentElement.tagName === "OPTGROUP" && op.parentElement.disabled)))) {
           const v = op.value;
           if (one) {
             return v;

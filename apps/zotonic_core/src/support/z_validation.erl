@@ -104,6 +104,7 @@ validate_query_args(Context) ->
                                end,
                     GetValue = fun
                                     ({Id, {ok, Value}}) when is_tuple(Value) -> {Id, Value};
+                                    ({Id, {ok, [V|_] = Value}}) when is_binary(V) -> {Id, Value};
                                     ({Id, {ok, Value}}) when is_list(Value) -> {Id, iolist_to_binary(Value)};
                                     ({Id, {ok, Value}}) when is_binary(Value) -> {Id, Value}
                                end,

@@ -381,14 +381,28 @@ LiveValidation.prototype = {
             }
             let isValid = true;
             try {
-                isValid = validationFunction(value, validationParamsObj, isSubmit, submitTrigger);
+                // Scalar built-ins validate each selected option. Presence, custom
+                // and postback validators need the complete value (and one call).
+                const scalarValidators = [
+                    Validate.Numericality, Validate.Format, Validate.Email,
+                    Validate.Json, Validate.Date, Validate.Length,
+                    Validate.Inclusion, Validate.Exclusion
+                ];
+                if (Array.isArray(value) && scalarValidators.includes(validationFunction)) {
+                    isValid = value
+                        .filter(item => item !== '' || this.displayMessageWhenEmpty)
+                        .every(item => validationFunction(item, validationParamsObj, isSubmit, submitTrigger));
+                } else {
+                    isValid = validationFunction(value, validationParamsObj, isSubmit, submitTrigger);
+                }
                 if (isValid === 'async') {
                     this.validationAsync = true;
                 }
             }
             catch(error) {
                 if(error instanceof Validate.Error){
-                    if( value !== '' || (value === '' && this.displayMessageWhenEmpty) ){
+                    const isEmpty = value === '' || (Array.isArray(value) && value.every(item => item === ''));
+                    if (!isEmpty || this.displayMessageWhenEmpty) {
                         this.validationFailed = true;
                         this.message = error.message;
                         isValid = false;
@@ -407,6 +421,12 @@ LiveValidation.prototype = {
     getValue: function() {
         switch (this.elementType) {
         case LiveValidation.SELECT:
+            if (this.element.multiple) {
+                return Array.from(this.element.options)
+                    .filter(option => option.selected && !option.disabled
+                        && !(option.parentElement.tagName === 'OPTGROUP' && option.parentElement.disabled))
+                    .map(option => option.value);
+            }
             if (this.element.selectedIndex >= 0) return this.element.options[this.element.selectedIndex].value;
             else return "";
         case LiveValidation.RADIO:
@@ -973,7 +993,8 @@ var Validate = {
      */
     Presence: function(value, paramsObj){
         paramsObj = paramsObj || {};
-        if(value === '' || value === null || value === undefined){
+        if(value === '' || value === null || value === undefined
+            || (Array.isArray(value) && !value.some(item => String(item).trim() !== ''))){
             Validate.fail(paramsObj.failureMessage || "");
         }
         return true;

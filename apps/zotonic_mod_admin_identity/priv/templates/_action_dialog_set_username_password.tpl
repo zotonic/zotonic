@@ -26,4 +26,14 @@
 	        <button class="btn btn-primary" type="submit">{_ Save _}</button>
         </div>
     </form>
+    {% if username and id.is_editable and m.acl.is_allowed.use.mod_admin_identity and not m.acl.is_read_only %}
+        <hr>
+        <p class="help-block">{_ Send the saved username and login instructions without changing the password. _}</p>
+        {% if id.email %}
+            {% button class="btn btn-default" text=_"Send welcome email"
+                      postback={send_welcome id=id} delegate=delegate %}
+        {% else %}
+            <p class="text-muted">{_ Add an email address to this user to send a welcome email. _}</p>
+        {% endif %}
+    {% endif %}
 {% endif %}

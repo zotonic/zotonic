@@ -24,6 +24,11 @@
 -moduledoc("
 Model for admin identity configuration values, including password policy regex and default category/content-group for new users.
 
+The Erlang helper `send_welcome/2` resends account details without modifying
+credentials. It requires identity-administration permission and an editable
+resource, rejects read-only contexts and the built-in administrator, and requires
+a saved username and email address.
+
 Available Model API Paths
 -------------------------
 
@@ -39,7 +44,8 @@ Available Model API Paths
 -behaviour (zotonic_model).
 
 -export([
-    m_get/3
+    m_get/3,
+    send_welcome/2
 ]).
 
 -include_lib("kernel/include/logger.hrl").
@@ -63,3 +69,31 @@ m_get([ <<"new_user_contentgroup">> | Rest ], _Msg, Context) ->
     {ok, {CG, Rest}};
 m_get(_Vs, _Msg, _Context) ->
     {error, unknown_path}.
+
+
+%% @doc Resend account details without changing the saved username or password.
+%% Only identity administrators with write access to the resource may send mail.
+-spec send_welcome(Id, Context) -> Result when
+    Id :: m_rsc:resource(),
+    Context :: z:context(),
+    Result :: {ok, binary()} | {error, term()}.
+send_welcome(Id, Context) ->
+    RscId = m_rsc:rid(Id, Context),
+    case is_integer(RscId)
+        andalso RscId =/= 1
+        andalso not z_acl:is_read_only(Context)
+        andalso z_acl:is_allowed(use, mod_admin_identity, Context)
+        andalso m_rsc:is_editable(RscId, Context)
+    of
+        false -> {error, eacces};
+        true ->
+            case {m_identity:get_username(RscId, Context), m_rsc:p(RscId, email_raw, Context)} of
+                {undefined, _} -> {error, no_username};
+                {<<>>, _} -> {error, no_username};
+                {_, undefined} -> {error, no_email};
+                {_, <<>>} -> {error, no_email};
+                {Username, Email} ->
+                    Vars = [{id, RscId}, {username, Username}],
+                    z_email:send_render(Email, "email_admin_new_user.tpl", Vars, Context)
+            end
+    end.

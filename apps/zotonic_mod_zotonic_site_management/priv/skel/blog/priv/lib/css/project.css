@@ -395,3 +395,21 @@ label.form-field-error {
     color: #cc0000;
 }
 
+
+/* Let the mobile menu determine its own height instead of covering the article. */
+@media (max-width: 767px) {
+    body {
+        padding-top: 0;
+    }
+
+    .navbar-fixed-top {
+        position: static;
+        margin-bottom: 20px;
+    }
+
+    .navbar-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
