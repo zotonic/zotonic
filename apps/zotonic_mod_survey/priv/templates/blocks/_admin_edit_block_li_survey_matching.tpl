@@ -41,25 +41,16 @@
 {% endblock %}
 
 {% block widget_content_nolang %}
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group view-expanded">
-                <div class="checkbox">
-                  <label>
-                      <input type="checkbox" id="block-{{name}}-is_random" name="blocks[].is_random" value="1" {% if blk.is_random %}checked="checked"{% endif %} />
-                      {_ Randomize answers _}
-                  </label>
-                </div>
-
-                <div class="question-options">
-                    {% include "blocks/_admin_survey_question_options.tpl" %}
-                </div>
+    <section class="survey-question-options-section view-expanded">
+        <h4 class="survey-question-section-title">{_ Question options _}</h4>
+        <div class="survey-question-settings">
+            <div class="checkbox">
+                <label>
+                    <input type="checkbox" id="block-{{name}}-is_random" name="blocks[].is_random" value="1" {% if blk.is_random %}checked="checked"{% endif %}>
+                    {_ Randomize answers _}
+                </label>
             </div>
+            {% include "blocks/_admin_survey_question_options.tpl" %}
         </div>
-        <div class="col-md-6">
-            {#
-              {% include "_admin_block_test_checkbox.tpl" %}
-            #}
-        </div>
-    </div>
+    </section>
 {% endblock %}

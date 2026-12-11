@@ -25,18 +25,16 @@
 {% endblock %}
 
 {% block widget_content_nolang %}
-    <div class="view-expanded view-expanded">
-        <div class="form-group">
+    <section class="survey-question-options-section view-expanded">
+        <h4 class="survey-question-section-title">{_ Question options _}</h4>
+        <div class="survey-question-settings">
             <div class="checkbox">
                 <label>
-                    <input type="checkbox" id="block-{{name}}-is_image" name="blocks[].is_image" value="1" {% if blk.is_image or is_new %}checked="checked"{% endif %} />
+                    <input type="checkbox" id="block-{{name}}-is_image" name="blocks[].is_image" value="1" {% if blk.is_image or is_new %}checked="checked"{% endif %}>
                     {_ Only accept images. _}
                 </label>
             </div>
-
-            <div class="question-options">
-                {% include "blocks/_admin_survey_question_options.tpl" is_resultless %}
-            </div>
+            {% include "blocks/_admin_survey_question_options.tpl" is_resultless %}
         </div>
-    </div>
+    </section>
 {% endblock %}

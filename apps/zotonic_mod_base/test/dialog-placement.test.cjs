@@ -303,3 +303,343 @@ test('level close works across Bootstrap and native dialogs in descending order'
     assert.equal(f.window.document.querySelectorAll('dialog[open], .modal-backdrop').length, 0);
     assert.equal(f.window.document.body.classList.contains('modal-open'), false);
 });
+
+test('survey deletion warnings leave questions, pages and references unchanged on Cancel, X and Escape', async t => {
+    for (const kind of ['question', 'page']) {
+        for (const dismissal of ['cancel', 'close', 'escape', 'custom', 'custom-jumps-only']) {
+            const f = await fixture(t);
+            const {window, $} = f;
+            const surveyLib = join(__dirname, '../../zotonic_mod_survey/priv/lib/js');
+            window.eval(readFileSync(join(surveyLib, 'admin_survey_editor_tools.js'), 'utf8'));
+            window.eval(readFileSync(join(surveyLib, 'admin_survey_question_editor.js'), 'utf8'));
+            const form = window.document.createElement('form');
+            form.innerHTML = '<div id="survey"><ol class="pages">'
+                + '<li class="page" id="page"><ul class="question-list"><li class="block" id="question">'
+                + '<input class="block-name" value="question"></li><li class="block"><input class="block-name" value="neighbour"></li></ul></li>'
+                + '<li class="page"><ul class="question-list"><li class="block" id="destination">'
+                + '<input class="block-name" value="destination"></li></ul>'
+                + '<input class="jump-target" value="question"><input class="jump-condition" value="question == 1"></li>'
+                + '</ol></div>';
+            window.document.body.append(form);
+            const root = form.firstElementChild;
+            const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
+                root, pages: root.firstElementChild, cache: new Map([['question == 1', {status: 'ok', variables: ['question']}]]), refresh() {}, schedule() {},
+                entries: [...root.querySelectorAll('.block')].map((node, index) => ({
+                    node, name: node.querySelector('.block-name').value, page: index + 1, title: 'Question text'
+                })),
+                text: {chooseReplacement: 'Choose another question', deleteUpdateConditions: 'Update conditions', page: 'Page', deleteRedirect: 'Redirect', deleteKeepTargets: 'Keep',
+                    deleteNext: 'Next', deletePrevious: 'Previous', deleteNextPage: 'Next page', deletePreviousPage: 'Previous page',
+                    deleteReferences: 'References', deletePageReferences: 'References', renameJumpsTargets: 'Jumps',
+                    renameJumpsConditions: 'Conditions', deleteConditions: 'Review', deletePageReview: 'Review',
+                    deleteReferencedTitle: 'Delete?', deleteReferencedPageTitle: 'Delete page?',
+                    deleteQuestion: 'Delete', deletePage: 'Delete page', deleteCancel: 'Cancel'}
+            });
+            window.z_survey_editor_tools = tools;
+            let undo;
+            window.zAdminUndo = {show(operation) { undo = operation; }};
+            window.z_editor_save = () => {
+                if (!dismissal.startsWith('custom')) assert.fail('Dismissal must not start deletion');
+            };
+            const editor = Object.create(window.ZSurveyEditor.prototype);
+            const before = form.innerHTML;
+            editor[kind + '_delete'](kind);
+            const dialog = [...window.document.querySelectorAll('dialog[open]')].at(-1);
+            assert(dialog.textContent.includes('References'));
+            if (kind === 'question') {
+                const heading = dialog.querySelector('.survey-delete-question');
+                assert.equal(heading.querySelector('strong').textContent, 'question');
+                assert.equal(heading.querySelector('span').textContent, 'Question text');
+                assert.equal(dialog.querySelector('.confirm').firstElementChild, heading);
+            }
+            // Selecting a redirect must not apply it before explicit confirmation.
+            const radio = dialog.querySelector('input[type="radio"][value="1"]');
+            assert(radio);
+            radio.checked = true;
+            radio.dispatchEvent(new window.Event('change', {bubbles: true}));
+            assert.equal(form.innerHTML, before);
+            if (dismissal.startsWith('custom')) {
+                const replacement = dialog.querySelector('.survey-delete-replacement input[type="text"]');
+                replacement.value = 'destination';
+                replacement.dispatchEvent(new window.Event('change', {bubbles: true}));
+                if (dismissal === 'custom-jumps-only') dialog.querySelector('.survey-delete-replacement input[type="checkbox"]').checked = false;
+                const deletedNode = root.querySelector('#' + kind);
+                $(dialog).find('.z-dialog-ok-button').trigger('click');
+                assert.equal(deletedNode.isConnected, false);
+                assert.equal(root.querySelector('.jump-target').value, 'destination');
+                assert.equal(root.querySelector('.jump-condition').value,
+                    dismissal === 'custom' ? 'destination == 1' : 'question == 1');
+                assert.equal(undo.undo(), true);
+                assert.equal(deletedNode.isConnected, true);
+                assert.equal(root.querySelector('.jump-target').value, 'question');
+                assert.equal(root.querySelector('.jump-condition').value, 'question == 1');
+                continue;
+            }
+            if (dismissal === 'escape') dialog.dispatchEvent(new window.Event('cancel', {cancelable: true}));
+            else $(dialog).find(dismissal === 'cancel' ? '.z-dialog-cancel-button' : '.close').trigger('click');
+            assert.equal(dialog.open, false);
+            assert.equal(form.innerHTML, before);
+            assert.equal(root.querySelector('#' + kind).isConnected, true);
+        }
+    }
+});
+
+test('survey condition-reference rows update from cached validation without rebuilding unchanged controls', async t => {
+    const f = await fixture(t);
+    const {window} = f;
+    window.eval(readFileSync(join(__dirname, '../../zotonic_mod_survey/priv/lib/js/admin_survey_editor_tools.js'), 'utf8'));
+    const pages = window.document.createElement('ol');
+    pages.innerHTML = '<li class="page"><ul class="question-list"><li class="block">'
+        + '<header class="survey-question-heading"></header></li></ul></li>'
+        + '<li class="page"><div class="page-jump"><input class="jump-condition" value="age &gt; 18"></div></li>';
+    window.document.body.append(pages);
+    const question = pages.querySelector('.block'), condition = pages.querySelector('input');
+    let destination;
+    const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
+        pages, entries: [{node: question, name: 'age'}], cache: new Map(),
+        text: {page: 'Page', conditionsFrom: 'Conditions on:', incomingConditionHelp: 'Go to condition'},
+        go(node) { destination = node; }
+    });
+    tools.renderIncomingJumps();
+    assert.equal(question.querySelector('.survey-incoming-conditions'), null);
+    tools.cache.set(condition.value, {variables: ['age']});
+    tools.renderIncomingJumps();
+    const control = question.querySelector('.survey-incoming-conditions button');
+    assert.equal(control.textContent, 'Page 2');
+    control.click();
+    assert.equal(destination, condition.parentElement);
+    tools.renderIncomingJumps();
+    assert.equal(question.querySelector('button'), control);
+    condition.value = 'country == "age"';
+    tools.cache.set(condition.value, {variables: ['country']});
+    tools.renderIncomingJumps();
+    assert.equal(question.querySelector('.survey-incoming-conditions'), null);
+});
+
+test('outline condition indicators update in place with accessible source pages', async t => {
+    const f = await fixture(t);
+    const {window} = f;
+    window.eval(readFileSync(join(__dirname, '../../zotonic_mod_survey/priv/lib/js/admin_survey_editor_tools.js'), 'utf8'));
+    const node = window.document.createElement('li');
+    const control = window.document.createElement('button');
+    control.title = 'age';
+    control.innerHTML = '<span class="survey-outline-name">age</span>';
+    const row = window.document.createElement('li');
+    row.append(control);
+    const entry = {node, name: 'age'};
+    let opened;
+    const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
+        entries: [entry], incomingJumps: new Map([[entry, new Map([[1, {}]])]]),
+        openReferences(node, kind) { opened = kind; }, outlineButtons: new Map([[node, control]]),
+        incomingConditionSources: new Map([['age', new Map([[10, {}], [2, {}]])]]),
+        text: {page: 'Page', jumpsFrom: 'Jumps from:', conditionsFrom: 'Conditions on:'}
+    });
+    tools.updateOutlineReferences();
+    const indicator = row.querySelector('.survey-outline-condition');
+    assert.equal(indicator.getAttribute('aria-label'), 'Conditions on: Page 2, Page 10');
+    assert(row.querySelector('.survey-outline-incoming'));
+    tools.updateOutlineReferences();
+    assert.equal(row.querySelector('.survey-outline-condition'), indicator);
+    assert.equal(indicator.tagName, 'BUTTON');
+    indicator.click();
+    assert.equal(opened, 'condition');
+    row.querySelector('.survey-outline-incoming').click();
+    assert.equal(opened, 'incoming');
+    assert.equal(control.querySelector('button'), null);
+    tools.incomingConditionSources.clear();
+    tools.updateOutlineReferences();
+    assert.equal(row.querySelector('.survey-outline-condition'), null);
+    assert.equal(control.title, 'age');
+});
+
+test('outline reference dialogs list every source and navigate to the selected jump or condition', async t => {
+    const f = await fixture(t);
+    const {window} = f;
+    window.eval(readFileSync(join(__dirname, '../../zotonic_mod_survey/priv/lib/js/admin_survey_editor_tools.js'), 'utf8'));
+    const pages = window.document.createElement('ol');
+    pages.innerHTML = '<li class="page"><ul><li class="block"><input class="block-name" value="age"></li></ul></li>'
+        + '<li class="page"><div class="page-jump"><input class="jump-target" value="age"><input class="jump-condition" value="age &gt; 18"></div>'
+        + '<div class="page-jump"><input class="jump-target" value="age"><input class="jump-condition" value="age &lt; 10"></div></li>';
+    window.document.body.append(pages);
+    const node = pages.querySelector('.block');
+    let destination;
+    const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
+        pages, entries: [{node, name: 'age'}],
+        cache: new Map([['age > 18', {variables: ['age']}], ['age < 10', {variables: ['age']}]]),
+        text: {page: 'Page', pageJump: 'Page jump', renameJumpsTargets: 'Incoming jumps', renameJumpsConditions: 'Conditions'},
+        go(input) { destination = input; }
+    });
+    for (const kind of ['incoming', 'condition']) {
+        tools.openReferences(node, kind);
+        const dialog = [...window.document.querySelectorAll('dialog[open]')].at(-1);
+        const links = dialog.querySelectorAll('[data-reference-index]');
+        assert.equal(links.length, 2);
+        assert(links[1].textContent.includes('Page 2'));
+        assert(links[1].textContent.includes('age < 10'));
+        links[1].click();
+        assert.equal(destination, pages.querySelectorAll(kind === 'condition' ? '.jump-condition' : '.jump-target')[1]);
+        assert.equal(dialog.open, false);
+    }
+});
+
+test('blank custom-button and conditional-jump destinations are problems, but unused jump rows are allowed', async t => {
+    const f = await fixture(t);
+    const {window} = f;
+    window.eval(readFileSync(join(__dirname, '../../zotonic_mod_survey/priv/lib/js/admin_survey_editor_tools.js'), 'utf8'));
+    const pages = window.document.createElement('ol');
+    pages.innerHTML = '<li class="page"><ul><li class="block"><input class="block-name" value="button">'
+        + '<div><input id="button-target" name="blocks[].target"></div></li></ul>'
+        + '<div class="jump-list"><div class="page-jump"><div><input id="condition" class="jump-condition" value="true"></div>'
+        + '<div><input id="jump-target" class="jump-target"></div></div></div></li>';
+    window.document.body.append(pages);
+    const panel = window.document.createElement('aside');
+    panel.innerHTML = '<ul class="survey-problem-list"></ul><span class="survey-problem-count"></span><span class="survey-validation-status"></span>';
+    const block = pages.querySelector('.block');
+    const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
+        pages, tools: panel, entries: [{node: block, name: 'button', page: 1}],
+        cache: new Map([['true', {status: 'ok', variables: []}]]),
+        text: {missingDestination: 'Choose a destination.', page: 'Page', pageJump: 'Page jump', valid: 'Valid'}
+    });
+    const buttonTarget = pages.querySelector('#button-target'), jumpTarget = pages.querySelector('#jump-target');
+    for (const empty of ['', '   ']) {
+        buttonTarget.value = jumpTarget.value = empty;
+        tools.renderProblems();
+        assert.equal(panel.querySelectorAll('li').length, 2);
+        assert.equal(buttonTarget.getAttribute('aria-invalid'), 'true');
+        assert.equal(jumpTarget.getAttribute('aria-invalid'), 'true');
+    }
+    buttonTarget.value = 'submit';
+    pages.querySelector('.jump-condition').value = '   ';
+    tools.renderProblems();
+    assert.equal(panel.querySelectorAll('li').length, 0);
+    assert.equal(jumpTarget.getAttribute('aria-invalid'), 'false');
+    for (const value of ['stop', 'submit', 'button']) {
+        buttonTarget.value = jumpTarget.value = value;
+        tools.renderProblems();
+        assert.equal(panel.querySelectorAll('li').length, 0);
+    }
+});
+
+test('conditions show linked question names and text while preserving unchanged controls', async t => {
+    const f = await fixture(t);
+    const {window} = f;
+    window.eval(readFileSync(join(__dirname, '../../zotonic_mod_survey/priv/lib/js/admin_survey_editor_tools.js'), 'utf8'));
+    const parent = window.document.createElement('div');
+    const input = window.document.createElement('input');
+    parent.append(input);
+    const node = window.document.createElement('li');
+    let destination;
+    const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
+        text: {page: 'Page', questionsUsed: 'Questions used:'}, go(question) { destination = question; }
+    });
+    const entries = [{node, name: 'age', page: 3, title: 'What is your age? <not markup>'}];
+    tools.renderConditionQuestions(input, entries);
+    const control = parent.querySelector('button');
+    assert.equal(control.querySelector('.survey-item-name').textContent, 'Page 3 · age');
+    assert.equal(control.querySelector('.survey-item-caption').textContent, entries[0].title);
+    assert.equal(control.querySelector('not'), null);
+    control.click();
+    assert.equal(destination, node);
+    tools.renderConditionQuestions(input, entries);
+    assert.equal(parent.querySelector('button'), control);
+    tools.renderConditionQuestions(input, []);
+    assert.equal(parent.querySelector('.survey-condition-questions'), null);
+});
+
+async function surveyDeletionFixture(t, {expression = 'question == 1', result, replacement = 'replacement'} = {}) {
+    const f = await fixture(t);
+    const {window, $} = f;
+    window.eval(readFileSync(join(__dirname, '../../zotonic_mod_survey/priv/lib/js/admin_survey_editor_tools.js'), 'utf8'));
+    const form = window.document.createElement('form');
+    form.innerHTML = '<div><ol><li class="page" id="deleted-page"><ul class="question-list">'
+        + '<li class="block" id="deleted-question"><input class="block-name" value="question"></li></ul></li>'
+        + '<li class="page"><ul class="question-list"><li class="block" id="replacement"><input class="block-name"></li></ul>'
+        + '<div class="page-jump"><input class="jump-target" value="question"><input class="jump-condition"></div></li></ol></div>';
+    window.document.body.append(form);
+    const root = form.firstElementChild, pages = root.firstElementChild;
+    const target = pages.querySelector('.jump-target'), condition = pages.querySelector('.jump-condition');
+    const question = pages.querySelector('#deleted-question'), page = pages.querySelector('#deleted-page');
+    pages.querySelector('#replacement input').value = replacement;
+    condition.value = expression;
+    let undo;
+    window.z_editor_save = window.z_editor_remove = window.z_editor_add = () => {};
+    window.zAdminUndo = {show(value) { undo = value; }};
+    const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
+        root, pages, cache: new Map(result ? [[expression, result]] : []), refresh() {}, schedule() {},
+        entries: [...pages.querySelectorAll('.block')].map((node, index) => ({
+            node, name: node.querySelector('.block-name').value, page: index + 1, title: 'Question text'
+        })),
+        text: {page: 'Page', chooseReplacement: 'Choose another question', deleteUpdateConditions: 'Update conditions',
+            deleteUncheckedConditions: 'Some conditions could not be checked yet.',
+            deleteUnrewritableConditions: 'Nothing was deleted. These expressions could not be updated safely.',
+            deleteChooseValidReplacement: 'Nothing was deleted. Choose a valid replacement.',
+            deleteRedirect: 'Redirect', deleteKeepTargets: 'Keep', deleteNext: 'Next', deletePrevious: 'Previous',
+            deleteNextPage: 'Next page', deletePreviousPage: 'Previous page', deleteReferences: 'References', deletePageReferences: 'References',
+            renameJumpsTargets: 'Jumps', renameJumpsConditions: 'Conditions', deleteConditions: 'Review', deletePageReview: 'Review',
+            deleteReferencedTitle: 'Delete?', deleteReferencedPageTitle: 'Delete page?', deleteQuestion: 'Delete', deletePage: 'Delete page', deleteCancel: 'Cancel'}
+    });
+    const topDialog = () => [...window.document.querySelectorAll('dialog[open]')].at(-1);
+    return {...f, form, tools, target, condition, question, page, topDialog, undo: () => undo};
+}
+
+test('deleting questions or pages warns about encoded conditions before validation completes or fails', async t => {
+    for (const kind of ['question', 'page']) {
+        for (const status of [undefined, 'pending', 'unavailable', 'error']) {
+            const f = await surveyDeletionFixture(t, {expression: 'question == &#39;yes&#39;', result: status ? {status} : undefined});
+            // No incoming jump: the uncertain condition must be sufficient to stop deletion.
+            f.target.value = 'submit';
+            f.tools.deleteItem(f[kind]);
+            const dialog = f.topDialog();
+            assert(dialog.textContent.includes('Some conditions could not be checked yet.'));
+            assert(dialog.textContent.includes('Conditions'));
+            assert.equal(f[kind].isConnected, true);
+            f.$(dialog).find('.z-dialog-cancel-button').trigger('click');
+            assert.equal(f[kind].isConnected, true);
+            assert.equal(f.condition.value, 'question == &#39;yes&#39;');
+            assert.equal(f.undo(), undefined);
+        }
+    }
+});
+
+test('unrewritable selected condition updates block deletion and all jump changes atomically', async t => {
+    const cases = [
+        {replacement: 'new-name', expression: 'question > 1', result: {status: 'ok', variables: ['question']}},
+        {replacement: 'and', expression: 'question > 1', result: {status: 'ok', variables: ['question']}},
+        {replacement: 'replacement', expression: 'question == &#39;yes&#39;', result: {status: 'ok', variables: ['question']}},
+        {replacement: 'replacement', expression: 'question > 1', result: {status: 'pending'}}
+    ];
+    for (const kind of ['question', 'page']) {
+        for (const options of cases) {
+            const f = await surveyDeletionFixture(t, options);
+            f.tools.deleteItem(f[kind]);
+            let dialog = f.topDialog();
+            const input = dialog.querySelector('.survey-delete-replacement input[type="text"]');
+            input.value = options.replacement;
+            input.dispatchEvent(new f.window.Event('change', {bubbles: true}));
+            assert(dialog.querySelector('.survey-delete-replacement input[type="checkbox"]').checked);
+            f.$(dialog).find('.z-dialog-ok-button').trigger('click');
+            assert.equal(f[kind].isConnected, true);
+            assert.equal(f.target.value, 'question');
+            assert.equal(f.condition.value, options.expression);
+            assert.equal(f.undo(), undefined);
+            dialog = f.topDialog();
+            assert(dialog.textContent.includes('Nothing was deleted.'));
+            assert(dialog.textContent.includes(options.expression));
+            assert(dialog.textContent.includes('Page 2'));
+            // Explicitly leaving conditions unchanged remains available on retry.
+            f.$(dialog).find('.z-dialog-ok-button').trigger('click');
+            f.tools.deleteItem(f[kind]);
+            dialog = f.topDialog();
+            const retryInput = dialog.querySelector('.survey-delete-replacement input[type="text"]');
+            retryInput.value = options.replacement;
+            retryInput.dispatchEvent(new f.window.Event('change', {bubbles: true}));
+            dialog.querySelector('.survey-delete-replacement input[type="checkbox"]').checked = false;
+            f.$(dialog).find('.z-dialog-ok-button').trigger('click');
+            assert.equal(f[kind].isConnected, false);
+            assert.equal(f.target.value, options.replacement);
+            assert.equal(f.condition.value, options.expression);
+            assert.equal(f.undo().undo(), true);
+            assert.equal(f[kind].isConnected, true);
+            assert.equal(f.target.value, 'question');
+        }
+    }
+});

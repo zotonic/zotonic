@@ -1,3 +1,4 @@
+{% lib "js/admin_survey_editor_tools.js" %}
 <div id="tinyinit" style="padding: 10px 10px 0 30px;">
 	<div style="display: inline-block">
 		{% lazy action={script script="z_editor_init();"} action={remove target="tinyinit"} %}
@@ -6,161 +7,121 @@
 </div>
 
 {% with id.blocks|survey_as_pages as pages %}
-	<div id="admin-survey-questions">
+	<div id="admin-survey-questions" data-survey-id="{{ id }}">
+        {% include "_admin_survey_editor_tools.tpl" %}
+        <section class="survey-question-column" aria-label="{_ Questions _}">
+        <header class="survey-column-header">
+            <h3>{_ Questions _}</h3>
+        </header>
+        <div class="survey-question-scroll" tabindex="0" aria-label="{_ Survey questions _}">
 		<ol class="pages">
 			{% for qs,js in pages %}
 				{% include "_admin_survey_question_page.tpl" %}
 			{% endfor %}
 		</ol>
-		<ul class="nav nav-pills">
-			<li><a href="#page-append">{_ Add page _}</a></li>
+        <p class="survey-no-pages">{_ No question pages _}</p>
+        </div>
+		<ul class="survey-add-actions">
+			<li><a href="#page-append" class="btn btn-default survey-add-action">{_ Add question page _}</a></li>
 		</ul>
+        </section>
 	</div>
 {% endwith %}
 
 <!-- Block select dialog -->
 
-<div id="modal-question" class="modal fade" tabindex="-1" role="dialog">
+<div id="modal-question" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="survey-add-title">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
-			<div class="modal-header">
-				<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
-				<h3>{_ Add a question or block _}</h3>
-			</div>
-			<div class="modal-body">
-				<div class="row">
-					<div class="col-lg-4 col-md-4" data-block-type='survey_short_answer'>
-						<p>{_ Question with a short answer _} ({_ text _}, {_ number _}, {_ email _}, {_ phone number _}, {_ date _})</p>
-						<p>
-							<input class="form-control" type="text" disabled />
-						</p>
-					</div>
-					<div class="col-lg-4 col-md-4" data-block-type='survey_long_answer'>
-						<p>{_ Question with a long answer _}</p>
-						<p>
-							<textarea class="form-control" rows="3" disabled></textarea>
-						</p>
-					</div>
-					<div class="col-lg-4 col-md-4" data-block-type='survey_yesno'>
-						<p>{_ Yes or no question _}</p>
-						<p>
-							<input type="radio" disabled /> {_ Yes _}<br/>
-							<input type="radio" disabled /> {_ No _}
-						</p>
-					</div>
-					{#
-						<!-- Deprecated question type, use yesno instead -->
-						<div class="col-lg-4 col-md-4" data-block-type='survey_truefalse'>
-							<p>{_ True or false question _}</p>
-							<p>
-								<input type="radio" disabled /> {_ True _}<br/>
-								<input type="radio" disabled /> {_ False _}
-							</p>
-						</div>
-					#}
-				</div>
-				<hr/>
-				<div class="row">
-					<div class="col-lg-4 col-md-4" data-block-type='survey_likert'>
-						<p>{_ Question with a 5-point scale _} (Likert)</p>
-						<p>
-							{_ Disagree _}
-							<input type="radio" disabled />
-							<input type="radio" disabled />
-							<input type="radio" disabled />
-							<input type="radio" disabled />
-							<input type="radio" disabled />
-							{_ Agree _}
-						</p>
-					</div>
-					<div class="col-lg-4 col-md-4" data-block-type='survey_thurstone'>
-						<p>{_ Multiple choice or quiz question _} (Thurstone)</p>
-						<p>
-							<input type="checkbox" disabled /> {_ Answer _} 1<br/>
-							<input type="checkbox" disabled /> {_ Answer _} 2<br/>
-							<input type="checkbox" disabled /> {_ Answer _} 3
-						</p>
-					</div>
-					<div class="col-lg-4 col-md-4" data-block-type='survey_matching'>
-						<p>{_ Matching question _}</p>
-						<p>
-							{_ Apple _}<select class="form-control" disabled><option>{_ Red _}</option></select><br/>
-							{_ Milk _} <select class="form-control" disabled><option>{_ White _}</option></select><br/>
-						</p>
-					</div>
-				</div>
-				<hr/>
-				<div class="row">
-					<div class="col-lg-4 col-md-4" data-block-type='survey_narrative'>
-						<div class="form-inline">
-							<p>{_ Fill in the gaps _} ({_ Narrative _})</p>
-							{% with "<input type='text' class='form-control' style='display: inline; float: none;' disabled>" as preview_input %}
-								{% trans "I am {age} years old. I like {flavor} ice cream and my favorite color is {color}."
-									age=preview_input
-									flavor="<select class='form-control' style='display: inline; float: none;' disabled><option>" ++ (_"chocolate"|escape) ++ "</option></select>"
-									color=preview_input
-								%}
-							{% endwith %}
-						</div>
-					</div>
-					<div class="col-lg-4 col-md-4" data-block-type='survey_country'>
-						<p>{_ Select your country _}</p>
-						<p>
-							<select class="form-control" disabled>
-								<option disabled>{_ Country _}</option>
-							</select>
-						</p>
-					</div>
-					<div class="col-lg-4 col-md-4" data-block-type='survey_button'>
-						<p>{_ Button _}<br/>{_ Create jumps to other questions or blocks. _}<br/>
-							<button class="btn btn-default disabled" disabled>{_ Button text _}</button>
-						</p>
-					</div>
-				</div>
-				<hr/>
-				<div class="row">
-					<div class="col-lg-4 col-md-4" data-block-type='header'>
-						<h4>{_ Header _}</h4>
-					</div>
-					<div class="col-lg-4 col-md-4" data-block-type='text'>
-						<p>{_ Text, image, video _}</p>
-						<p>{_ Add an introduction or explanation including uploaded or embedded images or video's. Add full width blocks or set a percentage to combine blocks. _}</p>
-					</div>
-					<div class="col-lg-4 col-md-4" data-block-type='survey_hidden'>
-						<p >{_ Hidden input _}</p>
-						<p>{_ Store a value without showing an input to the respondent. _}</p>
-					</div>
-				</div>
-				{% if m.acl.use.mod_admin %}
-				<hr/>
-				<div class="row">
-					<div class="col-lg-4 col-md-4" data-block-type='survey_category'>
-						<p>{_ Options from a page category _}</p>
-						<p>
-							<input type="checkbox" disabled> {_ First page in category _}<br>
-							<input type="checkbox" disabled> {_ Second page in category _}<br>
-							<input type="checkbox" disabled> {_ Next page in category _}
-						</p>
-					</div>
-					<div class="col-lg-4 col-md-4" data-block-type='survey_upload'>
-						<p>{_ Please upload your file. _}</p>
-						<p>
-							<input class="form-control" style="width:95%" type="file" disabled>
-						</p>
-						<p>{_ Can only be used on the last questions page. _} {_ The uploaded file will be attached to the result email. _}</p>
-					</div>
-					<div class="col-lg-4 col-md-4" data-block-type='page'>
-						<p>{_ Another page, video or image. _}</p>
-						{% image "lib/images/koe.jpg" mediaclass="admin-editor" grey %}
-					</div>
-				</div>
-				{% endif %}
-			</div>
-			<div class="modal-footer">
-				<a href="#" class="btn btn-default" data-dismiss="modal">{_ Cancel _}</a>
-			</div>
-		</div>
-	</div>
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="{_ Close _}"></button>
+                <h3 id="survey-add-title">{_ Add a question or block _}</h3>
+            </div>
+            <div class="modal-body">
+                <p class="help-block">{_ Choose a type to add it to this page. _}</p>
+                <section class="survey-block-group">
+                    <h4>{_ Questions _}</h4>
+                    <div class="survey-block-choices">
+                        <button type="button" class="survey-block-choice" data-block-type="survey_short_answer">
+                            <strong>{_ Short answer _}</strong>
+                            <span>{_ A single line of text, a number, email, phone number or date. _}</span>
+                        </button>
+                        <button type="button" class="survey-block-choice" data-block-type="survey_long_answer">
+                            <strong>{_ Long answer _}</strong>
+                            <span>{_ A longer response with multiple lines of text. _}</span>
+                        </button>
+                        <button type="button" class="survey-block-choice" data-block-type="survey_yesno">
+                            <strong>{_ Yes or no _}</strong>
+                            <span>{_ Choose between two answers. _}</span>
+                        </button>
+                        <button type="button" class="survey-block-choice" data-block-type="survey_thurstone">
+                            <strong>{_ Multiple choice or quiz _}</strong>
+                            <span>{_ Choose one or more answers from a list. _}</span>
+                        </button>
+                        <button type="button" class="survey-block-choice" data-block-type="survey_likert">
+                            <strong>{_ 5-point scale _}</strong>
+                            <span>{_ Rate agreement from disagree to agree. _}</span>
+                        </button>
+                        <button type="button" class="survey-block-choice" data-block-type="survey_matching">
+                            <strong>{_ Matching _}</strong>
+                            <span>{_ Match each item with an answer. _}</span>
+                        </button>
+                        <button type="button" class="survey-block-choice" data-block-type="survey_narrative">
+                            <strong>{_ Fill in the gaps _}</strong>
+                            <span>{_ Complete a sentence with text fields or choices. _}</span>
+                        </button>
+                        <button type="button" class="survey-block-choice" data-block-type="survey_country">
+                            <strong>{_ Country _}</strong>
+                            <span>{_ Choose a country from a list. _}</span>
+                        </button>
+                    </div>
+                </section>
+                <section class="survey-block-group">
+                    <h4>{_ Content and navigation _}</h4>
+                    <div class="survey-block-choices">
+                        <button type="button" class="survey-block-choice" data-block-type="header">
+                            <strong>{_ Heading _}</strong>
+                            <span>{_ Introduce a section of the survey. _}</span>
+                        </button>
+                        <button type="button" class="survey-block-choice" data-block-type="text">
+                            <strong>{_ Text, image, video _}</strong>
+                            <span>{_ Add an introduction or explanation with rich text and media. _}</span>
+                        </button>
+                        <button type="button" class="survey-block-choice" data-block-type="survey_button">
+                            <strong>{_ Button _}</strong>
+                            <span>{_ Create a jump to another question or block. _}</span>
+                        </button>
+                    </div>
+                </section>
+                <section class="survey-block-group">
+                    <h4>{_ Advanced _}</h4>
+                    <div class="survey-block-choices">
+                        <button type="button" class="survey-block-choice" data-block-type="survey_hidden">
+                            <strong>{_ Hidden input _}</strong>
+                            <span>{_ Store a value without showing an input to the respondent. _}</span>
+                        </button>
+                        {% if m.acl.use.mod_admin %}
+                        <button type="button" class="survey-block-choice" data-block-type="survey_category">
+                            <strong>{_ Options from a page category _}</strong>
+                            <span>{_ Use pages in a category as answer options. _}</span>
+                        </button>
+                        <button type="button" class="survey-block-choice" data-block-type="survey_upload">
+                            <strong>{_ File upload _}</strong>
+                            <span>{_ Only on the last questions page. The file is attached to the result email. _}</span>
+                        </button>
+                        <button type="button" class="survey-block-choice" data-block-type="page">
+                            <strong>{_ Existing page or media _}</strong>
+                            <span>{_ Include another page, video or image. _}</span>
+                        </button>
+                        {% endif %}
+                    </div>
+                </section>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">{_ Cancel _}</button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!-- Templates -->
@@ -186,18 +147,31 @@
 </div>
 
 {% javascript %}
+    window.z_survey_editor_tools = new ZSurveyEditorTools(document.getElementById('admin-survey-questions'));
 	$('#admin-survey-questions').on('click', '.block-page a.page-connect', function(event) {
 	    window.zBlockConnectTrigger = this;
 	    z_event("admin-q-block-connect", {});
 	    event.preventDefault();
 	});
 
+    $('#admin-survey-questions').on('click', '.block-page a.page-disconnect', function(event) {
+        event.preventDefault();
+        zAdminDisconnectPage(this);
+    });
+
 	window.zAdminBlockConnectDone = function(v) {
-	    var $block_page = $(window.zBlockConnectTrigger).closest(".block-page");
-	    var target_id = $(".rsc-item-wrapper", $block_page).attr('id');
-	    $("input[type=hidden]", $block_page).val(v.object_id);
-	    z_notify("update", {z_delegate: 'mod_admin', id: v.object_id, z_target_id: target_id});
-	}
+        const block = $(window.zBlockConnectTrigger).closest('.block-page');
+        const preview = block.find('.rsc-item-wrapper');
+        const connected = !!v.object_id;
+        block.find('input[name="blocks[].rsc_id"]').val(v.object_id);
+        block.find('.page-connect').prop('hidden', connected);
+        block.find('.page-disconnect').prop('hidden', !connected);
+        preview.empty();
+        if (connected) {
+            z_notify("update", {z_delegate: 'mod_admin', id: v.object_id, z_target_id: preview.attr('id')});
+        }
+        block.closest('form').trigger('change').trigger('z:editorChange');
+    };
 
 	$('#admin-survey-questions').on('click', '.rsc-item h5 a', function(event) {
 	    var rsc_id = $(this).attr('href').replace('#', '');

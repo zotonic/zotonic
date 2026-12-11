@@ -30,6 +30,9 @@
 {% endblock %}
 
 {% block widget_content_nolang %}
+    <section class="survey-question-options-section">
+        <h4 class="survey-question-section-title">{_ Question options _}</h4>
+
 <div class="row">
     <div class="col-md-5 form-group view-expanded">
         <label class="control-label" for="block-{{name}}-style">{_ Button style _}</label>
@@ -61,11 +64,12 @@
 
 <div class="form-group view-expanded question-options label-floating">
     <input class="form-control" type="text" id="block-{{name}}-target" name="blocks[].target" value="{{ blk.target }}" placeholder="{_ Question label _}" />
-    <label class="control-label" for="block-{{name}}-target">{_ Jump to this question label (must be on an other page below) _}</label>
-    <p class="help-block">{_ Jump to a question on a next page. _} {% trans "Use “{submit}” to create a submit button, or “{stop}” to create a stop button." submit="submit" stop="stop" %}</p>
+    <label class="control-label" for="block-{{name}}-target">{_ Jump to this question label _}</label>
+    <p class="help-block">{_ The first matching question is used, searching from the start of the survey. _} {% trans "Use “{submit}” to create a submit button, or “{stop}” to create a stop button." submit="submit" stop="stop" %}</p>
 </div>
 
 <div class="form-group question-options">
+    {% include "blocks/_admin_survey_question_disabled.tpl" %}
     <div class="checkbox">
         <label>
             <input type="checkbox" id="block-{{name}}-is_hide_result" name="blocks[].is_hide_result" value="1" {% if blk.is_hide_result %}checked="checked"{% endif %} />
@@ -74,5 +78,6 @@
     </div>
 </div>
 
+    </section>
 {% endblock %}
 

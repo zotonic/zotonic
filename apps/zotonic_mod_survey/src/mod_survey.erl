@@ -107,6 +107,18 @@ note that edit-after-submit and submission-count limits depend on the selected
 survey handler storing results in `survey_answers`.
 
 
+Disabled questions
+------------------
+
+Set `is_disabled` on a question block to omit it when taking the survey.
+Disabled questions do not contribute submitted answers or required-answer
+validation. Their blocks and existing answers remain available in results
+editing and exports (subject to the existing hide-from-results setting).
+When respondents change a submission, disabled answers are carried forward from
+the stored row, never from submitted form values. Survey editors can still
+correct disabled answers through the result editor.
+Question page numbers and named jump destinations are preserved.
+
 Editor-only questions
 ---------------------
 
@@ -317,7 +329,10 @@ postbacks, and the `survey_next`, `survey_answer_status`, and
 %% Testing
 -export([
     drop_till_page/2,
-    page_has_feedback_view/2
+    go_page/5,
+    page_has_feedback_view/2,
+    enabled_questions/2,
+    filter_disabled_answers/3
 ]).
 
 -include_lib("zotonic_core/include/zotonic.hrl").
@@ -874,11 +889,14 @@ survey_start(Args, Context) ->
             end
     end.
 
-%% @doc Fetch all the blocks for the specific survey page.
+%% @doc Fetch enabled blocks for a survey page, preserving its page number.
 get_page(Id, Nr, #context{} = Context) when is_integer(Nr) ->
     case m_rsc:p(Id, <<"blocks">>, Context) of
         Qs when is_list(Qs) ->
-            go_page(Nr, Qs, [], exact, Context);
+            case go_page(Nr, Qs, [], exact, Context) of
+                {Page, PageNr} -> {enabled_questions(Page, undefined), PageNr};
+                Other -> Other
+            end;
         _ ->
             []
     end.
@@ -983,9 +1001,9 @@ save_page(SurveyId, Answers, Args, Context) when is_integer(SurveyId) ->
         true ->
             AnswersNoValidate = z_convert:to_list(proplists:get_value(answers_novalidate, Args, [])),
             {SubmittedAnswers, _Submitter0} = get_args(Context),
-            SubmittedAnswers1 = filter_editor_only_answers(
-                SurveyId,
-                group_multiselect(SubmittedAnswers),
+            SubmittedAnswers1 = filter_disabled_answers(
+                m_rsc:p(SurveyId, <<"blocks">>, Context),
+                filter_editor_only_answers(SurveyId, group_multiselect(SubmittedAnswers), Context),
                 Context),
             % Remove the newly submitted question answers from both the validated and the unvalidated lists.
             % The user could be backing through multiple pages, effectively removing the answers from the validated answers.
@@ -1033,10 +1051,15 @@ render_next_page(SurveyId, PageNr, Direction, Answers, History, Editing, Args, C
             {Answers, AnswersNoValidate, proplists:get_value(feedback_submitter, Args)};
         _ ->
             {SubmittedAnswers, Submitter0} = get_args(Context),
-            SubmittedAnswers1 = filter_editor_only_answers(
+            SubmittedAnswers0 = filter_editor_only_answers(
                 SurveyId,
                 group_multiselect(SubmittedAnswers),
                 Context),
+            SubmittedAnswers1 = case Editing of
+                undefined -> filter_disabled_answers(
+                    m_rsc:p(SurveyId, <<"blocks">>, Context), SubmittedAnswers0, Context);
+                _ -> SubmittedAnswers0
+            end,
             % Remove the newly submitted question answers from both the validated and the unvalidated lists.
             % The user could be backing through multiple pages, effectively removing the answers from the validated answers.
             AnswersWithoutSubmitted = lists:foldl(fun({Arg,_Val}, Acc) -> proplists:delete(Arg, Acc) end, Answers, SubmittedAnswers1),
@@ -1078,7 +1101,16 @@ render_next_page(SurveyId, PageNr, Direction, Answers, History, Editing, Args, C
                 Submitter =:= undefined ->
                     {go_page(PageNr, Questions, Answers2, Direction, Context), false};
                 true ->
-                    {go_button_target(Submitter, Questions, Answers2, Context), false}
+                    DisabledSubmitter = case lists:search(fun(Q) ->
+                        maps:get(<<"name">>, Q, undefined) =:= Submitter
+                    end, Questions) of
+                        {value, Button} -> is_question_disabled(Button);
+                        false -> false
+                    end,
+                    case DisabledSubmitter andalso Editing =:= undefined of
+                        true -> {go_page(PageNr, Questions, Answers2, Direction, Context), false};
+                        false -> {go_button_target(Submitter, Questions, Answers2, Context), false}
+                    end
             end,
 
             case Next of
@@ -1120,7 +1152,7 @@ render_next_page(SurveyId, PageNr, Direction, Answers, History, Editing, Args, C
                         {id, SurveyId},
                         {element_id, TargetId},
                         {page_nr, NewPageNr},
-                        {questions, L},
+                        {questions, enabled_questions(L, Editing)},
                         {pages, count_pages(Questions)},
                         {answers, Answers2},
                         {answers_novalidate, AnswersNoValidate2},
@@ -1222,7 +1254,7 @@ has_feedback([B|Bs]) ->
     case is_page_end(B) of
         true -> false;
         false ->
-            case has_feedback_1(B) of
+            case not is_question_disabled(B) andalso has_feedback_1(B) of
                 true -> true;
                 false -> has_feedback(Bs)
             end
@@ -1361,6 +1393,28 @@ group_multiselect([{K,V}|KVs], K1, [V1], Acc) -> group_multiselect(KVs, K, [V], 
 group_multiselect([{K,V}|KVs], K1, V1s, Acc) -> group_multiselect(KVs, K, [V], [{K1,V1s}|Acc]).
 
 
+%% @doc Disabled questions remain in storage, result editing and exports. Filter
+%% only the rendered page, preserving page numbers and named jump destinations.
+-spec enabled_questions([map()], term()) -> [map()].
+enabled_questions(Questions, undefined) ->
+    [ Q || Q <- Questions, not is_question_disabled(Q) ];
+enabled_questions(Questions, _Editing) ->
+    Questions.
+
+is_question_disabled(Question) ->
+    z_convert:to_bool(maps:get(<<"is_disabled">>, Question, false)).
+
+%% @doc Ignore respondent input for disabled questions, including compound inputs.
+-spec filter_disabled_answers([map()] | undefined, list(), z:context()) -> list().
+filter_disabled_answers(Questions, Answers, Context) when is_list(Questions) ->
+    Names = lists:append([
+        question_input_names(Q, Context) || Q <- Questions, is_question_disabled(Q)
+    ]),
+    [ Answer || {Name, _} = Answer <- Answers, not lists:member(Name, Names) ];
+filter_disabled_answers(_Questions, Answers, _Context) ->
+    Answers.
+
+
 %% @doc Ignore submitted values for editor-only questions when the current user
 %% cannot edit the survey. Existing values remain in the accumulated answers.
 filter_editor_only_answers(SurveyId, SubmittedAnswers, Context) ->
@@ -1430,7 +1484,7 @@ go_button_target(Submitter, Questions, Answers, Context) ->
     TargetName = maps:get(<<"target">>, Button, <<>>),
     % The target might be a jump block, evaluate any jump conditions at
     % the block, or just skip if the jump target is a normal question block.
-    case eval_page_jumps(fetch_question_name(Questions, TargetName, 1, in_q), Answers, Context) of
+    case resolve_jump(TargetName, Questions, Answers, [], Context) of
         stop -> stop;
         submit -> submit;
         {error, _} = Error -> Error;
@@ -1449,7 +1503,7 @@ go_page(Nr, Qs, _Answers, exact, _Context) ->
 go_page(Nr, Qs, Answers, forward, Context) ->
     {PrevPageStart, _Nr1} = drop_till_page(Nr - 1, Qs),
     PrevPageEnd = lists:dropwhile(fun(B) -> not is_page_end(B) end, PrevPageStart),
-    case eval_page_jumps({PrevPageEnd, Nr}, Answers, Context) of
+    case eval_page_jumps({PrevPageEnd, Nr}, Qs, Answers, [], Context) of
         stop -> stop;
         submit -> submit;
         {error, _} = Error -> Error;
@@ -1459,28 +1513,35 @@ go_page(Nr, Qs, Answers, forward, Context) ->
     end.
 
 
-eval_page_jumps(stop, _Answers, _Context) ->
+%% Both button and page jumps resolve the first matching name in the complete
+%% survey. Track destinations within this evaluation, allowing backward jumps
+%% to questions but rejecting cycles through page-break rules.
+resolve_jump(Name, Questions, Answers, Visited, Context) ->
+    Target = z_convert:to_binary(Name),
+    case lists:member(Target, Visited) of
+        true ->
+            {error, {jump_cycle, Target}};
+        false ->
+            case fetch_question_name(Questions, Target, 1, in_q) of
+                {[], _Nr} -> {error, {not_found, Name}};
+                NextQsNr -> eval_page_jumps(NextQsNr, Questions, Answers, [Target | Visited], Context)
+            end
+    end.
+
+eval_page_jumps(stop, _Questions, _Answers, _Visited, _Context) ->
     stop;
-eval_page_jumps(submit, _Answers, _Context) ->
+eval_page_jumps(submit, _Questions, _Answers, _Visited, _Context) ->
     submit;
-eval_page_jumps({[], _Nr}, _Answers, _Context) ->
+eval_page_jumps({[], _Nr}, _Questions, _Answers, _Visited, _Context) ->
     submit;
-eval_page_jumps({[Q|L], Nr} = QsNr, Answers, Context) ->
+eval_page_jumps({[Q|L], Nr} = QsNr, Questions, Answers, Visited, Context) ->
     case is_page_end(Q) of
         true ->
             case test(Q, Answers, Context) of
                 ok ->
-                    eval_page_jumps({L, Nr}, Answers, Context);
+                    eval_page_jumps({L, Nr}, Questions, Answers, Visited, Context);
                 {jump, Name} ->
-                    % Go to question 'name', count pagebreaks in between for the new page nr
-                    % Only allow jumping forward to prevent endless loops.
-                    case fetch_question_name(L, z_convert:to_binary(Name), Nr, in_pagebreak) of
-                        stop -> stop;
-                        submit -> submit;
-                        {[], _Nr} -> {error, {not_found, Name}};
-                        NextQsNr ->
-                            eval_page_jumps(NextQsNr, Answers, Context)
-                    end;
+                    resolve_jump(Name, Questions, Answers, Visited, Context);
                 {error, Reason} ->
                     {error, Reason}
             end;
@@ -1666,8 +1727,9 @@ do_submit(SurveyId, Questions, Answers, Editing, SubmitArgs, Context) ->
             {ok, Context1}
     end.
 
-do_submit_1(SurveyId, Questions, Answers, undefined, SubmitArgs, Context) ->
-    {FoundAnswers, Missing} = collect_answers(SurveyId, Questions, Answers, Context),
+do_submit_1(SurveyId, Questions, Answers0, undefined, SubmitArgs, Context) ->
+    Answers = filter_disabled_answers(Questions, Answers0, Context),
+    {FoundAnswers, Missing} = collect_answers(SurveyId, enabled_questions(Questions, undefined), Answers, Context),
     case z_notifier:first(
         #survey_submit{
             id = SurveyId,
@@ -1777,7 +1839,8 @@ uploads(SurveyId, Context) ->
     end,
     [
         Upload
-        || {Name, #upload{} = Upload} <- Qs,
+        || {Name, #upload{} = Upload} <- filter_disabled_answers(
+                m_rsc:p(SurveyId, <<"blocks">>, Context), Qs, Context),
            not lists:member(Name, EditorOnlyNames)
     ].
 
