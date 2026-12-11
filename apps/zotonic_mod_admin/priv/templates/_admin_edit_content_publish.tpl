@@ -17,7 +17,7 @@
     {% button type="submit" id="save_stay" class="btn btn-primary" text=_"Save" title=_"Save this page." disabled=not id.is_editable %}
     {% if id.page_url as page_url %}
         {% if id.is_editable %}
-            {% button type="submit" id="save_view" class="btn btn-default" text=_"Save &amp; view" title=_"Save and view the page." %}
+            {% button type="submit" id="save_view" class="btn btn-default" text=_"View" title=_"View the page." %}
         {% endif %}
 
     {% endif %}
