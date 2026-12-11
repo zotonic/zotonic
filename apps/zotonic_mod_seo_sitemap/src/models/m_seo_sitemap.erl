@@ -30,7 +30,7 @@ Available Model API Paths
 | Method | Path pattern | Description |
 | --- | --- | --- |
 | `get` | `/urlsets/...` | Return sitemap source groups from `seo_sitemap:urlsets/1`, used to build sitemap index entries per source/language set. |
-| `get` | `/urlset/+source/+offset/+limit/...` | Return sitemap URL entries for source `+source` using offset/limit paging (offset defaults to `1`, limit defaults to and is capped at `?URLSET_SIZE`). |
+| `get` | `/urlset/+source/+offset/+limit/...` | Return sitemap URL entries for source `+source` using offset/limit paging (empty or invalid values default to `1` for offset and `?URLSET_SIZE` for limit; both are at least `1`, and limit is capped at `?URLSET_SIZE`). |
 
 `/+name` marks a variable path segment. A trailing `/...` means extra path segments are accepted for further lookups.
 ").
@@ -66,23 +66,23 @@ m_get([ <<"urlsets">> | Rest ], _Msg, Context) ->
     {ok, {seo_sitemap:urlsets(Context), Rest}};
 m_get([ <<"urlset">>, Source, Offset, Limit | Rest ], _Msg, Context) ->
     Source1 = z_convert:to_binary(Source),
-    Offs = case Offset of
-        undefined -> 1;
-        _ ->
-            try z_convert:to_integer(Offset)
-            catch _:_ -> 1
-            end
-    end,
-    Offs1 = erlang:max(1, Offs),
-    Limit1 = case Limit of
-        undefined -> ?URLSET_SIZE;
-        _ ->
-            try z_convert:to_integer(Limit)
-            catch _:_ -> ?URLSET_SIZE
-            end
-    end,
+    Offs1 = paging_integer(Offset, 1),
+    Limit1 = paging_integer(Limit, ?URLSET_SIZE),
     Limit2 = erlang:min(?URLSET_SIZE, Limit1),
     {ok, {seo_sitemap:urlset(Source1, Offs1, Limit2, Context), Rest}}.
+
+%% @doc Normalize paging input before notifying sitemap providers. Empty values
+%% can convert to undefined without throwing an exception.
+-spec paging_integer(Value, Default) -> pos_integer() when
+    Value :: term(),
+    Default :: pos_integer().
+paging_integer(Value, Default) ->
+    try z_convert:to_integer(Value) of
+        N when is_integer(N) -> erlang:max(1, N);
+        _ -> Default
+    catch
+        _:_ -> Default
+    end.
 
 
 %% @doc Return the number of sitemap entries
