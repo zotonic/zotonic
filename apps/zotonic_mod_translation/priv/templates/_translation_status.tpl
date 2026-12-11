@@ -24,7 +24,7 @@
         action={confirm
             text=_"Did you review all texts and correct any mistakes?"
             ok=_"Yes"
-            action={set_value target="trans-status-"++lang_code value=""}
+            action={set_value target="trans-status-"++lang_code value="" trigger_event="change"}
             action={fade_out target="trans-review-" ++ lang_code}
         }
 %}

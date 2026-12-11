@@ -87,7 +87,7 @@
 						  action={script script="$('#save_stay').click();"}
 				 %}
 
-				{% button class="btn btn-default" text=_"Save &amp; view" title=_"Save and view the page."
+				{% button id="save_view_nav" class="btn btn-default" text=_"View" title=_"View the page."
 						  action={script script="$('#save_view').click();"}
 				 %}
 

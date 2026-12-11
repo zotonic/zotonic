@@ -120,6 +120,7 @@
         };
         const dirty = () => { editRevision++; state.dirty = true; };
         const submit = () => {
+            window.jQuery?.(form).data('ui-formdirty')?.checkMutations();
             submittedRevision = editRevision;
             state.pending = true;
             show();
@@ -127,6 +128,7 @@
             timeout = setTimeout(() => { state.pending = false; show(); check(); }, 30000);
         };
         state.finish = version => {
+            window.jQuery?.(form).data('ui-formdirty')?.checkMutations();
             clearTimeout(timeout);
             state.pending = false;
             if (Number.isInteger(version)) {
