@@ -1,39 +1,6 @@
 {% optional include "_translation_tree_init.tpl" %}
-{% if view_location %}
-    {% wire name="admin-edit-view" action={redirect location=view_location} %}
-{% else %}
-    {% wire name="admin-edit-view" postback={view id=id} %}
-{% endif %}
+{% include "_admin_edit_view.tpl" %}
 {% javascript %}
-const editForm = document.getElementById('rscform');
-const updateViewButtons = () => {
-    const dirty = editForm.hasAttribute('data-formdirty');
-    const label = dirty
-        ? '{{ _"Save &amp; view"|unescape|escapejs }}'
-        : '{{ _"View"|escapejs }}';
-    const title = dirty
-        ? '{{ _"Save and view the page."|escapejs }}'
-        : '{{ _"View the page."|escapejs }}';
-    editForm.querySelectorAll('#save_view, #save_view_float').forEach(button => {
-        if (button.textContent !== label) button.textContent = label;
-        button.title = title;
-    });
-};
-// Follow the same dirty flag used by the click handler, including save replies
-// and buttons replaced by a form update.
-new MutationObserver(updateViewButtons).observe(editForm, {
-    attributes: true, attributeFilter: ['data-formdirty'], childList: true, subtree: true
-});
-updateViewButtons();
-
-$('#rscform').on('click', '#save_view, #save_view_float', function (e) {
-    // An unchanged form only needs viewing; keep the normal submit for edits.
-    if (!this.form.hasAttribute('data-formdirty')) {
-        e.preventDefault();
-        z_event('admin-edit-view');
-    }
-});
-
 $('#rscform, #translation-tabs').on('shown.bs.tab', '.language-tabs > li > a[data-toggle="tab"]', function (e) {
 	if (e.target != e.relatedTarget) {
         const showLang = e.target.closest('li').getAttribute('lang');
