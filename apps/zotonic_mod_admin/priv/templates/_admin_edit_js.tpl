@@ -1,5 +1,18 @@
 {% optional include "_translation_tree_init.tpl" %}
+{% if view_location %}
+    {% wire name="admin-edit-view" action={redirect location=view_location} %}
+{% else %}
+    {% wire name="admin-edit-view" postback={view id=id} %}
+{% endif %}
 {% javascript %}
+$('#rscform').on('click', '#save_view, #save_view_float', function (e) {
+    // An unchanged form only needs viewing; keep the normal submit for edits.
+    if (!this.form.hasAttribute('data-formdirty')) {
+        e.preventDefault();
+        z_event('admin-edit-view');
+    }
+});
+
 $('#rscform, #translation-tabs').on('shown.bs.tab', '.language-tabs > li > a[data-toggle="tab"]', function (e) {
 	if (e.target != e.relatedTarget) {
         const showLang = e.target.closest('li').getAttribute('lang');

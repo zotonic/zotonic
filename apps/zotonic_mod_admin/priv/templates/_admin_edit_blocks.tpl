@@ -28,7 +28,7 @@ $('#edit-blocks').sortable({
     },
     stop: function(event, ui) {
         z_editor_add($(this));
-        $(this).closest('form').trigger('change');
+        $(this).closest('form').trigger('z:editorChange');
     }
 })
 .on('click', '.block-remove', function(event) {
@@ -54,7 +54,7 @@ $('#edit-blocks').sortable({
             $block
                 .fadeTo('fast', 0.0)
                 .slideUp('normal', 0.0, function() {
-                    $(this).closest('form').trigger('change');
+                    $(this).closest('form').trigger('z:editorChange');
                     z_editor_remove($(this));
                     $(this).remove();
                 });
@@ -71,7 +71,7 @@ $('#edit-blocks').sortable({
     $block.find(".widget").effect("highlight");
     window.scrollBy(0, $block.position().top - top);
     z_editor_add($block);
-    $block.closest('form').trigger('change');
+    $block.closest('form').trigger('z:editorChange');
 })
 .on('click', '.block-up', function(event) {
     event.stopPropagation();
@@ -83,7 +83,7 @@ $('#edit-blocks').sortable({
     $block.find(".widget").effect("highlight");
     window.scrollBy(0, $block.position().top - top);
     z_editor_add($block);
-    $block.closest('form').trigger('change');
+    $block.closest('form').trigger('z:editorChange');
 });
 
 
