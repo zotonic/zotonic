@@ -79,3 +79,75 @@ test('detached and destroyed widgets do not block navigation', t => {
     f.form.appendTo('body').formdirty('destroy');
     assert.equal(f.navigate(), false);
 });
+
+const mutationsDelivered = () => new Promise(resolve => setImmediate(resolve));
+
+test('adding, removing and reordering controls mark the form dirty', async t => {
+    const f = fixture(t);
+    f.form.append('<div id="block"><input name="blocks[].name" value="new"></div>');
+    await mutationsDelivered();
+    assert.equal(f.navigate(), true);
+    f.submit(); f.saved(2);
+    assert.equal(f.navigate(), false);
+    f.form.prepend(f.form.find('#block'));
+    await mutationsDelivered();
+    assert.equal(f.navigate(), true);
+    f.submit(); f.saved(3);
+    f.form.find('#block').remove();
+    await mutationsDelivered();
+    assert.equal(f.navigate(), true);
+});
+
+test('silent hidden value updates are observed and notify edit-version listeners', async t => {
+    const f = fixture(t);
+    f.form.append('<input type="hidden" name="blocks[].rsc_id" value="1">');
+    f.submit(); f.saved(2);
+    let changes = 0;
+    f.form.on('z:editorChange.test', () => changes++);
+    f.form.find('[name="blocks[].rsc_id"]').val('42');
+    await mutationsDelivered();
+    assert.equal(changes, 1);
+    assert.equal(f.navigate(), true);
+});
+
+test('presentation changes, bookkeeping and disabled templates stay clean', async t => {
+    const f = fixture(t);
+    f.form.append('<div><span>Validation message</span><input name="template" disabled></div>');
+    f.form.find('[name=title]').wrap('<div class="editor-wrapper"></div>');
+    f.form.find('[name=z_edit_version]').attr('value', '2');
+    f.form.find('[name=title]').attr('placeholder', 'Title').hide();
+    await mutationsDelivered();
+    assert.equal(f.navigate(), false);
+});
+
+test('pending mutations are flushed before submit and save acknowledgement', t => {
+    const f = fixture(t);
+    f.form.append('<input name="added">');
+    f.submit(); f.saved(2);
+    assert.equal(f.navigate(), false);
+    f.submit();
+    f.form.append('<input name="added-during-save">');
+    f.saved(3);
+    assert.equal(f.navigate(), true);
+});
+
+test('changing select options and enabling submitted fields mark dirty', async t => {
+    const f = fixture(t);
+    f.form.append('<select name="choice"><option value="1">One</option></select><input name="extra" disabled>');
+    f.submit(); f.saved(2);
+    f.form.find('select').append('<option value="2">Two</option>');
+    await mutationsDelivered();
+    assert.equal(f.navigate(), true);
+    f.submit(); f.saved(3);
+    f.form.find('[name=extra]').prop('disabled', false);
+    await mutationsDelivered();
+    assert.equal(f.navigate(), true);
+});
+
+test('destroying the widget disconnects mutation tracking', async t => {
+    const f = fixture(t);
+    f.form.formdirty('destroy');
+    f.form.append('<input name="new">');
+    await mutationsDelivered();
+    assert.equal(f.form.is('[data-formdirty]'), false);
+});

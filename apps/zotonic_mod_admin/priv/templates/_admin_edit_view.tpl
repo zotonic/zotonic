@@ -29,6 +29,8 @@
     updateViewButtons();
 
     $('#rscform').on('click', '#save_view[type=submit], #save_view_float[type=submit]', function (e) {
+        // Flush changes made in this task before the observer callback runs.
+        $(this.form).data('ui-formdirty')?.checkMutations();
         // An unchanged form only needs viewing; keep the normal submit for edits.
         if (!this.form.hasAttribute('data-formdirty')) {
             e.preventDefault();

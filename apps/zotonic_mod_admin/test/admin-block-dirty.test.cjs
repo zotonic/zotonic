@@ -76,3 +76,30 @@ test('dragging a block marks edits when sorting finishes', t => {
     assert.equal(f.dirty(), true);
     assert.equal(f.changes(), 1);
 });
+
+for (const disconnect of [false, true]) {
+    test(`${disconnect ? 'disconnecting' : 'connecting'} a page block marks edits`, t => {
+        const f = fixture(t);
+        f.w.$('#first').append(`<div class="block-page">
+            <input type="hidden" name="blocks[].rsc_id" value="${disconnect ? '42' : ''}">
+            <div class="rsc-item-wrapper" id="page-preview"></div>
+            <a class="page-connect" href="#"></a><a class="page-disconnect" href="#"></a>
+            </div>`);
+        const notifications = [];
+        f.w.z_notify = (message, args) => notifications.push({ message, args });
+        f.w.z_event = () => {};
+        assert.equal(f.dirty(), false);
+        if (disconnect) {
+            f.w.$('#first .page-disconnect').trigger('click');
+        } else {
+            f.w.$('#first .page-connect').trigger('click');
+            assert.equal(f.dirty(), false);
+            f.w.zAdminBlockConnectDone({ object_id: 42 });
+        }
+        assert.equal(f.w.$('#first input').val(), disconnect ? '' : '42');
+        assert.equal(f.dirty(), true);
+        assert.equal(f.changes(), 1);
+        assert.equal(notifications.length, 1);
+        assert.equal(notifications[0].args.z_target_id, 'page-preview');
+    });
+}

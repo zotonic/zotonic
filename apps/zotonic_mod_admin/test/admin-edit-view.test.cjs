@@ -16,12 +16,16 @@ function fixture(t) {
     const w = dom.window;
     t.after(() => w.close());
     w.eval(readFileSync(join(__dirname, '../../zotonic_mod_base/priv/lib/js/apps/jquery-latest.js'), 'utf8'));
+    w.eval(readFileSync(join(__dirname, '../../zotonic_mod_base/priv/lib/js/apps/jquery-ui-latest.min.js'), 'utf8'));
+    w.eval(readFileSync(join(__dirname, '../../zotonic_mod_base/priv/lib/js/modules/z.formdirty.js'), 'utf8'));
     let views = 0;
     w.z_event = name => { assert.equal(name, 'admin-edit-view'); views++; };
     const loadForm = () => {
         w.document.getElementById('editcol').innerHTML = `<form id="rscform">
+            <input type="hidden" name="blocks[].rsc_id" value="1">
             <button type="submit" id="save_view"></button>
             <button type="submit" id="save_view_float"></button></form>`;
+        w.$('#rscform').formdirty();
         w.eval(script);
         return w.document.getElementById('rscform');
     };
@@ -63,4 +67,17 @@ test('unchanged buttons view directly; changed forms retain submission', t => {
     f.w.document.getElementById('save_view').click();
     assert.equal(submissions, 1);
     assert.equal(f.views(), 2);
+});
+
+test('View flushes a silent hidden-field mutation before deciding whether to save', t => {
+    const f = fixture(t);
+    const form = f.loadForm();
+    let submissions = 0;
+    form.addEventListener('submit', event => { event.preventDefault(); submissions++; });
+    f.w.$('input[name="blocks[].rsc_id"]').val('42');
+    // Click in the same task, before MutationObserver delivery.
+    f.w.document.getElementById('save_view').click();
+    assert.equal(submissions, 1);
+    assert.equal(f.views(), 0);
+    assert.equal(form.hasAttribute('data-formdirty'), true);
 });
