@@ -9,6 +9,67 @@
 
 -include_lib("zotonic_core/include/zotonic.hrl").
 
+score_operation(Args) ->
+    case proplists:get_value(is_undo, Args, false) of
+        true -> undo;
+        false -> recalculate
+    end.
+
+score_error(Reason, Context) ->
+    Message = case Reason of
+        eacces -> ?__("You are not allowed to change these results.", Context);
+        stale -> ?__("The survey or its results changed. Preview the scores again.", Context);
+        edited -> ?__("A result was edited after recalculation. Undo would overwrite those changes, so no scores were restored.", Context);
+        _ -> ?__("Could not update the scores. No results were changed.", Context)
+    end,
+    z_render:growl_error(Message, Context).
+
+%% Send progress to the initiating browser via the existing MQTT transport.
+%% The notification context is independent of the scoring transaction.
+run_scores(Id, Operation, Token, Target, Context) ->
+    Progress = fun(Done, Total) ->
+        Render = #render{
+            template = "_survey_score_progress.tpl",
+            vars = [{done, Done}, {total, Total}, {is_undo, Operation =:= undo}]
+        },
+        z_transport:reply_actions(z_render:update(Target, Render, Context))
+    end,
+    Result = survey_regrade:confirm(Id, Operation, Token, Progress, Context),
+    Reply = case Result of
+        {ok, #{changed := Changed, total := Total}} ->
+            z_render:dialog(?__("Scores updated", Context), "_survey_score_progress.tpl",
+                [{done, Total}, {total, Total}, {changed, Changed}, {is_undo, Operation =:= undo},
+                 {backdrop, static}, {keyboard, false}], Context);
+        {error, Reason} ->
+            score_error(Reason, z_render:dialog_close(Context));
+        {rollback, _} ->
+            score_error(rollback, z_render:dialog_close(Context))
+    end,
+    z_transport:reply_actions(Reply).
+
+event(#postback{message={preview_scores, Args}}, Context) ->
+    Id = proplists:get_value(id, Args),
+    Operation = score_operation(Args),
+    case survey_regrade:preview(Id, Operation, Context) of
+        {ok, Summary} ->
+            Title = case Operation of
+                recalculate -> ?__("Recalculate scores?", Context);
+                undo -> ?__("Undo score recalculation?", Context)
+            end,
+            z_render:dialog(Title, "_dialog_survey_scores.tpl",
+                [{id, Id}, {preview, Summary}, {is_undo, Operation =:= undo},
+                 {backdrop, static}, {keyboard, false}], Context);
+        {error, Reason} ->
+            score_error(Reason, Context)
+    end;
+event(#postback{message={confirm_scores, Args}}, Context) ->
+    Id = proplists:get_value(id, Args),
+    Token = proplists:get_value(token, Args),
+    Operation = score_operation(Args),
+    Target = proplists:get_value(progress, Args),
+    Async = z_context:prune_for_async(Context),
+    z_proc:spawn_md(fun() -> run_scores(Id, Operation, Token, Target, Async) end),
+    Context;
 event(#postback{message={insert_block, Args}}, Context) ->
     {id, QId} = proplists:lookup(id, Args),
     Id = m_rsc:rid(QId, Context),

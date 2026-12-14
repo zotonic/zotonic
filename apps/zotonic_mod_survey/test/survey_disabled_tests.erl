@@ -33,6 +33,73 @@ visibility_and_results_editing_test() ->
         [{<<"old">>, <<"historical">>}, {<<"active">>, <<"current">>}], #context{}),
     ?assertEqual([{<<"old">>, <<"historical">>}], proplists:get_value(<<"old">>, Found)).
 
+disabled_questions_max_points_test() ->
+    Active = scored_question(<<"active">>),
+    Disabled = Active#{<<"name">> => <<"old">>, <<"is_disabled">> => <<"1">>},
+    ok = meck:new(m_rsc, [passthrough, no_link]),
+    try
+        ok = meck:expect(m_rsc, p, fun
+            (1, <<"blocks">>, _) -> [Disabled, Active];
+            (2, <<"blocks">>, _) -> [Disabled, Active#{<<"is_disabled">> => true}]
+        end),
+        ?assertEqual(1, survey_test_results:max_points(1, #context{})),
+        ?assertEqual(0, survey_test_results:max_points(2, #context{})),
+        ok = meck:expect(m_rsc, p_no_acl, fun
+            (1, blocks, _) -> [Disabled, Active, Active#{<<"answers">> => []}];
+            (1, survey_test_percentage, _) -> <<"75">>
+        end),
+        Correct = [{answer, [<<"yes">>]}],
+        Answers = [
+            {<<"old">>, [{block, <<"old">>}, {points, 1} | Correct]},
+            {<<"active">>, [{block, <<"active">>} | Correct]}
+        ],
+        ?assertMatch(#{<<"points">> := 1, <<"max_points">> := 1, <<"pass_percentage">> := 75},
+                     survey_test_results:submission(1, Answers, #context{}))
+    after
+        meck:unload(m_rsc)
+    end.
+
+scored_question(Name) ->
+    #{
+        <<"type">> => <<"survey_thurstone">>,
+        <<"name">> => Name,
+        <<"is_test">> => true,
+        <<"answers">> => [#{<<"value">> => <<"yes">>, <<"is_correct">> => true, <<"points_int">> => 1}]
+    }.
+
+attainable_maximum_test() ->
+    Question = scored_question(<<"q">>),
+    Wrong = #{<<"value">> => <<"no">>, <<"is_correct">> => false, <<"points_int">> => 9},
+    Block = Question#{<<"answers">> => [Wrong | maps:get(<<"answers">>, Question)]},
+    ?assertEqual(1, survey_q_thurstone:test_max_points(Block)),
+    ?assertEqual(0, survey_q_thurstone:test_max_points(Block#{<<"answers">> => [Wrong]})),
+    %% Multiple choice also awards points for correctly omitted options.
+    ?assertEqual(10, survey_q_thurstone:test_max_points(Block#{<<"input_type">> => <<"multi">>})).
+
+score_snapshot_test() ->
+    C = z_acl:logon(1, z_context:new(zotonic_site_testsandbox)),
+    Result = z_db:transaction(fun(Admin) ->
+        Active = scored_question(<<"active">>),
+        Old = scored_question(<<"old">>),
+        {ok, Id} = m_rsc:insert(#{category_id => survey, survey_test_percentage => 75,
+            blocks => [Active, Old]}, Admin),
+        Answers = [{<<"active">>, [{block, <<"active">>}, {answer, [<<"yes">>]}]}],
+        {ok, AnswerId} = m_survey:insert_survey_submission(Id, 1, undefined, Answers, Admin),
+        {ok, Id} = m_rsc:update(Id, #{blocks => [Active], survey_test_percentage => 40}, Admin),
+        Score = #{<<"max_points">> => 2, <<"pass_percentage">> => 75,
+                  <<"percentage">> => 50, <<"is_passed">> => false},
+        ?assertEqual(Score, proplists:get_value(score, m_survey:single_result(Id, AnswerId, Admin))),
+        [Row] = m_survey:list_results(Id, Admin),
+        ?assertEqual(Score, proplists:get_value(score, Row)),
+        {ok, AnswerId} = m_survey:replace_survey_submission(Id, AnswerId, Answers, Admin),
+        Updated = m_survey:single_result(Id, AnswerId, Admin),
+        ?assertMatch(#{<<"max_points">> := 1, <<"pass_percentage">> := 40,
+                       <<"percentage">> := 100, <<"is_passed">> := true},
+                     proplists:get_value(score, Updated)),
+        {rollback, tested}
+    end, C),
+    ?assertEqual({rollback, tested}, Result).
+
 page_navigation_test() ->
     Disabled = (question(<<"old">>))#{<<"is_disabled">> => true},
     Active = question(<<"active">>),
@@ -66,7 +133,7 @@ submission_and_export_test() ->
     Parent = self(),
     ok = meck:new([m_rsc, z_notifier, z_db], [passthrough, no_link]),
     try
-        ok = meck:expect(m_rsc, p, fun(1, blocks, _) -> Questions end),
+        ok = meck:expect(m_rsc, p, fun(1, _, _) -> Questions end),
         ok = meck:expect(m_rsc, p_no_acl, fun(_, _, _) -> undefined end),
         ok = meck:expect(m_rsc, rid, fun(1, _) -> 1 end),
         ok = meck:expect(z_notifier, first, fun(#survey_submit{} = Msg, _) ->
@@ -88,7 +155,33 @@ submission_and_export_test() ->
         ok = meck:expect(z_db, assoc_props, fun(_, [1], _) -> [Row] end),
         {Headers, _Prompts, [{42, Values}]} = m_survey:survey_results_prompts(1, true, false, Context),
         ?assert(lists:member(<<"old">>, Headers)),
-        ?assertEqual([Date, <<"historical">>, <<"current">>], Values)
+        ?assertEqual([Date, <<"historical">>, <<"current">>], Values),
+
+        %% Legacy, snapshotted and ungraded submissions share the same columns.
+        ok = meck:expect(m_rsc, p, fun
+            (1, _, _) -> [scored_question(<<"active">>)]
+        end),
+        ok = meck:expect(m_rsc, p_no_acl, fun
+            (1, survey_test_percentage, _) -> <<"75">>;
+            (_, _, _) -> undefined
+        end),
+        Legacy = [{points, 1} | Row],
+        Saved = [{max_points, 2}, {pass_percentage, 60} | Legacy],
+        Ungraded = [{max_points, 1}, {pass_percentage, false} | Legacy],
+        NoPoints = [{max_points, 0}, {pass_percentage, 75} | Legacy],
+        ZeroPass = [{max_points, 2}, {pass_percentage, 0} | Legacy],
+        ok = meck:expect(z_db, assoc_props, fun(_, [1], _) ->
+            [Legacy, Saved, Ungraded, NoPoints, ZeroPass]
+        end),
+        {_, _, Data} = m_survey:survey_results_prompts(1, true, false, Context),
+        ?assertEqual([
+            [<<"+">>, <<"1">>, <<"100">>],
+            [<<"-">>, <<"1">>, <<"50">>],
+            [<<>>, <<>>, <<>>],
+            [<<>>, <<>>, <<>>],
+            [<<"+">>, <<"1">>, <<"50">>]
+        ], [lists:sublist(V, 2, 3) || {_, V} <- Data]),
+        ?assertEqual([0, 0, <<>>, <<>>, 0], [lists:last(V) || {_, V} <- Data])
     after
         meck:unload([m_rsc, z_notifier, z_db])
     end.
@@ -164,3 +257,89 @@ protected_compound_answers_test() ->
     ?assertEqual({rollback, tested}, Result).
 
 question(Name) -> #{<<"name">> => Name, <<"type">> => <<"survey_short_answer">>}.
+
+recalculate_and_undo_test() ->
+    C = z_acl:logon(1, z_context:new(zotonic_site_testsandbox)),
+    Result = z_db:transaction(fun(Admin) ->
+        Active = scored_question(<<"active">>),
+        Old = scored_question(<<"old">>),
+        {ok, Id} = m_rsc:insert(#{category_id => survey, survey_test_percentage => 75,
+            blocks => [Active, Old]}, Admin),
+        Answers = [{Name, [{block, Name}, {answer, [<<"yes">>]}]} || Name <- [<<"old">>, <<"active">>]],
+        {ok, A} = m_survey:insert_survey_submission(Id, 1, undefined, Answers, Admin),
+        {ok, B} = z_db:insert(survey_answers, #{survey_id => Id, points => 1,
+            answers => [hd(Answers)]}, Admin),
+        Read = fun(AnswerId) -> m_survey:single_result(Id, AnswerId, Admin) end,
+        Before = Read(A),
+        Legacy = Read(B),
+        {ok, Id} = m_rsc:update(Id, #{blocks => [Active]}, Admin),
+        {ok, #{token := Stale}} = survey_regrade:preview(Id, recalculate, Admin),
+        {ok, Id} = m_rsc:update(Id, #{survey_test_percentage => 80}, Admin),
+        Parent = self(),
+        Progress = fun(Done, Total) -> Parent ! {progress, Done, Total} end,
+        ?assertEqual({error, stale}, survey_regrade:confirm(Id, recalculate, Stale, Progress, Admin)),
+        receive {progress, _, _} -> error(stale_progress) after 0 -> ok end,
+        {ok, #{token := Token, total := 2, lower := 1, failed := 1}} =
+            survey_regrade:preview(Id, recalculate, Admin),
+        ?assertEqual(Before, Read(A)),
+        ?assertNot(survey_regrade:has_revision(Id, Admin)),
+        Anonymous = z_acl:logoff(Admin),
+        ?assertEqual({error, eacces}, survey_regrade:preview(Id, recalculate, Anonymous)),
+        ?assertEqual({error, eacces}, survey_regrade:confirm(Id, recalculate, Token, Anonymous)),
+        {ok, #{changed := 2, total := 2}} = survey_regrade:confirm(Id, recalculate, Token, Progress, Admin),
+        receive {progress, 1, 2} -> ok after 0 -> error(no_progress) end,
+        receive {progress, _, _} -> error(premature_completion) after 0 -> ok end,
+        ?assert(survey_regrade:has_revision(Id, Admin)),
+        ?assertEqual({error, stale}, survey_regrade:confirm(Id, recalculate, Token, Admin)),
+        After = Read(A),
+        ?assertEqual(1, proplists:get_value(points, After)),
+        ?assertEqual(80, proplists:get_value(pass_percentage, After)),
+        ?assertEqual(0, proplists:get_value(points, Read(B))),
+        ?assertEqual(proplists:get_value(submitted, Before), proplists:get_value(submitted, After)),
+        ?assertEqual(hd(Answers), hd(proplists:get_value(answers, After))),
+        {ok, #{token := Undo, passed := 1}} = survey_regrade:preview(Id, undo, Admin),
+        {ok, #{changed := 2, total := 2}} = survey_regrade:confirm(Id, undo, Undo, Progress, Admin),
+        receive {progress, 1, 2} -> ok after 0 -> error(no_undo_progress) end,
+        ?assertNot(survey_regrade:has_revision(Id, Admin)),
+        ?assertEqual(Before, Read(A)),
+        ?assertEqual(proplists:delete(score, Legacy), proplists:delete(score, Read(B))),
+        %% A changed answer key and point value must replace prior annotations.
+        Revised = Active#{<<"answers">> => [
+            #{<<"value">> => <<"no">>, <<"is_correct">> => true, <<"points_int">> => 3}
+        ]},
+        {ok, Id} = m_rsc:update(Id, #{blocks => [Revised]}, Admin),
+        {ok, #{token := Again}} = survey_regrade:preview(Id, recalculate, Admin),
+        ok = survey_regrade:confirm(Id, recalculate, Again, Admin),
+        Regraded = Read(A),
+        ?assertEqual(3, proplists:get_value(max_points, Regraded)),
+        ?assertEqual(0, proplists:get_value(points, Regraded)),
+        ActiveAnswer = proplists:get_value(<<"active">>, proplists:get_value(answers, Regraded)),
+        ?assertEqual([0], proplists:get_all_values(points, ActiveAnswer)),
+        %% Even resubmitting identical answers is a new grading decision.
+        {ok, A} = m_survey:replace_survey_submission(Id, A, Answers, Admin),
+        ?assertEqual({error, edited}, survey_regrade:preview(Id, undo, Admin)),
+        {rollback, tested}
+    end, C),
+    ?assertEqual({rollback, tested}, Result).
+
+undo_only_changed_results_test() ->
+    C = z_acl:logon(1, z_context:new(zotonic_site_testsandbox)),
+    Result = z_db:transaction(fun(Admin) ->
+        {ok, Id} = m_rsc:insert(#{category_id => survey, survey_test_percentage => 75,
+            blocks => [scored_question(<<"q">>)]}, Admin),
+        Answers = [{<<"q">>, [{block, <<"q">>}, {answer, [<<"yes">>]}]}],
+        {ok, A} = m_survey:insert_survey_submission(Id, 1, undefined, Answers, Admin),
+        {ok, Id} = m_rsc:update(Id, #{survey_test_percentage => 80}, Admin),
+        {ok, B} = z_db:insert(survey_answers, #{survey_id => Id, points => 0,
+            max_points => 1, pass_percentage => 80, answers => []}, Admin),
+        {ok, #{token := Token, changed := 1, total := 2}} = survey_regrade:preview(Id, recalculate, Admin),
+        ok = survey_regrade:confirm(Id, recalculate, Token, Admin),
+        %% B already had the right settings and can be edited independently.
+        {ok, B} = m_survey:replace_survey_submission(Id, B, Answers, Admin),
+        {ok, #{token := Undo, total := 1}} = survey_regrade:preview(Id, undo, Admin),
+        ok = survey_regrade:confirm(Id, undo, Undo, Admin),
+        ?assertEqual(75, proplists:get_value(pass_percentage, m_survey:single_result(Id, A, Admin))),
+        ?assertEqual(80, proplists:get_value(pass_percentage, m_survey:single_result(Id, B, Admin))),
+        {rollback, tested}
+    end, C),
+    ?assertEqual({rollback, tested}, Result).

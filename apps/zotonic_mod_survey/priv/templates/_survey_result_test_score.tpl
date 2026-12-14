@@ -1,7 +1,7 @@
-{% if id.survey_test_percentage %}
-    {% if id|survey_test_max_points as max_points %}
-        {% with (result.points / max_points * 100)|round as percentage %}
-            {% with result.points >= max_points * (id.survey_test_percentage / 100) as is_passed %}
+{% if result.score %}
+    {% with result.score.max_points as max_points %}
+        {% with result.score.percentage as percentage %}
+            {% with result.score.is_passed as is_passed %}
                 <section class="survey-result-test-score {% if is_passed %}is-passed{% else %}is-failed{% endif %}"
                          aria-label="{_ Test result _}">
                     <div class="survey-result-test-score__outcome">
@@ -22,10 +22,10 @@
                     </div>
 
                     <div class="survey-result-test-score__threshold">
-                        {% trans "Passing score: {percentage}%" percentage=id.survey_test_percentage %}
+                        {% trans "Passing score: {percentage}%" percentage=result.score.pass_percentage %}
                     </div>
                 </section>
             {% endwith %}
         {% endwith %}
-    {% endif %}
+    {% endwith %}
 {% endif %}

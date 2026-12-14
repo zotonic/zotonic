@@ -70,10 +70,28 @@ no points to the stored total.
 
 `survey_test_results` stores the calculated total in the answer's `points`
 field and annotates the stored answers with their points. Set the survey
-property `survey_test_percentage` to the percentage needed to pass. The
-`survey_show_results` setting controls whether the final page shows only the
+property `survey_test_percentage` to the percentage needed to pass.
+
+Saving or replacing answers stores `max_points` and `pass_percentage` with
+the submission. Editing the survey leaves saved scores unchanged. Results
+without a snapshot use the current maximum and pass mark. The result's
+`score` contains the maximum, pass mark, rounded percentage and `is_passed`
+based on the unrounded score. It is absent for ungraded submissions.
+
+The `survey_show_results` setting controls whether the final page shows only the
 thank-you text, the respondent's result, the respondent's result only after a
 pass, or aggregated results.
+
+In the Results editor, choose **Recalculate scores…** to preview the effect
+of grading stored answers against the saved survey. Confirmation replaces
+points, per-answer scoring annotations and the snapshots. This does not submit
+answers, change submission dates or send email. Disabled and removed questions
+do not count. New questions increase the maximum even for older submissions.
+The dialog reports progress over MQTT to the initiating browser. A full bar
+means the transaction committed. If an update fails, all changes roll back.
+Only the latest recalculation can be undone. Undo leaves new submissions alone
+and refuses to overwrite results edited since recalculation. Deleting a result
+also deletes its scoring revision.
 
 Templates can use `survey_test_max_points` to retrieve the maximum score and
 the `survey_any_correct_answer` and `survey_any_wrong_answer` filters when
@@ -111,8 +129,8 @@ Disabled questions
 ------------------
 
 Set `is_disabled` on a question block to omit it when taking the survey.
-Disabled questions do not contribute submitted answers or required-answer
-validation. Their blocks and existing answers remain available in results
+Disabled questions are excluded from submission, required-answer validation
+and the maximum test score. Their blocks and existing answers remain available in results
 editing and exports (subject to the existing hide-from-results setting).
 When respondents change a submission, disabled answers are carried forward from
 the stored row, never from submitted form values. Survey editors can still
@@ -273,7 +291,7 @@ postbacks, and the `survey_next`, `survey_answer_status`, and
 -mod_title("Survey").
 -mod_description("Create and publish questionnaires.").
 -mod_prio(400).
--mod_schema(8).
+-mod_schema(9).
 -mod_depends([ admin, mod_wires ]).
 -mod_provides([ survey, poll ]).
 -mod_config([
@@ -320,6 +338,7 @@ postbacks, and the `survey_next`, `survey_answer_status`, and
 
     is_page_back_allowed/3,
 
+    enabled_questions/2,
     collect_answers/4,
     render_next_page/8,
     go_button_target/4,
@@ -331,7 +350,6 @@ postbacks, and the `survey_next`, `survey_answer_status`, and
     drop_till_page/2,
     go_page/5,
     page_has_feedback_view/2,
-    enabled_questions/2,
     filter_disabled_answers/3
 ]).
 
@@ -1393,8 +1411,8 @@ group_multiselect([{K,V}|KVs], K1, [V1], Acc) -> group_multiselect(KVs, K, [V], 
 group_multiselect([{K,V}|KVs], K1, V1s, Acc) -> group_multiselect(KVs, K, [V], [{K1,V1s}|Acc]).
 
 
-%% @doc Disabled questions remain in storage, result editing and exports. Filter
-%% only the rendered page, preserving page numbers and named jump destinations.
+%% @doc Omit disabled questions for respondents and maximum score calculation.
+%% Keep all questions when editing results.
 -spec enabled_questions([map()], term()) -> [map()].
 enabled_questions(Questions, undefined) ->
     [ Q || Q <- Questions, not is_question_disabled(Q) ];

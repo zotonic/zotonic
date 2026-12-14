@@ -1885,3 +1885,11 @@ label.block-type {
   outline: 2px solid var(--bs-primary);
   outline-offset: 2px;
 }
+
+.survey-score-progress {
+  display: none;
+}
+
+.survey-score-bar {
+  width: 100%;
+}
