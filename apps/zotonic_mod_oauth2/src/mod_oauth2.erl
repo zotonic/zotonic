@@ -513,8 +513,7 @@ try_bearer(Token, Context) ->
                 text => <<"Could not decode OAuth2 token">>,
                 in => zotonic_mod_oauth2,
                 result => error,
-                reason => Reason,
-                token => Token
+                reason => Reason
             }),
             Context
     end.
