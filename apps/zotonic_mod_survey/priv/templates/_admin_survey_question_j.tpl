@@ -23,8 +23,9 @@
             </div>
         </div>
         <div class="page-jump-actions">
-            <a href="#jump-go" class="btn btn-default btn-xs">{_ Go to question _}</a>
-            <a href="#jump-delete" class="btn btn-default btn-xs" title="{_ Delete page jump _}">{_ Delete _}</a>
+            {# Icon buttons: the icon is a ::before, so the click target stays the link itself. #}
+            <a href="#jump-go" class="survey-jump-icon survey-jump-go" title="{_ Go to question _}">{_ Go to question _}</a>
+            <a href="#jump-delete" class="survey-jump-icon survey-jump-delete" title="{_ Delete page jump _}">{_ Delete page jump _}</a>
         </div>
     </div>
 </li>

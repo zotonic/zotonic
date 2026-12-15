@@ -1,9 +1,9 @@
 
 <ul class="nav nav-tabs">
-  <li class="active"><a href="#survey-basics" data-toggle="tab">{_ Description _}</a></li>
-  <li><a href="#survey-settings" data-toggle="tab">{_ Settings _}</a></li>
-  <li><a href="#survey-questions" data-toggle="tab">{_ Questions _}</a></li>
-  <li><a href="#survey-results" data-toggle="tab">{_ Results _}</a></li>
+  <li class="active"><a href="#survey-basics" data-toggle="tab" data-tab-hash="description">{_ Description _}</a></li>
+  <li><a href="#survey-settings" data-toggle="tab" data-tab-hash="settings">{_ Settings _}</a></li>
+  <li><a href="#survey-questions" data-toggle="tab" data-tab-hash="questions">{_ Questions _}</a></li>
+  <li><a href="#survey-results" data-toggle="tab" data-tab-hash="results">{_ Results _}</a></li>
 </ul>
 
 

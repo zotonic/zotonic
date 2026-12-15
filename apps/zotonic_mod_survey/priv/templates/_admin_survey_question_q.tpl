@@ -20,7 +20,12 @@
         <span class="survey-disabled-marker">{_ Disabled _}</span>
     </header>
     <div class="block-options">
-        {% optional include ["blocks/_admin_edit_block_li_",blk.type,".tpl"]|join name=element_id blk=blk id=id is_new=is_new %}
+        {% if blk.type == "header" %}
+            {# The general header block, plus a survey options column with Hide from results. #}
+            {% include "blocks/_admin_survey_block_li_header.tpl" name=element_id blk=blk id=id is_new=is_new is_copy=is_copy %}
+        {% else %}
+            {% optional include ["blocks/_admin_edit_block_li_",blk.type,".tpl"]|join name=element_id blk=blk id=id is_new=is_new is_copy=is_copy %}
+        {% endif %}
     </div>
 
 	<div class="actions btn-group pull-right">
@@ -34,6 +39,7 @@
 		<ul class="dropdown-menu" role="menu" >
 			<li><a tabindex="-1" href="#question-below">{_ Add question after _}</a></li>
 			<li><a tabindex="-1" href="#question-delete">{_ Delete question _}</a></li>
+			<li><a tabindex="-1" href="#question-copy">{_ Copy question _}</a></li>
 		</ul>
 	</div>
 

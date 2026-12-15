@@ -25,12 +25,20 @@
          <textarea class="form-control" id="block-{{name}}-matching{{ lang_code_for_id }}" name="blocks[].matching{{ lang_code_with_dollar }}" rows="4"
                 placeholder="{_ Apple = Red _} ({{ lang_code }})" >{{ blk.matching|translation:lang_code  }}</textarea>
 
-          {#
-          <p class="help-block">
-            <strong>{_ Example: _}</strong><br>
-            {_ Apple = Red<br>Milk = White<br>Vienna = Austria<br> Flying dutchman = Wagner._}
-          </p>
-          #}
+          {# An example under the field; "read more" unfolds how the pairs work, with more examples. #}
+          <details class="help-block survey-matching-help">
+              <summary>
+                  <strong>{_ Example: _}</strong> <span class="survey-matching-help-first">{_ Banana = yellow _}</span>
+                  <span class="survey-help-more">{_ read more… _}</span>
+              </summary>
+              <p>{_ Put one pair on each line: the item, an equals sign, and its answer. Respondents match each item with the right answer. _}</p>
+              <p class="survey-matching-help-pairs">
+                  {_ Banana = yellow _}<br>
+                  {_ Strawberry = red _}<br>
+                  {_ Blueberry = blue _}<br>
+                  {_ Kiwi = green _}
+              </p>
+          </details>
       </div>
 
       {% include "_admin_block_test_feedback.tpl" %}

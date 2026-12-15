@@ -8,6 +8,26 @@
 
 {% with id.blocks|survey_as_pages as pages %}
 	<div id="admin-survey-questions" data-survey-id="{{ id }}">
+        {# A drawer on the left with the question types: drag one into the survey outline, or click it
+           to add it under the selected question. The list is filled from the question types dialog
+           (#modal-question) by ZSurveyEditor.prototype.drawer. #}
+        <div class="survey-drawer" id="survey-drawer">
+            <button type="button" class="survey-drawer-tab" id="survey-drawer-tab"
+                    aria-expanded="false" aria-controls="survey-drawer-panel"
+                    title="{_ Add questions _}" aria-label="{_ Add questions _}">
+                <span aria-hidden="true">+</span>
+            </button>
+            <aside class="survey-drawer-panel" id="survey-drawer-panel" aria-labelledby="survey-drawer-title" hidden>
+                <div class="survey-drawer-head">
+                    <h3 class="survey-drawer-title" id="survey-drawer-title">{_ Add questions _}</h3>
+                    <button type="button" class="survey-drawer-close" id="survey-drawer-close"
+                            title="{_ Close _}" aria-label="{_ Close _}"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <p class="survey-drawer-hint">{_ Drag a question type into the survey outline, or click it to add it under the selected question. _}</p>
+                <div class="survey-drawer-list"></div>
+            </aside>
+            <div class="survey-drawer-drop" id="survey-drawer-drop" hidden></div>
+        </div>
         {% include "_admin_survey_editor_tools.tpl" %}
         <section class="survey-question-column" aria-label="{_ Questions _}">
         <header class="survey-column-header">
@@ -22,7 +42,7 @@
         <p class="survey-no-pages">{_ No question pages _}</p>
         </div>
 		<ul class="survey-add-actions">
-			<li><a href="#page-append" class="btn btn-default survey-add-action">{_ Add question page _}</a></li>
+			<li><a href="#page-append" class="btn btn-default survey-add-action">{_ Add page _}</a></li>
 		</ul>
         </section>
 	</div>

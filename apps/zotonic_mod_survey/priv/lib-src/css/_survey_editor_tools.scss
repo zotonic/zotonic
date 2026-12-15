@@ -36,8 +36,6 @@
     flex-direction: column;
     overflow: hidden;
     .survey-column-header, .survey-outline-search { flex-shrink: 0; }
-    .survey-outline-search { padding: 1rem; }
-    .survey-outline-search input { margin: 0; }
     .survey-outline {
         flex: 1 1 0;
         min-height: 6rem;
@@ -66,20 +64,11 @@
             padding: 0.65rem;
             font-weight: 600;
         }
-        .survey-outline-page-number {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            min-width: 2.4rem;
-            height: 2.4rem;
-            padding: 0 0.3rem;
+        .survey-outline-page-label {
+            padding: 0.45rem 0.7rem;
             border-radius: 5px;
-            background: var(--z-admin-surface-muted);
-            color: var(--z-admin-text-light);
-            font-size: 0.85em;
         }
-        .is-current .survey-outline-page-number { background: var(--bs-primary); color: var(--bs3-nav-pills-active-color, white); }
+        .is-current .survey-outline-page-label { background: var(--bs-primary); color: var(--bs3-nav-pills-active-color, white); }
         .survey-outline-page-count { margin-inline-start: auto; font-size: 0.8em; color: var(--z-admin-text-light); }
         .survey-outline-page > ul { margin-inline-start: 1.2rem; border-inline-start: 1px solid var(--z-admin-table-border); padding-inline-start: 0.6rem; }
         .survey-outline-question { padding: 0.6rem 0.8rem; margin: 0.2rem 0; }
@@ -157,6 +146,8 @@
 
 .survey-question-scroll {
     padding: 0 1.4rem 1.6rem;
+    // White; the question blocks have their own borders.
+    background: var(--z-admin-surface, #fff);
     > ol.pages { padding: 0; margin: 0; }
     > .survey-no-pages { margin: 1rem 0 0; color: var(--z-admin-text-light); font-size: 0.9em; }
     > ol.pages:has(> li) + .survey-no-pages { display: none; }
@@ -295,7 +286,7 @@
         flex-wrap: wrap;
         gap: 0.3rem;
         flex-shrink: 0;
-        padding: 0 0.75rem 0.65rem;
+        padding: 0.75rem 0.75rem 0.65rem;
         > .btn {
             min-width: 0;
             min-height: 28px;
@@ -308,8 +299,13 @@
         }
     }
     .survey-outline-page-header { display: flex; align-items: center; gap: 0.2rem; }
-    .survey-outline .survey-outline-toggle { flex: 0 0 1.2rem; width: 1.2rem; padding: 0.6rem 0; font-size: 0.85em; }
-    .survey-outline .survey-outline-toggle:disabled { opacity: 0.5; cursor: default; }
+    // A page's bar stays at the top of the outline while its questions scroll under it.
+    .survey-outline .survey-outline-page-header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--survey-outline-background, var(--z-admin-surface, #fff));
+    }
     .survey-outline-page-button { min-width: 0; }
     .survey-outline-questions[hidden] { display: none; }
 }
@@ -370,6 +366,13 @@ dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
     .survey-flow-footer { display: flex; justify-content: flex-end; margin: 0; padding: 0.8rem 1.5rem; }
     .survey-flow-footer::before, .survey-flow-footer::after { display: none; }
     .survey-flow-pages { border-inline-start: 2px solid var(--bs-primary); margin-inline-start: 1rem; padding-inline-start: 1.5rem; }
+    // Details view: the page boxes are as wide as the intro text at the top (or as a page needs,
+    // never wider than the dialog), so the destination buttons are not far away on wide screens.
+    .modal-body:has(> .survey-flow-pages:not([hidden])) {
+        display: grid;
+        grid-template-columns: minmax(0, max-content);
+        align-content: start;
+    }
     .survey-flow-page {
         position: relative;
         margin: 0 0 1.5rem;
@@ -392,10 +395,11 @@ dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
     }
     .survey-flow-routes {
         list-style: none; padding: 0; margin: 0;
-        > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; padding: 0.8rem 1rem; border-top: 1px solid var(--z-admin-table-border); }
+        > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; padding: 0.8rem 1rem; border-top: 1px solid var(--z-admin-table-border); }
         code { white-space: pre-wrap; color: var(--z-admin-text); background: var(--z-admin-surface-muted); }
         .btn { max-width: 100%; text-align: start; white-space: normal; overflow-wrap: anywhere; }
         p { margin: 0.4rem 0 0; font-size: 0.9em; }
+        .survey-flow-destination { justify-self: end; max-width: 22rem; }
         @media (max-width: 600px) { > li { grid-template-columns: 1fr; gap: 0.5rem; } }
     }
     .survey-flow-warning { color: var(--bs-warning-text-emphasis, #664d03); background: var(--bs-warning-bg-subtle, #fff3cd); padding: 0.3rem 0.5rem; border-radius: 3px; }
@@ -487,4 +491,86 @@ dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
     .btn { display: block; width: 100%; margin-bottom: 0.5rem; text-align: start; white-space: normal; }
     .survey-item-name { display: block; }
     .survey-item-caption { display: block; margin-top: 0.2rem; font-size: 0.9em; color: var(--z-admin-text-light); overflow-wrap: anywhere; }
+}
+
+// Outline search: a Material style search field (pill, leading search icon, trailing clear button),
+// opened by the search button next to Collapse.
+.survey-tools {
+    .survey-outline-controls > .survey-search-toggle { min-width: 28px; }
+    .survey-outline-controls > .survey-search-toggle.active {
+        color: #fff;
+        background: var(--bs-primary);
+        border-color: var(--bs-primary);
+    }
+    .survey-outline-search {
+        position: relative;
+        display: flex;
+        align-items: center;
+        margin: 0 0.75rem 0.65rem;
+        &[hidden] { display: none; }
+        .survey-outline-search-icon {
+            position: absolute;
+            left: 14px;
+            color: var(--z-admin-text-light, #777);
+            pointer-events: none;
+        }
+        input.form-control {
+            height: 40px;
+            margin: 0;
+            padding: 0 40px 0 40px;
+            border: 0;
+            border-radius: 20px;
+            background: var(--z-admin-surface-muted, #f1f1f1);
+            box-shadow: none;
+            font-size: 14px;
+            &:focus {
+                background: #fff;
+                box-shadow: 0 0 0 2px var(--bs-primary);
+                outline: 0;
+            }
+            &::-webkit-search-cancel-button { display: none; }
+        }
+        .survey-outline-search-close {
+            position: absolute;
+            right: 4px;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--z-admin-text-light, #777);
+            font-size: 20px;
+            line-height: 1;
+            &:hover { background: var(--z-admin-surface-hover, #e8e8e8); }
+            &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: -2px; }
+        }
+    }
+}
+
+// Outline: page options under a page's questions (icon, plus the options and jumps that are set).
+.survey-tools .survey-outline {
+    .survey-outline-page > .survey-outline-options {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        width: auto;
+        max-width: calc(100% - 1.2rem);
+        // The gear sits centered on the questions' vertical line, right where it ends.
+        margin: 0 0 0.3rem calc(1.2rem - 8.5px);
+        padding: 0 0.8rem 0.3rem 0;
+        color: var(--z-admin-text-light);
+        font-size: 0.8em;
+        line-height: 1.4;
+        > .survey-outline-options-icon { flex: 0 0 18px; display: flex; height: 18px; }
+        > .survey-outline-options-lines { padding-top: 1px; }
+    }
+    .survey-outline-page > ul:has(+ .survey-outline-options) { margin-bottom: 0; padding-bottom: 0.2rem; }
+    .survey-outline-questions[hidden] + .survey-outline-options { display: none; }
+    .survey-outline-options-lines {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        > span { overflow-wrap: anywhere; }
+    }
 }

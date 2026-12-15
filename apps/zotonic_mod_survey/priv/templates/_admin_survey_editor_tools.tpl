@@ -7,10 +7,31 @@
        data-hide-result-confirm="{_ Are you sure you want to hide this question from the results? Its answers are still stored, but they won't show in the results and exports. _}"
        data-editor-only-confirm-title="{_ Only editors can answer? _}"
        data-editor-only-confirm="{_ Are you sure only editors can answer this question? Everyone else sees the question and the editors' answer, but can't change it. _}"
+       data-no-next-confirm-title="{_ Remove the Next button? _}"
+       data-no-next-confirm="{_ Are you sure you want to remove the Next button from this page? People can only leave this page through a button question with a page jump. Without one, they get stuck and their answers aren't submitted. _}"
+       data-no-back-confirm-title="{_ Remove the Back button? _}"
+       data-no-back-confirm="{_ Are you sure you want to remove the Back button from this page? People can't go back from the next page to change their answers here. If a question has correct or wrong feedback, it shows right after this page. _}"
        data-dont-show-again="{_ Don't show this again _}"
        data-collapse="{_ Collapse page _}"
        data-page-jump="{_ Page jump _}"
        data-page="{_ Page _}"
+       data-page-options="{_ Page options _}"
+       data-page-no-next="{_ No Next button _}"
+       data-page-no-back="{_ No Back button _}"
+       data-page-jump-if="{_ if _}"
+       data-jump-builder-if="{_ If _}"
+       data-jump-builder-then="{_ then _}"
+       data-jump-builder-question="{_ Choose a question _}"
+       data-jump-builder-value="{_ Value _}"
+       data-jump-builder-ok="{_ OK _}"
+       data-jump-builder-query="{_ Query: _}"
+       data-jump-builder-missing="{_ Choose a question and a destination first. _}"
+       data-jump-builder-is="{_ is _}"
+       data-jump-builder-is-not="{_ is not _}"
+       data-jump-builder-less="{_ less than _}"
+       data-jump-builder-at-most="{_ at most _}"
+       data-jump-builder-more="{_ more than _}"
+       data-jump-builder-at-least="{_ at least _}"
        data-questions-used="{_ Questions used: _}"
        data-conditions-from="{_ Conditions on: _}"
        data-incoming-condition-help="{_ Go to a condition that refers to this question. _}"
@@ -103,15 +124,22 @@
         <h3>{_ Survey outline _}</h3>
         <span class="survey-outline-count"></span>
     </header>
-    <div class="survey-outline-search">
+    <div class="survey-outline-controls">
+        <button type="button" class="btn btn-default btn-xs survey-show-flow" title="{_ Flow overview _}"><span class="fa fa-sitemap" aria-hidden="true"></span> {_ Flow _}</button>
+        <button type="button" class="btn btn-default btn-xs survey-expand-all" title="{_ Expand all _}"><span class="fa fa-angle-double-down" aria-hidden="true"></span> {_ Expand _}</button>
+        <button type="button" class="btn btn-default btn-xs survey-collapse-all" title="{_ Collapse all _}"><span class="fa fa-angle-double-up" aria-hidden="true"></span> {_ Collapse _}</button>
+        <button type="button" class="btn btn-default btn-xs survey-search-toggle" title="{_ Search _}" aria-label="{_ Search _}"
+                aria-expanded="false" aria-controls="survey-outline-search-box"><span class="fa fa-search" aria-hidden="true"></span></button>
+    </div>
+    {# Opens from the search button; Escape or the clear button closes it and clears the search. #}
+    <div class="survey-outline-search" id="survey-outline-search-box" hidden>
+        <span class="fa fa-search survey-outline-search-icon" aria-hidden="true"></span>
         <label class="sr-only" for="survey-outline-search">{_ Search questions _}</label>
         <input id="survey-outline-search" type="search" class="form-control"
-               placeholder="{_ Name, text, or page number _}" autocomplete="off">
-    </div>
-    <div class="survey-outline-controls">
-        <button type="button" class="btn btn-default btn-xs survey-show-flow">{_ Flow overview _}</button>
-        <button type="button" class="btn btn-default btn-xs survey-expand-all">{_ Expand all _}</button>
-        <button type="button" class="btn btn-default btn-xs survey-collapse-all">{_ Collapse all _}</button>
+               placeholder="{_ Search name, text, or page number _}" autocomplete="off">
+        <button type="button" class="survey-outline-search-close" title="{_ Close search _}" aria-label="{_ Close search _}">
+            <span aria-hidden="true">&times;</span>
+        </button>
     </div>
     <p class="survey-outline-reorder-help help-block">{_ Drag pages or questions to reorder. Clear the search to enable dragging. _}</p>
     <nav class="survey-outline" aria-label="{_ Survey outline _}" tabindex="0"></nav>

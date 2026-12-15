@@ -32,22 +32,23 @@
 	{% with js|survey_page_options as options %}
 	<div class="jumps">
 		<div class="form-group survey-page-options">
+            {# The number comes from the same CSS counter as the page header. #}
             <h4 class="survey-page-options-heading">
-                {_ Page options _}
+                {_ Page _} <span class="survey-page-number"></span> - {_ options _}
             </h4>
-            <p class="survey-page-options-description">{_ Navigation settings for this page. _}</p>
 			{% block survey_page_options %}
 				<label class="checkbox">
 					<input type="checkbox" class="{% if nosubmit %}nosubmit{% endif %}" name="page-options-is_stop_page" {% if options.is_stop_page %}checked{% endif %}>
-					{_ Remove "Next" button. No answers will be submitted unless you add a button jump to a next page. _}
+					{_ No Next button _}
 				</label>
 				<label class="checkbox">
 					<input type="checkbox" class="{% if nosubmit %}nosubmit{% endif %}" name="page-options-is_no_back" {% if options.is_no_back %}checked{% endif %}>
-					{_ No "Back" button to this page. If correct/wrong feedback is filled in, then show it directly after this page. _}
+					{_ No Back button _}
 				</label>
 			{% endblock %}
 		</div>
 
+		<h5 class="survey-page-jumps-heading">{_ Page jumps _}</h5>
 		<ul class="jump-list">
 			{% for blk in js %}
 				{% if blk.target1 or blk.condition1 %}

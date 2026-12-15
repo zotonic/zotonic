@@ -1,6 +1,6 @@
 <div class="checkbox">
     <label>
-        <input type="checkbox" id="block-{{ name }}-is_required" name="blocks[].is_required" value="1" {% if blk.is_required or is_new %}checked="checked"{% endif %}>
+        <input type="checkbox" id="block-{{ name }}-is_required" name="blocks[].is_required" value="1" {% if blk.is_required or (is_new and not is_copy) %}checked="checked"{% endif %}>
         {_ Required _}
     </label>
 </div>

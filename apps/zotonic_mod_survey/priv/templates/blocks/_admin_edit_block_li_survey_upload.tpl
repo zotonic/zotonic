@@ -30,7 +30,7 @@
         <div class="survey-question-settings">
             <div class="checkbox">
                 <label>
-                    <input type="checkbox" id="block-{{name}}-is_image" name="blocks[].is_image" value="1" {% if blk.is_image or is_new %}checked="checked"{% endif %}>
+                    <input type="checkbox" id="block-{{name}}-is_image" name="blocks[].is_image" value="1" {% if blk.is_image or (is_new and not is_copy) %}checked="checked"{% endif %}>
                     {_ Only accept images. _}
                 </label>
             </div>

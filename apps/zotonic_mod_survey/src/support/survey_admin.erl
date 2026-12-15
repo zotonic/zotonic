@@ -75,13 +75,15 @@ event(#postback{message={insert_block, Args}}, Context) ->
     Id = m_rsc:rid(QId, Context),
     Block = z_string:to_name( z_context:get_q(<<"block">>, Context) ),
     Element = z_context:get_q(<<"element">>, Context),
+    {Blk, IsCopy} = copied_block(Block, z_context:get_q(<<"fields">>, Context)),
     Vars = [
         {element_id, Element},
         {id, Id},
         {is_editable, z_acl:rsc_editable(Id, Context)},
         {edit_language, edit_language(Context)},
         {r_language, r_language(Context)},
-        {blk, #{ <<"type">> => Block }},
+        {blk, Blk},
+        {is_copy, IsCopy},
         is_new
     ],
     z_render:update(
@@ -465,6 +467,23 @@ ans(Ans, [Name|Names]) ->
             end
     end.
 
+
+%% @doc A copied question arrives as the form fields of the original question, as
+%% submitted on save. Parse them like a save does; without fields it is a new question.
+copied_block(Block, Fields) when is_binary(Fields), Fields =/= <<>> ->
+    try
+        Qs = [ {K, V} || [K, V] <- z_json:decode(Fields), is_binary(K), is_binary(V) ],
+        case z_props:from_qs(Qs) of
+            {ok, #{ <<"blocks">> := [ Blk | _ ] }} when is_map(Blk) ->
+                {Blk#{ <<"type">> => Block }, true};
+            _ ->
+                {#{ <<"type">> => Block }, false}
+        end
+    catch
+        _:_ -> {#{ <<"type">> => Block }, false}
+    end;
+copied_block(Block, _) ->
+    {#{ <<"type">> => Block }, false}.
 
 edit_language(Context) ->
     case z_context:get_q(<<"edit_language">>, Context) of

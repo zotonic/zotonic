@@ -231,6 +231,7 @@
         this.questionNames = new WeakMap();
         this.collapsedPages = new WeakSet();
         this.manuallyExpandedPages = new WeakSet();
+        this.closedPages = new WeakSet();
         this.dialogTemplate = tools.querySelector('.survey-destination-template');
         this.outlineSearch = tools.querySelector('#survey-outline-search');
         tools.hidden = false;
@@ -262,8 +263,15 @@
             const toggle = event.target.closest('.survey-page-toggle');
             if (toggle) {
                 const page = toggle.closest('.page');
-                this.setQuestionPageExpanded(page, page.classList.contains('survey-page-collapsed'));
+                const before = toggle.getBoundingClientRect().top;
+                const expand = page.classList.contains('survey-page-collapsed');
+                if (expand) this.closedPages.delete(page);
+                this.setQuestionPageExpanded(page, expand);
                 layout();
+                // Keep the clicked label under the mouse: closing a page whose header is stuck
+                // at the top would otherwise move the header out of view.
+                const shift = toggle.getBoundingClientRect().top - before;
+                if (Math.abs(shift) > 1) this.scrollContainer.scrollBy({top: shift, behavior: 'instant'});
             }
         });
         // Delegate so cloned/new pages get the same menu actions.
@@ -279,9 +287,46 @@
         layout();
 
         this.outlineSearch.addEventListener('input', () => this.renderOutline());
+        // The search field is folded away behind a search button next to Collapse.
+        const searchBox = tools.querySelector('.survey-outline-search');
+        const searchToggle = tools.querySelector('.survey-search-toggle');
+        const setSearchOpen = open => {
+            searchBox.hidden = !open;
+            searchToggle.setAttribute('aria-expanded', String(open));
+            searchToggle.classList.toggle('active', open);
+            if (open) {
+                this.outlineSearch.focus();
+            } else {
+                if (this.outlineSearch.value) {
+                    this.outlineSearch.value = '';
+                    this.renderOutline();
+                }
+                searchToggle.focus();
+            }
+        };
+        searchToggle.addEventListener('click', () => setSearchOpen(searchBox.hidden));
+        tools.querySelector('.survey-outline-search-close').addEventListener('click', () => setSearchOpen(false));
+        this.outlineSearch.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                event.stopPropagation();
+                setSearchOpen(false);
+            }
+        });
         tools.querySelector('.survey-show-flow').addEventListener('click', () => this.openFlow());
         this.tools.querySelector('.survey-expand-all').addEventListener('click', () => this.setAllPagesExpanded(true));
-        this.tools.querySelector('.survey-collapse-all').addEventListener('click', () => this.setAllPagesExpanded(false));
+        // Collapse also collapses the pages in the main frame, keeping the current page in view.
+        this.tools.querySelector('.survey-collapse-all').addEventListener('click', () => {
+            this.setAllPagesExpanded(false);
+            const anchor = this.currentNode?.isConnected && this.currentNode.closest('.page') || this.pages.children[0];
+            if (!anchor) return;
+            this.resizeColumns();
+            const header = anchor.querySelector(':scope > .survey-page-header');
+            const top = Math.max(this.viewable.top, header.getBoundingClientRect().top);
+            [...this.pages.children].forEach(page => this.setQuestionPageExpanded(page, false));
+            this.scrollContainer.scrollBy({top: anchor.getBoundingClientRect().top - top, behavior: 'instant'});
+            layout();
+        });
         // Search is not survey content, and Enter must not submit the resource form.
         ['input', 'change'].forEach(type => tools.addEventListener(type, event => event.stopPropagation()));
         tools.addEventListener('keydown', event => {
@@ -365,6 +410,8 @@
         if (!node) return;
         this.currentNode = node;
         const page = node.closest('.page');
+        // The page header in the main frame shows the same selected state as the outline row.
+        [...this.pages.children].forEach(item => item.classList.toggle('is-current', item === page));
         this.outlineButtons?.forEach((control, target) => {
             const active = target === node || target === page;
             control.classList.toggle('is-current', active);
@@ -403,12 +450,16 @@
             this.setPageExpanded(previous, false, false);
         }
         this.followedPage = page;
-        if (this.collapsedPages.has(page)) this.setPageExpanded(page, true, false);
+        // A page closed by a click stays closed while scrolling past it.
+        if (this.collapsedPages.has(page) && !this.closedPages.has(page)) this.setPageExpanded(page, true, false);
         const nav = this.tools.querySelector('.survey-outline');
         const viewport = nav.getBoundingClientRect();
         if (!nav.clientHeight) return;
         const rect = control.getBoundingClientRect();
-        const top = viewport.top + nav.clientTop + 4;
+        // A question must not end up under its page's sticky bar.
+        const stickyBar = control.closest('.survey-outline-questions') ? control.closest('.survey-outline-page')
+            ?.querySelector(':scope > .survey-outline-page-header')?.offsetHeight || 0 : 0;
+        const top = viewport.top + nav.clientTop + 4 + stickyBar;
         const bottom = viewport.top + nav.clientTop + nav.clientHeight - 4;
         if (rect.top < top) nav.scrollTop += rect.top - top;
         else if (rect.bottom > bottom) nav.scrollTop += Math.min(rect.bottom - bottom, rect.top - top);
@@ -467,6 +518,7 @@
                 search: [page, name, ...fields.map(field => plainText(fieldValue(field)))].join(' ')};
         });
         this.pages.querySelectorAll(targetSelector).forEach(input => this.enhanceTarget(input));
+        this.pages.querySelectorAll('.page-jump').forEach(jump => this.jumpBuilder(jump));
         this.pages.querySelectorAll('.question-list > .block input.block-name').forEach(input => {
             if (!this.questionNames.has(input)) this.questionNames.set(input, input.value.trim());
         });
@@ -475,6 +527,184 @@
         this.renderProblems();
         this.validateConditions();
         if (this.dialog?.open) this.renderDestinations();
+    };
+
+    // "If [question] [comparison] [value] then [destination] [OK]" above a jump's Condition.
+    // OK writes the Condition and Destination fields; the created query shows under the row.
+    // The builder's own controls have no name, so they are never saved with the form.
+    const JUMP_OPERATORS = [['==', '=', 'jumpBuilderIs'], ['!=', '≠', 'jumpBuilderIsNot'],
+        ['<', '<', 'jumpBuilderLess'], ['<=', '≤', 'jumpBuilderAtMost'],
+        ['>', '>', 'jumpBuilderMore'], ['>=', '≥', 'jumpBuilderAtLeast']];
+    const NO_ANSWER_TYPES = ['header', 'text', 'survey_button', 'survey_page_break'];
+
+    ZSurveyEditorTools.prototype.jumpBuilder = function (jump) {
+        const details = jump.querySelector('.page-jump-details');
+        const conditionInput = jump.querySelector('.jump-condition');
+        const targetInput = jump.querySelector('.jump-target');
+        if (!details || !conditionInput || !targetInput) return;
+        let builder = details.querySelector(':scope > .survey-jump-builder');
+        const page = jump.closest('.page');
+        const pageIndex = [...this.pages.children].indexOf(page);
+        const blockType = node => node.querySelector('input[name="blocks[].type"]')?.value || '';
+        const questions = this.entries.filter(entry => entry.node.closest('.page') === page && entry.name
+            && !NO_ANSWER_TYPES.includes(blockType(entry.node)));
+        const destinations = [];
+        [...this.pages.children].forEach((other, index) => {
+            if (index <= pageIndex) return;
+            const first = this.entries.find(entry => entry.node.closest('.page') === other && entry.name && !entry.disabled);
+            if (first) destinations.push([first.name, `${this.text.page} ${index + 1} · ${first.name}`]);
+        });
+        destinations.push(['submit', this.text.submit], ['stop', this.text.stop]);
+        const destinationLabel = value => {
+            const known = destinations.find(([name]) => name === value);
+            if (known) return known[1];
+            const entry = this.entries.find(candidate => candidate.name === value);
+            return entry ? `${this.text.page} ${entry.page} · ${value}` : value;
+        };
+        const fillSelect = (select, placeholder, items, keep) => {
+            const value = keep ?? select.value;
+            select.replaceChildren(new Option(placeholder, ''));
+            items.forEach(([value, label]) => select.add(new Option(label, value)));
+            if (value && ![...select.options].some(option => option.value === value)) {
+                select.add(new Option(destinationLabel(value), value));
+            }
+            select.value = value || '';
+        };
+        const decode = value => {
+            const textarea = document.createElement('textarea');
+            textarea.innerHTML = value;
+            return textarea.value;
+        };
+        if (!builder) {
+            builder = document.createElement('div');
+            builder.className = 'survey-jump-builder';
+            const word = text => {
+                const span = document.createElement('span');
+                span.className = 'survey-jump-builder-word';
+                span.textContent = text;
+                return span;
+            };
+            const control = (tag, className, label) => {
+                const element = document.createElement(tag);
+                element.className = 'form-control nosubmit ' + className;
+                element.setAttribute('aria-label', label);
+                return element;
+            };
+            const question = control('select', 'survey-jump-builder-question', this.text.jumpBuilderQuestion);
+            const operator = control('select', 'survey-jump-builder-operator', this.text.jumpBuilderIs);
+            JUMP_OPERATORS.forEach(([op, symbol, label]) => operator.add(new Option(`${symbol}  ${this.text[label]}`, op)));
+            const value = control('input', 'survey-jump-builder-value', this.text.jumpBuilderValue);
+            value.type = 'text';
+            value.placeholder = this.text.jumpBuilderValue;
+            const destination = control('select', 'survey-jump-builder-destination', this.text.choose);
+            const ok = button(this.text.jumpBuilderOk, () => {
+                if (!question.value || !destination.value) {
+                    query.textContent = this.text.jumpBuilderMissing;
+                    query.classList.add('is-warning');
+                    (question.value ? destination : question).focus();
+                    return;
+                }
+                const raw = value.value.trim();
+                const literal = /^-?\d+(\.\d+)?$/.test(raw) ? raw : `'${raw.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+                conditionInput.value = `${question.value} ${operator.value} ${literal}`;
+                targetInput.value = destination.value;
+                [conditionInput, targetInput].forEach(input => {
+                    input.dispatchEvent(new Event('input', {bubbles: true}));
+                    input.dispatchEvent(new Event('change', {bubbles: true}));
+                });
+                this.showJumpQuery(jump);
+            });
+            ok.className = 'btn btn-link btn-sm survey-jump-builder-ok';
+            const query = document.createElement('p');
+            query.className = 'survey-jump-query';
+            query.setAttribute('aria-live', 'polite');
+            builder.append(word(this.text.jumpBuilderIf), question, operator, value,
+                word(this.text.jumpBuilderThen), destination, ok, query);
+            // Keep the builder's typing out of the survey's own change handling.
+            ['input', 'change', 'keydown'].forEach(type => builder.addEventListener(type, event => {
+                if (event.target === value && type === 'keydown' && event.key === 'Enter') {
+                    event.preventDefault();
+                    ok.click();
+                }
+                event.stopPropagation();
+            }));
+            details.prepend(builder);
+            // Go to question and Delete sit at the end of the If row.
+            const actions = details.querySelector(':scope > .page-jump-actions');
+            if (actions) query.before(actions);
+            conditionInput.addEventListener('input', () => this.showJumpQuery(jump));
+            targetInput.addEventListener('change', () => this.showJumpQuery(jump));
+            // Start from the jump's current condition when it is a simple comparison.
+            const match = decode(conditionInput.value).match(/^\s*([A-Za-z_]\w*)\s*(==|!=|<=|>=|<|>)\s*(.*?)\s*$/);
+            builder.dataset.question = match?.[1] || '';
+            if (match) {
+                operator.value = match[2];
+                value.value = match[3].replace(/^(['"])(.*)\1$/, '$2');
+            }
+            builder.dataset.destination = targetInput.value.trim();
+        }
+        const question = builder.querySelector('.survey-jump-builder-question');
+        const destination = builder.querySelector('.survey-jump-builder-destination');
+        // The open menu shows more of each question ("more_chickens - Do you want to see a bonus
+        // chicken fact?"); the closed field a short label of about 30 characters, so OK stays on the line.
+        const clip = (text, length, finishWord) => {
+            if (text.length <= length) return text;
+            const cut = text.slice(0, length) + (finishWord ? text.slice(length).match(/^\S*/)?.[0] || '' : '');
+            return cut.length < text.length ? cut.replace(/[\s.,;:!?-]+$/, '') + '…' : cut;
+        };
+        const labels = entry => {
+            if (!entry.title) return {long: entry.name, short: entry.name};
+            const room = 30 - entry.name.length - 3;
+            return {
+                long: `${entry.name} - ${clip(entry.title, 60, true)}`,
+                short: room >= 4 ? `${entry.name} - ${clip(entry.title, room, false)}` : entry.name
+            };
+        };
+        fillSelect(question, this.text.jumpBuilderQuestion,
+            questions.map(entry => [entry.name, labels(entry).short]),
+            builder.dataset.question || question.value);
+        [...question.options].forEach(option => {
+            const entry = questions.find(candidate => candidate.name === option.value);
+            if (!entry) return;
+            option.dataset.short = labels(entry).short;
+            option.dataset.long = labels(entry).long;
+        });
+        if (!question.dataset.labels) {
+            question.dataset.labels = 'true';
+            const show = which => [...question.options].forEach(option => {
+                if (option.dataset[which]) option.textContent = option.dataset[which];
+            });
+            question.addEventListener('mousedown', () => show('long'));
+            question.addEventListener('keydown', event => {
+                if ([' ', 'Enter', 'ArrowDown', 'ArrowUp'].includes(event.key)) show('long');
+            });
+            ['change', 'blur'].forEach(type => question.addEventListener(type, () => show('short')));
+        }
+        fillSelect(destination, this.text.choose, destinations, builder.dataset.destination || destination.value);
+        delete builder.dataset.question;
+        delete builder.dataset.destination;
+        this.showJumpQuery(jump, destinationLabel);
+    };
+
+    ZSurveyEditorTools.prototype.showJumpQuery = function (jump, destinationLabel) {
+        const query = jump.querySelector('.survey-jump-query');
+        if (!query) return;
+        const decode = document.createElement('textarea');
+        decode.innerHTML = jump.querySelector('.jump-condition').value.trim();
+        const condition = decode.value;
+        const target = jump.querySelector('.jump-target').value.trim();
+        query.classList.remove('is-warning');
+        query.replaceChildren();
+        if (!condition && !target) return;
+        const label = document.createElement('span');
+        label.className = 'survey-jump-query-label';
+        label.textContent = this.text.jumpBuilderQuery;
+        const code = document.createElement('code');
+        code.textContent = condition || '—';
+        const entry = this.entries.find(candidate => candidate.name === target);
+        const where = target === 'stop' ? this.text.stop : target === 'submit' ? this.text.submit
+            : (destinationLabel ? destinationLabel(target) : entry ? `${this.text.page} ${entry.page} · ${target}` : target);
+        query.append(label, ' ', code, ` → ${where || '…'}`);
     };
 
     ZSurveyEditorTools.prototype.offerRenameJumps = function (input) {
@@ -722,33 +952,47 @@
             const item = document.createElement('li');
             item.className = 'survey-outline-page';
             jQuery(item).data('survey-node', page);
-            const pageButton = button('', () => this.go(page));
+            // No caret: clicking a collapsed page opens it; Expand all / Collapse all do the rest.
+            // Clicking an open page closes it, here and in the main frame, and the button stays
+            // under the mouse. Clicking a closed page opens it and goes there.
+            const pageButton = button('', () => {
+                if (!query.trim() && !this.collapsedPages.has(page)) {
+                    const before = pageButton.getBoundingClientRect().top;
+                    const mainHeader = page.querySelector(':scope > .survey-page-header');
+                    const headerTop = mainHeader?.getBoundingClientRect().top;
+                    this.setPageExpanded(page, false);
+                    this.closedPages.add(page);
+                    this.setQuestionPageExpanded(page, false);
+                    this.resizeColumns();
+                    const shift = mainHeader ? mainHeader.getBoundingClientRect().top - headerTop : 0;
+                    if (Math.abs(shift) > 1) this.scrollContainer.scrollBy({top: shift, behavior: 'instant'});
+                    nav.scrollTop += pageButton.getBoundingClientRect().top - before;
+                    return;
+                }
+                this.closedPages.delete(page);
+                if (this.collapsedPages.has(page)) this.setPageExpanded(page, true);
+                this.go(page);
+            });
             pageButton.className = 'survey-outline-page-button';
-            const number = document.createElement('span');
-            number.className = 'survey-outline-page-number';
-            number.textContent = index + 1;
+            // No separate number box: the label itself turns into a blue block when selected.
             const label = document.createElement('span');
+            label.className = 'survey-outline-page-label';
             label.textContent = `${this.text.page} ${index + 1}`;
             const count = document.createElement('span');
             count.className = 'survey-outline-page-count';
             count.textContent = entries.length;
-            pageButton.append(number, label, count);
+            pageButton.append(label, count);
             this.outlineButtons.set(page, pageButton);
             const header = document.createElement('div');
             header.className = 'survey-outline-page-header';
-            const toggle = button('', () => {
-                this.setPageExpanded(page, this.collapsedPages.has(page));
-            });
-            toggle.className = 'survey-outline-toggle';
-            toggle.disabled = !!query.trim();
-            header.append(toggle, pageButton);
+            header.append(pageButton);
             item.append(header);
             const questions = document.createElement('ul');
             questions.className = 'survey-outline-questions';
             questions.id = 'survey-outline-questions-' + page.id;
-            toggle.setAttribute('aria-controls', questions.id);
+            pageButton.setAttribute('aria-controls', questions.id);
             const expanded = !!query.trim() || !this.collapsedPages.has(page);
-            this.updatePageDisclosure(toggle, questions, expanded, index + 1);
+            this.updatePageDisclosure(pageButton, questions, expanded, index + 1);
             jQuery(questions).data('survey-node', page.querySelector('.question-list'));
             if (!page.querySelector('.question-list > li')) {
                 const empty = document.createElement('li');
@@ -784,6 +1028,8 @@
                 matched++;
             });
             item.append(questions);
+            const optionsRow = this.outlinePageOptions(page);
+            if (optionsRow && !query.trim()) item.append(optionsRow);
             list.append(item);
         });
         // Release sortable handlers before replacing the generated outline.
@@ -805,11 +1051,60 @@
         this.selectOutline(this.currentNode?.isConnected ? this.currentNode : this.entries[0]?.node);
     };
 
+    // Under a page's questions: an options icon, plus the page options and jumps that are set,
+    // in small text. Clicking it goes to the page options in the main frame.
+    ZSurveyEditorTools.prototype.outlinePageOptions = function (page) {
+        const options = page.querySelector('.survey-page-options');
+        if (!options) return null;
+        const lines = [];
+        if (options.querySelector('input[name="page-options-is_stop_page"]')?.checked) lines.push(this.text.pageNoNext);
+        if (options.querySelector('input[name="page-options-is_no_back"]')?.checked) lines.push(this.text.pageNoBack);
+        const destination = target => {
+            if (target === 'stop') return this.text.stop;
+            if (target === 'submit') return this.text.submit;
+            const entry = this.entries.find(candidate => candidate.name === target);
+            return entry ? `${this.text.page} ${entry.page} · ${target}` : target || '…';
+        };
+        page.querySelectorAll('.jump-list .page-jump').forEach(jump => {
+            // Stored conditions can contain HTML entities (&#39;); show them as typed.
+            const decode = document.createElement('textarea');
+            decode.innerHTML = jump.querySelector('.jump-condition')?.value.trim() || '';
+            // Readable: "if more_chickens = 0" instead of "more_chickens == '0'".
+            const condition = decode.value
+                .replace(/\s*(==|!=|<=|>=)\s*/g, (match, op) => ` ${({'==': '=', '!=': '≠', '<=': '≤', '>=': '≥'})[op]} `)
+                .replace(/(['"])(.*?)\1/g, '$2');
+            const target = jump.querySelector('.jump-target')?.value.trim();
+            if (condition || target) lines.push(`${condition ? this.text.pageJumpIf + ' ' + condition + ' ' : ''}→ ${destination(target)}`);
+        });
+        const control = button('', () => this.go(options));
+        control.className = 'survey-outline-options';
+        control.title = this.text.pageOptions;
+        control.setAttribute('aria-label', [this.text.pageOptions, ...lines].join(' · '));
+        // A thin-line gear (Font Awesome 4 in the admin has no light icons).
+        const icon = document.createElement('span');
+        icon.className = 'survey-outline-options-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">'
+            + '<path d="M19.44 10.02 L21.86 10.31 L21.86 13.69 L19.44 13.98 L18.66 15.86 L20.17 17.77 L17.77 20.17 L15.86 18.66 L13.98 19.44 L13.69 21.86 L10.31 21.86 L10.02 19.44 L8.14 18.66 L6.23 20.17 L3.83 17.77 L5.34 15.86 L4.56 13.98 L2.14 13.69 L2.14 10.31 L4.56 10.02 L5.34 8.14 L3.83 6.23 L6.23 3.83 L8.14 5.34 L10.02 4.56 L10.31 2.14 L13.69 2.14 L13.98 4.56 L15.86 5.34 L17.77 3.83 L20.17 6.23 L18.66 8.14 Z"/>'
+            + '<circle cx="12" cy="12" r="3.4"/></svg>';
+        control.append(icon);
+        if (lines.length) {
+            const list = document.createElement('span');
+            list.className = 'survey-outline-options-lines';
+            lines.forEach(line => {
+                const text = document.createElement('span');
+                text.textContent = line;
+                list.append(text);
+            });
+            control.append(list);
+        }
+        return control;
+    };
+
     ZSurveyEditorTools.prototype.updatePageDisclosure = function (toggle, questions, expanded, number) {
+        // The page button itself carries the expanded state (there is no caret any more).
         questions.hidden = !expanded;
-        toggle.textContent = expanded ? '▾' : '▸';
-        toggle.setAttribute('aria-expanded', String(expanded));
-        toggle.setAttribute('aria-label', `${expanded ? this.text.collapse : this.text.expand} ${number}`);
+        toggle?.setAttribute('aria-expanded', String(expanded));
     };
 
     // Remember page nodes rather than page numbers, so reordering keeps their state.
@@ -823,7 +1118,7 @@
         else this.collapsedPages.add(page);
         const header = this.outlineButtons.get(page)?.parentElement;
         if (!header) return;
-        this.updatePageDisclosure(header.querySelector('.survey-outline-toggle'),
+        this.updatePageDisclosure(header.querySelector('.survey-outline-page-button'),
             header.nextElementSibling, expanded, this.pageNumber(page));
     };
 
@@ -1492,7 +1787,9 @@
                 open();
             }
         });
-        const choose = button(input.classList.contains('jump-target') ? this.text.chooseShort : this.text.choose, open);
+        // Page jumps have no Choose button: clicking the destination field opens the picker.
+        if (input.classList.contains('jump-target')) return;
+        const choose = button(this.text.choose, open);
         choose.setAttribute('aria-label', this.text.choose);
         choose.classList.add('survey-choose-destination');
         input.after(choose);
@@ -1574,13 +1871,16 @@
         if (!list.children.length) list.textContent = this.text.empty;
     };
 
-    // Ticking "Disable question", "Hide from results" or "Only editors can answer" asks for
+    // Ticking "Disable question", "Hide from results", "Only editors can answer", or the page
+    // options "No Next button" and "No Back button" asks for
     // confirmation first. The box stays unticked until OK; "Don't show this again" is remembered
     // in this browser.
     const confirmOptions = {
         'blocks[].is_disabled': {key: 'zotonic.survey.skipConfirmDisable', title: 'disableConfirmTitle', text: 'disableConfirm'},
         'blocks[].is_hide_result': {key: 'zotonic.survey.skipConfirmHideResult', title: 'hideResultConfirmTitle', text: 'hideResultConfirm'},
-        'blocks[].is_editor_only': {key: 'zotonic.survey.skipConfirmEditorOnly', title: 'editorOnlyConfirmTitle', text: 'editorOnlyConfirm'}
+        'blocks[].is_editor_only': {key: 'zotonic.survey.skipConfirmEditorOnly', title: 'editorOnlyConfirmTitle', text: 'editorOnlyConfirm'},
+        'page-options-is_stop_page': {key: 'zotonic.survey.skipConfirmNoNext', title: 'noNextConfirmTitle', text: 'noNextConfirm'},
+        'page-options-is_no_back': {key: 'zotonic.survey.skipConfirmNoBack', title: 'noBackConfirmTitle', text: 'noBackConfirm'}
     };
 
     ZSurveyEditorTools.prototype.confirmOptionCheck = function (input) {
