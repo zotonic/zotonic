@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-10 16:01\n"
+"PO-Revision-Date: 2026-12-15 10:36\n"
 "Last-Translator: \n"
 "Language-Team: English\n"
 "MIME-Version: 1.0\n"
@@ -1841,7 +1841,7 @@ msgstr "Available"
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:8
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:207
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:18
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:41
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:37
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_recording.tpl:27
 #: zotonic_mod_development/priv/templates/_overlay_template.tpl:3
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_count_back.tpl:2
@@ -2246,7 +2246,7 @@ msgstr "Delete this page..."
 msgid "Deleted tasks."
 msgstr "Tasks deleted."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:32
 msgid "Deleted."
 msgstr "Deleted."
 
@@ -2361,7 +2361,7 @@ msgstr "E-mail address"
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:79
 #: zotonic_mod_admin_config/src/actions/action_admin_config_dialog_config_edit.erl:70
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:3
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:23
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:28
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:21
 #: zotonic_mod_development/priv/templates/_development_template.tpl:17
 #: zotonic_mod_development/priv/templates/_development_template.tpl:22
@@ -2596,7 +2596,7 @@ msgstr "Find Page"
 msgid "Find embedded page references and rebuild their refers connections. This runs in the background."
 msgstr "Find embedded page references and rebuild their refers connections. This runs in the background."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:149
+#: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:150
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:220
 msgid "Find page"
 msgstr "Find page"
@@ -2651,7 +2651,7 @@ msgstr "Generated previews"
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:76
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:94
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:117
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:20
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:24
 msgid "Graph"
 msgstr "Graph"
 
@@ -3736,18 +3736,12 @@ msgstr "Sandbox isolation is available but disabled. Media processing commands r
 msgid "Sandbox isolation is not supported on this system. Local media commands run without isolation."
 msgstr "Sandbox isolation is not supported on this system. Local media commands run without isolation."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:14
 #: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
 msgid "Save &amp; view"
 msgstr "Save &amp; view"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:17
 msgid "Save and view the page."
 msgstr "Save and view the page."
 
@@ -4383,7 +4377,7 @@ msgstr "This page can be connected from other pages. For example it could be an 
 msgid "This page cannot be previewed here. Use “Open in new tab” if available."
 msgstr "This page cannot be previewed here. Use “Open in new tab” if available."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:32
 msgid "This page has been deleted."
 msgstr "This page has been deleted."
 
@@ -4547,8 +4541,8 @@ msgstr "Unreachable"
 #: zotonic_mod_admin/src/mod_admin.erl:1196
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:118
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:182
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:9
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:43
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:8
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:53
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:20
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:23
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:26
@@ -4669,10 +4663,15 @@ msgstr "Uses the Connections setting. Connected resources keep their subscriptio
 msgid "Valid for:"
 msgstr "Valid for:"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish_view.tpl:2
+#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:15
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:146
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:26
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:32
 #: zotonic_mod_development/priv/templates/_development_template.tpl:12
 #: zotonic_mod_development/priv/templates/_development_template_matches.tpl:15
 #: zotonic_mod_development/priv/templates/_development_template_xref.tpl:26
@@ -4713,6 +4712,14 @@ msgstr "View page in new tab"
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:34
 msgid "View status"
 msgstr "View status"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
+#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:18
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+msgid "View the page."
+msgstr "View the page."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_info_directory.tpl:3
 msgid "View this directory in the file manager on the Zotonic server's desktop"
@@ -5684,7 +5691,7 @@ msgstr "Language"
 msgid "Loading ..."
 msgstr "Loading ..."
 
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:180
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:181
 msgid "No page"
 msgstr "No page"
 
@@ -5692,7 +5699,7 @@ msgstr "No page"
 msgid "Show menu"
 msgstr "Show menu"
 
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:182
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:183
 msgid "The page might have been deleted."
 msgstr "The page might have been deleted."
 
@@ -6804,10 +6811,6 @@ msgstr "Are you sure you want to remove the <strong>{{ predicate }}</strong>\n"
 "    connection between <strong>{{ subject }}</strong>\n"
 "          and <strong>{{ object }}</strong>?"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:34
-msgid "Beta"
-msgstr "Beta"
-
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_delete_rsc.predicate.tpl:9
 msgid "Change the predicate on all existing page connections to:"
 msgstr "Change the predicate on all existing page connections to:"
@@ -6832,6 +6835,10 @@ msgstr "Delete is canceled, there are connections with this predicate."
 msgid "Delete predicate and update connections"
 msgstr "Delete predicate and update connections"
 
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:51
+msgid "Dismiss"
+msgstr "Dismiss"
+
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:95
 msgid "Do not find subjects using this predicate’s object titles."
 msgstr "Do not find subjects using this predicate’s object titles."
@@ -6848,7 +6855,7 @@ msgstr "Enter the title of the new predicate:"
 msgid "Filter on predicate"
 msgstr "Filter on predicate"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:159
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:150
 msgid "Filter page connections"
 msgstr "Filter page connections"
 
@@ -6921,8 +6928,8 @@ msgstr "No page connections with the predicate:"
 msgid "No predicates found."
 msgstr "No predicates found."
 
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:52
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:39
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:62
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:35
 msgid "No such page or page not visible."
 msgstr "No such page or page not visible."
 
@@ -6944,7 +6951,7 @@ msgid "Or click <strong>Delete All Connections</strong> to delete all connection
 msgstr "Or click <strong>Delete All Connections</strong> to delete all connections with this predicate."
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:3
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:51
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:47
 msgid "Page connections graph"
 msgstr "Page connections graph"
 
@@ -6952,7 +6959,7 @@ msgstr "Page connections graph"
 msgid "Page connections overview"
 msgstr "Page connections overview"
 
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:36
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:47
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:27
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:24
 #: zotonic_mod_development/priv/templates/_development_dispatch_trace.tpl:8
@@ -6968,6 +6975,14 @@ msgstr "Predicates"
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:71
 msgid "Predicates without connections may still be used in templates or code."
 msgstr "Predicates without connections may still be used in templates or code."
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+msgid "Re-layout"
+msgstr "Re-layout"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+msgid "Rearrange the graph at the current zoom level."
+msgstr "Rearrange the graph at the current zoom level."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15
@@ -7029,6 +7044,7 @@ msgid "Sorry, you are not allowed to insert connections with this predicate."
 msgstr "Sorry, you are not allowed to insert connections with this predicate."
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:26
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:50
 msgid "Step back"
 msgstr "Step back"
 
@@ -7057,10 +7073,6 @@ msgstr "There is already a predicate with this name."
 msgid "This directs the indexers to not include the titles of connected pages with this predicate. Normally titles of connected pages are included, making it possible to eg. find articles by their author’s name."
 msgstr "This directs the indexers to not include the titles of connected pages with this predicate. Normally titles of connected pages are included, making it possible to eg. find articles by their author’s name."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:35
-msgid "This feature is in early development and may not work perfectly."
-msgstr "This feature is in early development and may not work perfectly."
-
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_filter_predicates.tpl:16
 msgid "This filter only affects which predicates are shown in the graph. If a resource has many incoming or outgoing connections, some connections might already be omitted from the graph data due to the edge limit, regardless of which predicates are checked."
 msgstr "This filter only affects which predicates are shown in the graph. If a resource has many incoming or outgoing connections, some connections might already be omitted from the graph data due to the edge limit, regardless of which predicates are checked."
@@ -7069,7 +7081,7 @@ msgstr "This filter only affects which predicates are shown in the graph. If a r
 msgid "This is used to filter the predicates in the <i>Page connections</i> panel and the pages in the connect dialogs."
 msgstr "This is used to filter the predicates in the <i>Page connections</i> panel and the pages in the connect dialogs."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:154
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:49
 msgid "This page has too many connections to display all at once. Only the first 300 incoming or outgoing connections are shown."
 msgstr "This page has too many connections to display all at once. Only the first 300 incoming or outgoing connections are shown."
 
@@ -7080,10 +7092,6 @@ msgstr "This predicate can be used between two pages of the following categories
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:43
 msgid "To category"
 msgstr "To category"
-
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:153
-msgid "Too many connections"
-msgstr "Too many connections"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:30
 msgid "URI"
@@ -7113,11 +7121,11 @@ msgstr "You are not allowed to create this predicate."
 msgid "You can define for which categories the predicate is shown on the edit page.  You can also define which categories of objects will be found when searching for a page to connect to. When you don’t check anything then all categories are valid."
 msgstr "You can define for which categories the predicate is shown on the edit page.  You can also define which categories of objects will be found when searching for a page to connect to. When you don’t check anything then all categories are valid."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:30
 msgid "Zoom In"
 msgstr "Zoom In"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:30
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:31
 msgid "Zoom Out"
 msgstr "Zoom Out"
 
