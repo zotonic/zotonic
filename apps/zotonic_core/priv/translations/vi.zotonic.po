@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-10 16:01\n"
+"PO-Revision-Date: 2026-12-15 10:36\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "MIME-Version: 1.0\n"
@@ -1816,7 +1816,7 @@ msgstr "Khả dụng"
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:8
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:207
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:18
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:41
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:37
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_recording.tpl:27
 #: zotonic_mod_development/priv/templates/_overlay_template.tpl:3
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_count_back.tpl:2
@@ -2221,7 +2221,7 @@ msgstr "Xóa trang này..."
 msgid "Deleted tasks."
 msgstr "Đã xóa tác vụ."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:32
 msgid "Deleted."
 msgstr "Đã xóa."
 
@@ -2336,7 +2336,7 @@ msgstr "Địa chỉ email"
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:79
 #: zotonic_mod_admin_config/src/actions/action_admin_config_dialog_config_edit.erl:70
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:3
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:23
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:28
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:21
 #: zotonic_mod_development/priv/templates/_development_template.tpl:17
 #: zotonic_mod_development/priv/templates/_development_template.tpl:22
@@ -2571,7 +2571,7 @@ msgstr "Tìm trang"
 msgid "Find embedded page references and rebuild their refers connections. This runs in the background."
 msgstr "Tìm tham chiếu đến các trang được nhúng và xây dựng lại các liên kết refers của chúng. Quá trình này chạy ở chế độ nền."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:149
+#: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:150
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:220
 msgid "Find page"
 msgstr "Tìm trang"
@@ -2626,7 +2626,7 @@ msgstr "Các bản xem trước được tạo ra"
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:76
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:94
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:117
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:20
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:24
 msgid "Graph"
 msgstr "Đồ thị"
 
@@ -3711,18 +3711,12 @@ msgstr "Môi trường cô lập khả dụng nhưng bị tắt. Lệnh xử lý
 msgid "Sandbox isolation is not supported on this system. Local media commands run without isolation."
 msgstr "Hệ thống này không hỗ trợ môi trường cô lập. Lệnh xử lý đa phương tiện cục bộ chạy không có cơ chế cô lập."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:14
 #: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
 msgid "Save &amp; view"
 msgstr "Lưu &amp; xem"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:17
 msgid "Save and view the page."
 msgstr "Lưu và xem trang."
 
@@ -4358,7 +4352,7 @@ msgstr "Các trang khác có thể kết nối đến trang này. Ví dụ, tran
 msgid "This page cannot be previewed here. Use “Open in new tab” if available."
 msgstr "Không thể xem trước trang này tại đây. Dùng “Mở trong tab mới” nếu có."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:32
 msgid "This page has been deleted."
 msgstr "Trang này đã bị xóa."
 
@@ -4522,8 +4516,8 @@ msgstr "Không thể liên lạc được"
 #: zotonic_mod_admin/src/mod_admin.erl:1196
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:118
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:182
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:9
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:43
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:8
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:53
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:20
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:23
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:26
@@ -4644,10 +4638,15 @@ msgstr "Sử dụng cài đặt Kết nối. Các tài nguyên được kết n�
 msgid "Valid for:"
 msgstr "Có hiệu lực trong:"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish_view.tpl:2
+#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:15
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:146
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:26
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:32
 #: zotonic_mod_development/priv/templates/_development_template.tpl:12
 #: zotonic_mod_development/priv/templates/_development_template_matches.tpl:15
 #: zotonic_mod_development/priv/templates/_development_template_xref.tpl:26
@@ -4688,6 +4687,14 @@ msgstr "Xem trang trong tab mới"
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:34
 msgid "View status"
 msgstr "Xem trạng thái"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
+#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:18
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+msgid "View the page."
+msgstr "Xem trang này."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_info_directory.tpl:3
 msgid "View this directory in the file manager on the Zotonic server's desktop"
@@ -5659,7 +5666,7 @@ msgstr "Ngôn ngữ"
 msgid "Loading ..."
 msgstr "Đang tải ..."
 
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:180
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:181
 msgid "No page"
 msgstr "Không có trang"
 
@@ -5667,7 +5674,7 @@ msgstr "Không có trang"
 msgid "Show menu"
 msgstr "Hiển thị menu"
 
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:182
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:183
 msgid "The page might have been deleted."
 msgstr "Trang có thể đã bị xóa."
 
@@ -6775,10 +6782,6 @@ msgid "Are you sure you want to remove the <strong>{{ predicate }}</strong>\n"
 "          and <strong>{{ object }}</strong>?"
 msgstr "Bạn có chắc muốn gỡ kết nối <strong>{{ predicate }}</strong> giữa <strong>{{ subject }}</strong> và <strong>{{ object }}</strong>?"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:34
-msgid "Beta"
-msgstr "Beta"
-
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_delete_rsc.predicate.tpl:9
 msgid "Change the predicate on all existing page connections to:"
 msgstr "Đổi vị từ của tất cả kết nối hiện có giữa các trang thành:"
@@ -6803,6 +6806,10 @@ msgstr "Đã hủy việc xóa vì vẫn còn kết nối sử dụng vị từ 
 msgid "Delete predicate and update connections"
 msgstr "Xóa vị từ và cập nhật kết nối"
 
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:51
+msgid "Dismiss"
+msgstr "Bỏ qua"
+
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:95
 msgid "Do not find subjects using this predicate’s object titles."
 msgstr "Không tìm chủ thể dựa trên tiêu đề đối tượng của vị từ này."
@@ -6819,7 +6826,7 @@ msgstr "Nhập tiêu đề của vị từ mới:"
 msgid "Filter on predicate"
 msgstr "Lọc theo vị từ"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:159
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:150
 msgid "Filter page connections"
 msgstr "Lọc kết nối giữa các trang"
 
@@ -6892,8 +6899,8 @@ msgstr "Không có kết nối giữa các trang sử dụng vị từ:"
 msgid "No predicates found."
 msgstr "Không tìm thấy vị từ nào."
 
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:52
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:39
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:62
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:35
 msgid "No such page or page not visible."
 msgstr "Không có trang này hoặc trang không hiển thị."
 
@@ -6915,7 +6922,7 @@ msgid "Or click <strong>Delete All Connections</strong> to delete all connection
 msgstr "Hoặc bấm <strong>Xóa tất cả kết nối</strong> để xóa tất cả kết nối sử dụng vị từ này."
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:3
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:51
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:47
 msgid "Page connections graph"
 msgstr "Đồ thị kết nối giữa các trang"
 
@@ -6923,7 +6930,7 @@ msgstr "Đồ thị kết nối giữa các trang"
 msgid "Page connections overview"
 msgstr "Tổng quan kết nối giữa các trang"
 
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:36
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:47
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:27
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:24
 #: zotonic_mod_development/priv/templates/_development_dispatch_trace.tpl:8
@@ -6939,6 +6946,14 @@ msgstr "Vị từ"
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:71
 msgid "Predicates without connections may still be used in templates or code."
 msgstr "Các vị từ không có liên kết vẫn có thể được sử dụng trong mẫu hoặc mã nguồn."
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+msgid "Re-layout"
+msgstr "Thiết kế lại bố cục"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+msgid "Rearrange the graph at the current zoom level."
+msgstr "Sắp xếp lại biểu đồ ở mức thu phóng hiện tại."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15
@@ -7000,6 +7015,7 @@ msgid "Sorry, you are not allowed to insert connections with this predicate."
 msgstr "Rất tiếc, bạn không được phép thêm kết nối sử dụng vị từ này."
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:26
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:50
 msgid "Step back"
 msgstr "Lùi một bước"
 
@@ -7028,10 +7044,6 @@ msgstr "Đã có vị từ mang tên này."
 msgid "This directs the indexers to not include the titles of connected pages with this predicate. Normally titles of connected pages are included, making it possible to eg. find articles by their author’s name."
 msgstr "Yêu cầu bộ lập chỉ mục không đưa vào tiêu đề của các trang được kết nối bằng vị từ này. Thông thường, tiêu đề trang được kết nối sẽ được đưa vào để có thể tìm bài viết theo tên tác giả, chẳng hạn."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:35
-msgid "This feature is in early development and may not work perfectly."
-msgstr "Tính năng này đang ở giai đoạn phát triển ban đầu và có thể chưa hoạt động hoàn hảo."
-
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_filter_predicates.tpl:16
 msgid "This filter only affects which predicates are shown in the graph. If a resource has many incoming or outgoing connections, some connections might already be omitted from the graph data due to the edge limit, regardless of which predicates are checked."
 msgstr "Bộ lọc này chỉ ảnh hưởng đến vị từ được hiển thị trong đồ thị. Nếu tài nguyên có nhiều kết nối đến hoặc đi, một số kết nối có thể đã bị loại khỏi dữ liệu đồ thị do giới hạn số cạnh, bất kể vị từ nào được đánh dấu."
@@ -7040,7 +7052,7 @@ msgstr "Bộ lọc này chỉ ảnh hưởng đến vị từ được hiển th
 msgid "This is used to filter the predicates in the <i>Page connections</i> panel and the pages in the connect dialogs."
 msgstr "Tùy chọn này dùng để lọc vị từ trong bảng <i>Kết nối của trang</i> và lọc trang trong hộp thoại kết nối."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:154
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:49
 msgid "This page has too many connections to display all at once. Only the first 300 incoming or outgoing connections are shown."
 msgstr "Trang này có quá nhiều kết nối để hiển thị cùng lúc. Chỉ hiển thị 300 kết nối đến hoặc đi đầu tiên."
 
@@ -7051,10 +7063,6 @@ msgstr "Vị từ này có thể được dùng giữa hai trang thuộc các da
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:43
 msgid "To category"
 msgstr "Đến danh mục"
-
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:153
-msgid "Too many connections"
-msgstr "Quá nhiều kết nối"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:30
 msgid "URI"
@@ -7084,11 +7092,11 @@ msgstr "Bạn không được phép tạo vị từ này."
 msgid "You can define for which categories the predicate is shown on the edit page.  You can also define which categories of objects will be found when searching for a page to connect to. When you don’t check anything then all categories are valid."
 msgstr "Bạn có thể chọn danh mục nào hiển thị vị từ trên trang chỉnh sửa và danh mục đối tượng nào được tìm khi tìm trang để kết nối. Nếu không đánh dấu mục nào, mọi danh mục đều hợp lệ."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:30
 msgid "Zoom In"
 msgstr "Phóng to"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:30
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:31
 msgid "Zoom Out"
 msgstr "Thu nhỏ"
 
