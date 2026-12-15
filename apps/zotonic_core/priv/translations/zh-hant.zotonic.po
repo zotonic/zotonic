@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-15 10:35\n"
+"PO-Revision-Date: 2026-12-15 11:55\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Traditional\n"
 "MIME-Version: 1.0\n"
@@ -6951,11 +6951,11 @@ msgstr "即使沒有關聯，謂詞仍可在範本或程式碼中使用。"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
 msgid "Re-layout"
-msgstr "重新排版"
+msgstr "重新配置"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
 msgid "Rearrange the graph at the current zoom level."
-msgstr "在當前的縮放層級下重新排列圖表。"
+msgstr "以目前的縮放比例重新排列關聯圖。"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15

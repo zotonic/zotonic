@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-15 10:35\n"
+"PO-Revision-Date: 2026-12-15 11:55\n"
 "Last-Translator: \n"
 "Language-Team: Swedish\n"
 "MIME-Version: 1.0\n"
@@ -6975,11 +6975,11 @@ msgstr "Predikat utan kopplingar kan fortfarande användas i mallar eller kod."
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
 msgid "Re-layout"
-msgstr "Ny layout"
+msgstr "Ordna om"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
 msgid "Rearrange the graph at the current zoom level."
-msgstr "Omorganisera diagrammet på den aktuella zoomnivån."
+msgstr "Ordna om grafen med aktuell zoomnivå."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-15 10:36\n"
+"PO-Revision-Date: 2026-12-15 11:56\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "MIME-Version: 1.0\n"
@@ -4694,7 +4694,7 @@ msgstr "상태 보기"
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
 msgid "View the page."
-msgstr "페이지를 확인하세요."
+msgstr "페이지를 표시합니다."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_info_directory.tpl:3
 msgid "View this directory in the file manager on the Zotonic server's desktop"
@@ -6951,7 +6951,7 @@ msgstr "연결 관계가 없는 술어는 템플릿이나 코드에서 여전히
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
 msgid "Re-layout"
-msgstr "레이아웃 재구성"
+msgstr "재배치"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
 msgid "Rearrange the graph at the current zoom level."

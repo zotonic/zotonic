@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-15 10:35\n"
+"PO-Revision-Date: 2026-12-15 11:54\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "MIME-Version: 1.0\n"
@@ -4719,7 +4719,7 @@ msgstr "Afficher l'état"
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
 msgid "View the page."
-msgstr ""
+msgstr "Consultez la page."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_info_directory.tpl:3
 msgid "View this directory in the file manager on the Zotonic server's desktop"
@@ -6835,7 +6835,7 @@ msgstr "Supprimer le prédicat et mettre à jour les connexions"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:51
 msgid "Dismiss"
-msgstr ""
+msgstr "Fermer"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:95
 msgid "Do not find subjects using this predicate’s object titles."
@@ -6976,11 +6976,11 @@ msgstr "Les prédicats sans liens peuvent tout de même être utilisés dans les
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
 msgid "Re-layout"
-msgstr ""
+msgstr "Réorganiser"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
 msgid "Rearrange the graph at the current zoom level."
-msgstr ""
+msgstr "Réorganiser le graphe au niveau de zoom actuel."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15

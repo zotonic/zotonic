@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-15 10:36\n"
+"PO-Revision-Date: 2026-12-15 11:55\n"
 "Last-Translator: \n"
 "Language-Team: Romanian\n"
 "MIME-Version: 1.0\n"
@@ -6862,7 +6862,7 @@ msgstr "Ștergeți predicatul și actualizați legăturile"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:51
 msgid "Dismiss"
-msgstr "Ignoră"
+msgstr "Închide"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:95
 msgid "Do not find subjects using this predicate’s object titles."
@@ -7003,11 +7003,11 @@ msgstr "Predicatele fără conexiuni pot fi totuși utilizate în șabloane sau 
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
 msgid "Re-layout"
-msgstr "Reorganizare"
+msgstr "Rearanjează"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
 msgid "Rearrange the graph at the current zoom level."
-msgstr "Reorganizează graficul la nivelul actual de zoom."
+msgstr "Rearanjați graful la nivelul de zoom actual."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15
