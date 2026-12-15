@@ -134,7 +134,7 @@
                       <option value="" {% if not blk.input_type %}selected{% endif %}>{_ Single answer possible _}</option>
                       <option value="select" {% if blk.input_type == "select" %}selected{% endif %}>{_ Drop-down menu _}</option>
                       <option value="multi" {% if blk.input_type == "multi" %}selected{% endif %}>{_ Multiple answers possible _}</option>
-                      <option value="submit" {% if blk.input_type == "submit" %}selected{% endif %}>{_ Submit on clicking an option _}</option>
+                      <option value="submit" {% if blk.input_type == "submit" %}selected{% endif %}>{_ Submit on clicking _}</option>
                     </select>
                 </div>
             </div>

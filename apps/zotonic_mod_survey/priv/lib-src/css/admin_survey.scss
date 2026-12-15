@@ -237,6 +237,59 @@ ol.pages {
     }
 }
 
+// Questions: the question content on the left, a settings column on the right with the
+// move buttons and the question options. A narrow question list keeps the stacked layout.
+.question-list { container: survey-questions / inline-size; }
+@container survey-questions (min-width: 40rem) {
+    .question-list > li.block:has(> .block-options .survey-question-options-section) {
+        --survey-side-width: 16rem;
+        grid-template-columns: minmax(0, 1fr) var(--survey-side-width);
+        // The gray settings column runs the full height of the block.
+        background: linear-gradient(to left,
+            var(--z-admin-surface-muted) var(--survey-side-width),
+            var(--z-admin-table-border) var(--survey-side-width),
+            var(--z-admin-table-border) calc(var(--survey-side-width) + 1px),
+            var(--z-admin-surface) calc(var(--survey-side-width) + 1px));
+
+        > .survey-question-heading { padding-bottom: 0.6rem; }
+        > .actions { justify-self: end; align-self: start; margin: 1rem 1.2rem 0 0; }
+        > .block-options { padding: 0; border-top: 0; }
+
+        // Everything stays in the left column except the question options section. The
+        // language-independent part flows into the grid, so answer lists (Thurstone, Multiple
+        // choice) stay on the left. The options span all rows; the last row is flexible, so a
+        // tall options column adds space below the content instead of between its parts.
+        > .block-options > .widget {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) var(--survey-side-width);
+            grid-template-rows: repeat(20, auto) 1fr;
+            align-items: start;
+
+            // max-width keeps full-width items, such as the answer table, inside the side margins.
+            > *, > .widget-content.nolang > * { grid-column: 1; min-width: 0; max-width: calc(100% - 2.4rem); margin-inline: 1.2rem; }
+            > .widget-content.nolang { display: contents; }
+            > .widget-content:not(.nolang):not(:empty) { padding-bottom: 0.5rem; }
+            > .widget-content.nolang > .survey-question-options-section {
+                grid-column: 2;
+                grid-row: 1 / -1;
+                margin: 0;
+                padding: 0.4rem 1.2rem 1rem;
+            }
+        }
+
+        .widget-content.nolang .survey-question-options-section {
+            > .survey-question-section-title { display: none; }
+            // The column is narrow: Bootstrap grid columns stack instead of sitting side by side.
+            .row { margin-inline: 0; }
+            [class*="col-"] { float: none; width: auto; padding-inline: 0; }
+        }
+    }
+
+    .question-list > li.block:has(> .block-options .survey-question-options-section):has(input[name="blocks[].is_disabled"]:checked) {
+        background: var(--z-admin-surface-muted);
+    }
+}
+
 .survey-question-heading {
     display: flex;
     align-items: center;
@@ -245,13 +298,15 @@ ol.pages {
     min-width: 0;
     padding: 1rem 1.2rem;
 }
-.survey-question-type {
-    border-radius: 4px;
-    padding: 0.3rem 0.6rem;
-    background: var(--z-admin-surface-muted);
+// The question type: a box like the arrow buttons next to it, but not a button.
+.actions > .survey-question-type.btn {
+    cursor: default;
+    pointer-events: none;
     color: var(--z-admin-text-light);
-    font-size: 0.8em;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+    // Lowercase text sits low; lift it to the middle of the arrows, same height.
+    padding-top: 3px;
+    padding-bottom: 7px;
 }
 .survey-incoming-jumps, .survey-incoming-conditions {
     flex: 0 0 100%;
@@ -269,35 +324,31 @@ ol.pages {
         line-height: 1.4;
     }
 }
+// The question name sits in the top-left corner and reads as the block's title;
+// it shows its field border on hover and focus.
 .survey-question-name {
-    flex: 1 1 16rem;
+    flex: 0 1 16rem;
     min-width: 0;
-    label { display: block; margin: 0 0 0.2rem; font-size: 0.8em; color: var(--z-admin-text-light); }
-    .form-control { width: 100%; margin: 0; }
+    .form-control {
+        width: 100%;
+        margin: 0 0 0 -0.4rem;
+        padding-inline: 0.4rem;
+        border-color: transparent;
+        background: transparent;
+        box-shadow: none;
+        font-weight: 600;
+        color: var(--z-admin-text, #333);
+    }
+    .form-control:hover { border-color: var(--z-admin-table-border); }
+    .form-control:focus { border-color: var(--z-admin-table-border); background: var(--z-admin-surface); }
 }
 
-// Reserve badge space so toggling settings does not change header height or wrapping.
+// Reserve badge space so toggling the setting does not change header height or wrapping.
 // Visibility follows the actual setting, including unsaved edits and new questions.
-.survey-required-marker {
-    display: inline-block;
-    visibility: hidden;
-    margin-inline-start: 0.6rem;
-    padding: 0.1rem 0.4rem;
-    border-radius: 3px;
-    background: var(--bs-warning-bg-subtle, #fff3cd);
-    color: var(--bs-warning-text-emphasis, #664d03);
-    border: 1px solid var(--bs-warning-border-subtle, #ffe69c);
-    font-size: 0.9em;
-    font-weight: 600;
-}
-.question-list > .block:has(input[name="blocks[].is_required"]:checked) > .survey-question-heading .survey-required-marker {
-    visibility: visible;
-}
-
+// (Required has no badge: its checkbox in the settings column already shows it.)
 .survey-disabled-marker {
     display: inline-block;
     visibility: hidden;
-    margin-inline-start: 0.6rem;
     padding: 0.1rem 0.4rem;
     border-radius: 3px;
     background: var(--z-admin-surface);
@@ -352,6 +403,22 @@ ol.pages {
         margin: 0;
         width: 1.2rem;
         height: 1.2rem;
+    }
+    // True/False and Yes/No: each option circle sits left of its label field, both options on one row.
+    div:has(> .radio-inline > input.form-control) {
+        display: flex;
+        gap: 1.5rem;
+    }
+    .radio-inline:has(> input.form-control) {
+        display: flex;
+        flex: 1 1 0;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 0;
+        margin: 0;
+        padding-inline-start: 0;
+        > input[type="radio"] { position: static; flex: none; margin: 0; }
+        > input.form-control { float: none; flex: 1; width: auto; min-width: 0; }
     }
     .question-options:has(> .checkbox), .survey-question-settings {
         display: grid;

@@ -46,7 +46,7 @@
           <div class="radio">
               <label>
                   <input type="radio" id="block-{{name}}-input_type" name="blocks[].input_type~{{ name }}" value="submit" {% if blk.input_type == 'submit' %}checked="checked"{% endif %} />
-                  {_ Submit on clicking an option _}
+                  {_ Submit on clicking _}
               </label>
           </div>
 

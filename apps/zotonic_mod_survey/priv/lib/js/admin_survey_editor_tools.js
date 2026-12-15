@@ -297,6 +297,7 @@
         pages.addEventListener('input', () => this.schedule());
         pages.addEventListener('change', event => {
             if (event.target.matches('input.block-name')) this.offerRenameJumps(event.target);
+            this.confirmOptionCheck(event.target);
             this.schedule();
         });
         jQuery(pages).on('sortupdate', () => this.schedule());
@@ -1573,7 +1574,46 @@
         if (!list.children.length) list.textContent = this.text.empty;
     };
 
-    ZSurveyEditorTools.prototype.message = function (input, message, error) {
+    // Ticking "Disable question", "Hide from results" or "Only editors can answer" asks for
+    // confirmation first. The box stays unticked until OK; "Don't show this again" is remembered
+    // in this browser.
+    const confirmOptions = {
+        'blocks[].is_disabled': {key: 'zotonic.survey.skipConfirmDisable', title: 'disableConfirmTitle', text: 'disableConfirm'},
+        'blocks[].is_hide_result': {key: 'zotonic.survey.skipConfirmHideResult', title: 'hideResultConfirmTitle', text: 'hideResultConfirm'},
+        'blocks[].is_editor_only': {key: 'zotonic.survey.skipConfirmEditorOnly', title: 'editorOnlyConfirmTitle', text: 'editorOnlyConfirm'}
+    };
+
+    ZSurveyEditorTools.prototype.confirmOptionCheck = function (input) {
+        const option = input.type === 'checkbox' && input.checked && confirmOptions[input.name];
+        if (!option || input.dataset.surveyConfirmed) return;
+        let skip = false;
+        try { skip = window.localStorage.getItem(option.key) === '1'; } catch (e) { /* storage unavailable */ }
+        if (skip) return;
+
+        input.checked = false;
+        const escape = value => jQuery('<span>').text(value || '').html();
+        const id = 'survey-dont-show-' + Date.now();
+        let dontShowAgain = false;
+        window.z_dialog_confirm({
+            title: escape(this.text[option.title]),
+            text: `<p>${escape(this.text[option.text])}</p>`
+                + `<div class="checkbox"><label><input type="checkbox" id="${id}"> ${escape(this.text.dontShowAgain)}</label></div>`,
+            on_confirm: () => {
+                if (dontShowAgain) {
+                    try { window.localStorage.setItem(option.key, '1'); } catch (e) { /* storage unavailable */ }
+                }
+                input.checked = true;
+                input.dataset.surveyConfirmed = '1';
+                input.dispatchEvent(new Event('change', {bubbles: true}));
+                delete input.dataset.surveyConfirmed;
+            }
+        });
+        // Track the box while the dialog is open: it may be gone by the time OK is handled.
+        document.getElementById(id)?.addEventListener('change', event => { dontShowAgain = event.target.checked; });
+    };
+
+    // A warning is shown in red like an error, but does not mark the input as invalid.
+    ZSurveyEditorTools.prototype.message = function (input, message, error, warning) {
         let output = input.parentElement.querySelector(':scope > .survey-field-message');
         if (!output) {
             output = document.createElement('p');
@@ -1583,7 +1623,7 @@
             input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), output.id].filter(Boolean).join(' '));
         }
         output.textContent = message;
-        output.classList.toggle('text-danger', error);
+        output.classList.toggle('text-danger', Boolean(error || warning));
         input.setAttribute('aria-invalid', error ? 'true' : 'false');
     };
 
@@ -1628,7 +1668,7 @@
             if (input) {
                 const hint = isQuestionIdentifier(entry.name) ? '' : this.text.identifierHint;
                 // Advisory only: existing names and saving remain supported.
-                this.message(input, [duplicate, hint].filter(Boolean).join(' '), false);
+                this.message(input, [duplicate, hint].filter(Boolean).join(' '), false, Boolean(duplicate));
                 if (hint) add(input, hint);
             }
             if (duplicate) add(input || entry.node, duplicate);

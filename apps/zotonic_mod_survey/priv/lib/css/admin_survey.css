@@ -947,12 +947,14 @@ dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
 .survey-flow-dialog .survey-flow-page {
   position: relative;
   margin: 0 0 1.5rem;
-  border: 1px solid var(--z-admin-table-border);
-  border-radius: 6px;
-  overflow-wrap: anywhere;
 }
 .survey-flow-dialog .survey-flow-page:last-child {
   margin-bottom: 0;
+}
+.survey-flow-dialog .survey-flow-page {
+  border: 1px solid var(--z-admin-table-border);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
 }
 .survey-flow-dialog .survey-flow-page::before {
   content: "";
@@ -1557,6 +1559,67 @@ ol.pages > li {
   border-top: 1px solid var(--z-admin-table-border);
 }
 
+.question-list {
+  container: survey-questions/inline-size;
+}
+
+@container survey-questions (min-width: 40rem) {
+  .question-list > li.block:has(> .block-options .survey-question-options-section) {
+    --survey-side-width: 16rem;
+    grid-template-columns: minmax(0, 1fr) var(--survey-side-width);
+    background: linear-gradient(to left, var(--z-admin-surface-muted) var(--survey-side-width), var(--z-admin-table-border) var(--survey-side-width), var(--z-admin-table-border) calc(var(--survey-side-width) + 1px), var(--z-admin-surface) calc(var(--survey-side-width) + 1px));
+  }
+  .question-list > li.block:has(> .block-options .survey-question-options-section) > .survey-question-heading {
+    padding-bottom: 0.6rem;
+  }
+  .question-list > li.block:has(> .block-options .survey-question-options-section) > .actions {
+    justify-self: end;
+    align-self: start;
+    margin: 1rem 1.2rem 0 0;
+  }
+  .question-list > li.block:has(> .block-options .survey-question-options-section) > .block-options {
+    padding: 0;
+    border-top: 0;
+  }
+  .question-list > li.block:has(> .block-options .survey-question-options-section) > .block-options > .widget {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--survey-side-width);
+    grid-template-rows: repeat(20, auto) 1fr;
+    align-items: start;
+  }
+  .question-list > li.block:has(> .block-options .survey-question-options-section) > .block-options > .widget > *, .question-list > li.block:has(> .block-options .survey-question-options-section) > .block-options > .widget > .widget-content.nolang > * {
+    grid-column: 1;
+    min-width: 0;
+    max-width: calc(100% - 2.4rem);
+    margin-inline: 1.2rem;
+  }
+  .question-list > li.block:has(> .block-options .survey-question-options-section) > .block-options > .widget > .widget-content.nolang {
+    display: contents;
+  }
+  .question-list > li.block:has(> .block-options .survey-question-options-section) > .block-options > .widget > .widget-content:not(.nolang):not(:empty) {
+    padding-bottom: 0.5rem;
+  }
+  .question-list > li.block:has(> .block-options .survey-question-options-section) > .block-options > .widget > .widget-content.nolang > .survey-question-options-section {
+    grid-column: 2;
+    grid-row: 1/-1;
+    margin: 0;
+    padding: 0.4rem 1.2rem 1rem;
+  }
+  .question-list > li.block:has(> .block-options .survey-question-options-section) .widget-content.nolang .survey-question-options-section > .survey-question-section-title {
+    display: none;
+  }
+  .question-list > li.block:has(> .block-options .survey-question-options-section) .widget-content.nolang .survey-question-options-section .row {
+    margin-inline: 0;
+  }
+  .question-list > li.block:has(> .block-options .survey-question-options-section) .widget-content.nolang .survey-question-options-section [class*=col-] {
+    float: none;
+    width: auto;
+    padding-inline: 0;
+  }
+  .question-list > li.block:has(> .block-options .survey-question-options-section):has(input[name="blocks[].is_disabled"]:checked) {
+    background: var(--z-admin-surface-muted);
+  }
+}
 .survey-question-heading {
   display: flex;
   align-items: center;
@@ -1566,13 +1629,13 @@ ol.pages > li {
   padding: 1rem 1.2rem;
 }
 
-.survey-question-type {
-  border-radius: 4px;
-  padding: 0.3rem 0.6rem;
-  background: var(--z-admin-surface-muted);
+.actions > .survey-question-type.btn {
+  cursor: default;
+  pointer-events: none;
   color: var(--z-admin-text-light);
-  font-size: 0.8em;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  padding-top: 3px;
+  padding-bottom: 7px;
 }
 
 .survey-incoming-jumps, .survey-incoming-conditions {
@@ -1593,41 +1656,30 @@ ol.pages > li {
 }
 
 .survey-question-name {
-  flex: 1 1 16rem;
+  flex: 0 1 16rem;
   min-width: 0;
-}
-.survey-question-name label {
-  display: block;
-  margin: 0 0 0.2rem;
-  font-size: 0.8em;
-  color: var(--z-admin-text-light);
 }
 .survey-question-name .form-control {
   width: 100%;
-  margin: 0;
-}
-
-.survey-required-marker {
-  display: inline-block;
-  visibility: hidden;
-  margin-inline-start: 0.6rem;
-  padding: 0.1rem 0.4rem;
-  border-radius: 3px;
-  background: var(--bs-warning-bg-subtle, #fff3cd);
-  color: var(--bs-warning-text-emphasis, #664d03);
-  border: 1px solid var(--bs-warning-border-subtle, #ffe69c);
-  font-size: 0.9em;
+  margin: 0 0 0 -0.4rem;
+  padding-inline: 0.4rem;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
   font-weight: 600;
+  color: var(--z-admin-text, #333);
 }
-
-.question-list > .block:has(input[name="blocks[].is_required"]:checked) > .survey-question-heading .survey-required-marker {
-  visibility: visible;
+.survey-question-name .form-control:hover {
+  border-color: var(--z-admin-table-border);
+}
+.survey-question-name .form-control:focus {
+  border-color: var(--z-admin-table-border);
+  background: var(--z-admin-surface);
 }
 
 .survey-disabled-marker {
   display: inline-block;
   visibility: hidden;
-  margin-inline-start: 0.6rem;
   padding: 0.1rem 0.4rem;
   border-radius: 3px;
   background: var(--z-admin-surface);
@@ -1717,6 +1769,30 @@ ol.pages > li {
   margin: 0;
   width: 1.2rem;
   height: 1.2rem;
+}
+.question-list > .block > .block-options div:has(> .radio-inline > input.form-control) {
+  display: flex;
+  gap: 1.5rem;
+}
+.question-list > .block > .block-options .radio-inline:has(> input.form-control) {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding-inline-start: 0;
+}
+.question-list > .block > .block-options .radio-inline:has(> input.form-control) > input[type=radio] {
+  position: static;
+  flex: none;
+  margin: 0;
+}
+.question-list > .block > .block-options .radio-inline:has(> input.form-control) > input.form-control {
+  float: none;
+  flex: 1;
+  width: auto;
+  min-width: 0;
 }
 .question-list > .block > .block-options .question-options:has(> .checkbox), .question-list > .block > .block-options .survey-question-settings {
   display: grid;

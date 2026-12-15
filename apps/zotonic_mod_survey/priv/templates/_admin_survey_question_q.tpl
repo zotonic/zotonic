@@ -10,19 +10,22 @@
 	<input type="hidden" class="block-type" name="blocks[].type" value="{{ blk.type|default:block_type }}" />
 
     <header class="survey-question-heading">
-        <span class="survey-question-type">{{ blk.type|default:block_type|replace:"survey_":""|replace:"_":" "|escape }}</span>
+        {# The name sits in the top-left corner; its label is for screen readers only. #}
         <div class="survey-question-name">
-            <label for="block-{{ #s }}-name">{_ Question name _} <span class="survey-required-marker">{_ Required _}</span> <span class="survey-disabled-marker">{_ Disabled _}</span></label>
+            <label for="block-{{ #s }}-name" class="sr-only">{_ Question name _}</label>
             <input name="blocks[].name" id="block-{{ #s }}-name" type="text"
                    class="form-control block-name" placeholder="{_ name _}"
                    value="{{ blk.name|escape }}" autocomplete="off" data-1p-ignore="true" noautocomplete required>
         </div>
+        <span class="survey-disabled-marker">{_ Disabled _}</span>
     </header>
     <div class="block-options">
         {% optional include ["blocks/_admin_edit_block_li_",blk.type,".tpl"]|join name=element_id blk=blk id=id is_new=is_new %}
     </div>
 
 	<div class="actions btn-group pull-right">
+		{# The question type, in a box the size of the buttons next to it. #}
+		<span class="btn btn-default btn-sm survey-question-type">{{ blk.type|default:block_type|replace:"survey_":""|replace:"_":" "|escape }}</span>
 		<a class="btn btn-default btn-sm question-up" href="#question-up" title="{_ Move question up _}">&uarr;</a>
 		<a class="btn btn-default btn-sm question-down" href="#question-down" title="{_ Move question down _}">&darr;</a>
 		<a class="btn btn-default btn-sm dropdown-toggle" data-toggle="dropdown" href="#" aria-label="{_ Question actions _}">

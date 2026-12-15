@@ -1,6 +1,13 @@
 {# Unnamed controls never participate in the resource form submission. #}
 <aside class="survey-tools" hidden
        data-expand="{_ Expand page _}"
+       data-disable-confirm-title="{_ Disable question? _}"
+       data-disable-confirm="{_ Are you sure you want to disable this question? It won't be shown anymore, but the answers given so far stay in the results. _}"
+       data-hide-result-confirm-title="{_ Hide from results? _}"
+       data-hide-result-confirm="{_ Are you sure you want to hide this question from the results? Its answers are still stored, but they won't show in the results and exports. _}"
+       data-editor-only-confirm-title="{_ Only editors can answer? _}"
+       data-editor-only-confirm="{_ Are you sure only editors can answer this question? Everyone else sees the question and the editors' answer, but can't change it. _}"
+       data-dont-show-again="{_ Don't show this again _}"
        data-collapse="{_ Collapse page _}"
        data-page-jump="{_ Page jump _}"
        data-page="{_ Page _}"
