@@ -825,7 +825,11 @@
                 && rows.every((row, index) => ['kind', 'page', 'node', 'label', 'help']
                     .every(key => row[key] === previous.rows[index][key]))) return;
             this.referenceRows.set(entry.node, {heading, rows});
-            heading.querySelectorAll('.survey-incoming-jumps, .survey-incoming-conditions').forEach(row => row.remove());
+            entry.node.querySelectorAll('.survey-incoming-jumps, .survey-incoming-conditions').forEach(row => row.remove());
+            // "Jumps from" and "Conditions on" go at the top of the grey options column; a question
+            // without that column keeps them on its name's line.
+            const options = entry.node.querySelector('.block-options .survey-question-options-section');
+            const groups = [];
             let group, kind;
             rows.forEach(row => {
                 if (kind !== row.kind) {
@@ -835,12 +839,14 @@
                     const label = document.createElement('span');
                     label.textContent = row.label;
                     group.append(label);
-                    heading.append(group);
+                    groups.push(group);
                 }
                 const control = button(`${this.text.page} ${row.page}`, () => this.go(row.node));
                 control.title = row.help;
                 group.append(control);
             });
+            if (options) options.prepend(...groups);
+            else heading.append(...groups);
         });
     };
 

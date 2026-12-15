@@ -20,9 +20,9 @@
         <span class="survey-disabled-marker">{_ Disabled _}</span>
     </header>
     <div class="block-options">
-        {% if blk.type == "header" %}
-            {# The general header block, plus a survey options column with Hide from results. #}
-            {% include "blocks/_admin_survey_block_li_header.tpl" name=element_id blk=blk id=id is_new=is_new is_copy=is_copy %}
+        {% if blk.type == "header" or blk.type == "text" %}
+            {# The general header and text blocks, plus a survey options column with Hide from results. #}
+            {% include ["blocks/_admin_survey_block_li_",blk.type,".tpl"]|join name=element_id blk=blk id=id is_new=is_new is_copy=is_copy %}
         {% else %}
             {% optional include ["blocks/_admin_edit_block_li_",blk.type,".tpl"]|join name=element_id blk=blk id=id is_new=is_new is_copy=is_copy %}
         {% endif %}

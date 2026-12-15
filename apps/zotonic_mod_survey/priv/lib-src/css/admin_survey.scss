@@ -118,6 +118,14 @@ ol.pages {
     border-radius: 5px;
     &:hover { text-decoration: none; }
     &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 3px; }
+    // A small caret after "Page N": down when the page is open, right when it is closed.
+    &::after {
+        content: "\f0d7"; // fa-caret-down
+        width: 0.6em;
+        font: normal 0.85em/1 FontAwesome;
+        opacity: 0.6;
+    }
+    &[aria-expanded="false"]::after { content: "\f0da"; } // fa-caret-right
 }
 .survey-page-collapsed > .questions,
 .survey-page-collapsed > .jumps { display: none; }
@@ -250,7 +258,7 @@ ol.pages {
 .question-list { container: survey-questions / inline-size; }
 @container survey-questions (min-width: 40rem) {
     .question-list > li.block:has(> .block-options .survey-question-options-section) {
-        --survey-side-width: 16rem;
+        --survey-side-width: 14.4rem;
         grid-template-columns: minmax(0, 1fr) var(--survey-side-width);
         // The gray settings column runs the full height of the block.
         background: linear-gradient(to left,
@@ -281,6 +289,8 @@ ol.pages {
                 grid-column: 2;
                 grid-row: 1 / -1;
                 margin: 0;
+                // The full column width; the 2.4rem side margins above are for the left column.
+                max-width: none;
                 padding: 0.4rem 1.2rem 1rem;
             }
         }
@@ -288,8 +298,10 @@ ol.pages {
         .widget-content.nolang .survey-question-options-section {
             > .survey-question-section-title { display: none; }
             // The column is narrow: Bootstrap grid columns stack instead of sitting side by side.
-            .row { margin-inline: 0; }
-            [class*="col-"] { float: none; width: auto; padding-inline: 0; }
+            .row { display: block; width: auto; margin-inline: 0; }
+            [class*="col-"] { float: none; width: auto; padding-inline: 0; min-width: 0; }
+            // Menus and fields fit the column; a long option is cut off instead of sticking out.
+            select.form-control, input.form-control { width: 100% !important; min-width: 0; max-width: 100%; }
         }
     }
 
@@ -837,4 +849,40 @@ $survey-drawer-width: 16rem;
         margin-top: 0.5rem;
         .help-block { margin: 0.35rem 0 0; font-size: 0.85em; }
     }
+}
+
+// Text in a survey: "Show as" at the top of the options column, a line under it.
+.survey-block-show-as {
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--z-admin-table-border);
+    fieldset .form-group { display: block !important; margin: 0; }
+    .control-label { display: block; margin: 0 0 0.25rem; padding: 0; text-align: start; }
+    select.form-control { width: 100% !important; }
+}
+
+// "Jumps from" and "Conditions on" at the top of the grey options column.
+.survey-question-options-section > :is(.survey-incoming-jumps, .survey-incoming-conditions) {
+    margin-bottom: 0.6rem;
+    // A line under the last of them, above the other options.
+    &:not(:has(+ :is(.survey-incoming-jumps, .survey-incoming-conditions))) {
+        margin-bottom: 0.9rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid var(--z-admin-table-border);
+    }
+}
+// The question's own column ends with a white margin, so a full-width text editor toolbar
+// doesn't touch the grey options column.
+@container survey-questions (min-width: 40rem) {
+    .question-list > li.block:has(> .block-options .survey-question-options-section) > .block-options > .widget > .widget-content > .tab-pane > fieldset {
+        margin-right: 0;
+    }
+}
+
+// "Jumps from: Page 4": the page buttons are yellow.
+.survey-incoming-jumps > .btn {
+    background: #fac112;
+    border-color: #fac112;
+    color: #333;
+    &:hover, &:focus-visible { background: color-mix(in srgb, #fac112 85%, #000); border-color: color-mix(in srgb, #fac112 85%, #000); color: #222; }
 }

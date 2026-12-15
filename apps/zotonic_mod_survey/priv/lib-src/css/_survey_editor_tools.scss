@@ -65,9 +65,20 @@
             font-weight: 600;
         }
         .survey-outline-page-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
             padding: 0.45rem 0.7rem;
             border-radius: 5px;
+            // A small caret after "Page N", as in the main frame: down when open, right when closed.
+            &::after {
+                content: "\f0d7"; // fa-caret-down
+                width: 0.6em;
+                font: normal 0.85em/1 FontAwesome;
+                opacity: 0.6;
+            }
         }
+        .survey-outline-page-button[aria-expanded="false"] .survey-outline-page-label::after { content: "\f0da"; } // fa-caret-right
         .is-current .survey-outline-page-label { background: var(--bs-primary); color: var(--bs3-nav-pills-active-color, white); }
         .survey-outline-page-count { margin-inline-start: auto; font-size: 0.8em; color: var(--z-admin-text-light); }
         .survey-outline-page > ul { margin-inline-start: 1.2rem; border-inline-start: 1px solid var(--z-admin-table-border); padding-inline-start: 0.6rem; }

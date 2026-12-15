@@ -418,8 +418,20 @@
   font-weight: 600;
 }
 .survey-tools .survey-outline .survey-outline-page-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   padding: 0.45rem 0.7rem;
   border-radius: 5px;
+}
+.survey-tools .survey-outline .survey-outline-page-label::after {
+  content: "\f0d7";
+  width: 0.6em;
+  font: normal 0.85em/1 FontAwesome;
+  opacity: 0.6;
+}
+.survey-tools .survey-outline .survey-outline-page-button[aria-expanded=false] .survey-outline-page-label::after {
+  content: "\f0da";
 }
 .survey-tools .survey-outline .is-current .survey-outline-page-label {
   background: var(--bs-primary);
@@ -1444,6 +1456,15 @@ ol.pages > li {
   outline: 2px solid var(--bs-primary);
   outline-offset: 3px;
 }
+.survey-page-toggle::after {
+  content: "\f0d7";
+  width: 0.6em;
+  font: normal 0.85em/1 FontAwesome;
+  opacity: 0.6;
+}
+.survey-page-toggle[aria-expanded=false]::after {
+  content: "\f0da";
+}
 
 .survey-page-collapsed > .questions,
 .survey-page-collapsed > .jumps {
@@ -1659,7 +1680,7 @@ ol.pages > li {
 
 @container survey-questions (min-width: 40rem) {
   .question-list > li.block:has(> .block-options .survey-question-options-section) {
-    --survey-side-width: 16rem;
+    --survey-side-width: 14.4rem;
     grid-template-columns: minmax(0, 1fr) var(--survey-side-width);
     background: linear-gradient(to left, var(--z-admin-surface-muted) var(--survey-side-width), var(--z-admin-table-border) var(--survey-side-width), var(--z-admin-table-border) calc(var(--survey-side-width) + 1px), var(--z-admin-surface) calc(var(--survey-side-width) + 1px));
   }
@@ -1697,18 +1718,27 @@ ol.pages > li {
     grid-column: 2;
     grid-row: 1/-1;
     margin: 0;
+    max-width: none;
     padding: 0.4rem 1.2rem 1rem;
   }
   .question-list > li.block:has(> .block-options .survey-question-options-section) .widget-content.nolang .survey-question-options-section > .survey-question-section-title {
     display: none;
   }
   .question-list > li.block:has(> .block-options .survey-question-options-section) .widget-content.nolang .survey-question-options-section .row {
+    display: block;
+    width: auto;
     margin-inline: 0;
   }
   .question-list > li.block:has(> .block-options .survey-question-options-section) .widget-content.nolang .survey-question-options-section [class*=col-] {
     float: none;
     width: auto;
     padding-inline: 0;
+    min-width: 0;
+  }
+  .question-list > li.block:has(> .block-options .survey-question-options-section) .widget-content.nolang .survey-question-options-section select.form-control, .question-list > li.block:has(> .block-options .survey-question-options-section) .widget-content.nolang .survey-question-options-section input.form-control {
+    width: 100% !important;
+    min-width: 0;
+    max-width: 100%;
   }
   .question-list > li.block:has(> .block-options .survey-question-options-section):has(input[name="blocks[].is_disabled"]:checked) {
     background: var(--z-admin-surface-muted);
@@ -2472,4 +2502,48 @@ label.block-type {
 .survey-short-answer-validation > .survey-validation-range .help-block {
   margin: 0.35rem 0 0;
   font-size: 0.85em;
+}
+
+.survey-block-show-as {
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--z-admin-table-border);
+}
+.survey-block-show-as fieldset .form-group {
+  display: block !important;
+  margin: 0;
+}
+.survey-block-show-as .control-label {
+  display: block;
+  margin: 0 0 0.25rem;
+  padding: 0;
+  text-align: start;
+}
+.survey-block-show-as select.form-control {
+  width: 100% !important;
+}
+
+.survey-question-options-section > :is(.survey-incoming-jumps, .survey-incoming-conditions) {
+  margin-bottom: 0.6rem;
+}
+.survey-question-options-section > :is(.survey-incoming-jumps, .survey-incoming-conditions):not(:has(+ :is(.survey-incoming-jumps, .survey-incoming-conditions))) {
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--z-admin-table-border);
+}
+
+@container survey-questions (min-width: 40rem) {
+  .question-list > li.block:has(> .block-options .survey-question-options-section) > .block-options > .widget > .widget-content > .tab-pane > fieldset {
+    margin-right: 0;
+  }
+}
+.survey-incoming-jumps > .btn {
+  background: #fac112;
+  border-color: #fac112;
+  color: #333;
+}
+.survey-incoming-jumps > .btn:hover, .survey-incoming-jumps > .btn:focus-visible {
+  background: color-mix(in srgb, #fac112 85%, #000);
+  border-color: color-mix(in srgb, #fac112 85%, #000);
+  color: #222;
 }
