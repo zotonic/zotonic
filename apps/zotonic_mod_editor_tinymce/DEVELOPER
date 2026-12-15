@@ -1,3 +1,6 @@
+For the patched 4.9.3 and 5.10.2 builds, see priv/lib-src/tinymce/README.md.
+Review the local patches before replacing any distribution files.
+
 Installing a new version of tinymce:
 
 * Let's refer to the up to now newest version as PREVIOUS
@@ -18,6 +21,8 @@ Installing a new version of tinymce:
 * Copy from PREVIOUS_TINY/plugins into NEW_TINY/plugins:
     * zlink
     * zmedia
+    * zanchor (5.x)
+    * compat3x (4.x)
 * Copy from the development release of Tiny:
 	* tinymce/jquery.tinymce.min.js
 * Flush Zotonic caches and hunt for bugs

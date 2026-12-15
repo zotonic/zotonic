@@ -1,0 +1,146 @@
+--- a/tinymce.js
++++ b/tinymce.js
+@@ -13614,29 +13614,45 @@
+     SaxParser.findEndTag = findMatchingEndTagIndex;
+ 
+-    var trimHtml = function (tempAttrs, html) {
+-      var trimContentRegExp = new RegExp(['\\s?(' + tempAttrs.join('|') + ')="[^"]+"'].join('|'), 'gi');
+-      return html.replace(trimContentRegExp, '');
+-    };
+-    var trimInternal = function (serializer, html) {
+-      var bogusAllRegExp = /<(\w+) [^>]*data-mce-bogus="all"[^>]*>/g;
+-      var schema = serializer.schema;
+-      var content = trimHtml(serializer.getTempAttrs(), html);
+-      var shortEndedElements = schema.getShortEndedElements();
+-      var matches;
+-      while (matches = bogusAllRegExp.exec(content)) {
+-        var index = bogusAllRegExp.lastIndex;
+-        var matchLength = matches[0].length;
+-        var endTagIndex = void 0;
+-        if (shortEndedElements[matches[1]]) {
+-          endTagIndex = index;
++    // Strip temporary state structurally before serializing history or raw content.
++    var cleanSnapshot = function (body, tempAttrs) {
++      var selector = '[data-mce-bogus="all"]';
++      Tools.each(tempAttrs, function (attr) {
++        selector += ',[' + attr + ']';
++      });
++      var hasMarkers = function (node) {
++        return node.nodeValue.indexOf('\uFEFF') !== -1;
++      };
++      var needsCleaning = function (node) {
++        return hasMarkers(node) && (node.nodeType === 8 ||
++          /^(NOSCRIPT|STYLE|SCRIPT|XMP|IFRAME|NOEMBED|NOFRAMES|PLAINTEXT)$/.test(node.parentNode.nodeName));
++      };
++      var walker = function (root) {
++        // SHOW_TEXT | SHOW_COMMENT
++        return root.ownerDocument.createTreeWalker(root, 4 | 128, null, false);
++      };
++      var scan = walker(body);
++      var node;
++      if (!body.querySelector(selector)) {
++        while ((node = scan.nextNode()) && !needsCleaning(node)) {}
++        if (!node) {
++          return body;
++        }
++      }
++      var copy = body.cloneNode(true);
++      Tools.each(copy.querySelectorAll(selector), function (el) {
++        if (el.getAttribute('data-mce-bogus') === 'all') {
++          el.parentNode.removeChild(el);
+         } else {
+-          endTagIndex = SaxParser.findEndTag(schema, content, index);
+-        }
+-        content = content.substring(0, index - matchLength) + content.substring(endTagIndex);
+-        bogusAllRegExp.lastIndex = index - matchLength;
+-      }
+-      return trim$2(content);
+-    };
+-    var trimExternal = trimInternal;
++          Tools.each(tempAttrs, function (attr) { el.removeAttribute(attr); });
++        }
++      });
++      scan = walker(copy);
++      while ((node = scan.nextNode())) {
++        if (needsCleaning(node)) {
++          node.nodeValue = '';
++        }
++      }
++      return copy;
++    };
+ 
+     var trimEmptyContents = function (editor, html) {
+@@ -13657,5 +13673,5 @@
+       var content;
+       if (updatedArgs.format === 'raw') {
+-        content = Tools.trim(trimExternal(editor.serializer, body.innerHTML));
++        content = Tools.trim(trim$2(cleanSnapshot(body, editor.serializer.getTempAttrs()).innerHTML));
+       } else if (updatedArgs.format === 'text') {
+         content = editor.dom.isEmpty(body) ? '' : trim$2(body.innerText || body.textContent);
+@@ -17401,7 +17417,8 @@
+     };
+     var createFromEditor = function (editor) {
+-      var fragments = read$2(editor.getBody());
++      var body = cleanSnapshot(editor.getBody(), editor.serializer.getTempAttrs());
++      var fragments = read$2(body);
+       var trimmedFragments = bind(fragments, function (html) {
+-        var trimmed = trimInternal(editor.serializer, html);
++        var trimmed = trim$2(html);
+         return trimmed.length > 0 ? [trimmed] : [];
+       });
+@@ -19393,17 +19410,21 @@
+         while (i--) {
+           var node = nodes[i];
+-          var value = node.attr(internalName);
+-          if (value !== undefined) {
+-            node.attr(name, value.length > 0 ? value : null);
+-            node.attr(internalName, null);
++          // The public attribute has passed the parser. Internal mirrors are not authoritative.
++          node.attr(internalName, null);
++          var value = node.attr(name);
++          if (!value) {
++            continue;
++          }
++          if (name === 'style') {
++            value = dom.serializeStyle(dom.parseStyle(value), node.name);
+           } else {
+-            value = node.attr(name);
+-            if (name === 'style') {
+-              value = dom.serializeStyle(dom.parseStyle(value), node.name);
+-            } else if (urlConverter) {
++            if (urlConverter) {
+               value = urlConverter.call(urlConverterScope, value, name, node.name);
+             }
+-            node.attr(name, value.length > 0 ? value : null);
+-          }
++            if (value && !URI.isDomSafe(value, node.name, settings)) {
++              value = null;
++            }
++          }
++          node.attr(name, value || null);
+         }
+       });
+@@ -26592,4 +26613,7 @@
+     var createParser = function (editor) {
+       var parser = DomParser(mkParserSettings(editor), editor.schema);
++      parser.addAttributeFilter('data-mce-src,data-mce-href,data-mce-style', function (nodes, name) {
++        Tools.each(nodes, function (node) { node.attr(name, null); });
++      });
+       parser.addAttributeFilter('src,href,style,tabindex', function (nodes, name) {
+         var i = nodes.length, node, value;
+--- a/themes/silver/theme.js
++++ b/themes/silver/theme.js
+@@ -9572,5 +9572,5 @@
+         dom: {
+           tag: 'p',
+-          innerHtml: detail.translationProvider(detail.text)
++          innerHtml: tinymce.html.Entities.encodeRaw(detail.translationProvider(detail.text))
+         },
+         behaviours: derive$1([Replacing.config({})])
+@@ -31368,5 +31368,5 @@
+               classes: ['tox-dialog__body-content']
+             },
+-            components: [{ dom: fromHtml('<p>' + providersBackstage.translate(message) + '</p>') }]
++            components: [{ dom: fromHtml('<p>' + tinymce.html.Entities.encodeRaw(providersBackstage.translate(message)) + '</p>') }]
+           }]
+       });

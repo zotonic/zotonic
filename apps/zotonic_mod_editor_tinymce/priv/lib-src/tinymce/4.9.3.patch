@@ -1,0 +1,329 @@
+--- a/tinymce.js
++++ b/tinymce.js
+@@ -5170,5 +5170,5 @@
+       blockElementsMap = createLookupTable('block_elements', 'hr table tbody thead tfoot ' + 'th tr td li ol ul caption dl dt dd noscript menu isindex option ' + 'datalist select optgroup figcaption details summary', textBlockElementsMap);
+       textInlineElementsMap = createLookupTable('text_inline_elements', 'span strong b em i font strike u var cite ' + 'dfn code mark q sup sub samp');
+-      each$4((settings.special || 'script noscript noframes noembed title style textarea xmp').split(' '), function (name) {
++      each$4((settings.special || 'script noscript iframe noframes noembed title style textarea xmp').split(' '), function (name) {
+         specialElements[name] = new RegExp('</' + name + '[^>]*>', 'gi');
+       });
+@@ -16975,14 +16975,20 @@
+     };
+     var trimComments = function (text) {
+-      return text.replace(/<!--|-->/g, '');
+-    };
+-    var isInvalidUri = function (settings, uri) {
+-      if (settings.allow_html_data_urls) {
++      var sanitizedText = text;
++      while (/<!--|--!?>/g.test(sanitizedText)) {
++        sanitizedText = sanitizedText.replace(/<!--|--!?>/g, '');
++      }
++      return sanitizedText;
++    };
++    // Match the context-aware URI checks used by TinyMCE 5.
++    var isInvalidUri = function (settings, uri, tagName) {
++      if (settings.allow_html_data_urls || !/^data:/i.test(uri)) {
+         return false;
+-      } else if (/^data:image\//i.test(uri)) {
+-        return settings.allow_svg_data_urls === false && /^data:image\/svg\+xml/i.test(uri);
+-      } else {
+-        return /^data:/i.test(uri);
+-      }
++      }
++      var allowSvg = settings.allow_svg_data_urls;
++      if (allowSvg == null) {
++        allowSvg = tagName === 'img' || tagName === 'video';
++      }
++      return !/^data:image\//i.test(uri) || (!allowSvg && /^data:image\/svg\+xml/i.test(uri));
+     };
+     var findEndTagIndex = function (schema, html, startIndex) {
+@@ -17037,5 +17043,5 @@
+         var matches, index = 0, value, endRegExp;
+         var stack = [];
+-        var attrList, i, textData, name;
++        var attrList, i, textData, name, tagName;
+         var isInternalElement, removeInternalElements, shortEndedElements, fillAttrsMap, isShortEnded;
+         var validate, elementRule, isValidElement, attr, attribsValue, validAttributesMap, validAttributePatterns;
+@@ -17044,6 +17050,5 @@
+         var decode = Entities.decode;
+         var fixSelfClosing;
+-        var filteredUrlAttrs = Tools.makeMap('src,href,data,background,formaction,poster,xlink:href');
+-        var scriptUriRegExp = /((java|vb)script|mhtml):/i;
++        var filteredUrlAttrs = Tools.makeMap('src,href,data,background,action,formaction,poster,xlink:href');
+         var processEndTag = function (name) {
+           var pos, i;
+@@ -17066,5 +17071,4 @@
+         var parseAttribute = function (match, name, value, val2, val3) {
+           var attrRule, i;
+-          var trimRegExp = /[\s\u0000-\u001F]+/g;
+           name = name.toLowerCase();
+           value = name in fillAttrsMap ? name : decode(value || val2 || val3 || '');
+@@ -17090,17 +17094,6 @@
+             }
+           }
+-          if (filteredUrlAttrs[name] && !settings.allow_script_urls) {
+-            var uri = value.replace(trimRegExp, '');
+-            try {
+-              uri = decodeURIComponent(uri);
+-            } catch (ex) {
+-              uri = unescape(uri);
+-            }
+-            if (scriptUriRegExp.test(uri)) {
+-              return;
+-            }
+-            if (isInvalidUri(settings, uri)) {
+-              return;
+-            }
++          if (filteredUrlAttrs[name] && !URI.isDomSafe(value, tagName, settings)) {
++            return;
+           }
+           if (isInternalElement && (name in filteredUrlAttrs || name.indexOf('on') === 0)) {
+@@ -17113,5 +17106,5 @@
+           });
+         };
+-        tokenRegExp = new RegExp('<(?:' + '(?:!--([\\w\\W]*?)-->)|' + '(?:!\\[CDATA\\[([\\w\\W]*?)\\]\\]>)|' + '(?:!DOCTYPE([\\w\\W]*?)>)|' + '(?:\\?([^\\s\\/<>]+) ?([\\w\\W]*?)[?/]>)|' + '(?:\\/([A-Za-z][A-Za-z0-9\\-_\\:\\.]*)>)|' + '(?:([A-Za-z][A-Za-z0-9\\-_\\:\\.]*)((?:\\s+[^"\'>]+(?:(?:"[^"]*")|(?:\'[^\']*\')|[^>]*))*|\\/|\\s+)>)' + ')', 'g');
++        tokenRegExp = new RegExp('<(?:' + '(?:!--([\\w\\W]*?)--!?>)|' + '(?:!\\[CDATA\\[([\\w\\W]*?)\\]\\]>)|' + '(?:!DOCTYPE([\\w\\W]*?)>)|' + '(?:\\?([^\\s\\/<>]+) ?([\\w\\W]*?)[?/]>)|' + '(?:\\/([A-Za-z][A-Za-z0-9\\-_\\:\\.]*)>)|' + '(?:([A-Za-z][A-Za-z0-9\\-_\\:\\.]*)((?:\\s+[^"\'>]+(?:(?:"[^"]*")|(?:\'[^\']*\')|[^>]*))*|\\/|\\s+)>)' + ')', 'g');
+         attrRegExp = /([\w:\-]+)(?:\s*=\s*(?:(?:\"((?:[^\"])*)\")|(?:\'((?:[^\'])*)\')|([^>\s]+)))?/g;
+         shortEndedElements = schema.getShortEndedElements();
+@@ -17169,4 +17162,5 @@
+                 attrList = [];
+                 attrList.map = {};
++                tagName = value;
+                 attribsValue.replace(attrRegExp, parseAttribute);
+               } else {
+@@ -17306,32 +17300,44 @@
+     var SaxParser$1 = SaxParser;
+ 
+-    var trimHtml = function (tempAttrs, html) {
+-      var trimContentRegExp = new RegExp(['\\s?(' + tempAttrs.join('|') + ')="[^"]+"'].join('|'), 'gi');
+-      return html.replace(trimContentRegExp, '');
+-    };
+-    var trimInternal = function (serializer, html) {
+-      var content = html;
+-      var bogusAllRegExp = /<(\w+) [^>]*data-mce-bogus="all"[^>]*>/g;
+-      var endTagIndex, index, matchLength, matches, shortEndedElements;
+-      var schema = serializer.schema;
+-      content = trimHtml(serializer.getTempAttrs(), content);
+-      shortEndedElements = schema.getShortEndedElements();
+-      while (matches = bogusAllRegExp.exec(content)) {
+-        index = bogusAllRegExp.lastIndex;
+-        matchLength = matches[0].length;
+-        if (shortEndedElements[matches[1]]) {
+-          endTagIndex = index;
++    // Strip temporary state structurally before serializing history or raw content.
++    var cleanSnapshot = function (body, tempAttrs) {
++      var selector = '[data-mce-bogus="all"]';
++      Tools.each(tempAttrs, function (attr) {
++        selector += ',[' + attr + ']';
++      });
++      var hasMarkers = function (node) {
++        return node.nodeValue.indexOf('\uFEFF') !== -1;
++      };
++      var needsCleaning = function (node) {
++        return hasMarkers(node) && (node.nodeType === 8 ||
++          /^(NOSCRIPT|STYLE|SCRIPT|XMP|IFRAME|NOEMBED|NOFRAMES|PLAINTEXT)$/.test(node.parentNode.nodeName));
++      };
++      var walker = function (root) {
++        // SHOW_TEXT | SHOW_COMMENT
++        return root.ownerDocument.createTreeWalker(root, 4 | 128, null, false);
++      };
++      var scan = walker(body);
++      var node;
++      if (!body.querySelector(selector)) {
++        while ((node = scan.nextNode()) && !needsCleaning(node)) {}
++        if (!node) {
++          return body;
++        }
++      }
++      var copy = body.cloneNode(true);
++      Tools.each(copy.querySelectorAll(selector), function (el) {
++        if (el.getAttribute('data-mce-bogus') === 'all') {
++          el.parentNode.removeChild(el);
+         } else {
+-          endTagIndex = SaxParser$1.findEndTag(schema, content, index);
+-        }
+-        content = content.substring(0, index - matchLength) + content.substring(endTagIndex);
+-        bogusAllRegExp.lastIndex = index - matchLength;
+-      }
+-      return Zwsp.trim(content);
+-    };
+-    var trimExternal = trimInternal;
+-    var TrimHtml = {
+-      trimExternal: trimExternal,
+-      trimInternal: trimInternal
++          Tools.each(tempAttrs, function (attr) { el.removeAttribute(attr); });
++        }
++      });
++      scan = walker(copy);
++      while ((node = scan.nextNode())) {
++        if (needsCleaning(node)) {
++          node.nodeValue = '';
++        }
++      }
++      return copy;
+     };
+ 
+@@ -17554,11 +17560,11 @@
+     };
+     var createFromEditor = function (editor) {
+-      var fragments, content, trimmedFragments;
+-      fragments = Fragments.read(editor.getBody());
+-      trimmedFragments = bind(fragments, function (html) {
+-        var trimmed = TrimHtml.trimInternal(editor.serializer, html);
++      var body = cleanSnapshot(editor.getBody(), editor.serializer.getTempAttrs());
++      var fragments = Fragments.read(body);
++      var trimmedFragments = bind(fragments, function (html) {
++        var trimmed = Zwsp.trim(html);
+         return trimmed.length > 0 ? [trimmed] : [];
+       });
+-      content = trimmedFragments.join('');
++      var content = trimmedFragments.join('');
+       return hasIframes(content) ? createFragmentedLevel(trimmedFragments) : createCompleteLevel(content);
+     };
+@@ -19313,17 +19319,21 @@
+         while (i--) {
+           node = nodes[i];
+-          value = node.attributes.map[internalName];
+-          if (value !== undefined) {
+-            node.attr(name, value.length > 0 ? value : null);
+-            node.attr(internalName, null);
++          // The public attribute has passed the parser. Internal mirrors are not authoritative.
++          node.attr(internalName, null);
++          value = node.attr(name);
++          if (!value) {
++            continue;
++          }
++          if (name === 'style') {
++            value = dom.serializeStyle(dom.parseStyle(value), node.name);
+           } else {
+-            value = node.attributes.map[name];
+-            if (name === 'style') {
+-              value = dom.serializeStyle(dom.parseStyle(value), node.name);
+-            } else if (urlConverter) {
++            if (urlConverter) {
+               value = urlConverter.call(urlConverterScope, value, name, node.name);
+             }
+-            node.attr(name, value.length > 0 ? value : null);
+-          }
++            if (value && !URI.isDomSafe(value, node.name, settings)) {
++              value = null;
++            }
++          }
++          node.attr(name, value || null);
+         }
+       });
+@@ -20018,4 +20028,18 @@
+         textBlockElements = schema.getTextBlockElements();
+         specialElements = schema.getSpecialElements();
++        // Recheck children against the parent they will have after unwrapping.
++        var removeOrUnwrap = function (item, target) {
++          if (specialElements[item.name]) {
++            item.empty().remove();
++          } else {
++            for (var child = item.firstChild, next; child; child = next) {
++              next = child.next;
++              if (!schema.isValidChild(target.name, child.name)) {
++                removeOrUnwrap(child, target);
++              }
++            }
++            item.unwrap();
++          }
++        };
+         for (ni = 0; ni < nodes.length; ni++) {
+           node = nodes[ni];
+@@ -20043,4 +20067,8 @@
+           }
+           if (parent && parents.length > 1) {
++            if (!schema.isValidChild(parent.name, node.name)) {
++              removeOrUnwrap(node, node.parent);
++              continue;
++            }
+             parents.reverse();
+             newParent = currentNode = filterNode(parents[0].clone());
+@@ -20087,9 +20115,5 @@
+               node.wrap(filterNode(new Node$2('div', 1)));
+             } else {
+-              if (specialElements[node.name]) {
+-                node.empty().remove();
+-              } else {
+-                node.unwrap();
+-              }
++              removeOrUnwrap(node, node.parent);
+             }
+           }
+@@ -21351,4 +21375,10 @@
+       }
+       content = args.content;
++      if (args.format !== 'raw') {
++        var parsed = editor.parser.parse(content, Tools.extend({
++          isRootContent: true, forced_root_block: false
++        }, args));
++        content = Serializer({ validate: editor.validate }, editor.schema).serialize(parsed);
++      }
+       if (rng.insertNode) {
+         content += '<span id="__caret">_</span>';
+@@ -24003,4 +24033,7 @@
+     var createParser = function (editor) {
+       var parser = DomParser(editor.settings, editor.schema);
++      parser.addAttributeFilter('data-mce-src,data-mce-href,data-mce-style', function (nodes, name) {
++        Tools.each(nodes, function (node) { node.attr(name, null); });
++      });
+       parser.addAttributeFilter('src,href,style,tabindex', function (nodes, name$$1) {
+         var i = nodes.length, node;
+@@ -24824,4 +24857,23 @@
+       };
+     };
++    URI.isDomSafe = function (uri, context, options) {
++      if (options === void 0) {
++        options = {};
++      }
++      if (options.allow_script_urls) {
++        return true;
++      } else {
++        var decodedUri = Entities.decode(uri).replace(/[\s\u0000-\u001F]+/g, '');
++        try {
++          decodedUri = decodeURIComponent(decodedUri);
++        } catch (ex) {
++          decodedUri = unescape(decodedUri);
++        }
++        if (/((java|vb)script|mhtml):/i.test(decodedUri)) {
++          return false;
++        }
++        return !isInvalidUri(options, decodedUri, context);
++      }
++    };
+     URI.getDocumentBaseUrl = function (loc) {
+       var baseUrl;
+@@ -24855,5 +24907,5 @@
+       }
+       if (args.format === 'raw') {
+-        content = Tools.trim(TrimHtml.trimExternal(editor.serializer, body.innerHTML));
++        content = Tools.trim(Zwsp.trim(cleanSnapshot(body, editor.serializer.getTempAttrs()).innerHTML));
+       } else if (args.format === 'text') {
+         content = Zwsp.trim(body.innerText || body.textContent);
+--- a/plugins/link/plugin.js
++++ b/plugins/link/plugin.js
+@@ -149,4 +149,7 @@
+     var link = function (editor, attachState) {
+       return function (data) {
++        if (!tinymce.util.URI.isDomSafe(data.href, 'a', editor.settings)) {
++          return;
++        }
+         editor.undoManager.transact(function () {
+           var selectedElm = editor.selection.getNode();
+--- a/themes/modern/theme.js
++++ b/themes/modern/theme.js
+@@ -4118,5 +4118,5 @@
+           progressBar = self.progressBar.renderHtml();
+         }
+-        return '<div id="' + self._id + '" class="' + self.classes + '"' + notificationStyle + ' role="presentation">' + icon + '<div class="' + prefix + 'notification-inner">' + self.state.get('text') + '</div>' + progressBar + closeButton + '<div style="clip: rect(1px, 1px, 1px, 1px);height: 1px;overflow: hidden;position: absolute;width: 1px;"' + ' aria-live="assertive" aria-relevant="additions" aria-atomic="true"></div>' + '</div>';
++        return '<div id="' + self._id + '" class="' + self.classes + '"' + notificationStyle + ' role="presentation">' + icon + '<div class="' + prefix + 'notification-inner">' + self.encode(self.state.get('text'), false) + '</div>' + progressBar + closeButton + '<div style="clip: rect(1px, 1px, 1px, 1px);height: 1px;overflow: hidden;position: absolute;width: 1px;"' + ' aria-live="assertive" aria-relevant="additions" aria-atomic="true"></div>' + '</div>';
+       },
+       postRender: function () {
+@@ -4131,5 +4131,5 @@
+         var self = this;
+         self.state.on('change:text', function (e) {
+-          self.getEl().firstChild.innerHTML = e.value;
++          self.getEl().querySelector('.' + self.classPrefix + 'notification-inner').textContent = e.value;
+           updateLiveRegion(self, e.value);
+         });
