@@ -85,3 +85,5 @@ llm-input/
 setttings.local.json
 
 /apps/zotonic_core/priv/bin/zotonic-sandbox
+
+/security-audit/

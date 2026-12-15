@@ -3,7 +3,7 @@
 -include_lib("eunit/include/eunit.hrl").
 -include_lib("zotonic_core/include/zotonic.hrl").
 
-ui_log_ringbuffer_dedup_test() ->
+ui_log_ringbuffer_dedup_test_() ->
     {timeout, 20,
      fun() ->
         ok = z_sites_manager:await_startup(zotonic_site_testsandbox),
@@ -21,22 +21,20 @@ ui_log_ringbuffer_dedup_test() ->
 
         ok = post_event(Event1, Context),
 
-        ?assertEqual(ok, mod_logging:drain_ui_log(Context)),
-        Rows1 = matching_rows(Prefix, Context),
+        Rows1 = drain_and_read(Prefix, Context),
         ?assertEqual(1, length(Rows1)),
         ?assertEqual([10], lists:sort([ line(Row) || Row <- Rows1 ])),
 
         ok = post_event(Event2, Context),
         ok = post_event(Event3, Context),
 
-        ?assertEqual(ok, mod_logging:drain_ui_log(Context)),
-        Rows2 = matching_rows(Prefix, Context),
+        Rows2 = drain_and_read(Prefix, Context),
         ?assertEqual(2, length(Rows2)),
         ?assertEqual([10, 11], lists:sort([ line(Row) || Row <- Rows2 ])),
         ok
     end}.
 
-csp_report_sample_test() ->
+csp_report_sample_test_() ->
     {timeout, 20,
      fun() ->
         ok = z_sites_manager:await_startup(zotonic_site_testsandbox),
@@ -97,6 +95,13 @@ post_event(Event, Context) ->
         {ok, {_FinalUrl, _Headers, _Length, _Body}} -> ok;
         {error, Reason} -> erlang:error({post_failed, Reason})
     end.
+
+drain_and_read(Prefix, Context) ->
+    {ok, Pid} = z_module_manager:whereis(mod_logging, Context),
+    ok = mod_logging:drain_ui_log(Context),
+    %% The drain is a cast. Wait for the same server to process it before querying.
+    _ = sys:get_state(Pid, 5000),
+    matching_rows(Prefix, Context).
 
 matching_rows(Prefix, Context) ->
     {ok, Rows} = z_db:qmap_props(
