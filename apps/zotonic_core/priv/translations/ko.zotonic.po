@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-10 16:01\n"
+"PO-Revision-Date: 2026-12-15 10:36\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "MIME-Version: 1.0\n"
@@ -1816,7 +1816,7 @@ msgstr "사용 가능"
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:8
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:207
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:18
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:41
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:37
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_recording.tpl:27
 #: zotonic_mod_development/priv/templates/_overlay_template.tpl:3
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_count_back.tpl:2
@@ -2221,7 +2221,7 @@ msgstr "이 페이지 삭제..."
 msgid "Deleted tasks."
 msgstr "작업을 삭제했습니다."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:32
 msgid "Deleted."
 msgstr "삭제됨."
 
@@ -2336,7 +2336,7 @@ msgstr "이메일 주소"
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:79
 #: zotonic_mod_admin_config/src/actions/action_admin_config_dialog_config_edit.erl:70
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:3
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:23
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:28
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:21
 #: zotonic_mod_development/priv/templates/_development_template.tpl:17
 #: zotonic_mod_development/priv/templates/_development_template.tpl:22
@@ -2571,7 +2571,7 @@ msgstr "페이지 찾기"
 msgid "Find embedded page references and rebuild their refers connections. This runs in the background."
 msgstr "삽입된 페이지 참조를 찾아 refers 연결을 다시 구축합니다. 이 작업은 백그라운드에서 실행됩니다."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:149
+#: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:150
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:220
 msgid "Find page"
 msgstr "페이지 찾기"
@@ -2626,7 +2626,7 @@ msgstr "생성된 미리보기"
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:76
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:94
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:117
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:20
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:24
 msgid "Graph"
 msgstr "그래프"
 
@@ -3711,18 +3711,12 @@ msgstr "샌드박스 격리 기능은 사용 가능하지만 비활성화되어 
 msgid "Sandbox isolation is not supported on this system. Local media commands run without isolation."
 msgstr "이 시스템에서는 샌드박스 격리가 지원되지 않습니다. 로컬 미디어 명령은 격리 없이 실행됩니다."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:14
 #: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
 msgid "Save &amp; view"
 msgstr "저장 &amp; 보기"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:17
 msgid "Save and view the page."
 msgstr "페이지를 저장하고 표시합니다."
 
@@ -4358,7 +4352,7 @@ msgstr "다른 페이지에서 이 페이지로 연결할 수 있습니다. 예�
 msgid "This page cannot be previewed here. Use “Open in new tab” if available."
 msgstr "여기에서 이 페이지를 미리 볼 수 없습니다. 사용 가능한 경우 “새 탭에서 열기”를 사용하십시오."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:32
 msgid "This page has been deleted."
 msgstr "이 페이지는 삭제되었습니다."
 
@@ -4522,8 +4516,8 @@ msgstr "연결할 수 없음"
 #: zotonic_mod_admin/src/mod_admin.erl:1196
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:118
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:182
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:9
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:43
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:8
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:53
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:20
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:23
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:26
@@ -4644,10 +4638,15 @@ msgstr "연결 설정을 사용합니다. 연결된 리소스는 이 페이지�
 msgid "Valid for:"
 msgstr "유효기간:"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish_view.tpl:2
+#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:15
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:146
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:26
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:32
 #: zotonic_mod_development/priv/templates/_development_template.tpl:12
 #: zotonic_mod_development/priv/templates/_development_template_matches.tpl:15
 #: zotonic_mod_development/priv/templates/_development_template_xref.tpl:26
@@ -4688,6 +4687,14 @@ msgstr "새 탭에서 페이지 보기"
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:34
 msgid "View status"
 msgstr "상태 보기"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
+#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:18
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+msgid "View the page."
+msgstr "페이지를 확인하세요."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_info_directory.tpl:3
 msgid "View this directory in the file manager on the Zotonic server's desktop"
@@ -5659,7 +5666,7 @@ msgstr "언어"
 msgid "Loading ..."
 msgstr "로딩 중..."
 
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:180
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:181
 msgid "No page"
 msgstr "페이지 없음"
 
@@ -5667,7 +5674,7 @@ msgstr "페이지 없음"
 msgid "Show menu"
 msgstr "메뉴 표시"
 
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:182
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:183
 msgid "The page might have been deleted."
 msgstr "해당 페이지가 삭제되었을 수 있습니다."
 
@@ -6777,10 +6784,6 @@ msgstr "<strong>{{ predicate }}</strong>\n"
 "    연결을 <strong>{{ subject }}</strong>\n"
 "          및 <strong>{{ object }}</strong> 사이에 있는 연결을 정말로 제거하시겠습니까?"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:34
-msgid "Beta"
-msgstr "베타"
-
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_delete_rsc.predicate.tpl:9
 msgid "Change the predicate on all existing page connections to:"
 msgstr "기존의 모든 페이지 연결에 사용할 술어:"
@@ -6805,6 +6808,10 @@ msgstr "이 술어를 사용하는 연결이 있어 삭제가 취소되었습니
 msgid "Delete predicate and update connections"
 msgstr "술어 삭제 및 연결 업데이트"
 
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:51
+msgid "Dismiss"
+msgstr "닫기"
+
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:95
 msgid "Do not find subjects using this predicate’s object titles."
 msgstr "이 술어의 목적어 명칭을 사용하여 주어를 찾지 마십시오."
@@ -6821,7 +6828,7 @@ msgstr "새 술어의 제목을 입력하십시오:"
 msgid "Filter on predicate"
 msgstr "술어에 따라 필터링"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:159
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:150
 msgid "Filter page connections"
 msgstr "페이지 연결 필터링"
 
@@ -6894,8 +6901,8 @@ msgstr "술어와 관련된 페이지 연결이 없습니다."
 msgid "No predicates found."
 msgstr "술어를 찾을 수 없습니다."
 
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:52
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:39
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:62
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:35
 msgid "No such page or page not visible."
 msgstr "해당 페이지가 없거나 페이지가 표시되지 않습니다."
 
@@ -6917,7 +6924,7 @@ msgid "Or click <strong>Delete All Connections</strong> to delete all connection
 msgstr "또는 <strong>모든 연결 삭제</strong>를 클릭하여 이 술어의 모든 연결을 삭제하십시오."
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:3
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:51
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:47
 msgid "Page connections graph"
 msgstr "페이지 연결 그래프"
 
@@ -6925,7 +6932,7 @@ msgstr "페이지 연결 그래프"
 msgid "Page connections overview"
 msgstr "페이지 연결 개요"
 
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:36
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:47
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:27
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:24
 #: zotonic_mod_development/priv/templates/_development_dispatch_trace.tpl:8
@@ -6941,6 +6948,14 @@ msgstr "술어"
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:71
 msgid "Predicates without connections may still be used in templates or code."
 msgstr "연결 관계가 없는 술어는 템플릿이나 코드에서 여전히 사용할 수 있습니다."
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+msgid "Re-layout"
+msgstr "레이아웃 재구성"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+msgid "Rearrange the graph at the current zoom level."
+msgstr "현재 확대/축소 수준에서 그래프를 재배치합니다."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15
@@ -7002,6 +7017,7 @@ msgid "Sorry, you are not allowed to insert connections with this predicate."
 msgstr "죄송합니다. 이 술어로 연결을 추가할 권한이 없습니다."
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:26
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:50
 msgid "Step back"
 msgstr "한 단계 뒤로"
 
@@ -7030,10 +7046,6 @@ msgstr "이미 같은 이름을 가진 술어가 있습니다."
 msgid "This directs the indexers to not include the titles of connected pages with this predicate. Normally titles of connected pages are included, making it possible to eg. find articles by their author’s name."
 msgstr "이 술어로 연결된 페이지의 제목을 색인에 포함하지 않도록 합니다. 일반적으로 연결된 페이지의 제목이 포함되므로 작성자 이름으로 기사를 찾는 등의 검색이 가능합니다."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:35
-msgid "This feature is in early development and may not work perfectly."
-msgstr "이 기능은 개발 초기 단계이므로 완벽하게 작동하지 않을 수 있습니다."
-
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_filter_predicates.tpl:16
 msgid "This filter only affects which predicates are shown in the graph. If a resource has many incoming or outgoing connections, some connections might already be omitted from the graph data due to the edge limit, regardless of which predicates are checked."
 msgstr "이 필터는 그래프에 표시할 술어에만 영향을 줍니다. 리소스에 들어오거나 나가는 연결이 많으면 어떤 술어를 선택하든 간선 수 제한으로 일부 연결이 이미 그래프 데이터에서 제외되었을 수 있습니다."
@@ -7042,7 +7054,7 @@ msgstr "이 필터는 그래프에 표시할 술어에만 영향을 줍니다. �
 msgid "This is used to filter the predicates in the <i>Page connections</i> panel and the pages in the connect dialogs."
 msgstr "이는 <i>페이지 연결</i> 패널과 연결 대화 상자의 페이지에서 술어를 필터링하는 데 사용됩니다."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:154
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:49
 msgid "This page has too many connections to display all at once. Only the first 300 incoming or outgoing connections are shown."
 msgstr "이 페이지에는 연결이 너무 많아 한 번에 모두 표시할 수 없습니다. 수신 또는 발신 연결 중 처음 300개만 표시됩니다."
 
@@ -7053,10 +7065,6 @@ msgstr "이 술어는 다음 범주의 두 페이지 사이에서 사용할 수 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:43
 msgid "To category"
 msgstr "연결 대상 카테고리"
-
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:153
-msgid "Too many connections"
-msgstr "연결이 너무 많습니다"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:30
 msgid "URI"
@@ -7086,11 +7094,11 @@ msgstr "이 술어를 생성할 수 없습니다."
 msgid "You can define for which categories the predicate is shown on the edit page.  You can also define which categories of objects will be found when searching for a page to connect to. When you don’t check anything then all categories are valid."
 msgstr "편집 페이지에 술어가 표시될 범주를 정의할 수 있습니다. 또한 연결할 페이지를 검색할 때 찾을 객체 범주를 정의할 수도 있습니다. 아무것도 선택하지 않으면 모든 범주가 유효합니다."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:30
 msgid "Zoom In"
 msgstr "확대"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:30
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:31
 msgid "Zoom Out"
 msgstr "축소"
 
