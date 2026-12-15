@@ -130,6 +130,7 @@
   const detailBody = document.getElementById("selected-detail");
   const resetButton = document.getElementById("reset-graph");
   const stepBackButton = document.getElementById("step-back");
+  const relayoutButton = document.getElementById("re-layout");
   const zoomInButton = document.getElementById("zoom-in");
   const zoomOutButton = document.getElementById("zoom-out");
   const togglePathOnlyButton = document.getElementById("toggle-path-only");
@@ -138,6 +139,9 @@
   let sigma = null;
   let activeNodeId = null;
   let hoverNodeId = null;
+  let hoverEdgeId = null;
+  const denseEdgeLimit = 50;
+  const hoverDegreeLimit = 12;
   let startNodeId = null;
   const focusNodes = new Set();
   const focusEdges = new Set();
@@ -153,14 +157,15 @@
   const edgesLoadingTimers = new Map();
   let layoutFrame = null;
   let layoutRunning = false;
-  let layoutJobId = 0;
   let layoutWorker = null;
   let defaultUseWorker = false;
   let dragNodeId = null;
-  let dragNodeIndex = null;
   let dragStart = null;
   let dragActive = false;
   let dragTarget = null;
+  const dragHoldMs = 2000;
+  const dragReleaseMs = 2000;
+  const releaseTimes = new Map();
   const layoutSettings = {
     iterations: 300,
     stepsPerFrame: 5,
@@ -184,6 +189,7 @@
   const pendingEdgeHints = new Map();
   let batchQueue = null;
   const batchHistory = [];
+  let undoView = null;
   let baseGraphSaved = false;
   const resourceCategoryVisibility = new Map();
   const predicateVisibility = new Map();
@@ -262,6 +268,7 @@
       defaultEdgeColor: COLORS.edgeDefault,
       defaultEdgeType: "arrow",
       renderEdgeLabels: true,
+      enableEdgeEvents: true,
       defaultDrawNodeHover: drawHoverLabel,
       hoverRenderer: drawHoverLabel,
       labelFont: "Source Serif 4, Palatino, Georgia, serif",
@@ -304,6 +311,13 @@
         const inFocus = focusEdges.size === 0 || focusEdges.has(edge);
         if (data.hidden || (pathOnlyMode && !inFocus)) {
           return { ...data, hidden: true };
+        }
+        // A hovered hub can have hundreds of identical labels. In that case
+        // show only the individual edge under the pointer.
+        if (graph.size > denseEdgeLimit) {
+          const show = edge === hoverEdgeId || (hoverNodeId && graph.hasNode(hoverNodeId) && graph.degree(hoverNodeId) <= hoverDegreeLimit
+            && graph.hasExtremity(edge, hoverNodeId));
+          data = { ...data, label: show ? data.label : null, forceLabel: Boolean(show) };
         }
         if (!inFocus) {
           return { ...data, color: COLORS.dimEdge, size: Math.max(1, (data.size || 1) - 0.3) };
@@ -382,6 +396,15 @@
       sigma.refresh();
     });
 
+    sigma.on("enterEdge", ({ edge }) => {
+      hoverEdgeId = edge;
+      if (graph.size > denseEdgeLimit) sigma.refresh();
+    });
+    sigma.on("leaveEdge", () => {
+      hoverEdgeId = null;
+      if (graph.size > denseEdgeLimit) sigma.refresh();
+    });
+
     sigma.on("enterNode", ({ node }) => {
       hoverNodeId = node;
       updatePathHighlight();
@@ -400,11 +423,15 @@
 
     sigma.on("downNode", ({ node, event }) => {
       dragNodeId = node;
-      dragNodeIndex = null;
-      dragStart = { x: event.x, y: event.y };
+      const raw = event.original || event;
+      const rect = container.getBoundingClientRect();
+      dragStart = {
+        x: raw.clientX ?? rect.left + event.x,
+        y: raw.clientY ?? rect.top + event.y
+      };
       dragTarget = null;
       dragActive = false;
-      const raw = event && (event.original || event.event || event);
+
       if (raw && typeof raw.preventDefault === "function") {
         raw.preventDefault();
       }
@@ -447,13 +474,15 @@
         return;
       }
       dragActive = true;
+      releaseTimes.delete(dragNodeId);
+      preserveView();
+      stopLayout();
       if (sigma && typeof sigma.getCamera === "function") {
         const cam = sigma.getCamera();
         if (cam && typeof cam.disable === "function") {
           cam.disable();
         }
       }
-      dragNodeIndex = null;
     }
     dragTarget = coords;
     graph.setNodeAttribute(dragNodeId, "x", coords.x);
@@ -465,8 +494,11 @@
 
   function onPointerUp() {
     if (!dragNodeId) return;
+    const wasDragging = dragActive;
+    if (wasDragging) {
+      releaseTimes.set(dragNodeId, Date.now() + dragHoldMs);
+    }
     dragNodeId = null;
-    dragNodeIndex = null;
     dragTarget = null;
     dragActive = false;
     window.removeEventListener("pointermove", onPointerMove);
@@ -477,13 +509,29 @@
         cam.enable();
       }
     }
+    // Restart from the last pointer position, even if released between frames.
+    if (wasDragging) runForceAtlas2();
+  }
+
+  // Sample once per layout. A release must never start a new simulation or
+  // unpin a node halfway through the simulation that settles its neighbors.
+  function nodeMobility(id, now) {
+    const start = releaseTimes.get(id);
+    if (start === undefined) return 1;
+    if (now <= start) return 0;
+    const t = (now - start) / dragReleaseMs;
+    if (t >= 1) {
+      releaseTimes.delete(id);
+      return 1;
+    }
+    return t * t * (3 - 2 * t);
   }
 
   // Keep the simulation active while dragging, restarting as needed.
   function ensureDragRelayout() {
     if (!dragActive || !dragNodeId) return;
     if (layoutRunning) return;
-    runForceAtlas2({ useWorker: defaultUseWorker });
+    runForceAtlas2({ useWorker: false });
   }
 
 
@@ -591,7 +639,7 @@
       }
     });
 
-    if (hasNonZero) return;
+    if (hasNonZero || releaseTimes.size || dragActive) return;
 
     const centerX = 0;
     const centerY = 0;
@@ -603,24 +651,114 @@
     });
   }
 
-  // Guard against NaN/Infinity positions after layout updates.
-  function ensureFinitePositions() {
-    let hasIssue = false;
-    graph.forEachNode((nodeId) => {
-      const x = graph.getNodeAttribute(nodeId, "x");
-      const y = graph.getNodeAttribute(nodeId, "y");
-      if (!Number.isFinite(x) || !Number.isFinite(y)) {
-        hasIssue = true;
-      }
-    });
-    if (hasIssue) {
-      initializePositions();
+  // Sigma normalizes coordinates against the node bounds on every refresh.
+  // Freeze that transform before changing the graph, even if the camera is idle.
+  function preserveView() {
+    if (graph.order && !sigma.getCustomBBox()) {
+      sigma.setCustomBBox(sigma.getBBox());
     }
   }
 
-  // Reset the camera so the graph stays in view.
+  // Only pan toward an overflowing edge when the clicked node is near it.
+  // If the expansion is too large to fit, center the anchor on that axis.
+  function expansionOffset(anchor, radius, min, max, length) {
+    const padding = 16;
+    const span = Math.max(max, anchor + radius) - Math.min(min, anchor - radius);
+    if (anchor < length / 3 && min < 0) {
+      return span + 2 * padding > length ? anchor - length / 2 : min - padding;
+    }
+    if (anchor > 2 * length / 3 && max > length) {
+      return span + 2 * padding > length ? anchor - length / 2 : max + padding - length;
+    }
+    return 0;
+  }
+
+  // Automatic panning yields to manual navigation, including during undo.
+  function viewUnchanged(previous, pendingView = null) {
+    const camera = sigma.getCamera();
+    const view = camera.isAnimated() ? pendingView : camera.getState();
+    return view && Object.keys(view).every((key) => view[key] === previous[key]);
+  }
+
+  function expansionCenter(anchorId, createdNodes, index, target) {
+    const anchor = sigma.getNodeDisplayData(anchorId);
+    if (!anchor || anchor.hidden) return;
+    const { width, height } = sigma.getDimensions();
+    const { x, y } = sigma.framedGraphToViewport(anchor);
+    if (x < 0 || x > width || y < 0 || y > height) return;
+
+    const radius = sigma.scaleSize(anchor.size);
+    let left = Infinity;
+    let right = -Infinity;
+    let top = Infinity;
+    let bottom = -Infinity;
+    for (const id of createdNodes) {
+      const node = sigma.getNodeDisplayData(id);
+      if (!node || node.hidden) continue;
+      const i = index.get(id);
+      const point = sigma.graphToViewport({ x: target.x[i], y: target.y[i] });
+      const size = sigma.scaleSize(node.size);
+      left = Math.min(left, point.x - size);
+      right = Math.max(right, point.x + size);
+      top = Math.min(top, point.y - size);
+      bottom = Math.max(bottom, point.y + size);
+    }
+
+    const dx = expansionOffset(x, radius, left, right, width);
+    const dy = expansionOffset(y, radius, top, bottom, height);
+    if (dx || dy) {
+      return sigma.viewportToFramedGraph({ x: width / 2 + dx, y: height / 2 + dy });
+    }
+  }
+
+  // Fit the new positions in screen space, leaving the camera and node sizes
+  // alone. Use one scale for both axes so the layout keeps its proportions.
+  function fitLayout(nodes, positions, target) {
+    const { width, height } = sigma.getDimensions();
+    const panel = document.getElementById("active-resource");
+    const availableWidth = width - (panel?.offsetWidth || 0);
+    const padding = 32;
+    const points = nodes.map((id, i) => sigma.graphToViewport({ x: target.x[i], y: target.y[i] }));
+    let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
+    nodes.forEach((id, i) => {
+      if (sigma.getNodeDisplayData(id).hidden) return;
+      const { x, y } = points[i];
+      left = Math.min(left, x);
+      right = Math.max(right, x);
+      top = Math.min(top, y);
+      bottom = Math.max(bottom, y);
+    });
+    if (left === Infinity) return;
+    const scale = Math.min(
+      Math.max(1, availableWidth - 2 * padding) / (right - left || 1),
+      Math.max(1, height - 2 * padding) / (bottom - top || 1)
+    );
+    points.forEach(({ x, y }, i) => {
+      const point = sigma.viewportToGraph({
+        x: availableWidth / 2 + (x - (left + right) / 2) * scale,
+        y: height / 2 + (y - (top + bottom) / 2) * scale
+      });
+      const { mobility } = positions[i];
+      target.x[i] += (point.x - target.x[i]) * mobility;
+      target.y[i] += (point.y - target.y[i]) * mobility;
+    });
+  }
+
+  function relayout() {
+    if (!graph.order || dragActive) return;
+    preserveView();
+    // Undo must not restore positions from before an explicit rearrangement.
+    for (const batch of batchHistory) {
+      batch.moved.clear();
+      batch.pan = null;
+    }
+    runForceAtlas2({ fitLayout: true });
+  }
+
   function fitCamera() {
-    if (!sigma || !sigma.getCamera) return;
+    if (!sigma) return;
+    sigma.setCustomBBox(null);
+    sigma.refresh();
     const camera = sigma.getCamera();
     if (typeof camera.animatedReset === "function") {
       camera.animatedReset();
@@ -636,99 +774,203 @@
   }
 
   // Stop any running layout animation loop.
-  // Stop any running layout animation loop.
   function stopLayout() {
-    if (layoutFrame) {
+    if (layoutFrame !== null) {
       cancelAnimationFrame(layoutFrame);
       layoutFrame = null;
     }
     layoutRunning = false;
-    layoutJobId += 1;
     if (layoutWorker) {
       layoutWorker.terminate();
       layoutWorker = null;
     }
   }
 
-  // Run the force layout simulation with animation frames.
-  function runForceAtlas2(options = {}) {
-    if (options.useWorker) {
-      const ok = runForceAtlas2InWorker(options);
-      if (ok) return;
-    }
-    runForceAtlas2Main(options);
-  }
-
-  // Main-thread layout for environments without workers.
-  function runForceAtlas2Main(options = {}) {
-    const iterations = options.iterations || layoutSettings.iterations;
-    const stepsPerFrame = options.stepsPerFrame || layoutSettings.stepsPerFrame;
-    const gravity = options.gravity ?? layoutSettings.gravity;
-    const scalingRatio = options.scalingRatio ?? layoutSettings.scalingRatio;
-    const slowDown = options.slowDown ?? layoutSettings.slowDown;
-    const strongGravityMode =
-      options.strongGravityMode ?? layoutSettings.strongGravityMode;
-    const attractScale = options.attractScale ?? layoutSettings.attractScale;
-    const repelScale = options.repelScale ?? layoutSettings.repelScale;
-    const gravityScale = options.gravityScale ?? layoutSettings.gravityScale;
-    const nodePadding = options.nodePadding ?? 6;
-    const edgeAttractionWeight =
-      options.edgeAttractionWeight ?? layoutSettings.edgeAttractionWeight;
-
+  function runForceAtlas2(options = {}, batch) {
+    const createdNodes = batch?.nodes;
     stopLayout();
+    if (!graph.order) return;
     initializePositions();
-    ensureFinitePositions();
-    layoutRunning = true;
 
     const nodes = graph.nodes();
-    const edges = graph.edges();
     const index = new Map(nodes.map((id, i) => [id, i]));
-    let dragIndex = dragNodeId ? index.get(dragNodeId) : null;
-    const nodeCount = nodes.length;
-    const x = new Float32Array(nodeCount);
-    const y = new Float32Array(nodeCount);
+    // Settled nodes yield to local collisions during expansion. Applying
+    // gravity to them again would pull the entire graph inward.
+    const expanding = !!createdNodes?.size && index.has(String(options.nearResourceId)) && !dragActive;
+    const animateResult = expanding || options.fitLayout === true;
+    const now = Date.now();
+    const input = {
+      animateResult,
+      positions: nodes.map((id) => {
+        const { x, y, size } = graph.getNodeAttributes(id);
+        return {
+          x, y, size,
+          degree: graph.degree(id),
+          mobility: nodeMobility(id, now),
+          settled: expanding && !createdNodes.has(id)
+        };
+      }),
+      edgePairs: graph.edges().map((id) => ({
+        source: index.get(graph.source(id)),
+        target: index.get(graph.target(id))
+      })),
+      settings: { ...layoutSettings, ...options },
+      layoutGuard,
+      anchor: options.nearResourceId == null ? undefined : index.get(String(options.nearResourceId))
+    };
+    const initialView = sigma.getCamera().getState();
+    layoutRunning = true;
+
+    const render = ({ x, y, done, failed }, progress = 1) => {
+      if (failed) {
+        stopLayout();
+        return;
+      }
+      nodes.forEach((id, i) => {
+        const position = input.positions[i];
+        if (i === input.anchor || !position.mobility) return;
+        if (position.settled && x[i] === position.x && y[i] === position.y) return;
+        const current = progress === 1 ? { x: x[i], y: y[i] } : {
+          x: position.x + (x[i] - position.x) * progress,
+          y: position.y + (y[i] - position.y) * progress
+        };
+        if (position.settled) batch.moved.set(id, { position, current });
+        graph.mergeNodeAttributes(id, current);
+      });
+      sigma.refresh();
+      if (done && progress === 1) {
+        stopLayout();
+        if (dragActive) ensureDragRelayout();
+      }
+    };
+
+    // For expansion and re-layout the solver runs off-screen. Move the camera, neighbors
+    // and new nodes along the same easing curve, including collision corrections.
+    function animateLayout(target) {
+      const camera = sigma.getCamera();
+      if (options.fitLayout) fitLayout(nodes, input.positions, target);
+      let center = expanding && expansionCenter(nodes[input.anchor], createdNodes, index, target);
+      let previous = initialView;
+      const start = performance.now();
+      const frame = (now) => {
+        const t = Math.max(0, Math.min(1, (now - start) / 650));
+        const progress = t * t * (3 - 2 * t);
+        if (center) {
+          if (!viewUnchanged(previous)) {
+            center = null;
+          } else {
+            camera.setState({
+              x: initialView.x + (center.x - initialView.x) * progress,
+              y: initialView.y + (center.y - initialView.y) * progress
+            });
+            previous = camera.getState();
+            batch.pan = { initialView, current: previous };
+          }
+        }
+        render(target, progress);
+        if (t < 1) layoutFrame = requestAnimationFrame(frame);
+      };
+      layoutFrame = requestAnimationFrame(frame);
+    }
+
+    // Stream live simulation frames for ordinary layouts. Animated transitions only
+    // need the final coordinates, so avoid round trips for intermediate steps.
+    if ((options.useWorker ?? defaultUseWorker) && !dragActive && typeof Worker !== "undefined") {
+      try {
+        const source = `
+          const createLayout = ${createLayout.toString()};
+          let next;
+          self.onmessage = ({ data }) => {
+            if (data) next = createLayout(data);
+            let frame = next();
+            while (data?.animateResult && !frame.done && !frame.failed) frame = next();
+            self.postMessage(frame);
+          };
+        `;
+        const url = URL.createObjectURL(new Blob([source], { type: "application/javascript" }));
+        try {
+          layoutWorker = new Worker(url);
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+        const worker = layoutWorker;
+        worker.onmessage = ({ data }) => {
+          if (worker !== layoutWorker) return;
+          if (animateResult && !data.failed) {
+            worker.terminate();
+            layoutWorker = null;
+            animateLayout(data);
+            return;
+          }
+          layoutFrame = requestAnimationFrame(() => {
+            render(data);
+            if (worker === layoutWorker) worker.postMessage(null);
+          });
+        };
+        worker.onerror = () => {
+          if (worker === layoutWorker) runForceAtlas2({ ...options, useWorker: false }, batch);
+        };
+        worker.postMessage(input);
+        return;
+      } catch (error) {
+        // Worker creation can be blocked by the site's content security policy.
+        layoutWorker?.terminate();
+        layoutWorker = null;
+      }
+    }
+
+    const next = createLayout(input);
+    const step = () => {
+      // Bound the synchronous work when workers are unavailable.
+      const deadline = performance.now() + 8;
+      let frame = next(index.get(dragNodeId), dragTarget);
+      if (animateResult && !frame.failed) {
+        while (!frame.done && !frame.failed && performance.now() < deadline) frame = next();
+        if (frame.done) return animateLayout(frame);
+      }
+      if (!animateResult || frame.failed) render(frame);
+      if (!frame.done && !frame.failed) layoutFrame = requestAnimationFrame(step);
+    };
+    layoutFrame = requestAnimationFrame(step);
+  }
+
+  // Keep this function self-contained. Its source also runs in the worker.
+  function createLayout({ positions, edgePairs, settings, layoutGuard, anchor, animateResult }) {
+    const {
+      iterations, stepsPerFrame, gravity, scalingRatio, slowDown, strongGravityMode,
+      attractScale, repelScale, gravityScale, nodePadding = 6, edgeAttractionWeight
+    } = settings;
+    const nodeCount = positions.length;
+    const x = Float32Array.from(positions, (node) => node.x);
+    const y = Float32Array.from(positions, (node) => node.y);
+    const mobility = Float32Array.from(positions, (node) => node.mobility);
+    const settled = positions.map((node) => node.settled);
     const dx = new Float32Array(nodeCount);
     const dy = new Float32Array(nodeCount);
-    const mass = new Float32Array(nodeCount);
-    const sizeCache = new Float32Array(nodeCount);
-
-    let maxDegree = 0;
-    nodes.forEach((id, i) => {
-      const currentX = graph.getNodeAttribute(id, "x");
-      const currentY = graph.getNodeAttribute(id, "y");
-      if (Number.isFinite(currentX) && Number.isFinite(currentY)) {
-        x[i] = currentX;
-        y[i] = currentY;
-      } else {
-        x[i] = (Math.random() - 0.5) * 10;
-        y[i] = (Math.random() - 0.5) * 10;
-      }
-      const degree = graph.degree(id);
-      maxDegree = Math.max(maxDegree, degree);
-      mass[i] = 1 + degree;
-      sizeCache[i] = graph.getNodeAttribute(id, "size") || 6;
-    });
-
+    const mass = Float32Array.from(positions, (node) => 1 + node.degree);
+    const sizeCache = Float32Array.from(positions, (node) => node.size || 6);
+    const maxDegree = positions.reduce((max, node) => Math.max(max, node.degree), 0);
     const guardHighDegree = maxDegree > layoutGuard.maxDegreeSoftLimit;
-    const guardManyNodes = nodes.length > layoutGuard.maxNodesSoftLimit;
+    const guardManyNodes = nodeCount > layoutGuard.maxNodesSoftLimit;
     const guardScale = guardHighDegree || guardManyNodes;
     const safeAttractScale = guardScale ? attractScale * 0.5 : attractScale;
     const safeRepelScale = guardScale ? repelScale * 0.8 : repelScale;
     const safeGravityScale = guardScale ? gravityScale * 1.2 : gravityScale;
     const safeEdgeWeight = guardScale ? edgeAttractionWeight * 0.7 : edgeAttractionWeight;
     const safeIterations = guardScale ? Math.min(iterations, 120) : iterations;
-    const safeStepsPerFrame = guardScale ? Math.min(stepsPerFrame, 3) : stepsPerFrame;
-
-    const edgePairs = edges.map((edgeId) => ({
-      source: index.get(graph.source(edgeId)),
-      target: index.get(graph.target(edgeId))
-    }));
+    const safeStepsPerFrame = Math.max(1, guardScale ? Math.min(stepsPerFrame, 3) : stepsPerFrame);
 
     let iteration = 0;
+    let settling = 0;
+    const settleFrames = 16;
 
-    const step = () => {
-      if (!layoutRunning) return;
-
+    return (dragIndex, dragTarget) => {
+      if (anchor !== undefined) mobility[anchor] = 0;
+      if (dragTarget && dragIndex !== undefined) {
+        mobility[dragIndex] = 0;
+        x[dragIndex] = dragTarget.x;
+        y[dragIndex] = dragTarget.y;
+      }
       for (let s = 0; s < safeStepsPerFrame && iteration < safeIterations; s += 1) {
         dx.fill(0);
         dy.fill(0);
@@ -738,6 +980,7 @@
           const yi = y[i];
           const si = sizeCache[i];
           for (let j = i + 1; j < nodeCount; j += 1) {
+            if (settled[i] && settled[j]) continue;
             const rx = xi - x[j];
             const ry = yi - y[j];
             const dist = Math.sqrt(rx * rx + ry * ry) + 0.01;
@@ -776,313 +1019,77 @@
           dy[i] -= (y[i] / dist) * gravityForce * mass[i] * safeGravityScale;
         }
 
-        if (dragNodeId && dragIndex === null) {
-          dragIndex = index.get(dragNodeId) ?? null;
-        }
         for (let i = 0; i < nodeCount; i += 1) {
-          if (dragIndex !== null && i === dragIndex && dragTarget) {
-            x[i] = dragTarget.x;
-            y[i] = dragTarget.y;
-            dx[i] = 0;
-            dy[i] = 0;
-            continue;
-          }
-          x[i] += (dx[i] / (slowDown || 1)) * 0.1;
-          y[i] += (dy[i] / (slowDown || 1)) * 0.1;
-          if (!Number.isFinite(x[i]) || !Number.isFinite(y[i])) {
-            stopLayout();
-            initializePositions();
-            fitCamera();
-            return;
-          }
+          if (settled[i] || !mobility[i]) continue;
+          const step = mobility[i] * 0.1 / (slowDown || 1);
+          x[i] += dx[i] * step;
+          y[i] += dy[i] * step;
+          if (!Number.isFinite(x[i]) || !Number.isFinite(y[i])) return { failed: true };
         }
-
         iteration += 1;
       }
 
-      nodes.forEach((id, i) => {
-        graph.setNodeAttribute(id, "x", x[i]);
-        graph.setNodeAttribute(id, "y", y[i]);
-      });
-      sigma.refresh();
+      if (iteration < safeIterations) return { x, y };
 
-      if (iteration < safeIterations) {
-        layoutFrame = requestAnimationFrame(step);
-      } else {
-        applyNudge(nodes, x, y, nodePadding);
-        ensureFinitePositions();
-        nodes.forEach((id, i) => {
-          graph.setNodeAttribute(id, "x", x[i]);
-          graph.setNodeAttribute(id, "y", y[i]);
-        });
-        sigma.refresh();
-        layoutRunning = false;
-        layoutFrame = null;
-        fitCamera();
+      // Reuse the force buffers as the starting positions for the final easing.
+      // Keep both ends of the interpolation under the pointer while dragging.
+      if (settling === 0) {
+        dx.set(x);
+        dy.set(y);
+        applyNudge();
+        if (animateResult) return { x, y, done: true };
+      } else if (dragTarget && dragIndex !== undefined) {
+        dx[dragIndex] = x[dragIndex];
+        dy[dragIndex] = y[dragIndex];
       }
+      settling += 1;
+      const remaining = (1 - settling / settleFrames) ** 2;
+      if (!remaining) return { x, y, done: true };
+      return {
+        x: x.map((value, i) => value + (dx[i] - value) * remaining),
+        y: y.map((value, i) => value + (dy[i] - value) * remaining)
+      };
     };
 
-    layoutFrame = requestAnimationFrame(step);
-  }
-
-  // Try running the layout in a web worker; returns true if started.
-  function runForceAtlas2InWorker(options = {}) {
-    if (typeof Worker === "undefined") return false;
-    const nodes = graph.nodes();
-    if (!nodes.length) return false;
-    const edges = graph.edges();
-    stopLayout();
-
-    const nodeIndex = new Map(nodes.map((id, i) => [id, i]));
-    const positions = nodes.map((id) => ({
-      x: Number(graph.getNodeAttribute(id, "x")) || 0,
-      y: Number(graph.getNodeAttribute(id, "y")) || 0,
-      size: graph.getNodeAttribute(id, "size") || 6,
-      degree: graph.degree(id) || 0
-    }));
-
-    const edgePairs = edges
-      .map((edgeId) => ({
-        source: nodeIndex.get(graph.source(edgeId)),
-        target: nodeIndex.get(graph.target(edgeId))
-      }))
-      .filter((pair) => pair.source !== undefined && pair.target !== undefined);
-
-    const jobId = ++layoutJobId;
-    if (layoutWorker) {
-      layoutWorker.terminate();
-      layoutWorker = null;
-    }
-
-    try {
-      const workerSource = `
-        self.onmessage = (event) => {
-          const { jobId, nodes, edges, settings, guard } = event.data;
-          const count = nodes.length;
-          const x = new Float32Array(count);
-          const y = new Float32Array(count);
-          const dx = new Float32Array(count);
-          const dy = new Float32Array(count);
-          const mass = new Float32Array(count);
-          const sizeCache = new Float32Array(count);
-          let maxDegree = 0;
-          for (let i = 0; i < count; i++) {
-            const n = nodes[i];
-            x[i] = Number.isFinite(n.x) ? n.x : (Math.random() - 0.5) * 10;
-            y[i] = Number.isFinite(n.y) ? n.y : (Math.random() - 0.5) * 10;
-            mass[i] = 1 + n.degree;
-            sizeCache[i] = n.size || 6;
-            if (n.degree > maxDegree) maxDegree = n.degree;
-          }
-
-          const guardScale = maxDegree > guard.maxDegreeSoftLimit || count > guard.maxNodesSoftLimit;
-          const safeAttractScale = guardScale ? settings.attractScale * 0.5 : settings.attractScale;
-          const safeRepelScale = guardScale ? settings.repelScale * 0.8 : settings.repelScale;
-          const safeGravityScale = guardScale ? settings.gravityScale * 1.2 : settings.gravityScale;
-          const safeEdgeWeight = guardScale ? settings.edgeAttractionWeight * 0.7 : settings.edgeAttractionWeight;
-          const safeIterations = guardScale ? Math.min(settings.iterations, 120) : settings.iterations;
-          const safeStepsPerFrame = guardScale ? Math.min(settings.stepsPerFrame, 3) : settings.stepsPerFrame;
-
-          let iteration = 0;
-          const nodePadding = settings.nodePadding;
-          const scalingRatio = settings.scalingRatio;
-          const slowDown = settings.slowDown || 1;
-          const gravity = settings.gravity;
-          const strongGravityMode = settings.strongGravityMode;
-
-          let lastPost = Date.now();
-          const postInterval = settings.postInterval || 80;
-
-          while (iteration < safeIterations) {
-            for (let s = 0; s < safeStepsPerFrame && iteration < safeIterations; s++) {
-              dx.fill(0);
-              dy.fill(0);
-
-              for (let i = 0; i < count; i++) {
-                const xi = x[i];
-                const yi = y[i];
-                const si = sizeCache[i];
-                for (let j = i + 1; j < count; j++) {
-                  const rx = xi - x[j];
-                  const ry = yi - y[j];
-                  const dist = Math.sqrt(rx * rx + ry * ry) + 0.01;
-                  const minDist = (si + sizeCache[j] + nodePadding) / 2;
-                  const overlap = Math.max(0, minDist - dist);
-                  const overlapForce = overlap * overlap * 0.1;
-                  const repulsion = (scalingRatio * scalingRatio) / dist + overlapForce;
-                  const fx = (rx / dist) * repulsion;
-                  const fy = (ry / dist) * repulsion;
-                  dx[i] += fx * safeRepelScale;
-                  dy[i] += fy * safeRepelScale;
-                  dx[j] -= fx * safeRepelScale;
-                  dy[j] -= fy * safeRepelScale;
-                }
-              }
-
-              for (let k = 0; k < edges.length; k++) {
-                const { source, target } = edges[k];
-                const rx = x[source] - x[target];
-                const ry = y[source] - y[target];
-                const dist = Math.sqrt(rx * rx + ry * ry) + 0.01;
-                const attraction = ((dist * dist) / scalingRatio) * safeEdgeWeight;
-                const fx = (rx / dist) * attraction;
-                const fy = (ry / dist) * attraction;
-                dx[source] -= fx * safeAttractScale;
-                dy[source] -= fy * safeAttractScale;
-                dx[target] += fx * safeAttractScale;
-                dy[target] += fy * safeAttractScale;
-              }
-
-              for (let i = 0; i < count; i++) {
-                const dist = Math.sqrt(x[i] * x[i] + y[i] * y[i]) + 0.01;
-                const gravityForce = strongGravityMode ? gravity : gravity * dist;
-                dx[i] -= (x[i] / dist) * gravityForce * mass[i] * safeGravityScale;
-                dy[i] -= (y[i] / dist) * gravityForce * mass[i] * safeGravityScale;
-              }
-
-              for (let i = 0; i < count; i++) {
-                x[i] += (dx[i] / slowDown) * 0.1;
-                y[i] += (dy[i] / slowDown) * 0.1;
-                if (!Number.isFinite(x[i]) || !Number.isFinite(y[i])) {
-                  self.postMessage({ jobId, failed: true });
-                  return;
-                }
-              }
-              iteration++;
-            }
-
-            const now = Date.now();
-            if (now - lastPost >= postInterval) {
-              lastPost = now;
-              self.postMessage({
-                jobId,
-                partial: true,
-                positions: Array.from(x).map((value, i) => ({ x: value, y: y[i] }))
-              });
-            }
-          }
-
-          // Nudge pass
-          const passes = 6;
-          for (let pass = 0; pass < passes; pass++) {
-            for (let i = 0; i < count; i++) {
-              for (let j = i + 1; j < count; j++) {
-                const rx = x[i] - x[j];
-                const ry = y[i] - y[j];
-                const dist = Math.sqrt(rx * rx + ry * ry) + 0.0001;
-                const minDist = ((nodes[i].size || 6) + (nodes[j].size || 6) + nodePadding) / 2;
-                if (dist >= minDist) continue;
-                const push = (minDist - dist) * 0.5;
-                const fx = (rx / dist) * push;
-                const fy = (ry / dist) * push;
-                x[i] += fx;
-                y[i] += fy;
-                x[j] -= fx;
-                y[j] -= fy;
-              }
-            }
-          }
-
-          self.postMessage({
-            jobId,
-            positions: Array.from(x).map((value, i) => ({ x: value, y: y[i] }))
-          });
-        };
-      `;
-
-      const blob = new Blob([workerSource], { type: "application/javascript" });
-      const workerUrl = URL.createObjectURL(blob);
-      layoutWorker = new Worker(workerUrl);
-      layoutRunning = true;
-
-      layoutWorker.onmessage = (event) => {
-        const { jobId: resultId, positions, failed, partial } = event.data;
-        if (resultId !== jobId) return;
-        if (failed || !positions) {
-          layoutWorker.terminate();
-          layoutWorker = null;
-          layoutRunning = false;
-          initializePositions();
-          fitCamera();
-          sigma.refresh();
-          ensureDragRelayout();
-          return;
+    // Let new nodes take most of the correction. Limit the total displacement
+    // of an existing node to a quarter of its size, even in a dense cluster.
+    function nudge(i, fx, fy) {
+      if (!mobility[i]) return;
+      const weight = settled[i] ? 0.25 * mobility[i] : mobility[i];
+      x[i] += fx * weight;
+      y[i] += fy * weight;
+      if (settled[i]) {
+        const offsetX = x[i] - dx[i];
+        const offsetY = y[i] - dy[i];
+        const distance = Math.hypot(offsetX, offsetY);
+        const limit = sizeCache[i] * 0.25 * mobility[i];
+        if (distance > limit) {
+          x[i] = dx[i] + offsetX * limit / distance;
+          y[i] = dy[i] + offsetY * limit / distance;
         }
-        positions.forEach((pos, i) => {
-          const nodeId = nodes[i];
-          graph.setNodeAttribute(nodeId, "x", pos.x);
-          graph.setNodeAttribute(nodeId, "y", pos.y);
-        });
-        if (dragNodeId && dragTarget && graph.hasNode(dragNodeId)) {
-          graph.setNodeAttribute(dragNodeId, "x", dragTarget.x);
-          graph.setNodeAttribute(dragNodeId, "y", dragTarget.y);
-        }
-        sigma.refresh();
-        if (!partial) {
-          layoutWorker.terminate();
-          layoutWorker = null;
-          layoutRunning = false;
-          fitCamera();
-          ensureDragRelayout();
-        }
-      };
-
-      layoutWorker.postMessage({
-        jobId,
-        nodes: positions,
-        edges: edgePairs,
-        settings: {
-          iterations,
-          stepsPerFrame,
-          gravity,
-          scalingRatio,
-          slowDown,
-          strongGravityMode,
-          attractScale,
-          repelScale,
-          gravityScale,
-          edgeAttractionWeight,
-          nodePadding: options.nodePadding ?? 6,
-          postInterval: options.postInterval ?? 80
-        },
-        guard: layoutGuard
-      });
-      return true;
-    } catch (err) {
-      if (layoutWorker) {
-        layoutWorker.terminate();
-        layoutWorker = null;
       }
-      layoutRunning = false;
-      return false;
     }
-  }
 
-  // Post-process layout to reduce remaining node overlap.
-  function applyNudge(nodes, x, y, nodePadding) {
-    const passes = 6;
-    const sizeCache = new Float32Array(nodes.length);
-    for (let i = 0; i < nodes.length; i += 1) {
-      sizeCache[i] = graph.getNodeAttribute(nodes[i], "size") || 6;
-    }
-    for (let pass = 0; pass < passes; pass += 1) {
-      for (let i = 0; i < nodes.length; i += 1) {
-        const xi = x[i];
-        const yi = y[i];
-        const si = sizeCache[i];
-        for (let j = i + 1; j < nodes.length; j += 1) {
-          const rx = xi - x[j];
-          const ry = yi - y[j];
-          const dist = Math.sqrt(rx * rx + ry * ry) + 0.0001;
-          const minDist = (si + sizeCache[j] + nodePadding) / 2;
-          if (dist >= minDist) continue;
-          const push = (minDist - dist) * 0.5;
-          const fx = (rx / dist) * push;
-          const fy = (ry / dist) * push;
-          x[i] += fx;
-          y[i] += fy;
-          x[j] -= fx;
-          y[j] -= fy;
+    function applyNudge() {
+      const passes = 6;
+      for (let pass = 0; pass < passes; pass += 1) {
+        for (let i = 0; i < nodeCount; i += 1) {
+          const si = sizeCache[i];
+          for (let j = i + 1; j < nodeCount; j += 1) {
+            // Propagate pressure to nearby nodes only after a neighbor moved.
+            if (settled[i] && settled[j] && x[i] === dx[i] && y[i] === dy[i]
+                && x[j] === dx[j] && y[j] === dy[j]) continue;
+            const rx = x[i] - x[j];
+            const ry = y[i] - y[j];
+            const dist = Math.sqrt(rx * rx + ry * ry) + 0.0001;
+            const minDist = (si + sizeCache[j] + nodePadding) / 2;
+            if (dist >= minDist) continue;
+            const push = (minDist - dist) * 0.5;
+            const fx = (rx / dist) * push;
+            const fy = (ry / dist) * push;
+            nudge(i, fx, fy);
+            nudge(j, -fx, -fy);
+          }
         }
       }
     }
@@ -1126,7 +1133,9 @@
         resourceId: resource.id,
         category: resource.category || null,
         category_id: categoryId,
-        edgesLoaded: resource.edgesLoaded !== undefined ? Boolean(resource.edgesLoaded) : undefined,
+        // The server marks only the requested root as loaded. A neighbor
+        // in this response may already have been expanded independently.
+        edgesLoaded: nearResourceId == null ? resource.edgesLoaded : undefined,
         edgesLoading: resource.edgesLoading !== undefined ? Boolean(resource.edgesLoading) : undefined,
         size: resource.size || (categoryStyle && categoryStyle.size) || 8,
         color: resource.color || (categoryStyle && categoryStyle.color) || COLORS.nodeDefault,
@@ -1137,6 +1146,7 @@
           graph.setNodeAttribute(nodeId, key, value);
         }
       });
+      if (resource.edgesLoaded) markEdgesLoaded(nodeId);
       const x = Number(resource.x);
       const y = Number(resource.y);
       if (Number.isFinite(x) && Number.isFinite(y)) {
@@ -1290,12 +1300,19 @@
 
   // Clear the graph and reset UI state.
   function resetGraph() {
+    dismissWarning();
+    hoverNodeId = null;
+    hoverEdgeId = null;
     activeNodeId = null;
     edgeCounter = 0;
+    batchQueue = null;
+    batchHistory.length = 0;
+    baseGraphSaved = false;
+    releaseTimes.clear();
     graph.clear();
     updateDetailPanel(null);
     stopLayout();
-    sigma.refresh();
+    fitCamera();
   }
 
   // Append a batch of nodes/edges and relayout.
@@ -1304,6 +1321,7 @@
       nodes: update.nodes || [],
       edges: update.edges || [],
       runLayout: true,
+      isTruncated: update.isTruncated,
       nearResourceId: update.nearResourceId ?? null,
       useWorker: update.useWorker ?? null
     });
@@ -1728,10 +1746,41 @@
     sigma.refresh();
   }
 
+  // Match the survey undo banner. Keep it available while reading or tabbing.
+  const warning = document.getElementById("graph-warning");
+  const warningBack = document.getElementById("graph-warning-back");
+  let warningTimer;
+
+  function dismissWarning() {
+    clearTimeout(warningTimer);
+    if (warning) warning.hidden = true;
+  }
+
+  function expireWarning() {
+    clearTimeout(warningTimer);
+    if (!warning.hidden && !warning.matches(":hover, :focus-within")) {
+      warningTimer = setTimeout(dismissWarning, 15000);
+    }
+  }
+
+  if (warning) {
+    warningBack.addEventListener("click", stepBack);
+    document.getElementById("graph-warning-dismiss").addEventListener("click", dismissWarning);
+    warning.addEventListener("mouseenter", () => clearTimeout(warningTimer));
+    warning.addEventListener("focusin", () => clearTimeout(warningTimer));
+    warning.addEventListener("mouseleave", expireWarning);
+    warning.addEventListener("focusout", () => queueMicrotask(expireWarning));
+  }
+
   // Undo the last batch insertion while preserving the base graph.
   function stepBack() {
     const batch = batchHistory.pop();
     if (!batch) return false;
+    dismissWarning();
+    stopLayout();
+    hoverNodeId = null;
+    hoverEdgeId = null;
+    preserveView();
     graph.forEachNode((nodeId) => {
       graph.setNodeAttribute(nodeId, "edgesLoaded", false);
       graph.setNodeAttribute(nodeId, "edgesLoading", false);
@@ -1744,19 +1793,34 @@
     });
     batch.nodes.forEach((nodeId) => {
       if (graph.hasNode(nodeId)) {
+        releaseTimes.delete(nodeId);
         graph.dropNode(nodeId);
       }
     });
+    // Restore only the positions this expansion changed and the user left alone.
+    for (const [id, { position, current }] of batch.moved) {
+      const { x, y } = graph.getNodeAttributes(id);
+      if (x === current.x && y === current.y) {
+        graph.mergeNodeAttributes(id, { x: position.x, y: position.y });
+      }
+    }
+    // Consecutive clicks can arrive before the previous undo pan has finished.
+    if (batch.pan && viewUnchanged(batch.pan.current, undoView)) {
+      const target = batch.pan.initialView;
+      sigma.getCamera().animate(target, { duration: 300 }, () => { undoView = null; });
+      undoView = target;
+    }
     activeNodeId = null;
     updateDetailPanel(null);
-    sigma.refresh();
-    runForceAtlas2();
+    clearFocusSets();
+    applyVisibility();
     return true;
   }
 
   // Queue batched inserts to keep rendering responsive.
   function enqueueBatch(payload) {
     if (!batchQueue) {
+      preserveView();
       batchQueue = {
         nodes: [],
         edges: [],
@@ -1777,6 +1841,7 @@
     if (payload.runLayout) {
       batchQueue.runLayout = true;
     }
+    if (payload.isTruncated) batchQueue.isTruncated = true;
     if (payload.resetHistory) {
       batchQueue.resetHistory = true;
     }
@@ -1818,27 +1883,30 @@
     }
 
     const shouldRunLayout = batchQueue.runLayout;
-    const useWorker = batchQueue.useWorker;
+    const { useWorker, nearResourceId } = batchQueue;
     const activateStart = batchQueue.activateStart;
     if (batchQueue.resetHistory) {
       batchHistory.length = 0;
       baseGraphSaved = false;
     }
-    if (createdNodes.size || createdEdges.size) {
+    const batch = { nodes: createdNodes, edges: createdEdges, moved: new Map() };
+    const changed = createdNodes.size || createdEdges.size;
+    if (changed) {
+      dismissWarning();
       if (!baseGraphSaved) {
         baseGraphSaved = true;
       } else {
-        batchHistory.push({
-          nodes: Array.from(createdNodes),
-          edges: Array.from(createdEdges)
-        });
+        batchHistory.push(batch);
       }
     }
+    if (warning && batchQueue.isTruncated) {
+      warningBack.hidden = !changed || !batchHistory.length;
+      warning.hidden = false;
+      expireWarning();
+    }
     batchQueue = null;
-    if (shouldRunLayout) {
-      runForceAtlas2({ useWorker });
-    } else {
-      fitCamera();
+    if (shouldRunLayout && (nearResourceId == null || createdNodes.size)) {
+      runForceAtlas2({ useWorker, nearResourceId }, batch);
     }
     if (activateStart && startNodeId) {
       setActiveResource(startNodeId);
@@ -2048,6 +2116,9 @@
   if (stepBackButton) {
     stepBackButton.addEventListener("click", () => stepBack());
   }
+  if (relayoutButton) {
+    relayoutButton.addEventListener("click", relayout);
+  }
   if (zoomInButton) {
     zoomInButton.addEventListener("click", () => zoomBy(1.2));
   }
@@ -2107,6 +2178,7 @@
     markEdgesLoading,
     setEdgesLoadingTimeout,
     runLayout: runForceAtlas2,
+    relayout,
     setActiveResource,
     setStartNode,
     setPathOnlyMode,

@@ -5,10 +5,11 @@ This is a self-contained template that renders a directed resource graph using S
 
 ## Features
 
-- Directed graph with labeled edges.
+- Directed graph with labeled edges. Above 50 edges, hover an edge to see its label. Hovering a node shows incident labels when it has at most 12 connections.
 - Click a resource to highlight incoming/outgoing edges.
 - Click event emitted for resource selection so you can render details elsewhere.
 - Incremental updates (add nodes/edges).
+- Drag a node to reposition it. The node stays put while its neighbors settle. Layouts started within two seconds of release keep it pinned. Over the next two seconds, new layouts gradually regain full control. The timer never starts a layout.
 - Reset the graph to start fresh.
 
 ## APIs
@@ -43,18 +44,21 @@ ResourceGraph.refresh();
   - Adds nodes immediately (no batching). Optionally seed positions near a resource id.
 - `addEdges(edges)`
   - Adds edges immediately (no batching).
-- `applyIncrementalUpdate({ nodes, edges, nearResourceId })`
-  - Adds nodes/edges in batches and runs the layout. Optionally seed positions near a resource id.
+- `applyIncrementalUpdate({ nodes, edges, nearResourceId, isTruncated })`
+  - Adds nodes/edges in batches at the current zoom. Pass `nearResourceId` to place new nodes around that resource while keeping the clicked resource fixed in the layout. Nearby nodes can shift by up to a quarter of their size to make room. If no new nodes arrive, the expansion skips layout. If new nodes extend past a nearby edge, the view pans in sync with the nodes over 650 ms. When the group is too large to fit, the view centers the anchor along that axis.
+  - Set `isTruncated` when the server limited the results. A bottom message offers Step back for the latest expansion. It expires after 15 seconds and pauses on hover or focus.
 - `enqueueBatch({ nodes, edges, runLayout, resetHistory, nearResourceId })`
   - Low-level batched insert; `runLayout` triggers layout after the batch.
 - `stepBack()`
-  - Removes nodes/edges added by the last completed batch (stops at initial graph).
+  - Removes nodes/edges added by the last completed batch and reverses the automatic pan and local shifts unless the user moved the view or nodes.
 - `runLayout(options)`
   - Runs the ForceAtlas2-like layout; accepts tuning options. Use `useWorker: true` to run in a web worker if available.
 - `setDefaultUseWorker(enabled)`
-  - Sets the default worker usage for future incremental batches.
+  - Sets the default for subsequent layouts, including incremental batches. Dragging uses the same layout on the main thread.
+- `relayout()`
+  - Recompute the loaded graph and animate it into the available space at the current zoom. This respects temporary drag holds and keeps the selection, filters and expansion history.
 - `fitCamera()`
-  - Resets the camera to fit the graph.
+  - Recomputes the bounds and resets the camera to fit the whole graph.
 - `refresh()`
   - Forces a Sigma render.
 - `setActiveResource(resourceId)`
@@ -97,6 +101,7 @@ ResourceGraph.refresh();
 ## UI Button IDs
 
 If present in the DOM, the following button IDs are wired up:
+- `re-layout` → rearrange nodes at the current zoom
 - `zoom-in` → zoom in
 - `zoom-out` → zoom out
 - `step-back` → remove the last inserted batch
@@ -253,3 +258,10 @@ ResourceGraph.getHiddenPredicates(); // -> [42, 91]
 
 - Sigma.js
 - Graphology
+
+
+## Layout regression test
+
+Open [test/admin-graph.html](test/admin-graph.html) in a browser with WebGL and
+Web Worker support. It runs locally with the bundled libraries and displays
+`PASS` when the animation, viewport and worker checks succeed.

@@ -26,14 +26,10 @@
             <button class="btn btn-default" id="step-back" title="{_ Hide previously added pages and connections. _}">↺ {_ Step back _}</button>
             <button class="btn btn-default" id="toggle-path-only" title="{_ Hide or show pages that are not on the path from the start page. _}">⏿ {_ Path _}</button>
             <button class="btn btn-default" id="filter-predicates" title="{_ Hide or show connections. _}"><i class="glyphicon glyphicon-filter"></i> {_ Filter... _}</button>
+            <button class="btn btn-default" id="re-layout" title="{_ Rearrange the graph at the current zoom level. _}">{_ Re-layout _}</button>
             <button class="btn btn-default" id="zoom-in">+ {_ Zoom In _}</button>
             <button class="btn btn-default" id="zoom-out">– {_ Zoom Out _}</button>
         </div>
-
-        <p class="help-block">
-            <span class="badge">{_ Beta _}</span>
-            {_ This feature is in early development and may not work perfectly. _}
-        </p>
     {% else %}
         <p class="alert alert-warning">
             {_ No such page or page not visible. _}
@@ -49,6 +45,11 @@
     {% if m.rsc[q.id].id as id %}
         <div class="graph-container">
             <div id="graph" class="graph-viewer" aria-label="{_ Page connections graph _}"></div>
+            <div class="graph-warning" id="graph-warning" hidden>
+                <span role="status" aria-live="polite">{_ This page has too many connections to display all at once. Only the first 300 incoming or outgoing connections are shown. _}</span>
+                <button type="button" class="btn btn-default" id="graph-warning-back">{_ Step back _}</button>
+                <button type="button" class="btn btn-default" id="graph-warning-dismiss" aria-label="{_ Dismiss _}">×</button>
+            </div>
             <div id="active-resource" class="graph-active-resource" style="display: none"></div>
         </div>
 
@@ -106,12 +107,9 @@
                             ResourceGraph.applyIncrementalUpdate({
                                 nodes: m.payload.result.nodes,
                                 edges: m.payload.result.edges,
+                                isTruncated: m.payload.result.is_truncated,
                                 nearResourceId: fromNodeId
                             });
-
-                            if (m.payload.result.is_truncated) {
-                                z_event("edges-truncated-warning");
-                            }
                         }
                     );
             });
@@ -146,13 +144,6 @@
                 }
                 action={fade_in target="active-resource"}
                 action={update target="active-resource" template="_admin_graph_resource.tpl"}
-        %}
-
-        {% wire name="edges-truncated-warning"
-                action={alert
-                    title=_"Too many connections"
-                    text=_"This page has too many connections to display all at once. Only the first 300 incoming or outgoing connections are shown."
-                }
         %}
 
         {% wire name="filter-predicates-dialog"

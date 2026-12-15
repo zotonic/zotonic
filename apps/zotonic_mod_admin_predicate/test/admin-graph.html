@@ -1,0 +1,229 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Admin graph layout regression test</title>
+<div id="graph" style="width: 800px; height: 500px"></div>
+<div id="graph-warning" hidden>
+  <button id="graph-warning-back">Step back</button>
+  <button id="graph-warning-dismiss">Dismiss</button>
+</div>
+<button id="re-layout">Re-layout</button>
+<pre id="result">Running…</pre>
+<script src="../priv/lib/js/graphology.umd.min.js"></script>
+<script src="../priv/lib/js/sigma.min.js"></script>
+<script>
+  // Capture the real renderer and count frames received from actual workers.
+  let renderer;
+  let workerFrames = 0;
+  window.Sigma = class extends window.Sigma {
+    constructor(...args) {
+      super(...args);
+      renderer = this;
+    }
+  };
+  window.Worker = class extends window.Worker {
+    constructor(...args) {
+      super(...args);
+      this.addEventListener("message", () => workerFrames++);
+    }
+  };
+</script>
+<script src="../priv/lib/js/admin-graph.js"></script>
+<script>
+  function check(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+
+  // 300 iterations in groups of 5, with the last group starting 16 settling frames.
+  const layoutFrames = 300 / 5 - 1 + 16;
+
+  async function test(useWorker, expectWorker = useWorker) {
+    workerFrames = 0;
+    const graph = renderer.getGraph();
+    const camera = renderer.getCamera();
+    const point = () => renderer.graphToViewport(graph.getNodeAttributes("2"));
+    const frame = () => new Promise(requestAnimationFrame);
+
+    async function layout(checkFrame, tracked = "2") {
+      const positions = [];
+      const record = ({ key, attributes }) => {
+        if (key === tracked) positions.push([attributes.x, attributes.y]);
+      };
+      graph.on("nodeAttributesUpdated", record);
+      for (let i = 0; i < 300; i++) {
+        const previous = positions.length;
+        await frame();
+        if (tracked === "2" ? positions.length === layoutFrames : previous && previous === positions.length) break;
+        if (checkFrame) checkFrame();
+      }
+      graph.off("nodeAttributesUpdated", record);
+      check(tracked === "2" ? positions.length === layoutFrames : positions.length > 2, "Layout did not complete");
+      return positions;
+    }
+
+    ResourceGraph.setGraph({
+      nodes: [{ id: 1, x: -1, y: 0 }, { id: 2, x: 1, y: 0 }],
+      edges: [{ id: 1, from: 1, to: 2 }],
+      useWorker
+    });
+    await frame();
+    const positions = await layout();
+    const delta = i => Math.abs(positions.at(i)[0] - positions.at(i - 1)[0]);
+    check(delta(-1) < delta(-8) && delta(-8) > 0, "Overlap correction should ease out");
+
+    camera.setState({ x: 0.6, y: 0.4, ratio: 2.5 });
+    renderer.refresh();
+    const before = point();
+    const neighbor = graph.getNodeAttribute("1", "x");
+    ResourceGraph.markEdgesLoaded(1);
+    ResourceGraph.applyIncrementalUpdate({
+      nodes: [{ id: 1, edgesLoaded: false }, { id: 2, edgesLoaded: true }, { id: 3, x: 30, y: 10 }],
+      edges: [{ id: 2, from: 2, to: 3 }],
+      nearResourceId: 2
+    });
+    await frame();
+    await layout(() => {
+      const after = point();
+      check(camera.ratio === 2.5, "Zoom changed");
+      check(Math.hypot(after.x - before.x, after.y - before.y) < 0.01, "Clicked node moved");
+      check(graph.getNodeAttribute("1", "x") === neighbor, "Existing neighbor moved");
+    }, "3");
+    check(graph.getNodeAttribute("1", "edgesLoaded"), "Neighbor lost its loaded state");
+    check(!camera.isAnimated(), "Unnecessary pan for visible nodes");
+
+    // Place the anchor near the top right corner and expand beyond both edges.
+    // Also cover a group taller than the viewport in the fallback run.
+    const oversized = useWorker && !expectWorker;
+    const ratio = oversized ? 1.5 : 2.5;
+    camera.setState({ ratio });
+    renderer.refresh();
+    const origin = renderer.viewportToFramedGraph({ x: 750, y: 50 });
+    const anchor = renderer.getNodeDisplayData("2");
+    camera.setState({ x: camera.x + anchor.x - origin.x, y: camera.y + anchor.y - origin.y });
+    renderer.refresh();
+    ResourceGraph.applyIncrementalUpdate({
+      nodes: [{ id: 4, x: 30, y: 30 }],
+      edges: [{ id: 3, from: 2, to: 4 }],
+      nearResourceId: 2
+    });
+    await frame();
+    const pan = [];
+    await layout(() => pan.push({ x: point().x, node: graph.getNodeAttribute("4", "x") }), "4");
+    const final = pan.at(-1);
+    check(pan.some(({ x }) => x < 740 && x > final.x + 10), "Missing intermediate pan");
+    for (const { x, node } of pan) {
+      const cameraProgress = (x - 750) / (final.x - 750);
+      const nodeProgress = (node - 30) / (final.node - 30);
+      check(Math.abs(cameraProgress - nodeProgress) < 0.001, "Pan and layout out of sync");
+    }
+    const moved = point();
+    check(moved.x < 750 && moved.y > 50, "Anchor did not move inward");
+    check(camera.ratio === ratio, "Pan changed zoom");
+    const added = renderer.graphToViewport(graph.getNodeAttributes("4"));
+    check(added.x < 790, "New node clipped on the right");
+    if (oversized) {
+      check(Math.abs(moved.y - 250) < 0.1, "Oversized expansion should center the anchor vertically");
+    } else {
+      check(added.y > 10, "New node clipped at the top");
+    }
+    // A new node squeezed between two settled nodes should make room locally.
+    const original = graph.getNodeAttribute("1", "x");
+    const clicked = graph.getNodeAttribute("2", "x");
+    ResourceGraph.applyIncrementalUpdate({
+      nodes: [{ id: 5, x: (original + clicked) / 2, y: 0, size: 18 }],
+      edges: [{ id: 4, from: 2, to: 5 }],
+      nearResourceId: 2
+    });
+    await frame();
+    await layout(() => {
+      check(graph.getNodeAttribute("2", "x") === clicked, "Anchor shifted during collision");
+      check(Math.abs(graph.getNodeAttribute("1", "x") - original) <= 2.001, "Neighbor moved too far");
+    }, "5");
+    check(graph.getNodeAttribute("1", "x") < original, "Neighbor did not make room");
+    check(workerFrames === (expectWorker ? layoutFrames + 3 : 0), "Unexpected worker frame count");
+    const warning = document.getElementById("graph-warning");
+    const nodes = Array.from({ length: 60 }, (_, i) => ({ id: i + 10 }));
+    ResourceGraph.applyIncrementalUpdate({
+      nodes,
+      edges: nodes.map(({ id }) => ({ id, from: 2, to: id, label: "author" })),
+      nearResourceId: 2,
+      isTruncated: true
+    });
+    await frame();
+    await frame();
+    check(!warning.hidden, "Missing truncation warning");
+    check(!renderer.getEdgeDisplayData("10").label, "Dense edge label visible");
+    renderer.emit("enterEdge", { edge: "10" });
+    check(renderer.getEdgeDisplayData("10").label === "author", "Missing hover label");
+    renderer.emit("leaveEdge", { edge: "10" });
+    document.getElementById("graph-warning-back").click();
+    check(warning.hidden && graph.order === 5, "Warning failed to undo the expansion");
+    check(ResourceGraph.stepBack(), "Step back failed");
+    check(graph.getNodeAttribute("1", "x") === original, "Neighbor displacement was not undone");
+    check(ResourceGraph.stepBack(), "Step back from corner failed");
+    while (camera.isAnimated()) await frame();
+    await frame();
+    check(Math.abs(point().x - 750) < 0.01, "Consecutive undos did not restore the view");
+
+    camera.setState({ x: 0.6, y: 0.4, ratio: 5 });
+    renderer.refresh();
+    const view = camera.getState();
+    document.getElementById("re-layout").click();
+    await layout(() => {
+      check(JSON.stringify(camera.getState()) === JSON.stringify(view), "Re-layout changed the view");
+    }, "3");
+    const points = graph.nodes().map(id => renderer.graphToViewport(graph.getNodeAttributes(id)));
+    check(points.every(p => p.x >= 31 && p.x <= 769 && p.y >= 31 && p.y <= 469), "Re-layout clipped nodes");
+    check(points.some(p => p.x < 33 || p.y < 33), "Re-layout left the extra space unused");
+    check(ResourceGraph.stepBack() && graph.order === 2, "Re-layout changed history");
+    await frame();
+    ResourceGraph.resetGraph();
+    await frame();
+    check(!graph.order && !renderer.getCustomBBox(), "Reset left stale graph state");
+    return positions;
+  }
+
+  async function testDrag(useWorker) {
+    const frame = () => new Promise(requestAnimationFrame);
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    ResourceGraph.setGraph({ nodes: [{ id: 1, x: 10, y: 0 }], edges: [], useWorker });
+    await frame();
+    const graph = renderer.getGraph();
+    const x = () => graph.getNodeAttribute("1", "x");
+    const rect = document.getElementById("graph").getBoundingClientRect();
+    renderer.emit("downNode", { node: "1", event: { x: 400, y: 250 } });
+    window.dispatchEvent(new PointerEvent("pointermove", {
+      clientX: rect.left + 500, clientY: rect.top + 250
+    }));
+    const dropped = x();
+    window.dispatchEvent(new PointerEvent("pointerup"));
+    await wait(2600);
+    check(x() === dropped, "Released node drifted after its neighbors settled");
+    ResourceGraph.runLayout({ iterations: 1, useWorker: false });
+    await frame();
+    check(x() < dropped && x() > dropped * 0.9994, "Expected partial mobility on the next layout");
+    await wait(1600);
+    // One step of gravity must now have its full effect.
+    const before = x();
+    ResourceGraph.runLayout({ iterations: 1, useWorker: false });
+    await frame();
+    check(Math.abs(x() - before * 0.9994) < 0.00001, "Node did not regain full mobility");
+    ResourceGraph.resetGraph();
+  }
+
+  (async () => {
+    const main = await test(false);
+    const worker = await test(true);
+    check(JSON.stringify(main) === JSON.stringify(worker), "Worker and main thread differ");
+    await testDrag(true);
+    await testDrag(false);
+    window.Worker = class {
+      constructor() { throw new Error("Worker unavailable"); }
+    };
+    const fallback = await test(true, false);
+    check(JSON.stringify(main) === JSON.stringify(fallback), "Fallback differs");
+    return "PASS";
+  })().catch(error => error.stack).then(message => {
+    document.getElementById("result").textContent = message;
+    console.log("Graph test", message);
+  });
+</script>
