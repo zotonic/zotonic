@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-10 16:01\n"
+"PO-Revision-Date: 2026-12-15 10:36\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
 "MIME-Version: 1.0\n"
@@ -1816,7 +1816,7 @@ msgstr "利用可能"
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:8
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:207
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:18
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:41
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:37
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_recording.tpl:27
 #: zotonic_mod_development/priv/templates/_overlay_template.tpl:3
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_count_back.tpl:2
@@ -2221,7 +2221,7 @@ msgstr "このページを削除してください..."
 msgid "Deleted tasks."
 msgstr "タスクを削除しました。"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:32
 msgid "Deleted."
 msgstr "削除済み。"
 
@@ -2336,7 +2336,7 @@ msgstr "電子メールアドレス"
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:79
 #: zotonic_mod_admin_config/src/actions/action_admin_config_dialog_config_edit.erl:70
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:3
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:23
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:28
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:21
 #: zotonic_mod_development/priv/templates/_development_template.tpl:17
 #: zotonic_mod_development/priv/templates/_development_template.tpl:22
@@ -2571,7 +2571,7 @@ msgstr "ページを検索"
 msgid "Find embedded page references and rebuild their refers connections. This runs in the background."
 msgstr "埋め込みページへの参照を検索し、その refers 接続を再構築します。この処理はバックグラウンドで実行されます。"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:149
+#: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:150
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:220
 msgid "Find page"
 msgstr "ページを検索"
@@ -2626,7 +2626,7 @@ msgstr "生成されたプレビュー"
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:76
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:94
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:117
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:20
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:24
 msgid "Graph"
 msgstr "グラフ"
 
@@ -3711,18 +3711,12 @@ msgstr "サンドボックスによる分離は可能ですが、無効になっ
 msgid "Sandbox isolation is not supported on this system. Local media commands run without isolation."
 msgstr "このシステムではサンドボックス分離はサポートされていません。ローカルメディアコマンドは分離なしで実行されます。"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:14
 #: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
 msgid "Save &amp; view"
 msgstr "保存 &amp; 表示"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
-#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:17
 msgid "Save and view the page."
 msgstr "ページを保存して表示します。"
 
@@ -4358,7 +4352,7 @@ msgstr "このページは他のページからリンクできます。例えば
 msgid "This page cannot be previewed here. Use “Open in new tab” if available."
 msgstr "このページはここではプレビューできません。「新しいタブで開く」が利用可能な場合は、そちらをご利用ください。"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_js.tpl:32
 msgid "This page has been deleted."
 msgstr "このページは削除されました。"
 
@@ -4522,8 +4516,8 @@ msgstr "到達不能"
 #: zotonic_mod_admin/src/mod_admin.erl:1196
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:118
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:182
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:9
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:43
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:8
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:53
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:20
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:23
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:26
@@ -4644,10 +4638,15 @@ msgstr "接続設定を使用します。接続されているリソースは、
 msgid "Valid for:"
 msgstr "対象："
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish_view.tpl:2
+#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:15
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:146
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:26
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:32
 #: zotonic_mod_development/priv/templates/_development_template.tpl:12
 #: zotonic_mod_development/priv/templates/_development_template_matches.tpl:15
 #: zotonic_mod_development/priv/templates/_development_template_xref.tpl:26
@@ -4688,6 +4687,14 @@ msgstr "新しいタブでページを表示"
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:34
 msgid "View status"
 msgstr "ステータスを表示"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
+#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:18
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
+#: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
+msgid "View the page."
+msgstr "ページを表示する。"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_info_directory.tpl:3
 msgid "View this directory in the file manager on the Zotonic server's desktop"
@@ -5659,7 +5666,7 @@ msgstr "言語"
 msgid "Loading ..."
 msgstr "読み込み中..."
 
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:180
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:181
 msgid "No page"
 msgstr "ページなし"
 
@@ -5667,7 +5674,7 @@ msgstr "ページなし"
 msgid "Show menu"
 msgstr "メニューを表示"
 
-#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:182
+#: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:183
 msgid "The page might have been deleted."
 msgstr "そのページは削除された可能性があります。"
 
@@ -6777,10 +6784,6 @@ msgid "Are you sure you want to remove the <strong>{{ predicate }}</strong>\n"
 "          and <strong>{{ object }}</strong>?"
 msgstr "<strong>{{ subject }}</strong>と<strong>{{ object }}</strong>の間の<strong>{{ predicate }}</strong>接続を削除してもよろしいですか？"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:34
-msgid "Beta"
-msgstr "ベータ"
-
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_delete_rsc.predicate.tpl:9
 msgid "Change the predicate on all existing page connections to:"
 msgstr "既存のすべてのページ接続の述語を次のように変更します。"
@@ -6805,6 +6808,10 @@ msgstr "この述語を使用する接続があるため、削除はキャンセ
 msgid "Delete predicate and update connections"
 msgstr "述語を削除し、接続を更新します。"
 
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:51
+msgid "Dismiss"
+msgstr "閉じる"
+
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:95
 msgid "Do not find subjects using this predicate’s object titles."
 msgstr "この述語の目的語タイトルを使用して主語を検索しないでください。"
@@ -6821,7 +6828,7 @@ msgstr "新しい述語のタイトルを入力してください。"
 msgid "Filter on predicate"
 msgstr "述語でフィルタリング"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:159
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:150
 msgid "Filter page connections"
 msgstr "ページ接続を絞り込む"
 
@@ -6894,8 +6901,8 @@ msgstr "述語に一致するページ接続はありません:"
 msgid "No predicates found."
 msgstr "述語が見つかりませんでした。"
 
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:52
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:39
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:62
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:35
 msgid "No such page or page not visible."
 msgstr "そのようなページは存在しないか、ページが表示されていません。"
 
@@ -6917,7 +6924,7 @@ msgid "Or click <strong>Delete All Connections</strong> to delete all connection
 msgstr "または、 <strong>すべての接続を削除</strong> をクリックして、この述語を持つすべての接続を削除します。"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:3
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:51
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:47
 msgid "Page connections graph"
 msgstr "ページ接続グラフ"
 
@@ -6925,7 +6932,7 @@ msgstr "ページ接続グラフ"
 msgid "Page connections overview"
 msgstr "ページ接続の概要"
 
-#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:36
+#: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:47
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:27
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:24
 #: zotonic_mod_development/priv/templates/_development_dispatch_trace.tpl:8
@@ -6941,6 +6948,14 @@ msgstr "述語"
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:71
 msgid "Predicates without connections may still be used in templates or code."
 msgstr "接続のない述語は、テンプレートやコード内で引き続き使用することができます。"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+msgid "Re-layout"
+msgstr "レイアウトの再構成"
+
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+msgid "Rearrange the graph at the current zoom level."
+msgstr "現在のズームレベルでグラフを再配置します。"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:10
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edge_action.tpl:15
@@ -7002,6 +7017,7 @@ msgid "Sorry, you are not allowed to insert connections with this predicate."
 msgstr "申し訳ありませんが、この述語を使用して接続を挿入することはできません。"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:26
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:50
 msgid "Step back"
 msgstr "1つ戻る"
 
@@ -7030,10 +7046,6 @@ msgstr "既にこの名前の述語が存在します。"
 msgid "This directs the indexers to not include the titles of connected pages with this predicate. Normally titles of connected pages are included, making it possible to eg. find articles by their author’s name."
 msgstr "これは、この述語を持つ関連ページのタイトルをインデクサーに含めないように指示します。通常、関連ページのタイトルは含まれるため、例えば著者名で記事を検索することが可能になります。"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:35
-msgid "This feature is in early development and may not work perfectly."
-msgstr "この機能はまだ開発初期段階であり、完全に動作しない可能性があります。"
-
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_filter_predicates.tpl:16
 msgid "This filter only affects which predicates are shown in the graph. If a resource has many incoming or outgoing connections, some connections might already be omitted from the graph data due to the edge limit, regardless of which predicates are checked."
 msgstr "このフィルターは、グラフに表示される述語のみに影響します。リソースに多数の受信接続または送信接続がある場合、どの述語がチェックされているかに関わらず、エッジ制限により一部の接続がグラフデータから既に除外されている可能性があります。"
@@ -7042,7 +7054,7 @@ msgstr "このフィルターは、グラフに表示される述語のみに影
 msgid "This is used to filter the predicates in the <i>Page connections</i> panel and the pages in the connect dialogs."
 msgstr "これは、 <i>ページ接続</i> パネルの述語と接続ダイアログのページをフィルタリングするために使用されます。"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:154
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:49
 msgid "This page has too many connections to display all at once. Only the first 300 incoming or outgoing connections are shown."
 msgstr "このページには接続数が多すぎるため、すべてを表示することはできません。受信または送信接続のうち、最初の300件のみが表示されます。"
 
@@ -7053,10 +7065,6 @@ msgstr "この述語は、以下のカテゴリに属する2つのページ間�
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:43
 msgid "To category"
 msgstr "カテゴリへ"
-
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:153
-msgid "Too many connections"
-msgstr "接続が多すぎる"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:30
 msgid "URI"
@@ -7086,11 +7094,11 @@ msgstr "この述語を作成することは許可されていません。"
 msgid "You can define for which categories the predicate is shown on the edit page.  You can also define which categories of objects will be found when searching for a page to connect to. When you don’t check anything then all categories are valid."
 msgstr "編集ページで述語を表示するカテゴリを定義できます。また、接続先のページを検索する際に、どのカテゴリのオブジェクトが検索対象となるかも定義できます。何もチェックしない場合は、すべてのカテゴリが有効となります。"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:30
 msgid "Zoom In"
 msgstr "ズームイン"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:30
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:31
 msgid "Zoom Out"
 msgstr "ズームアウト"
 
