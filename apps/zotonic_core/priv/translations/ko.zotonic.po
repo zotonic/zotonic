@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-16 10:25\n"
+"PO-Revision-Date: 2026-12-16 10:45\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "MIME-Version: 1.0\n"
@@ -391,7 +391,7 @@ msgstr "할당된 그룹(기본 멤버십 포함). 상속된 권한은 나열되
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:326
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_delete.tpl:17
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:111
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:74
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:76
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:15
 #: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:28
 #: zotonic_mod_admin/priv/templates/_dialog_rsc_import_options.tpl:35
@@ -517,7 +517,7 @@ msgstr "설정이 변경되었습니다."
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:209
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:5
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:46
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:85
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:87
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:74
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:76
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_filter_predicates.tpl:20
@@ -951,7 +951,7 @@ msgstr "접근 제어 규칙 검토"
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:40
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:85
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:2
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:75
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:77
 #: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:29
 #: zotonic_mod_admin_config/priv/templates/_action_dialog_config_edit.tpl:33
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:162
@@ -1196,6 +1196,21 @@ msgstr "다른 브라우저를 사용하십시오(예: 현재 Firefox를 사용 
 msgid "view (acl action)"
 msgstr "보기(ACL 작업)"
 
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:62
+msgctxt "checkbox state"
+msgid "Off"
+msgstr "끔"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:61
+msgctxt "checkbox state"
+msgid "On"
+msgstr "켜짐"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:17
+msgctxt "content review"
+msgid "To review"
+msgstr "검토할 항목"
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:35
 msgctxt "media management"
 msgid "Add a connection:"
@@ -1304,6 +1319,21 @@ msgstr "파일을 더 쉽게 찾고 공유할 수 있도록 제목을 추가할 
 msgctxt "media management"
 msgid "add media item"
 msgstr "미디어 항목 추가"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:52
+msgctxt "panel display mode"
+msgid "Counter"
+msgstr "카운터"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:47
+msgctxt "panel display mode"
+msgid "Display"
+msgstr "표시"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:34
+msgctxt "panel ordering"
+msgid "Reset order"
+msgstr "순서 초기화"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
 msgctxt "resource usage"
@@ -1482,6 +1512,17 @@ msgctxt "resource usage"
 msgid "used"
 msgstr "사용 중"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:10
+msgctxt "saved query"
+msgid "Admin query"
+msgstr "관리자 쿼리"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:39
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:4
+msgctxt "saved search"
+msgid "Search name"
+msgstr "검색 이름"
+
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
 msgid_plural "<strong>{n}</strong> IP addresses have more than 250 open sockets."
@@ -1649,7 +1690,7 @@ msgstr "쿼리 패널 추가"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:90
 msgid "Add search to dashboard"
-msgstr "대시보드에 검색 기능 추가"
+msgstr "대시보드에 검색 추가"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:88
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:17
@@ -1681,10 +1722,6 @@ msgstr "주소 체계"
 #: zotonic_mod_admin/priv/templates/admin_base.tpl:5
 msgid "Admin"
 msgstr "관리 화면"
-
-#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:10
-msgid "Admin query"
-msgstr "관리자 문의"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:6
 msgid "Advanced"
@@ -1927,7 +1964,7 @@ msgstr "이 페이지의 카테고리 변경"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:25
 msgid "Changing the defaults for"
-msgstr "다음 항목의 기본값을 변경하려면"
+msgstr "기본값 변경 대상"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:49
 #: zotonic_mod_base/src/support/z_chart_svg.erl:451
@@ -2168,10 +2205,6 @@ msgstr "대시보드를 저장할 수 없습니다."
 msgid "Count"
 msgstr "개수"
 
-#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:52
-msgid "Counter"
-msgstr "카운터"
-
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:84
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:86
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:142
@@ -2358,7 +2391,7 @@ msgstr "비활성화됨"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:9
 msgid "Discard &amp; view"
-msgstr "삭제 &amp; 보기"
+msgstr "변경 사항 버리기 &amp; 보기"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:8
 msgid "Discard your unsaved changes and switch dashboards?"
@@ -2383,10 +2416,6 @@ msgstr "이 노드의 모든 사이트에서 열린 소켓이 합계 250개를 �
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:36
 msgid "Discover media"
 msgstr "미디어 찾기"
-
-#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:47
-msgid "Display"
-msgstr "표시"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.media.tpl:27
 msgid "Display size"
@@ -2503,7 +2532,7 @@ msgstr "편집:"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:86
 msgid "Edited by me"
-msgstr "편집: 저"
+msgstr "내가 편집함"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_preview.tpl:9
 msgid "Editing language"
@@ -2912,7 +2941,7 @@ msgstr "모달 팝업이 포함된 정보 링크"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:30
 msgid "Inherited from"
-msgstr "다음에서 유래함"
+msgstr "상속 출처"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_show_as.tpl:6
 msgid "Inline block"
@@ -3380,7 +3409,7 @@ msgstr "일치하는 페이지가 없습니다."
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:22
 msgid "No matching queries. Try another title or ID."
-msgstr "일치하는 검색 결과가 없습니다. 다른 제목이나 ID를 입력해 보세요."
+msgstr "일치하는 쿼리가 없습니다. 다른 제목이나 ID를 입력해 보세요."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.media.tpl:55
 msgid "No media content."
@@ -3457,15 +3486,6 @@ msgstr "보고되지 않음"
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:35
 msgid "Not running"
 msgstr "실행 중이 아님"
-
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:60
-#: zotonic_mod_translation/priv/templates/admin_translation.tpl:40
-msgid "Off"
-msgstr "끔"
-
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:60
-msgid "On"
-msgstr "~에"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:163
 msgid "Ongoing"
@@ -3607,7 +3627,7 @@ msgstr "페이지 고정하기"
 
 #: zotonic_mod_admin/priv/templates/_admin_pin_menu.tpl:9
 msgid "Pin page to"
-msgstr "이 페이지를 []에 고정하기"
+msgstr "페이지를 고정할 위치"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_pins.tpl:4
 #: zotonic_mod_admin/src/mod_admin.erl:577
@@ -3800,7 +3820,7 @@ msgstr "최근 참조 페이지"
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_recent_work.tpl:15
 #: zotonic_mod_admin/src/mod_admin.erl:573
 msgid "Recently edited by me"
-msgstr "최근에 제가 편집했습니다"
+msgstr "최근 내가 편집한 페이지"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_website.tpl:27
 msgid "Redirect to above website on page view"
@@ -3882,7 +3902,7 @@ msgstr "제거"
 msgid "Remove panel"
 msgstr "패널 제거"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:68
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:70
 msgid "Remove these shared settings and restore the inherited layout?"
 msgstr "이 공유 설정을 제거하고 상속된 레이아웃을 복원하시겠습니까?"
 
@@ -3900,16 +3920,12 @@ msgstr "대체"
 msgid "Replace current medium"
 msgstr "현재 미디어 대체"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:34
-msgid "Reset order"
-msgstr "주문 초기화"
-
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:15
 msgid "Reset panel"
 msgstr "패널 초기화"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:67
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:69
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:71
 msgid "Reset shared defaults"
 msgstr "공유 기본값 재설정"
 
@@ -3933,7 +3949,7 @@ msgstr "리소스"
 msgid "Resources in the <i>meta</i> category can have 'features': certain resource properties that decide what to show or hide on certain pages in the admin. If this box is empty, no features are enabled for this meta-resource."
 msgstr "<i>meta</i> 카테고리의 리소스에는 '기능'을 설정할 수 있습니다. 기능은 관리 화면의 특정 페이지에서 표시하거나 숨길 항목을 결정하는 리소스 속성입니다. 이 상자가 비어 있으면 이 메타 리소스에 활성화된 기능이 없습니다."
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:71
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:73
 msgid "Restore defaults"
 msgstr "기본값으로 복원"
 
@@ -4038,7 +4054,7 @@ msgstr "관리자 쿼리로 저장"
 msgid "Save search"
 msgstr "검색 내용 저장"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:75
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:77
 msgid "Save shared defaults"
 msgstr "공유된 기본값 저장"
 
@@ -4058,7 +4074,7 @@ msgstr "모든 참조 연결을 확인하는 백그라운드 작업을 예약했
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:65
 msgid "Scheduled publications"
-msgstr "예정된 간행물"
+msgstr "게시 예정 항목"
 
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:37
 msgid "Scheduled tasks"
@@ -4074,7 +4090,7 @@ msgstr "검색"
 
 #: zotonic_mod_admin/src/mod_admin.erl:797
 msgid "Search added to your dashboard."
-msgstr "대시보드에 검색 기능이 추가되었습니다."
+msgstr "대시보드에 검색이 추가되었습니다."
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:51
 msgid "Search by title or resource ID"
@@ -4100,11 +4116,6 @@ msgstr "검색 인덱스가 재구축되었습니다."
 msgid "Search maintenance"
 msgstr "검색 유지 관리"
 
-#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:39
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:4
-msgid "Search name"
-msgstr "이름 검색"
-
 #: zotonic_mod_admin/priv/templates/_action_dialog_zmedia_choose.tpl:5
 msgid "Search other media"
 msgstr "다른 미디어 검색"
@@ -4124,7 +4135,7 @@ msgstr "검색..."
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:52
 msgid "Searching…"
-msgstr "… 검색"
+msgstr "검색 중…"
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:60
 msgid "Security directory"
@@ -4777,7 +4788,7 @@ msgstr "이 작업을 수행하면 사이트의 스키마 설치가 다시 실�
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:41
 msgid "This search is no longer available."
-msgstr "이 검색 기능은 더 이상 사용할 수 없습니다."
+msgstr "이 검색은 더 이상 사용할 수 없습니다."
 
 #: zotonic_mod_admin/priv/templates/_admin_maintenance_panel.tpl:3
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:25
@@ -4816,10 +4827,6 @@ msgstr "웹사이트에서 데이터를 가져오는 동안 시간 초과가 발
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:44
 msgid "Title"
 msgstr "제목"
-
-#: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:17
-msgid "To review"
-msgstr "복습하기"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish_view.tpl:9
 msgid "Toggle dropdown"
@@ -4900,7 +4907,7 @@ msgstr "고정 해제"
 
 #: zotonic_mod_admin/priv/templates/_admin_pin_confirm.tpl:1
 msgid "Unpin “{title}” from “{list}”?"
-msgstr "“{title}”을 “{list} ”에서 고정 해제하시겠습니까?"
+msgstr "“{list}”에서 “{title}” 고정을 해제하시겠습니까?"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:53
@@ -5040,7 +5047,7 @@ msgstr "이 사이트의 미디어를 검색하려면 자동 완성 기능을 �
 
 #: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:51
 msgid "Use the star next to a page’s title in the editor to pin it here."
-msgstr "편집기에서 페이지 제목 옆에 있는 별표를 사용하여 이 페이지에 고정하세요."
+msgstr "편집기에서 페이지 제목 옆의 별표를 사용하여 해당 페이지를 여기에 고정하세요."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:12
 msgid "Use the title of the base content for the display name of this person."
@@ -5185,7 +5192,7 @@ msgstr "Y-m-d H:i"
 
 #: zotonic_mod_admin/src/mod_admin.erl:799
 msgid "You already have a search with this name."
-msgstr "이 이름의 검색 결과가 이미 있습니다."
+msgstr "같은 이름으로 저장한 검색이 이미 있습니다."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:6
 msgid "You are editing a:"
@@ -5219,7 +5226,7 @@ msgstr "이 페이지는 수정할 수 없습니다."
 msgid "You cannot change this dashboard."
 msgstr "이 대시보드는 변경할 수 없습니다."
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:84
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:86
 msgid "You cannot customize this dashboard."
 msgstr "이 대시보드는 사용자 지정할 수 없습니다."
 
@@ -7639,6 +7646,11 @@ msgstr "사이트맵"
 msgid "The agent endpoints always use anonymous permissions. Existing compatibility APIs apply the caller's permissions. They return only accessible information and keep their existing indexing headers. Content and media may have their own licenses; preserve attribution and follow the stated terms."
 msgstr "에이전트 엔드포인트는 항상 익명 권한을 사용합니다. 기존 호환성 API는 호출자의 권한을 적용합니다. 이러한 API는 접근 가능한 정보만 반환하며, 기존의 인덱싱 헤더를 유지합니다. 콘텐츠와 미디어에는 별도의 라이선스가 적용될 수 있으므로, 출처를 명시하고 명시된 이용 약관을 준수해야 합니다."
 
+#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:19
+msgctxt "traffic guard statistics"
+msgid "Guard attempts are shown separately and are excluded from the total."
+msgstr "Traffic Guard가 기록한 시도는 별도로 표시되며 합계에서 제외됩니다."
+
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_status.tpl:60
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:29
 msgid "1 day"
@@ -7978,10 +7990,6 @@ msgstr "‘공백’은 기록되지 않은 구간을 의미합니다. 부분 �
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:17
 msgid "Group limit"
 msgstr "그룹 인원 제한"
-
-#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:19
-msgid "Guard attempts are shown separately and are excluded from the total."
-msgstr "가드 시도는 별도로 표시되며, 총계에서 제외됩니다."
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_panel.tpl:24
 msgid "Guard lines count page attempts from other and unknown traffic. Throttled requests are not page views; do not add these lines to the total."
@@ -8345,7 +8353,7 @@ msgstr "이벤트"
 
 #: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:10
 msgid "events in the last 24 hours"
-msgstr "지난 24시간 동안의 사건들"
+msgstr "지난 24시간 동안의 이벤트"
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_status.tpl:18
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:22
@@ -14501,7 +14509,7 @@ msgstr "디버그"
 
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:159
 msgid "Delivery problems in the last hour"
-msgstr "지난 1시간 동안 발생한 배송 문제"
+msgstr "지난 1시간 동안 발생한 이메일 전송 문제"
 
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:165
 msgid "Delivery retry"
@@ -20794,6 +20802,10 @@ msgstr "노르웨이어"
 #: zotonic_mod_translation/priv/templates/_translation_edit_languages.tpl:39
 msgid "Not all texts could be translated."
 msgstr "모든 텍스트를 번역할 수 있었던 것은 아닙니다."
+
+#: zotonic_mod_translation/priv/templates/admin_translation.tpl:40
+msgid "Off"
+msgstr "끔"
 
 #: zotonic_mod_translation/priv/templates/_admin_headeritem.tpl:3
 #: zotonic_mod_translation/priv/templates/_language_switch.tpl:3
