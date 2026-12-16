@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-16 10:25\n"
+"PO-Revision-Date: 2026-12-16 10:45\n"
 "Last-Translator: \n"
 "Language-Team: Romanian\n"
 "MIME-Version: 1.0\n"
@@ -433,7 +433,7 @@ msgstr "Grupurile atribuite, inclusiv apartenențele implicite. Permisiunile mo�
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:326
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_delete.tpl:17
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:111
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:74
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:76
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:15
 #: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:28
 #: zotonic_mod_admin/priv/templates/_dialog_rsc_import_options.tpl:35
@@ -559,7 +559,7 @@ msgstr "Configurarea a fost modificată."
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:209
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:5
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:46
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:85
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:87
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:74
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:76
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_filter_predicates.tpl:20
@@ -993,7 +993,7 @@ msgstr "Verificați regulile de control al accesului"
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:40
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:85
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:2
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:75
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:77
 #: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:29
 #: zotonic_mod_admin_config/priv/templates/_action_dialog_config_edit.tpl:33
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:162
@@ -1238,6 +1238,21 @@ msgstr "folosi un alt browser (de exemplu, Chrome dacă folosiți acum Firefox)"
 msgid "view (acl action)"
 msgstr "vizualizare"
 
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:62
+msgctxt "checkbox state"
+msgid "Off"
+msgstr "Dezactivat"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:61
+msgctxt "checkbox state"
+msgid "On"
+msgstr "Activat"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:17
+msgctxt "content review"
+msgid "To review"
+msgstr "De verificat"
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:35
 msgctxt "media management"
 msgid "Add a connection:"
@@ -1346,6 +1361,21 @@ msgstr "Puteți adăuga un titlu pentru a facilita găsirea și partajarea fiși
 msgctxt "media management"
 msgid "add media item"
 msgstr "adăugați un element media"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:52
+msgctxt "panel display mode"
+msgid "Counter"
+msgstr "Contor"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:47
+msgctxt "panel display mode"
+msgid "Display"
+msgstr "Afișare"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:34
+msgctxt "panel ordering"
+msgid "Reset order"
+msgstr "Resetare ordine"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
 msgctxt "resource usage"
@@ -1524,6 +1554,17 @@ msgctxt "resource usage"
 msgid "used"
 msgstr "folosit"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:10
+msgctxt "saved query"
+msgid "Admin query"
+msgstr "Interogare de administrator"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:39
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:4
+msgctxt "saved search"
+msgid "Search name"
+msgstr "Numele căutării"
+
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
 msgid_plural "<strong>{n}</strong> IP addresses have more than 250 open sockets."
@@ -1699,7 +1740,7 @@ msgstr "Adăugare panou de interogare"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:90
 msgid "Add search to dashboard"
-msgstr "Adăugare funcție de căutare în tabloul de bord"
+msgstr "Adăugare căutare în tabloul de bord"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:88
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:17
@@ -1731,10 +1772,6 @@ msgstr "Familie de adrese"
 #: zotonic_mod_admin/priv/templates/admin_base.tpl:5
 msgid "Admin"
 msgstr "Administrare"
-
-#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:10
-msgid "Admin query"
-msgstr "Întrebare pentru administrator"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:6
 msgid "Advanced"
@@ -2218,10 +2255,6 @@ msgstr "Nu s-a putut salva tabloul de bord."
 msgid "Count"
 msgstr "Număr"
 
-#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:52
-msgid "Counter"
-msgstr "Contor"
-
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:84
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:86
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:142
@@ -2408,11 +2441,11 @@ msgstr "Dezactivat"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:9
 msgid "Discard &amp; view"
-msgstr "Eliminare &amp; vizualizare"
+msgstr "Renunțare la modificări &amp; vizualizare"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:8
 msgid "Discard your unsaved changes and switch dashboards?"
-msgstr "Să renunți la modificările nesalvate și să schimbi tabloul de bord?"
+msgstr "Renunțați la modificările nesalvate și schimbați tabloul de bord?"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_li.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers_list.tpl:15
@@ -2433,10 +2466,6 @@ msgstr "Să se întrerupă conexiunile cu nodurile care au mai mult de 250 de so
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:36
 msgid "Discover media"
 msgstr "Descoperiți conținut media"
-
-#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:47
-msgid "Display"
-msgstr "Afișare"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.media.tpl:27
 msgid "Display size"
@@ -3331,7 +3360,7 @@ msgstr "Mutați blocul în sus"
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:27
 #: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:29
 msgid "Move down"
-msgstr "Deplasează-te în jos"
+msgstr "Mutare în jos"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:23
 msgid "Move originals and extracted preview images into content-addressable storage. Redundant local and remote copies are cleaned up in the background. Remote files without a checksum are skipped; no files are downloaded to calculate checksums."
@@ -3340,7 +3369,7 @@ msgstr "Mutați fișierele originale și imaginile de previzualizare extrase în
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:25
 msgid "Move up"
-msgstr "Mergi mai sus"
+msgstr "Mutare în sus"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:205
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:206
@@ -3430,7 +3459,7 @@ msgstr "Nu există pagini corespunzătoare"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:22
 msgid "No matching queries. Try another title or ID."
-msgstr "Nu s-au găsit rezultate corespunzătoare. Încercați un alt titlu sau un alt ID."
+msgstr "Nu s-au găsit interogări corespunzătoare. Încercați alt titlu sau ID."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.media.tpl:55
 msgid "No media content."
@@ -3508,15 +3537,6 @@ msgstr "Nu s-a raportat"
 msgid "Not running"
 msgstr "Nu rulează"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:60
-#: zotonic_mod_translation/priv/templates/admin_translation.tpl:40
-msgid "Off"
-msgstr "Dezactivat"
-
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:60
-msgid "On"
-msgstr "Pe"
-
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:163
 msgid "Ongoing"
 msgstr "În desfășurare"
@@ -3527,7 +3547,7 @@ msgstr "Doar administratorii de sistem pot închide conexiunile nodurilor."
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:10
 msgid "Only you can see this panel. It shows the first five pages matching your current filters and sort order."
-msgstr "Numai tu poți vedea acest panou. Acesta afișează primele cinci pagini care corespund filtrelor și ordinii de sortare curente."
+msgstr "Numai dvs. puteți vedea acest panou. Acesta afișează primele cinci pagini care corespund filtrelor și ordinii de sortare curente."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_info_directory.tpl:3
 msgid "Open"
@@ -3653,11 +3673,11 @@ msgstr "Număr de telefon pentru facturi"
 
 #: zotonic_mod_admin/priv/templates/_admin_pin_menu.tpl:5
 msgid "Pin page"
-msgstr "Salvează pagina"
+msgstr "Fixare pagină"
 
 #: zotonic_mod_admin/priv/templates/_admin_pin_menu.tpl:9
 msgid "Pin page to"
-msgstr "Adaugă pagina la"
+msgstr "Fixare pagină în"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_pins.tpl:4
 #: zotonic_mod_admin/src/mod_admin.erl:577
@@ -3932,7 +3952,7 @@ msgstr "Eliminați"
 msgid "Remove panel"
 msgstr "Scoateți panoul"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:68
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:70
 msgid "Remove these shared settings and restore the inherited layout?"
 msgstr "Să eliminăm aceste setări partajate și să restabilim aspectul moștenit?"
 
@@ -3950,16 +3970,12 @@ msgstr "Înlocuiți"
 msgid "Replace current medium"
 msgstr "Înlocuiți elementul media actual"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:34
-msgid "Reset order"
-msgstr "Resetare comandă"
-
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:15
 msgid "Reset panel"
-msgstr "Panou de resetare"
+msgstr "Resetare panou"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:67
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:69
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:71
 msgid "Reset shared defaults"
 msgstr "Resetare setări implicite partajate"
 
@@ -3983,7 +3999,7 @@ msgstr "Resurse"
 msgid "Resources in the <i>meta</i> category can have 'features': certain resource properties that decide what to show or hide on certain pages in the admin. If this box is empty, no features are enabled for this meta-resource."
 msgstr "Resursele din categoria <i>meta</i> pot avea „caracteristici”: anumite proprietăți ale resursei care stabilesc ce se afișează sau se ascunde pe unele pagini din interfața de administrare. Dacă această casetă este goală, nu sunt activate caracteristici pentru această metaresursă."
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:71
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:73
 msgid "Restore defaults"
 msgstr "Restaurează setările implicite"
 
@@ -4088,7 +4104,7 @@ msgstr "Salvare ca interogare de administrator"
 msgid "Save search"
 msgstr "Salvează căutarea"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:75
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:77
 msgid "Save shared defaults"
 msgstr "Salvare setări implicite partajate"
 
@@ -4124,7 +4140,7 @@ msgstr "Căutați"
 
 #: zotonic_mod_admin/src/mod_admin.erl:797
 msgid "Search added to your dashboard."
-msgstr "Funcția de căutare a fost adăugată la tabloul de bord."
+msgstr "Căutarea a fost adăugată în tabloul de bord."
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:51
 msgid "Search by title or resource ID"
@@ -4150,11 +4166,6 @@ msgstr "Indicii de căutare au fost reconstruiți."
 msgid "Search maintenance"
 msgstr "Întreținerea funcției de căutare"
 
-#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:39
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:4
-msgid "Search name"
-msgstr "Căutare după nume"
-
 #: zotonic_mod_admin/priv/templates/_action_dialog_zmedia_choose.tpl:5
 msgid "Search other media"
 msgstr "Căutați alte elemente media"
@@ -4174,7 +4185,7 @@ msgstr "Căutați..."
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:52
 msgid "Searching…"
-msgstr "Căutare pe…"
+msgstr "Se caută…"
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:60
 msgid "Security directory"
@@ -4867,10 +4878,6 @@ msgstr "A expirat timpul de așteptare pentru preluarea datelor de pe site."
 msgid "Title"
 msgstr "Titlu"
 
-#: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:17
-msgid "To review"
-msgstr "Pentru a revizui"
-
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish_view.tpl:9
 msgid "Toggle dropdown"
 msgstr "Deschideți/închideți lista derulantă"
@@ -4946,11 +4953,11 @@ msgstr "Nelimitat"
 #: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:35
 #: zotonic_mod_admin/priv/templates/_admin_pin_menu.tpl:21
 msgid "Unpin"
-msgstr "A dezactiva fixarea"
+msgstr "Anulare fixare"
 
 #: zotonic_mod_admin/priv/templates/_admin_pin_confirm.tpl:1
 msgid "Unpin “{title}” from “{list}”?"
-msgstr "Să dezactivez „{title}” din „{list}”?"
+msgstr "Anulați fixarea paginii „{title}” în „{list}”?"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:53
@@ -5090,7 +5097,7 @@ msgstr "Folosiți completarea automată pentru a căuta conținut media pe acest
 
 #: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:51
 msgid "Use the star next to a page’s title in the editor to pin it here."
-msgstr "Folosește steaua de lângă titlul unei pagini din editor pentru a o fixa aici."
+msgstr "Folosiți steaua de lângă titlul unei pagini în editor pentru a o fixa aici."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:12
 msgid "Use the title of the base content for the display name of this person."
@@ -5176,7 +5183,7 @@ msgstr "Vizualizați pagina."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:23
 msgid "View the page. You have unsaved changes."
-msgstr "Vizualizează pagina. Ai modificări nesalvate."
+msgstr "Vizualizați pagina. Aveți modificări nesalvate."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_info_directory.tpl:3
 msgid "View this directory in the file manager on the Zotonic server's desktop"
@@ -5269,7 +5276,7 @@ msgstr "Nu aveți permisiunea de a edita această pagină."
 msgid "You cannot change this dashboard."
 msgstr "Nu puteți modifica acest tablou de bord."
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:84
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:86
 msgid "You cannot customize this dashboard."
 msgstr "Nu puteți personaliza acest tablou de bord."
 
@@ -5308,7 +5315,7 @@ msgstr "Aveți modificări nesalvate. Doriți să le salvați înainte de a vizu
 
 #: zotonic_mod_admin/priv/templates/admin.tpl:45
 msgid "Your dashboard selection won’t be remembered because mod_tkvstore is disabled. Layout changes are still saved."
-msgstr "Selecția ta pentru panoul de control nu va fi memorată, deoarece mod_tkvstore este dezactivat. Modificările de aspect sunt totuși salvate."
+msgstr "Tabloul de bord selectat nu va fi memorat deoarece mod_tkvstore este dezactivat. Modificările de aspect se salvează în continuare."
 
 #: zotonic_mod_admin/src/controllers/controller_admin_edit.erl:188
 msgid "Your search query is invalid. Please correct it before saving."
@@ -7691,6 +7698,11 @@ msgstr "Harta site-ului"
 msgid "The agent endpoints always use anonymous permissions. Existing compatibility APIs apply the caller's permissions. They return only accessible information and keep their existing indexing headers. Content and media may have their own licenses; preserve attribution and follow the stated terms."
 msgstr "Punctele finale ale agentului utilizează întotdeauna permisiuni anonime. API-urile de compatibilitate existente aplică permisiunile apelantului. Acestea returnează doar informațiile accesibile și păstrează anteturile de indexare existente. Conținutul și materialele media pot avea propriile licențe; păstrați atribuirea și respectați termenii menționați."
 
+#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:19
+msgctxt "traffic guard statistics"
+msgid "Guard attempts are shown separately and are excluded from the total."
+msgstr "Încercările înregistrate de Traffic Guard sunt afișate separat și excluse din total."
+
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_status.tpl:60
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:29
 msgid "1 day"
@@ -8030,10 +8042,6 @@ msgstr "Lacunele sunt intervale neînregistrate. Intervalele parțiale pot subes
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:17
 msgid "Group limit"
 msgstr "Limita pe grup"
-
-#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:19
-msgid "Guard attempts are shown separately and are excluded from the total."
-msgstr "Încercările de apărare sunt afișate separat și nu sunt incluse în total."
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_panel.tpl:24
 msgid "Guard lines count page attempts from other and unknown traffic. Throttled requests are not page views; do not add these lines to the total."
@@ -20856,6 +20864,10 @@ msgstr "Norvegiană"
 #: zotonic_mod_translation/priv/templates/_translation_edit_languages.tpl:39
 msgid "Not all texts could be translated."
 msgstr "Nu toate textele au putut fi traduse."
+
+#: zotonic_mod_translation/priv/templates/admin_translation.tpl:40
+msgid "Off"
+msgstr "Dezactivat"
 
 #: zotonic_mod_translation/priv/templates/_admin_headeritem.tpl:3
 #: zotonic_mod_translation/priv/templates/_language_switch.tpl:3
