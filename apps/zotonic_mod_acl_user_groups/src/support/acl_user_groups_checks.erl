@@ -31,6 +31,7 @@
         user_groups_all/1,
 
         has_collab_groups/1,
+        is_collab_group_manager/2,
 
         acl_is_allowed/2,
         acl_is_allowed_prop/3,

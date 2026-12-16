@@ -141,6 +141,34 @@ Set this to false to prevent the media properties dialog from showing. Default `
 
 
 
+Customize your dashboard
+------------------------
+
+Use the dashboard title to switch between **My dashboard**, **Site dashboard**
+and any group dashboards available to you. With mod_tkvstore enabled, Zotonic
+remembers your choice across logins unless your session is read-only.
+
+Select **Customize** or the cog on a panel. Check the dashboard name before saving.
+If you cannot edit the displayed dashboard, Customize opens your personal layout.
+Changes to a shared layout affect everyone who inherits it. Personal choices
+take precedence over group and site settings.
+
+* Check a panel to show it. Drag its handle or use the up and down buttons to move it.
+* Open its cog to change the display, number of results or width where available.
+* Use an undo button to inherit a single setting again. **Reset panel** restores
+  its visibility and options. **Reset order** restores the inherited order.
+* Select **Add query panel** and search by title or resource ID. Preview the results,
+  add the query and save. Each viewer sees results permitted by their access rights.
+  Removing the panel keeps the query resource.
+
+To keep a filtered pages overview for yourself, choose **Save search** and then
+**Add to dashboard**. If you have permission, **Save as admin query** creates
+a reusable, initially unpublished query instead.
+
+Use the star beside a page title in the editor to pin it to a personal or shared
+list. Unpinning removes the bookmark and leaves the page intact.
+
+
 Writing admin widget templates
 ------------------------------
 
@@ -150,10 +178,15 @@ example widgets.
 
 You can use them as basis for your site admin-related tasks.
 
-`_admin_dashboard_example.tpl`
+`admin_widget_dashboard.tpl`
 
-Very simple example widget for admin dashboard. Contains blocks for title and body. Look at /admin to see several
-dashboard widgets (latest events, pages, media, etc).
+Extend this template to supply the panel headline and content. Register each panel using
+`#admin_dashboard_panels{}` so editors can show, hide and reorder it. See `model#admin_dashboard`
+for panel registration and site and user group defaults. The legacy `_admin_dashboard_widgets.tpl`
+hook is still rendered above the configurable panels.
+
+For a single work list, contribute a count and link to Needs attention using
+`#admin_dashboard_attention{}`. See `model#admin_attention` for the item format.
 
 `_admin_widget_std.tpl`
 
@@ -403,6 +436,7 @@ This module handles the following notifier callbacks:
 - `observe_acl_is_owner`: If the given resource is a temporary resource then the current session using `filter_temporary_rsc:is_creator`.
 - `observe_admin_edit_blocks`: Provide standard resource block types for the admin edit block chooser.
 - `observe_admin_menu`: Contribute standard admin menu items.
+- `observe_admin_dashboard_panels`: Contribute standard dashboard panels.
 - `observe_module_ready`: When the module is ready, flush the admin_menu depcache using `z_depcache:flush`.
 - `observe_rsc_update_done`: After a resource is saved, ensure that all embedded resource references are using `m_config:get_boolean`.
 - `observe_sanitize_element`: Fix tinymce images that are the result of copying using `m_rsc:rid`.
@@ -420,7 +454,7 @@ Delegate callbacks:
 -mod_description("Provides administrative interface for editing pages, media, users etc.").
 -mod_depends([ base, authentication, mod_search, mod_mqtt, mod_wires ]).
 -mod_provides([ admin ]).
--mod_schema(3).
+-mod_schema(7).
 -mod_prio(1000).
 -mod_config([
         #{
@@ -464,6 +498,9 @@ Delegate callbacks:
 -export([
      observe_sanitize_element/3,
      observe_admin_menu/3,
+     observe_search_query_term/2,
+     observe_admin_dashboard_attention/3,
+    observe_admin_dashboard_panels/3,
      observe_admin_edit_blocks/3,
      observe_module_ready/2,
      observe_rsc_update_done/2,
@@ -523,6 +560,47 @@ class_to_opts(Class) ->
                 32
             ]
     end.
+
+
+%% @doc Register the standard dashboard panels. Sites can still override each template.
+-spec observe_admin_dashboard_panels(#admin_dashboard_panels{}, Acc, z:context()) -> Acc
+    when Acc :: [m_admin_dashboard:panel()].
+observe_admin_dashboard_panels(#admin_dashboard_panels{}, Acc, Context) ->
+    RecentTitle = case z_module_manager:active(mod_backup, Context) of
+        true -> ?__("Recently edited by me", Context);
+        false -> ?__("Last modified by me", Context)
+    end,
+    Panels = [
+        {pins, 90, ?__("Pinned pages", Context), undefined},
+        {recent_work, 100, RecentTitle, undefined},
+        {attention, 110, ?__("Needs attention", Context), undefined},
+        {texts, 200, ?__("Latest modified texts", Context), text},
+        {persons, 300, ?__("Latest modified persons", Context), person},
+        {locations, 400, ?__("Latest modified locations", Context), location},
+        {events, 500, ?__("Latest modified events", Context), event},
+        {media, 600, ?__("Latest modified media items", Context), media}
+    ],
+    [
+        #{
+            id => Id,
+            title => Title,
+            sort => Sort,
+            lazy => Cat =/= undefined,
+            is_list => Id =/= pins andalso Id =/= attention,
+            views => case Id of
+                pins -> [];
+                attention -> [];
+                _ -> [compact, thumbnails, counter]
+            end,
+            can_hide_empty => Id =:= pins,
+            template => case Id of
+                media -> <<"_admin_dashboard_media_live.tpl">>;
+                _ -> <<"_admin_dashboard_", (atom_to_binary(Id))/binary, ".tpl">>
+            end
+        }
+        || {Id, Sort, Title, Cat} <- Panels,
+           Cat =:= undefined orelse z_acl:rsc_visible(Cat, Context)
+    ] ++ Acc.
 
 
 %% @doc Provide standard admin menu items.
@@ -701,6 +779,79 @@ observe_acl_is_owner(#acl_is_owner{ id = RscId }, Context) ->
         true -> true;
         false -> undefined
     end.
+
+event(#submit{message = {dashboard_search_save, Args}}, Context) ->
+    Name = z_context:get_q(<<"search_title">>, Context),
+    Filters = proplists:get_value(filters, Args),
+    Result = case proplists:get_value(as_query, Args) of
+        true -> m_admin_saved_search:save_query(Name, Filters, Context);
+        _ -> m_admin_saved_search:save(Name, Filters, Context)
+    end,
+    case Result of
+        {ok, Id} ->
+            z_render:wire({redirect, [{dispatch, admin_edit_rsc}, {id, Id}]}, z_render:dialog_close(Context));
+        ok ->
+            z_render:growl(?__("Search added to your dashboard.", Context), z_render:dialog_close(Context));
+        {error, duplicate} ->
+            z_render:growl_error(?__("You already have a search with this name.", Context), Context);
+        {error, _} ->
+            z_render:growl_error(?__("Could not save this search. Check the name and filters.", Context), Context)
+    end;
+event(#postback{message = {dashboard_search_delete, Args}}, Context) ->
+    case m_admin_saved_search:delete(proplists:get_value(id, Args), Context) of
+        ok -> z_render:wire({reload, []}, Context);
+        {error, _} -> z_render:growl_error(?__("Could not delete the saved search.", Context), Context)
+    end;
+
+event(#postback{message = {admin_pin, Args}}, Context) ->
+    Id = proplists:get_value(id, Args),
+    Scope = proplists:get_value(scope, Args),
+    Action = proplists:get_value(action, Args),
+    case m_admin_pin:change(Scope, Id, Action, Context) of
+        ok ->
+            case proplists:get_value(from, Args) of
+                edit ->
+                    z_render:replace("admin-pin-menu", #render{
+                        template = "_admin_pin_menu.tpl", vars = [{id, Id}]
+                    }, Context);
+                dashboard ->
+                    z_render:update("admin-pin-lists", #render{
+                        template = "_admin_pin_lists.tpl"
+                    }, Context)
+            end;
+        {error, _} ->
+            z_render:growl_error(?__("Could not change the pinned pages.", Context), Context)
+    end;
+
+event(#postback{message = {dashboard_find_query, Args}}, Context) ->
+    %% Each keystroke has a distinct target, so late results cannot replace a newer search.
+    Prefix = proplists:get_value(prefix, Args),
+    case {z_context:get_q(<<"seq">>, Context), z_context:get_q(<<"text">>, Context, <<>>)} of
+        {Seq, Text} when is_binary(Seq), byte_size(Seq) =< 10, is_binary(Text), byte_size(Text) =< 512 ->
+            case re:run(Seq, <<"^[0-9]+$">>, [{capture, none}]) of
+                match ->
+                    z_render:update(iolist_to_binary([Prefix, Seq]), #render{
+                        template = "_admin_dashboard_query_matches.tpl",
+                        vars = [{matches, m_admin_dashboard_query:find(Text, Context)}]
+                    }, Context);
+                nomatch -> Context
+            end;
+        _ -> Context
+    end;
+event(#postback{message = {dashboard_select, _}}, Context) ->
+    Scope = z_context:get_q(<<"triggervalue">>, Context),
+    dashboard_select(Scope, Context);
+event(#postback{message = {dashboard_scope, _}}, Context) ->
+    Scope = z_context:get_q(<<"triggervalue">>, Context),
+    z_render:replace("dashboard-editor", #render{
+        template = "_dialog_admin_dashboard.tpl", vars = [{dashboard_scope, Scope}]
+    }, Context);
+event(#submit{message = {dashboard_save, Args}}, Context) ->
+    %% Wired submits an empty value for each unchecked checkbox.
+    Ids = [Id || Id <- z_context:get_q_all(<<"panel_id">>, Context), Id =/= <<>>],
+    dashboard_save(Args, {Ids, maps:from_list(z_context:get_q_all(Context))}, Context);
+event(#postback{message = {dashboard_reset, Args}}, Context) ->
+    dashboard_save(Args, reset, Context);
 
 event(#postback_notify{message= <<"admin-insert-block">>}, Context) ->
     Language = language_list(z_context:get_q(<<"language">>, Context)),
@@ -1041,6 +1192,24 @@ event(_E, Context) ->
     ?DEBUG(_E),
     Context.
 
+dashboard_select(Scope, Context) ->
+    case m_admin_dashboard:select_dashboard(Scope, Context) of
+        ok -> z_render:wire({redirect, [{dispatch, admin}]}, Context);
+        temporary -> z_render:wire({redirect, [{dispatch, admin}, {dashboard, Scope}]}, Context);
+        {error, eacces} -> z_render:growl_error(?__("This dashboard is no longer available.", Context), Context)
+    end.
+
+dashboard_save(Args, Choice, Context) ->
+    Scope = proplists:get_value(scope, Args, <<"user:me">>),
+    case m_admin_dashboard:save(Scope, Choice, Context) of
+        %% Reset can remove the group dashboard from the selector.
+        ok when Choice =:= reset -> z_render:wire({reload, []}, Context);
+        ok -> dashboard_select(Scope, Context);
+        {error, eacces} -> z_render:growl_error(?__("You cannot change this dashboard.", Context), Context);
+        {error, duplicate} -> z_render:growl_error(?__("Each saved search needs a different name.", Context), Context);
+        {error, _} -> z_render:growl_error(?__("Could not save your dashboard.", Context), Context)
+    end.
+
 language_list(undefined) ->
     [];
 language_list(<<>>) ->
@@ -1254,6 +1423,9 @@ context_language(Context) ->
 -spec manage_schema(z_module_manager:manage_schema(), z:context()) -> #datamodel{}.
 manage_schema(_Version, Context) ->
     m_admin_note:install(Context),
+    m_admin_dashboard:install(Context),
+    m_admin_pin:install(Context),
+    m_admin_saved_search:install(Context),
     #datamodel{
         categories = [
             {admin_content_query, 'query', #{
@@ -1276,3 +1448,22 @@ manage_schema(_Version, Context) ->
             }, []}
         ]
     }.
+
+
+-spec observe_admin_dashboard_attention(#admin_dashboard_attention{}, list(), z:context()) -> list().
+observe_admin_dashboard_attention(#admin_dashboard_attention{}, Acc, Context) ->
+    [
+        #{sort => 100, title => ?__("Unpublished pages I created", Context),
+          filters => [{<<"qattention">>, <<"drafts">>}]},
+        #{sort => 200, group => schedule, title => ?__("Pages expiring in the next 7 days", Context),
+          filters => [{<<"qattention">>, <<"expiring">>}, {<<"qsort">>, <<"publication_end">>}]},
+        #{sort => 300, group => schedule, title => ?__("Scheduled publications", Context),
+          filters => [{<<"qattention">>, <<"scheduled">>}, {<<"qsort">>, <<"publication_start">>}]}
+        | Acc
+    ].
+
+-spec observe_search_query_term(#search_query_term{}, z:context()) -> #search_sql_term{} | undefined.
+observe_search_query_term(#search_query_term{term = <<"attention">>, arg = Value}, Context) ->
+    m_admin_attention:query_term(Value, Context);
+observe_search_query_term(#search_query_term{}, _Context) ->
+    undefined.

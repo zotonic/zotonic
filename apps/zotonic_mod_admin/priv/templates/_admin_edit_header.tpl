@@ -31,6 +31,7 @@
 
         {% with id.category_id as cat_id %}
             <div class="{% if depict %}admin-header-has-image{% endif %}">
+                {% include "_admin_pin_menu.tpl" id=id %}
                 <h2 {% include "_language_attrs.tpl" %}>
                     {{ id.title|default:id.short_title|default:("<em>" ++ _"untitled" ++ "</em>")}}
 

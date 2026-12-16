@@ -1,12 +1,18 @@
-<div class="row">
-    <div class="col-lg-6 col-md-6">
-        {% all include "_admin_dashboard_widgets.tpl" %}
-        {% include "_admin_dashboard_texts.tpl" %}
-        {% include "_admin_dashboard_persons.tpl" %}
-    </div>
-    <div class="col-lg-6 col-md-6">
-        {% include "_admin_dashboard_locations.tpl" %}
-        {% include "_admin_dashboard_events.tpl" %}
-        {% live template="_admin_dashboard_media.tpl" topic="bridge/origin/model/media/event/+/update" %}
-    </div>
-</div>
+{# Keep legacy panel contributions independent of personal visibility settings. #}
+{% all include "_admin_dashboard_widgets.tpl" dashboard_registry %}
+{# Stack each column independently, retaining the configured reading order on mobile. #}
+{% for row in dashboard.rows|default_if_undefined:m.admin_dashboard.rows %}
+    {% if row.wide %}
+        {% include "_admin_dashboard_panel.tpl" panel=row.wide %}
+    {% else %}
+        <div class="row">
+            {% for column in row.columns|vsplit_in:2 %}
+                <div class="col-md-6">
+                    {% for panel in column %}
+                        {% include "_admin_dashboard_panel.tpl" panel=panel %}
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endfor %}

@@ -1,5 +1,3 @@
-{% extends "admin_widget_dashboard.tpl" %}
-
 {#
     Display latest modified rscs
 
@@ -14,9 +12,21 @@
 
 #}
 
+{% if panel.view == `counter` %}
+    {% with m.search.count.latest::%{cat: cat} as matches %}
+        {% include "_admin_dashboard_counter.tpl" count=matches.result[1] cat=cat %}
+    {% endwith %}
+{% else %}
+{% with items|default_if_undefined:(m.search[{latest cat=cat pagelen=panel.pagelen|default:pagelen|default:5}]) as latest %}
+{% if latest or not panel.hide_empty %}
+{% compose "admin_widget_dashboard.tpl" %}
 {% block widget_headline %}
     {{ headline }}
-    {% if media %}
+    {% if edited_by_me %}
+        <a class="btn btn-default btn-xs pull-right" href="{% url admin_overview_rsc qedited_by_me=1 %}">{_ show all _}</a>
+    {% elseif modifier_id %}
+        {% button class="btn btn-default btn-xs pull-right" action={redirect dispatch="admin_overview_rsc" qmodifier_id=modifier_id} text=_"show all" %}
+    {% elseif media %}
         {% button class="btn btn-default btn-xs pull-right" action={redirect dispatch="admin_media"} text=_"show all"%}
     {% else %}
         {% button class="btn btn-default btn-xs pull-right" action={redirect dispatch="admin_overview_rsc" qcat=cat} text=_"show all"%}
@@ -26,8 +36,9 @@
 {% block widget_class %}{% if last %}last{% endif %}{% endblock %}
 
 {% block widget_content %}
-    {% with m.search[{latest cat=cat pagelen=pagelen|default:5}] as latest %}
-        {% if latest %}
+        {% if latest and (panel.view == `compact` or panel.view == `thumbnails`) %}
+            {% include "_admin_dashboard_results.tpl" pages=latest %}
+        {% elseif latest %}
             <table class="table do_adminLinkedTable">
                 {#
                     <thead>
@@ -60,7 +71,10 @@
 
                                 {% if show_date %}
                                     <td>
-                                        {{ id.modified|date:"j F Y - H:i:s" }}
+                                        {% with edit_dates[id]|default:id.modified as modified %}
+                                            <time class="text-nowrap" datetime="{{ modified|date:"c" }}"
+                                                  title="{{ modified|date:"j F Y - H:i:s" }}">{{ modified|date:"j M Y" }}</time>
+                                        {% endwith %}
                                     </td>
                                     <td>
                                         {{ id.category_id.short_title|default:id.category_id.title }}
@@ -86,5 +100,8 @@
             {% else %}
                 <div class="widget-content widget-content-full"><div class="table-like"><span class="text-muted">{_ No items _}</span></div></div>
             {% endif %}
-    {% endwith %}
 {% endblock %}
+{% endcompose %}
+{% endif %}
+{% endwith %}
+{% endif %}

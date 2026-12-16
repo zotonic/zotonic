@@ -53,6 +53,7 @@ Available Model API Paths
 
 | Method | Path pattern | Description |
 | --- | --- | --- |
+| `get` | `/recent_edits` | Up to five visible pages by default (optional limit 1–20) and the current editor's latest retained edit time for each. |
 | `get` | `/can_view/+id/...` | Whether the caller may read this resource’s revisions. |
 | `get` | `/restore_options/+revision_id/...` | Authorized historical reference labels, followup suggestions, and a read-only media recovery pre-flight check. |
 | `get` | `/list/+id/...` | Return revision history entries for resource `+id` as associative rows, newest-first where applicable. |
@@ -78,6 +79,7 @@ Available Model API Paths
     restore_options/2,
 
     list_deleted/2,
+    edited_by_me/1,
 
     revision_title/2,
     historical_label/2,
@@ -131,6 +133,16 @@ Available Model API Paths
 
 %% @doc Fetch the value for the key from a model source
 -spec m_get( list(), zotonic_model:opt_msg(), z:context() ) -> zotonic_model:return().
+m_get([ <<"recent_edits">>, Limit | Rest ], _Msg, Context) when is_integer(Limit), Limit >= 1, Limit =< 20 ->
+    case can_list_edits(Context) of
+        true -> {ok, {recent_edits(Limit, Context), Rest}};
+        false -> {error, eacces}
+    end;
+m_get([ <<"recent_edits">> | Rest ], _Msg, Context) ->
+    case can_list_edits(Context) of
+        true -> {ok, {recent_edits(5, Context), Rest}};
+        false -> {error, eacces}
+    end;
 m_get([ <<"can_view">>, Id | Rest ], _Msg, Context) ->
     {ok, {can_view(Id, Context), Rest}};
 m_get([ <<"restore_options">>, RevId | Rest ], _Msg, Context) ->
@@ -162,6 +174,40 @@ m_get([ <<"deleted_user_retention_days">> | Rest ], _Msg, Context) ->
     {ok, {backup_config:deleted_user_retention_days(Context), Rest}};
 m_get(_Vs, _Msg, _Context) ->
     {error, unknown_path}.
+
+can_list_edits(Context) ->
+    is_integer(z_acl:user(Context)) andalso z_acl:is_allowed(use, mod_admin, Context).
+
+%% Join one row per page. The normal resource search still applies visibility,
+%% publication and category filters before limiting the result.
+-spec edited_by_me(z:context()) -> #search_sql_term{}.
+edited_by_me(Context) ->
+    case can_list_edits(Context) of
+        false -> #search_sql_term{where = [<<"false">>]};
+        true ->
+            #search_sql_term{
+                join_inner = #{
+                    <<"my_edits">> => {
+                        <<"(select user_id, rsc_id, max(created) as edited
+                            from backup_revision where type = 'P' group by user_id, rsc_id)">>,
+                        [<<"my_edits.rsc_id = rsc.id and my_edits.user_id = ">>, '$1']
+                    }
+                },
+                args = [z_acl:user(Context)],
+                sort = [<<"my_edits.edited desc">>, <<"rsc.id desc">>]
+            }
+    end.
+
+%% Fetch the user's timestamps in one batch, without reading revision bodies.
+recent_edits(Limit, Context) ->
+    #search_result{result = Results} = z_search:search({query, [
+        {edited_by_me, true}, {query_id, admin_overview_query}, {is_published, all}
+    ]}, {1, Limit}, Context),
+    Ids = [Id || Id <- Results, z_acl:rsc_visible(Id, Context)],
+    Times = z_db:q("select rsc_id, max(created) from backup_revision
+                    where user_id = $1 and type = 'P' and rsc_id = any($2::int[])
+                    group by rsc_id", [z_acl:user(Context), Ids], Context),
+    #{ids => Ids, dates => maps:from_list(Times)}.
 
 
 %% @doc Revert a resource to the given revision. Also restores edges and the medium record that
@@ -767,6 +813,8 @@ install(Context) ->
                     z_db:flush(Context)
             end
     end,
+    [] = z_db:q("create index if not exists backup_revision_user_edits
+                  on backup_revision (user_id, rsc_id, created desc) where type = 'P'", Context),
     case z_db:table_exists(backup_edge_log, Context) of
         false ->
             [] = z_db:q("

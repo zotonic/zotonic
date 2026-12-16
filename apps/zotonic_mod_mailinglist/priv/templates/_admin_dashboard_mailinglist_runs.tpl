@@ -1,7 +1,16 @@
+{% with m.mailinglist_run.recent[panel.pagelen|default:5] as runs %}
+{% if runs or not panel.hide_empty %}
+{% compose "admin_widget_dashboard.tpl" %}
+{% block widget_headline %}
+    {_ Recent mailings _}
+    <a class="btn btn-default btn-xs pull-right" href="{% url admin_mailings %}">{_ All mailings _}</a>
+{% endblock %}
+
+{% block widget_content %}
 <table class="table">
     <thead><tr><th>{_ Mailing _}</th><th>{_ Status and progress _}</th></tr></thead>
     <tbody>
-        {% for run in m.mailinglist_run.recent %}
+        {% for run in runs %}
             <tr>
                 <td>
                     <a href="{% url admin_mailing_run run_id=run.id %}">{{ m.rsc[run.page_id].title|default:_"Untitled" }}</a>
@@ -34,3 +43,7 @@
         {% endfor %}
     </tbody>
 </table>
+{% endblock %}
+{% endcompose %}
+{% endif %}
+{% endwith %}

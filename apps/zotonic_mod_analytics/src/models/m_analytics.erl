@@ -50,6 +50,7 @@ and the configuration page's confirmation flow, not a public model POST path.
 
 ## Erlang reporting and configuration
 
+`m.analytics.panel[id]` loads a single active dashboard measurement for the past 24 hours.
 `overview(Period, Context)` returns all non-paused recording panels; `dashboard(Id, Period, Context)`
 returns one selected report with the recording list. Both enforce `use mod_analytics`.
 Period keys are `hour`, `day` (six hours), `24hours`, `week`, `month`, `year` and `years`.
@@ -91,7 +92,7 @@ not fail the domain operation. `mark_page(Id, Context)` returns an updated conte
 a custom controller's page; normal public-page eligibility checks still apply.
 ").
 -export([m_get/3,m_post/3,record_event/3,record_event/4,mark_page/2,
-    create/3,set_state/3,purge/2,reorder/2,overview/2,configuration/1,dashboard/3,registry/1]).
+    create/3,set_state/3,purge/2,reorder/2,overview/2,dashboard_collectors/1,configuration/1,dashboard/3,registry/1]).
 %% Trusted internal persistence API. Public model paths use the ACL-checked APIs above.
 -export([store_ensure_page_guard/1,is_page_guard/1,is_default_page/1,store_upgrade_traffic_groups/1,store_install/1,store_collectors/1,store_create/3,store_state/3,
     store_purge/2,store_reorder/2,store_flush/5,store_rows/5,store_usage/1,store_info/2]).
@@ -121,6 +122,12 @@ get([<<"recordings">>|Rest],Context) -> {ok,{store_collectors(Context),Rest}};
 get([<<"status">>|Rest],Context) -> {ok,{z_analytics_worker:status(Context),Rest}};
 get([<<"registry">>|Rest],Context) -> {ok,{maps:values(registry(Context)),Rest}};
 get([<<"dashboard">>|Rest],Context) -> {ok,{dashboard(undefined,<<"day">>,Context),Rest}};
+get([<<"panel">>,Id0|Rest],Context) ->
+    Id = to_id(Id0),
+    case [C || #{id := Key} = C <- dashboard_collectors(Context), Key =:= Id] of
+        [Collector] -> {ok, {report(Collector, <<"24hours">>, Context), Rest}};
+        [] -> {error, enoent}
+    end;
 get([<<"overview">>|Rest],Context) -> {ok,{overview(<<"day">>,Context),Rest}};
 get([<<"configuration">>|Rest],Context) ->
     case configuration(Context) of {error,_}=Error -> Error; Data -> {ok,{Data,Rest}} end;
@@ -166,13 +173,24 @@ overview(Period,Context) ->
         false -> {error,eacces};
         true ->
             Reg=registry(Context),
-            Collectors=store_collectors(Context),
             Panels=[#{collector=>Col,available=>z_analytics:available(Col,Reg),
-                      report=>report(Col,Period,Context)} || Col <- Collectors,
-                      maps:get(state,Col) =/= <<"paused">>,
-                      not (is_page_guard(Col) andalso lists:any(fun(X) -> is_default_page(X) andalso maps:get(state,X) =/= <<"paused">> end,Collectors))],
+                      report=>report(Col,Period,Context)} || Col <- overview_collectors(Context)],
             #{panels=>Panels,period=>Period}
     end.
+
+%% Discover eligible panels without querying any time series. Only selected
+%% recordings load a report and stale ids never fall back to another recording.
+-spec dashboard_collectors(z:context()) -> [map()].
+dashboard_collectors(Context) ->
+    case z_acl:is_allowed(use, mod_analytics, Context) of
+        false -> [];
+        true -> [C || #{state := <<"active">>} = C <- overview_collectors(Context)]
+    end.
+
+overview_collectors(Context) ->
+    Visible = [C || C <- store_collectors(Context), maps:get(state, C) =/= <<"paused">>],
+    HasPage = lists:any(fun is_default_page/1, Visible),
+    [C || C <- Visible, not (HasPage andalso is_page_guard(C))].
 
 -spec record_event(Name, Properties, Context) -> Result when
     Name :: binary(), Properties :: map(), Context :: z:context(), Result :: ok | {error,term()}.

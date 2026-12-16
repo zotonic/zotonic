@@ -70,6 +70,12 @@ Pausing preserves history and its storage reservation. Deleting a recording
 removes its history and releases that reservation. Drag recordings in configuration
 to change their dashboard order without changing their data.
 
+In the admin dashboard, open Customize to add active measurements individually.
+Each panel shows the last 24 hours as a chart or counter. Pausing a measurement
+hides its panel until recording resumes. Only users with `use mod_analytics`
+can select these panels. Site defaults can refer to a measurement by its panel
+id, for example `analytics:12`.
+
 Per-site settings under `mod_analytics`:
 
 | Key | Default | Meaning |
@@ -142,6 +148,7 @@ contains retention limits, implementation details and validation commands.
 
     observe_middleware/3,
     observe_admin_menu/3,
+    observe_admin_dashboard_panels/3,
     observe_email_sent/2,
     observe_email_failed/2,
     observe_email_bounced/2,
@@ -264,6 +271,19 @@ ensure_page_guard(Context) ->
     end.
 
 observe_module_deactivate(_,Context) -> z_analytics_worker:reload(Context).
+
+%% Preserve the measurement order in Customize. Dashboard preferences use
+%% stable collector ids, so renaming a measurement keeps its position.
+-spec observe_admin_dashboard_panels(#admin_dashboard_panels{}, list(), z:context()) -> list().
+observe_admin_dashboard_panels(#admin_dashboard_panels{}, Acc, Context) ->
+    [
+        #{id => <<"analytics:", (integer_to_binary(Id))/binary>>,
+          collector_id => Id, collector_event => Event, sort => 1000 + Index, is_default => false,
+          title => iolist_to_binary([?__("Analytics", Context), <<" · "/utf8>>, Name]),
+          template => <<"_admin_dashboard_analytics.tpl">>,
+          views => [counter], can_hide_empty => true, lazy => true}
+        || {Index, #{id := Id, name := Name, event := Event}} <- lists:enumerate(m_analytics:dashboard_collectors(Context))
+    ] ++ Acc.
 
 observe_admin_menu(#admin_menu{},Acc,Context) ->
     [
