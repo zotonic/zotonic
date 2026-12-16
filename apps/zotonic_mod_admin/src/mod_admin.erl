@@ -144,6 +144,9 @@ Set this to false to prevent the media properties dialog from showing. Default `
 Customize your dashboard
 ------------------------
 
+See [Customize the admin dashboard](guide#admin-dashboard) for a step-by-step
+guide to setting up a personal dashboard and sharing queries with a team.
+
 Use the dashboard title to switch between **My dashboard**, **Site dashboard**
 and any group dashboards available to you. With mod_tkvstore enabled, Zotonic
 remembers your choice across logins unless your session is read-only.
