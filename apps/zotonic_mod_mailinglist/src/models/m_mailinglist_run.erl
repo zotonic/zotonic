@@ -439,7 +439,9 @@ failed_count(Context) ->
         "select page_id, mailinglist_id, sender_id, count(*) as n
          from mailinglist_run where status = 'failed'
          group by page_id, mailinglist_id, sender_id", Context),
-    lists:sum([N || #{<<"n">> := N} = Row <- Rows, allowed(Row, Context)]).
+    Total = lists:sum([N || #{<<"n">> := N} = Row <- Rows, allowed(Row, Context)]),
+    true = is_integer(Total) andalso Total >= 0,
+    Total.
 
 -spec allowed(Run, Context) -> boolean() when Run :: map(), Context :: z:context().
 allowed(#{<<"page_id">> := Page, <<"mailinglist_id">> := List} = Run, Context) ->
