@@ -20,8 +20,18 @@ nav.navbar .btn {
 }
 
 .publication-dates {
-	display: block;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem;
 	margin-top: 4px;
+}
+
+/* Avoid inline sizing of native date and time controls in Safari. */
+.publication-dates input[type="date"],
+.publication-dates input[type="time"] {
+	display: inline-block;
+	width: auto;
 }
 
 input.do_timepicker {
