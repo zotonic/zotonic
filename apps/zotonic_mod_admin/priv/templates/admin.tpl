@@ -38,3 +38,12 @@
     {% include "_admin_dashboard.tpl" dashboard=dashboard %}
     {% endwith %}
 {% endblock %}
+
+{% block footer %}
+    {% if not m.modules.active.mod_tkvstore %}
+        <p class="container-fluid text-muted">
+            <small>{_ Your dashboard selection won’t be remembered because mod_tkvstore is disabled. Layout changes are still saved. _}</small>
+        </p>
+    {% endif %}
+    {% inherit %}
+{% endblock %}

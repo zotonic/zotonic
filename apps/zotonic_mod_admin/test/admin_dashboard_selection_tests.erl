@@ -36,11 +36,13 @@ selection() ->
         true -> ok;
         false ->
             ?assertEqual(temporary, m_admin_dashboard:select_dashboard(<<"site">>, Admin)),
+            ?assertNotEqual(nomatch, binary:match(footer(Admin), <<"mod_tkvstore">>)),
             ok = z_module_manager:activate_await(mod_tkvstore, Admin)
     end,
     ok = z_notifier:observe(acl_admin_pin_scopes, {?MODULE, scopes}, -100, Admin),
     ok = z_notifier:observe(acl_is_allowed, {?MODULE, allowed}, -100, Admin),
     try
+        ?assertEqual(nomatch, binary:match(footer(Admin), <<"mod_tkvstore">>)),
         Result = z_db:transaction(fun(C) ->
             {ok, User} = m_rsc:insert(#{<<"category_id">> => person}, C),
             Reader = C#context{user_id = User, acl = undefined},
@@ -56,6 +58,10 @@ selection() ->
             false -> z_module_manager:deactivate(mod_tkvstore, Admin)
         end
     end.
+
+footer(Context) ->
+    {Html, _} = z_template:render_block_to_iolist(footer, "admin.tpl", [], Context),
+    iolist_to_binary(Html).
 
 scopes(#acl_admin_pin_scopes{site = Site, purpose = dashboard}, C) ->
     [#{key => <<"team:desk">>, title => <<"News & features">>, editable => z_acl:user(C) =:= 1,
