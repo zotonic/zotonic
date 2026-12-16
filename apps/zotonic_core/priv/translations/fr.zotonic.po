@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-16 10:43\n"
+"PO-Revision-Date: 2026-12-16 11:39\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "MIME-Version: 1.0\n"
@@ -1225,12 +1225,12 @@ msgstr "Désactivé"
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:61
 msgctxt "checkbox state"
 msgid "On"
-msgstr ""
+msgstr "Activé"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:17
 msgctxt "content review"
 msgid "To review"
-msgstr ""
+msgstr "À vérifier"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:35
 msgctxt "media management"
@@ -1344,17 +1344,17 @@ msgstr "ajouter un élément multimédia"
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:52
 msgctxt "panel display mode"
 msgid "Counter"
-msgstr ""
+msgstr "Compteur"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:47
 msgctxt "panel display mode"
 msgid "Display"
-msgstr ""
+msgstr "Affichage"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:34
 msgctxt "panel ordering"
 msgid "Reset order"
-msgstr ""
+msgstr "Réinitialiser l’ordre"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
 msgctxt "resource usage"
@@ -1536,13 +1536,13 @@ msgstr "utilisé"
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:10
 msgctxt "saved query"
 msgid "Admin query"
-msgstr ""
+msgstr "Requête d’administration"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:39
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:4
 msgctxt "saved search"
 msgid "Search name"
-msgstr ""
+msgstr "Nom de la recherche"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -7674,7 +7674,7 @@ msgstr "Les points de terminaison des agents utilisent toujours des autorisation
 #: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:19
 msgctxt "traffic guard statistics"
 msgid "Guard attempts are shown separately and are excluded from the total."
-msgstr ""
+msgstr "Les tentatives enregistrées par Traffic Guard sont affichées séparément et exclues du total."
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_status.tpl:60
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:29
