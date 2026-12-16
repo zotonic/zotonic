@@ -437,20 +437,25 @@ content(Id, Language, Context) ->
 failed_count(Context) ->
     {ok, Rows} = z_db:qmap(
         "select page_id, mailinglist_id, sender_id, count(*) as n
-         from mailinglist_run where status = 'failed'
+         from mailinglist_run
+         where status = 'failed'
          group by page_id, mailinglist_id, sender_id", Context),
-    Total = lists:sum([N || #{<<"n">> := N} = Row <- Rows, allowed(Row, Context)]),
-    true = is_integer(Total) andalso Total >= 0,
-    Total.
+    lists:foldl(
+        fun(#{ <<"n">> := N } = Row, Acc) when is_integer(N), N >= 0 ->
+            case allowed(Row, Context) of
+                true -> Acc + N;
+                false -> Acc
+            end
+        end, 0, Rows).
 
 -spec allowed(Run, Context) -> boolean() when Run :: map(), Context :: z:context().
 allowed(#{<<"page_id">> := Page, <<"mailinglist_id">> := List} = Run, Context) ->
-    z_acl:is_allowed(use, mod_mailinglist, Context) andalso
-        z_acl:rsc_visible(Page, Context) andalso
-        (z_acl:rsc_editable(List, Context) orelse
-            (List =:= m_rsc:rid(mailinglist_test, Context) andalso
-                is_integer(z_acl:user(Context)) andalso
-                maps:get(<<"sender_id">>, Run, undefined) =:= z_acl:user(Context)));
+    z_acl:is_allowed(use, mod_mailinglist, Context)
+        andalso z_acl:rsc_visible(Page, Context)
+        andalso (z_acl:rsc_editable(List, Context)
+                orelse (List =:= m_rsc:rid(mailinglist_test, Context)
+                        andalso is_integer(z_acl:user(Context))
+                        andalso maps:get(<<"sender_id">>, Run, undefined) =:= z_acl:user(Context)));
 allowed(_, _) ->
     false.
 
