@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-16 10:44\n"
+"PO-Revision-Date: 2026-12-16 11:39\n"
 "Last-Translator: \n"
 "Language-Team: Russian\n"
 "MIME-Version: 1.0\n"
@@ -1267,7 +1267,7 @@ msgstr "Выключено"
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:61
 msgctxt "checkbox state"
 msgid "On"
-msgstr "Вкл."
+msgstr "Включено"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:17
 msgctxt "content review"
