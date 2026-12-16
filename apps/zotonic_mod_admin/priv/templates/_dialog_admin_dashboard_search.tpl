@@ -1,7 +1,7 @@
 {% wire id=#form type="submit" postback={dashboard_search_save filters=filters as_query=as_query} delegate=`mod_admin` %}
 <form id="{{ #form }}" method="post" action="postback">
     <div class="form-group">
-        <label for="{{ #title }}">{_ Search name _}</label>
+        <label for="{{ #title }}">{% trans "Search name" msgctxt="saved search" %}</label>
         <input id="{{ #title }}" class="form-control" name="search_title" maxlength="80" required autofocus>
         <p class="help-block">
             {% if as_query %}

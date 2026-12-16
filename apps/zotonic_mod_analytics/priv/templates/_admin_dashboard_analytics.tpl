@@ -16,7 +16,7 @@
                             {% chart type="line" title=panel.title series=report.chart width=680 height=190 hide_table %}
                         {% endif %}
                         {% if report.guard_comparison %}
-                            <small class="text-muted">{_ Guard attempts are shown separately and are excluded from the total. _}</small>
+                            <small class="text-muted">{% trans "Guard attempts are shown separately and are excluded from the total." msgctxt="traffic guard statistics" %}</small>
                         {% endif %}
                     {% endif %}
                     {% if report.incomplete %}

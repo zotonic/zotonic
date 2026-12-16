@@ -36,7 +36,7 @@
         {% endif %}
         {% if panel.search_id %}
             <label>
-                {_ Search name _}
+                {% trans "Search name" msgctxt="saved search" %}
                 <input class="form-control input-sm" name="title-{{ panel.id|escape }}"
                        maxlength="80" value="{{ panel.title|escape }}">
             </label>
@@ -44,12 +44,12 @@
         {% if panel.views %}
             <span class="dashboard-field">
                 <label>
-                    <span>{_ Display _}</span>
+                    <span>{% trans "Display" msgctxt="panel display mode" %}</span>
                     <select class="form-control input-sm" name="view-{{ panel.id|escape }}" data-view data-inherited="{{ panel.inherited.view }}">
                         <option value="standard">{% if panel.collector_id %}{_ Chart _}{% else %}{_ Standard _}{% endif %}</option>
                         {% for view in panel.views %}
                             <option value="{{ view }}" {% if panel.view == view %}selected{% endif %}>
-                                {% if view == `compact` %}{_ Compact list _}{% elseif view == `thumbnails` %}{_ Thumbnails _}{% elseif view == `counter` %}{_ Counter _}{% endif %}
+                                {% if view == `compact` %}{_ Compact list _}{% elseif view == `thumbnails` %}{_ Thumbnails _}{% elseif view == `counter` %}{% trans "Counter" msgctxt="panel display mode" %}{% endif %}
                             </option>
                         {% endfor %}
                     </select>

@@ -14,7 +14,7 @@
                                 {_ Publication schedule _}
                             {% else %}
                                 <span class="fa fa-pencil" aria-hidden="true"></span>
-                                {_ To review _}
+                                {% trans "To review" msgctxt="content review" %}
                             {% endif %}
                         </h3>
                         {% for item in items %}

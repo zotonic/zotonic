@@ -7,7 +7,7 @@
         {% with match.query_id as id %}
             <div class="text-muted">
                 <small>
-                    {% if match.admin_query %}{_ Admin query _}{% else %}{_ Query _}{% endif %} · #{{ id }}
+                    {% if match.admin_query %}{% trans "Admin query" msgctxt="saved query" %}{% else %}{_ Query _}{% endif %} · #{{ id }}
                     {% if not id.is_published %} · {_ Unpublished _}{% endif %}
                 </small>
             </div>

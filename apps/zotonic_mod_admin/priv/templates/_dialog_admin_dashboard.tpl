@@ -31,7 +31,7 @@
         {_ Use the undo buttons to restore inherited settings, then save. _}</p>
     <p>{_ Select panels to show. Drag the handles or use the arrows to reorder them. _}
         <button type="button" class="btn btn-link btn-xs" id="dashboard-reset-order" hidden>
-            <span class="fa fa-undo" aria-hidden="true"></span> {_ Reset order _}
+            <span class="fa fa-undo" aria-hidden="true"></span> {% trans "Reset order" msgctxt="panel ordering" %}
         </button>
     </p>
     <div class="dashboard-query-toolbar">
@@ -57,7 +57,9 @@
             <span class="fa fa-undo" aria-hidden="true"></span>
         </button>
     </template>
-    <ul class="list-group" id="dashboard-panels" data-reset="{_ Reset to _}" data-on="{_ On _}" data-off="{_ Off _}">
+    <ul class="list-group" id="dashboard-panels" data-reset="{_ Reset to _}"
+        data-on="{% trans "On" msgctxt="checkbox state" %}"
+        data-off="{% trans "Off" msgctxt="checkbox state" %}">
         {% for panel in editor.catalogue %}
             {% include "_admin_dashboard_panel_row.tpl" panel=panel %}
         {% endfor %}
