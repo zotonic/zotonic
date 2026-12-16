@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-15 11:56\n"
+"PO-Revision-Date: 2026-12-16 10:25\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "MIME-Version: 1.0\n"
@@ -284,7 +284,7 @@ msgstr "Nhóm người dùng ACL"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:7
 #: zotonic_mod_acl_user_groups/priv/templates/page_acl_user_group_try.tpl:18
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:989
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:1031
 msgid "Access control rules"
 msgstr "Quy tắc kiểm soát truy cập"
 
@@ -307,8 +307,8 @@ msgstr "Thêm liên kết vào nhóm cộng tác"
 #: zotonic_mod_admin_modules/priv/templates/admin_modules.tpl:55
 #: zotonic_mod_admin_modules/priv/templates/admin_modules.tpl:63
 #: zotonic_mod_logging/priv/templates/admin_log.tpl:47
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:152
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:184
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:158
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:191
 #: zotonic_mod_logging/priv/templates/admin_log_ui.tpl:47
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:59
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:67
@@ -387,9 +387,12 @@ msgstr "Các nhóm được chỉ định, bao gồm cả tư cách thành viên
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:35
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:259
 #: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:50
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:292
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:10
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:326
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_delete.tpl:17
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:111
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:74
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:15
 #: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:28
 #: zotonic_mod_admin/priv/templates/_dialog_rsc_import_options.tpl:35
 #: zotonic_mod_admin_category/priv/templates/_action_dialog_delete_rsc.category.tpl:38
@@ -477,9 +480,9 @@ msgstr "Hủy"
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:196
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_description.tpl:3
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_description.tpl:8
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:64
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:98
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:23
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:96
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:125
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:29
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:22
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:45
@@ -503,7 +506,7 @@ msgstr "Danh mục: <strong>{category}</strong>. Nhóm nội dung: <strong><a hr
 msgid "Change category and/or content group..."
 msgstr "Đổi danh mục và/hoặc nhóm nội dung..."
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:543
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:544
 #: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:152
 msgid "Changed configuration."
 msgstr "Đã thay đổi cấu hình."
@@ -513,6 +516,8 @@ msgstr "Đã thay đổi cấu hình."
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:76
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:209
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:5
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:46
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:85
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:74
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:76
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_filter_predicates.tpl:20
@@ -557,7 +562,7 @@ msgid "Collaboration group members"
 msgstr "Thành viên nhóm cộng tác"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:22
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:985
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:1027
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:158
 msgid "Collaboration groups"
 msgstr "Nhóm cộng tác"
@@ -576,10 +581,10 @@ msgstr "Coi tác giả tài nguyên là chủ sở hữu."
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:19
 #: zotonic_mod_admin/priv/templates/_admin_edit_body.tpl:4
-#: zotonic_mod_admin/src/mod_admin.erl:541
+#: zotonic_mod_admin/src/mod_admin.erl:622
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:70
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_panel.tpl:34
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:133
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:139
 msgid "Content"
 msgstr "Nội dung"
 
@@ -587,7 +592,7 @@ msgstr "Nội dung"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:16
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:2
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:58
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:51
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:52
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:45
 #: zotonic_mod_content_groups/priv/templates/_admin_overview_filter_panel.tpl:6
 #: zotonic_mod_content_groups/priv/templates/_dialog_admin_bulk_update.tpl:5
@@ -614,11 +619,12 @@ msgstr "Không thể chuyển vào nhóm cộng tác."
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_delete_rsc.acl_user_group.tpl:51
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:190
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:10
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:13
 #: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:51
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:49
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:48
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:57
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:83
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:112
 #: zotonic_mod_admin/priv/templates/_admin_status_task_queue.tpl:34
 #: zotonic_mod_admin/priv/templates/_admin_status_task_queue.tpl:43
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_delete.tpl:18
@@ -656,7 +662,7 @@ msgstr "Không thể chuyển vào nhóm cộng tác."
 msgid "Delete"
 msgstr "Xóa"
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:531
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:532
 msgid "Delete is canceled, there are users in the user groups."
 msgstr "Đã hủy việc xóa vì các nhóm người dùng vẫn còn người dùng."
 
@@ -664,7 +670,7 @@ msgstr "Đã hủy việc xóa vì các nhóm người dùng vẫn còn người
 msgid "Delete user group and move users"
 msgstr "Xóa nhóm người dùng và di chuyển người dùng"
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:576
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:577
 #: zotonic_mod_admin_category/src/mod_admin_category.erl:116
 #: zotonic_mod_admin_category/src/mod_admin_category.erl:134
 #: zotonic_mod_admin_predicate/src/mod_admin_predicate.erl:124
@@ -822,7 +828,7 @@ msgid "Module"
 msgstr "Mô-đun"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:25
-#: zotonic_mod_admin/src/mod_admin.erl:576
+#: zotonic_mod_admin/src/mod_admin.erl:657
 #: zotonic_mod_admin_modules/priv/templates/admin_modules.tpl:3
 #: zotonic_mod_admin_modules/priv/templates/admin_modules.tpl:7
 #: zotonic_mod_admin_modules/src/mod_admin_modules.erl:134
@@ -842,11 +848,11 @@ msgstr "Chuyển đến {title}…"
 msgid "No ACL rules"
 msgstr "Không có quy tắc ACL"
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:569
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:570
 msgid "Not all user groups could be deleted."
 msgstr "Không thể xóa hết các nhóm người dùng."
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:549
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:550
 msgid "Not allowed to change ACL options."
 msgstr "Không được phép thay đổi tùy chọn ACL."
 
@@ -944,8 +950,8 @@ msgstr "Xem lại các quy tắc kiểm soát truy cập"
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:64
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:40
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:85
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:17
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:2
+#: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:2
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:75
 #: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:29
 #: zotonic_mod_admin_config/priv/templates/_action_dialog_config_edit.tpl:33
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:162
@@ -995,6 +1001,7 @@ msgid "Select category"
 msgstr "Chọn danh mục"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:84
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:4
 msgid "Show"
 msgstr "Hiển thị"
 
@@ -1006,8 +1013,8 @@ msgstr "Hiển thị thuộc tính riêng tư cho"
 msgid "Show this ACL user group first:"
 msgstr "Hiển thị nhóm người dùng ACL này trước:"
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:510
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:526
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:511
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:527
 #: zotonic_mod_admin_category/src/mod_admin_category.erl:93
 #: zotonic_mod_admin_category/src/mod_admin_category.erl:109
 #: zotonic_mod_admin_predicate/src/mod_admin_predicate.erl:99
@@ -1112,7 +1119,7 @@ msgstr "Nhóm người dùng"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_basics_user_extra.tpl:3
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_menu_hierarchy_title.name.acl_user_group.tpl:1
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_header.tpl:1
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:980
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:1022
 msgid "User groups"
 msgstr "Nhóm người dùng"
 
@@ -1514,7 +1521,7 @@ msgstr "1 mặt hàng"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_title.tpl:4
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:32
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:55
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:66
 #: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:254
 #: zotonic_mod_translation/priv/templates/admin_translation_texts.tpl:33
 msgid "<em>Untitled</em>"
@@ -1548,7 +1555,7 @@ msgstr "Giới thiệu về danh mục"
 msgid "About {n} items found."
 msgstr "Tìm thấy khoảng {n} mục."
 
-#: zotonic_mod_admin/src/mod_admin.erl:585
+#: zotonic_mod_admin/src/mod_admin.erl:666
 msgid "Access Control"
 msgstr "Kiểm soát truy cập"
 
@@ -1571,6 +1578,14 @@ msgstr "Đang hoạt động"
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:27
 msgid "Active filters"
 msgstr "Bộ lọc đang áp dụng"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:5
+#: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:11
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:28
+#: zotonic_mod_translation/priv/templates/_dialog_language_edit_detail_item.tpl:25
+msgid "Add"
+msgstr "Thêm"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:34
 msgid "Add a connection"
@@ -1628,7 +1643,26 @@ msgstr "Thêm nội dung đa phương tiện vào phần thân"
 msgid "Add note"
 msgstr "Thêm ghi chú"
 
-#: zotonic_mod_admin/src/mod_admin.erl:1202
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:41
+msgid "Add query panel"
+msgstr "Thêm bảng truy vấn"
+
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:90
+msgid "Add search to dashboard"
+msgstr "Thêm tính năng tìm kiếm vào bảng điều khiển"
+
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:88
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:17
+msgid "Add to dashboard"
+msgstr "Thêm vào bảng điều khiển"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:11
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:5
+#: zotonic_mod_translation/priv/templates/_dialog_language_edit_detail_item.tpl:28
+msgid "Added"
+msgstr "Đã thêm"
+
+#: zotonic_mod_admin/src/mod_admin.erl:1374
 msgid "Added the connection to"
 msgstr "Đã thêm kết nối đến"
 
@@ -1647,6 +1681,10 @@ msgstr "Họ địa chỉ"
 #: zotonic_mod_admin/priv/templates/admin_base.tpl:5
 msgid "Admin"
 msgstr "Quản trị"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:10
+msgid "Admin query"
+msgstr "Yêu cầu của quản trị viên"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:6
 msgid "Advanced"
@@ -1723,8 +1761,8 @@ msgstr "Và {n} mục khác."
 msgid "Any category"
 msgstr "Bất kỳ danh mục nào"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:155
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:164
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:189
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:198
 msgid "Any page"
 msgstr "Bất kỳ trang nào"
 
@@ -1782,12 +1820,12 @@ msgstr "Nội dung đa phương tiện đính kèm"
 msgid "Audio/video conversion and video previews"
 msgstr "Chuyển đổi âm thanh/video và xem trước video"
 
-#: zotonic_mod_admin/src/mod_admin.erl:581
+#: zotonic_mod_admin/src/mod_admin.erl:662
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:41
 msgid "Auth"
 msgstr "Xác thực"
 
-#: zotonic_mod_admin/src/mod_admin.erl:589
+#: zotonic_mod_admin/src/mod_admin.erl:670
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:142
 msgid "Authentication"
 msgstr "Xác thực"
@@ -1874,18 +1912,28 @@ msgstr "Không thể truy xuất các tính năng và phiên bản."
 msgid "Category name:"
 msgstr "Tên danh mục:"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:43
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:59
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:44
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:60
 msgid "Category:"
 msgstr "Danh mục:"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:42
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:43
 msgid "Change category"
 msgstr "Đổi danh mục"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:34
 msgid "Change the category of this page"
 msgstr "Đổi danh mục của trang này"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:25
+msgid "Changing the defaults for"
+msgstr "Thay đổi các thiết lập mặc định cho"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:49
+#: zotonic_mod_base/src/support/z_chart_svg.erl:451
+#: zotonic_mod_base/src/support/z_chart_svg.erl:453
+msgid "Chart"
+msgstr "Biểu đồ"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:41
 msgid "Check the pages you want to delete."
@@ -1961,6 +2009,10 @@ msgstr "Mã đang được cập nhật. Các thay đổi ở nền sẽ tiếp 
 msgid "Code updates need attention"
 msgstr "Cần chú ý đến các bản cập nhật mã nguồn"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:52
+msgid "Compact list"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:59
 msgid "Config directory"
 msgstr "Thư mục cấu hình"
@@ -1972,6 +2024,14 @@ msgstr "Tệp cấu hình"
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:24
 msgid "Configured"
 msgstr "Đã cấu hình"
+
+#: zotonic_mod_admin/src/models/m_admin_dashboard.erl:331
+msgid "Configured group defaults"
+msgstr ""
+
+#: zotonic_mod_admin/src/models/m_admin_dashboard.erl:316
+msgid "Configured group defaults and site dashboard"
+msgstr ""
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_delete_rsc.erl:66
 #: zotonic_mod_admin_config/src/actions/action_admin_config_dialog_config_delete.erl:62
@@ -2003,22 +2063,22 @@ msgid "Connected"
 msgstr "Đã kết nối"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:27
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:162
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:196
 msgid "Connected from"
 msgstr "Kết nối từ"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:22
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:153
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:187
 msgid "Connected to"
 msgstr "Kết nối đến"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:72
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:73
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:133
 #: zotonic_mod_admin/priv/templates/_dialog_rsc_import_options.tpl:7
 msgid "Connections"
 msgstr "Kết nối"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:222
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:256
 msgid "Content origin"
 msgstr "Nguồn nội dung"
 
@@ -2063,6 +2123,10 @@ msgstr "Sao chép liên kết tải về"
 msgid "Copy the SHA-256 checksum to the clipboard."
 msgstr "Sao chép tổng kiểm tra SHA-256 vào bảng nhớ tạm."
 
+#: zotonic_mod_admin/src/mod_admin.erl:826
+msgid "Could not change the pinned pages."
+msgstr ""
+
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:162
 msgid "Could not connect to the website."
 msgstr "Không thể kết nối đến website."
@@ -2070,6 +2134,10 @@ msgstr "Không thể kết nối đến website."
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:27
 msgid "Could not contact the media runner."
 msgstr "Không thể kết nối với trình xử lý đa phương tiện."
+
+#: zotonic_mod_admin/src/mod_admin.erl:806
+msgid "Could not delete the saved search."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:11
 msgid "Could not detect anything to import on that URL or embed code."
@@ -2087,10 +2155,22 @@ msgstr "Không thể đưa quá trình loại trừ trùng lặp phương tiện
 msgid "Could not reload the site configuration, check the logs."
 msgstr "Không thể tải lại cấu hình website, hãy kiểm tra nhật ký."
 
+#: zotonic_mod_admin/src/mod_admin.erl:801
+msgid "Could not save this search. Check the name and filters."
+msgstr ""
+
+#: zotonic_mod_admin/src/mod_admin.erl:1213
+msgid "Could not save your dashboard."
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_status_task_queue.tpl:8
 #: zotonic_mod_logging/priv/templates/admin_log_csp.tpl:37
 msgid "Count"
 msgstr "Số lượng"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:52
+msgid "Counter"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:84
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:86
@@ -2109,6 +2189,10 @@ msgstr "Quốc gia"
 msgid "Create"
 msgstr "Tạo"
 
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:8
+msgid "Create an unpublished admin query with the current filters and sort order. You can review it in the editor before publishing."
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:3
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:40
 msgid "Created by"
@@ -2119,7 +2203,7 @@ msgid "Created by me or authored by me"
 msgstr "Do tôi tạo ra hoặc do tôi viết"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:26
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:102
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:131
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:9
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:12
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:81
@@ -2134,21 +2218,37 @@ msgstr "Ngày tạo"
 msgid "Created:"
 msgstr "Đã tạo:"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:261
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:295
 msgid "Creation date, newest first"
 msgstr "Ngày tạo, mới nhất trước"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:262
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:296
 msgid "Creation date, oldest first"
 msgstr "Ngày tạo, cũ nhất trước"
+
+#: zotonic_mod_admin/priv/templates/admin.tpl:27
+#: zotonic_mod_cookie_consent/priv/templates/_cookie_consent.tpl:14
+msgid "Customize"
+msgstr "Tùy chỉnh"
+
+#: zotonic_mod_admin/priv/templates/admin.tpl:25
+#: zotonic_mod_admin/priv/templates/admin.tpl:30
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard.tpl:8
+msgid "Customize dashboard"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard.tpl:5
+msgid "Customize panel"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_menu.tpl:70
 msgid "Dark"
 msgstr "Tối"
 
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:6
 #: zotonic_mod_admin/priv/templates/admin.tpl:4
-#: zotonic_mod_admin/priv/templates/admin.tpl:8
-#: zotonic_mod_admin/src/mod_admin.erl:536
+#: zotonic_mod_admin/priv/templates/admin.tpl:21
+#: zotonic_mod_admin/src/mod_admin.erl:617
 msgid "Dashboard"
 msgstr "Bảng điều khiển"
 
@@ -2168,7 +2268,7 @@ msgstr "Khoảng ngày"
 msgid "Date ranges"
 msgstr "Các khoảng ngày"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:121
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:155
 msgid "Date start/end"
 msgstr "Ngày bắt đầu/kết thúc"
 
@@ -2204,20 +2304,28 @@ msgstr "Xóa nếu không có trang nào khác kết nối đến trang này."
 msgid "Delete if not connected anymore"
 msgstr "Xóa khi không còn kết nối"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:9
+msgid "Delete search"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:7
 msgid "Delete selected pages"
 msgstr "Xóa trang đã chọn"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:51
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:81
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:75
 msgid "Delete this page."
 msgstr "Xóa trang này."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:82
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:76
 msgid "Delete this page..."
 msgstr "Xóa trang này..."
 
-#: zotonic_mod_admin/src/mod_admin.erl:1035
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:11
+msgid "Delete this saved search from your dashboard? The pages will be kept."
+msgstr ""
+
+#: zotonic_mod_admin/src/mod_admin.erl:1189
 msgid "Deleted tasks."
 msgstr "Đã xóa tác vụ."
 
@@ -2232,8 +2340,8 @@ msgstr "Không thể hoàn tác việc xóa."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:57
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:25
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:211
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:215
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:245
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:249
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:63
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:67
 msgid "Dependent"
@@ -2247,6 +2355,14 @@ msgstr "Kích thước"
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:61
 msgid "Disabled"
 msgstr "Đã tắt"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:9
+msgid "Discard &amp; view"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:8
+msgid "Discard your unsaved changes and switch dashboards?"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_li.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers_list.tpl:15
@@ -2267,6 +2383,10 @@ msgstr "Có nên ngắt kết nối các máy ngang hàng có hơn 250 socket đ
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:36
 msgid "Discover media"
 msgstr "Tìm nội dung đa phương tiện"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:47
+msgid "Display"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.media.tpl:27
 msgid "Display size"
@@ -2298,6 +2418,11 @@ msgstr "Tải nội dung đa phương tiện từ website gốc."
 msgid "Drag to change position"
 msgstr "Kéo để đổi vị trí"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:2
+#: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:21
+msgid "Drag to reorder"
+msgstr "Kéo để sắp xếp lại thứ tự"
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:33
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:38
 msgid "Duplicate"
@@ -2313,7 +2438,7 @@ msgstr "Nhân bản trang"
 msgid "Duplicate this page."
 msgstr "Nhân bản trang này."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:73
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:67
 msgid "Duplicate this page..."
 msgstr "Nhân bản trang này..."
 
@@ -2327,6 +2452,10 @@ msgstr "Thời lượng"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address_email.tpl:4
 msgid "E-mail address"
 msgstr "Địa chỉ email"
+
+#: zotonic_mod_admin/src/mod_admin.erl:1212
+msgid "Each saved search needs a different name."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers_list.tpl:10
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:34
@@ -2372,6 +2501,10 @@ msgstr "Chỉnh sửa tệp cấu hình này"
 msgid "Edit:"
 msgstr "Chỉnh sửa:"
 
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:86
+msgid "Edited by me"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_preview.tpl:9
 msgid "Editing language"
 msgstr "Ngôn ngữ đang chỉnh sửa"
@@ -2395,7 +2528,7 @@ msgstr "Nhúng"
 msgid "Embed code will be sanitized for allowed sites and html."
 msgstr "Mã nhúng sẽ được lọc theo danh sách website và HTML được phép."
 
-#: zotonic_mod_admin/src/mod_admin.erl:668
+#: zotonic_mod_admin/src/mod_admin.erl:749
 msgid "Embed page | a citation, popup, or link to another page"
 msgstr "Nhúng trang | trích dẫn, cửa sổ bật lên hoặc liên kết đến trang khác"
 
@@ -2464,7 +2597,7 @@ msgstr "Mỗi trang có thể có một khoảng ngày, chẳng hạn khi trang 
 msgid "Every page is categorized in exactly one category. The category defines what the page represents. For example an event, a product or a person. The categories are hierarchically defined. In that way you can have a vehicles category with subcategories car and bicycle."
 msgstr "Mỗi trang thuộc đúng một danh mục. Danh mục xác định trang đại diện cho đối tượng nào, chẳng hạn một sự kiện, sản phẩm hoặc người. Các danh mục được sắp xếp theo hệ thống phân cấp. Ví dụ, danh mục phương tiện có thể chứa các danh mục con là ô tô và xe đạp."
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:82
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:116
 msgid "Exact category"
 msgstr "Đúng danh mục"
 
@@ -2476,7 +2609,7 @@ msgstr "Số lượng kết nối vượt quá giới hạn"
 msgid "Excess connections have been closed."
 msgstr "Các kết nối dư thừa đã được đóng lại."
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:100
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:134
 msgid "Exclude category"
 msgstr "Loại trừ danh mục"
 
@@ -2491,9 +2624,13 @@ msgstr "Trang hiện có"
 msgid "Failed to download the file."
 msgstr "Không thể tải tệp về."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:52
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:178
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:182
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:75
+msgid "Failed video conversions"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:46
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:212
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:216
 msgid "Featured"
 msgstr "Nổi bật"
 
@@ -2522,7 +2659,7 @@ msgstr "Kích thước tệp"
 msgid "File to import"
 msgstr "Tệp cần nhập"
 
-#: zotonic_mod_admin/src/mod_admin.erl:960
+#: zotonic_mod_admin/src/mod_admin.erl:1114
 msgid "File uploaded to the drop folder, will be handled shortly."
 msgstr "Đã tải tệp lên thư mục tiếp nhận, tệp sẽ sớm được xử lý."
 
@@ -2540,7 +2677,7 @@ msgstr "Các tệp được xử lý ở chế độ nền bởi mô-đun nhập
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:24
 #: zotonic_mod_import_feed/priv/templates/admin_import_feed_log.tpl:18
 #: zotonic_mod_logging/priv/templates/admin_log.tpl:46
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:183
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:190
 #: zotonic_mod_logging/priv/templates/admin_log_ui.tpl:46
 #: zotonic_mod_mailinglist/priv/templates/admin_mailing_run.tpl:44
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:74
@@ -2567,6 +2704,10 @@ msgstr "Tìm nội dung đa phương tiện"
 msgid "Find Page"
 msgstr "Tìm trang"
 
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:49
+msgid "Find a query"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:51
 msgid "Find embedded page references and rebuild their refers connections. This runs in the background."
 msgstr "Tìm tham chiếu đến các trang được nhúng và xây dựng lại các liên kết refers của chúng. Quá trình này chạy ở chế độ nền."
@@ -2576,12 +2717,12 @@ msgstr "Tìm tham chiếu đến các trang được nhúng và xây dựng lạ
 msgid "Find page"
 msgstr "Tìm trang"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:189
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:193
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:223
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:227
 msgid "Findable"
 msgstr "Có thể tìm thấy"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:133
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:167
 #: zotonic_mod_mailinglist/priv/templates/_admin_edit_mailing_runs_panel.tpl:23
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_status.tpl:9
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:81
@@ -2609,6 +2750,10 @@ msgstr "Xóa bộ nhớ đệm"
 msgid "Follow connections and import all (deep copy)."
 msgstr "Theo các kết nối và nhập tất cả (sao chép sâu)."
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:84
+msgid "Full width"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_status_task_queue.tpl:7
 msgid "Function"
 msgstr "Hàm"
@@ -2621,7 +2766,7 @@ msgstr "Việc dọn dẹp các bản xem trước đã tạo đã được đư
 msgid "Generated previews"
 msgstr "Các bản xem trước được tạo ra"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:78
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:79
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:41
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:76
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:94
@@ -2630,11 +2775,11 @@ msgstr "Các bản xem trước được tạo ra"
 msgid "Graph"
 msgstr "Đồ thị"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:237
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:271
 msgid "Has medium"
 msgstr "Có nội dung đa phương tiện"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:233
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:267
 msgid "Has medium attached"
 msgstr "Có nội dung đa phương tiện đính kèm"
 
@@ -2644,7 +2789,7 @@ msgstr "Có nội dung đa phương tiện đính kèm"
 msgid "Header"
 msgstr "Đầu trang"
 
-#: zotonic_mod_admin/src/mod_admin.erl:666
+#: zotonic_mod_admin/src/mod_admin.erl:747
 msgid "Header | a big header"
 msgstr "Tiêu đề | tiêu đề lớn"
 
@@ -2664,9 +2809,17 @@ msgstr "Trợ giúp"
 msgid "Here you can edit the arguments of the search query. Every argument goes on its own line. For more information, see the <a href=\"https://zotonic.com/en/latest/developer-guide/search.html#query-arguments\">documentation on the query arguments</a> on the Zotonic website."
 msgstr "Tại đây, bạn có thể chỉnh sửa đối số của truy vấn tìm kiếm. Mỗi đối số nằm trên một dòng riêng. Để biết thêm thông tin, xem <a href=\"https://zotonic.com/en/latest/developer-guide/search.html#query-arguments\">tài liệu về đối số truy vấn</a> trên website Zotonic."
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:11
+msgid "Hidden"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:70
 msgid "Hide page from searches (depends on the search query)"
 msgstr "Ẩn trang khỏi kết quả tìm kiếm (tùy truy vấn)"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:76
+msgid "Hide when empty"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:61
 msgid "Home directory"
@@ -2678,11 +2831,11 @@ msgstr "Thư mục chính"
 msgid "IP Address"
 msgstr "Địa chỉ IP"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:269
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:303
 msgid "Id, newest first"
 msgstr "ID, mới nhất trước"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:270
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:304
 msgid "Id, oldest first"
 msgstr "ID, cũ nhất trước"
 
@@ -2719,11 +2872,11 @@ msgstr "ImageMagick (trình xử lý phương tiện)"
 msgid "Import only direct connections (shallow copy)."
 msgstr "Chỉ nhập các kết nối trực tiếp (sao chép nông)."
 
-#: zotonic_mod_admin/src/mod_admin.erl:559
+#: zotonic_mod_admin/src/mod_admin.erl:640
 msgid "Import tools"
 msgstr "Công cụ nhập dữ liệu"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:227
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:261
 msgid "Imported content"
 msgstr "Nội dung đã nhập"
 
@@ -2734,7 +2887,7 @@ msgstr "Nhập tài nguyên đã xóa"
 
 #: zotonic_mod_admin/priv/templates/admin_imports.tpl:2
 #: zotonic_mod_admin/priv/templates/admin_imports.tpl:5
-#: zotonic_mod_admin/src/mod_admin.erl:563
+#: zotonic_mod_admin/src/mod_admin.erl:644
 msgid "Imports"
 msgstr "Nhập dữ liệu"
 
@@ -2749,13 +2902,17 @@ msgstr "Có thể cài đặt lại từng mô-đun từ danh sách Mô-đun."
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:153
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:23
 #: zotonic_mod_development/priv/templates/admin_development_observers.tpl:21
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:145
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:151
 msgid "Info"
 msgstr "Thông tin"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_show_as.tpl:8
 msgid "Info link with modal popup"
 msgstr "Liên kết thông tin với hộp thoại bật lên"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:30
+msgid "Inherited from"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_show_as.tpl:6
 msgid "Inline block"
@@ -2769,7 +2926,7 @@ msgstr "Cài đặt"
 msgid "Installation details are available to system administrators."
 msgstr "Thông tin chi tiết về cài đặt được cung cấp cho các quản trị viên hệ thống."
 
-#: zotonic_mod_admin/src/mod_admin.erl:593
+#: zotonic_mod_admin/src/mod_admin.erl:674
 msgid "Integrations"
 msgstr "Tích hợp"
 
@@ -2796,23 +2953,33 @@ msgstr "Không phụ thuộc ngôn ngữ"
 msgid "Language of media content"
 msgstr "Ngôn ngữ của nội dung đa phương tiện"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_recent_work.tpl:24
+#: zotonic_mod_admin/src/mod_admin.erl:574
+msgid "Last modified by me"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_events.tpl:3
+#: zotonic_mod_admin/src/mod_admin.erl:583
 msgid "Latest modified events"
 msgstr "Sự kiện được sửa gần đây nhất"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_locations.tpl:3
+#: zotonic_mod_admin/src/mod_admin.erl:582
 msgid "Latest modified locations"
 msgstr "Địa điểm được sửa gần đây nhất"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_media.tpl:2
+#: zotonic_mod_admin/src/mod_admin.erl:584
 msgid "Latest modified media items"
 msgstr "Mục đa phương tiện được sửa gần đây nhất"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_persons.tpl:2
+#: zotonic_mod_admin/src/mod_admin.erl:581
 msgid "Latest modified persons"
 msgstr "Người được sửa gần đây nhất"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_texts.tpl:2
+#: zotonic_mod_admin/src/mod_admin.erl:580
 msgid "Latest modified texts"
 msgstr "Văn bản được sửa gần đây nhất"
 
@@ -2833,11 +3000,17 @@ msgstr "Truy vấn trực tiếp, gửi thông báo khi các mục phù hợp đ
 msgid "Live view"
 msgstr "Chế độ xem trực tiếp"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel.tpl:6
+#: zotonic_mod_filestore/priv/templates/admin_filestore.tpl:222
+#: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:20
+msgid "Loading…"
+msgstr "Đang tải…"
+
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:42
 msgid "Local"
 msgstr "Cục bộ"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:226
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:260
 msgid "Local content"
 msgstr "Nội dung cục bộ"
 
@@ -2887,7 +3060,7 @@ msgstr "Chính"
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:5
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:2
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:5
-#: zotonic_mod_admin/src/mod_admin.erl:609
+#: zotonic_mod_admin/src/mod_admin.erl:690
 #: zotonic_mod_admin_category/priv/templates/admin_category_sorter.tpl:32
 msgid "Maintenance"
 msgstr "Bảo trì"
@@ -2896,7 +3069,7 @@ msgstr "Bảo trì"
 msgid "Make"
 msgstr "Tạo"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:72
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:66
 msgid "Make a duplicate of this page."
 msgstr "Tạo bản sao của trang này."
 
@@ -2926,7 +3099,7 @@ msgstr "Văn bản tìm kiếm khớp"
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:18
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:3
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:94
-#: zotonic_mod_admin/src/mod_admin.erl:550
+#: zotonic_mod_admin/src/mod_admin.erl:631
 #: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:100
 #: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:103
 #: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:113
@@ -3004,6 +3177,10 @@ msgstr "Bộ thực thi đa phương tiện"
 msgid "Media updated."
 msgstr "Đã cập nhật nội dung đa phương tiện."
 
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:26
+msgid "Members keep their personal settings."
+msgstr ""
+
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:262
 msgid "Metadata could not be removed safely from this image. The upload has been stopped."
 msgstr "Không thể xóa siêu dữ liệu khỏi hình ảnh này một cách an toàn. Quá trình tải lên đã bị dừng lại."
@@ -3050,11 +3227,11 @@ msgstr "Lật dọc"
 msgid "Mobile"
 msgstr "Di động"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:263
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:297
 msgid "Modification date, newest first"
 msgstr "Ngày sửa, mới nhất trước"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:264
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:298
 msgid "Modification date, oldest first"
 msgstr "Ngày sửa, cũ nhất trước"
 
@@ -3064,14 +3241,14 @@ msgid "Modified"
 msgstr "Đã sửa"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:32
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:108
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:137
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:25
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:14
 msgid "Modified by"
 msgstr "Người sửa"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:29
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:105
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:134
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:24
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:13
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:82
@@ -3085,11 +3262,11 @@ msgstr "Ngày sửa"
 msgid "Modified:"
 msgstr "Đã sửa:"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:58
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:52
 msgid "More"
 msgstr "Thêm"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:57
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:51
 msgid "More actions"
 msgstr "Thao tác khác"
 
@@ -3101,9 +3278,19 @@ msgstr "Di chuyển khối xuống"
 msgid "Move block up"
 msgstr "Di chuyển khối lên"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:27
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:29
+msgid "Move down"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:23
 msgid "Move originals and extracted preview images into content-addressable storage. Redundant local and remote copies are cleaned up in the background. Remote files without a checksum are skipped; no files are downloaded to calculate checksums."
 msgstr "Chuyển các tệp gốc và ảnh xem trước đã trích xuất vào bộ lưu trữ định địa chỉ theo nội dung. Các bản sao dư thừa ở cục bộ và từ xa sẽ được dọn dẹp ở chế độ nền. Bỏ qua các tệp từ xa không có tổng kiểm tra; không tải xuống tệp nào để tính tổng kiểm tra."
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:23
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:25
+msgid "Move up"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:205
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:206
@@ -3125,6 +3312,14 @@ msgstr "Tên trên hóa đơn"
 #: zotonic_mod_mailinglist/priv/templates/admin_mailing_status.tpl:24
 msgid "Need more help?"
 msgstr "Bạn cần thêm trợ giúp?"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:59
+#: zotonic_mod_admin/src/mod_admin.erl:579
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:35
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:56
+msgid "Needs attention"
+msgstr "Cần chú ý"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_connections.tpl:3
 #: zotonic_mod_admin/priv/templates/_admin_status_connections.tpl:7
@@ -3153,7 +3348,7 @@ msgstr "Tiếp &gt;"
 msgid "Next due"
 msgstr "Lần chạy tiếp theo"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:34
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:28
 msgid "Next in category:"
 msgstr "Tiếp theo trong danh mục:"
 
@@ -3174,9 +3369,18 @@ msgstr "Không có ảnh được kết nối."
 msgid "No features are enabled for this meta-resource."
 msgstr "Chưa bật tính năng nào cho tài nguyên siêu dữ liệu này."
 
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:87
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:101
 msgid "No items"
 msgstr "Không có mục nào"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:14
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:36
+msgid "No matching pages"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:22
+msgid "No matching queries. Try another title or ID."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.media.tpl:55
 msgid "No media content."
@@ -3186,7 +3390,7 @@ msgstr "Không có nội dung đa phương tiện."
 msgid "No media found."
 msgstr "Không tìm thấy nội dung đa phương tiện."
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:238
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:272
 msgid "No medium"
 msgstr "Không có nội dung đa phương tiện"
 
@@ -3197,7 +3401,7 @@ msgstr "Không tìm thấy trang nào khác"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_loop.tpl:20
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_results_loop.tpl:12
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:144
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:173
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:48
 #: zotonic_mod_admin_merge/priv/templates/_merge_find_results_loop.tpl:10
 msgid "No pages found."
@@ -3207,6 +3411,10 @@ msgstr "Không tìm thấy trang nào."
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:52
 msgid "No pages selected"
 msgstr "Chưa chọn trang nào"
+
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:49
+msgid "No pinned pages."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:5
 msgid "No problems found."
@@ -3220,16 +3428,16 @@ msgstr "Không có kết quả."
 msgid "Normal"
 msgstr "Bình thường"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:216
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:250
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:68
 msgid "Not dependent"
 msgstr "Không phụ thuộc"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:183
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:217
 msgid "Not featured"
 msgstr "Không nổi bật"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:194
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:228
 msgid "Not findable"
 msgstr "Không thể tìm thấy"
 
@@ -3237,7 +3445,7 @@ msgstr "Không thể tìm thấy"
 msgid "Not indexed by search engines"
 msgstr "Không được công cụ tìm kiếm lập chỉ mục"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:205
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:239
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:57
 msgid "Not protected"
 msgstr "Không được bảo vệ"
@@ -3250,13 +3458,26 @@ msgstr "Chưa được báo cáo"
 msgid "Not running"
 msgstr "Không chạy"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:129
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:60
+#: zotonic_mod_translation/priv/templates/admin_translation.tpl:40
+msgid "Off"
+msgstr "Tắt"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:60
+msgid "On"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:163
 msgid "Ongoing"
 msgstr "Đang diễn ra"
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:108
 msgid "Only system administrators can close node connections."
 msgstr "Chỉ các quản trị viên hệ thống mới có thể ngắt kết nối các nút."
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:10
+msgid "Only you can see this panel. It shows the first five pages matching your current filters and sort order."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_system_info_directory.tpl:3
 msgid "Open"
@@ -3298,11 +3519,11 @@ msgstr "Trích xuất siêu dữ liệu PDF"
 msgid "Page block"
 msgstr "Khối trang"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:163
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:197
 msgid "Page connected from"
 msgstr "Trang được kết nối từ"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:154
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:188
 msgid "Page connected to"
 msgstr "Trang được kết nối đến"
 
@@ -3337,9 +3558,13 @@ msgid "Page to connect to"
 msgstr "Trang để kết nối đến"
 
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:3
-#: zotonic_mod_admin/src/mod_admin.erl:545
+#: zotonic_mod_admin/src/mod_admin.erl:626
 msgid "Pages"
 msgstr "Trang"
+
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:64
+msgid "Pages expiring in the next 7 days"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_description.tpl:4
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_description.tpl:9
@@ -3349,6 +3574,18 @@ msgstr "Trang dành cho"
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:84
 msgid "Pages overview"
 msgstr "Tổng quan các trang"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:18
+msgid "Panel settings"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:38
+msgid "Panels"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:53
+msgid "Panels follow changes to the query. Each person sees only the results they can access."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_parent_collections.tpl:5
 msgid "Part of collection:"
@@ -3363,6 +3600,19 @@ msgstr "Họ tên"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:215
 msgid "Phone number for invoices"
 msgstr "Số điện thoại trên hóa đơn"
+
+#: zotonic_mod_admin/priv/templates/_admin_pin_menu.tpl:5
+msgid "Pin page"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_pin_menu.tpl:9
+msgid "Pin page to"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_pins.tpl:4
+#: zotonic_mod_admin/src/mod_admin.erl:577
+msgid "Pinned pages"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_status_update_pivot_count.tpl:8
 msgid "Pivot queue count size:"
@@ -3413,9 +3663,17 @@ msgstr "Xem trước"
 msgid "Preview cleanup"
 msgstr "Dọn dẹp bản xem trước"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:30
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:15
+msgid "Preview results"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:24
 msgid "Previous in category:"
 msgstr "Trước đó trong danh mục:"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:11
+msgid "Problems"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:2
 msgid "Proceed with care:"
@@ -3429,14 +3687,14 @@ msgstr "Bảo vệ"
 msgid "Protect from deletion"
 msgstr "Bảo vệ khỏi bị xóa"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:200
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:204
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:234
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:238
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:52
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:56
 msgid "Protected"
 msgstr "Được bảo vệ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:38
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:39
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_flags.tpl:2
 msgid "Protected, not deletable"
 msgstr "Được bảo vệ, không thể xóa"
@@ -3453,13 +3711,17 @@ msgstr "Khoảng ngày công bố"
 msgid "Publication period"
 msgstr "Thời gian công bố"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:14
+msgid "Publication schedule"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:6
 msgid "Publish this page"
 msgstr "Công bố trang này"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:50
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:248
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:47
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:41
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:102
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:48
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:52
@@ -3471,30 +3733,32 @@ msgstr "Công bố trang này"
 msgid "Published"
 msgstr "Đã công bố"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:267
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:301
 msgid "Published ends, newest first"
 msgstr "Ngày kết thúc công bố, mới nhất trước"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:268
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:302
 msgid "Published ends, oldest first"
 msgstr "Ngày kết thúc công bố, cũ nhất trước"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:99
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:128
 msgid "Published on"
 msgstr "Ngày công bố"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:265
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:299
 msgid "Published on, newest first"
 msgstr "Ngày công bố, mới nhất trước"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:266
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:300
 msgid "Published on, oldest first"
 msgstr "Ngày công bố, cũ nhất trước"
 
-#: zotonic_mod_admin/src/mod_admin.erl:555
+#: zotonic_mod_admin/src/mod_admin.erl:636
 msgid "Queries"
 msgstr "Truy vấn"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:9
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:10
 #: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:19
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:19
 msgid "Query"
@@ -3533,6 +3797,11 @@ msgstr "Tạo lại chỉ mục tìm kiếm"
 msgid "Recent referrers"
 msgstr "Các trang tham chiếu gần đây"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_recent_work.tpl:15
+#: zotonic_mod_admin/src/mod_admin.erl:573
+msgid "Recently edited by me"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_website.tpl:27
 msgid "Redirect to above website on page view"
 msgstr "Chuyển hướng đến website bên trên khi xem trang"
@@ -3541,7 +3810,7 @@ msgstr "Chuyển hướng đến website bên trên khi xem trang"
 msgid "Redirect to website on page view"
 msgstr "Chuyển hướng đến website khi xem trang"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:75
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:76
 msgid "Referrers"
 msgstr "Các trang tham chiếu"
 
@@ -3609,7 +3878,15 @@ msgstr "Thông tin về môi trường cô lập và hàng đợi từ xa có tr
 msgid "Remove"
 msgstr "Gỡ bỏ"
 
-#: zotonic_mod_admin/src/mod_admin.erl:1206
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:35
+msgid "Remove panel"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:68
+msgid "Remove these shared settings and restore the inherited layout?"
+msgstr ""
+
+#: zotonic_mod_admin/src/mod_admin.erl:1378
 msgid "Removed the connection to"
 msgstr "Đã xóa kết nối đến"
 
@@ -3623,6 +3900,27 @@ msgstr "Thay thế"
 msgid "Replace current medium"
 msgstr "Thay thế nội dung đa phương tiện hiện tại"
 
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:34
+msgid "Reset order"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:15
+msgid "Reset panel"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:67
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:69
+msgid "Reset shared defaults"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:60
+msgid "Reset to"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:14
+msgid "Reset visibility and settings"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_preview.tpl:4
 msgid "Resize Live view"
 msgstr "Đổi kích thước chế độ xem trực tiếp"
@@ -3634,6 +3932,20 @@ msgstr "Tài nguyên"
 #: zotonic_mod_admin/priv/templates/_admin_edit_meta_features.tpl:9
 msgid "Resources in the <i>meta</i> category can have 'features': certain resource properties that decide what to show or hide on certain pages in the admin. If this box is empty, no features are enabled for this meta-resource."
 msgstr "Tài nguyên thuộc danh mục <i>meta</i> có thể có 'tính năng': các thuộc tính tài nguyên quyết định nội dung được hiển thị hoặc ẩn trên một số trang quản trị. Nếu ô này trống, chưa có tính năng nào được bật cho tài nguyên siêu dữ liệu này."
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:71
+msgid "Restore defaults"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:62
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:71
+#: zotonic_mod_mailinglist/priv/templates/_mailing_runs.tpl:8
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:6
+#: zotonic_mod_survey/priv/templates/_admin_frontend_edit.survey.tpl:9
+#: zotonic_mod_survey/priv/templates/_admin_survey_results_tab.tpl:7
+#: zotonic_mod_survey/priv/templates/_survey_results.tpl:6
+msgid "Results"
+msgstr "Kết quả"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_update_pivot_count.tpl:85
 msgid "Retrieving status..."
@@ -3711,17 +4023,26 @@ msgstr "Môi trường cô lập khả dụng nhưng bị tắt. Lệnh xử lý
 msgid "Sandbox isolation is not supported on this system. Local media commands run without isolation."
 msgstr "Hệ thống này không hỗ trợ môi trường cô lập. Lệnh xử lý đa phương tiện cục bộ chạy không có cơ chế cô lập."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:14
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:11
 #: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
 msgid "Save &amp; view"
 msgstr "Lưu &amp; xem"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:17
-msgid "Save and view the page."
-msgstr "Lưu và xem trang."
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:97
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:99
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:17
+msgid "Save as admin query"
+msgstr ""
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:17
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:2
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:84
+msgid "Save search"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:75
+msgid "Save shared defaults"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:2
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:141
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:86
 msgid "Save this page."
@@ -3731,21 +4052,33 @@ msgstr "Lưu trang này."
 msgid "Save to see your changes"
 msgstr "Lưu để xem thay đổi"
 
-#: zotonic_mod_admin/src/mod_admin.erl:1024
+#: zotonic_mod_admin/src/mod_admin.erl:1178
 msgid "Scheduled a background task to check all refers connections."
 msgstr "Đã lên lịch tác vụ nền để kiểm tra tất cả kết nối refers."
+
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:65
+msgid "Scheduled publications"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:37
 msgid "Scheduled tasks"
 msgstr "Các tác vụ được lên lịch"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:294
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:328
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:38
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:36
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:66
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:9
 msgid "Search"
 msgstr "Tìm kiếm"
+
+#: zotonic_mod_admin/src/mod_admin.erl:797
+msgid "Search added to your dashboard."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:51
+msgid "Search by title or resource ID"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:29
 msgid "Search indexing"
@@ -3767,6 +4100,11 @@ msgstr "Đã tạo lại chỉ mục tìm kiếm."
 msgid "Search maintenance"
 msgstr "Bảo trì chức năng tìm kiếm"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:39
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:4
+msgid "Search name"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_action_dialog_zmedia_choose.tpl:5
 msgid "Search other media"
 msgstr "Tìm nội dung đa phương tiện khác"
@@ -3783,6 +4121,10 @@ msgstr "Kết quả tìm kiếm"
 #: zotonic_mod_admin/priv/templates/_admin_menu.tpl:100
 msgid "Search..."
 msgstr "Tìm kiếm..."
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:52
+msgid "Searching…"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:60
 msgid "Security directory"
@@ -3816,11 +4158,19 @@ msgstr "Chọn vị từ để tìm các trang có thể tham chiếu đến tra
 msgid "Select a predicate to find pages this page can connect to."
 msgstr "Chọn vị từ để tìm các trang mà trang này có thể kết nối đến."
 
-#: zotonic_mod_admin/src/mod_admin.erl:1014
+#: zotonic_mod_admin/src/mod_admin.erl:1168
 msgid "Select both a visible page and a valid predicate for each connection."
 msgstr "Chọn cả trang có thể xem và vị từ hợp lệ cho mỗi kết nối."
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:80
+#: zotonic_mod_admin/priv/templates/admin.tpl:11
+msgid "Select dashboard"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:32
+msgid "Select panels to show. Drag the handles or use the arrows to reorder them."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:109
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:135
 msgid "Selected"
 msgstr "Đã chọn"
@@ -3858,7 +4208,11 @@ msgstr "Tiêu đề ngắn"
 msgid "Show address on edit page"
 msgstr "Hiển thị địa chỉ trên trang chỉnh sửa"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:67
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:10
+msgid "Show all"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:68
 msgid "Show all {title} pages"
 msgstr "Hiển thị tất cả trang {title}"
 
@@ -3904,6 +4258,15 @@ msgstr "Bộ nhớ đệm trang web"
 msgid "Site config files"
 msgstr "Tệp cấu hình trang web"
 
+#: zotonic_mod_admin/src/models/m_admin_dashboard.erl:292
+msgid "Site configuration and module defaults"
+msgstr ""
+
+#: zotonic_mod_admin/src/models/m_admin_dashboard.erl:315
+#: zotonic_mod_admin/src/models/m_admin_dashboard.erl:330
+msgid "Site dashboard"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:66
 msgid "Site datamodel"
 msgstr "Mô hình dữ liệu trang web"
@@ -3928,7 +4291,7 @@ msgstr "Một số ổ đĩa gần đầy."
 msgid "Some images, PDFs, audio and video are presented in a single language. Here you can select this language."
 msgstr "Một số ảnh, PDF, âm thanh và video được trình bày bằng một ngôn ngữ. Bạn có thể chọn ngôn ngữ đó tại đây."
 
-#: zotonic_mod_admin/src/mod_admin.erl:1012
+#: zotonic_mod_admin/src/mod_admin.erl:1166
 msgid "Some pages or connections could not be updated. Check your permissions. Other changes may have been saved."
 msgstr "Không thể cập nhật một số trang hoặc kết nối. Hãy kiểm tra quyền. Các thay đổi khác có thể đã được lưu."
 
@@ -3940,31 +4303,31 @@ msgstr "Một số tác vụ đang thử lại.<br>Tổng số lỗi: {total}<br
 msgid "Something went wrong. Sorry."
 msgstr "Rất tiếc, đã xảy ra lỗi."
 
-#: zotonic_mod_admin/src/mod_admin.erl:933
+#: zotonic_mod_admin/src/mod_admin.erl:1087
 msgid "Sorry, could not handle this filename."
 msgstr "Rất tiếc, không thể xử lý tên tệp này."
 
-#: zotonic_mod_admin/src/mod_admin.erl:972
+#: zotonic_mod_admin/src/mod_admin.erl:1126
 msgid "Sorry, could not move the file to the drop folder."
 msgstr "Rất tiếc, không thể chuyển tệp vào thư mục tiếp nhận."
 
-#: zotonic_mod_admin/src/mod_admin.erl:1026
-#: zotonic_mod_admin/src/mod_admin.erl:1037
+#: zotonic_mod_admin/src/mod_admin.erl:1180
+#: zotonic_mod_admin/src/mod_admin.erl:1191
 #: zotonic_mod_menu/src/mod_menu.erl:133
 msgid "Sorry, only an admin is allowed to do this"
 msgstr "Rất tiếc, chỉ quản trị viên mới được phép thực hiện thao tác này"
 
-#: zotonic_mod_admin/src/mod_admin.erl:908
-#: zotonic_mod_admin/src/mod_admin.erl:919
+#: zotonic_mod_admin/src/mod_admin.erl:1062
+#: zotonic_mod_admin/src/mod_admin.erl:1073
 msgid "Sorry, that page is unknown."
 msgstr "Rất tiếc, không nhận diện được trang đó."
 
-#: zotonic_mod_admin/src/mod_admin.erl:910
-#: zotonic_mod_admin/src/mod_admin.erl:921
+#: zotonic_mod_admin/src/mod_admin.erl:1064
+#: zotonic_mod_admin/src/mod_admin.erl:1075
 msgid "Sorry, you are not allowed to edit notes."
 msgstr "Rất tiếc, bạn không được phép chỉnh sửa ghi chú."
 
-#: zotonic_mod_admin/src/mod_admin.erl:976
+#: zotonic_mod_admin/src/mod_admin.erl:1130
 msgid "Sorry, you are not allowed to upload drop folder files."
 msgstr "Rất tiếc, bạn không được phép tải tệp vào thư mục tiếp nhận."
 
@@ -3972,21 +4335,25 @@ msgstr "Rất tiếc, bạn không được phép tải tệp vào thư mục ti
 msgid "Sorry, you don't have permission to add the connection."
 msgstr "Rất tiếc, bạn không có quyền thêm kết nối."
 
-#: zotonic_mod_admin/src/mod_admin.erl:1188
+#: zotonic_mod_admin/src/mod_admin.erl:1360
 msgid "Sorry, you have no permission to add the connection."
 msgstr "Rất tiếc, bạn không có quyền thêm kết nối."
 
-#: zotonic_mod_admin/src/mod_admin.erl:1190
+#: zotonic_mod_admin/src/mod_admin.erl:1362
 msgid "Sorry, you have no permission to delete the connection."
 msgstr "Rất tiếc, bạn không có quyền xóa kết nối."
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:256
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:290
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:46
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:49
 msgid "Sort by"
 msgstr "Sắp xếp theo"
 
-#: zotonic_mod_admin/src/mod_admin.erl:665
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:49
+msgid "Standard"
+msgstr ""
+
+#: zotonic_mod_admin/src/mod_admin.erl:746
 msgid "Standard page block types"
 msgstr "Các loại khối trang tiêu chuẩn"
 
@@ -4012,13 +4379,13 @@ msgstr "Bang hoặc tỉnh"
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:6
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:3
-#: zotonic_mod_admin/src/mod_admin.erl:603
+#: zotonic_mod_admin/src/mod_admin.erl:684
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:37
 #: zotonic_mod_base/priv/templates/_session_info.tpl:12
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:221
 #: zotonic_mod_import_feed/priv/templates/admin_import_feed.tpl:42
 #: zotonic_mod_import_feed/priv/templates/admin_import_feed_edit.tpl:50
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:111
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:117
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:11
 #: zotonic_mod_mailinglist/priv/templates/_mailing_runs.tpl:7
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:57
@@ -4058,7 +4425,7 @@ msgstr "Địa chỉ dòng 1"
 msgid "Street Line 2"
 msgstr "Địa chỉ dòng 2"
 
-#: zotonic_mod_admin/src/mod_admin.erl:571
+#: zotonic_mod_admin/src/mod_admin.erl:652
 msgid "Structure"
 msgstr "Cấu trúc"
 
@@ -4112,7 +4479,7 @@ msgstr "Tiền tố họ"
 msgid "Suspended"
 msgstr "Đã tạm ngưng"
 
-#: zotonic_mod_admin/src/mod_admin.erl:597
+#: zotonic_mod_admin/src/mod_admin.erl:678
 msgid "System"
 msgstr "Hệ thống"
 
@@ -4123,7 +4490,7 @@ msgstr "Quản trị hệ thống"
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:6
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:2
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:5
-#: zotonic_mod_admin/src/mod_admin.erl:615
+#: zotonic_mod_admin/src/mod_admin.erl:696
 msgid "System information"
 msgstr "Thông tin hệ thống"
 
@@ -4164,7 +4531,7 @@ msgstr "Kiểm tra truy vấn"
 msgid "Text"
 msgstr "Văn bản"
 
-#: zotonic_mod_admin/src/mod_admin.erl:667
+#: zotonic_mod_admin/src/mod_admin.erl:748
 msgid "Text | a (rich) text block"
 msgstr "Văn bản | khối văn bản có định dạng"
 
@@ -4225,6 +4592,10 @@ msgstr "Đường dẫn <em>sau mã ngôn ngữ</em> trong URL. Nếu để tr�
 msgid "The query could not be parsed, check the syntax."
 msgstr "Không thể phân tích truy vấn, hãy kiểm tra cú pháp."
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:35
+msgid "The query resource will be kept."
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:16
 msgid "The query text is empty."
 msgstr "Văn bản truy vấn trống."
@@ -4278,6 +4649,10 @@ msgstr "Đã có trang mang tên này."
 msgid "There is an error in the query:"
 msgstr "Có lỗi trong truy vấn:"
 
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:23
+msgid "These defaults apply across the site. Group and personal settings take precedence."
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:57
 msgid "These listeners are shared by all sites on this Zotonic node. Running means the local listener is active; it does not confirm external reachability."
 msgstr "Các trình lắng nghe này được dùng chung cho tất cả trang web trên nút Zotonic này. Đang chạy có nghĩa là trình lắng nghe cục bộ đang hoạt động; điều đó không xác nhận khả năng truy cập từ bên ngoài."
@@ -4293,6 +4668,10 @@ msgstr "Không thể hoàn tác thao tác này. Trang của bạn sẽ bị mấ
 #: zotonic_mod_admin/src/actions/action_admin_link.erl:114
 msgid "This connection already exists."
 msgstr "Kết nối này đã tồn tại."
+
+#: zotonic_mod_admin/src/mod_admin.erl:1202
+msgid "This dashboard is no longer available."
+msgstr ""
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:270
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:214
@@ -4380,6 +4759,10 @@ msgstr "Trang này đến từ website khác. Bạn có thể tìm bản gốc t
 msgid "This page path is in use by another page."
 msgstr "Đường dẫn này đang được trang khác sử dụng."
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:16
+msgid "This query is no longer available."
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:89
 msgid "This resource was created by the module"
 msgstr "Tài nguyên này được tạo bởi mô-đun"
@@ -4392,10 +4775,18 @@ msgstr "Trình chạy này không báo cáo các tính năng của FFmpeg."
 msgid "This runs the site's schema installation again and stops and restarts the site. Your existing data will be preserved. Continue?"
 msgstr "Thao tác này sẽ chạy lại quá trình cài đặt lược đồ của trang web và dừng rồi khởi động lại trang web. Dữ liệu hiện có của bạn sẽ được giữ nguyên. Tiếp tục chứ?"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:41
+msgid "This search is no longer available."
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_maintenance_panel.tpl:3
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:25
 msgid "This site"
 msgstr "Trang web này"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:52
+msgid "Thumbnails"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:65
 msgid "Till"
@@ -4411,7 +4802,7 @@ msgstr "Hết thời gian chờ khi lấy dữ liệu từ website."
 #: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:12
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:36
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:93
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:122
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:152
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:21
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_predicate_new.tpl:9
@@ -4425,6 +4816,10 @@ msgstr "Hết thời gian chờ khi lấy dữ liệu từ website."
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:44
 msgid "Title"
 msgstr "Tiêu đề"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:17
+msgid "To review"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish_view.tpl:9
 msgid "Toggle dropdown"
@@ -4479,7 +4874,7 @@ msgstr "Không khả dụng"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:79
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:80
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:83
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:247
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:281
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:29
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer_new.tpl:13
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer_new.tpl:14
@@ -4497,6 +4892,17 @@ msgstr "URI duy nhất"
 msgid "Unlimited"
 msgstr "Không giới hạn"
 
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:32
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:35
+#: zotonic_mod_admin/priv/templates/_admin_pin_menu.tpl:21
+msgid "Unpin"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_pin_confirm.tpl:1
+msgid "Unpin “{title}” from “{list}”?"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:53
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:22
 #: zotonic_mod_admin/priv/templates/_rsc_edge_item_detailed.tpl:17
@@ -4505,15 +4911,28 @@ msgstr "Không giới hạn"
 msgid "Unpublished"
 msgstr "Chưa công bố"
 
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:63
+msgid "Unpublished pages I created"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:61
 msgid "Unreachable"
 msgstr "Không thể liên lạc được"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:56
+msgid "Unsaved changes"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_results_item.tpl:29
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:5
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_results.tpl:14
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:32
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_connection.tpl:19
-#: zotonic_mod_admin/src/mod_admin.erl:1196
+#: zotonic_mod_admin/priv/templates/_admin_pin_confirm.tpl:1
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:10
+#: zotonic_mod_admin/src/mod_admin.erl:1368
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:118
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:182
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:8
@@ -4524,7 +4943,7 @@ msgstr "Không thể liên lạc được"
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:52
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:58
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:39
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:7
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:16
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:15
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:31
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_email_lookup.tpl:68
@@ -4545,18 +4964,19 @@ msgstr "Chưa có tiêu đề"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:25
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:30
-#: zotonic_mod_admin/src/mod_admin.erl:648
+#: zotonic_mod_admin/src/mod_admin.erl:729
+#: zotonic_mod_admin/src/models/m_admin_dashboard_query.erl:94
 msgid "Untitled query"
 msgstr "Truy vấn chưa có tiêu đề"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:125
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:159
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:37
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:60
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:75
 msgid "Upcoming"
 msgstr "Sắp diễn ra"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:82
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:111
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:112
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:137
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer.tpl:16
@@ -4618,9 +5038,17 @@ msgstr "Ngày tải lên"
 msgid "Use the autocompleter to search the media in this site."
 msgstr "Dùng chức năng tự động hoàn thành để tìm nội dung đa phương tiện trên website này."
 
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:51
+msgid "Use the star next to a page’s title in the editor to pin it here."
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:12
 msgid "Use the title of the base content for the display name of this person."
 msgstr "Dùng tiêu đề của nội dung cơ sở làm tên hiển thị của người này."
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:31
+msgid "Use the undo buttons to restore inherited settings, then save."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:61
 msgid "Use these operations to repair installation data, not for routine maintenance."
@@ -4638,11 +5066,11 @@ msgstr "Sử dụng cài đặt Kết nối. Các tài nguyên được kết n�
 msgid "Valid for:"
 msgstr "Có hiệu lực trong:"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish_view.tpl:2
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:31
-#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:15
+#: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:7
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:21
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:146
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
@@ -4657,7 +5085,7 @@ msgid "View"
 msgstr "Xem"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:25
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:71
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:72
 #: zotonic_mod_admin/priv/templates/_rsc_edge_list.tpl:27
 msgid "View all connections"
 msgstr "Xem tất cả kết nối"
@@ -4667,19 +5095,19 @@ msgid "View all pages from this category"
 msgstr "Xem tất cả trang thuộc danh mục này"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:23
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:74
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:75
 msgid "View all referrers"
 msgstr "Xem tất cả trang tham chiếu"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:77
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:78
 msgid "View connection graph"
 msgstr "Xem đồ thị kết nối"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:89
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:83
 msgid "View format (opens in a new tab)"
 msgstr "Xem định dạng (mở trong thẻ mới)"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:58
 msgid "View page in new tab"
 msgstr "Xem trang trong tab mới"
 
@@ -4688,13 +5116,17 @@ msgstr "Xem trang trong tab mới"
 msgid "View status"
 msgstr "Xem trạng thái"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
-#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:18
+#: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:7
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:24
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
 msgid "View the page."
 msgstr "Xem trang này."
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:23
+msgid "View the page. You have unsaved changes."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_system_info_directory.tpl:3
 msgid "View this directory in the file manager on the Zotonic server's desktop"
@@ -4751,6 +5183,10 @@ msgstr "Thư mục làm việc"
 msgid "Y-m-d H:i"
 msgstr "Y-m-d H:i"
 
+#: zotonic_mod_admin/src/mod_admin.erl:799
+msgid "You already have a search with this name."
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:6
 msgid "You are editing a:"
 msgstr "Bạn đang chỉnh sửa:"
@@ -4778,6 +5214,14 @@ msgstr "Bạn không được phép xóa trang này."
 #: zotonic_mod_admin_merge/priv/templates/admin_merge.tpl:26
 msgid "You are not allowed to edit this page."
 msgstr "Bạn không được phép chỉnh sửa trang này."
+
+#: zotonic_mod_admin/src/mod_admin.erl:1211
+msgid "You cannot change this dashboard."
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:84
+msgid "You cannot customize this dashboard."
+msgstr ""
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:256
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:166
@@ -4807,6 +5251,14 @@ msgstr "Bạn không có quyền tải loại tệp này lên."
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:131
 msgid "You don’t have permission to perform this action."
 msgstr "Bạn không có quyền thực hiện thao tác này."
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:7
+msgid "You have unsaved changes. Do you want to save them before viewing the page?"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/admin.tpl:45
+msgid "Your dashboard selection won’t be remembered because mod_tkvstore is disabled. Layout changes are still saved."
+msgstr ""
 
 #: zotonic_mod_admin/src/controllers/controller_admin_edit.erl:188
 msgid "Your search query is invalid. Please correct it before saving."
@@ -4841,9 +5293,9 @@ msgstr "bởi"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:52
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:53
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:130
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:131
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:132
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:159
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:160
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:161
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:185
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:188
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:35
@@ -4877,11 +5329,12 @@ msgid "e.g. might change"
 msgstr "ví dụ: có thể thay đổi"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:58
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:137
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:166
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:21
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:203
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:40
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:69
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:77
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:83
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:91
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:38
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:113
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:57
@@ -4941,9 +5394,12 @@ msgstr "khối trang"
 msgid "pixels"
 msgstr "pixel"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:6
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:87
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:20
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:22
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:26
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:28
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:30
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:32
 msgid "show all"
 msgstr "hiển thị tất cả"
 
@@ -4955,8 +5411,8 @@ msgstr "nội dung hệ thống"
 msgid "undo"
 msgstr "hoàn tác"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:35
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:59
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:36
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:60
 #: zotonic_mod_admin/priv/templates/_choose_media.tpl:9
 #: zotonic_mod_admin/priv/templates/_rsc_edge_item.tpl:9
 #: zotonic_mod_admin/priv/templates/_rsc_edge_item_detailed.tpl:11
@@ -4970,10 +5426,11 @@ msgid "uploaded on"
 msgstr "được tải lên vào"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:57
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:136
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:165
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:19
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:39
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:68
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:76
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:82
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:90
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:37
 #: zotonic_mod_comment/priv/templates/admin_comments.tpl:36
 #: zotonic_mod_search/priv/templates/_search_view_list_item.media.tpl:17
@@ -5706,12 +6163,6 @@ msgstr "(đó là bạn)"
 msgid "A secure password is prefilled, replace if needed."
 msgstr "Một mật khẩu an toàn đã được điền sẵn, hãy thay thế nếu cần."
 
-#: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:11
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:28
-#: zotonic_mod_translation/priv/templates/_dialog_language_edit_detail_item.tpl:25
-msgid "Add"
-msgstr "Thêm"
-
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:63
 msgid "Add a new user"
 msgstr "Thêm người dùng mới"
@@ -5744,7 +6195,7 @@ msgstr "Bạn có chắc muốn xóa mục này?"
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:45
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:99
 #: zotonic_mod_logging/priv/templates/admin_log_csp.tpl:36
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:159
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:166
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_email_lookup.tpl:11
 msgid "Blocked"
 msgstr "Đã chặn"
@@ -7258,7 +7709,7 @@ msgstr "Các giá trị được phép (ngăn cách bằng dấu phẩy)"
 msgid "Allowed values:"
 msgstr "Các giá trị được phép:"
 
-#: zotonic_mod_analytics/src/mod_analytics.erl:353
+#: zotonic_mod_analytics/src/mod_analytics.erl:373
 msgid "An equivalent analytics measurement already exists."
 msgstr "Hiện đã có một chỉ số phân tích tương đương."
 
@@ -7269,7 +7720,7 @@ msgstr "Phân tích"
 #: zotonic_mod_analytics/priv/templates/_admin_config_privacy_panel.tpl:4
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:2
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:7
-#: zotonic_mod_analytics/src/mod_analytics.erl:282
+#: zotonic_mod_analytics/src/mod_analytics.erl:302
 msgid "Analytics configuration"
 msgstr "Cấu hình phân tích"
 
@@ -7340,11 +7791,11 @@ msgstr "Yêu cầu được phân loại — trang, API và các loại yêu c�
 msgid "Configure analytics measurements"
 msgstr "Cấu hình các chỉ số phân tích"
 
-#: zotonic_mod_analytics/src/mod_analytics.erl:321
+#: zotonic_mod_analytics/src/mod_analytics.erl:341
 msgid "Could not delete the analytics measurement."
 msgstr "Không thể xóa chỉ số phân tích."
 
-#: zotonic_mod_analytics/src/mod_analytics.erl:354
+#: zotonic_mod_analytics/src/mod_analytics.erl:374
 msgid "Could not save. Check the event, breakdown and filter values."
 msgstr "Không thể lưu. Vui lòng kiểm tra các giá trị của sự kiện, phân tích chi tiết và bộ lọc."
 
@@ -7390,6 +7841,15 @@ msgstr "Mô tả hoạt động mà chỉ số phân tích này theo dõi"
 msgid "Detail"
 msgstr "Chi tiết"
 
+#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:5
+#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:14
+#: zotonic_mod_mailinglist/priv/templates/_mailing_email_history.tpl:10
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:12
+#: zotonic_mod_site_update/priv/templates/_site_deploy_commit.tpl:9
+#: zotonic_mod_translation/priv/templates/_translation_language_status.tpl:43
+msgid "Details"
+msgstr "Chi tiết"
+
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_dimension_options.tpl:4
 msgid "Device — phone, tablet, desktop or unknown"
 msgstr "Thiết bị — điện thoại, máy tính bảng, máy tính để bàn hoặc không xác định"
@@ -7398,17 +7858,13 @@ msgstr "Thiết bị — điện thoại, máy tính bảng, máy tính để b�
 msgid "Display order"
 msgstr "Thứ tự hiển thị"
 
-#: zotonic_mod_analytics/src/mod_analytics.erl:327
+#: zotonic_mod_analytics/src/mod_analytics.erl:347
 msgid "Display order saved."
 msgstr "Thứ tự hiển thị đã được lưu."
 
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:14
 msgid "Drag analytics measurements to set their order on the dashboard. Changes are saved immediately."
 msgstr "Kéo các chỉ số phân tích để sắp xếp thứ tự của chúng trên bảng điều khiển. Các thay đổi sẽ được lưu ngay lập tức."
-
-#: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:21
-msgid "Drag to reorder"
-msgstr "Kéo để sắp xếp lại thứ tự"
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_status.tpl:47
 msgid "Dropped updates can result from overload, expired events, configuration changes or failed writes. This is a diagnostic count, not an exact count of lost page views. Incomplete periods are marked in reports."
@@ -7521,6 +7977,10 @@ msgstr "Khoảng trống là những khoảng thời gian không được ghi nh
 msgid "Group limit"
 msgstr "Giới hạn nhóm"
 
+#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:19
+msgid "Guard attempts are shown separately and are excluded from the total."
+msgstr ""
+
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_panel.tpl:24
 msgid "Guard lines count page attempts from other and unknown traffic. Throttled requests are not page views; do not add these lines to the total."
 msgstr "Các dòng Guard tính số lần truy cập trang từ lưu lượng truy cập khác và lưu lượng truy cập không xác định. Các yêu cầu bị giới hạn không được tính là lượt xem trang; không tính các dòng này vào tổng số."
@@ -7542,10 +8002,11 @@ msgid "History detail and retention"
 msgstr "Chi tiết và thời gian lưu trữ lịch sử"
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_panel.tpl:67
+#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:23
 msgid "Includes incomplete or unrecorded intervals"
 msgstr "Bao gồm các quãng chưa hoàn chỉnh hoặc chưa được ghi lại"
 
-#: zotonic_mod_analytics/src/models/m_analytics.erl:363
+#: zotonic_mod_analytics/src/models/m_analytics.erl:381
 msgid "Invalid resource reference"
 msgstr "Tham chiếu tài nguyên không hợp lệ"
 
@@ -7662,7 +8123,7 @@ msgstr "Yêu cầu trang — các trang HTML công khai được hiển thị th
 msgid "Page — public resource ID"
 msgstr "Trang — Mã định danh tài nguyên công khai"
 
-#: zotonic_mod_analytics/src/models/m_analytics.erl:346
+#: zotonic_mod_analytics/src/models/m_analytics.erl:364
 msgid "Pages without a resource ID"
 msgstr "Các trang không có ID tài nguyên"
 
@@ -7772,7 +8233,7 @@ msgstr "Mô tả ngắn gọn"
 
 #: zotonic_mod_analytics/priv/templates/admin_analytics.tpl:2
 #: zotonic_mod_analytics/priv/templates/admin_analytics.tpl:8
-#: zotonic_mod_analytics/src/mod_analytics.erl:274
+#: zotonic_mod_analytics/src/mod_analytics.erl:294
 msgid "Site Analytics"
 msgstr "Phân tích trang web"
 
@@ -7824,11 +8285,11 @@ msgstr "Khoảng thời gian lưu trữ / dung lượng"
 msgid "Stored time intervals"
 msgstr "Các khoảng thời gian đã lưu trữ"
 
-#: zotonic_mod_analytics/src/mod_analytics.erl:329
+#: zotonic_mod_analytics/src/mod_analytics.erl:349
 msgid "The analytics measurements changed. Reloading their current display order."
 msgstr "Các chỉ số phân tích đã thay đổi. Đang tải lại thứ tự hiển thị hiện tại."
 
-#: zotonic_mod_analytics/src/mod_analytics.erl:352
+#: zotonic_mod_analytics/src/mod_analytics.erl:372
 msgid "This analytics measurement exceeds the storage budget."
 msgstr "Chỉ số phân tích này đã vượt quá ngân sách lưu trữ."
 
@@ -7844,7 +8305,7 @@ msgstr "Sơ đồ sự kiện này hiện không khả dụng."
 msgid "Traffic — crawler, other or unknown"
 msgstr "Lưu lượng truy cập — trình thu thập dữ liệu, loại khác hoặc không xác định"
 
-#: zotonic_mod_analytics/src/models/m_analytics.erl:361
+#: zotonic_mod_analytics/src/models/m_analytics.erl:379
 msgid "Unavailable content"
 msgstr "Nội dung không khả dụng"
 
@@ -7879,6 +8340,10 @@ msgstr "các bản cập nhật bị bỏ sót kể từ khi khởi động"
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_panel.tpl:8
 msgid "events"
 msgstr "sự kiện"
+
+#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:10
+msgid "events in the last 24 hours"
+msgstr ""
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_status.tpl:18
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:22
@@ -8357,7 +8822,7 @@ msgstr "Nhập địa chỉ email để nhận hướng dẫn đặt lại mật
 
 #: zotonic_mod_authentication/priv/templates/logon_service_error.tpl:10
 #: zotonic_mod_development/priv/templates/_development_template_xref.tpl:14
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:143
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:149
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:7
 #: zotonic_mod_survey/priv/templates/_survey_block_name_check.tpl:2
 #: zotonic_mod_websub/priv/templates/admin_websub.tpl:110
@@ -8949,7 +9414,7 @@ msgstr "Có thể bật sao lưu tự động hằng ngày cho cơ sở dữ li�
 msgid "Back to the edit page"
 msgstr "Quay lại trang chỉnh sửa"
 
-#: zotonic_mod_backup/src/mod_backup.erl:338
+#: zotonic_mod_backup/src/mod_backup.erl:344
 msgid "Backup"
 msgstr "Sao lưu"
 
@@ -9001,7 +9466,7 @@ msgstr "Không thể bắt đầu sao lưu vì đang có một bản sao lưu đ
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:226
 #: zotonic_mod_logging/priv/templates/admin_log.tpl:21
 #: zotonic_mod_logging/priv/templates/admin_log_csp.tpl:34
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:136
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:142
 #: zotonic_mod_logging/priv/templates/admin_log_ui.tpl:22
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:16
 #: zotonic_mod_survey/src/models/m_survey.erl:977
@@ -9023,7 +9488,7 @@ msgstr "Ngày xóa"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:3
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:9
-#: zotonic_mod_backup/src/mod_backup.erl:351
+#: zotonic_mod_backup/src/mod_backup.erl:357
 msgid "Deleted pages"
 msgstr "Trang đã xóa"
 
@@ -9355,7 +9820,7 @@ msgid "Uploaded to filestore"
 msgstr "Đã tải lên kho tệp"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_backup_now.tpl:24
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:144
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:150
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:42
 msgid "Warning"
 msgstr "Cảnh báo"
@@ -9486,11 +9951,6 @@ msgstr "Dữ liệu thị phần trình duyệt"
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:38
 msgid "CSV"
 msgstr "CSV"
-
-#: zotonic_mod_base/src/support/z_chart_svg.erl:451
-#: zotonic_mod_base/src/support/z_chart_svg.erl:453
-msgid "Chart"
-msgstr "Biểu đồ"
 
 #: zotonic_mod_base/src/support/z_chart_svg.erl:1447
 msgid "Chart legend"
@@ -9758,7 +10218,7 @@ msgid "On this page you can test the connection of your browser to our server an
 msgstr "Tại đây, bạn có thể kiểm tra kết nối của trình duyệt đến máy chủ của chúng tôi và Internet nói chung."
 
 #: zotonic_mod_base/src/support/z_chart_svg.erl:358
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:134
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:140
 msgid "Other"
 msgstr "Khác"
 
@@ -10238,10 +10698,6 @@ msgstr "Sự đồng ý về cookie"
 #: zotonic_mod_cookie_consent/priv/templates/_admin_edit_content.name.cookie_consent.tpl:6
 msgid "Cookie consent settings"
 msgstr "Cài đặt chấp thuận cookie"
-
-#: zotonic_mod_cookie_consent/priv/templates/_cookie_consent.tpl:14
-msgid "Customize"
-msgstr "Tùy chỉnh"
 
 #: zotonic_mod_cookie_consent/priv/templates/_cookie_consent.tpl:20
 msgid "Decline all"
@@ -11186,7 +11642,7 @@ msgstr "Lỗi cú pháp"
 #: zotonic_mod_development/priv/templates/_development_template_xref_inheritance.tpl:5
 #: zotonic_mod_development/priv/templates/admin_development_dispatch_details.tpl:76
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:223
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:135
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:141
 msgid "Template"
 msgstr "Mẫu"
 
@@ -11909,7 +12365,7 @@ msgid "Returned by recipient"
 msgstr "Bị người nhận trả lại"
 
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:225
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:132
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:138
 msgid "Sender"
 msgstr "Người gửi"
 
@@ -12370,11 +12826,6 @@ msgstr "Giữ tệp cục bộ?"
 #: zotonic_mod_filestore/priv/templates/_filestore_prolonged_errors.tpl:14
 msgid "Last error"
 msgstr "Lỗi gần nhất"
-
-#: zotonic_mod_filestore/priv/templates/admin_filestore.tpl:222
-#: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:20
-msgid "Loading…"
-msgstr "Đang tải…"
 
 #: zotonic_mod_filestore/priv/templates/_filestore_statistics.tpl:8
 msgid "Local Files"
@@ -13327,14 +13778,6 @@ msgstr "Đã xóa:"
 msgid "Dependent media"
 msgstr "Nội dung đa phương tiện phụ thuộc"
 
-#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:14
-#: zotonic_mod_mailinglist/priv/templates/_mailing_email_history.tpl:10
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:12
-#: zotonic_mod_site_update/priv/templates/_site_deploy_commit.tpl:9
-#: zotonic_mod_translation/priv/templates/_translation_language_status.tpl:43
-msgid "Details"
-msgstr "Chi tiết"
-
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:34
 msgid "Development environment: local destinations and self-signed certificates are allowed."
 msgstr "Môi trường phát triển: cho phép đích cục bộ và chứng chỉ tự ký."
@@ -14009,7 +14452,7 @@ msgstr "Bạn đã liên kết tài khoản <strong>LinkedIn</strong>."
 msgid "Your LinkedIn Developer Network"
 msgstr "Mạng nhà phát triển LinkedIn của bạn"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:116
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:122
 msgid "<ul>\n"
 "                                            <li><b>Sending</b>: the email is being sent to the remote mailer</li>\n"
 "                           <li><b>Sent</b>: the email has been sent to the remote mailer</li>\n"
@@ -14022,7 +14465,7 @@ msgid "<ul>\n"
 "              </ul>"
 msgstr "<ul><li><b>Đang gửi</b>: email đang được gửi đến máy chủ thư từ xa</li><li><b>Đã gửi</b>: email đã được gửi đến máy chủ thư từ xa</li><li><b>Đã chuyển tiếp</b>: máy chủ thư từ xa báo rằng email đã được chuyển tiếp đến máy chủ kế tiếp</li><li><b>Bị trả lại</b>: email bị máy chủ thư từ xa trả lại, đây là lỗi không thể tiếp tục xử lý</li><li><b>Thất bại</b>: máy chủ thư từ xa không chấp nhận email của chúng ta, sẽ không thử lại</li><li><b>Thử gửi lại</b>: không thể gửi email và sẽ thử lại sau</li><li><b>Đã chặn</b>: địa chỉ email người nhận bị chặn, hãy kiểm tra trạng thái địa chỉ email</li><li><b>Đã nhận</b>: máy chủ thư từ xa đã gửi email cho chúng ta</li></ul>"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:156
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:163
 msgid "Bounce"
 msgstr "Bị trả lại"
 
@@ -14030,12 +14473,12 @@ msgstr "Bị trả lại"
 msgid "Clear log"
 msgstr "Xóa nhật ký"
 
-#: zotonic_mod_logging/src/mod_logging.erl:192
+#: zotonic_mod_logging/src/mod_logging.erl:194
 msgid "Cleared the CSP reports."
 msgstr "Đã xóa báo cáo CSP."
 
 #: zotonic_mod_logging/priv/templates/admin_log_base.tpl:13
-#: zotonic_mod_logging/src/mod_logging.erl:363
+#: zotonic_mod_logging/src/mod_logging.erl:376
 msgid "Content-Security log"
 msgstr "Nhật ký bảo mật nội dung"
 
@@ -14047,11 +14490,15 @@ msgstr "Vi phạm Content-Security-Policy"
 msgid "Content-Security-Policy violations are reported to an open endpoint and can contain spam."
 msgstr "Vi phạm Content-Security-Policy được báo đến điểm cuối công khai và có thể chứa nội dung rác."
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:146
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:152
 msgid "Debug"
 msgstr "Gỡ lỗi"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:158
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:159
+msgid "Delivery problems in the last hour"
+msgstr ""
+
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:165
 msgid "Delivery retry"
 msgstr "Thử gửi lại"
 
@@ -14059,12 +14506,16 @@ msgstr "Thử gửi lại"
 msgid "Directive"
 msgstr "Chỉ thị"
 
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:33
+msgid "Each message appears once, with its latest failure or pending retry in the last hour."
+msgstr ""
+
 #: zotonic_mod_logging/priv/templates/admin_log_base.tpl:12
-#: zotonic_mod_logging/src/mod_logging.erl:358
+#: zotonic_mod_logging/src/mod_logging.erl:371
 msgid "Email log"
 msgstr "Nhật ký email"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:39
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:45
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_email_lookup.tpl:8
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_email_status_flag.tpl:10
 msgid "Email status"
@@ -14074,12 +14525,12 @@ msgstr "Trạng thái email"
 msgid "Errors and other unexpected exceptions in the browser."
 msgstr "Lỗi và các ngoại lệ bất ngờ khác trong trình duyệt."
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:114
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:128
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:120
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:134
 msgid "Explanation of email status"
 msgstr "Giải thích trạng thái email"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:157
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:164
 #: zotonic_mod_mailinglist/priv/templates/_mailing_recipient_status.tpl:6
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_status.tpl:14
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:112
@@ -14091,13 +14542,17 @@ msgstr "Giải thích trạng thái email"
 msgid "Failed"
 msgstr "Thất bại"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:142
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:148
 msgid "Fatal"
 msgstr "Nghiêm trọng"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:47
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:53
 msgid "Identities"
 msgstr "Thông tin định danh"
+
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:34
+msgid "If many addresses are affected, check the outgoing relay and the receiving servers’ replies for signs of blocklisting."
+msgstr ""
 
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:3
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:28
@@ -14113,7 +14568,7 @@ msgstr "Chính sách bảo mật được báo gần nhất:"
 msgid "Log messages"
 msgstr "Thông báo nhật ký"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:32
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:37
 msgid "Log of all outgoing and incoming email. For every email we log different states."
 msgstr "Nhật ký tất cả email đi và đến. Mỗi email được ghi lại ở các trạng thái khác nhau."
 
@@ -14121,11 +14576,11 @@ msgstr "Nhật ký tất cả email đi và đến. Mỗi email được ghi l�
 msgid "Logging"
 msgstr "Ghi nhật ký"
 
-#: zotonic_mod_logging/src/mod_logging.erl:350
+#: zotonic_mod_logging/src/mod_logging.erl:363
 msgid "Logs"
 msgstr "Nhật ký"
 
-#: zotonic_mod_logging/src/mod_logging.erl:353
+#: zotonic_mod_logging/src/mod_logging.erl:366
 msgid "Message Log"
 msgstr "Nhật ký tin nhắn"
 
@@ -14133,7 +14588,7 @@ msgstr "Nhật ký tin nhắn"
 msgid "Message log"
 msgstr "Nhật ký thông báo"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:130
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:136
 msgid "Message nr"
 msgstr "Số thông báo"
 
@@ -14147,16 +14602,16 @@ msgstr "Thông báo được hệ thống và các mô-đun ghi vào nhật ký.
 
 #: zotonic_mod_logging/priv/templates/admin_log.tpl:61
 #: zotonic_mod_logging/priv/templates/admin_log_csp.tpl:74
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:200
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:207
 #: zotonic_mod_logging/priv/templates/admin_log_ui.tpl:61
 msgid "No log messages."
 msgstr "Không có thông báo nhật ký."
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:160
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:167
 msgid "Received"
 msgstr "Đã nhận"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:155
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:162
 msgid "Relayed"
 msgstr "Đã chuyển tiếp"
 
@@ -14168,7 +14623,7 @@ msgstr "Vi phạm Content-Security-Policy được báo cáo"
 msgid "Reporting URLs"
 msgstr "URL báo cáo"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:49
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:55
 msgid "Resources with email identity"
 msgstr "Tài nguyên có định danh email"
 
@@ -14176,7 +14631,7 @@ msgstr "Tài nguyên có định danh email"
 msgid "Samples"
 msgstr "Mẫu dữ liệu"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:153
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:160
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_status.tpl:7
 msgid "Sending"
 msgstr "Đang gửi"
@@ -14185,17 +14640,21 @@ msgstr "Đang gửi"
 msgid "Sending…"
 msgstr "Đang gửi…"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:154
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:161
 #: zotonic_mod_mailinglist/priv/templates/_mailing_recipient_status.tpl:5
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_summary.tpl:2
 msgid "Sent"
 msgstr "Đã gửi"
 
 #: zotonic_mod_logging/priv/templates/admin_log.tpl:22
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:109
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:115
 #: zotonic_mod_logging/priv/templates/admin_log_ui.tpl:23
 msgid "Severity"
 msgstr "Mức độ nghiêm trọng"
+
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:35
+msgid "Show all statuses"
+msgstr ""
 
 #: zotonic_mod_logging/priv/templates/_admin_log_row.tpl:27
 #: zotonic_mod_logging/priv/templates/_admin_log_ui_row.tpl:32
@@ -14234,11 +14693,11 @@ msgstr "Email chưa được gửi. Chúng tôi đang thử lại."
 msgid "The latest 100 reported directives and blocked contents are kept. For each, the last 10 reported source locations and samples are shown."
 msgstr "Lưu giữ 100 chỉ thị và nội dung bị chặn được báo cáo gần nhất. Với mỗi mục, hiển thị 10 vị trí nguồn và mẫu dữ liệu được báo cáo gần nhất."
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:131
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:137
 msgid "To"
 msgstr "Đến"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:70
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:76
 msgid "Toggle non people"
 msgstr "Ẩn/hiện mục không phải người"
 
@@ -14257,7 +14716,7 @@ msgid "User interface events log"
 msgstr "Nhật ký sự kiện giao diện người dùng"
 
 #: zotonic_mod_logging/priv/templates/admin_log_base.tpl:14
-#: zotonic_mod_logging/src/mod_logging.erl:368
+#: zotonic_mod_logging/src/mod_logging.erl:381
 msgid "User interface log"
 msgstr "Nhật ký giao diện người dùng"
 
@@ -14269,11 +14728,11 @@ msgstr "Tác nhân người dùng"
 msgid "Waiting…"
 msgstr "Đang chờ…"
 
-#: zotonic_mod_logging/src/mod_logging.erl:194
+#: zotonic_mod_logging/src/mod_logging.erl:196
 msgid "You don't have permission to clear the CSP reports."
 msgstr "Bạn không có quyền xóa báo cáo CSP."
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:63
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:69
 msgid "email verified"
 msgstr "email đã xác minh"
 
@@ -14293,7 +14752,7 @@ msgstr "<em>Xóa</em> khỏi danh sách này tất cả người nhận có tron
 msgid "<h3>Recipients</h3><p>To add, remove or view the mailing list recipients, click on the “show all recipients” link.</p><h3>Sender name and e-mail address</h3><p>The sender name and e-mail address can be set per mailing list. This defaults to the config key <tt>site.email_from</tt>.  The <i>From</i> of the sent e-mails will be set to the sender name and address.</p><h3>Automatic upload of recipient lists</h3><p>The drop folder filename is used for the automatic upload of complete recipients list. The filename must match the filename of the uploaded recipient list. The complete list of recipients will be replaced with the recipients in the drop folder file.</p><h3>Access control</h3><p>Everybody who can edit a mailing list is also allowed to send a page to the mailing list. Everybody who can view the mailing list is allowed to add an e-mail address to the mailing list.</p>"
 msgstr "<h3>Người nhận</h3><p>Để thêm, xóa hoặc xem người nhận của danh sách gửi thư, bấm liên kết “hiển thị tất cả người nhận”.</p><h3>Tên và địa chỉ email người gửi</h3><p>Có thể đặt tên và địa chỉ email người gửi cho từng danh sách. Mặc định lấy từ khóa cấu hình <tt>site.email_from</tt>. Trường <i>From</i> của email gửi đi sẽ được đặt thành tên và địa chỉ người gửi.</p><h3>Tự động tải danh sách người nhận lên</h3><p>Tên tệp trong thư mục tiếp nhận dùng để tự động tải lên toàn bộ danh sách người nhận. Tên này phải khớp với tên tệp danh sách được tải lên. Toàn bộ danh sách người nhận sẽ được thay thế bằng người nhận trong tệp tại thư mục tiếp nhận.</p><h3>Kiểm soát truy cập</h3><p>Người có quyền chỉnh sửa danh sách gửi thư cũng được phép gửi trang đến danh sách đó. Người có quyền xem danh sách được phép thêm địa chỉ email vào danh sách.</p>"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:444
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:446
 msgid "A mailing list cannot be sent as a mailing."
 msgstr "Không thể gửi danh sách gửi thư dưới dạng thư hàng loạt."
 
@@ -14332,7 +14791,7 @@ msgstr "Tất cả danh sách"
 msgid "All mailing lists"
 msgstr "Tất cả danh sách gửi thư"
 
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist.tpl:5
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:6
 #: zotonic_mod_mailinglist/priv/templates/_admin_edit_mailing_runs_panel.tpl:31
 msgid "All mailings"
 msgstr "Tất cả đợt gửi thư"
@@ -14391,7 +14850,7 @@ msgstr "Hủy đợt gửi thư"
 msgid "Change subscriptions connected to your account."
 msgstr "Thay đổi đăng ký liên kết với tài khoản của bạn."
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:526
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:528
 msgid "Check the test mailing list and language selection."
 msgstr "Kiểm tra danh sách gửi thư thử nghiệm và lựa chọn ngôn ngữ."
 
@@ -14432,7 +14891,7 @@ msgstr "Kết hợp…"
 msgid "Configure mailing"
 msgstr "Cấu hình đợt gửi thư"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:409
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:411
 msgid "Confirm mailing cancelation."
 msgstr "Xác nhận hủy đợt gửi thư."
 
@@ -14464,7 +14923,7 @@ msgstr "Không gửi được: {count}"
 msgid "Could not count the eligible recipients. The list query may have taken too long. Go back and try again, or ask an administrator to check the mailing list."
 msgstr "Không thể đếm người nhận đủ điều kiện. Truy vấn danh sách có thể đã mất quá nhiều thời gian. Quay lại và thử lại hoặc yêu cầu quản trị viên kiểm tra danh sách gửi thư."
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:398
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:400
 msgid "Could not create another mailing."
 msgstr "Không thể tạo đợt gửi thư khác."
 
@@ -14480,7 +14939,7 @@ msgstr "Không thể đưa thư thử nghiệm vào hàng đợi."
 msgid "Could not queue this mailing. Check your permissions and language selection."
 msgstr "Không thể đưa đợt gửi thư này vào hàng đợi. Hãy kiểm tra quyền và lựa chọn ngôn ngữ."
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:600
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:602
 msgid "Could not save the opt-out preference."
 msgstr "Không thể lưu tùy chọn từ chối nhận thư."
 
@@ -14803,7 +15262,7 @@ msgstr "Cuối cùng"
 msgid "Last updated"
 msgstr "Cập nhật lần cuối"
 
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:2
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:11
 msgid "Mailing"
 msgstr "Đợt gửi thư"
 
@@ -14843,7 +15302,7 @@ msgstr "Người nhận trong danh sách gửi thư: {title}"
 #: zotonic_mod_mailinglist/priv/templates/admin_mailing_status.tpl:12
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist.tpl:7
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:7
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1064
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1081
 msgid "Mailing lists"
 msgstr "Danh sách gửi thư"
 
@@ -14867,7 +15326,7 @@ msgstr "Trạng thái gửi thư"
 msgid "Mailing status and history"
 msgstr "Trạng thái và lịch sử gửi thư"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1074
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1091
 msgid "Mailing status updated."
 msgstr "Đã cập nhật trạng thái gửi thư."
 
@@ -14883,7 +15342,7 @@ msgstr "Đăng ký danh sách gửi thư"
 #: zotonic_mod_mailinglist/priv/templates/admin_mailing_run.tpl:11
 #: zotonic_mod_mailinglist/priv/templates/admin_mailings.tpl:3
 #: zotonic_mod_mailinglist/priv/templates/admin_mailings.tpl:7
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1058
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1075
 msgid "Mailings"
 msgstr "Các đợt gửi thư"
 
@@ -14914,11 +15373,6 @@ msgstr "Chỉ ngôn ngữ ưu tiên phù hợp"
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_email_lookup.tpl:55
 msgid "Matching resources"
 msgstr "Tài nguyên phù hợp"
-
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:35
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:56
-msgid "Needs attention"
-msgstr "Cần chú ý"
 
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist.tpl:17
 msgid "New mailing list"
@@ -14953,7 +15407,7 @@ msgstr "Không tìm thấy danh sách gửi thư nào."
 msgid "No mailings yet."
 msgstr "Chưa có đợt gửi thư."
 
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:31
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:40
 msgid "No mailings yet. Send a mailing from a page’s edit screen to see its progress here."
 msgstr "Chưa có đợt gửi thư. Gửi thư từ màn hình chỉnh sửa trang để xem tiến độ tại đây."
 
@@ -15206,7 +15660,7 @@ msgstr "Đọc thêm trên web"
 msgid "Recent mailing results"
 msgstr "Kết quả gửi thư gần đây"
 
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist.tpl:4
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:5
 msgid "Recent mailings"
 msgstr "Các đợt gửi gần đây"
 
@@ -15234,7 +15688,7 @@ msgstr "Lịch sử người nhận đã hết hạn. Bắt đầu đợt gửi 
 msgid "Recipient pages"
 msgstr "Các trang danh sách người nhận"
 
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:14
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:23
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailing_run.tpl:20
 #: zotonic_mod_mailinglist/priv/templates/_mailing_runs.tpl:25
 msgid "Recipient preference"
@@ -15290,15 +15744,6 @@ msgstr "Đã xóa đăng ký."
 msgid "Result"
 msgstr "Kết quả"
 
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:71
-#: zotonic_mod_mailinglist/priv/templates/_mailing_runs.tpl:8
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:6
-#: zotonic_mod_survey/priv/templates/_admin_frontend_edit.survey.tpl:9
-#: zotonic_mod_survey/priv/templates/_admin_survey_results_tab.tpl:7
-#: zotonic_mod_survey/priv/templates/_survey_results.tpl:6
-msgid "Results"
-msgstr "Kết quả"
-
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailing_run.tpl:93
 msgid "Results by language"
 msgstr "Kết quả theo ngôn ngữ"
@@ -15351,7 +15796,7 @@ msgstr "Kiểm tra cài đặt truy cập của danh sách gửi thư thử nghi
 msgid "Saved mailing content"
 msgstr "Nội dung thư đã lưu"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:597
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:599
 msgid "Saved the opt-out preference."
 msgstr "Đã lưu tùy chọn từ chối nhận thư."
 
@@ -15660,7 +16105,7 @@ msgstr "Bắt đầu sau khi chuẩn bị xong người nhận."
 msgid "Starts after the waiting phase."
 msgstr "Bắt đầu sau giai đoạn chờ."
 
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:2
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:11
 msgid "Status and progress"
 msgstr "Trạng thái và tiến độ"
 
@@ -15738,7 +16183,7 @@ msgstr "Danh sách gửi thư đích"
 msgid "Technical details"
 msgstr "Chi tiết kỹ thuật"
 
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:8
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:17
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailing_run.tpl:3
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_review.tpl:8
 #: zotonic_mod_mailinglist/priv/templates/_mailing_email_history.tpl:18
@@ -15800,7 +16245,7 @@ msgstr "Địa chỉ email không hợp lệ."
 msgid "The key in your link does not match any subscription. Either you already unsubscribed, or the mailing list has been deleted."
 msgstr "Khóa trong liên kết không khớp với đăng ký nào. Có thể bạn đã hủy đăng ký hoặc danh sách gửi thư đã bị xóa."
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:430
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:432
 msgid "The mailing has been canceled."
 msgstr "Đã hủy đợt gửi thư."
 
@@ -15812,7 +16257,7 @@ msgstr "Trang không cần được công bố nhưng bạn phải có quyền x
 msgid "The recipients list of the mailing list will be deleted as well."
 msgstr "Danh sách người nhận của danh sách gửi thư cũng sẽ bị xóa."
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:462
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:464
 msgid "The selected page could not be found."
 msgstr "Không tìm thấy trang đã chọn."
 
@@ -16064,8 +16509,8 @@ msgstr "Sẽ không gửi: {count}."
 msgid "You are not allowed to add or enable recipients."
 msgstr "Bạn không được phép thêm hoặc kích hoạt người nhận."
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:416
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:433
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:418
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:435
 msgid "You are not allowed to cancel this mailing."
 msgstr "Bạn không được phép hủy đợt gửi thư này."
 
@@ -16078,7 +16523,7 @@ msgstr "Bạn không được phép hủy đợt gửi thư này."
 msgid "You are not allowed to change recipients"
 msgstr "Bạn không được phép thay đổi người nhận"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1077
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1094
 msgid "You are not allowed to change this mailing."
 msgstr "Bạn không được phép thay đổi đợt gửi thư này."
 
@@ -16090,13 +16535,13 @@ msgstr "Bạn không được phép xóa danh sách gửi thư."
 msgid "You are not allowed to edit recipients."
 msgstr "Bạn không được phép chỉnh sửa người nhận."
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:494
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:496
 msgid "You are not allowed to reset this mailing."
 msgstr "Bạn không được phép đặt lại đợt gửi thư này."
 
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_count_error.tpl:7
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:457
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:530
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:459
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:532
 #: zotonic_mod_mailinglist/src/actions/action_mailinglist_dialog_mailing_page.erl:69
 #: zotonic_mod_mailinglist/src/actions/action_mailinglist_dialog_mailing_page.erl:102
 #: zotonic_mod_mailinglist/src/actions/action_mailinglist_dialog_mailing_page.erl:134
@@ -20115,10 +20560,6 @@ msgstr "Thêm, sao chép hoặc xóa bản dịch cho tất cả trang trong men
 msgid "Add, copy, or remove translations for the selected pages."
 msgstr "Thêm, sao chép hoặc xóa bản dịch cho các trang đã chọn."
 
-#: zotonic_mod_translation/priv/templates/_dialog_language_edit_detail_item.tpl:28
-msgid "Added"
-msgstr "Đã thêm"
-
 #: zotonic_mod_translation/priv/templates/_translation_edit_languages.tpl:28
 msgid "All texts were translated."
 msgstr "Đã dịch tất cả văn bản."
@@ -20152,7 +20593,7 @@ msgstr "Dịch tự động"
 msgid "Available sub-languages"
 msgstr "Biến thể ngôn ngữ có sẵn"
 
-#: zotonic_mod_translation/src/mod_translation.erl:1009
+#: zotonic_mod_translation/src/mod_translation.erl:1010
 msgid "Cannot generate translation files because <a href=\"http://docs.zotonic.com/en/latest/developer-guide/translation.html\">gettext is not installed</a>."
 msgstr "Không thể tạo tệp dịch vì <a href=\"http://docs.zotonic.com/en/latest/developer-guide/translation.html\">chưa cài đặt gettext</a>."
 
@@ -20348,10 +20789,6 @@ msgstr "Tiếng Na Uy"
 msgid "Not all texts could be translated."
 msgstr "Không thể dịch hết văn bản."
 
-#: zotonic_mod_translation/priv/templates/admin_translation.tpl:40
-msgid "Off"
-msgstr "Tắt"
-
 #: zotonic_mod_translation/priv/templates/_admin_headeritem.tpl:3
 #: zotonic_mod_translation/priv/templates/_language_switch.tpl:3
 msgid "Open language menu"
@@ -20388,7 +20825,7 @@ msgstr "Tải lại bản dịch"
 msgid "Reload all translations from the modules and site. All templates will be recompiled."
 msgstr "Tải lại tất cả bản dịch từ mô-đun và website. Tất cả mẫu sẽ được biên dịch lại."
 
-#: zotonic_mod_translation/src/mod_translation.erl:1024
+#: zotonic_mod_translation/src/mod_translation.erl:1025
 msgid "Reloading all .po files in the background."
 msgstr "Đang tải lại tất cả tệp .po trong nền."
 
@@ -20462,32 +20899,32 @@ msgstr "Hiển thị bản dịch"
 msgid "Skipped pages"
 msgstr "Trang bị bỏ qua"
 
-#: zotonic_mod_translation/src/mod_translation.erl:921
-#: zotonic_mod_translation/src/mod_translation.erl:969
+#: zotonic_mod_translation/src/mod_translation.erl:922
+#: zotonic_mod_translation/src/mod_translation.erl:970
 msgid "Sorry, could not change the language."
 msgstr "Rất tiếc, không thể đổi ngôn ngữ."
 
-#: zotonic_mod_translation/src/mod_translation.erl:1103
+#: zotonic_mod_translation/src/mod_translation.erl:1104
 msgid "Sorry, that language is unknown or not enabled."
 msgstr "Rất tiếc, ngôn ngữ đó không xác định hoặc chưa được bật."
 
-#: zotonic_mod_translation/src/mod_translation.erl:908
-#: zotonic_mod_translation/src/mod_translation.erl:937
-#: zotonic_mod_translation/src/mod_translation.erl:949
-#: zotonic_mod_translation/src/mod_translation.erl:972
+#: zotonic_mod_translation/src/mod_translation.erl:909
+#: zotonic_mod_translation/src/mod_translation.erl:938
+#: zotonic_mod_translation/src/mod_translation.erl:950
+#: zotonic_mod_translation/src/mod_translation.erl:973
 msgid "Sorry, you don't have permission to change the language list."
 msgstr "Rất tiếc, bạn không có quyền thay đổi danh sách ngôn ngữ."
 
-#: zotonic_mod_translation/src/mod_translation.erl:1026
+#: zotonic_mod_translation/src/mod_translation.erl:1027
 msgid "Sorry, you don't have permission to reload translations."
 msgstr "Rất tiếc, bạn không có quyền tải lại bản dịch."
 
-#: zotonic_mod_translation/src/mod_translation.erl:1016
+#: zotonic_mod_translation/src/mod_translation.erl:1017
 msgid "Sorry, you don't have permission to scan for translations."
 msgstr "Rất tiếc, bạn không có quyền quét nội dung cần dịch."
 
-#: zotonic_mod_translation/src/mod_translation.erl:924
-#: zotonic_mod_translation/src/mod_translation.erl:1106
+#: zotonic_mod_translation/src/mod_translation.erl:925
+#: zotonic_mod_translation/src/mod_translation.erl:1107
 msgid "Sorry, you don't have permission to set the default language."
 msgstr "Rất tiếc, bạn không có quyền đặt ngôn ngữ mặc định."
 
@@ -20503,7 +20940,7 @@ msgstr "Tiếng Tây Ban Nha"
 msgid "Start the translation of {count} pages? Editing will be disabled until the translations are ready."
 msgstr "Bắt đầu dịch {count} trang? Chỉnh sửa sẽ bị tắt cho đến khi bản dịch sẵn sàng."
 
-#: zotonic_mod_translation/src/mod_translation.erl:996
+#: zotonic_mod_translation/src/mod_translation.erl:997
 msgid "Started building the .pot files. This may take a while..."
 msgstr "Đã bắt đầu tạo tệp .pot. Quá trình này có thể mất một lúc..."
 
@@ -20590,7 +21027,7 @@ msgid "Translating..."
 msgstr "Đang dịch..."
 
 #: zotonic_mod_translation/priv/templates/admin_translation.tpl:3
-#: zotonic_mod_translation/src/mod_translation.erl:1399
+#: zotonic_mod_translation/src/mod_translation.erl:1400
 msgid "Translation"
 msgstr "Bản dịch"
 
