@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-16 10:24\n"
+"PO-Revision-Date: 2026-12-16 10:44\n"
 "Last-Translator: \n"
 "Language-Team: Ukrainian\n"
 "MIME-Version: 1.0\n"
@@ -454,7 +454,7 @@ msgstr "Призначені групи, включаючи членство з�
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:326
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_delete.tpl:17
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:111
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:74
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:76
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:15
 #: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:28
 #: zotonic_mod_admin/priv/templates/_dialog_rsc_import_options.tpl:35
@@ -580,7 +580,7 @@ msgstr "Конфігурацію змінено."
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:209
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:5
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:46
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:85
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:87
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:74
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:76
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_filter_predicates.tpl:20
@@ -1014,7 +1014,7 @@ msgstr "Переглянути правила контролю доступу"
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:40
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:85
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:2
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:75
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:77
 #: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:29
 #: zotonic_mod_admin_config/priv/templates/_action_dialog_config_edit.tpl:33
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:162
@@ -1259,6 +1259,21 @@ msgstr "використовувати інший браузер (наприкл
 msgid "view (acl action)"
 msgstr "перегляд (дія acl)"
 
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:62
+msgctxt "checkbox state"
+msgid "Off"
+msgstr "Вимкнено"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:61
+msgctxt "checkbox state"
+msgid "On"
+msgstr "Увімкнено"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:17
+msgctxt "content review"
+msgid "To review"
+msgstr "На перевірку"
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:35
 msgctxt "media management"
 msgid "Add a connection:"
@@ -1367,6 +1382,21 @@ msgstr "Ви можете додати назву, щоб файл було ле
 msgctxt "media management"
 msgid "add media item"
 msgstr "додати медіаелемент"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:52
+msgctxt "panel display mode"
+msgid "Counter"
+msgstr "Лічильник"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:47
+msgctxt "panel display mode"
+msgid "Display"
+msgstr "Відображення"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:34
+msgctxt "panel ordering"
+msgid "Reset order"
+msgstr "Відновити порядок"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
 msgctxt "resource usage"
@@ -1544,6 +1574,17 @@ msgstr "невикористаний обсяг пам'яті, доступни�
 msgctxt "resource usage"
 msgid "used"
 msgstr "використано"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:10
+msgctxt "saved query"
+msgid "Admin query"
+msgstr "Запит адміністратора"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:39
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:4
+msgctxt "saved search"
+msgid "Search name"
+msgstr "Назва пошуку"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
@@ -1724,12 +1765,12 @@ msgstr "Додати панель запитів"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:90
 msgid "Add search to dashboard"
-msgstr "Додати функцію пошуку на панель інструментів"
+msgstr "Додати пошук на інформаційну панель"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:88
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:17
 msgid "Add to dashboard"
-msgstr "Додати на панель інструментів"
+msgstr "Додати на інформаційну панель"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:5
@@ -1756,10 +1797,6 @@ msgstr "Сімейство адрес"
 #: zotonic_mod_admin/priv/templates/admin_base.tpl:5
 msgid "Admin"
 msgstr "Адмін"
-
-#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:10
-msgid "Admin query"
-msgstr "Запит адміністратора"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:6
 msgid "Advanced"
@@ -2086,7 +2123,7 @@ msgstr "Оновлення коду вимагають уваги"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:52
 msgid "Compact list"
-msgstr ""
+msgstr "Стислий перелік"
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:59
 msgid "Config directory"
@@ -2102,11 +2139,11 @@ msgstr "Налаштовано"
 
 #: zotonic_mod_admin/src/models/m_admin_dashboard.erl:331
 msgid "Configured group defaults"
-msgstr ""
+msgstr "Налаштовані значення за замовчуванням для групи"
 
 #: zotonic_mod_admin/src/models/m_admin_dashboard.erl:316
 msgid "Configured group defaults and site dashboard"
-msgstr ""
+msgstr "Налаштовані параметри за замовчуванням для групи та інформаційна панель сайту"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_delete_rsc.erl:66
 #: zotonic_mod_admin_config/src/actions/action_admin_config_dialog_config_delete.erl:62
@@ -2200,7 +2237,7 @@ msgstr "Скопіюйте контрольну суму SHA-256 у буфер �
 
 #: zotonic_mod_admin/src/mod_admin.erl:826
 msgid "Could not change the pinned pages."
-msgstr ""
+msgstr "Не вдалося змінити закріплені сторінки."
 
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:162
 msgid "Could not connect to the website."
@@ -2212,7 +2249,7 @@ msgstr "Не вдалося зв’язатися з обробником мед
 
 #: zotonic_mod_admin/src/mod_admin.erl:806
 msgid "Could not delete the saved search."
-msgstr ""
+msgstr "Не вдалося видалити збережений пошук."
 
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:11
 msgid "Could not detect anything to import on that URL or embed code."
@@ -2232,20 +2269,16 @@ msgstr "Не вдалося перезавантажити конфігурац�
 
 #: zotonic_mod_admin/src/mod_admin.erl:801
 msgid "Could not save this search. Check the name and filters."
-msgstr ""
+msgstr "Не вдалося зберегти цей пошук. Перевірте назву та фільтри."
 
 #: zotonic_mod_admin/src/mod_admin.erl:1213
 msgid "Could not save your dashboard."
-msgstr ""
+msgstr "Не вдалося зберегти вашу інформаційну панель."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_task_queue.tpl:8
 #: zotonic_mod_logging/priv/templates/admin_log_csp.tpl:37
 msgid "Count"
 msgstr "Кількість"
-
-#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:52
-msgid "Counter"
-msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:84
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:86
@@ -2266,7 +2299,7 @@ msgstr "Створити"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:8
 msgid "Create an unpublished admin query with the current filters and sort order. You can review it in the editor before publishing."
-msgstr ""
+msgstr "Створіть неопублікований адміністративний запит із поточними фільтрами та порядком сортування. Ви зможете переглянути його в редакторі перед публікацією."
 
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:3
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:40
@@ -2310,11 +2343,11 @@ msgstr "Налаштувати"
 #: zotonic_mod_admin/priv/templates/admin.tpl:30
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard.tpl:8
 msgid "Customize dashboard"
-msgstr ""
+msgstr "Налаштувати інформаційну панель"
 
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard.tpl:5
 msgid "Customize panel"
-msgstr ""
+msgstr "Налаштування панелі"
 
 #: zotonic_mod_admin/priv/templates/_admin_menu.tpl:70
 msgid "Dark"
@@ -2381,7 +2414,7 @@ msgstr "Видалити, якщо більше не підключено"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:9
 msgid "Delete search"
-msgstr ""
+msgstr "Видалити пошук"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:7
 msgid "Delete selected pages"
@@ -2398,7 +2431,7 @@ msgstr "Видалити цю сторінку..."
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:11
 msgid "Delete this saved search from your dashboard? The pages will be kept."
-msgstr ""
+msgstr "Видалити цей збережений пошук з вашої інформаційної панелі? Сторінки залишаться збереженими."
 
 #: zotonic_mod_admin/src/mod_admin.erl:1189
 msgid "Deleted tasks."
@@ -2433,11 +2466,11 @@ msgstr "Вимкнено"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:9
 msgid "Discard &amp; view"
-msgstr ""
+msgstr "Відхилити зміни &amp; переглянути"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:8
 msgid "Discard your unsaved changes and switch dashboards?"
-msgstr ""
+msgstr "Скинути незбережені зміни та перейти до іншої інформаційної панелі?"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_li.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers_list.tpl:15
@@ -2458,10 +2491,6 @@ msgstr "Відключити вузли, у яких на всіх сайтах 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:36
 msgid "Discover media"
 msgstr "Знайти медіа"
-
-#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:47
-msgid "Display"
-msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.media.tpl:27
 msgid "Display size"
@@ -2530,7 +2559,7 @@ msgstr "Адреса електронної пошти"
 
 #: zotonic_mod_admin/src/mod_admin.erl:1212
 msgid "Each saved search needs a different name."
-msgstr ""
+msgstr "Кожному збереженому пошуку потрібно присвоїти окрему назву."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers_list.tpl:10
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:34
@@ -2578,7 +2607,7 @@ msgstr "Редагувати:"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:86
 msgid "Edited by me"
-msgstr ""
+msgstr "Відредаговано мною"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_preview.tpl:9
 msgid "Editing language"
@@ -2701,7 +2730,7 @@ msgstr "Не вдалося завантажити файл."
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:75
 msgid "Failed video conversions"
-msgstr ""
+msgstr "Невдалі перетворення відео"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:46
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:212
@@ -2781,7 +2810,7 @@ msgstr "Знайти сторінку"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:49
 msgid "Find a query"
-msgstr ""
+msgstr "Знайти запит"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:51
 msgid "Find embedded page references and rebuild their refers connections. This runs in the background."
@@ -2827,7 +2856,7 @@ msgstr "Слідкуйте за з’єднаннями та імпортуйт�
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:84
 msgid "Full width"
-msgstr ""
+msgstr "На всю ширину"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_task_queue.tpl:7
 msgid "Function"
@@ -2886,7 +2915,7 @@ msgstr "Тут ви можете редагувати аргументи пош�
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:11
 msgid "Hidden"
-msgstr ""
+msgstr "Приховано"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:70
 msgid "Hide page from searches (depends on the search query)"
@@ -2894,7 +2923,7 @@ msgstr "Приховати сторінку від пошуку (залежит�
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:76
 msgid "Hide when empty"
-msgstr ""
+msgstr "Приховати, якщо порожньо"
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:61
 msgid "Home directory"
@@ -2987,7 +3016,7 @@ msgstr "Інформаційне посилання з модальним спл
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:30
 msgid "Inherited from"
-msgstr ""
+msgstr "Успадковано від"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_show_as.tpl:6
 msgid "Inline block"
@@ -3031,7 +3060,7 @@ msgstr "Мова медіаконтенту"
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_recent_work.tpl:24
 #: zotonic_mod_admin/src/mod_admin.erl:574
 msgid "Last modified by me"
-msgstr ""
+msgstr "Останнє редагування: я"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_events.tpl:3
 #: zotonic_mod_admin/src/mod_admin.erl:583
@@ -3254,7 +3283,7 @@ msgstr "Медіа оновлено."
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:26
 msgid "Members keep their personal settings."
-msgstr ""
+msgstr "Учасники зберігають свої особисті налаштування."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:262
 msgid "Metadata could not be removed safely from this image. The upload has been stopped."
@@ -3356,7 +3385,7 @@ msgstr "Перемістіть блок вгору"
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:27
 #: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:29
 msgid "Move down"
-msgstr ""
+msgstr "Перемістити вниз"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:23
 msgid "Move originals and extracted preview images into content-addressable storage. Redundant local and remote copies are cleaned up in the background. Remote files without a checksum are skipped; no files are downloaded to calculate checksums."
@@ -3365,7 +3394,7 @@ msgstr "Перемістіть оригінали та витягнуті зоб
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:25
 msgid "Move up"
-msgstr ""
+msgstr "Перемістити вгору"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:205
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:206
@@ -3451,11 +3480,11 @@ msgstr "Немає елементів"
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:14
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:36
 msgid "No matching pages"
-msgstr ""
+msgstr "Сторінок, що відповідають запиту, не знайдено"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:22
 msgid "No matching queries. Try another title or ID."
-msgstr ""
+msgstr "Запитів, що відповідають, не знайдено. Спробуйте ввести іншу назву або ідентифікатор."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.media.tpl:55
 msgid "No media content."
@@ -3489,7 +3518,7 @@ msgstr "Сторінок не вибрано"
 
 #: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:49
 msgid "No pinned pages."
-msgstr ""
+msgstr "Немає закріплених сторінок."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:5
 msgid "No problems found."
@@ -3533,15 +3562,6 @@ msgstr "Не зазначено"
 msgid "Not running"
 msgstr "Не працює"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:60
-#: zotonic_mod_translation/priv/templates/admin_translation.tpl:40
-msgid "Off"
-msgstr "Вимкнено"
-
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:60
-msgid "On"
-msgstr ""
-
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:163
 msgid "Ongoing"
 msgstr "Триває"
@@ -3552,7 +3572,7 @@ msgstr "Закривати з'єднання вузлів можуть лише 
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:10
 msgid "Only you can see this panel. It shows the first five pages matching your current filters and sort order."
-msgstr ""
+msgstr "Цю панель бачите лише ви. На ній відображаються перші п’ять сторінок, що відповідають вашим поточним фільтрам та порядку сортування."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_info_directory.tpl:3
 msgid "Open"
@@ -3639,7 +3659,7 @@ msgstr "Сторінки"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:64
 msgid "Pages expiring in the next 7 days"
-msgstr ""
+msgstr "Сторінки, термін дії яких закінчується протягом найближчих 7 днів"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_description.tpl:4
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_description.tpl:9
@@ -3652,15 +3672,15 @@ msgstr "Огляд сторінок"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:18
 msgid "Panel settings"
-msgstr ""
+msgstr "Налаштування панелі"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:38
 msgid "Panels"
-msgstr ""
+msgstr "Панелі"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:53
 msgid "Panels follow changes to the query. Each person sees only the results they can access."
-msgstr ""
+msgstr "Панелі оновлюються відповідно до змін у запиті. Кожна особа бачить лише ті результати, до яких має доступ."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_parent_collections.tpl:5
 msgid "Part of collection:"
@@ -3678,16 +3698,16 @@ msgstr "Номер телефону для рахунків"
 
 #: zotonic_mod_admin/priv/templates/_admin_pin_menu.tpl:5
 msgid "Pin page"
-msgstr ""
+msgstr "Закріпити сторінку"
 
 #: zotonic_mod_admin/priv/templates/_admin_pin_menu.tpl:9
 msgid "Pin page to"
-msgstr ""
+msgstr "Закріпити сторінку в списку"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_pins.tpl:4
 #: zotonic_mod_admin/src/mod_admin.erl:577
 msgid "Pinned pages"
-msgstr ""
+msgstr "Закріплені сторінки"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_update_pivot_count.tpl:8
 msgid "Pivot queue count size:"
@@ -3740,7 +3760,7 @@ msgstr "Очищення зображень попереднього перег�
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:15
 msgid "Preview results"
-msgstr ""
+msgstr "Перегляд результатів"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:24
 msgid "Previous in category:"
@@ -3748,7 +3768,7 @@ msgstr "Попередній у категорії:"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:11
 msgid "Problems"
-msgstr ""
+msgstr "Проблеми"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:2
 msgid "Proceed with care:"
@@ -3788,7 +3808,7 @@ msgstr "Період публікації"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:14
 msgid "Publication schedule"
-msgstr ""
+msgstr "Графік публікацій"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:6
 msgid "Publish this page"
@@ -3875,7 +3895,7 @@ msgstr "Останні реферери"
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_recent_work.tpl:15
 #: zotonic_mod_admin/src/mod_admin.erl:573
 msgid "Recently edited by me"
-msgstr ""
+msgstr "Нещодавно відредаговано мною"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_website.tpl:27
 msgid "Redirect to above website on page view"
@@ -3955,11 +3975,11 @@ msgstr "Видалити"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:35
 msgid "Remove panel"
-msgstr ""
+msgstr "Прибрати панель"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:68
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:70
 msgid "Remove these shared settings and restore the inherited layout?"
-msgstr ""
+msgstr "Видалити ці спільні налаштування та відновити успадкований макет?"
 
 #: zotonic_mod_admin/src/mod_admin.erl:1378
 msgid "Removed the connection to"
@@ -3975,26 +3995,22 @@ msgstr "Замінити"
 msgid "Replace current medium"
 msgstr "Замінити поточний медіаоб’єкт"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:34
-msgid "Reset order"
-msgstr ""
-
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:15
 msgid "Reset panel"
-msgstr ""
+msgstr "Скинути налаштування панелі"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:67
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:69
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:71
 msgid "Reset shared defaults"
-msgstr ""
+msgstr "Скинути загальні налаштування за замовчуванням"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:60
 msgid "Reset to"
-msgstr ""
+msgstr "Скинути до"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:14
 msgid "Reset visibility and settings"
-msgstr ""
+msgstr "Скинути налаштування видимості та інші параметри"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_preview.tpl:4
 msgid "Resize Live view"
@@ -4008,9 +4024,9 @@ msgstr "Ресурси"
 msgid "Resources in the <i>meta</i> category can have 'features': certain resource properties that decide what to show or hide on certain pages in the admin. If this box is empty, no features are enabled for this meta-resource."
 msgstr "Ресурси в категорії <i>meta</i> можуть мати «функції»: певні властивості ресурсу, які вирішують, що показувати чи приховувати на певних сторінках в адміністраторі. Якщо це поле пусте, для цього мета-ресурсу не ввімкнено жодні функції."
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:71
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:73
 msgid "Restore defaults"
-msgstr ""
+msgstr "Відновити налаштування за замовчуванням"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:62
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:71
@@ -4107,15 +4123,15 @@ msgstr "Зберегти &amp; переглянути"
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:99
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:17
 msgid "Save as admin query"
-msgstr ""
+msgstr "Зберегти як запит адміністратора"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:84
 msgid "Save search"
-msgstr ""
+msgstr "Зберегти пошук"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:75
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:77
 msgid "Save shared defaults"
-msgstr ""
+msgstr "Зберегти загальні налаштування за замовчуванням"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:2
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:141
@@ -4133,7 +4149,7 @@ msgstr "Заплановано фонове завдання для переві
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:65
 msgid "Scheduled publications"
-msgstr ""
+msgstr "Заплановані публікації"
 
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:37
 msgid "Scheduled tasks"
@@ -4149,11 +4165,11 @@ msgstr "Пошук"
 
 #: zotonic_mod_admin/src/mod_admin.erl:797
 msgid "Search added to your dashboard."
-msgstr ""
+msgstr "Пошук додано на вашу інформаційну панель."
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:51
 msgid "Search by title or resource ID"
-msgstr ""
+msgstr "Пошук за назвою або ідентифікатором ресурсу"
 
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:29
 msgid "Search indexing"
@@ -4175,11 +4191,6 @@ msgstr "Пошукові індекси перебудовані."
 msgid "Search maintenance"
 msgstr "Обслуговування пошукової системи"
 
-#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:39
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:4
-msgid "Search name"
-msgstr ""
-
 #: zotonic_mod_admin/priv/templates/_action_dialog_zmedia_choose.tpl:5
 msgid "Search other media"
 msgstr "Шукайте інші медіа"
@@ -4199,7 +4210,7 @@ msgstr "Шукати..."
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:52
 msgid "Searching…"
-msgstr ""
+msgstr "Пошук…"
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:60
 msgid "Security directory"
@@ -4239,11 +4250,11 @@ msgstr "Для кожного з’єднання слід вибрати як �
 
 #: zotonic_mod_admin/priv/templates/admin.tpl:11
 msgid "Select dashboard"
-msgstr ""
+msgstr "Вибрати інформаційну панель"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:32
 msgid "Select panels to show. Drag the handles or use the arrows to reorder them."
-msgstr ""
+msgstr "Виберіть панелі, які потрібно відобразити. Перетягніть маркери або скористайтеся стрілками, щоб змінити їхній порядок."
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:109
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:135
@@ -4285,7 +4296,7 @@ msgstr "Показати адресу на сторінці редагуванн
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:10
 msgid "Show all"
-msgstr ""
+msgstr "Показати все"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:68
 msgid "Show all {title} pages"
@@ -4335,12 +4346,12 @@ msgstr "Файли конфігурації сайту"
 
 #: zotonic_mod_admin/src/models/m_admin_dashboard.erl:292
 msgid "Site configuration and module defaults"
-msgstr ""
+msgstr "Налаштування сайту та стандартні параметри модулів"
 
 #: zotonic_mod_admin/src/models/m_admin_dashboard.erl:315
 #: zotonic_mod_admin/src/models/m_admin_dashboard.erl:330
 msgid "Site dashboard"
-msgstr ""
+msgstr "Інформаційна панель сайту"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:66
 msgid "Site datamodel"
@@ -4669,7 +4680,7 @@ msgstr "Запит не вдалося розібрати, перевірте с
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:35
 msgid "The query resource will be kept."
-msgstr ""
+msgstr "Ресурс запиту буде збережено."
 
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:16
 msgid "The query text is empty."
@@ -4726,7 +4737,7 @@ msgstr "У запиті є помилка:"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:23
 msgid "These defaults apply across the site. Group and personal settings take precedence."
-msgstr ""
+msgstr "Ці налаштування за замовчуванням діють на всьому сайті. Налаштування групи та особисті налаштування мають пріоритет."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:57
 msgid "These listeners are shared by all sites on this Zotonic node. Running means the local listener is active; it does not confirm external reachability."
@@ -4746,7 +4757,7 @@ msgstr "Цей зв’язок уже існує."
 
 #: zotonic_mod_admin/src/mod_admin.erl:1202
 msgid "This dashboard is no longer available."
-msgstr ""
+msgstr "Ця інформаційна панель більше не доступна."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:270
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:214
@@ -4836,7 +4847,7 @@ msgstr "Цей шлях до сторінки використовується �
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:16
 msgid "This query is no longer available."
-msgstr ""
+msgstr "Цей запит більше недоступний."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:89
 msgid "This resource was created by the module"
@@ -4852,7 +4863,7 @@ msgstr "Це призведе до повторного запуску проц�
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:41
 msgid "This search is no longer available."
-msgstr ""
+msgstr "Цей пошук більше недоступний."
 
 #: zotonic_mod_admin/priv/templates/_admin_maintenance_panel.tpl:3
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:25
@@ -4861,7 +4872,7 @@ msgstr "Цей сайт"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:52
 msgid "Thumbnails"
-msgstr ""
+msgstr "Ескізи"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:65
 msgid "Till"
@@ -4891,10 +4902,6 @@ msgstr "Перевищено час очікування під час отри�
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:44
 msgid "Title"
 msgstr "Заголовок"
-
-#: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:17
-msgid "To review"
-msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish_view.tpl:9
 msgid "Toggle dropdown"
@@ -4971,11 +4978,11 @@ msgstr "Без обмежень"
 #: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:35
 #: zotonic_mod_admin/priv/templates/_admin_pin_menu.tpl:21
 msgid "Unpin"
-msgstr ""
+msgstr "Відкріпити"
 
 #: zotonic_mod_admin/priv/templates/_admin_pin_confirm.tpl:1
 msgid "Unpin “{title}” from “{list}”?"
-msgstr ""
+msgstr "Відкріпити «{title}» від списку «{list}»?"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:53
@@ -4988,7 +4995,7 @@ msgstr "Неопублікований"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:63
 msgid "Unpublished pages I created"
-msgstr ""
+msgstr "Створені мною неопубліковані сторінки"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:61
 msgid "Unreachable"
@@ -4996,7 +5003,7 @@ msgstr "Недоступний"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:56
 msgid "Unsaved changes"
-msgstr ""
+msgstr "Незбережені зміни"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
@@ -5115,7 +5122,7 @@ msgstr "Використовуйте автозаповнення для пош�
 
 #: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:51
 msgid "Use the star next to a page’s title in the editor to pin it here."
-msgstr ""
+msgstr "Щоб закріпити сторінку тут, скористайтеся зірочкою поруч із назвою сторінки в редакторі."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:12
 msgid "Use the title of the base content for the display name of this person."
@@ -5123,7 +5130,7 @@ msgstr "Використовуйте заголовок основного ко�
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:31
 msgid "Use the undo buttons to restore inherited settings, then save."
-msgstr ""
+msgstr "Скористайтеся кнопками скасування, щоб відновити успадковані налаштування, а потім збережіть їх."
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:61
 msgid "Use these operations to repair installation data, not for routine maintenance."
@@ -5201,7 +5208,7 @@ msgstr "Переглянути сторінку."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:23
 msgid "View the page. You have unsaved changes."
-msgstr ""
+msgstr "Переглянути сторінку. У вас є незбережені зміни."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_info_directory.tpl:3
 msgid "View this directory in the file manager on the Zotonic server's desktop"
@@ -5260,7 +5267,7 @@ msgstr "Y-m-d H:i"
 
 #: zotonic_mod_admin/src/mod_admin.erl:799
 msgid "You already have a search with this name."
-msgstr ""
+msgstr "У вас уже є пошуковий запит із цією назвою."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:6
 msgid "You are editing a:"
@@ -5292,11 +5299,11 @@ msgstr "Вам не дозволено редагувати цю сторінк�
 
 #: zotonic_mod_admin/src/mod_admin.erl:1211
 msgid "You cannot change this dashboard."
-msgstr ""
+msgstr "Цю інформаційну панель неможливо змінити."
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:84
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:86
 msgid "You cannot customize this dashboard."
-msgstr ""
+msgstr "Цю інформаційну панель неможливо налаштувати."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:256
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:166
@@ -5329,11 +5336,11 @@ msgstr "У вас немає дозволу на виконання цієї д�
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:7
 msgid "You have unsaved changes. Do you want to save them before viewing the page?"
-msgstr ""
+msgstr "У вас є незбережені зміни. Чи хочете ви зберегти їх перед переглядом сторінки?"
 
 #: zotonic_mod_admin/priv/templates/admin.tpl:45
 msgid "Your dashboard selection won’t be remembered because mod_tkvstore is disabled. Layout changes are still saved."
-msgstr ""
+msgstr "Вибір інформаційної панелі не збережеться, оскільки mod_tkvstore вимкнено. Зміни макета все одно зберігаються."
 
 #: zotonic_mod_admin/src/controllers/controller_admin_edit.erl:188
 msgid "Your search query is invalid. Please correct it before saving."
@@ -7712,6 +7719,11 @@ msgstr "Карта сайту"
 msgid "The agent endpoints always use anonymous permissions. Existing compatibility APIs apply the caller's permissions. They return only accessible information and keep their existing indexing headers. Content and media may have their own licenses; preserve attribution and follow the stated terms."
 msgstr "Кінцеві точки агента завжди використовують анонімні дозволи. Існуючі API сумісності застосовують дозволи викликувача. Вони повертають лише ту інформацію, до якої є доступ, і зберігають існуючі заголовки індексації. Контент та мультимедійні матеріали можуть мати власні ліцензії; слід зберігати вказівку на авторство та дотримуватися зазначених умов."
 
+#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:19
+msgctxt "traffic guard statistics"
+msgid "Guard attempts are shown separately and are excluded from the total."
+msgstr "Спроби, зареєстровані Traffic Guard, показано окремо й не включено до загальної кількості."
+
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_status.tpl:60
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:29
 msgid "1 day"
@@ -8051,10 +8063,6 @@ msgstr "Прогалини — це інтервали, дані про які �
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:17
 msgid "Group limit"
 msgstr "Обмеження для групи"
-
-#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:19
-msgid "Guard attempts are shown separately and are excluded from the total."
-msgstr ""
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_panel.tpl:24
 msgid "Guard lines count page attempts from other and unknown traffic. Throttled requests are not page views; do not add these lines to the total."
@@ -8418,7 +8426,7 @@ msgstr "події"
 
 #: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:10
 msgid "events in the last 24 hours"
-msgstr ""
+msgstr "події за останні 24 години"
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_status.tpl:18
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:22
@@ -14582,7 +14590,7 @@ msgstr "Налагодження"
 
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:159
 msgid "Delivery problems in the last hour"
-msgstr ""
+msgstr "Проблеми з доставкою протягом останньої години"
 
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:165
 msgid "Delivery retry"
@@ -14594,7 +14602,7 @@ msgstr "Директива"
 
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:33
 msgid "Each message appears once, with its latest failure or pending retry in the last hour."
-msgstr ""
+msgstr "Кожне повідомлення відображається один раз із зазначенням останньої невдалої спроби або очікуваної повторної спроби за останню годину."
 
 #: zotonic_mod_logging/priv/templates/admin_log_base.tpl:12
 #: zotonic_mod_logging/src/mod_logging.erl:371
@@ -14638,7 +14646,7 @@ msgstr "Ідентичності"
 
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:34
 msgid "If many addresses are affected, check the outgoing relay and the receiving servers’ replies for signs of blocklisting."
-msgstr ""
+msgstr "Якщо це стосується великої кількості адрес, перевірте вихідний релей та відповіді приймальних серверів на наявність ознак потрапляння до списку заблокованих."
 
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:3
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:28
@@ -14740,7 +14748,7 @@ msgstr "Тяжкість"
 
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:35
 msgid "Show all statuses"
-msgstr ""
+msgstr "Показати всі статуси"
 
 #: zotonic_mod_logging/priv/templates/_admin_log_row.tpl:27
 #: zotonic_mod_logging/priv/templates/_admin_log_ui_row.tpl:32
@@ -20874,6 +20882,10 @@ msgstr "Норвезька"
 #: zotonic_mod_translation/priv/templates/_translation_edit_languages.tpl:39
 msgid "Not all texts could be translated."
 msgstr "Не всі тексти можна було перекласти."
+
+#: zotonic_mod_translation/priv/templates/admin_translation.tpl:40
+msgid "Off"
+msgstr "Вимкнено"
 
 #: zotonic_mod_translation/priv/templates/_admin_headeritem.tpl:3
 #: zotonic_mod_translation/priv/templates/_language_switch.tpl:3
