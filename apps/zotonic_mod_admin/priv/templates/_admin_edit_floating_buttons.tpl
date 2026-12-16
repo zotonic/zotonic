@@ -1,7 +1,4 @@
 <div class="navbar admin-navbar-fixed-save">
-    {% button type="submit" id="save_stay_float" class="btn btn-primary" text=_"Save" title=_"Save this page." disabled=not id.is_editable %}
-    {% if id.page_url and id.is_editable %}
-        {% button type="submit" id="save_view_float" class="btn btn-default" text=_"View" title=_"View the page." %}
-    {% endif %}
+    {% include "_admin_edit_save_buttons.tpl" save_id="save_stay_float" view_id="save_view_float" %}
     {% include "_admin_edit_preview_button.tpl" %}
 </div>
