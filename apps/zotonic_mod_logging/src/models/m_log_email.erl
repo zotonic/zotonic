@@ -23,6 +23,11 @@
 }).
 -moduledoc("
 Model for email log lookups used by logging/admin views.
+
+The dashboard flags delivery problems over the last hour when at least
+5 messages are affected and the rate reaches 20%, or at least 50 messages
+are affected and the rate reaches 5%. The delivery_issues status filter
+lists each affected message once, including pending retries.
 ").
 -author("Marc Worrell <marc@worrell.nl>").
 
@@ -30,6 +35,7 @@ Model for email log lookups used by logging/admin views.
     m_get/3,
 
     email_status/2,
+    delivery_alert/1,
 
     search/2,
     periodic_cleanup/1,
@@ -78,6 +84,34 @@ email_status(MessageId, Context) ->
             {error, enoent}
     end.
 
+%% Use the latest outcome per outgoing message. A successful retry clears an
+%% earlier failure. Ignore inbound mail, local suppression and in-flight attempts.
+-define(RECENT_OUTCOMES, "
+    select distinct on (message_nr) id, mailer_status
+    from log_email
+    where created >= now() - interval '1 hour'
+      and message_nr <> ''
+      and (mailer_status in ('sent', 'relayed', 'bounce', 'failed', 'retry')
+           or (mailer_status = 'error' and severity <= 1))
+    order by message_nr, created desc, id desc").
+-define(DELIVERY_ISSUE, "mailer_status in ('bounce', 'failed', 'retry', 'error')").
+
+%% @doc Return the number of affected messages only when the failure rate is high.
+-spec delivery_alert(z:context()) -> non_neg_integer().
+delivery_alert(Context) ->
+    case z_acl:is_allowed(use, mod_logging, Context) of
+        false -> 0;
+        true ->
+            {Affected, Total} = z_db:q_row(
+                "select count(*) filter (where " ?DELIVERY_ISSUE "), count(*)
+                 from (" ?RECENT_OUTCOMES ") outcomes", [], Context),
+            case (Affected >= 5 andalso Affected * 5 >= Total) orelse
+                 (Affected >= 50 andalso Affected * 20 >= Total) of
+                true -> Affected;
+                false -> 0
+            end
+    end.
+
 search(Query, Context) ->
     Terms = maps:get(<<"q">>, Query, []),
     {Where, Args} = lists:foldl(
@@ -114,6 +148,9 @@ map_search(<<"severity">>, Status, {Ws,As}, _Context) ->
 map_search(_, "", Acc, _Context) -> Acc;
 map_search(_, <<>>, Acc, _Context) -> Acc;
 map_search(_, undefined, Acc, _Context) -> Acc;
+map_search(<<"status">>, <<"delivery_issues">>, {Ws, As}, _Context) ->
+    Where = "id in (select id from (" ?RECENT_OUTCOMES ") outcomes where " ?DELIVERY_ISSUE ")",
+    {[Where | Ws], As};
 map_search(<<"status">>, Status, {Ws,As}, _Context) ->
     {As1,N} = arg(Status, As),
     {[["mailer_status = $",N]|Ws], As1};

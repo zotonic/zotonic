@@ -106,7 +106,11 @@ upload_discards_derived_text_test() ->
             id = insert_rsc, mime = <<"application/pdf">>, options = []
         }, Medium, #context{})).
 
-stale_result_test() ->
+stale_result_test_() ->
+    %% Keep the database mocks and update counts separate from testsandbox workers.
+    z_test_support:isolated(fun stale_result/0).
+
+stale_result() ->
     Context = #context{},
     Original = #{<<"filename">> => <<"old.pdf">>, <<"mime">> => <<"application/pdf">>},
     meck:new(z_db, [passthrough]),

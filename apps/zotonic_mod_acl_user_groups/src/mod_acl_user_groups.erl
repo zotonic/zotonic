@@ -466,6 +466,7 @@ Delegate callbacks:
     observe_acl_logoff/2,
     observe_acl_context_authenticated/2,
     observe_acl_user_groups/2,
+    observe_acl_admin_pin_scopes/2,
     observe_acl_max_upload_size/2,
     observe_acl_add_sql_check/2,
 
@@ -698,6 +699,47 @@ observe_acl_context_authenticated(_AclAuthenticated, Context) ->
     Groups :: [ m_rsc:resource_id() ].
 observe_acl_user_groups(_AclUserGroups, Context) ->
     acl_user_groups_checks:user_groups_all(Context).
+
+%% @doc ACL administrators can maintain lists for groups outside their own
+%% membership. Collaboration groups use their own manager relationship.
+observe_acl_admin_pin_scopes(#acl_admin_pin_scopes{site = Site, purpose = Purpose}, Context) ->
+    Admin = z_acl:is_admin(Context),
+    Manage = Admin orelse is_acl_admin(Context),
+    Membership = acl_user_groups_checks:user_groups_all(Context),
+    Direct = acl_user_groups_checks:user_groups(Context),
+    Groups = case Manage of
+        true -> [proplists:get_value(id, G) || G <- m_hierarchy:tree_flat(acl_user_group, Context)];
+        false -> Membership
+    end,
+    UserLists = [
+        (pin_scope(<<"acl_user_group:">>, Id, Admin orelse (Manage andalso z_acl:rsc_editable(Id, Context)), Context))#{
+            applies => lists:member(Id, Membership),
+            dashboard_priority => case lists:member(Id, Direct) of true -> 10; false -> 30 end
+        }
+        || Id <- Groups,
+           %% Compiled module rules include inherited grants and denials.
+           Purpose =:= pins orelse await_lookup({mod_admin, use, Id}, Context) =:= true,
+           z_acl:rsc_visible(Id, Context)
+    ],
+    case Purpose of
+        dashboard -> UserLists ++ [Site];
+        pins ->
+            CollabLists = [
+                pin_scope(<<"collab_group:">>, Id,
+                    Admin orelse acl_user_groups_checks:is_collab_group_manager(Id, Context), Context)
+                || Id <- lists:usort(acl_user_groups_checks:has_collab_groups(Context)),
+                   z_acl:rsc_visible(Id, Context)
+            ],
+            UserLists ++ CollabLists ++ [Site]
+    end.
+
+pin_scope(Prefix, Id, Editable, Context) ->
+    #{
+        key => <<Prefix/binary, (integer_to_binary(Id))/binary>>,
+        owner_id => Id,
+        title => z_html:unescape(z_convert:to_binary(z_trans:lookup_fallback(m_rsc:p(Id, title, Context), Context))),
+        editable => Editable
+    }.
 
 -spec observe_acl_max_upload_size(#acl_max_upload_size{}, z:context()) -> pos_integer() | undefined.
 observe_acl_max_upload_size(_AclMaxUploadSize, Context) ->

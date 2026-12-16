@@ -56,7 +56,12 @@ Available Model API Paths
 `/+name` marks a variable path segment. A trailing `/...` means extra path segments are accepted for further lookups.
 ").
 
--export([ m_get/3 ]).
+-export([m_get/3, can_use_admin/1]).
+
+%% Dashboard preferences, pins and searches require an authenticated admin user.
+-spec can_use_admin(z:context()) -> boolean().
+can_use_admin(Context) ->
+    is_integer(z_acl:user(Context)) andalso z_acl:is_allowed(use, mod_admin, Context).
 
 -spec m_get( list(), zotonic_model:opt_msg(), z:context() ) -> zotonic_model:return().
 m_get([ <<"pivot_queue_count">> | Rest ], _Msg, Context) ->

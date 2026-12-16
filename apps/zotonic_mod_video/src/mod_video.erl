@@ -113,6 +113,8 @@ This module handles the following notifier callbacks:
 -include_lib("zotonic_core/include/zotonic.hrl").
 
 -export([
+         observe_admin_dashboard_attention/3,
+         observe_search_query_term/2,
          observe_media_upload_preprocess/2,
          observe_media_upload_props/3,
          observe_media_viewer/2,
@@ -366,3 +368,24 @@ queue_path(Filename, Context) ->
 
 preview_filename(Id, Context) ->
     m_media:make_preview_unique(Id, <<".jpg">>, Context).
+
+
+-spec observe_admin_dashboard_attention(#admin_dashboard_attention{}, list(), z:context()) -> list().
+observe_admin_dashboard_attention(#admin_dashboard_attention{}, Acc, Context) ->
+    [#{sort => 500, group => failed, title => ?__("Failed video conversions", Context),
+       filters => [{<<"qfailed_video">>, <<"1">>}]} | Acc].
+
+%% Broken conversions use the indexed placeholder set by do_media_upload_broken/1.
+-spec observe_search_query_term(#search_query_term{}, z:context()) -> #search_sql_term{} | undefined.
+observe_search_query_term(#search_query_term{term = <<"failed_video">>, arg = Enabled}, _Context) ->
+    case z_convert:to_bool(Enabled) of
+        true ->
+            #search_sql_term{
+                where = [<<"exists (select 1 from medium m where m.id = rsc.id
+                    and m.mime = 'video/mp4' and m.preview_filename = ">>, '$1', <<")">>],
+                args = [<<"lib/", ?BROKEN_IMAGE/binary>>]
+            };
+        false -> #search_sql_term{}
+    end;
+observe_search_query_term(#search_query_term{}, _Context) ->
+    undefined.

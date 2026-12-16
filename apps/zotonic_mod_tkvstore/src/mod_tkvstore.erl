@@ -131,16 +131,23 @@ handle_call(Message, _From, State) ->
 %% @doc Put request, copy to the writer, keep a local copy of the data
 handle_cast(#tkvstore_put{type=Type, key=Key, value=Data}, State) ->
     State#state.writer_pid ! {data, Type, Key, Data},
-    {noreply, State#state{ data=dict:store({Type, Key}, Data, State#state.data) }};
+    {noreply, pending({Type, Key}, Data, State)};
 
 %% @doc Delete a value from the tkvstore
 handle_cast(#tkvstore_delete{type=Type, key=Key}, State) ->
     State#state.writer_pid ! {delete, Type, Key},
-    {noreply, State#state{ data=dict:store({Type, Key}, undefined, State#state.data) }};
+    {noreply, pending({Type, Key}, undefined, State)};
 
-%% @doc Writer loop wrote the data, remove our local copy
-handle_cast({written, Type, Key}, State) ->
-    {noreply, State#state{ data=dict:erase({Type, Key}, State#state.data) }};
+%% The single writer acknowledges in order. An earlier acknowledgement
+%% must not expose stale database data while a newer write is queued.
+handle_cast({written, Type, Key}, #state{data = Pending} = State) ->
+    Count = {queued, Type, Key},
+    Next = case dict:find(Count, Pending) of
+        error -> dict:erase({Type, Key}, Pending);
+        {ok, 1} -> dict:erase(Count, Pending);
+        {ok, _} -> dict:update_counter(Count, -1, Pending)
+    end,
+    {noreply, State#state{data = Next}};
 
 %% @doc Trap unknown casts
 handle_cast(Message, State) ->
@@ -178,6 +185,14 @@ code_change(_OldVsn, State, _Extra) ->
 
 
 
+
+%% Count only overlapping writes, keeping the usual single-write entry unchanged.
+pending({Type, Key} = K, Value, #state{data = Pending} = State) ->
+    Next = case dict:is_key(K, Pending) of
+        true -> dict:update_counter({queued, Type, Key}, 1, Pending);
+        false -> Pending
+    end,
+    State#state{data = dict:store(K, Value, Next)}.
 
 %% @doc Simple writer loop, started as a process
 writer_loop(KVStorePid, Context) ->

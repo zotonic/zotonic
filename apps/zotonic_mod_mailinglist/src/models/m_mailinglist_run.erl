@@ -43,7 +43,7 @@ Available Model API Paths
 | `get` | `/page/+page_id/...` | List accessible runs for a page. Resource names and ids are accepted. |
 | `get` | `/list/+list_id/...` | List accessible runs for a mailinglist. Resource names and ids are accepted. |
 | `get` | `/history_expired/+page_id/+list_id/...` | Return whether any run for this page/list pair has expired recipient details. Both ids must be numeric. |
-| `get` | `/recent/...` | Return up to five accessible recent runs, newest first, from the latest 200 runs. |
+| `get` | `/recent/...` | Return up to five accessible recent runs by default (optional limit 1–20), newest first, from the latest 200 runs. |
 
 `/+name` marks a variable path segment. A trailing `/...` means extra path segments
 are returned for further lookups. Run ids accept integers or numeric binaries.
@@ -150,6 +150,7 @@ and use any remaining path segments for further lookups.
     get/2,
     list/2,
     allowed/2,
+    failed_count/1,
     next_due/1,
     claim/1,
     release/2,
@@ -278,6 +279,8 @@ m_get([<<"history_expired">>, Page, List | Rest], _Msg, Context) ->
         true -> {ok, {history_expired(to_id(List), to_id(Page), Context), Rest}};
         false -> {error, eacces}
     end;
+m_get([<<"recent">>, Limit | Rest], _Msg, Context) when is_integer(Limit), Limit >= 1, Limit =< 20 ->
+    {ok, {list({recent, Limit}, Context), Rest}};
 m_get([<<"recent">> | Rest], _Msg, Context) ->
     {ok, {list(recent, Context), Rest}};
 m_get([<<"history">> | Rest], Msg, Context) ->
@@ -429,14 +432,30 @@ content(Id, Language, Context) ->
             {error, eacces}
     end.
 
+%% Apply the same per-run checks as the overview, including test-list ownership.
+-spec failed_count(z:context()) -> non_neg_integer().
+failed_count(Context) ->
+    {ok, Rows} = z_db:qmap(
+        "select page_id, mailinglist_id, sender_id, count(*) as n
+         from mailinglist_run
+         where status = 'failed'
+         group by page_id, mailinglist_id, sender_id", Context),
+    lists:foldl(
+        fun(#{ <<"n">> := N } = Row, Acc) when is_integer(N), N >= 0 ->
+            case allowed(Row, Context) of
+                true -> Acc + N;
+                false -> Acc
+            end
+        end, 0, Rows).
+
 -spec allowed(Run, Context) -> boolean() when Run :: map(), Context :: z:context().
 allowed(#{<<"page_id">> := Page, <<"mailinglist_id">> := List} = Run, Context) ->
-    z_acl:is_allowed(use, mod_mailinglist, Context) andalso
-        z_acl:rsc_visible(Page, Context) andalso
-        (z_acl:rsc_editable(List, Context) orelse
-            (List =:= m_rsc:rid(mailinglist_test, Context) andalso
-                is_integer(z_acl:user(Context)) andalso
-                maps:get(<<"sender_id">>, Run, undefined) =:= z_acl:user(Context)));
+    z_acl:is_allowed(use, mod_mailinglist, Context)
+        andalso z_acl:rsc_visible(Page, Context)
+        andalso (z_acl:rsc_editable(List, Context)
+                orelse (List =:= m_rsc:rid(mailinglist_test, Context)
+                        andalso is_integer(z_acl:user(Context))
+                        andalso maps:get(<<"sender_id">>, Run, undefined) =:= z_acl:user(Context)));
 allowed(_, _) ->
     false.
 
@@ -450,6 +469,8 @@ list(Filter, Context) ->
 %% Otherwise an inaccessible row can hide navigation to subsequent pages.
 -spec list_page(Filter, Context) -> {[map()], non_neg_integer() | undefined} when
     Filter :: all | recent | tuple(), Context :: z:context().
+list_page(recent, Context) ->
+    list_page({recent, 5}, Context);
 list_page(Filter, Context) ->
     case z_acl:is_allowed(use, mod_mailinglist, Context) of
         false ->
@@ -471,7 +492,7 @@ list_page(Filter, Context) ->
                                 to_id(maps:get(<<"page_id">>, F, 0)),
                                 to_id(maps:get(<<"list_id">>, F, 0))
                             ]};
-                    recent ->
+                    {recent, _} ->
                         {"", []};
                     all ->
                         {"", []}
@@ -483,7 +504,7 @@ list_page(Filter, Context) ->
                 end,
             Order =
                 case Filter of
-                    recent ->
+                    {recent, _} ->
                         "created desc, id desc";
                     _ ->
                         "(status in ('preparing','sending','retrying','interrupted')) desc, created desc, id desc"
@@ -506,7 +527,7 @@ list_page(Filter, Context) ->
             %% Apply the dashboard limit after access checks, before loading stats.
             Visible =
                 case Filter of
-                    recent -> lists:sublist(Allowed, 5);
+                    {recent, Limit} -> lists:sublist(Allowed, Limit);
                     _ -> Allowed
                 end,
             Ids = [maps:get(<<"id">>, R) || R <- Visible],
