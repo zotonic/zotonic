@@ -125,8 +125,9 @@ test('current question reveals its page and scrolls only when outside the outlin
     let rect = {top: 220, bottom: 250};
     const nav = {scrollTop: 100, clientTop: 0, clientHeight: 100,
         getBoundingClientRect: () => ({top: 100, bottom: 200})};
-    const editor = {outlineSearch: {value: ''}, collapsedPages: new WeakSet([page]), manuallyExpandedPages: new WeakSet(),
-        outlineButtons: new Map([[node, {getBoundingClientRect: () => rect}]]),
+    const editor = {outlineSearch: {value: ''}, collapsedPages: new WeakSet([page]),
+        closedPages: new WeakSet(), manuallyExpandedPages: new WeakSet(),
+        outlineButtons: new Map([[node, {closest: () => null, getBoundingClientRect: () => rect}]]),
         tools: {querySelector: () => nav},
         setPageExpanded(p, expanded) {assert.equal(expanded, true); this.collapsedPages.delete(p);}};
     reveal.call(editor, node);
@@ -161,7 +162,7 @@ test('scroll following collapses the previous page but respects manual expansion
     const nodes = pages.map(page => ({closest: () => page}));
     const nav = {clientHeight: 0, getBoundingClientRect: () => ({})};
     const editor = Object.assign(Object.create(prototype), {
-        outlineSearch: {value: ''}, collapsedPages: new WeakSet(pages),
+        outlineSearch: {value: ''}, collapsedPages: new WeakSet(pages), closedPages: new WeakSet(),
         manuallyExpandedPages: new WeakSet(), pages: {children: pages},
         outlineButtons: new Map(nodes.map(node => [node, {}])),
         tools: {querySelector: () => nav}
