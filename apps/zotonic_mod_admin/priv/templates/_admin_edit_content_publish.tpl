@@ -14,13 +14,7 @@
 
 {% block widget_content %}
 <div class="form-group buttons">
-    {% button type="submit" id="save_stay" class="btn btn-primary" text=_"Save" title=_"Save this page." disabled=not id.is_editable %}
-    {% if id.page_url as page_url %}
-        {% if id.is_editable %}
-            {% button type="submit" id="save_view" class="btn btn-default" text=_"View" title=_"View the page." %}
-        {% endif %}
-
-    {% endif %}
+    {% include "_admin_edit_save_buttons.tpl" save_id="save_stay" view_id="save_view" %}
 
     <div class="pull-right">
         {% include "_admin_edit_preview_button.tpl" %}
