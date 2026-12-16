@@ -19,7 +19,7 @@
 
 -module(m_authentication_terms).
 -behaviour(zotonic_model).
--moduledoc(#{zotonic_keywords => ["reference", "model", "authentication", "terms"]}).
+-moduledoc(#{zotonic_keywords => ["reference", "model", "authentication", "privacy_and_consent"]}).
 -moduledoc("""
 Opt-in renewed agreement, enabled by `mod_authentication.tos_update_agree`.
 The published, visible `signup_tos` and `signup_privacy` resources are identified
