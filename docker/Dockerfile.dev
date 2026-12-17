@@ -1,4 +1,4 @@
-FROM erlang:28.5
+FROM erlang:29.2
 
 # Start this image using ./start-docker.sh
 

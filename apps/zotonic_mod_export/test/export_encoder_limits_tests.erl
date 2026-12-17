@@ -19,8 +19,7 @@ formats() ->
         export_encoder_csv, export_encoder_json, export_encoder_atom,
         export_encoder_rss, export_encoder_jsonfeed, export_encoder_ics,
         export_encoder_ubf]] ++
-    [{Encoder, query_max_rows_non_streaming, 1000} || Encoder <- [
-        export_encoder_xlsx, export_encoder_bert]].
+    [{export_encoder_xlsx, query_max_rows_non_streaming, 1000}].
 
 cases(Key, Default) ->
     [

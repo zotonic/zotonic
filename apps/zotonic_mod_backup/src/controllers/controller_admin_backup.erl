@@ -38,6 +38,7 @@ Handled events
     service_available/1,
     is_authorized/1,
     event/2,
+    restore_upload/3,
     process/4
 ]).
 
@@ -82,35 +83,45 @@ event(#postback{message='config_backup_daily'}, Context) ->
 event(#submit{message={restore, Args}}, Context) ->
     % Restore a revision, redirect to the edit page after the resource is restored.
     {id, Id} = proplists:lookup(id, Args),
+    Upload = z_context:get_q_validated(<<"file">>, Context),
+    case restore_upload(Id, Upload, Context) of
+        {ok, NewId} ->
+            z_render:wire([{dialog_close, []},
+                           {redirect, [{dispatch, admin_edit_rsc}, {id,NewId}]}], Context);
+        undefined ->
+            z_render:growl_error(?__("Sorry, there is no module that can import this.", Context), Context);
+        {error, badarg} ->
+            z_render:growl_error(?__("Sorry, this is not a backup file or it is corrupted.", Context), Context);
+        {error, Reason} ->
+            Message = error_message(Reason, Context),
+            z_render:growl_error(Message, Context);
+        _Other ->
+            z_render:growl_error(?__("Sorry, there was an error replacing your page.", Context), Context)
+    end.
+
+%% Only explicit legacy filenames may reach the external-term decoder.
+-spec restore_upload(m_rsc:resource_id(), term(), z:context()) -> {ok, integer()} | {error, term()} | undefined.
+restore_upload(Id, Upload, Context) ->
     case z_acl:rsc_editable(Id, Context) of
-        true ->
-            #upload{filename=Filename, tmpfile=Tmpfile} = z_context:get_q_validated(<<"file">>, Context),
-            {ok, Data} = file:read_file(Tmpfile),
-            Format = case filename:extension(Filename) of
-                <<".json">> -> json;
-                _ -> bert
-            end,
-            case try z_notifier:first(#rsc_upload{id=Id, format=Format, data=Data}, Context)
-            catch
-                throw:CatchReason -> CatchReason;
-                exit:CatchReason -> {'EXIT', CatchReason};
-                error:CatchReason:CatchStack -> {'EXIT', {CatchReason, CatchStack}}
-            end of
-                {ok, NewId} ->
-                    z_render:wire([{dialog_close, []},
-                                   {redirect, [{dispatch, admin_edit_rsc}, {id,NewId}]}], Context);
-                undefined ->
-                    z_render:growl_error(?__("Sorry, there is no module that can import this.", Context), Context);
-                {error, badarg} ->
-                    z_render:growl_error(?__("Sorry, this is not a backup file or it is corrupted.", Context), Context);
-                {error, Reason} ->
-                    Message = error_message(Reason, Context),
-                    z_render:growl_error(Message, Context);
-                _Other ->
-                    z_render:growl_error(?__("Sorry, there was an error replacing your page.", Context), Context)
-            end;
-        false ->
-            z_render:growl_error(?__("Sorry, you don't have permission to change this page.", Context), Context)
+        true -> restore_file(Id, Upload, Context);
+        false -> {error, eacces}
+    end.
+
+restore_file(Id, #upload{filename=Filename} = Upload, Context) when is_binary(Filename) ->
+    case z_string:to_lower(filename:extension(Filename)) of
+        <<".json">> -> restore_upload(Id, json, Upload, Context);
+        <<".bert">> -> restore_upload(Id, bert, Upload, Context);
+        _ -> {error, badarg}
+    end;
+restore_file(_, _, _) -> {error, badarg}.
+
+restore_upload(Id, Format, Upload, Context) ->
+    case z_upload:read_import(Upload) of
+        {ok, Data} ->
+            try z_notifier:first(#rsc_upload{id=Id, format=Format, data=Data}, Context)
+            catch _:_ -> {error, badarg} end;
+        {error, too_large} -> {error, sizelimit};
+        _ -> {error, badarg}
     end.
 
 error_message(duplicate_name, Context) ->

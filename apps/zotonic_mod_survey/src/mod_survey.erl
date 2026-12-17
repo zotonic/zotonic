@@ -320,6 +320,10 @@ postbacks, and the `survey_next`, `survey_answer_status`, and
     page_has_feedback_view/2
 ]).
 
+-ifdef(TEST).
+-export([upload_fields/3, survey_uploads/4]).
+-endif.
+
 -include_lib("zotonic_core/include/zotonic.hrl").
 -include_lib("zotonic_mod_survey/include/survey.hrl").
 
@@ -1770,16 +1774,60 @@ maybe_mail(SurveyId, Answers, ResultId, IsEditing, Context) ->
     end.
 
 uploads(SurveyId, Context) ->
-    Qs = z_context:get_q_all_noz(Context),
-    EditorOnlyNames = case z_acl:rsc_editable(SurveyId, Context) of
+    case [Pair || {_, #upload{}} = Pair <- z_context:get_q_all_noz(Context)] of
+        [] -> [];
+        Files ->
+            Blocks = m_rsc:p(SurveyId, <<"blocks">>, Context),
+            Allowed = upload_fields(Blocks, z_acl:rsc_editable(SurveyId, Context), Context),
+            Limits = z_multipart_parse:init_config(Context),
+            survey_uploads(Files, Allowed, Limits, Context)
+    end.
+
+upload_fields(Blocks, Editable, Context) when is_list(Blocks) ->
+    Hidden = case Editable of
         true -> [];
-        false -> editor_only_input_names(m_rsc:p(SurveyId, <<"blocks">>, Context), Context)
+        false -> editor_only_input_names(Blocks, Context)
     end,
-    [
-        Upload
-        || {Name, #upload{} = Upload} <- Qs,
-           not lists:member(Name, EditorOnlyNames)
-    ].
+    maps:from_list([
+        {Name, z_convert:to_bool(maps:get(<<"is_image">>, Block, false))}
+        || #{<<"type">> := <<"survey_upload">>, <<"name">> := Name} = Block <- Blocks,
+           is_binary(Name), Name =/= <<>>, not lists:member(Name, Hidden)
+    ]);
+upload_fields(_, _, _) -> #{}.
+
+%% Each configured input accepts one file. Discard client MIME metadata.
+survey_uploads(Files, Allowed, Limits, Context) ->
+    {Attachments, _} = lists:foldl(fun({Name, Upload}, {Acc, Fields} = State) ->
+        case maps:take(Name, Fields) of
+            error -> State;
+            {ImageOnly, Rest} ->
+                case survey_attachment(Upload, ImageOnly, Limits, Context) of
+                    {ok, Att} -> {[Att|Acc], Rest};
+                    _ -> {Acc, Rest}
+                end
+        end
+    end, {[], Allowed}, Files),
+    lists:reverse(Attachments).
+
+survey_attachment(#upload{tmpfile=File} = Upload, ImageOnly, Limits, Context) ->
+    Max = maps:get(max_file_length, Limits),
+    case z_upload:size(Upload) of
+        {ok, Size} when File =/= undefined, Size > 0, Max =:= undefined orelse Size =< Max ->
+            case z_media_identify:identify(Upload, Context) of
+                {ok, #{<<"mime">> := Mime} = Info} when is_binary(Mime) ->
+                    case z_media_sanitize:is_file_acceptable(File, Info)
+                        andalso (not ImageOnly orelse identified_image(Info)) of
+                        true -> {ok, Upload#upload{mime=Mime}};
+                        false -> {error, unacceptable}
+                    end;
+                _ -> {error, unacceptable}
+            end;
+        _ -> {error, unacceptable}
+    end.
+
+identified_image(#{<<"mime">> := <<"image/", _/binary>>, <<"width">> := W, <<"height">> := H}) ->
+    is_integer(W) andalso W > 0 andalso is_integer(H) andalso H > 0;
+identified_image(_) -> false.
 
 probably_email(SurveyId, Context) ->
     not z_utils:is_empty(m_rsc:p_no_acl(SurveyId, <<"survey_email">>, Context))

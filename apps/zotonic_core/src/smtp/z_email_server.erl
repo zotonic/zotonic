@@ -49,6 +49,10 @@
     reply_to_message_id/2
 ]).
 
+-ifdef(TEST).
+-export([copy_attachments/1, encode_attachment/2]).
+-endif.
+
 -include_lib("zotonic.hrl").
 -include_lib("stdlib/include/qlc.hrl").
 
@@ -125,7 +129,7 @@ generate_message_id() ->
     Email :: #email{},
     SentEmailId :: binary(),
     Context :: z:context(),
-    Reason :: env_backup | sender_disabled.
+    Reason :: env_backup | sender_disabled | invalid_attachment.
 send(#email{} = Email, Context) ->
     send(generate_message_id(), Email, Context).
 
@@ -136,7 +140,7 @@ send(#email{} = Email, Context) ->
     Email :: #email{},
     SentEmailId :: binary(),
     Context :: z:context(),
-    Reason :: env_backup | sender_disabled.
+    Reason :: env_backup | sender_disabled | invalid_attachment.
 send(EmailId, #email{} = Email, Context) ->
     case m_site:environment(Context) of
         backup ->
@@ -144,11 +148,14 @@ send(EmailId, #email{} = Email, Context) ->
         _Env ->
             case is_sender_enabled(Email, Context) of
                 true ->
-                    EmailId1 = z_convert:to_binary(EmailId),
-                    Email1 = copy_attachments(Email),
-                    Context1 = z_context:depickle(z_context:pickle(Context)),
-                    gen_server:cast(?MODULE, {send, EmailId1, Email1, Context1}),
-                    {ok, EmailId1};
+                    case copy_attachments(Email) of
+                        {ok, Email1} ->
+                            EmailId1 = z_convert:to_binary(EmailId),
+                            Context1 = z_context:depickle(z_context:pickle(Context)),
+                            gen_server:cast(?MODULE, {send, EmailId1, Email1, Context1}),
+                            {ok, EmailId1};
+                        Error -> Error
+                    end;
                 false ->
                     {error, sender_disabled}
             end
@@ -169,8 +176,11 @@ send_queued(Id, #email{to=To,cc=Cc,bcc=Bcc} = Email, Context)
                 {backup,_} -> {error,env_backup};
                 {_,false} -> {error,sender_disabled};
                 _ ->
-                    Mail = copy_attachments(Email#email{queue=true}),
-                    gen_server:call(?MODULE,{enqueue,Id,Mail,z_context:pickle(Context)},30000)
+                    case copy_attachments(Email#email{queue=true}) of
+                        {ok, Mail} ->
+                            gen_server:call(?MODULE,{enqueue,Id,Mail,z_context:pickle(Context)},30000);
+                        Error -> Error
+                    end
             end
     end;
 send_queued(_, _, _) -> {error, invalid_recipient}.
@@ -1709,39 +1719,27 @@ encode_attachment(AttId, Context) when is_integer(AttId) ->
             }),
             {error, eacces}
     end;
-encode_attachment(#upload{mime=undefined, data=undefined, tmpfile=TmpFile, filename=Filename} = Att, Context) ->
-    case z_tempfile:is_tempfile(TmpFile) of
-        true ->
-            case z_media_identify:identify(TmpFile, Filename, Context) of
-                {ok, Ps} ->
-                    Mime = maps:get(<<"mime">>, Ps, <<"application/octet-stream">>),
-                    encode_attachment(Att#upload{mime = Mime}, Context);
-                {error, _} ->
-                    encode_attachment(Att#upload{mime= <<"application/octet-stream">>}, Context)
-            end;
-        false ->
-            ?LOG_ERROR(#{
-                in => zotonic_core,
-                text => <<"[smtp] Attachment tempfile is not a valid tempfile">>,
-                result => error,
-                reason => upload_not_tempfile,
-                tmpfile => TmpFile,
-                filename => Filename,
-                user_id => z_acl:user(Context)
-            }),
-            {error, upload_not_tempfile}
+encode_attachment(#upload{} = Att, Context) ->
+    case z_upload:validate(Att) of
+        ok -> encode_upload(Att, Context);
+        Error -> Error
+    end.
+
+encode_upload(#upload{mime=undefined, tmpfile=File, filename=Filename} = Att, Context)
+        when File =/= undefined ->
+    Mime = case z_media_identify:identify(File, Filename, Context) of
+        {ok, Ps} -> maps:get(<<"mime">>, Ps, <<"application/octet-stream">>);
+        {error, _} -> <<"application/octet-stream">>
+    end,
+    encode_upload(Att#upload{mime=Mime}, Context);
+encode_upload(#upload{mime=undefined, filename=Filename} = Att, Context) ->
+    encode_upload(Att#upload{mime=z_media_identify:guess_mime(Filename)}, Context);
+encode_upload(#upload{data=undefined, tmpfile=File} = Att, Context) ->
+    case file:read_file(File) of
+        {ok, Data} -> encode_upload(Att#upload{data=Data}, Context);
+        Error -> Error
     end;
-encode_attachment(#upload{mime=undefined, filename=Filename} = Att, Context) ->
-    Mime = z_media_identify:guess_mime(Filename),
-    encode_attachment(Att#upload{mime=Mime}, Context);
-encode_attachment(#upload{} = Att, _Context) ->
-    Data = case Att#upload.data of
-                undefined ->
-                    {ok, FileData} = file:read_file(Att#upload.tmpfile),
-                    FileData;
-                AttData ->
-                   AttData
-           end,
+encode_upload(#upload{data=Data} = Att, _Context) ->
     [Type, Subtype] = binstr:split(z_convert:to_binary(Att#upload.mime), <<"/">>, 2),
     {
         Type, Subtype,
@@ -2255,30 +2253,24 @@ filter_ascii(Value) when is_binary(Value) ->
 
 %% @doc Copy all tempfiles in the #mail attachments, to prevent automatic deletion while
 %% the email is queued.
-copy_attachments(#email{attachments=[]} = Email) ->
-    Email;
 copy_attachments(#email{attachments=Atts} = Email) ->
-    Atts1 = [ copy_attachment(Att) || Att <- Atts ],
-    Email#email{attachments=Atts1}.
+    case lists:all(fun valid_attachment/1, Atts) of
+        true -> {ok, Email#email{attachments=[copy_attachment(A) || A <- Atts]}};
+        false -> {error, invalid_attachment}
+    end.
 
-copy_attachment(#upload{tmpfile=File} = Upload) when is_binary(File) ->
-    copy_attachment(Upload#upload{tmpfile=binary_to_list(File)});
-copy_attachment(#upload{tmpfile=File} = Upload) when is_list(File) ->
-    case filename:extension(File) of
-        ?TMPFILE_EXT ->
-            Upload;
-        _Other ->
-            case z_tempfile:is_tempfile(File) of
-                true ->
-                    NewFile = tempfile(),
-                    {ok, _Size} = file:copy(File, NewFile),
-                    Upload#upload{tmpfile=NewFile};
-                false ->
-                    Upload
-            end
+valid_attachment(#upload{} = Upload) -> z_upload:validate(Upload) =:= ok;
+valid_attachment(Id) -> is_integer(Id).
+
+copy_attachment(#upload{tmpfile=File} = Upload) when File =/= undefined ->
+    case is_tempfile(File) of
+        true -> Upload;
+        false ->
+            NewFile = tempfile(),
+            {ok, _Size} = file:copy(File, NewFile),
+            Upload#upload{tmpfile=NewFile, tmpmonitor=undefined}
     end;
-copy_attachment(Att) ->
-    Att.
+copy_attachment(Att) -> Att.
 
 opt_dkim(Context) ->
     case z_notifier:first(#email_dkim_options{}, Context) of

@@ -102,8 +102,6 @@ get_content_type_extension(<<"jsonfeed">>, _Context) ->
     {ok, {<<"application">>, <<"feed+json">>, []}};
 get_content_type_extension(<<"rss">>, _Context) ->
     {ok, {<<"application">>, <<"rss+xml">>, []}};
-get_content_type_extension(<<"bert">>, _Context) ->
-    {ok, {<<"application">>, <<"x-bert">>, []}};
 get_content_type_extension(<<"ubf">>, _Context) ->
     {ok, {<<"text">>, <<"x-ubf">>, []}};
 get_content_type_extension(Type, Context) ->

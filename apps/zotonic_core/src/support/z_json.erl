@@ -23,6 +23,7 @@
 -export([
     encode/1,
     decode/1,
+    decode/2,
     json_escape/1
 ]).
 
@@ -63,10 +64,13 @@ repair_utf8_binary(Bin, Acc) ->
 
 %% @doc Decode a JSON binary to an Erlang term.
 -spec decode(binary() | undefined) -> term().
-decode(undefined) ->
-    undefined;
 decode(Json) ->
-    jsxrecord:decode(Json).
+    z_deserialize:json(Json, data).
+
+%% @doc Decode stored JSON using the epgsql codec callback.
+-spec decode(binary() | undefined, database) -> term().
+decode(Json, database) ->
+    z_deserialize:json(Json, database).
 
 %%% ESCAPE JSON %%%
 

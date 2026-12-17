@@ -689,7 +689,7 @@ map_cell(Col, IsMerge, <<"{", _/binary>> = JSON, Acc)
         when Col =:= <<"props_json">>; Col =:= props_json ->
     % Legacy bytea columns containing encoded JSON terms
     try
-        Props = z_json:decode(JSON),
+        Props = z_json:decode(JSON, database),
         map_cell(Col, IsMerge, Props, Acc)
     catch
         _:_ when not IsMerge ->
@@ -1407,7 +1407,7 @@ get_current_props(DBDriver, Connection, true, false, Table, Id, _Context) ->
     %% There is only a props_json column
     case equery1(DBDriver, Connection, "select props_json from \"" ++ Table ++ "\" where id = $1", [Id]) of
         {ok, JSON} when is_binary(JSON) ->
-            {ok, z_json:decode(JSON)};
+            {ok, z_json:decode(JSON, database)};
         {ok, Map} when is_map(Map) ->
             {ok, Map};
         _ ->
@@ -1444,7 +1444,7 @@ get_current_props(DBDriver, Connection, true, true, Table, Id, _Context) ->
 maybe_json_decode(JSON) when is_map(JSON) -> JSON;
 maybe_json_decode(<<>>) -> #{};
 maybe_json_decode(JSON) when is_binary(JSON) ->
-    case z_json:decode(JSON) of
+    case z_json:decode(JSON, database) of
         #{} = Map -> Map;
         _ -> #{}
     end.

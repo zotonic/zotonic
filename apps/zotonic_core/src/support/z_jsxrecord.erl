@@ -20,12 +20,14 @@
 -module(z_jsxrecord).
 
 -export([
-    init/0
+    init/0, encode/1, decode/1
 ]).
 
 -compile(nowarn_unused_record).
 
-%% Include zotonic.hrl for all the record definitions.
+%% jsxrecord registers every record in this module's abstract code for
+%% both encoding and decoding. Exclude server-only records at compile time.
+-define(ZOTONIC_JSXRECORD, true).
 -include_lib("zotonic_core/include/zotonic.hrl").
 
 %% Used in EXIF - defined here for ensuring that this record is known.
@@ -36,5 +38,10 @@
 
 %% @doc Let jsxrecord load the Zotonic record definitions from this module
 init() ->
-    proc_lib:spawn( fun() -> jsxrecord:load_records([ ?MODULE ]) end),
-    application:set_env(mqtt_sessions, json_encoder, jsxrecord).
+    %% Decoding depends on the registered field definitions from the first request.
+    ok = jsxrecord:load_records(?MODULE),
+    application:set_env(mqtt_sessions, json_encoder, ?MODULE).
+
+%% MQTT uses one module for both directions.
+encode(Term) -> jsxrecord:encode(Term).
+decode(Bin) -> z_deserialize:json(Bin, transport).

@@ -28,6 +28,14 @@ backup/restore individual [resource](/id/doc_glossary#term-resource) items.
 
 
 
+Page backups
+------------
+
+Editors can download a JSON file with the saved properties and category of the page.
+Restoring it updates the selected page. Local resource references keep their IDs.
+Connections, media files and unsaved changes are excluded. The restore dialog
+also accepts legacy `.bert` backups. The upload limit for both formats is 16 MiB.
+
 Daily backup of database and files
 ----------------------------------
 

@@ -21,11 +21,56 @@
 
 -export([
     export/1,
+    decode/1,
     import/2
 ]).
 
 -include_lib("kernel/include/logger.hrl").
 
+
+%% Validate all sections before changing groups, hierarchies or rules.
+-spec decode(binary()) -> {ok, tuple()} | {error, badarg}.
+decode(Binary) ->
+    case z_upload:decode_term(Binary) of
+        {ok, {acl_export, 1, CG, UG, CM, UM, RR, MR}} ->
+            validate_export({acl_export, 2, CG, UG, CM, UM, RR, MR, [], []});
+        {ok, {acl_export, 2, _, _, _, _, _, _, _, _} = Data} ->
+            validate_export(Data);
+        _ -> {error, badarg}
+    end.
+
+validate_export({acl_export, 2, CG, UG, CM, UM, RR, MR, CR, Config} = Data) ->
+    Valid = lists:all(fun is_list/1, [CG, UG, CM, UM, RR, MR, CR, Config])
+        andalso lists:all(fun valid_group/1, CG ++ UG)
+        andalso valid_menu(CM) andalso valid_menu(UM)
+        andalso lists:all(fun valid_rule/1, RR ++ MR ++ CR)
+        andalso lists:all(fun
+            ({K, V}) -> lists:member(K, configs()) andalso (is_binary(V) orelse V =:= undefined);
+            (_) -> false
+        end, Config),
+    case Valid of
+        true -> {ok, Data};
+        false -> {error, badarg}
+    end.
+
+valid_rule(#{<<"actions">> := Actions} = Rule) when is_list(Actions) ->
+    lists:all(fun
+        ({Action, true}) -> is_atom(Action);
+        (_) -> false
+    end, Actions) andalso lists:all(fun is_binary/1, maps:keys(Rule));
+valid_rule(_) -> false.
+
+valid_group({rsc, Cats, CG, Props}) when is_list(Props) ->
+    try valid_group({rsc, Cats, CG, z_props:from_props(Props)}) catch error:_ -> false end;
+valid_group({rsc, Cats, CG, #{<<"name">> := Name}}) ->
+    is_list(Cats) andalso is_binary(Name) andalso (is_binary(CG) orelse CG =:= undefined);
+valid_group(_) -> false.
+
+valid_menu(Menu) ->
+    is_list(Menu) andalso lists:all(fun
+        ({Name, Children}) -> is_binary(Name) andalso valid_menu(Children);
+        (_) -> false
+    end, Menu).
 
 %% @doc Import an export
 import({acl_export, 1, CGs, UGs, CGMenu, UGMenu, RscRules, ModRules}, Context) ->

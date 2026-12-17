@@ -1,9 +1,9 @@
 {% wire id=#form type="submit" postback={restore id=id} delegate=`controller_admin_backup` %}
 <form id="{{ #form }}" method="POST" action="postback" class="form">
-	<p>{_ Select the backup file you want to upload. The file must be a .bert file. _}</p>
+	<p>{_ Select a JSON backup or a legacy .bert backup. _}</p>
 
     <div class="form-group">
-		<input class="form-control" id="{{ #upload }}" name="file" type="file" accept=".bert,.json" />
+		<input class="form-control" id="{{ #upload }}" name="file" type="file" accept=".json,.bert" />
 		{% validate id=#upload name="file" type={presence} %}
 	</div>
 

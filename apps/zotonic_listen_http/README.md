@@ -56,12 +56,11 @@ The allowlist includes:
 - JavaScript and its `application/x-javascript` and `application/ecmascript` aliases.
 - JSON, XML and structured `+json` / `+xml` suffixes, including SVG, Atom/RSS,
   JSON Feed, manifests and vendor-specific formats.
-- URL-encoded form data, WebAssembly, and uncompressed `application/x-bert`
-  exports (the exporter uses `term_to_binary/1`, without compression).
+- URL-encoded form data and WebAssembly.
 - Uncompressed `font/ttf` and `font/otf` fonts.
 
 Compared with the old private file-cache list, structured suffixes, ECMAScript,
-form data, WebAssembly, BERT and TTF/OTF are additions. Existing text, JavaScript,
+form data, WebAssembly and TTF/OTF are additions. Existing text, JavaScript,
 JSON, XML and SVG support is retained. Text event streams retain Cowboy's default
 flushing behavior; this change does not enable compression buffering.
 

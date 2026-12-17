@@ -18,7 +18,7 @@
 %% limitations under the License.
 
 -module(z_media_upload).
--export([check/2, materialize/2, validate_args/2]).
+-export([check/2, materialize/2, validate_args/2, check_batch/2]).
 -include_lib("zotonic.hrl").
 -include_lib("zotonic_file.hrl").
 
@@ -113,7 +113,7 @@ materialize(#{<<"media_upload_token">> := Token}, Context) when is_binary(Token)
 materialize(_, _Context) -> {error, unacceptable}.
 
 copy_upload(Hash, Filename, Context) ->
-    {ok, {Monitor, Temp}} = z_tempfile:monitored_new(),
+    {ok, {Monitor, Temp}} = z_upload:monitored_new(),
     Result = m_cafs:with_local_file(Hash, fun(File) -> file:copy(File, Temp) end, Context),
     case Result of
         {ok, _} ->
@@ -127,6 +127,51 @@ copy_upload(Hash, Filename, Context) ->
 -spec validate_args(Args, Context) -> {ok, list()} | {error, term()}
     when Args :: list(), Context :: z:context().
 validate_args(Args, Context) ->
+    case check_batch([V || {_, V} <- Args], Context) of
+        ok -> materialize_args(Args, Context);
+        Error -> Error
+    end.
+
+%% Preflight the entire batch before allocating any copies. Count repeated
+%% tokens separately and use only the size authenticated by the server.
+-spec check_batch(list(), z:context()) -> ok | {error, term()}.
+check_batch(Values, Context) ->
+    case [T || #{<<"media_upload_token">> := T} <- Values] of
+        [] -> ok;
+        Tokens ->
+            Limits = z_multipart_parse:init_config(Context),
+            Uploads = [U || #upload{} = U <- Values],
+            case lists:all(fun is_binary/1, Tokens) andalso
+                 within(length(Tokens) + length(Uploads), maps:get(max_files, Limits)) of
+                true -> check_sizes(Tokens ++ Uploads, 0, Limits, Context);
+                false -> {error, too_large}
+            end
+    end.
+
+check_sizes([], _, _, _) -> ok;
+check_sizes([Value|Rest], Total, Limits, Context) ->
+    case batch_size(Value, Context) of
+        {ok, N} ->
+            case within(N, maps:get(max_file_length, Limits)) andalso
+                 within(Total + N, maps:get(max_content_length, Limits)) of
+                true -> check_sizes(Rest, Total + N, Limits, Context);
+                false -> {error, too_large}
+            end;
+        Error -> Error
+    end.
+
+within(_, undefined) -> true;
+within(N, Max) -> N =< Max.
+
+batch_size(#upload{} = Upload, _) -> z_upload:size(Upload);
+batch_size(Token, Context) when is_binary(Token), byte_size(Token) < 8192 ->
+    try z_crypto:depickle(Token, Context) of
+        {media_upload, _, _, _, _, _, Size, _} when is_integer(Size), Size > 0 -> {ok, Size};
+        _ -> {error, eacces}
+    catch _:_ -> {error, eacces} end;
+batch_size(_, _) -> {error, eacces}.
+
+materialize_args(Args, Context) ->
     lists:foldr(fun
         ({Key, #{<<"media_upload_token">> := _} = Value}, {ok, Acc}) ->
             case materialize(Value, Context) of

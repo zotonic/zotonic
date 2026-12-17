@@ -119,7 +119,6 @@ encoders() ->
         export_encoder_atom,
         export_encoder_rss,
         export_encoder_jsonfeed,
-        export_encoder_bert,
         export_encoder_ubf
     ].
 
@@ -219,10 +218,8 @@ query_page_len(Encoder, Context) ->
         _ -> Max
     catch _:_ -> Max end.
 
-%% XLSX builds a complete workbook and BERT serializes the complete resource
-%% list in the footer. Both need a lower limit than row-at-a-time encoders.
-query_max_rows(Encoder, Context)
-        when Encoder =:= export_encoder_xlsx; Encoder =:= export_encoder_bert ->
+%% XLSX buffers the workbook and needs a lower limit than streaming encoders.
+query_max_rows(export_encoder_xlsx, Context) ->
     Value = m_config:get_value(mod_export, query_max_rows_non_streaming, Context),
     Default = case z_auth:is_auth(Context) of
         true -> ?DEFAULT_QUERY_MAX_ROWS_NON_STREAMING_AUTH;
