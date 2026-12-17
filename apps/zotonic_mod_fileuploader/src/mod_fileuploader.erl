@@ -180,7 +180,7 @@ Accepted Events
 
 This module handles the following notifier callbacks:
 
-- `observe_validate_query_args`: Replace all #fileuploader{} records with #upload{} and the uploaded file using `z_fileuploader:status`.
+- `observe_validate_query_args`: Replace all #fileuploader{} records with #upload{} and the uploaded file using `z_fileuploader:take`.
 
 Delegate callbacks:
 
@@ -204,7 +204,7 @@ Delegate callbacks:
 -export([manage_schema/2, observe_tick_24h/2]).
 -export([start_link/1]).
 -export([start_child/3, start_child/4]).
--export([observe_validate_query_args/3]).
+-export([observe_validate_query_args/3, observe_fileuploader_size/2]).
 
 %% Supervisor callbacks
 -export([init/1]).
@@ -248,30 +248,26 @@ event(#z_msg_v1{ data = Data }, Context) ->
 
 %% The worker completes files in transfer order; numbered field names retain drop order.
 upload_files(Files, ExtraData, Context) ->
+    case z_media_upload:prepare_batch(Files, Context) of
+        {ok, Sessions} -> upload_ordered(Files, Sessions, ExtraData, Context);
+        {error, Reason} -> do_upload({error, Reason}, ExtraData, Context)
+    end.
+
+upload_ordered(Files, Sessions, ExtraData, Context) ->
     Ordered = lists:sort(fun(A, B) ->
         maps:get(<<"name">>, A, <<>>) =< maps:get(<<"name">>, B, <<>>)
     end, Files),
     lists:foldl(
         fun
             (#{<<"media_upload_token">> := Token} = Reuse, Ctx) when is_binary(Token) ->
-                case z_media_upload:materialize(Reuse, Ctx) of
-                    {ok, #upload{filename=Filename, tmpfile=Temp}} ->
-                        do_upload({ok, #{name => <<>>, is_complete => true,
-                            filename => Filename, uploaded_file => Temp}}, ExtraData, Ctx);
-                    Error -> do_upload(Error, ExtraData, Ctx)
-                end;
+                do_upload(z_media_upload:materialize(Reuse, Ctx), ExtraData, Ctx);
             (#{ <<"upload">> := Upload }, Ctx) ->
-                do_upload(upload_status(Upload, Ctx), ExtraData, Ctx)
+                do_upload(z_fileuploader:take(Upload, maps:get(Upload, Sessions), Ctx), ExtraData, Ctx)
         end,
         Context,
         Ordered).
 
-do_upload({ok, #{ is_complete := true } = Status}, #{ <<"id">> := Id, <<"is_medium">> := true } = Data, Context) ->
-    #{
-        name := Name,
-        filename := Filename,
-        uploaded_file := TmpFile
-    } = Status,
+do_upload({ok, #upload{filename=Filename, tmpfile=TmpFile}}, #{ <<"id">> := Id, <<"is_medium">> := true } = Data, Context) ->
     ?LOG_DEBUG(#{
         in => zotonic_mod_fileuploader,
         text => <<"Upload finished with complete file - medium update">>,
@@ -299,14 +295,8 @@ do_upload({ok, #{ is_complete := true } = Status}, #{ <<"id">> := Id, <<"is_medi
             F = z_html:escape(Filename),
             upload_error([ ?__("Could not upload", Context), " ", F ], Context)
     end,
-    z_fileuploader:stop(Name, Context),
     Context1;
-do_upload({ok, #{ is_complete := true } = Status}, Data, Context) ->
-    #{
-        name := Name,
-        filename := Filename,
-        uploaded_file := TmpFile
-    } = Status,
+do_upload({ok, #upload{filename=Filename, tmpfile=TmpFile}}, Data, Context) ->
     ?LOG_DEBUG(#{
         in => zotonic_mod_fileuploader,
         text => <<"Upload finished with complete file - medium creation">>,
@@ -335,17 +325,8 @@ do_upload({ok, #{ is_complete := true } = Status}, Data, Context) ->
             F = z_html:escape(Filename),
             upload_error([ ?__("Could not upload", Context), " ", F ], Context)
     end,
-    z_fileuploader:stop(Name, Context),
     Context1;
-do_upload({ok, #{ is_complete := false, filename := Filename, uploaded_file := TmpFile }}, _Data, Context) ->
-    ?LOG_ERROR(#{
-        in => zotonic_mod_fileuploader,
-        text => <<"Upload finished with incomplete file">>,
-        result => error,
-        reason => incomplete,
-        filename => Filename,
-        tmp_file => TmpFile
-    }),
+do_upload({error, file_incomplete}, _Data, Context) ->
     upload_error(?__("The file upload is incomplete.", Context), Context);
 do_upload({error, Reason}, _Data, Context) ->
     ?LOG_ERROR(#{
@@ -355,13 +336,6 @@ do_upload({error, Reason}, _Data, Context) ->
         reason => Reason
     }),
     upload_error(?__("Error uploading the file.", Context), Context).
-
-%% Consuming an uploaded file mutates the session even before media ACL checks.
-upload_status(Name, Context) ->
-    case z_acl:is_read_only(Context) of
-        true -> {error, eacces};
-        false -> z_fileuploader:status(Name, Context)
-    end.
 
 upload_error(Text, Context) ->
     z_render:growl_error(Text, z_context:set(fileuploader_failed, true, Context)).
@@ -417,31 +391,25 @@ start_child(Name, Filename, Size, Context) ->
             Error
     end.
 
+%% @doc Only report sizes for complete sessions owned by the caller.
+observe_fileuploader_size({fileuploader_size, Name}, Context) ->
+    case z_fileuploader:status(Name, Context) of
+        {ok, #{is_complete := true, size := Size, pid := Pid}} -> {ok, Pid, Size};
+        {ok, _} -> {error, file_incomplete};
+        {error, _} = Error -> Error
+    end.
+
 %% @doc Replace all #fileuploader{} records with #upload{} and the uploaded file.
 observe_validate_query_args(#validate_query_args{}, {ok, Qs}, Context) ->
     lists:foldr(
         fun
-            ({K, #fileuploader{ name = Name }}, {ok, Acc}) ->
-                case upload_status(Name, Context) of
-                    {ok, #{
-                        is_complete := true,
-                        filename := Filename,
-                        uploaded_file := TmpFile
-                    }} ->
-                        {ok, {MonitorPid, NewTmpFile}} = z_tempfile:monitored_new(),
-                        ok = file:rename(TmpFile, NewTmpFile),
-                        z_fileuploader:stop(Name, Context),
-                        Upload = #upload{
-                            filename = Filename,
-                            tmpfile = NewTmpFile,
-                            tmpmonitor = MonitorPid,
-                            mime = undefined,
-                            data = undefined
-                        },
+            ({_, #fileuploader{}}, {ok, _}) ->
+                {error, file_not_found};
+            ({K, {fileuploader, Name, Session}}, {ok, Acc}) ->
+                case z_fileuploader:take(Name, Session, Context) of
+                    {ok, Upload} ->
                         {ok, [ {K, Upload} | Acc ]};
-                    {ok, #{
-                        is_complete := false
-                    }} ->
+                    {error, file_incomplete} ->
                         {error, file_incomplete};
                     {error, _} ->
                         {error, file_not_found}

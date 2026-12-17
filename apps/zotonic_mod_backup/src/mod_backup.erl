@@ -28,6 +28,16 @@ backup/restore individual [resource](/id/doc_glossary#term-resource) items.
 
 
 
+Page backups
+------------
+
+Editors can download a JSON file with the saved properties and category of the page.
+Restoring a complete backup removes editable custom properties added since the backup.
+Permission-filtered backups and older JSON files update only the properties they contain.
+Local resource references keep their IDs.
+Connections, media files and unsaved changes are excluded. The download and
+restore limit for JSON backups is 16 MiB or less if restricted by upload settings.
+
 Daily backup of database and files
 ----------------------------------
 

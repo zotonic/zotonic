@@ -234,6 +234,7 @@ Available Model API Paths
     page_path_to_id/2,
 
     get/2,
+    get_with_completeness/2,
     get_export/2,
     get_raw/2,
     get_raw_lock/2,
@@ -333,6 +334,7 @@ Available Model API Paths
                        | {is_acl_check, boolean()}
                        | is_import
                        | {is_import, boolean()}
+                       | replace_custom_props
                        | {tz, string()|binary()}
                        | {default_tz, string()|binary()}
                        | {update_reason, update | media_processing | menu}
@@ -613,10 +615,24 @@ add_export_props(Id, Rsc, Context) ->
 %%      by the ACL.
 -spec get(resource(), z:context()) -> map() | undefined.
 get(Id, Context) ->
+    case get_with_completeness(Id, Context) of
+        {Props, _} -> Props;
+        undefined -> undefined
+    end.
+
+%% @doc Return only readable properties and whether the ACL omitted any
+%% fields. Compare the same snapshot without exposing hidden keys or values.
+-spec get_with_completeness(resource(), z:context()) -> {map(), boolean()} | undefined.
+get_with_completeness(Id, Context) ->
     case rid(Id, Context) of
         Rid when is_integer(Rid) ->
             case z_acl:rsc_visible(Id, Context) of
-                true -> filter_props_acl(Rid, get_cached_unsafe(Rid, Context), Context);
+                true ->
+                    All = get_cached_unsafe(Rid, Context),
+                    case filter_props_acl(Rid, All, Context) of
+                        undefined -> undefined;
+                        Visible -> {Visible, map_size(Visible) =:= map_size(All)}
+                    end;
                 false -> undefined
             end;
         undefined ->

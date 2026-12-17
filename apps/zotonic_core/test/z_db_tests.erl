@@ -87,6 +87,10 @@ postgres_json_conversion_test() ->
     [{#rsc_list{ list = [1] }}] =
         z_db:q("select $1::jsonb;", [{term_json, #rsc_list{ list = [1] }}], Context),
 
+    %% Ordinary JSON maps must remain maps alongside genuine records.
+    Items = [#rsc_list{list=[1]}, #{<<"_type">> => <<"rsc_list">>, <<"list">> => [1]},
+        #{<<"_type">> => <<"rsc_list">>, <<"list">> => [<<"one">>]}],
+    ?assertEqual([{Items}], z_db:q("select $1::jsonb;", [{term_json, Items}], Context)),
     ok.
 
 cancel_timeout_test() ->

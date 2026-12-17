@@ -695,7 +695,7 @@ set_render_state(RS, Context) ->
 %%      Always filter the #upload{} arguments to prevent upload of non-temp files.
 -spec set_q(binary()|string()|atom(), z:qvalue(), z:context()) -> z:context().
 set_q(Key, #upload{ tmpfile = TmpFile } = Upload, Context) when TmpFile =/= undefined ->
-    set_q(Key, Upload#upload{ tmpfile = undefined }, Context);
+    set_q(Key, Upload#upload{ tmpfile = undefined, tmpmonitor = undefined }, Context);
 set_q(Key, Value, Context) when is_binary(Key) ->
     Qs = get_q_all(Context),
     Qs1 = lists:keydelete(Key, 1, Qs),
@@ -741,7 +741,7 @@ set_q(KVs, Context) when is_list(KVs) ->
     Context :: z:context(),
     NewContext :: z:context().
 add_q(Key, #upload{ tmpfile = TmpFile } = Upload, Context) when TmpFile =/= undefined ->
-    add_q(Key, Upload#upload{ tmpfile = undefined }, Context);
+    add_q(Key, Upload#upload{ tmpfile = undefined, tmpmonitor = undefined }, Context);
 add_q(Key, Value, Context) when is_binary(Key) ->
     Qs = get_q_all(Context),
     z_context:set('q', [{Key,Value}|Qs], Context);
@@ -979,28 +979,15 @@ get_q_validated(Key, _Context) ->
 
 %% @doc Keep the tempfiles alive by attaching the current process to its monitors
 -spec q_upload_keepalive( boolean(), z:context() ) -> ok.
-q_upload_keepalive(true, Context) ->
-    Qs = get_q_all(Context),
-    lists:map(
-        fun
-            (#upload{ tmpmonitor = Pid }) when is_pid(Pid) ->
-                z_tempfile:monitored_attach(Pid);
-            (_) ->
-                ok
-        end,
-        Qs),
-    ok;
-q_upload_keepalive(false, Context) ->
-    Qs = get_q_all(Context),
-    lists:map(
-        fun
-            (#upload{ tmpmonitor = Pid }) when is_pid(Pid) ->
-                z_tempfile:monitored_detach(Pid);
-            (_) ->
-                ok
-        end,
-        Qs),
-    ok.
+q_upload_keepalive(Keep, Context) ->
+    Action = case Keep of
+        true -> fun z_upload:attach/1;
+        false -> fun z_upload:detach/1
+    end,
+    lists:foreach(fun
+        ({_, #upload{} = Upload}) -> Action(Upload);
+        (_) -> ok
+    end, get_q_all(Context)).
 
 %% ------------------------------------------------------------------------------------
 %% Set logger metadata for the current process

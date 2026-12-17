@@ -48,3 +48,31 @@ nested_types_test() ->
     Repaired = #{<<"key", 16#fffd/utf8>> => [#{value => <<16#fffd/utf8>>},
         #trans{tr = [{en, <<"Text", 16#fffd/utf8>>}]}, {{2026, 11, 24}, {12, 0, 0}}, 42, true, undefined]},
     ?assertEqual(z_json:decode(z_json:encode(Repaired)), z_json:decode(z_json:encode(Input))).
+
+%% The registry and MQTT decoder setting are VM-wide. Load the production
+%% definitions in a fresh peer, without disturbing other sites or tests.
+upload_deserialization_test_() ->
+    z_test_support:isolated(fun upload_deserialization/0).
+
+upload_deserialization() ->
+    ok = z_jsxrecord:init(),
+    Defs = jsxrecord:record_defs(),
+    ?assertNot(maps:is_key(upload, Defs)),
+    ?assertNot(maps:is_key(<<"upload">>, Defs)),
+    ?assert(maps:is_key(<<"trans">>, Defs)),
+    Value = #{<<"_type">> => <<"upload">>, <<"filename">> => <<"test.txt">>,
+              <<"tmpfile">> => <<"untrusted">>, <<"data">> => <<"text">>},
+    Nested = #{<<"fields">> => [Value, #{<<"file">> => Value}]},
+    lists:foreach(fun(Input) ->
+        Json = z_json:encode(Input),
+        ?assertEqual(Input, jsxrecord:decode(Json)),
+        ?assertEqual(Input, z_json:decode(Json)),
+        Packet = #{type => publish, properties => #{content_type => <<"application/json">>},
+                   payload => Json},
+        ?assertEqual(Input, maps:get(payload, mqtt_sessions_payload:decode(Packet)))
+    end, [Value, Nested]),
+    Email = #{<<"_type">> => <<"email">>, <<"attachments">> => [Value]},
+    ?assertEqual(Email, z_json:decode(z_json:encode(Email))),
+    %% Generic tuples keep the tag as a binary, never the record atom.
+    Upload = #upload{filename = <<"test.txt">>, data = <<"text">>},
+    ?assertNot(is_record(z_json:decode(z_json:encode(Upload)), upload)).

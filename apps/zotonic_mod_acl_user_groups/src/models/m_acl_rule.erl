@@ -707,35 +707,42 @@ fk_setnull(Table0, Field0, Context) ->
 
 %% @doc Replace all rules of a certain kind/state
 import_rules(Kind, State, Rules0, Context) ->
-    Rules = names_to_ids(Rules0, Context),
-    z_db:transaction(
-        fun(Ctx) ->
-            Query = "DELETE FROM " ++ z_convert:to_list(table(Kind))
-                  ++ " WHERE " ++ state_sql_clause(State),
-            z_db:equery(Query, Ctx),
-            lists:foreach(
-                fun(Rule) ->
-                    import_rule_1(Kind, Rule, Ctx)
-                end,
-                Rules)
-        end,
-        Context),
-    mod_acl_user_groups:rebuild(State, Context).
-
-import_rule_1(Kind, Rule, Context) when is_list(Rule) ->
-    {ok, RuleMap} = z_props:from_list(Rule),
-    import_rule_1(Kind, RuleMap, Context);
-import_rule_1(Kind, Rule, Context) when is_map(Rule) ->
-    case maps:size(Rule) of
-        0 ->
-            ok;
-        _ ->
-            Rule1 = Rule#{
-                <<"modifier_id">> => z_acl:user(Context),
-                <<"creator_id">> => z_acl:user(Context)
+    Result = z_db:transaction(fun(Ctx) ->
+        Rules = [resolve_rule(Rule, Ctx) || Rule <- Rules0],
+        Query = "DELETE FROM " ++ z_convert:to_list(table(Kind))
+              ++ " WHERE " ++ state_sql_clause(State),
+        {ok, _} = z_db:equery(Query, Ctx),
+        lists:foreach(fun(Rule) ->
+            Row = Rule#{
+                <<"is_edit">> => State =:= edit,
+                <<"modifier_id">> => z_acl:user(Ctx),
+                <<"creator_id">> => z_acl:user(Ctx)
             },
-            z_db:insert(table(Kind), Rule1, Context)
+            {ok, _} = z_db:insert(table(Kind), Row, Ctx)
+        end, Rules)
+    end, Context),
+    %% The outer ACL import rebuilds once, after all sections commit.
+    case {Result, Context#context.dbc} of
+        {ok, undefined} -> mod_acl_user_groups:rebuild(State, Context);
+        _ -> Result
     end.
+
+resolve_rule(#{<<"actions">> := Actions} = Rule, Context) ->
+    Props = maps:without([<<"id">>, <<"creator_id">>, <<"modifier_id">>], Rule),
+    lists:foldl(fun(K, Acc) ->
+        case maps:get(K, Acc, undefined) of
+            undefined -> Acc;
+            {id, Site, Cats, Id} ->
+                Site = z_context:site(Context),
+                Cats = m_rsc:is_a(Id, Context),
+                Acc#{K => Id};
+            Name when is_binary(Name) ->
+                case m_rsc:rid(Name, Context) of
+                    undefined -> throw({rollback, unknown_reference});
+                    Id -> Acc#{K => Id}
+                end
+        end
+    end, Props#{<<"actions">> => implode_actions(Actions)}, fields()).
 
 ids_to_names(Rows, Context) ->
     lists:map(
@@ -767,66 +774,6 @@ ids_to_names_row(R, Context) when is_map(R) ->
         end,
         R,
         fields()).
-
-names_to_ids(Rows, Context) ->
-    lists:map(
-        fun(R) ->
-            R1 = maps:remove(<<"id">>, R),
-            names_to_ids_row(R1, Context)
-        end,
-        Rows).
-
-names_to_ids_row(R, Context) when is_map(R) ->
-    lists:foldl(
-      fun
-        (<<"actions">>, Acc) ->
-            A1 = implode_actions(maps:get(<<"actions">>, Acc)),
-            Acc#{ <<"actions">> => A1 };
-        (K, Acc) ->
-            case maps:get(K, Acc, undefined) of
-                Value when is_binary(Value) ->
-                    case m_rsc:rid(Value, Context) of
-                        undefined ->
-                            case lists:member(K, [creator_id, modifier_id]) of
-                                true ->
-                                    Acc#{ K => undefined };
-                                false ->
-                                    ?LOG_NOTICE(#{
-                                        text => <<"ACL import dropping rule, due to missing field">>,
-                                        in => zotonic_mod_acl_user_groups,
-                                        field => K,
-                                        value => Value,
-                                        rules => R
-                                    }),
-                                    #{}
-                            end;
-                        Id ->
-                            Acc#{ K => Id }
-                    end;
-                {id, Host, IsA, Id} ->
-                    MyHost = z_context:site(Context),
-                    MyIsA = m_rsc:is_a(Id, Context),
-                    case {MyHost, MyIsA} of
-                        {Host, IsA} ->
-                            Acc;
-                        _ when K =:= <<"creator_id">>; K =:= <<"modifier_id">> ->
-                            Acc#{ K => undefined };
-                        _ ->
-                            ?LOG_NOTICE(#{
-                                text => <<"ACL import dropping rule, due to missing field">>,
-                                in => zotonic_mod_acl_user_groups,
-                                field => K,
-                                id => Id,
-                                rules => R
-                            }),
-                            #{}
-                    end;
-                undefined ->
-                    Acc
-            end
-      end,
-      R,
-      [ <<"actions">> | fields() ]).
 
 fields() ->
     [

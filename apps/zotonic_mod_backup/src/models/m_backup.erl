@@ -29,6 +29,7 @@ Available Model API Paths
 
 | Method | Path pattern | Description |
 | --- | --- | --- |
+| `get` | `/resource_limit` | Maximum page backup size in bytes for the current user. |
 | `get` | `/admin_panel/...` | Return backup admin-panel configuration/state map as provided by `backup_config:admin_panel/1`. |
 | `get` | `/allow_manual_backup/...` | Return whether the current site/user is allowed to start manual backups (`backup_config:allow_manual_backup/1`; requires `use` on `mod_backup`). |
 | `get` | `/allow_backup_download/...` | Return whether backup file download is allowed (`backup_config:allow_backup_download/1`; requires `use` on `mod_backup`). |
@@ -45,11 +46,13 @@ Available Model API Paths
 -behaviour(zotonic_model).
 
 -export([
-    m_get/3
+    m_get/3, resource_limit/1
 ]).
 
 %% @doc Fetch the value for the key from a model source
 -spec m_get( list(), zotonic_model:opt_msg(), z:context() ) -> zotonic_model:return().
+m_get([ <<"resource_limit">> | Rest ], _Msg, Context) ->
+    {ok, {resource_limit(Context), Rest}};
 m_get([ <<"admin_panel">> | Rest ], _Msg, Context) ->
     {ok, {backup_config:admin_panel(Context), Rest}};
 m_get([ <<"allow_manual_backup">> | Rest ], _Msg, Context) ->
@@ -104,3 +107,15 @@ m_get([ <<"directory">> | Rest ], _Msg, Context) ->
     end;
 m_get(_Vs, _Msg, _Context) ->
     {error, unknown_path}.
+
+%% Reserve one eighth of small requests for headers and postback fields,
+%% capped at the multipart allowance for a single file.
+-spec resource_limit(z:context()) -> non_neg_integer().
+resource_limit(Context) ->
+    Config = z_multipart_parse:init_config(Context),
+    MaxFile = maps:get(max_file_length, Config, undefined),
+    MaxBody = case maps:get(max_content_length, Config, undefined) of
+        undefined -> undefined;
+        N -> N - min(N div 8, 2 * 65536)
+    end,
+    lists:min([z_upload:import_limit() | [L || L <- [MaxFile, MaxBody], is_integer(L)]]).

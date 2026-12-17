@@ -56,6 +56,7 @@
 %% interface functions
 -export([
    recv_parse/1,
+   init_config/1,
    config_optional_limit/2
 ]).
 
@@ -276,7 +277,7 @@ handle_data({headers, Headers}, Form, _Config) ->
                                         undefined -> undefined;
                                         {MimeA, MimeB, _Opts} -> <<MimeA/binary, $/, MimeB/binary>>
                                   end,
-                    {ok, {TmpPid, TmpFile}} = z_tempfile:monitored_new(),
+                    {ok, {TmpPid, TmpFile}} = z_upload:monitored_new(),
                     Form#multipart_form{name = Name,
                                         filename = Filename,
                                         content_length = ContentLength,
@@ -592,6 +593,8 @@ maybe_logger_md(#context{} = Context) ->
 maybe_logger_md(_Context) ->
     ok.
 
+%% Effective multipart and upload-reuse limits, including the current user ACL.
+-spec init_config(z:context() | undefined) -> parse_config().
 init_config(Context) ->
     Config = #{
         max_boundary_length => config_required_limit(formdata_max_boundary_length, Context),

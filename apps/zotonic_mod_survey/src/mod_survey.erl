@@ -45,7 +45,7 @@ Survey question types
 | category | Select one resource from a category. |
 | country | Select a country. |
 | hidden | A hidden value, for example to record that a page was submitted. |
-| upload | A file upload for the final page. The upload question has no stored result; a custom survey handler must process the file. |
+| upload | A file upload for the final page. The upload question has no stored result. Submissions accept JPEG, PNG, GIF, WebP, PDF, plain text and CSV files with matching extensions. Rejected files must be corrected before saving. Image fields accept only the listed images. |
 | header | A subheading between questions. |
 | prompt | An additional prompt block. |
 | text block | Explanatory text between questions. |
@@ -319,6 +319,10 @@ postbacks, and the `survey_next`, `survey_answer_status`, and
     drop_till_page/2,
     page_has_feedback_view/2
 ]).
+
+-ifdef(TEST).
+-export([upload_fields/3, survey_uploads/4]).
+-endif.
 
 -include_lib("zotonic_core/include/zotonic.hrl").
 -include_lib("zotonic_mod_survey/include/survey.hrl").
@@ -1211,10 +1215,14 @@ page_has_feedback_view(Nr, Qs) ->
     case drop_till_page(Nr, Qs) of
         {[], _Nr} -> false;
         {L, _Nr1} ->
-            case has_feedback(L) of
-                true -> not is_page_back_allowed(takepage(L));
-                false -> false
-            end
+            %% The read-only feedback form cannot resubmit a browser file input.
+            Page = takepage(L),
+            has_feedback(Page)
+                andalso not is_page_back_allowed(Page)
+                andalso not lists:any(fun
+                    (#{<<"type">> := <<"survey_upload">>}) -> true;
+                    (_) -> false
+                end, Page)
     end.
 
 has_feedback([]) -> false;
@@ -1622,10 +1630,15 @@ do_submit(SurveyId, Questions, Answers, Editing, SubmitArgs, Context) ->
     SurveySessionNonce = proplists:get_value(survey_session_nonce, SubmitArgs),
     case register_nonce(SurveySessionNonce) of
         ok ->
-            case do_submit_1(SurveyId, Questions, Answers, Editing, SubmitArgs, Context) of
+            case submit_checked(SurveyId, Questions, Answers, Editing, SubmitArgs, Context) of
                 ok -> ok;
                 {ok, #context{}} = OK -> OK;
                 {ok, #render{}} = OK -> OK;
+                {error, invalid_upload} ->
+                    unregister_nonce(SurveySessionNonce),
+                    {ok, z_render:growl_error(?__(
+                        "Please check your uploads. Include all required files and use a supported file type and size.",
+                        Context), Context)};
                 {error, full} ->
                     unregister_nonce(SurveySessionNonce),
                     Context1 = z_render:wire(
@@ -1666,6 +1679,20 @@ do_submit(SurveyId, Questions, Answers, Editing, SubmitArgs, Context) ->
             {ok, Context1}
     end.
 
+%% Validate before notifying handlers or writing answers. Only the submitted
+%% page can contain files, as earlier pages may have been skipped.
+submit_checked(SurveyId, Questions, Answers, Editing, SubmitArgs, Context) ->
+    Page = case proplists:get_value(page_nr, SubmitArgs) of
+        Nr when is_integer(Nr), Nr > 0 ->
+            {Start, _} = drop_till_page(Nr, Questions),
+            takepage(Start);
+        _ -> Questions
+    end,
+    case prepare_uploads(SurveyId, Page, Context) of
+        {ok, Ctx} -> do_submit_1(SurveyId, Questions, Answers, Editing, SubmitArgs, Ctx);
+        Error -> Error
+    end.
+
 do_submit_1(SurveyId, Questions, Answers, undefined, SubmitArgs, Context) ->
     {FoundAnswers, Missing} = collect_answers(SurveyId, Questions, Answers, Context),
     case z_notifier:first(
@@ -1690,7 +1717,8 @@ do_submit_1(SurveyId, Questions, Answers, undefined, SubmitArgs, Context) ->
             ok;
         {save, #context{} = SaveContext} ->
             %% Use the passed context to save the answers.
-            case save_submit(SurveyId, FoundAnswers, Answers, SaveContext) of
+            CheckedContext = z_context:set(survey_attachments, z_context:get(survey_attachments, Context), SaveContext),
+            case save_submit(SurveyId, FoundAnswers, Answers, CheckedContext) of
                 {ok, _} -> {ok, SaveContext};
                 {error, _} = Error -> Error
             end;
@@ -1734,7 +1762,14 @@ save_submit(#survey_submit{
         answers = FoundAnswers,
         answers_raw = Answers
     }, Context) ->
-    save_submit(SurveyId, FoundAnswers, Answers, Context).
+    case z_context:get(survey_attachments, Context) of
+        {SurveyId, _} -> save_submit(SurveyId, FoundAnswers, Answers, Context);
+        _ ->
+            case prepare_uploads(SurveyId, m_rsc:p(SurveyId, <<"blocks">>, Context), Context) of
+                {ok, Ctx} -> save_submit(SurveyId, FoundAnswers, Answers, Ctx);
+                Error -> Error
+            end
+    end.
 
 -spec save_submit(SurveyId, FoundAnswers, Answers, Context) -> {ok, AnswerId} | {error, Reason} when
     SurveyId :: m_rsc:resource_id(),
@@ -1758,7 +1793,10 @@ maybe_mail(SurveyId, Answers, ResultId, IsEditing, Context) ->
     case IsEditing orelse probably_email(SurveyId, Context) of
         true ->
             PrepAnswers = survey_answer_prep:readable(SurveyId, Answers, Context),
-            Attachments = uploads(SurveyId, Context),
+            Attachments = case z_context:get(survey_attachments, Context) of
+                {SurveyId, Files} -> Files;
+                _ -> []
+            end,
             SurveyResult = case ResultId of
                 undefined -> undefined;
                 _ -> m_survey:single_result(SurveyId, ResultId, Context)
@@ -1769,17 +1807,97 @@ maybe_mail(SurveyId, Answers, ResultId, IsEditing, Context) ->
             nop
     end.
 
-uploads(SurveyId, Context) ->
-    Qs = z_context:get_q_all_noz(Context),
-    EditorOnlyNames = case z_acl:rsc_editable(SurveyId, Context) of
+prepare_uploads(SurveyId, Blocks, Context) ->
+    Fields = upload_fields(Blocks, z_acl:rsc_editable(SurveyId, Context), Context),
+    Files = [Pair || {Name, #upload{}} = Pair <- z_context:get_q_all_noz(Context),
+                     is_map_key(Name, Fields)],
+    case map_size(Fields) of
+        0 -> {ok, z_context:set(survey_attachments, {SurveyId, []}, Context)};
+        _ ->
+            case survey_uploads(Files, Fields, z_multipart_parse:init_config(Context), Context) of
+                {ok, Checked} -> {ok, z_context:set(survey_attachments, {SurveyId, Checked}, Context)};
+                Error -> Error
+            end
+    end.
+
+upload_fields(Blocks, Editable, Context) when is_list(Blocks) ->
+    Hidden = case Editable of
         true -> [];
-        false -> editor_only_input_names(m_rsc:p(SurveyId, <<"blocks">>, Context), Context)
+        false -> editor_only_input_names(Blocks, Context)
     end,
-    [
-        Upload
-        || {Name, #upload{} = Upload} <- Qs,
-           not lists:member(Name, EditorOnlyNames)
-    ].
+    maps:from_list([
+        {Name, {z_convert:to_bool(maps:get(<<"is_image">>, Block, false)),
+                z_convert:to_bool(maps:get(<<"is_required">>, Block, false))}}
+        || #{<<"type">> := <<"survey_upload">>, <<"name">> := Name} = Block <- Blocks,
+           is_binary(Name), Name =/= <<>>, not lists:member(Name, Hidden)
+    ]);
+upload_fields(_, _, _) -> #{}.
+
+%% Reject the whole submission on failure, including when sanitization
+%% increases a file beyond the limit. Each input accepts only one file.
+survey_uploads(Files0, Allowed, Limits, Context) ->
+    %% An unselected multipart file input can arrive as an empty file part.
+    Files = [Pair || {_, Upload} = Pair <- Files0, not empty_input(Upload)],
+    case z_media_upload:check_batch([U || {_, U} <- Files], Limits, Context) of
+        ok -> checked_attachments(Files, Allowed, [], Limits, Context);
+        {error, _} -> {error, invalid_upload}
+    end.
+
+empty_input(#upload{filename = <<>>} = Upload) -> z_upload:size(Upload) =:= {ok, 0};
+empty_input(_) -> false.
+
+checked_attachments([], Remaining, Acc, Limits, Context) ->
+    case lists:keymember(true, 2, maps:values(Remaining))
+        orelse z_media_upload:check_batch(Acc, Limits, Context) =/= ok of
+        true -> {error, invalid_upload};
+        false -> {ok, lists:reverse(Acc)}
+    end;
+checked_attachments([{Name, File}|Files], Fields, Acc, Limits, Context) ->
+    case maps:take(Name, Fields) of
+        {{ImageOnly, _}, Rest} ->
+            case survey_attachment(File, ImageOnly, Context) of
+                {ok, Safe} -> checked_attachments(Files, Rest, [Safe|Acc], Limits, Context);
+                Error -> Error
+            end;
+        error -> {error, invalid_upload}
+    end.
+
+%% Never attach active web content or a file with a misleading extension.
+%% A scanner error, including its size limit, must not trigger an unscanned retry.
+survey_attachment(#upload{tmpfile=File, filename=Name} = Upload, ImageOnly, Context)
+        when is_binary(File), is_binary(Name) ->
+    try
+        {ok, Size} = z_upload:size(Upload),
+        true = Size > 0,
+        {ok, #{<<"mime">> := Mime} = Info} = z_media_identify:identify(Upload, Context),
+        true = attachment_allowed(Mime, ImageOnly, Info),
+        Mime = z_media_identify:guess_mime(Name),
+        true = z_media_sanitize:is_file_acceptable(File, Info),
+        Pre = #media_upload_preprocess{file=File, mime=Mime, medium=Info, original_filename=Name},
+        case z_notifier:first(Pre, Context) of
+            undefined -> ok;
+            Pre -> ok
+        end,
+        #media_upload_preprocess{file=Safe, mime=Mime} = z_media_sanitize:sanitize(Pre, Context),
+        case Safe of
+            File -> {ok, Upload#upload{mime=Mime}};
+            _ -> {ok, #upload{tmpfile=Safe, mime=Mime, filename=Name}}
+        end
+    catch
+        error:_ -> {error, invalid_upload}
+    end;
+survey_attachment(_, _, _) -> {error, invalid_upload}.
+
+attachment_allowed(<<"image/", _/binary>> = Mime, _, Info) ->
+    lists:member(Mime, [<<"image/jpeg">>, <<"image/png">>, <<"image/gif">>, <<"image/webp">>])
+        andalso identified_image(Info);
+attachment_allowed(Mime, false, _) ->
+    lists:member(Mime, [<<"application/pdf">>, <<"text/plain">>, <<"text/csv">>]);
+attachment_allowed(_, true, _) -> false.
+
+identified_image(#{<<"mime">> := <<"image/", _/binary>>, <<"width">> := W, <<"height">> := H}) ->
+    is_integer(W) andalso W > 0 andalso is_integer(H) andalso H > 0;
+identified_image(_) -> false.
 
 probably_email(SurveyId, Context) ->
     not z_utils:is_empty(m_rsc:p_no_acl(SurveyId, <<"survey_email">>, Context))

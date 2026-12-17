@@ -83,6 +83,34 @@ test('server rejection of a large file fails and clears worker busy state', asyn
 });
 
 
+test('worker logs only safe failure metadata for rejected and empty requests', async () => {
+    const subscriptions = {}, logs = [];
+    const capture = (...args) => logs.push(args);
+    const self = {
+        connect: () => Promise.resolve(),
+        subscribe: (topic, callback) => { subscriptions[topic] = callback; },
+        publish() {},
+        call: async () => ({payload: {status: 'error', error: 'private server response'}})
+    };
+    const context = vm.createContext({self, console: {log: capture, error: capture}, setTimeout, Date});
+    vm.runInContext(fs.readFileSync('apps/zotonic_mod_fileuploader/priv/lib/js/zotonic.fileuploader.worker.js', 'utf8')
+        .replace('import "/lib/js/z.media-upload-hash.js";', ''), context);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const submit = files => subscriptions['model/fileuploader/post/new']({properties: {}, payload: {
+        files, ready_msg: {postback: 'signed postback', data: {q: [
+            {name: 'password', value: 'secret'},
+            {name: 'file', value: {media_upload_token: 'private token'}}
+        ]}}
+    }});
+    submit([]);
+    submit([{name: 'file', file: {name: 'private.txt', size: 10}}]);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    assert.deepEqual(logs, [
+        ['Fileuploader request without files'],
+        ['fileuploader failed', 'upload_failed', 1]
+    ]);
+});
+
 for (const stage of ['hash', 'start', 'transfer']) {
     test(`cancellation during ${stage} never submits and cleans late sessions`, async () => {
         const subscriptions = {}, publications = [], xhrs = [];

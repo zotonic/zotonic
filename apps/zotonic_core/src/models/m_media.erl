@@ -789,11 +789,11 @@ insert_file(File, RscProps, Context) ->
 insert_file(File, RscProps, Options, Context) when is_list(RscProps) ->
     {ok, PropsMap} = z_props:from_list(RscProps),
     insert_file(File, PropsMap, Options, Context);
-insert_file(#upload{ data = Data, tmpfile = undefined } = Upload, RscProps, Options, Context) when Data =/= undefined ->
+insert_file(#upload{ data = Data, tmpfile = undefined, tmpmonitor = undefined } = Upload, RscProps, Options, Context) when is_binary(Data) ->
     TmpFile = z_tempfile:new(),
     case file:write_file(TmpFile, Data) of
         ok ->
-            Result = insert_file(Upload#upload{ tmpfile = TmpFile }, RscProps, Options, Context),
+            Result = insert_file(Upload#upload{ tmpfile = TmpFile, data = undefined }, RscProps, Options, Context),
             file:delete(TmpFile),
             Result;
         {error, Reason} = Error ->
@@ -808,9 +808,9 @@ insert_file(#upload{ data = Data, tmpfile = undefined } = Upload, RscProps, Opti
             file:delete(TmpFile),
             Error
     end;
-insert_file(#upload{filename = OriginalFilename, tmpfile = TmpFile}, RscProps, Options, Context) ->
-    case z_tempfile:is_tempfile(TmpFile) of
-        true ->
+insert_file(#upload{filename = OriginalFilename, tmpfile = TmpFile} = Upload, RscProps, Options, Context) ->
+    case z_upload:validate(Upload) of
+        ok ->
             RscProps1 = RscProps#{
                 <<"original_filename">> => OriginalFilename
             },
@@ -819,8 +819,7 @@ insert_file(#upload{filename = OriginalFilename, tmpfile = TmpFile}, RscProps, O
             },
             MediaProps1 = add_medium_info(TmpFile, OriginalFilename, MediaProps, Context),
             insert_file(TmpFile, RscProps1, MediaProps1, Options, Context);
-        false ->
-            {error, upload_not_tempfile}
+        Error -> Error
     end;
 insert_file(File, RscProps, Options, Context) ->
     OriginalFilename = maps:get(<<"original_filename">>, RscProps, File),
@@ -1016,14 +1015,14 @@ replace_file(File, RscId, RscProps, MediaInfo, Opts, Context) when is_list(Media
     {ok, MediaInfoMap} = z_props:from_list(MediaInfo),
     replace_file(File, RscId, RscProps, MediaInfoMap, Opts, Context);
 replace_file(
-        #upload{filename = OriginalFilename, data = Data, tmpfile = undefined},
-        RscId, RscProps, MInfo, Opts, Context) when Data =/= undefined ->
+        #upload{filename = OriginalFilename, data = Data, tmpfile = undefined, tmpmonitor = undefined},
+        RscId, RscProps, MInfo, Opts, Context) when is_binary(Data) ->
     TmpFile = z_tempfile:new(),
     ok = file:write_file(TmpFile, Data),
     replace_file(#upload{filename = OriginalFilename, tmpfile = TmpFile}, RscId, RscProps, MInfo, Opts, Context);
-replace_file(#upload{filename = OriginalFilename, tmpfile = TmpFile}, RscId, RscProps, MInfo, Opts, Context) ->
-    case z_tempfile:is_tempfile(TmpFile) of
-        true ->
+replace_file(#upload{filename = OriginalFilename, tmpfile = TmpFile} = Upload, RscId, RscProps, MInfo, Opts, Context) ->
+    case z_upload:validate(Upload) of
+        ok ->
             MInfo1 = MInfo#{
                 <<"original_filename">> => OriginalFilename
             },
@@ -1032,8 +1031,7 @@ replace_file(#upload{filename = OriginalFilename, tmpfile = TmpFile}, RscId, Rsc
                 <<"original_filename">> => OriginalFilename
             },
             replace_file_mime_check(TmpFile, RscId, RscProps1, MediaProps, Opts, Context);
-        false ->
-            {error, upload_not_tempfile}
+        Error -> Error
     end;
 replace_file(File, RscId, RscProps, MInfo, Opts, Context) when is_list(File) ->
     File1 = unicode:characters_to_binary(File),

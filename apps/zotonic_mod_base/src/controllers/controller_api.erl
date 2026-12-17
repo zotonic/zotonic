@@ -156,7 +156,6 @@ content_types_accepted(Context) ->
         {<<"application">>, <<"javascript">>, []},
         {<<"text">>, <<"javascript">>, []},
         {<<"text">>, <<"x-ubf">>, []},
-        {<<"application">>, <<"x-bert">>, []},
         {<<"application">>, <<"x-www-form-urlencoded">>, []},
         {<<"multipart">>, <<"form-data">>, []}
     ], Context}.
@@ -169,7 +168,6 @@ content_types_provided(Context) ->
         {<<"application">>, <<"javascript">>, []},
         {<<"text">>, <<"javascript">>, []},
         {<<"text">>, <<"x-ubf">>, []},
-        {<<"application">>, <<"x-bert">>, []},
         {<<"text">>, <<"event-stream">>, []}
      ], Context}.
 

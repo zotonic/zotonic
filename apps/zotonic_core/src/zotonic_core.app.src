@@ -10,7 +10,7 @@
                   mimetypes, mnesia, gproc, jobs, sidejob,
                   tls_certificate_check,
                   os_mon,
-                  bert, dh_date, eiconv, exometer_core,
+                  dh_date, eiconv, exometer_core,
                   epgsql,
                   depcache, zotonic_stdlib, markdownz, markupz,
                   erlexec,

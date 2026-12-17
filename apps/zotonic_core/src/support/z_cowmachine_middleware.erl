@@ -116,7 +116,6 @@ set_accept(Value, #{ headers := Headers } = Req) ->
     Req#{ headers => Hs1 }.
 
 
-map_mime(<<"bert">>) -> <<"application/x-bert">>;
 map_mime(<<"ubf">>)  -> <<"text/x-ubf">>;
 map_mime(Mime) ->
     case binary:match(Mime, <<"/">>) of
