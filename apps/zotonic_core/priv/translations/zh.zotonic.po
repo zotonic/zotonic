@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-15 11:55\n"
+"PO-Revision-Date: 2026-12-16 11:39\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "MIME-Version: 1.0\n"
@@ -284,7 +284,7 @@ msgstr "ACL 用户组"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:7
 #: zotonic_mod_acl_user_groups/priv/templates/page_acl_user_group_try.tpl:18
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:989
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:1031
 msgid "Access control rules"
 msgstr "访问控制规则"
 
@@ -307,8 +307,8 @@ msgstr "增加对合作团队的链接"
 #: zotonic_mod_admin_modules/priv/templates/admin_modules.tpl:55
 #: zotonic_mod_admin_modules/priv/templates/admin_modules.tpl:63
 #: zotonic_mod_logging/priv/templates/admin_log.tpl:47
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:152
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:184
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:158
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:191
 #: zotonic_mod_logging/priv/templates/admin_log_ui.tpl:47
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:59
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:67
@@ -387,9 +387,12 @@ msgstr "已分配的组，包括默认成员资格。继承的权限未列出。
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:35
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:259
 #: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:50
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:292
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:10
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:326
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_delete.tpl:17
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:111
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:76
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:15
 #: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:28
 #: zotonic_mod_admin/priv/templates/_dialog_rsc_import_options.tpl:35
 #: zotonic_mod_admin_category/priv/templates/_action_dialog_delete_rsc.category.tpl:38
@@ -477,9 +480,9 @@ msgstr "取消"
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:196
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_description.tpl:3
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_description.tpl:8
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:64
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:98
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:23
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:96
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:125
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:29
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:22
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:45
@@ -503,7 +506,7 @@ msgstr "分类： <strong>{category}</strong>. 内容组： <strong><a href='{ur
 msgid "Change category and/or content group..."
 msgstr "更改类别和/或内容群组"
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:543
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:544
 #: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:152
 msgid "Changed configuration."
 msgstr "改变了配置。"
@@ -513,6 +516,8 @@ msgstr "改变了配置。"
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:76
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:209
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:5
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:46
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:87
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:74
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:76
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_filter_predicates.tpl:20
@@ -557,7 +562,7 @@ msgid "Collaboration group members"
 msgstr "合作团队成员"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:22
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:985
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:1027
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:158
 msgid "Collaboration groups"
 msgstr "合作团队"
@@ -576,10 +581,10 @@ msgstr "将资源作者视为所有者。"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:19
 #: zotonic_mod_admin/priv/templates/_admin_edit_body.tpl:4
-#: zotonic_mod_admin/src/mod_admin.erl:541
+#: zotonic_mod_admin/src/mod_admin.erl:622
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:70
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_panel.tpl:34
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:133
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:139
 msgid "Content"
 msgstr "内容"
 
@@ -587,7 +592,7 @@ msgstr "内容"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:16
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:2
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:58
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:51
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:52
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:45
 #: zotonic_mod_content_groups/priv/templates/_admin_overview_filter_panel.tpl:6
 #: zotonic_mod_content_groups/priv/templates/_dialog_admin_bulk_update.tpl:5
@@ -614,11 +619,12 @@ msgstr "无法移至合作团队"
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_delete_rsc.acl_user_group.tpl:51
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:190
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:10
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:13
 #: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:51
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:49
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:48
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:57
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:83
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:112
 #: zotonic_mod_admin/priv/templates/_admin_status_task_queue.tpl:34
 #: zotonic_mod_admin/priv/templates/_admin_status_task_queue.tpl:43
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_delete.tpl:18
@@ -656,7 +662,7 @@ msgstr "无法移至合作团队"
 msgid "Delete"
 msgstr "删除"
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:531
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:532
 msgid "Delete is canceled, there are users in the user groups."
 msgstr "已取消删除，因为这些用户组中仍有用户。"
 
@@ -664,7 +670,7 @@ msgstr "已取消删除，因为这些用户组中仍有用户。"
 msgid "Delete user group and move users"
 msgstr "删除用户组并移动用户"
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:576
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:577
 #: zotonic_mod_admin_category/src/mod_admin_category.erl:116
 #: zotonic_mod_admin_category/src/mod_admin_category.erl:134
 #: zotonic_mod_admin_predicate/src/mod_admin_predicate.erl:124
@@ -822,7 +828,7 @@ msgid "Module"
 msgstr "模块"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:25
-#: zotonic_mod_admin/src/mod_admin.erl:576
+#: zotonic_mod_admin/src/mod_admin.erl:657
 #: zotonic_mod_admin_modules/priv/templates/admin_modules.tpl:3
 #: zotonic_mod_admin_modules/priv/templates/admin_modules.tpl:7
 #: zotonic_mod_admin_modules/src/mod_admin_modules.erl:134
@@ -842,11 +848,11 @@ msgstr "移至 {title}…"
 msgid "No ACL rules"
 msgstr "无ACL规则"
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:569
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:570
 msgid "Not all user groups could be deleted."
 msgstr "并非所有用户组都能删除。"
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:549
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:550
 msgid "Not allowed to change ACL options."
 msgstr "不允许更改 ACL 选项。"
 
@@ -944,8 +950,8 @@ msgstr "查看访问控制规则"
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:64
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:40
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:85
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:17
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:2
+#: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:2
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:77
 #: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:29
 #: zotonic_mod_admin_config/priv/templates/_action_dialog_config_edit.tpl:33
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:162
@@ -995,6 +1001,7 @@ msgid "Select category"
 msgstr "选择类别"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:84
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:4
 msgid "Show"
 msgstr "显示"
 
@@ -1006,8 +1013,8 @@ msgstr "向以下人员显示隐私属性"
 msgid "Show this ACL user group first:"
 msgstr "先显示这个ACL用户组。"
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:510
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:526
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:511
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:527
 #: zotonic_mod_admin_category/src/mod_admin_category.erl:93
 #: zotonic_mod_admin_category/src/mod_admin_category.erl:109
 #: zotonic_mod_admin_predicate/src/mod_admin_predicate.erl:99
@@ -1112,7 +1119,7 @@ msgstr "用户组"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_basics_user_extra.tpl:3
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_menu_hierarchy_title.name.acl_user_group.tpl:1
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_header.tpl:1
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:980
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:1022
 msgid "User groups"
 msgstr "用户组"
 
@@ -1188,6 +1195,21 @@ msgstr "使用其他浏览器（如：Chrome，如果你现在使用Firefox）�
 #: zotonic_mod_acl_user_groups/src/models/m_acl_rule.erl:294
 msgid "view (acl action)"
 msgstr "查看"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:62
+msgctxt "checkbox state"
+msgid "Off"
+msgstr "关闭"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:61
+msgctxt "checkbox state"
+msgid "On"
+msgstr "开启"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:17
+msgctxt "content review"
+msgid "To review"
+msgstr "待审核"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_depiction.tpl:35
 msgctxt "media management"
@@ -1297,6 +1319,21 @@ msgstr "你可以添加一个标题，以便更轻松地查找和分享该文件
 msgctxt "media management"
 msgid "add media item"
 msgstr "添加媒体条目"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:52
+msgctxt "panel display mode"
+msgid "Counter"
+msgstr "计数器"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:47
+msgctxt "panel display mode"
+msgid "Display"
+msgstr "显示"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:34
+msgctxt "panel ordering"
+msgid "Reset order"
+msgstr "重置顺序"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_resources.tpl:3
 msgctxt "resource usage"
@@ -1475,6 +1512,17 @@ msgctxt "resource usage"
 msgid "used"
 msgstr "已使用"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:10
+msgctxt "saved query"
+msgid "Admin query"
+msgstr "管理员查询"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:39
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:4
+msgctxt "saved search"
+msgid "Search name"
+msgstr "搜索名称"
+
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:4
 msgid "<strong>{n}</strong> IP address has more than 250 open sockets."
 msgid_plural "<strong>{n}</strong> IP addresses have more than 250 open sockets."
@@ -1514,7 +1562,7 @@ msgstr "1 件"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_title.tpl:4
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:32
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:55
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:66
 #: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:254
 #: zotonic_mod_translation/priv/templates/admin_translation_texts.tpl:33
 msgid "<em>Untitled</em>"
@@ -1548,7 +1596,7 @@ msgstr "关于类别"
 msgid "About {n} items found."
 msgstr "找到约 {n} 项。"
 
-#: zotonic_mod_admin/src/mod_admin.erl:585
+#: zotonic_mod_admin/src/mod_admin.erl:666
 msgid "Access Control"
 msgstr "访问控制"
 
@@ -1571,6 +1619,14 @@ msgstr "有效"
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:27
 msgid "Active filters"
 msgstr "已应用的筛选条件"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:5
+#: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:11
+#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:28
+#: zotonic_mod_translation/priv/templates/_dialog_language_edit_detail_item.tpl:25
+msgid "Add"
+msgstr "添加"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:34
 msgid "Add a connection"
@@ -1628,7 +1684,26 @@ msgstr "添加媒体到正文"
 msgid "Add note"
 msgstr "添加备注"
 
-#: zotonic_mod_admin/src/mod_admin.erl:1202
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:41
+msgid "Add query panel"
+msgstr "添加查询面板"
+
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:90
+msgid "Add search to dashboard"
+msgstr "将搜索添加到仪表盘"
+
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:88
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:17
+msgid "Add to dashboard"
+msgstr "添加到仪表盘"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:11
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:5
+#: zotonic_mod_translation/priv/templates/_dialog_language_edit_detail_item.tpl:28
+msgid "Added"
+msgstr "新增"
+
+#: zotonic_mod_admin/src/mod_admin.erl:1374
 msgid "Added the connection to"
 msgstr "已添加连接至"
 
@@ -1723,8 +1798,8 @@ msgstr "还有 {n} 个。"
 msgid "Any category"
 msgstr "任意分类"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:155
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:164
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:189
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:198
 msgid "Any page"
 msgstr "任意页面"
 
@@ -1782,12 +1857,12 @@ msgstr "附加媒体"
 msgid "Audio/video conversion and video previews"
 msgstr "音频/视频转换和视频预览"
 
-#: zotonic_mod_admin/src/mod_admin.erl:581
+#: zotonic_mod_admin/src/mod_admin.erl:662
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers.tpl:41
 msgid "Auth"
 msgstr "身份验证"
 
-#: zotonic_mod_admin/src/mod_admin.erl:589
+#: zotonic_mod_admin/src/mod_admin.erl:670
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:142
 msgid "Authentication"
 msgstr "验证"
@@ -1874,18 +1949,28 @@ msgstr "无法获取功能和版本信息。"
 msgid "Category name:"
 msgstr "类别名称："
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:43
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:59
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:44
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:60
 msgid "Category:"
 msgstr "类别："
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:42
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:43
 msgid "Change category"
 msgstr "修改分类"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:34
 msgid "Change the category of this page"
 msgstr "更改本页面的类别"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:25
+msgid "Changing the defaults for"
+msgstr "更改以下项目的默认设置："
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:49
+#: zotonic_mod_base/src/support/z_chart_svg.erl:451
+#: zotonic_mod_base/src/support/z_chart_svg.erl:453
+msgid "Chart"
+msgstr "图表"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:41
 msgid "Check the pages you want to delete."
@@ -1961,6 +2046,10 @@ msgstr "代码正在更新。激活完成后，后台更改将恢复。"
 msgid "Code updates need attention"
 msgstr "代码更新需要关注"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:52
+msgid "Compact list"
+msgstr "简明列表"
+
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:59
 msgid "Config directory"
 msgstr "配置目录"
@@ -1972,6 +2061,14 @@ msgstr "配置文件"
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:24
 msgid "Configured"
 msgstr "已配置"
+
+#: zotonic_mod_admin/src/models/m_admin_dashboard.erl:331
+msgid "Configured group defaults"
+msgstr "已配置的组默认设置"
+
+#: zotonic_mod_admin/src/models/m_admin_dashboard.erl:316
+msgid "Configured group defaults and site dashboard"
+msgstr "已配置的组默认设置和站点仪表盘"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_delete_rsc.erl:66
 #: zotonic_mod_admin_config/src/actions/action_admin_config_dialog_config_delete.erl:62
@@ -2003,22 +2100,22 @@ msgid "Connected"
 msgstr "已连接"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:27
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:162
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:196
 msgid "Connected from"
 msgstr "连接自"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:22
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:153
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:187
 msgid "Connected to"
 msgstr "连接到"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:72
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:73
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:133
 #: zotonic_mod_admin/priv/templates/_dialog_rsc_import_options.tpl:7
 msgid "Connections"
 msgstr "连接"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:222
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:256
 msgid "Content origin"
 msgstr "内容来源"
 
@@ -2063,6 +2160,10 @@ msgstr "复制下载链接"
 msgid "Copy the SHA-256 checksum to the clipboard."
 msgstr "将 SHA-256 校验和复制到剪贴板。"
 
+#: zotonic_mod_admin/src/mod_admin.erl:826
+msgid "Could not change the pinned pages."
+msgstr "无法更改已固定的页面。"
+
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:162
 msgid "Could not connect to the website."
 msgstr "无法连接到网站。"
@@ -2070,6 +2171,10 @@ msgstr "无法连接到网站。"
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:27
 msgid "Could not contact the media runner."
 msgstr "无法连接媒体执行器。"
+
+#: zotonic_mod_admin/src/mod_admin.erl:806
+msgid "Could not delete the saved search."
+msgstr "无法删除已保存的搜索。"
 
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:11
 msgid "Could not detect anything to import on that URL or embed code."
@@ -2086,6 +2191,14 @@ msgstr "无法将媒体数据去重任务加入队列。请检查日志。"
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:119
 msgid "Could not reload the site configuration, check the logs."
 msgstr "无法重新加载站点配置，请检查日志。"
+
+#: zotonic_mod_admin/src/mod_admin.erl:801
+msgid "Could not save this search. Check the name and filters."
+msgstr "无法保存此搜索。请检查名称和筛选条件。"
+
+#: zotonic_mod_admin/src/mod_admin.erl:1213
+msgid "Could not save your dashboard."
+msgstr "无法保存你的仪表盘。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_task_queue.tpl:8
 #: zotonic_mod_logging/priv/templates/admin_log_csp.tpl:37
@@ -2109,6 +2222,10 @@ msgstr "国家"
 msgid "Create"
 msgstr "创建"
 
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:8
+msgid "Create an unpublished admin query with the current filters and sort order. You can review it in the editor before publishing."
+msgstr "按当前筛选条件和排序方式创建未发布的管理员查询。发布前可以在编辑器中检查该查询。"
+
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:3
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:40
 msgid "Created by"
@@ -2119,7 +2236,7 @@ msgid "Created by me or authored by me"
 msgstr "由我创建或由我撰写"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:26
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:102
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:131
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:9
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:12
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:81
@@ -2134,21 +2251,37 @@ msgstr "创建时间"
 msgid "Created:"
 msgstr "创建："
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:261
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:295
 msgid "Creation date, newest first"
 msgstr "创建日期，最新的在前"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:262
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:296
 msgid "Creation date, oldest first"
 msgstr "创建日期，最早的在前"
+
+#: zotonic_mod_admin/priv/templates/admin.tpl:27
+#: zotonic_mod_cookie_consent/priv/templates/_cookie_consent.tpl:14
+msgid "Customize"
+msgstr "定制"
+
+#: zotonic_mod_admin/priv/templates/admin.tpl:25
+#: zotonic_mod_admin/priv/templates/admin.tpl:30
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard.tpl:8
+msgid "Customize dashboard"
+msgstr "自定义仪表盘"
+
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard.tpl:5
+msgid "Customize panel"
+msgstr "自定义面板"
 
 #: zotonic_mod_admin/priv/templates/_admin_menu.tpl:70
 msgid "Dark"
 msgstr "黑暗"
 
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:6
 #: zotonic_mod_admin/priv/templates/admin.tpl:4
-#: zotonic_mod_admin/priv/templates/admin.tpl:8
-#: zotonic_mod_admin/src/mod_admin.erl:536
+#: zotonic_mod_admin/priv/templates/admin.tpl:21
+#: zotonic_mod_admin/src/mod_admin.erl:617
 msgid "Dashboard"
 msgstr "控制台"
 
@@ -2168,7 +2301,7 @@ msgstr "日期范围"
 msgid "Date ranges"
 msgstr "日期范围"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:121
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:155
 msgid "Date start/end"
 msgstr "开始/结束日期"
 
@@ -2204,20 +2337,28 @@ msgstr "如果没有其他页面连接到这个页面，则删除。"
 msgid "Delete if not connected anymore"
 msgstr "如果不再连接，则删除"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:9
+msgid "Delete search"
+msgstr "删除搜索"
+
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:7
 msgid "Delete selected pages"
 msgstr "删除选定的页面"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:51
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:81
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:75
 msgid "Delete this page."
 msgstr "删除这个页面。"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:82
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:76
 msgid "Delete this page..."
 msgstr "删除此页..."
 
-#: zotonic_mod_admin/src/mod_admin.erl:1035
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:11
+msgid "Delete this saved search from your dashboard? The pages will be kept."
+msgstr "要从仪表盘中删除此保存的搜索吗？相关页面将保留。"
+
+#: zotonic_mod_admin/src/mod_admin.erl:1189
 msgid "Deleted tasks."
 msgstr "任务已删除。"
 
@@ -2232,8 +2373,8 @@ msgstr "删除是不能撤销的。"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:57
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:25
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:211
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:215
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:245
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:249
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:63
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:67
 msgid "Dependent"
@@ -2247,6 +2388,14 @@ msgstr "尺寸"
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:61
 msgid "Disabled"
 msgstr "已禁用"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:9
+msgid "Discard &amp; view"
+msgstr "放弃更改 &amp; 查看"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:8
+msgid "Discard your unsaved changes and switch dashboards?"
+msgstr "放弃未保存的更改并切换仪表盘吗？"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_li.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers_list.tpl:15
@@ -2298,6 +2447,11 @@ msgstr "从原始网站下载媒体文件。"
 msgid "Drag to change position"
 msgstr "拖动来改变位置"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:2
+#: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:21
+msgid "Drag to reorder"
+msgstr "拖动以重新排序"
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:33
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:38
 msgid "Duplicate"
@@ -2313,7 +2467,7 @@ msgstr "复制页面"
 msgid "Duplicate this page."
 msgstr "复制这个页面。"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:73
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:67
 msgid "Duplicate this page..."
 msgstr "复制此页..."
 
@@ -2327,6 +2481,10 @@ msgstr "时长"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address_email.tpl:4
 msgid "E-mail address"
 msgstr "电子邮件地址"
+
+#: zotonic_mod_admin/src/mod_admin.erl:1212
+msgid "Each saved search needs a different name."
+msgstr "每个保存的搜索都需要一个不同的名称。"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers_list.tpl:10
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:34
@@ -2372,6 +2530,10 @@ msgstr "编辑此配置文件"
 msgid "Edit:"
 msgstr "编辑："
 
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:86
+msgid "Edited by me"
+msgstr "由我编辑"
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_preview.tpl:9
 msgid "Editing language"
 msgstr "编辑语言"
@@ -2395,7 +2557,7 @@ msgstr "嵌入"
 msgid "Embed code will be sanitized for allowed sites and html."
 msgstr "将过滤嵌入代码，仅保留允许的网站和 HTML。"
 
-#: zotonic_mod_admin/src/mod_admin.erl:668
+#: zotonic_mod_admin/src/mod_admin.erl:749
 msgid "Embed page | a citation, popup, or link to another page"
 msgstr "嵌入页面 | 引用、弹出窗口或链接到另一个页面"
 
@@ -2464,7 +2626,7 @@ msgstr "每个页面都可以有一个日期范围。例如当页面表示一个
 msgid "Every page is categorized in exactly one category. The category defines what the page represents. For example an event, a product or a person. The categories are hierarchically defined. In that way you can have a vehicles category with subcategories car and bicycle."
 msgstr "每个页面只属于一个分类。分类定义了页面代表了什么。例如事件、产品或是人。分类是树状的，也就是说你可以有一个“交通工具”分类，然后其下有子分类“汽车”和“自行车”。"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:82
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:116
 msgid "Exact category"
 msgstr "确切类别"
 
@@ -2476,7 +2638,7 @@ msgstr "连接过多"
 msgid "Excess connections have been closed."
 msgstr "已关闭多余的连接。"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:100
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:134
 msgid "Exclude category"
 msgstr "排除类别"
 
@@ -2491,9 +2653,13 @@ msgstr "现有网页"
 msgid "Failed to download the file."
 msgstr "下载文件出错。"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:52
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:178
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:182
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:75
+msgid "Failed video conversions"
+msgstr "视频转换失败"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:46
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:212
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:216
 msgid "Featured"
 msgstr "特色"
 
@@ -2522,7 +2688,7 @@ msgstr "文件大小"
 msgid "File to import"
 msgstr "待导入的文件"
 
-#: zotonic_mod_admin/src/mod_admin.erl:960
+#: zotonic_mod_admin/src/mod_admin.erl:1114
 msgid "File uploaded to the drop folder, will be handled shortly."
 msgstr "上传到拖放文件夹的文件将很快处理。"
 
@@ -2540,7 +2706,7 @@ msgstr "文件由邮件列表收件人导入模块以及监听drop文件夹的�
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:24
 #: zotonic_mod_import_feed/priv/templates/admin_import_feed_log.tpl:18
 #: zotonic_mod_logging/priv/templates/admin_log.tpl:46
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:183
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:190
 #: zotonic_mod_logging/priv/templates/admin_log_ui.tpl:46
 #: zotonic_mod_mailinglist/priv/templates/admin_mailing_run.tpl:44
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:74
@@ -2567,6 +2733,10 @@ msgstr "查找媒体"
 msgid "Find Page"
 msgstr "查找页面"
 
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:49
+msgid "Find a query"
+msgstr "查找查询"
+
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:51
 msgid "Find embedded page references and rebuild their refers connections. This runs in the background."
 msgstr "查找嵌入的页面引用并重建其 refers 连接。此操作在后台运行。"
@@ -2576,12 +2746,12 @@ msgstr "查找嵌入的页面引用并重建其 refers 连接。此操作在后�
 msgid "Find page"
 msgstr "查找页面"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:189
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:193
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:223
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:227
 msgid "Findable"
 msgstr "可查找"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:133
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:167
 #: zotonic_mod_mailinglist/priv/templates/_admin_edit_mailing_runs_panel.tpl:23
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_status.tpl:9
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:81
@@ -2609,6 +2779,10 @@ msgstr "清空缓存"
 msgid "Follow connections and import all (deep copy)."
 msgstr "按照连接并导入所有（深拷贝）。"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:84
+msgid "Full width"
+msgstr "全宽"
+
 #: zotonic_mod_admin/priv/templates/_admin_status_task_queue.tpl:7
 msgid "Function"
 msgstr "函数"
@@ -2621,7 +2795,7 @@ msgstr "生成的预览清理任务已加入队列。预览源文件将被保留
 msgid "Generated previews"
 msgstr "生成的预览"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:78
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:79
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:41
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:76
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:94
@@ -2630,11 +2804,11 @@ msgstr "生成的预览"
 msgid "Graph"
 msgstr "关系图"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:237
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:271
 msgid "Has medium"
 msgstr "有媒体文件"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:233
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:267
 msgid "Has medium attached"
 msgstr "附有媒体文件"
 
@@ -2644,7 +2818,7 @@ msgstr "附有媒体文件"
 msgid "Header"
 msgstr "题头"
 
-#: zotonic_mod_admin/src/mod_admin.erl:666
+#: zotonic_mod_admin/src/mod_admin.erl:747
 msgid "Header | a big header"
 msgstr "标题 | 大标题"
 
@@ -2664,9 +2838,17 @@ msgstr "帮助"
 msgid "Here you can edit the arguments of the search query. Every argument goes on its own line. For more information, see the <a href=\"https://zotonic.com/en/latest/developer-guide/search.html#query-arguments\">documentation on the query arguments</a> on the Zotonic website."
 msgstr "你可以在此编辑搜索查询的参数，每个参数单独占一行。更多信息请参阅 Zotonic 网站上的<a href=\"https://zotonic.com/en/latest/developer-guide/search.html#query-arguments\">查询参数文档</a>。"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:11
+msgid "Hidden"
+msgstr "隐藏"
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:70
 msgid "Hide page from searches (depends on the search query)"
 msgstr "从搜索中隐藏页面（取决于搜索查询）"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:76
+msgid "Hide when empty"
+msgstr "内容为空时隐藏"
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:61
 msgid "Home directory"
@@ -2678,11 +2860,11 @@ msgstr "主目录"
 msgid "IP Address"
 msgstr "IP地址"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:269
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:303
 msgid "Id, newest first"
 msgstr "ID，最新的在前"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:270
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:304
 msgid "Id, oldest first"
 msgstr "ID，最旧的在前"
 
@@ -2719,11 +2901,11 @@ msgstr "ImageMagick（媒体执行器）"
 msgid "Import only direct connections (shallow copy)."
 msgstr "仅导入直接连接（浅拷贝）。"
 
-#: zotonic_mod_admin/src/mod_admin.erl:559
+#: zotonic_mod_admin/src/mod_admin.erl:640
 msgid "Import tools"
 msgstr "导入工具"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:227
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:261
 msgid "Imported content"
 msgstr "导入内容"
 
@@ -2734,7 +2916,7 @@ msgstr "导入已删除的资源"
 
 #: zotonic_mod_admin/priv/templates/admin_imports.tpl:2
 #: zotonic_mod_admin/priv/templates/admin_imports.tpl:5
-#: zotonic_mod_admin/src/mod_admin.erl:563
+#: zotonic_mod_admin/src/mod_admin.erl:644
 msgid "Imports"
 msgstr "导入"
 
@@ -2749,13 +2931,17 @@ msgstr "可以从“模块”列表中重新安装单个模块。"
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:153
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:23
 #: zotonic_mod_development/priv/templates/admin_development_observers.tpl:21
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:145
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:151
 msgid "Info"
 msgstr "信息"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_show_as.tpl:8
 msgid "Info link with modal popup"
 msgstr "带模态弹窗的信息链接"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:30
+msgid "Inherited from"
+msgstr "继承自"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_show_as.tpl:6
 msgid "Inline block"
@@ -2769,7 +2955,7 @@ msgstr "安装"
 msgid "Installation details are available to system administrators."
 msgstr "系统管理员可以查看安装详情。"
 
-#: zotonic_mod_admin/src/mod_admin.erl:593
+#: zotonic_mod_admin/src/mod_admin.erl:674
 msgid "Integrations"
 msgstr "集成"
 
@@ -2796,23 +2982,33 @@ msgstr "语言独立"
 msgid "Language of media content"
 msgstr "媒体内容语言"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_recent_work.tpl:24
+#: zotonic_mod_admin/src/mod_admin.erl:574
+msgid "Last modified by me"
+msgstr "最后由我修改"
+
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_events.tpl:3
+#: zotonic_mod_admin/src/mod_admin.erl:583
 msgid "Latest modified events"
 msgstr "最近修改事件"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_locations.tpl:3
+#: zotonic_mod_admin/src/mod_admin.erl:582
 msgid "Latest modified locations"
 msgstr "最近修改地点"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_media.tpl:2
+#: zotonic_mod_admin/src/mod_admin.erl:584
 msgid "Latest modified media items"
 msgstr "最近修改媒体条目"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_persons.tpl:2
+#: zotonic_mod_admin/src/mod_admin.erl:581
 msgid "Latest modified persons"
 msgstr "最近修改的人物页面"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_texts.tpl:2
+#: zotonic_mod_admin/src/mod_admin.erl:580
 msgid "Latest modified texts"
 msgstr "最近修改文本"
 
@@ -2833,11 +3029,17 @@ msgstr "实时查询，在更新或插入匹配项时发送通知。"
 msgid "Live view"
 msgstr "实时预览"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel.tpl:6
+#: zotonic_mod_filestore/priv/templates/admin_filestore.tpl:222
+#: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:20
+msgid "Loading…"
+msgstr "正在加载…"
+
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:42
 msgid "Local"
 msgstr "本地"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:226
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:260
 msgid "Local content"
 msgstr "本地内容"
 
@@ -2887,7 +3089,7 @@ msgstr "主要"
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:5
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:2
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:5
-#: zotonic_mod_admin/src/mod_admin.erl:609
+#: zotonic_mod_admin/src/mod_admin.erl:690
 #: zotonic_mod_admin_category/priv/templates/admin_category_sorter.tpl:32
 msgid "Maintenance"
 msgstr "维护"
@@ -2896,7 +3098,7 @@ msgstr "维护"
 msgid "Make"
 msgstr "创建"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:72
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:66
 msgid "Make a duplicate of this page."
 msgstr "复制此页。"
 
@@ -2926,7 +3128,7 @@ msgstr "匹配的搜索文本"
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:18
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:3
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:94
-#: zotonic_mod_admin/src/mod_admin.erl:550
+#: zotonic_mod_admin/src/mod_admin.erl:631
 #: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:100
 #: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:103
 #: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:113
@@ -3004,6 +3206,10 @@ msgstr "媒体处理执行器"
 msgid "Media updated."
 msgstr "媒体更新。"
 
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:26
+msgid "Members keep their personal settings."
+msgstr "成员将保留个人设置。"
+
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:262
 msgid "Metadata could not be removed safely from this image. The upload has been stopped."
 msgstr "无法安全地从该图片中删除元数据。上传已停止。"
@@ -3050,11 +3256,11 @@ msgstr "垂直镜像"
 msgid "Mobile"
 msgstr "手机"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:263
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:297
 msgid "Modification date, newest first"
 msgstr "修改日期，最新的在前"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:264
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:298
 msgid "Modification date, oldest first"
 msgstr "修改日期，最早的在前"
 
@@ -3064,14 +3270,14 @@ msgid "Modified"
 msgstr "修改时间"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:32
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:108
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:137
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:25
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:14
 msgid "Modified by"
 msgstr "修改者"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:29
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:105
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:134
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:24
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:13
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:82
@@ -3085,11 +3291,11 @@ msgstr "修改时间"
 msgid "Modified:"
 msgstr "修改时间："
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:58
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:52
 msgid "More"
 msgstr "更多"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:57
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:51
 msgid "More actions"
 msgstr "更多操作"
 
@@ -3101,9 +3307,19 @@ msgstr "下移内容块"
 msgid "Move block up"
 msgstr "向上移动块"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:27
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:29
+msgid "Move down"
+msgstr "向下移动"
+
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:23
 msgid "Move originals and extracted preview images into content-addressable storage. Redundant local and remote copies are cleaned up in the background. Remote files without a checksum are skipped; no files are downloaded to calculate checksums."
 msgstr "将原始文件和提取的预览图像移动到内容可寻址存储中。冗余的本地和远程副本将在后台被清理。没有校验和的远程文件将被跳过；不会下载任何文件来计算校验和。"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:23
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:25
+msgid "Move up"
+msgstr "向上移动"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:205
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:206
@@ -3125,6 +3341,14 @@ msgstr "发票抬头"
 #: zotonic_mod_mailinglist/priv/templates/admin_mailing_status.tpl:24
 msgid "Need more help?"
 msgstr "更多帮助？"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:59
+#: zotonic_mod_admin/src/mod_admin.erl:579
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:35
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:56
+msgid "Needs attention"
+msgstr "需要关注"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_connections.tpl:3
 #: zotonic_mod_admin/priv/templates/_admin_status_connections.tpl:7
@@ -3153,7 +3377,7 @@ msgstr "下一页 &gt;"
 msgid "Next due"
 msgstr "下次到期"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:34
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:28
 msgid "Next in category:"
 msgstr "分类中的下一页："
 
@@ -3174,9 +3398,18 @@ msgstr "没有连接的图像。"
 msgid "No features are enabled for this meta-resource."
 msgstr "该元资源没有启用任何功能。"
 
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:87
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:101
 msgid "No items"
 msgstr "无内容"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:14
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:36
+msgid "No matching pages"
+msgstr "没有匹配的页面"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:22
+msgid "No matching queries. Try another title or ID."
+msgstr "没有匹配的查询。请尝试其他标题或 ID。"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.media.tpl:55
 msgid "No media content."
@@ -3186,7 +3419,7 @@ msgstr "没有媒体内容。"
 msgid "No media found."
 msgstr "没有找到媒体。"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:238
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:272
 msgid "No medium"
 msgstr "无媒体文件"
 
@@ -3197,7 +3430,7 @@ msgstr "未发现其他页面"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_loop.tpl:20
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_results_loop.tpl:12
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:144
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:173
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:48
 #: zotonic_mod_admin_merge/priv/templates/_merge_find_results_loop.tpl:10
 msgid "No pages found."
@@ -3207,6 +3440,10 @@ msgstr "没有找到页面。"
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:52
 msgid "No pages selected"
 msgstr "未选择页面"
+
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:49
+msgid "No pinned pages."
+msgstr "没有固定的页面。"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:5
 msgid "No problems found."
@@ -3220,16 +3457,16 @@ msgstr "没结果。"
 msgid "Normal"
 msgstr "正常"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:216
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:250
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:68
 msgid "Not dependent"
 msgstr "不依赖"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:183
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:217
 msgid "Not featured"
 msgstr "未推荐"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:194
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:228
 msgid "Not findable"
 msgstr "不可被搜索到"
 
@@ -3237,7 +3474,7 @@ msgstr "不可被搜索到"
 msgid "Not indexed by search engines"
 msgstr "不被搜索引擎索引"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:205
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:239
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:57
 msgid "Not protected"
 msgstr "不受保护"
@@ -3250,13 +3487,17 @@ msgstr "未报告"
 msgid "Not running"
 msgstr "未运行"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:129
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:163
 msgid "Ongoing"
 msgstr "进行中"
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:108
 msgid "Only system administrators can close node connections."
 msgstr "只有系统管理员才能关闭节点连接。"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:10
+msgid "Only you can see this panel. It shows the first five pages matching your current filters and sort order."
+msgstr "只有你能看到此面板。它会按当前的筛选条件和排序方式显示前五个匹配的页面。"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_info_directory.tpl:3
 msgid "Open"
@@ -3298,11 +3539,11 @@ msgstr "PDF元数据提取"
 msgid "Page block"
 msgstr "页面块"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:163
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:197
 msgid "Page connected from"
 msgstr "连接来源页面"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:154
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:188
 msgid "Page connected to"
 msgstr "与该页面相关的页面"
 
@@ -3337,9 +3578,13 @@ msgid "Page to connect to"
 msgstr "要连接的页面"
 
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:3
-#: zotonic_mod_admin/src/mod_admin.erl:545
+#: zotonic_mod_admin/src/mod_admin.erl:626
 msgid "Pages"
 msgstr "页面"
+
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:64
+msgid "Pages expiring in the next 7 days"
+msgstr "未来7天内即将过期的页面"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_description.tpl:4
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_description.tpl:9
@@ -3349,6 +3594,18 @@ msgstr "用于以下关系的页面："
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:84
 msgid "Pages overview"
 msgstr "页面概览"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:18
+msgid "Panel settings"
+msgstr "面板设置"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:38
+msgid "Panels"
+msgstr "面板"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:53
+msgid "Panels follow changes to the query. Each person sees only the results they can access."
+msgstr "面板会根据查询内容的变更而更新。每个人只能看到自己有权访问的结果。"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_parent_collections.tpl:5
 msgid "Part of collection:"
@@ -3363,6 +3620,19 @@ msgstr "个人姓名"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:215
 msgid "Phone number for invoices"
 msgstr "发票电话号码"
+
+#: zotonic_mod_admin/priv/templates/_admin_pin_menu.tpl:5
+msgid "Pin page"
+msgstr "固定页面"
+
+#: zotonic_mod_admin/priv/templates/_admin_pin_menu.tpl:9
+msgid "Pin page to"
+msgstr "将此页面固定到"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_pins.tpl:4
+#: zotonic_mod_admin/src/mod_admin.erl:577
+msgid "Pinned pages"
+msgstr "已固定的页面"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_update_pivot_count.tpl:8
 msgid "Pivot queue count size:"
@@ -3413,9 +3683,17 @@ msgstr "预览"
 msgid "Preview cleanup"
 msgstr "预览清理"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:30
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:15
+msgid "Preview results"
+msgstr "预览结果"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:24
 msgid "Previous in category:"
 msgstr "分类中的上一页："
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:11
+msgid "Problems"
+msgstr "问题"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:2
 msgid "Proceed with care:"
@@ -3429,14 +3707,14 @@ msgstr "保护"
 msgid "Protect from deletion"
 msgstr "保护避免被删除"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:200
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:204
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:234
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:238
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:52
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:56
 msgid "Protected"
 msgstr "受保护"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:38
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:39
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_flags.tpl:2
 msgid "Protected, not deletable"
 msgstr "受保护，不可删除"
@@ -3453,13 +3731,17 @@ msgstr "发布日期范围"
 msgid "Publication period"
 msgstr "发布时间范围"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:14
+msgid "Publication schedule"
+msgstr "发布计划"
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:6
 msgid "Publish this page"
 msgstr "发布本页面"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:50
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:248
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:47
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:41
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:102
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:48
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:52
@@ -3471,30 +3753,32 @@ msgstr "发布本页面"
 msgid "Published"
 msgstr "已发布"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:267
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:301
 msgid "Published ends, newest first"
 msgstr "发布结束日期，由新到旧"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:268
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:302
 msgid "Published ends, oldest first"
 msgstr "发布结束日期，由旧到新"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:99
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:128
 msgid "Published on"
 msgstr "发表于"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:265
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:299
 msgid "Published on, newest first"
 msgstr "发布于，最新的在前"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:266
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:300
 msgid "Published on, oldest first"
 msgstr "发表于，最早的在前"
 
-#: zotonic_mod_admin/src/mod_admin.erl:555
+#: zotonic_mod_admin/src/mod_admin.erl:636
 msgid "Queries"
 msgstr "查询"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:9
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:10
 #: zotonic_mod_admin/priv/templates/_admin_edit_content.query.tpl:19
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:19
 msgid "Query"
@@ -3533,6 +3817,11 @@ msgstr "重建检索索引"
 msgid "Recent referrers"
 msgstr "最近引用此页面的页面"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_recent_work.tpl:15
+#: zotonic_mod_admin/src/mod_admin.erl:573
+msgid "Recently edited by me"
+msgstr "最近由我编辑"
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_website.tpl:27
 msgid "Redirect to above website on page view"
 msgstr "查看页面时重定向到上述网站"
@@ -3541,7 +3830,7 @@ msgstr "查看页面时重定向到上述网站"
 msgid "Redirect to website on page view"
 msgstr "查看页面时重定向到网站"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:75
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:76
 msgid "Referrers"
 msgstr "引用来源"
 
@@ -3609,7 +3898,15 @@ msgstr "每个运行器的仪表盘上均可查看远程沙箱隔离和队列详
 msgid "Remove"
 msgstr "删除"
 
-#: zotonic_mod_admin/src/mod_admin.erl:1206
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:35
+msgid "Remove panel"
+msgstr "移除面板"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:70
+msgid "Remove these shared settings and restore the inherited layout?"
+msgstr "删除这些共享设置并恢复继承的布局吗？"
+
+#: zotonic_mod_admin/src/mod_admin.erl:1378
 msgid "Removed the connection to"
 msgstr "已移除指向以下页面的连接："
 
@@ -3623,6 +3920,23 @@ msgstr "替换"
 msgid "Replace current medium"
 msgstr "替换这个媒体条目"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:15
+msgid "Reset panel"
+msgstr "重置面板"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:69
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:71
+msgid "Reset shared defaults"
+msgstr "重置共享默认设置"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:60
+msgid "Reset to"
+msgstr "重置为"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:14
+msgid "Reset visibility and settings"
+msgstr "重置可见性与设置"
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_preview.tpl:4
 msgid "Resize Live view"
 msgstr "调整实时预览大小"
@@ -3634,6 +3948,20 @@ msgstr "资源"
 #: zotonic_mod_admin/priv/templates/_admin_edit_meta_features.tpl:9
 msgid "Resources in the <i>meta</i> category can have 'features': certain resource properties that decide what to show or hide on certain pages in the admin. If this box is empty, no features are enabled for this meta-resource."
 msgstr "<i>元</i> 类别中的资源可以有 \"功能\"：某些资源属性决定了在管理员的某些页面上显示或隐藏什么。如果该框为空，则该元资源没有启用任何功能。"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:73
+msgid "Restore defaults"
+msgstr "恢复默认设置"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:62
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:71
+#: zotonic_mod_mailinglist/priv/templates/_mailing_runs.tpl:8
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:6
+#: zotonic_mod_survey/priv/templates/_admin_frontend_edit.survey.tpl:9
+#: zotonic_mod_survey/priv/templates/_admin_survey_results_tab.tpl:7
+#: zotonic_mod_survey/priv/templates/_survey_results.tpl:6
+msgid "Results"
+msgstr "结果"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_update_pivot_count.tpl:85
 msgid "Retrieving status..."
@@ -3711,17 +4039,26 @@ msgstr "虽然提供了沙箱隔离功能，但该功能已被禁用。媒体处
 msgid "Sandbox isolation is not supported on this system. Local media commands run without isolation."
 msgstr "该系统不支持沙盒隔离。本地媒体命令将在无隔离状态下运行。"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:14
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:11
 #: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
 msgid "Save &amp; view"
 msgstr "保存并查看"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:17
-msgid "Save and view the page."
-msgstr "保存并查看本页面。"
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:97
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:99
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:17
+msgid "Save as admin query"
+msgstr "保存为管理员查询"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:17
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:2
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:84
+msgid "Save search"
+msgstr "保存搜索"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:77
+msgid "Save shared defaults"
+msgstr "保存共享默认设置"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:2
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:141
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:86
 msgid "Save this page."
@@ -3731,21 +4068,33 @@ msgstr "保存本页面。"
 msgid "Save to see your changes"
 msgstr "保存以查看更改"
 
-#: zotonic_mod_admin/src/mod_admin.erl:1024
+#: zotonic_mod_admin/src/mod_admin.erl:1178
 msgid "Scheduled a background task to check all refers connections."
 msgstr "已安排后台任务，检查所有 refers 关联。"
+
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:65
+msgid "Scheduled publications"
+msgstr "计划发布的内容"
 
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:37
 msgid "Scheduled tasks"
 msgstr "计划任务"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:294
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:328
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:38
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:36
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:66
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:9
 msgid "Search"
 msgstr "搜索"
+
+#: zotonic_mod_admin/src/mod_admin.erl:797
+msgid "Search added to your dashboard."
+msgstr "已将搜索添加到你的仪表盘。"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:51
+msgid "Search by title or resource ID"
+msgstr "按标题或资源 ID 搜索"
 
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:29
 msgid "Search indexing"
@@ -3784,6 +4133,10 @@ msgstr "搜索结果"
 msgid "Search..."
 msgstr "搜索..."
 
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:52
+msgid "Searching…"
+msgstr "正在搜索…"
+
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:60
 msgid "Security directory"
 msgstr "安全目录"
@@ -3816,11 +4169,19 @@ msgstr "选择一个谓词，查找可能引用此页面的页面。"
 msgid "Select a predicate to find pages this page can connect to."
 msgstr "选择一个谓词，以查找本页面可以链接到的页面。"
 
-#: zotonic_mod_admin/src/mod_admin.erl:1014
+#: zotonic_mod_admin/src/mod_admin.erl:1168
 msgid "Select both a visible page and a valid predicate for each connection."
 msgstr "为每个连接同时选择一个可见页面和一个有效的谓词。"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:80
+#: zotonic_mod_admin/priv/templates/admin.tpl:11
+msgid "Select dashboard"
+msgstr "选择仪表盘"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:32
+msgid "Select panels to show. Drag the handles or use the arrows to reorder them."
+msgstr "选择要显示的面板。拖动控制柄或使用箭头来调整它们的顺序。"
+
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:109
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:135
 msgid "Selected"
 msgstr "已选择"
@@ -3858,7 +4219,11 @@ msgstr "短标题"
 msgid "Show address on edit page"
 msgstr "在编辑页面显示地址"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:67
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:10
+msgid "Show all"
+msgstr "显示全部"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:68
 msgid "Show all {title} pages"
 msgstr "显示“{title}”类别中的所有页面"
 
@@ -3904,6 +4269,15 @@ msgstr "网站缓存"
 msgid "Site config files"
 msgstr "站点配置文件"
 
+#: zotonic_mod_admin/src/models/m_admin_dashboard.erl:292
+msgid "Site configuration and module defaults"
+msgstr "站点配置和模块默认设置"
+
+#: zotonic_mod_admin/src/models/m_admin_dashboard.erl:315
+#: zotonic_mod_admin/src/models/m_admin_dashboard.erl:330
+msgid "Site dashboard"
+msgstr "网站仪表盘"
+
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:66
 msgid "Site datamodel"
 msgstr "站点数据模型"
@@ -3928,7 +4302,7 @@ msgstr "一些磁盘几乎已满。"
 msgid "Some images, PDFs, audio and video are presented in a single language. Here you can select this language."
 msgstr "某些图像、PDF、音频和视频只使用一种语言。你可以在此选择该语言。"
 
-#: zotonic_mod_admin/src/mod_admin.erl:1012
+#: zotonic_mod_admin/src/mod_admin.erl:1166
 msgid "Some pages or connections could not be updated. Check your permissions. Other changes may have been saved."
 msgstr "部分页面或连接无法更新。请检查权限。其他更改可能已保存。"
 
@@ -3940,31 +4314,31 @@ msgstr "一些任务正在重试。<br>总错误： {total}<br>单个任务最�
 msgid "Something went wrong. Sorry."
 msgstr "出错了。"
 
-#: zotonic_mod_admin/src/mod_admin.erl:933
+#: zotonic_mod_admin/src/mod_admin.erl:1087
 msgid "Sorry, could not handle this filename."
 msgstr "抱歉，无法处理此文件名。"
 
-#: zotonic_mod_admin/src/mod_admin.erl:972
+#: zotonic_mod_admin/src/mod_admin.erl:1126
 msgid "Sorry, could not move the file to the drop folder."
 msgstr "抱歉，无法将文件移到接收文件夹。"
 
-#: zotonic_mod_admin/src/mod_admin.erl:1026
-#: zotonic_mod_admin/src/mod_admin.erl:1037
+#: zotonic_mod_admin/src/mod_admin.erl:1180
+#: zotonic_mod_admin/src/mod_admin.erl:1191
 #: zotonic_mod_menu/src/mod_menu.erl:133
 msgid "Sorry, only an admin is allowed to do this"
 msgstr "抱歉，只有管理员可以执行此操作"
 
-#: zotonic_mod_admin/src/mod_admin.erl:908
-#: zotonic_mod_admin/src/mod_admin.erl:919
+#: zotonic_mod_admin/src/mod_admin.erl:1062
+#: zotonic_mod_admin/src/mod_admin.erl:1073
 msgid "Sorry, that page is unknown."
 msgstr "抱歉，该页面未知。"
 
-#: zotonic_mod_admin/src/mod_admin.erl:910
-#: zotonic_mod_admin/src/mod_admin.erl:921
+#: zotonic_mod_admin/src/mod_admin.erl:1064
+#: zotonic_mod_admin/src/mod_admin.erl:1075
 msgid "Sorry, you are not allowed to edit notes."
 msgstr "抱歉，你无权编辑备注。"
 
-#: zotonic_mod_admin/src/mod_admin.erl:976
+#: zotonic_mod_admin/src/mod_admin.erl:1130
 msgid "Sorry, you are not allowed to upload drop folder files."
 msgstr "抱歉，你无权向接收文件夹上传文件。"
 
@@ -3972,21 +4346,25 @@ msgstr "抱歉，你无权向接收文件夹上传文件。"
 msgid "Sorry, you don't have permission to add the connection."
 msgstr "对不起，你没有添加连接的权限。"
 
-#: zotonic_mod_admin/src/mod_admin.erl:1188
+#: zotonic_mod_admin/src/mod_admin.erl:1360
 msgid "Sorry, you have no permission to add the connection."
 msgstr "对不起，你没有权限添加连接。"
 
-#: zotonic_mod_admin/src/mod_admin.erl:1190
+#: zotonic_mod_admin/src/mod_admin.erl:1362
 msgid "Sorry, you have no permission to delete the connection."
 msgstr "抱歉，你没有删除连接的权限。"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:256
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:290
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:46
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:49
 msgid "Sort by"
 msgstr "排序方式"
 
-#: zotonic_mod_admin/src/mod_admin.erl:665
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:49
+msgid "Standard"
+msgstr "标准"
+
+#: zotonic_mod_admin/src/mod_admin.erl:746
 msgid "Standard page block types"
 msgstr "标准页块类型"
 
@@ -4012,13 +4390,13 @@ msgstr "州或省"
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:6
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:3
-#: zotonic_mod_admin/src/mod_admin.erl:603
+#: zotonic_mod_admin/src/mod_admin.erl:684
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:37
 #: zotonic_mod_base/priv/templates/_session_info.tpl:12
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:221
 #: zotonic_mod_import_feed/priv/templates/admin_import_feed.tpl:42
 #: zotonic_mod_import_feed/priv/templates/admin_import_feed_edit.tpl:50
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:111
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:117
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:11
 #: zotonic_mod_mailinglist/priv/templates/_mailing_runs.tpl:7
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:57
@@ -4058,7 +4436,7 @@ msgstr "街道地址"
 msgid "Street Line 2"
 msgstr "街道地址(续)"
 
-#: zotonic_mod_admin/src/mod_admin.erl:571
+#: zotonic_mod_admin/src/mod_admin.erl:652
 msgid "Structure"
 msgstr "架构"
 
@@ -4112,7 +4490,7 @@ msgstr "姓氏前缀"
 msgid "Suspended"
 msgstr "暂停"
 
-#: zotonic_mod_admin/src/mod_admin.erl:597
+#: zotonic_mod_admin/src/mod_admin.erl:678
 msgid "System"
 msgstr "系统"
 
@@ -4123,7 +4501,7 @@ msgstr "系统管理"
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:6
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:2
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:5
-#: zotonic_mod_admin/src/mod_admin.erl:615
+#: zotonic_mod_admin/src/mod_admin.erl:696
 msgid "System information"
 msgstr "系统信息"
 
@@ -4164,7 +4542,7 @@ msgstr "测试查询"
 msgid "Text"
 msgstr "文本"
 
-#: zotonic_mod_admin/src/mod_admin.erl:667
+#: zotonic_mod_admin/src/mod_admin.erl:748
 msgid "Text | a (rich) text block"
 msgstr "文本 | （富）文本块"
 
@@ -4225,6 +4603,10 @@ msgstr "URL 中<em>语言代码之后</em>的路径；如果留空，则使用�
 msgid "The query could not be parsed, check the syntax."
 msgstr "查询无法解析，请检查语法。"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:35
+msgid "The query resource will be kept."
+msgstr "该查询资源将被保留。"
+
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:16
 msgid "The query text is empty."
 msgstr "查询文本为空。"
@@ -4278,6 +4660,10 @@ msgstr "已经有一个页面用这个名字。"
 msgid "There is an error in the query:"
 msgstr "查询有误："
 
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:23
+msgid "These defaults apply across the site. Group and personal settings take precedence."
+msgstr "这些默认设置适用于整个网站。组设置和个人设置具有优先权。"
+
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:57
 msgid "These listeners are shared by all sites on this Zotonic node. Running means the local listener is active; it does not confirm external reachability."
 msgstr "该 Zotonic 节点上的所有站点都共享这些监听器。运行状态表示本地监听器处于活动状态；这并不意味着外部可访问性已得到确认。"
@@ -4293,6 +4679,10 @@ msgstr "操作不可以撤销，页面会永远丢失。"
 #: zotonic_mod_admin/src/actions/action_admin_link.erl:114
 msgid "This connection already exists."
 msgstr "这个连接已经存在。"
+
+#: zotonic_mod_admin/src/mod_admin.erl:1202
+msgid "This dashboard is no longer available."
+msgstr "该仪表盘已不可用。"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:270
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:214
@@ -4380,6 +4770,10 @@ msgstr "此页面来自另一个网站。原文可以在"
 msgid "This page path is in use by another page."
 msgstr "此页面路径正被另一个页面使用。"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:16
+msgid "This query is no longer available."
+msgstr "该查询已不可用。"
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:89
 msgid "This resource was created by the module"
 msgstr "这个资源的创建模块是"
@@ -4392,10 +4786,18 @@ msgstr "该运行器不会报告 FFmpeg 的功能。"
 msgid "This runs the site's schema installation again and stops and restarts the site. Your existing data will be preserved. Continue?"
 msgstr "这会再次安装站点的数据库架构，并停止和重启站点。现有数据将保留。要继续吗？"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:41
+msgid "This search is no longer available."
+msgstr "此搜索已不可用。"
+
 #: zotonic_mod_admin/priv/templates/_admin_maintenance_panel.tpl:3
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:25
 msgid "This site"
 msgstr "本网站"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:52
+msgid "Thumbnails"
+msgstr "缩略图"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:65
 msgid "Till"
@@ -4411,7 +4813,7 @@ msgstr "试图从网站获取数据时超时。"
 #: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:12
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:36
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:93
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:122
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:152
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:21
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_predicate_new.tpl:9
@@ -4479,7 +4881,7 @@ msgstr "不可用"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:79
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:80
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:83
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:247
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:281
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:29
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer_new.tpl:13
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer_new.tpl:14
@@ -4497,6 +4899,17 @@ msgstr "唯一 URI"
 msgid "Unlimited"
 msgstr "无限制"
 
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:32
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:35
+#: zotonic_mod_admin/priv/templates/_admin_pin_menu.tpl:21
+msgid "Unpin"
+msgstr "取消固定"
+
+#: zotonic_mod_admin/priv/templates/_admin_pin_confirm.tpl:1
+msgid "Unpin “{title}” from “{list}”?"
+msgstr "要取消“{title}”在“{list}”中的固定状态吗？"
+
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:53
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:22
 #: zotonic_mod_admin/priv/templates/_rsc_edge_item_detailed.tpl:17
@@ -4505,15 +4918,28 @@ msgstr "无限制"
 msgid "Unpublished"
 msgstr "未发表"
 
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:63
+msgid "Unpublished pages I created"
+msgstr "我创建的未发布页面"
+
 #: zotonic_mod_admin/priv/templates/_admin_status_media.tpl:61
 msgid "Unreachable"
 msgstr "无法联系"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:56
+msgid "Unsaved changes"
+msgstr "未保存的更改"
+
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_results_item.tpl:29
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:5
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_results.tpl:14
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:32
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_connection.tpl:19
-#: zotonic_mod_admin/src/mod_admin.erl:1196
+#: zotonic_mod_admin/priv/templates/_admin_pin_confirm.tpl:1
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:10
+#: zotonic_mod_admin/src/mod_admin.erl:1368
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:118
 #: zotonic_mod_admin/src/actions/action_admin_dialog_edit_basics.erl:182
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:8
@@ -4524,7 +4950,7 @@ msgstr "无法联系"
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:52
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:58
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:39
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:7
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:16
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:15
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:31
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_email_lookup.tpl:68
@@ -4545,18 +4971,19 @@ msgstr "未命名"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:25
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:30
-#: zotonic_mod_admin/src/mod_admin.erl:648
+#: zotonic_mod_admin/src/mod_admin.erl:729
+#: zotonic_mod_admin/src/models/m_admin_dashboard_query.erl:94
 msgid "Untitled query"
 msgstr "未命名的查询"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:125
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:159
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:37
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:60
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:75
 msgid "Upcoming"
 msgstr "即将开始"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:82
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:111
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:112
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:137
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer.tpl:16
@@ -4618,9 +5045,17 @@ msgstr "上传于"
 msgid "Use the autocompleter to search the media in this site."
 msgstr "使用自动完成来搜索本站点的媒体。"
 
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:51
+msgid "Use the star next to a page’s title in the editor to pin it here."
+msgstr "在编辑器中，点击页面标题旁边的星号，即可将其固定在此处。"
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_person.tpl:12
 msgid "Use the title of the base content for the display name of this person."
 msgstr "基本内容的标题会做为人员的显示名字。"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:31
+msgid "Use the undo buttons to restore inherited settings, then save."
+msgstr "使用“撤销”按钮恢复继承的设置，然后保存。"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:61
 msgid "Use these operations to repair installation data, not for routine maintenance."
@@ -4638,11 +5073,11 @@ msgstr "使用“连接”设置。即使与本页面断开连接，已连接的
 msgid "Valid for:"
 msgstr "适用于："
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish_view.tpl:2
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:31
-#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:15
+#: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:7
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:21
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:146
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
@@ -4657,7 +5092,7 @@ msgid "View"
 msgstr "查看"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:25
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:71
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:72
 #: zotonic_mod_admin/priv/templates/_rsc_edge_list.tpl:27
 msgid "View all connections"
 msgstr "查看所有连接"
@@ -4667,19 +5102,19 @@ msgid "View all pages from this category"
 msgstr "查看此类别的所有页面"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:23
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:74
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:75
 msgid "View all referrers"
 msgstr "查看所有引用"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:77
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:78
 msgid "View connection graph"
 msgstr "查看连接图"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:89
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:83
 msgid "View format (opens in a new tab)"
 msgstr "查看格式（在新标签页中打开）"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:58
 msgid "View page in new tab"
 msgstr "在新标签页中查看该页面"
 
@@ -4688,13 +5123,17 @@ msgstr "在新标签页中查看该页面"
 msgid "View status"
 msgstr "查看状态"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_edit_floating_buttons.tpl:4
-#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:18
+#: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:7
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:24
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:144
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:90
 msgid "View the page."
 msgstr "查看该页面。"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:23
+msgid "View the page. You have unsaved changes."
+msgstr "查看该页面。你有未保存的更改。"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_info_directory.tpl:3
 msgid "View this directory in the file manager on the Zotonic server's desktop"
@@ -4751,6 +5190,10 @@ msgstr "工作目录"
 msgid "Y-m-d H:i"
 msgstr "Y-m-d H:i"
 
+#: zotonic_mod_admin/src/mod_admin.erl:799
+msgid "You already have a search with this name."
+msgstr "你已经有一个同名的搜索了。"
+
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:6
 msgid "You are editing a:"
 msgstr "你正在编辑："
@@ -4778,6 +5221,14 @@ msgstr "你没有权限删除此页面。"
 #: zotonic_mod_admin_merge/priv/templates/admin_merge.tpl:26
 msgid "You are not allowed to edit this page."
 msgstr "你没有权限编辑此页面。"
+
+#: zotonic_mod_admin/src/mod_admin.erl:1211
+msgid "You cannot change this dashboard."
+msgstr "你无法更改此仪表盘。"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:86
+msgid "You cannot customize this dashboard."
+msgstr "你无法自定义此仪表盘。"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:256
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:166
@@ -4807,6 +5258,14 @@ msgstr "没有上传这个文件类型的权限。"
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:131
 msgid "You don’t have permission to perform this action."
 msgstr "你没有权限执行这个动作。"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_view.tpl:7
+msgid "You have unsaved changes. Do you want to save them before viewing the page?"
+msgstr "你有未保存的更改。是否要在查看该页面之前先保存这些更改？"
+
+#: zotonic_mod_admin/priv/templates/admin.tpl:45
+msgid "Your dashboard selection won’t be remembered because mod_tkvstore is disabled. Layout changes are still saved."
+msgstr "由于 mod_tkvstore 已被禁用，你的仪表盘选择将不会被记住。但布局更改仍会被保存。"
 
 #: zotonic_mod_admin/src/controllers/controller_admin_edit.erl:188
 msgid "Your search query is invalid. Please correct it before saving."
@@ -4841,9 +5300,9 @@ msgstr "由"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:52
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:53
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:130
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:131
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:132
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:159
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:160
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:161
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:185
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:188
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:35
@@ -4877,11 +5336,12 @@ msgid "e.g. might change"
 msgstr "如：可能改变"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:58
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:137
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:166
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:21
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:203
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:40
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:69
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:77
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:83
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:91
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:38
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:113
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:57
@@ -4941,9 +5401,12 @@ msgstr "页面块"
 msgid "pixels"
 msgstr "像素"
 
+#: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:6
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:87
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:20
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:22
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:26
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:28
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:30
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:32
 msgid "show all"
 msgstr "显示所有"
 
@@ -4955,8 +5418,8 @@ msgstr "系统内容"
 msgid "undo"
 msgstr "撤销"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:35
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:59
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:36
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:60
 #: zotonic_mod_admin/priv/templates/_choose_media.tpl:9
 #: zotonic_mod_admin/priv/templates/_rsc_edge_item.tpl:9
 #: zotonic_mod_admin/priv/templates/_rsc_edge_item_detailed.tpl:11
@@ -4970,10 +5433,11 @@ msgid "uploaded on"
 msgstr "上传时间"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:57
-#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:136
+#: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:165
+#: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:19
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:39
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:68
-#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:76
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:82
+#: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:90
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:37
 #: zotonic_mod_comment/priv/templates/admin_comments.tpl:36
 #: zotonic_mod_search/priv/templates/_search_view_list_item.media.tpl:17
@@ -5706,12 +6170,6 @@ msgstr "(你自己)"
 msgid "A secure password is prefilled, replace if needed."
 msgstr "预先填好安全密码，需要时更换。"
 
-#: zotonic_mod_admin_identity/priv/templates/_admin_identity_email.tpl:11
-#: zotonic_mod_menu/priv/templates/admin_menu_hierarchy.tpl:28
-#: zotonic_mod_translation/priv/templates/_dialog_language_edit_detail_item.tpl:25
-msgid "Add"
-msgstr "添加"
-
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:63
 msgid "Add a new user"
 msgstr "添加新用户"
@@ -5744,7 +6202,7 @@ msgstr "你确定要删除这条记录吗？"
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:45
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:99
 #: zotonic_mod_logging/priv/templates/admin_log_csp.tpl:36
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:159
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:166
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_email_lookup.tpl:11
 msgid "Blocked"
 msgstr "已屏蔽"
@@ -7188,6 +7646,11 @@ msgstr "网站地图"
 msgid "The agent endpoints always use anonymous permissions. Existing compatibility APIs apply the caller's permissions. They return only accessible information and keep their existing indexing headers. Content and media may have their own licenses; preserve attribution and follow the stated terms."
 msgstr "代理端点始终使用匿名权限。现有的兼容性 API 会应用调用者的权限。它们仅返回可访问的信息，并保留现有的索引标头。内容和媒体可能有其自身的许可协议；请保留署名信息并遵守所述条款。"
 
+#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:19
+msgctxt "traffic guard statistics"
+msgid "Guard attempts are shown separately and are excluded from the total."
+msgstr "Traffic Guard 记录的尝试次数单独显示，不计入总数。"
+
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_status.tpl:60
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:29
 msgid "1 day"
@@ -7260,7 +7723,7 @@ msgstr "允许的值（以逗号分隔）"
 msgid "Allowed values:"
 msgstr "允许的值："
 
-#: zotonic_mod_analytics/src/mod_analytics.erl:353
+#: zotonic_mod_analytics/src/mod_analytics.erl:373
 msgid "An equivalent analytics measurement already exists."
 msgstr "已经存在一种等效的分析指标。"
 
@@ -7271,7 +7734,7 @@ msgstr "分析"
 #: zotonic_mod_analytics/priv/templates/_admin_config_privacy_panel.tpl:4
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:2
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:7
-#: zotonic_mod_analytics/src/mod_analytics.erl:282
+#: zotonic_mod_analytics/src/mod_analytics.erl:302
 msgid "Analytics configuration"
 msgstr "分析配置"
 
@@ -7342,11 +7805,11 @@ msgstr "机密请求——页面、API 及其他分发类型"
 msgid "Configure analytics measurements"
 msgstr "配置分析指标"
 
-#: zotonic_mod_analytics/src/mod_analytics.erl:321
+#: zotonic_mod_analytics/src/mod_analytics.erl:341
 msgid "Could not delete the analytics measurement."
 msgstr "无法删除分析指标。"
 
-#: zotonic_mod_analytics/src/mod_analytics.erl:354
+#: zotonic_mod_analytics/src/mod_analytics.erl:374
 msgid "Could not save. Check the event, breakdown and filter values."
 msgstr "无法保存。请检查事件、分类和筛选条件。"
 
@@ -7392,6 +7855,15 @@ msgstr "描述该分析指标所追踪的活动"
 msgid "Detail"
 msgstr "详情"
 
+#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:5
+#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:14
+#: zotonic_mod_mailinglist/priv/templates/_mailing_email_history.tpl:10
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:12
+#: zotonic_mod_site_update/priv/templates/_site_deploy_commit.tpl:9
+#: zotonic_mod_translation/priv/templates/_translation_language_status.tpl:43
+msgid "Details"
+msgstr "细节"
+
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_dimension_options.tpl:4
 msgid "Device — phone, tablet, desktop or unknown"
 msgstr "设备——手机、平板电脑、台式机或未知"
@@ -7400,17 +7872,13 @@ msgstr "设备——手机、平板电脑、台式机或未知"
 msgid "Display order"
 msgstr "显示顺序"
 
-#: zotonic_mod_analytics/src/mod_analytics.erl:327
+#: zotonic_mod_analytics/src/mod_analytics.erl:347
 msgid "Display order saved."
 msgstr "显示顺序已保存。"
 
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:14
 msgid "Drag analytics measurements to set their order on the dashboard. Changes are saved immediately."
 msgstr "将分析指标拖动到仪表盘上，以调整其排列顺序。更改将立即保存。"
-
-#: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:21
-msgid "Drag to reorder"
-msgstr "拖动以重新排序"
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_status.tpl:47
 msgid "Dropped updates can result from overload, expired events, configuration changes or failed writes. This is a diagnostic count, not an exact count of lost page views. Incomplete periods are marked in reports."
@@ -7544,10 +8012,11 @@ msgid "History detail and retention"
 msgstr "历史记录详情与保留"
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_panel.tpl:67
+#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:23
 msgid "Includes incomplete or unrecorded intervals"
 msgstr "包括不完整的或未记录的间隔"
 
-#: zotonic_mod_analytics/src/models/m_analytics.erl:363
+#: zotonic_mod_analytics/src/models/m_analytics.erl:381
 msgid "Invalid resource reference"
 msgstr "资源引用无效"
 
@@ -7664,7 +8133,7 @@ msgstr "页面请求 — 成功的公共 HTML 页面"
 msgid "Page — public resource ID"
 msgstr "页面 — 公共资源 ID"
 
-#: zotonic_mod_analytics/src/models/m_analytics.erl:346
+#: zotonic_mod_analytics/src/models/m_analytics.erl:364
 msgid "Pages without a resource ID"
 msgstr "没有资源 ID 的页面"
 
@@ -7774,7 +8243,7 @@ msgstr "简要说明"
 
 #: zotonic_mod_analytics/priv/templates/admin_analytics.tpl:2
 #: zotonic_mod_analytics/priv/templates/admin_analytics.tpl:8
-#: zotonic_mod_analytics/src/mod_analytics.erl:274
+#: zotonic_mod_analytics/src/mod_analytics.erl:294
 msgid "Site Analytics"
 msgstr "网站分析"
 
@@ -7826,11 +8295,11 @@ msgstr "已存储的时间区间 / 容量"
 msgid "Stored time intervals"
 msgstr "存储的时间间隔"
 
-#: zotonic_mod_analytics/src/mod_analytics.erl:329
+#: zotonic_mod_analytics/src/mod_analytics.erl:349
 msgid "The analytics measurements changed. Reloading their current display order."
 msgstr "分析指标已发生变化。正在重新加载当前的显示顺序。"
 
-#: zotonic_mod_analytics/src/mod_analytics.erl:352
+#: zotonic_mod_analytics/src/mod_analytics.erl:372
 msgid "This analytics measurement exceeds the storage budget."
 msgstr "此项分析指标超出了存储预算。"
 
@@ -7846,7 +8315,7 @@ msgstr "此事件架构不可用。"
 msgid "Traffic — crawler, other or unknown"
 msgstr "流量——爬虫、其他或未知"
 
-#: zotonic_mod_analytics/src/models/m_analytics.erl:361
+#: zotonic_mod_analytics/src/models/m_analytics.erl:379
 msgid "Unavailable content"
 msgstr "内容不可用"
 
@@ -7881,6 +8350,10 @@ msgstr "自启动以来丢失的更新"
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_panel.tpl:8
 msgid "events"
 msgstr "事件"
+
+#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:10
+msgid "events in the last 24 hours"
+msgstr "过去24小时内的事件"
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_status.tpl:18
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:22
@@ -8359,7 +8832,7 @@ msgstr "输入你的电子邮件地址，以接收重置密码的说明。"
 
 #: zotonic_mod_authentication/priv/templates/logon_service_error.tpl:10
 #: zotonic_mod_development/priv/templates/_development_template_xref.tpl:14
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:143
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:149
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:7
 #: zotonic_mod_survey/priv/templates/_survey_block_name_check.tpl:2
 #: zotonic_mod_websub/priv/templates/admin_websub.tpl:110
@@ -8951,7 +9424,7 @@ msgstr "可以启用数据库和上传文件的每日自动备份。备份在夜
 msgid "Back to the edit page"
 msgstr "回到编辑页面"
 
-#: zotonic_mod_backup/src/mod_backup.erl:338
+#: zotonic_mod_backup/src/mod_backup.erl:344
 msgid "Backup"
 msgstr "备份"
 
@@ -9005,7 +9478,7 @@ msgstr "无法启动备份，因为备份已在进行中。"
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:226
 #: zotonic_mod_logging/priv/templates/admin_log.tpl:21
 #: zotonic_mod_logging/priv/templates/admin_log_csp.tpl:34
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:136
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:142
 #: zotonic_mod_logging/priv/templates/admin_log_ui.tpl:22
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:16
 #: zotonic_mod_survey/src/models/m_survey.erl:977
@@ -9027,7 +9500,7 @@ msgstr "删除于"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:3
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:9
-#: zotonic_mod_backup/src/mod_backup.erl:351
+#: zotonic_mod_backup/src/mod_backup.erl:357
 msgid "Deleted pages"
 msgstr "删除的页面"
 
@@ -9361,7 +9834,7 @@ msgid "Uploaded to filestore"
 msgstr "上传到文件存储"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_backup_now.tpl:24
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:144
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:150
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:42
 msgid "Warning"
 msgstr "警告"
@@ -9492,11 +9965,6 @@ msgstr "浏览器市场份额数据"
 #: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:38
 msgid "CSV"
 msgstr "CSV"
-
-#: zotonic_mod_base/src/support/z_chart_svg.erl:451
-#: zotonic_mod_base/src/support/z_chart_svg.erl:453
-msgid "Chart"
-msgstr "图表"
 
 #: zotonic_mod_base/src/support/z_chart_svg.erl:1447
 msgid "Chart legend"
@@ -9764,7 +10232,7 @@ msgid "On this page you can test the connection of your browser to our server an
 msgstr "在此页面上，你可以测试浏览器与我们服务器的连接，以及整体互联网连接。"
 
 #: zotonic_mod_base/src/support/z_chart_svg.erl:358
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:134
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:140
 msgid "Other"
 msgstr "其他"
 
@@ -10244,10 +10712,6 @@ msgstr "Cookie 同意"
 #: zotonic_mod_cookie_consent/priv/templates/_admin_edit_content.name.cookie_consent.tpl:6
 msgid "Cookie consent settings"
 msgstr "Cookie 同意设置"
-
-#: zotonic_mod_cookie_consent/priv/templates/_cookie_consent.tpl:14
-msgid "Customize"
-msgstr "定制"
 
 #: zotonic_mod_cookie_consent/priv/templates/_cookie_consent.tpl:20
 msgid "Decline all"
@@ -11192,7 +11656,7 @@ msgstr "语法错误"
 #: zotonic_mod_development/priv/templates/_development_template_xref_inheritance.tpl:5
 #: zotonic_mod_development/priv/templates/admin_development_dispatch_details.tpl:76
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:223
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:135
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:141
 msgid "Template"
 msgstr "模版"
 
@@ -11915,7 +12379,7 @@ msgid "Returned by recipient"
 msgstr "由收件人退回"
 
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:225
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:132
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:138
 msgid "Sender"
 msgstr "发件人"
 
@@ -12376,11 +12840,6 @@ msgstr "保留本地文件？"
 #: zotonic_mod_filestore/priv/templates/_filestore_prolonged_errors.tpl:14
 msgid "Last error"
 msgstr "最后一个错误"
-
-#: zotonic_mod_filestore/priv/templates/admin_filestore.tpl:222
-#: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:20
-msgid "Loading…"
-msgstr "正在加载…"
 
 #: zotonic_mod_filestore/priv/templates/_filestore_statistics.tpl:8
 msgid "Local Files"
@@ -13333,14 +13792,6 @@ msgstr "已删除："
 msgid "Dependent media"
 msgstr "从属媒体"
 
-#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:14
-#: zotonic_mod_mailinglist/priv/templates/_mailing_email_history.tpl:10
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:12
-#: zotonic_mod_site_update/priv/templates/_site_deploy_commit.tpl:9
-#: zotonic_mod_translation/priv/templates/_translation_language_status.tpl:43
-msgid "Details"
-msgstr "细节"
-
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:34
 msgid "Development environment: local destinations and self-signed certificates are allowed."
 msgstr "开发环境：允许使用本地目标和自签名证书。"
@@ -14015,7 +14466,7 @@ msgstr "你已绑定 <strong>LinkedIn</strong> 账户。"
 msgid "Your LinkedIn Developer Network"
 msgstr "你的 LinkedIn 开发者网络"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:116
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:122
 msgid "<ul>\n"
 "                                            <li><b>Sending</b>: the email is being sent to the remote mailer</li>\n"
 "                           <li><b>Sent</b>: the email has been sent to the remote mailer</li>\n"
@@ -14037,7 +14488,7 @@ msgstr "<ul>\n"
 "                                            <li><b>已收到</b>：远程邮件服务器向我们发送了邮件</li>\n"
 "              </ul>"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:156
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:163
 msgid "Bounce"
 msgstr "退信"
 
@@ -14045,12 +14496,12 @@ msgstr "退信"
 msgid "Clear log"
 msgstr "清除日志"
 
-#: zotonic_mod_logging/src/mod_logging.erl:192
+#: zotonic_mod_logging/src/mod_logging.erl:194
 msgid "Cleared the CSP reports."
 msgstr "清除了 CSP 报告。"
 
 #: zotonic_mod_logging/priv/templates/admin_log_base.tpl:13
-#: zotonic_mod_logging/src/mod_logging.erl:363
+#: zotonic_mod_logging/src/mod_logging.erl:376
 msgid "Content-Security log"
 msgstr "内容安全日志"
 
@@ -14062,11 +14513,15 @@ msgstr "Content-Security-Policy 违规"
 msgid "Content-Security-Policy violations are reported to an open endpoint and can contain spam."
 msgstr "Content-Security-Policy 违规报告会发送到开放端点，可能包含垃圾信息。"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:146
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:152
 msgid "Debug"
 msgstr "调试"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:158
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:159
+msgid "Delivery problems in the last hour"
+msgstr "过去一小时内的邮件投递问题"
+
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:165
 msgid "Delivery retry"
 msgstr "投递重试"
 
@@ -14074,12 +14529,16 @@ msgstr "投递重试"
 msgid "Directive"
 msgstr "指令"
 
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:33
+msgid "Each message appears once, with its latest failure or pending retry in the last hour."
+msgstr "每条消息仅显示一次，并显示过去一小时内的最新失败记录或待重试状态。"
+
 #: zotonic_mod_logging/priv/templates/admin_log_base.tpl:12
-#: zotonic_mod_logging/src/mod_logging.erl:358
+#: zotonic_mod_logging/src/mod_logging.erl:371
 msgid "Email log"
 msgstr "Email 日志"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:39
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:45
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_email_lookup.tpl:8
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_email_status_flag.tpl:10
 msgid "Email status"
@@ -14089,12 +14548,12 @@ msgstr "电子邮件状态"
 msgid "Errors and other unexpected exceptions in the browser."
 msgstr "浏览器中的错误和其他意外异常。"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:114
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:128
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:120
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:134
 msgid "Explanation of email status"
 msgstr "电子邮件状态说明"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:157
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:164
 #: zotonic_mod_mailinglist/priv/templates/_mailing_recipient_status.tpl:6
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_status.tpl:14
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:112
@@ -14106,13 +14565,17 @@ msgstr "电子邮件状态说明"
 msgid "Failed"
 msgstr "失败"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:142
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:148
 msgid "Fatal"
 msgstr "致命"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:47
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:53
 msgid "Identities"
 msgstr "身份"
+
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:34
+msgid "If many addresses are affected, check the outgoing relay and the receiving servers’ replies for signs of blocklisting."
+msgstr "如果有多个地址受到影响，请检查外发中继和接收服务器的响应，查看是否有被列入黑名单的迹象。"
 
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:3
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:28
@@ -14128,7 +14591,7 @@ msgstr "最新报告的安全政策："
 msgid "Log messages"
 msgstr "日志消息"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:32
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:37
 msgid "Log of all outgoing and incoming email. For every email we log different states."
 msgstr "记录所有发出和收到的电子邮件。对于每封邮件，我们都会记录不同的状态。"
 
@@ -14136,11 +14599,11 @@ msgstr "记录所有发出和收到的电子邮件。对于每封邮件，我们
 msgid "Logging"
 msgstr "记录"
 
-#: zotonic_mod_logging/src/mod_logging.erl:350
+#: zotonic_mod_logging/src/mod_logging.erl:363
 msgid "Logs"
 msgstr "日志"
 
-#: zotonic_mod_logging/src/mod_logging.erl:353
+#: zotonic_mod_logging/src/mod_logging.erl:366
 msgid "Message Log"
 msgstr "消息日志"
 
@@ -14148,7 +14611,7 @@ msgstr "消息日志"
 msgid "Message log"
 msgstr "消息日志"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:130
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:136
 msgid "Message nr"
 msgstr "留言编号"
 
@@ -14162,16 +14625,16 @@ msgstr "系统和模块记录的信息。"
 
 #: zotonic_mod_logging/priv/templates/admin_log.tpl:61
 #: zotonic_mod_logging/priv/templates/admin_log_csp.tpl:74
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:200
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:207
 #: zotonic_mod_logging/priv/templates/admin_log_ui.tpl:61
 msgid "No log messages."
 msgstr "无日志消息。"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:160
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:167
 msgid "Received"
 msgstr "已收到"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:155
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:162
 msgid "Relayed"
 msgstr "中继的"
 
@@ -14183,7 +14646,7 @@ msgstr "已报告的 Content-Security-Policy 违规"
 msgid "Reporting URLs"
 msgstr "报告端点 URL"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:49
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:55
 msgid "Resources with email identity"
 msgstr "具有电子邮件身份的资源"
 
@@ -14191,7 +14654,7 @@ msgstr "具有电子邮件身份的资源"
 msgid "Samples"
 msgstr "示例"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:153
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:160
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_status.tpl:7
 msgid "Sending"
 msgstr "发送中"
@@ -14200,17 +14663,21 @@ msgstr "发送中"
 msgid "Sending…"
 msgstr "发送…"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:154
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:161
 #: zotonic_mod_mailinglist/priv/templates/_mailing_recipient_status.tpl:5
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_summary.tpl:2
 msgid "Sent"
 msgstr "已发送"
 
 #: zotonic_mod_logging/priv/templates/admin_log.tpl:22
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:109
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:115
 #: zotonic_mod_logging/priv/templates/admin_log_ui.tpl:23
 msgid "Severity"
 msgstr "严重性"
+
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:35
+msgid "Show all statuses"
+msgstr "显示所有状态"
 
 #: zotonic_mod_logging/priv/templates/_admin_log_row.tpl:27
 #: zotonic_mod_logging/priv/templates/_admin_log_ui_row.tpl:32
@@ -14249,11 +14716,11 @@ msgstr "该电子邮件尚未发送。我们正在重试。"
 msgid "The latest 100 reported directives and blocked contents are kept. For each, the last 10 reported source locations and samples are shown."
 msgstr "系统会保留最近报告的100条指令和被屏蔽的内容。对于每一条，都会显示最近报告的10个来源位置和样本。"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:131
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:137
 msgid "To"
 msgstr "接收方"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:70
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:76
 msgid "Toggle non people"
 msgstr "显示或隐藏非人员资源"
 
@@ -14272,7 +14739,7 @@ msgid "User interface events log"
 msgstr "用户界面事件日志"
 
 #: zotonic_mod_logging/priv/templates/admin_log_base.tpl:14
-#: zotonic_mod_logging/src/mod_logging.erl:368
+#: zotonic_mod_logging/src/mod_logging.erl:381
 msgid "User interface log"
 msgstr "用户界面日志"
 
@@ -14284,11 +14751,11 @@ msgstr "用户代理"
 msgid "Waiting…"
 msgstr "等待…"
 
-#: zotonic_mod_logging/src/mod_logging.erl:194
+#: zotonic_mod_logging/src/mod_logging.erl:196
 msgid "You don't have permission to clear the CSP reports."
 msgstr "你没有清除 CSP 报告的权限。"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:63
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:69
 msgid "email verified"
 msgstr "电子邮件已验证"
 
@@ -14308,7 +14775,7 @@ msgstr "<em>从此列表中删除</em> 所有目标列表中的收件人"
 msgid "<h3>Recipients</h3><p>To add, remove or view the mailing list recipients, click on the “show all recipients” link.</p><h3>Sender name and e-mail address</h3><p>The sender name and e-mail address can be set per mailing list. This defaults to the config key <tt>site.email_from</tt>.  The <i>From</i> of the sent e-mails will be set to the sender name and address.</p><h3>Automatic upload of recipient lists</h3><p>The drop folder filename is used for the automatic upload of complete recipients list. The filename must match the filename of the uploaded recipient list. The complete list of recipients will be replaced with the recipients in the drop folder file.</p><h3>Access control</h3><p>Everybody who can edit a mailing list is also allowed to send a page to the mailing list. Everybody who can view the mailing list is allowed to add an e-mail address to the mailing list.</p>"
 msgstr "<h3>收件人</h3><p>要添加、删除或查看邮件列表收件人，请点击“显示所有收件人”链接。</p><h3>发件人姓名和电子邮件地址</h3><p>可以为每个邮件列表设置发件人姓名和电子邮件地址，默认使用配置键 <tt>site.email_from</tt> 的值。发送邮件的<i>发件人</i>字段将设为该姓名和地址。</p><h3>自动上传收件人列表</h3><p>接收文件夹中的文件名用于自动上传完整的收件人列表。此文件名必须与上传的收件人列表文件名一致。完整的收件人列表将被接收文件夹中的文件所列的收件人替换。</p><h3>访问控制</h3><p>有权编辑邮件列表的人也可以向该列表发送页面。有权查看邮件列表的人可以向该列表添加电子邮件地址。</p>"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:444
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:446
 msgid "A mailing list cannot be sent as a mailing."
 msgstr "无法将邮件列表作为邮件发送。"
 
@@ -14347,7 +14814,7 @@ msgstr "所有列表"
 msgid "All mailing lists"
 msgstr "所有邮件列表"
 
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist.tpl:5
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:6
 #: zotonic_mod_mailinglist/priv/templates/_admin_edit_mailing_runs_panel.tpl:31
 msgid "All mailings"
 msgstr "所有邮件"
@@ -14406,7 +14873,7 @@ msgstr "取消邮件发送"
 msgid "Change subscriptions connected to your account."
 msgstr "更改与你的帐户关联的订阅。"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:526
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:528
 msgid "Check the test mailing list and language selection."
 msgstr "请检查测试邮件列表和语言选择。"
 
@@ -14447,7 +14914,7 @@ msgstr "合并…。"
 msgid "Configure mailing"
 msgstr "配置邮件发送"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:409
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:411
 msgid "Confirm mailing cancelation."
 msgstr "确认邮件取消。"
 
@@ -14479,7 +14946,7 @@ msgstr "无法发送： {count}"
 msgid "Could not count the eligible recipients. The list query may have taken too long. Go back and try again, or ask an administrator to check the mailing list."
 msgstr "无法统计符合条件的收件人。列表查询可能耗时过长。请返回后重试，或请管理员检查邮件列表。"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:398
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:400
 msgid "Could not create another mailing."
 msgstr "无法创建新的邮件发送任务。"
 
@@ -14495,7 +14962,7 @@ msgstr "无法将测试邮件加入队列。"
 msgid "Could not queue this mailing. Check your permissions and language selection."
 msgstr "无法将此邮件加入队列。请检查权限和语言选择。"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:600
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:602
 msgid "Could not save the opt-out preference."
 msgstr "无法保存拒收邮件的偏好设置。"
 
@@ -14818,7 +15285,7 @@ msgstr "末页"
 msgid "Last updated"
 msgstr "最后更新时间"
 
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:2
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:11
 msgid "Mailing"
 msgstr "邮件"
 
@@ -14858,7 +15325,7 @@ msgstr "邮件列表收件人： {title}"
 #: zotonic_mod_mailinglist/priv/templates/admin_mailing_status.tpl:12
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist.tpl:7
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:7
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1064
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1081
 msgid "Mailing lists"
 msgstr "邮件列表"
 
@@ -14882,7 +15349,7 @@ msgstr "邮件发送状态"
 msgid "Mailing status and history"
 msgstr "邮件状态和历史记录"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1074
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1091
 msgid "Mailing status updated."
 msgstr "邮件状态已更新。"
 
@@ -14898,7 +15365,7 @@ msgstr "邮件列表订阅"
 #: zotonic_mod_mailinglist/priv/templates/admin_mailing_run.tpl:11
 #: zotonic_mod_mailinglist/priv/templates/admin_mailings.tpl:3
 #: zotonic_mod_mailinglist/priv/templates/admin_mailings.tpl:7
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1058
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1075
 msgid "Mailings"
 msgstr "邮件发送"
 
@@ -14929,11 +15396,6 @@ msgstr "仅匹配首选语言"
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_email_lookup.tpl:55
 msgid "Matching resources"
 msgstr "匹配资源"
-
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:35
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:56
-msgid "Needs attention"
-msgstr "需要关注"
 
 #: zotonic_mod_mailinglist/priv/templates/admin_mailinglist.tpl:17
 msgid "New mailing list"
@@ -14968,7 +15430,7 @@ msgstr "未找到任何邮件列表。"
 msgid "No mailings yet."
 msgstr "目前还没有邮件。"
 
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:31
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:40
 msgid "No mailings yet. Send a mailing from a page’s edit screen to see its progress here."
 msgstr "目前尚未发送邮件。请从页面的编辑界面发送邮件，以便在此查看其处理进度。"
 
@@ -15221,7 +15683,7 @@ msgstr "在网络上阅读更多内容"
 msgid "Recent mailing results"
 msgstr "最近的邮件发送结果"
 
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist.tpl:4
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:5
 msgid "Recent mailings"
 msgstr "最近的邮件"
 
@@ -15249,7 +15711,7 @@ msgstr "收件人记录已过期。请开始一封新的邮件，并明确选中
 msgid "Recipient pages"
 msgstr "收件人页面"
 
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:14
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:23
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailing_run.tpl:20
 #: zotonic_mod_mailinglist/priv/templates/_mailing_runs.tpl:25
 msgid "Recipient preference"
@@ -15305,15 +15767,6 @@ msgstr "已删除订阅。"
 msgid "Result"
 msgstr "结果"
 
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:71
-#: zotonic_mod_mailinglist/priv/templates/_mailing_runs.tpl:8
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:6
-#: zotonic_mod_survey/priv/templates/_admin_frontend_edit.survey.tpl:9
-#: zotonic_mod_survey/priv/templates/_admin_survey_results_tab.tpl:7
-#: zotonic_mod_survey/priv/templates/_survey_results.tpl:6
-msgid "Results"
-msgstr "结果"
-
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailing_run.tpl:93
 msgid "Results by language"
 msgstr "按语言分类的结果"
@@ -15366,7 +15819,7 @@ msgstr "检查测试邮件列表的访问设置"
 msgid "Saved mailing content"
 msgstr "已保存的邮件内容"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:597
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:599
 msgid "Saved the opt-out preference."
 msgstr "已保存拒收邮件的偏好设置。"
 
@@ -15675,7 +16128,7 @@ msgstr "收件人列表准备完成后开始。"
 msgid "Starts after the waiting phase."
 msgstr "在等待阶段结束后开始。"
 
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:2
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:11
 msgid "Status and progress"
 msgstr "现状与进展"
 
@@ -15753,7 +16206,7 @@ msgstr "目标电子邮件列表"
 msgid "Technical details"
 msgstr "技术细节"
 
-#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:8
+#: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:17
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailing_run.tpl:3
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_review.tpl:8
 #: zotonic_mod_mailinglist/priv/templates/_mailing_email_history.tpl:18
@@ -15815,7 +16268,7 @@ msgstr "该电子邮件地址无效。"
 msgid "The key in your link does not match any subscription. Either you already unsubscribed, or the mailing list has been deleted."
 msgstr "链接中的密钥不匹配任何订阅。你可能已经取消订阅，或邮件列表已被删除。"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:430
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:432
 msgid "The mailing has been canceled."
 msgstr "该邮件已被取消。"
 
@@ -15827,7 +16280,7 @@ msgstr "页面无需发布，但你必须有权查看该页面。"
 msgid "The recipients list of the mailing list will be deleted as well."
 msgstr "邮件列表中的收件人也会被一同删除。"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:462
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:464
 msgid "The selected page could not be found."
 msgstr "找不到所选页面。"
 
@@ -16079,8 +16532,8 @@ msgstr "不会发送：{count}。"
 msgid "You are not allowed to add or enable recipients."
 msgstr "不允许添加或启用收件人。"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:416
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:433
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:418
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:435
 msgid "You are not allowed to cancel this mailing."
 msgstr "你无权取消此次邮件发送。"
 
@@ -16093,7 +16546,7 @@ msgstr "你无权取消此次邮件发送。"
 msgid "You are not allowed to change recipients"
 msgstr "你无权更改收件人"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1077
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:1094
 msgid "You are not allowed to change this mailing."
 msgstr "你无权更改此邮件发送任务。"
 
@@ -16105,13 +16558,13 @@ msgstr "你无权删除此邮件列表。"
 msgid "You are not allowed to edit recipients."
 msgstr "不允许编辑收件人。"
 
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:494
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:496
 msgid "You are not allowed to reset this mailing."
 msgstr "你无权重置此次邮件发送。"
 
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_count_error.tpl:7
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:457
-#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:530
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:459
+#: zotonic_mod_mailinglist/src/mod_mailinglist.erl:532
 #: zotonic_mod_mailinglist/src/actions/action_mailinglist_dialog_mailing_page.erl:69
 #: zotonic_mod_mailinglist/src/actions/action_mailinglist_dialog_mailing_page.erl:102
 #: zotonic_mod_mailinglist/src/actions/action_mailinglist_dialog_mailing_page.erl:134
@@ -20130,10 +20583,6 @@ msgstr "为本菜单或集合中的所有页面添加、复制或删除翻译。
 msgid "Add, copy, or remove translations for the selected pages."
 msgstr "为所选页面添加、复制或删除翻译。"
 
-#: zotonic_mod_translation/priv/templates/_dialog_language_edit_detail_item.tpl:28
-msgid "Added"
-msgstr "新增"
-
 #: zotonic_mod_translation/priv/templates/_translation_edit_languages.tpl:28
 msgid "All texts were translated."
 msgstr "所有文本均已翻译。"
@@ -20167,7 +20616,7 @@ msgstr "自动翻译"
 msgid "Available sub-languages"
 msgstr "可用的子语言"
 
-#: zotonic_mod_translation/src/mod_translation.erl:1009
+#: zotonic_mod_translation/src/mod_translation.erl:1010
 msgid "Cannot generate translation files because <a href=\"http://docs.zotonic.com/en/latest/developer-guide/translation.html\">gettext is not installed</a>."
 msgstr "无法生成翻译文件，因为 <a href=\"http://docs.zotonic.com/en/latest/developer-guide/translation.html\">gettext没有安装</a>。"
 
@@ -20403,7 +20852,7 @@ msgstr "重新加载翻译"
 msgid "Reload all translations from the modules and site. All templates will be recompiled."
 msgstr "重新加载模块和站点中的所有翻译。所有模板都将重新编译。"
 
-#: zotonic_mod_translation/src/mod_translation.erl:1024
+#: zotonic_mod_translation/src/mod_translation.erl:1025
 msgid "Reloading all .po files in the background."
 msgstr "在后台重新加载所有.po文件。"
 
@@ -20477,32 +20926,32 @@ msgstr "显示翻译"
 msgid "Skipped pages"
 msgstr "跳过的页面"
 
-#: zotonic_mod_translation/src/mod_translation.erl:921
-#: zotonic_mod_translation/src/mod_translation.erl:969
+#: zotonic_mod_translation/src/mod_translation.erl:922
+#: zotonic_mod_translation/src/mod_translation.erl:970
 msgid "Sorry, could not change the language."
 msgstr "抱歉，无法更改语言。"
 
-#: zotonic_mod_translation/src/mod_translation.erl:1103
+#: zotonic_mod_translation/src/mod_translation.erl:1104
 msgid "Sorry, that language is unknown or not enabled."
 msgstr "抱歉，该语言未知或未启用。"
 
-#: zotonic_mod_translation/src/mod_translation.erl:908
-#: zotonic_mod_translation/src/mod_translation.erl:937
-#: zotonic_mod_translation/src/mod_translation.erl:949
-#: zotonic_mod_translation/src/mod_translation.erl:972
+#: zotonic_mod_translation/src/mod_translation.erl:909
+#: zotonic_mod_translation/src/mod_translation.erl:938
+#: zotonic_mod_translation/src/mod_translation.erl:950
+#: zotonic_mod_translation/src/mod_translation.erl:973
 msgid "Sorry, you don't have permission to change the language list."
 msgstr "对不起，你没有权限更改语言列表。"
 
-#: zotonic_mod_translation/src/mod_translation.erl:1026
+#: zotonic_mod_translation/src/mod_translation.erl:1027
 msgid "Sorry, you don't have permission to reload translations."
 msgstr "对不起，你没有权限重装翻译。"
 
-#: zotonic_mod_translation/src/mod_translation.erl:1016
+#: zotonic_mod_translation/src/mod_translation.erl:1017
 msgid "Sorry, you don't have permission to scan for translations."
 msgstr "对不起，你没有扫描翻译的权限。"
 
-#: zotonic_mod_translation/src/mod_translation.erl:924
-#: zotonic_mod_translation/src/mod_translation.erl:1106
+#: zotonic_mod_translation/src/mod_translation.erl:925
+#: zotonic_mod_translation/src/mod_translation.erl:1107
 msgid "Sorry, you don't have permission to set the default language."
 msgstr "对不起，你没有设置默认语言的权限。"
 
@@ -20518,7 +20967,7 @@ msgstr "西班牙语"
 msgid "Start the translation of {count} pages? Editing will be disabled until the translations are ready."
 msgstr "开始翻译 {count} 个页面吗？编辑功能将被禁用，直到翻译完成。"
 
-#: zotonic_mod_translation/src/mod_translation.erl:996
+#: zotonic_mod_translation/src/mod_translation.erl:997
 msgid "Started building the .pot files. This may take a while..."
 msgstr "开始建立.pot文件。这可能需要一段时间..."
 
@@ -20605,7 +21054,7 @@ msgid "Translating..."
 msgstr "正在翻译..."
 
 #: zotonic_mod_translation/priv/templates/admin_translation.tpl:3
-#: zotonic_mod_translation/src/mod_translation.erl:1399
+#: zotonic_mod_translation/src/mod_translation.erl:1400
 msgid "Translation"
 msgstr "翻译"
 
