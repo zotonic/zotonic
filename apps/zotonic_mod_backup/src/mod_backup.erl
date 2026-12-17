@@ -32,9 +32,11 @@ Page backups
 ------------
 
 Editors can download a JSON file with the saved properties and category of the page.
-Restoring it updates the selected page. Local resource references keep their IDs.
-Connections, media files and unsaved changes are excluded. The restore dialog
-also accepts legacy `.bert` backups. The upload limit for both formats is 16 MiB.
+Restoring a complete backup removes editable custom properties added since the backup.
+Permission-filtered backups and older JSON files update only the properties they contain.
+Local resource references keep their IDs.
+Connections, media files and unsaved changes are excluded. The download and
+restore limit for JSON backups is 16 MiB or less if restricted by upload settings.
 
 Daily backup of database and files
 ----------------------------------

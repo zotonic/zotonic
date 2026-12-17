@@ -2377,7 +2377,7 @@ Return:
 `#rsc_upload{}` properties:
 
 *   id: `m_rsc:resource()|undefined`
-*   format: `json|bert`
+*   format: `json`
 *   data: `binary|map`
 ").
 -callback observe_rsc_upload(#rsc_upload{}, z:context()) -> Result when

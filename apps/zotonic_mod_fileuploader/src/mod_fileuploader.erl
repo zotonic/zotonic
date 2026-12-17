@@ -204,7 +204,7 @@ Delegate callbacks:
 -export([manage_schema/2, observe_tick_24h/2]).
 -export([start_link/1]).
 -export([start_child/3, start_child/4]).
--export([observe_validate_query_args/3]).
+-export([observe_validate_query_args/3, observe_fileuploader_size/2]).
 
 %% Supervisor callbacks
 -export([init/1]).
@@ -248,12 +248,12 @@ event(#z_msg_v1{ data = Data }, Context) ->
 
 %% The worker completes files in transfer order; numbered field names retain drop order.
 upload_files(Files, ExtraData, Context) ->
-    case z_media_upload:check_batch(Files, Context) of
-        ok -> upload_ordered(Files, ExtraData, Context);
+    case z_media_upload:prepare_batch(Files, Context) of
+        {ok, Sessions} -> upload_ordered(Files, Sessions, ExtraData, Context);
         {error, Reason} -> do_upload({error, Reason}, ExtraData, Context)
     end.
 
-upload_ordered(Files, ExtraData, Context) ->
+upload_ordered(Files, Sessions, ExtraData, Context) ->
     Ordered = lists:sort(fun(A, B) ->
         maps:get(<<"name">>, A, <<>>) =< maps:get(<<"name">>, B, <<>>)
     end, Files),
@@ -262,7 +262,7 @@ upload_ordered(Files, ExtraData, Context) ->
             (#{<<"media_upload_token">> := Token} = Reuse, Ctx) when is_binary(Token) ->
                 do_upload(z_media_upload:materialize(Reuse, Ctx), ExtraData, Ctx);
             (#{ <<"upload">> := Upload }, Ctx) ->
-                do_upload(z_fileuploader:take(Upload, Ctx), ExtraData, Ctx)
+                do_upload(z_fileuploader:take(Upload, maps:get(Upload, Sessions), Ctx), ExtraData, Ctx)
         end,
         Context,
         Ordered).
@@ -391,12 +391,22 @@ start_child(Name, Filename, Size, Context) ->
             Error
     end.
 
+%% @doc Only report sizes for complete sessions owned by the caller.
+observe_fileuploader_size({fileuploader_size, Name}, Context) ->
+    case z_fileuploader:status(Name, Context) of
+        {ok, #{is_complete := true, size := Size, pid := Pid}} -> {ok, Pid, Size};
+        {ok, _} -> {error, file_incomplete};
+        {error, _} = Error -> Error
+    end.
+
 %% @doc Replace all #fileuploader{} records with #upload{} and the uploaded file.
 observe_validate_query_args(#validate_query_args{}, {ok, Qs}, Context) ->
     lists:foldr(
         fun
-            ({K, #fileuploader{ name = Name }}, {ok, Acc}) ->
-                case z_fileuploader:take(Name, Context) of
+            ({_, #fileuploader{}}, {ok, _}) ->
+                {error, file_not_found};
+            ({K, {fileuploader, Name, Session}}, {ok, Acc}) ->
+                case z_fileuploader:take(Name, Session, Context) of
                     {ok, Upload} ->
                         {ok, [ {K, Upload} | Acc ]};
                     {error, file_incomplete} ->

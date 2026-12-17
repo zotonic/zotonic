@@ -99,7 +99,7 @@ event(#submit{message={restore, Args}}, Context) ->
             z_render:growl_error(?__("Sorry, there was an error replacing your page.", Context), Context)
     end.
 
-%% Only explicit legacy filenames may reach the external-term decoder.
+%% Page backups are JSON only.
 -spec restore_upload(m_rsc:resource_id(), term(), z:context()) -> {ok, integer()} | {error, term()} | undefined.
 restore_upload(Id, Upload, Context) ->
     case z_acl:rsc_editable(Id, Context) of
@@ -109,16 +109,15 @@ restore_upload(Id, Upload, Context) ->
 
 restore_file(Id, #upload{filename=Filename} = Upload, Context) when is_binary(Filename) ->
     case z_string:to_lower(filename:extension(Filename)) of
-        <<".json">> -> restore_upload(Id, json, Upload, Context);
-        <<".bert">> -> restore_upload(Id, bert, Upload, Context);
+        <<".json">> -> restore_json(Id, Upload, Context);
         _ -> {error, badarg}
     end;
 restore_file(_, _, _) -> {error, badarg}.
 
-restore_upload(Id, Format, Upload, Context) ->
-    case z_upload:read_import(Upload) of
+restore_json(Id, Upload, Context) ->
+    case z_upload:read_file(Upload, m_backup:resource_limit(Context)) of
         {ok, Data} ->
-            try z_notifier:first(#rsc_upload{id=Id, format=Format, data=Data}, Context)
+            try z_notifier:first(#rsc_upload{id=Id, format=json, data=Data}, Context)
             catch _:_ -> {error, badarg} end;
         {error, too_large} -> {error, sizelimit};
         _ -> {error, badarg}

@@ -18,10 +18,15 @@
             <input type="file"
                    class="picture-file do_filepreview form-control" name="{{ blk.name }}" id="{{ #upload }}"
                    data-filepreview='{ "preview": "{{ #preview }}" }'
-                   accept="image/*" />
+                   accept=".jpg,.jpeg,.jfif,.png,.gif,.webp" />
         {% else %}
-            <input class="form-control" type="file" name="{{ blk.name }}" id="{{ #upload }}" />
+            <input class="form-control" type="file" name="{{ blk.name }}" id="{{ #upload }}"
+                   accept=".jpg,.jpeg,.jfif,.png,.gif,.webp,.pdf,.txt,.csv" />
         {% endif %}
+            <p class="help-block">
+                {% if blk.is_image %}{_ JPEG, PNG, GIF or WebP _}
+                {% else %}{_ JPEG, PNG, GIF, WebP, PDF, plain text or CSV _}{% endif %}
+            </p>
         </div>
     </div>
 

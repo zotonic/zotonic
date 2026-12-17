@@ -586,7 +586,7 @@
 %% Return: {ok, Id} or {error, Reason}, return {error, badarg} when the data is corrupt.
 -record(rsc_upload, {
     id :: m_rsc:resource() | undefined,
-    format :: json | bert,
+    format :: json,
     data :: binary() | map()
 }).
 

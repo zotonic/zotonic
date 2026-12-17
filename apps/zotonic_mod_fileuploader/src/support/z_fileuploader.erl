@@ -32,6 +32,7 @@
     status/1,
     status/2,
     take/2,
+    take/3,
     exists/1,
     upload/3,
     upload/4
@@ -182,8 +183,15 @@ status(Name, Context) -> authorized_call(Name, status, Context).
 %% and move the file, serialized with all writes and cancellation.
 -spec take(binary(), z:context()) -> {ok, #upload{}} | {error, term()}.
 take(Name, Context) ->
+    case status(Name, Context) of
+        {ok, #{pid := Pid, size := Size}} -> take(Name, {Pid, Size}, Context);
+        Error -> Error
+    end.
+
+-spec take(binary(), {pid(), non_neg_integer()}, z:context()) -> {ok, #upload{}} | {error, term()}.
+take(Name, {Pid, Size}, Context) ->
     {ok, {Monitor, File}} = z_upload:monitored_new(),
-    case authorized_call(Name, {take, File}, Context) of
+    case authorized_call(Name, {take, File, Pid, Size}, Context) of
         {ok, Filename} ->
             {ok, #upload{filename=Filename, tmpfile=File, tmpmonitor=Monitor}};
         Error ->
@@ -250,9 +258,11 @@ init([Name, Filename, Size, Context]) ->
 handle_call({authorized, Owner, Request}, From, #state{owner=Owner} = State)
         when Owner =/= undefined ->
     case Request of
-        {take, _} when State#state.received =/= State#state.size ->
+        {take, _, Pid, Size} when Pid =/= self(); Size =/= State#state.size ->
+            {reply, {error, stale_upload}, State, ?TIMEOUT};
+        {take, _, _, _} when State#state.received =/= State#state.size ->
             {reply, {error, file_incomplete}, State, ?TIMEOUT};
-        {take, File} ->
+        {take, File, _, _} ->
             Result = case file:close(State#state.fd) of
                 ok ->
                     case file:rename(State#state.file, File) of
@@ -369,6 +379,7 @@ bytes(Size) ->
 %% @doc Return the status of this uploader.
 state_status(State) ->
     #{
+        pid => self(),
         name => State#state.name,
         filename => State#state.filename,
         uploaded_file => State#state.file,

@@ -21,20 +21,40 @@
 
 -module(z_deserialize).
 -include_lib("zotonic.hrl").
--export([json/2, ubf/2]).
+-export([json/2, ubf/2, is_data/1]).
 
 -type policy() :: data | transport.
 -define(MAX_DEPTH, 64).
 -define(DATA_RECORDS, [trans, rsc_tree, ratio]).
 
--spec json(binary() | undefined, policy() | database) -> term().
+-spec json(binary() | undefined, policy() | database | backup) -> term().
 json(undefined, _) -> undefined;
-json(Bin, database) ->
-    Term = jsxrecord:decode(Bin, #{records => [rsc_list | ?DATA_RECORDS]}),
-    walk(Term, data, database, ?MAX_DEPTH);
-json(Bin, Policy) when Policy =:= data; Policy =:= transport ->
-    Term = jsxrecord:decode(Bin, #{records => ?DATA_RECORDS}),
-    walk(Term, Policy, json, ?MAX_DEPTH).
+json(Bin, Policy) ->
+    {Scope, Format, Records} = case Policy of
+        database -> {data, database, [rsc_list | ?DATA_RECORDS]};
+        backup -> {data, backup, [rsc_list | ?DATA_RECORDS]};
+        data -> {data, json, ?DATA_RECORDS};
+        transport -> {transport, json, ?DATA_RECORDS}
+    end,
+    %% Apply date codecs only after we know which values are translated text.
+    Term = jsxrecord:decode(Bin, #{records => Records, codecs => []}),
+    case {Format, Term} of
+        %% The snapshot wraps a resource that already fits the database limit.
+        %% Only its properties get a fresh budget, never nested envelopes.
+        {backup, #{<<"zotonic_backup">> := 1, <<"resource">> := Props} = Snapshot} when is_map(Props) ->
+            Meta = walk(maps:remove(<<"resource">>, Snapshot), data, backup, ?MAX_DEPTH),
+            Meta#{<<"resource">> => walk(Props, data, backup, ?MAX_DEPTH)};
+        _ ->
+            walk(Term, Scope, Format, ?MAX_DEPTH)
+    end.
+
+%% ACL group properties arrive as native external terms, without JSON codecs.
+-spec is_data(term()) -> boolean().
+is_data(Term) ->
+    try walk(Term, data, native, ?MAX_DEPTH) of
+        Term -> true;
+        _ -> false
+    catch error:_ -> false end.
 
 -spec ubf(binary(), policy()) -> {ok, term()} | {error, badarg}.
 ubf(Bin, Policy) when is_binary(Bin), (Policy =:= data orelse Policy =:= transport) ->
@@ -56,7 +76,7 @@ whitespace(_) -> false.
 %% Both codecs enter the same record clauses. Never derive a tag atom from
 %% input or propagate the transport policy into arbitrary nested objects.
 walk(_, _, _, D) when D =< 0 -> error(depth_limit);
-walk(#rsc_list{list=Ids} = List, _, database, _) ->
+walk(#rsc_list{list=Ids} = List, _, Format, _) when Format =:= database; Format =:= backup; Format =:= native ->
     true = lists:all(fun is_integer/1, Ids),
     List;
 walk(#trans{tr=Tr}, _, _, _) ->
@@ -104,15 +124,33 @@ walk(T, _, _, _) when is_tuple(T), is_atom(element(1, T)) ->
     error(badarg);
 walk(T, _, Format, D) when is_tuple(T) ->
     list_to_tuple(walk_list(tuple_to_list(T), Format, D));
-walk(M, _, ubf, D) when is_map(M) ->
+walk(M, _, Format, D) when is_map(M), (Format =:= ubf orelse Format =:= native) ->
     maps:fold(fun(K, V, Acc) ->
-        Acc#{walk(K, data, ubf, D-1) => walk(V, data, ubf, D-1)}
+        Acc#{walk(K, data, Format, D-1) => walk(V, data, Format, D-1)}
     end, #{}, M);
 walk(M, _, Format, D) when is_map(M) ->
-    maps:map(fun(_, V) -> walk(V, data, Format, D-1) end, M);
+    Fields = maps:map(fun(_, V) -> walk(V, data, Format, D-1) end, M),
+    case Format of
+        database -> unescape_type(Fields);
+        backup -> unescape_type(Fields);
+        _ -> Fields
+    end;
 walk(L, _, Format, D) when is_list(L) -> walk_list(L, Format, D);
+%% The wire codecs recognize UTC datetimes and millisecond timestamps.
+walk(<<_:10/binary, $T, _/binary>> = V, _, Format, _)
+        when Format =/= ubf, Format =/= native, (byte_size(V) =:= 20 orelse byte_size(V) =:= 24) ->
+    jsxrecord:decode(jsxrecord:encode(V), #{records => false});
 walk(V, _, _, _) when is_binary(V); is_atom(V); is_number(V) -> V;
 walk(_, _, _, _) -> error(badarg).
+
+%% Undo z_json:encode_storage/1 only after jsxrecord has finished. The
+%% restored discriminator must never go through record decoding again.
+unescape_type(#{<<"_type">> := <<"$zotonic:rsc_list">>} = M) ->
+    M#{<<"_type">> => <<"rsc_list">>};
+unescape_type(#{<<"_type">> := <<"$zotonic:$zotonic:", Rest/binary>>} = M) ->
+    M#{<<"_type">> => <<"$zotonic:", Rest/binary>>};
+unescape_type(M) ->
+    M.
 
 walk_list(L, Format, D) ->
     lists:map(fun(V) -> walk(V, data, Format, D-1) end, L).

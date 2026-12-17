@@ -1,9 +1,10 @@
 {% wire id=#form type="submit" postback={restore id=id} delegate=`controller_admin_backup` %}
-<form id="{{ #form }}" method="POST" action="postback" class="form">
-	<p>{_ Select a JSON backup or a legacy .bert backup. _}</p>
+{# Send the backup as multipart. The media uploader applies unrelated media ACLs. #}
+<form id="{{ #form }}" method="POST" action="postback" class="form z_cookie_form" enctype="multipart/form-data">
+	<p>{_ Select a JSON backup. _} {_ Maximum size _} {{ m.backup.resource_limit|filesizeformat }}</p>
 
     <div class="form-group">
-		<input class="form-control" id="{{ #upload }}" name="file" type="file" accept=".json,.bert" />
+		<input class="form-control" id="{{ #upload }}" name="file" type="file" accept=".json" />
 		{% validate id=#upload name="file" type={presence} %}
 	</div>
 

@@ -21,7 +21,7 @@
 -module(z_upload).
 -include_lib("zotonic.hrl").
 -include_lib("kernel/include/file.hrl").
--export([monitored_new/0, validate/1, size/1, read_file/2, read_import/1, attach/1, detach/1,
+-export([monitored_new/0, validate/1, size/1, read_file/2, read_import/1, import_limit/0, attach/1, detach/1,
          decode_term/1]).
 -compile({no_auto_import, [size/1]}).
 
@@ -95,9 +95,12 @@ detach(#upload{tmpmonitor=Pid} = Upload) ->
 %% expanded size, require one complete term and reject runtime objects.
 -define(MAX_TERM, 16 * 1024 * 1024).
 
+-spec import_limit() -> pos_integer().
+import_limit() -> ?MAX_TERM.
+
 -spec read_import(#upload{}) -> {ok, binary()} | {error, term()}.
 read_import(Upload) ->
-    read_file(Upload, ?MAX_TERM).
+    read_file(Upload, import_limit()).
 
 -spec decode_term(binary()) -> {ok, term()} | {error, badarg}.
 decode_term(<<131, 80, N:32, _/binary>>) when N > ?MAX_TERM ->

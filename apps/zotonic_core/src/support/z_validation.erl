@@ -171,11 +171,14 @@ validate_query_args(Context) ->
                         text => <<"Error validating query args">>,
                         in => zotonic_core,
                         result => error,
-                        reason => Reason,
-                        qargs => QArgs
+                        reason => case is_atom(Reason) of true -> Reason; false -> validation_failed end,
+                        argument_count => length(QArgs)
                     }),
-                    % TODO: add a generic validation error
-                    {error, Context}
+                    Message = case Reason of
+                        too_large -> ?__("The upload exceeds the size or file count limit.", Context);
+                        _ -> ?__("Could not validate the form. Please check the files and try again.", Context)
+                    end,
+                    {error, z_render:growl_error(Message, Context)}
             end;
         _ ->
             {ok, Context}

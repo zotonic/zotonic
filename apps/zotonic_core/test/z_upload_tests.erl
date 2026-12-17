@@ -1,4 +1,8 @@
 -module(z_upload_tests).
+%% Capture the build flag before eunit.hrl defines TEST for this module.
+-ifdef(TEST).
+-define(TEST_EXPORTS, true).
+-endif.
 -include_lib("eunit/include/eunit.hrl").
 -include_lib("zotonic_core/include/zotonic.hrl").
 
@@ -53,7 +57,37 @@ batch_test_() ->
             [{<<"a">>, V(6)}, {<<"b">>, V(6)}], C))
     end).
 
--ifdef(TEST).
+validation_log_test_() ->
+    z_test_support:isolated(fun() ->
+        meck:new([z_notifier, z_media_upload, z_trans, z_render], [no_link]),
+        meck:expect(z_trans, trans, fun(T, _) -> T end),
+        meck:expect(z_render, growl_error, fun(_, Ctx) -> Ctx end),
+        meck:expect(z_media_upload, validate_args, fun(_, _) -> {error, too_large} end),
+        meck:expect(z_notifier, foldl, fun(_, Result, _) -> Result end),
+        Qs = [{<<"password">>, <<"secret">>}, {<<"file">>, #{<<"media_upload_token">> => <<"private">>}}],
+        C = z_context:set_q_all(Qs, #context{}),
+        Filter = fun
+            (#{msg := {report, #{text := <<"Error validating query args">>} = Report}}, Parent) ->
+                Parent ! {validation_log, Report},
+                stop;
+            (_, _) -> ignore
+        end,
+        ok = logger:add_primary_filter(upload_validation_test, {Filter, self()}),
+        try
+            ?assertEqual({error, C}, z_validation:validate_query_args(C)),
+            ?assertEqual(1, meck:num_calls(z_render, growl_error, '_')),
+            receive
+                {validation_log, Report} ->
+                    ?assertEqual(#{text => <<"Error validating query args">>, in => zotonic_core,
+                        result => error, reason => too_large, argument_count => 2}, Report)
+            after 1000 -> error(no_validation_log)
+            end
+        after
+            logger:remove_primary_filter(upload_validation_test)
+        end
+    end).
+
+-ifdef(TEST_EXPORTS).
 attachment_test() ->
     U = #upload{filename= <<"a.txt">>, tmpfile= <<"invalid.mailspool">>, mime= <<"text/plain">>},
     ?assertEqual({error, invalid_attachment}, z_email_server:copy_attachments(#email{attachments=[U]})),

@@ -7,6 +7,7 @@ records_test_() ->
     z_test_support:isolated(fun() ->
         {module, _} = z_language_data:make_mod_reload(),
         json_records(),
+        database_records(),
         ubf_records(),
         invalid_json()
     end).
@@ -30,7 +31,17 @@ json_records() ->
     ListJson = z_json:encode(Stored),
     ?assertEqual(Stored, z_db_pgsql_codec:decode(<<1, ListJson/binary>>, jsonb, [])),
     ?assertMatch(#{<<"_type">> := <<"rsc_list">>}, z_json:decode(ListJson)),
+    ?assertEqual(Stored, z_deserialize:json(ListJson, backup)),
+    ?assertException(error, _, z_deserialize:json(z_json:encode(#rsc_list{list=[<<"bad">>]}), backup)),
     ?assertEqual({error, badarg}, ubf(Stored, data)),
+    lists:foreach(fun(Text) ->
+        Title = #trans{tr=[{en, Text}]},
+        TitleJson = z_json:encode(Title),
+        ?assertEqual(Title, z_json:decode(TitleJson)),
+        ?assertEqual(Title, z_deserialize:json(TitleJson, backup)),
+        ?assertEqual(Title, z_db_pgsql_codec:decode(<<1, TitleJson/binary>>, jsonb, []))
+    end, [<<>>, <<"2026-01-01T10:00:00Z">>, <<"2026-01-01T10:00:00.123Z">>]),
+    ?assertEqual(#trans{}, z_json:decode(z_json:encode(#trans{}))),
     Values = values(),
     Json = z_json:encode(Values),
     ?assertEqual(Values, z_json:decode(Json)),
@@ -51,6 +62,23 @@ json_records() ->
     ?assertEqual(event(), mqtt(z_json:encode(Event))),
     Notify = #postback_notify{message = <<"ready">>},
     ?assertEqual(Notify, mqtt(z_json:encode(Notify))).
+
+database_records() ->
+    Record = #rsc_list{list=[1, 2]},
+    Maps = [#{<<"_type">> => <<"rsc_list">>, <<"list">> => Ids} || Ids <- [[1, 2], [<<"one">>]]],
+    Input = z_json:decode(z_json:encode(Maps)),
+    ?assertEqual(Maps, Input),
+    Nested = #{<<"items">> => [Record, #{<<"_type">> => <<"$zotonic:rsc_list">>} | Input]},
+    lists:foreach(fun(Value) ->
+        Cell = iolist_to_binary(z_db_pgsql_codec:encode(Value, jsonb, [])),
+        ?assertEqual(Nested, z_db_pgsql_codec:decode(Cell, jsonb, []))
+    end, [Nested, {term, Nested}, {term_json, Nested}]),
+    Bytes = iolist_to_binary(z_db_pgsql_codec:encode({term_json, Nested}, bytea, [])),
+    ?assertEqual(Nested, z_json:decode(Bytes, database)),
+    ?assertEqual(Nested, z_deserialize:json(z_json:encode_storage(Nested), backup)),
+    lists:foreach(fun(Value) ->
+        ?assertEqual(hd(Maps), z_json:decode(z_json:encode_storage(Value), database))
+    end, [#{'_type' => rsc_list, list => [1, 2]}, [{'_type', rsc_list}, {list, [1, 2]}]]).
 
 mqtt(Json) ->
     Packet = #{type => publish, properties => #{content_type => <<"application/json">>},
@@ -98,3 +126,12 @@ depth_test() ->
     Deep = lists:foldl(fun(_, Acc) -> [Acc] end, false, lists:seq(1, 65)),
     ?assertException(error, _, z_json:decode(z_json:encode(Deep))),
     ?assertEqual({error, badarg}, ubf(Deep, data)).
+
+backup_depth_test() ->
+    Props = lists:foldl(fun(_, Acc) -> #{<<"sub">> => Acc} end, 1, lists:seq(1, 63)),
+    Backup = #{<<"zotonic_backup">> => 1, <<"resource">> => Props},
+    ?assertEqual(Props, z_deserialize:json(z_json:encode(Props), database)),
+    ?assertEqual(Backup, z_deserialize:json(z_json:encode(Backup), backup)),
+    ?assertError(depth_limit, z_deserialize:json(z_json:encode(Backup), data)),
+    ?assertError(depth_limit, z_deserialize:json(z_json:encode(Backup#{<<"resource">> => Backup}), backup)),
+    ?assertError(depth_limit, z_deserialize:json(z_json:encode(Backup#{<<"extra">> => Props}), backup)).

@@ -14,7 +14,9 @@ panel on the edit page. Use **Restore backup** to reload the saved properties la
 
 The file includes the resource properties and category hierarchy. It preserves local
 references and ignores configured export columns. Unsaved changes, connections and
-media files are excluded.
+media files are excluded. The limit is 16 MiB or less if restricted by upload settings.
+
+Backups filtered by property permissions update only the fields they contain.
 
 To generate the download URL in a template, use `{% url admin_backup_resource id=id %}`.
 ").
@@ -33,15 +35,23 @@ content_types_provided(Context) ->
 
 process(_Method, _AcceptedCT, _ProvidedCT, Context) ->
     Id = z_context:get(backup_id, Context),
-    case m_rsc:get(Id, Context) of
+    case m_rsc:get_with_completeness(Id, Context) of
         undefined ->
             {{halt, 404}, Context};
-        Props ->
-            Data = z_json:encode(#{
+        {Props, Complete} ->
+            Data = z_json:encode_storage(#{
                 <<"zotonic_backup">> => 1,
+                <<"complete">> => Complete,
                 <<"categories">> => lists:reverse(m_rsc:is_a(Id, Context)),
                 <<"resource">> => Props
             }),
-            Disposition = <<"attachment; filename=backup-", (integer_to_binary(Id))/binary, ".json">>,
-            {Data, z_context:set_resp_header(<<"content-disposition">>, Disposition, Context)}
+            Limit = m_backup:resource_limit(Context),
+            case byte_size(Data) =< Limit of
+                true ->
+                    Disposition = <<"attachment; filename=backup-", (integer_to_binary(Id))/binary, ".json">>,
+                    {Data, z_context:set_resp_header(<<"content-disposition">>, Disposition, Context)};
+                false ->
+                    Body = z_json:encode(#{error => backup_too_large, max_bytes => Limit}),
+                    {{halt, 413}, cowmachine_req:set_resp_body(Body, Context)}
+            end
     end.

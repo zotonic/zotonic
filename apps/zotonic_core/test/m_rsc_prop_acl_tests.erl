@@ -36,6 +36,12 @@ property_saves() ->
         ?assertEqual({ok, Id}, m_rsc:update(Id,
             #{<<"protected_value">> => <<"Original">>, <<"title">> => <<"Allowed">>}, Denied)),
         ?assertEqual(<<"Allowed">>, m_rsc:p(Id, title, Admin)),
+        % Complete snapshots can only clear or replace editable properties.
+        {ok, Id} = m_rsc:update(Id, #{<<"added_later">> => <<"Extra">>}, Admin),
+        ?assertEqual({ok, Id}, m_rsc:update(Id, #{<<"title">> => <<"Snapshot">>},
+            [is_import, replace_custom_props], Denied)),
+        ?assertEqual(undefined, m_rsc:p(Id, added_later, Admin)),
+        ?assertEqual(<<"Original">>, m_rsc:p(Id, protected_value, Admin)),
         % An undefined observer response still permits ordinary properties.
         ?assertEqual({ok, Id}, m_rsc:update(Id, #{<<"ordinary">> => <<"Allowed">>}, Context)),
         ?assertEqual(<<"Allowed">>, m_rsc:p(Id, ordinary, Admin)),

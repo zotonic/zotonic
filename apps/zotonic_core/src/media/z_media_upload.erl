@@ -18,7 +18,7 @@
 %% limitations under the License.
 
 -module(z_media_upload).
--export([check/2, materialize/2, validate_args/2, check_batch/2]).
+-export([check/2, materialize/2, validate_args/2, prepare_batch/2, check_batch/2, check_batch/3]).
 -include_lib("zotonic.hrl").
 -include_lib("zotonic_file.hrl").
 
@@ -127,52 +127,85 @@ copy_upload(Hash, Filename, Context) ->
 -spec validate_args(Args, Context) -> {ok, list()} | {error, term()}
     when Args :: list(), Context :: z:context().
 validate_args(Args, Context) ->
-    case check_batch([V || {_, V} <- Args], Context) of
-        ok -> materialize_args(Args, Context);
+    %% Ordinary query maps can have an unrelated "upload" field.
+    case prepare_batch([V || {_, V} <- Args, is_upload_arg(V)], Context) of
+        {ok, Sessions} -> materialize_args(Args, Sessions, Context);
         Error -> Error
     end.
 
-%% Preflight the entire batch before allocating any copies. Count repeated
-%% tokens separately and use only the size authenticated by the server.
+is_upload_arg(#upload{}) -> true;
+is_upload_arg({fileuploader, _}) -> true;
+is_upload_arg(#{<<"media_upload_token">> := _}) -> true;
+is_upload_arg(_) -> false.
+
+%% Preflight before copying tokens or consuming upload sessions. Only the
+%% server knows file sizes. Count each submitted reference separately.
 -spec check_batch(list(), z:context()) -> ok | {error, term()}.
 check_batch(Values, Context) ->
-    case [T || #{<<"media_upload_token">> := T} <- Values] of
-        [] -> ok;
-        Tokens ->
-            Limits = z_multipart_parse:init_config(Context),
-            Uploads = [U || #upload{} = U <- Values],
-            case lists:all(fun is_binary/1, Tokens) andalso
-                 within(length(Tokens) + length(Uploads), maps:get(max_files, Limits)) of
-                true -> check_sizes(Tokens ++ Uploads, 0, Limits, Context);
-                false -> {error, too_large}
-            end
+    batch_result(prepare_batch(Values, Context)).
+
+%% Keep the worker and byte count from the authorized status call until take.
+-spec prepare_batch(list(), z:context()) -> {ok, map()} | {error, term()}.
+prepare_batch([], _) -> {ok, #{}};
+prepare_batch(Values, Context) when is_list(Values) ->
+    prepare_batch(Values, z_multipart_parse:init_config(Context), Context);
+prepare_batch(_, _) -> {error, badarg}.
+
+batch_result({ok, _}) -> ok;
+batch_result(Error) -> Error.
+
+-spec check_batch(list(), map(), z:context()) -> ok | {error, term()}.
+check_batch(Values, Limits, Context) ->
+    batch_result(prepare_batch(Values, Limits, Context)).
+
+prepare_batch(Values, Limits, Context) ->
+    case within(length(Values), maps:get(max_files, Limits, undefined)) of
+        true -> check_sizes(Values, 0, #{}, Limits, Context);
+        false -> {error, too_large}
     end.
 
-check_sizes([], _, _, _) -> ok;
-check_sizes([Value|Rest], Total, Limits, Context) ->
+check_sizes([], _, Sessions, _, _) -> {ok, Sessions};
+check_sizes([Value|Rest], Total, Sessions, Limits, Context) ->
     case batch_size(Value, Context) of
-        {ok, N} ->
-            case within(N, maps:get(max_file_length, Limits)) andalso
-                 within(Total + N, maps:get(max_content_length, Limits)) of
-                true -> check_sizes(Rest, Total + N, Limits, Context);
-                false -> {error, too_large}
-            end;
+        {ok, N, Name, Pid} when not is_map_key(Name, Sessions) ->
+            check_size(N, Rest, Total, Sessions#{Name => {Pid, N}}, Limits, Context);
+        {ok, _, _, _} -> {error, duplicate_upload};
+        {ok, N} -> check_size(N, Rest, Total, Sessions, Limits, Context);
         Error -> Error
+    end.
+
+check_size(N, Rest, Total, Sessions, Limits, Context) ->
+    case within(N, maps:get(max_file_length, Limits)) andalso
+         within(Total + N, maps:get(max_content_length, Limits, undefined)) of
+        true -> check_sizes(Rest, Total + N, Sessions, Limits, Context);
+        false -> {error, too_large}
     end.
 
 within(_, undefined) -> true;
 within(N, Max) -> N =< Max.
 
 batch_size(#upload{} = Upload, _) -> z_upload:size(Upload);
-batch_size(Token, Context) when is_binary(Token), byte_size(Token) < 8192 ->
+batch_size(#{<<"media_upload_token">> := Token}, Context)
+        when is_binary(Token), byte_size(Token) < 8192 ->
     try z_crypto:depickle(Token, Context) of
         {media_upload, _, _, _, _, _, Size, _} when is_integer(Size), Size > 0 -> {ok, Size};
         _ -> {error, eacces}
     catch _:_ -> {error, eacces} end;
+batch_size(#{<<"media_upload_token">> := _}, _) -> {error, eacces};
+batch_size(#{<<"upload">> := Name}, Context) ->
+    batch_size({fileuploader, Name}, Context);
+batch_size({fileuploader, Name}, Context) when is_binary(Name), Name =/= <<>> ->
+    case z_notifier:first({fileuploader_size, Name}, Context) of
+        {ok, Pid, N} when is_pid(Pid), is_integer(N), N > 0 -> {ok, N, Name, Pid};
+        {error, _} = Error -> Error;
+        _ -> {error, eacces}
+    end;
 batch_size(_, _) -> {error, eacces}.
 
-materialize_args(Args, Context) ->
+materialize_args(Args, Sessions, Context) ->
     lists:foldr(fun
+        ({Key, {fileuploader, Name}}, {ok, Acc}) ->
+            {ok, [{Key, {fileuploader, Name, maps:get(Name, Sessions)}} | Acc]};
         ({Key, #{<<"media_upload_token">> := _} = Value}, {ok, Acc}) ->
             case materialize(Value, Context) of
                 {ok, Upload} -> {ok, [{Key, Upload}|Acc]};

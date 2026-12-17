@@ -1,6 +1,6 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2010-2021 Marc Worrell
-%% @doc Restore a page from JSON or a legacy BERT backup.
+%% @doc Restore a page from a JSON backup.
 %% @end
 
 %% Copyright 2010-2021 Marc Worrell
@@ -24,30 +24,34 @@
 
 -include_lib("zotonic_core/include/zotonic.hrl").
 
-rsc_upload(#rsc_upload{id=Id, format=bert, data=Data}, Context) ->
-    case decode_bert(Data) of
-        [ {OtherId, Props} ] when is_list(Props), is_integer(OtherId) ->
-            rsc_upload(Id, Props, Context);
-        [ {Prop,_} | _ ] = Props when is_list(Props), is_atom(Prop) ->
-            rsc_upload(Id, Props, Context);
-        [ Props ] when is_map(Props) ->
-            rsc_upload(Id, Props, Context);
-        _ ->
-            {error, badarg}
-    end;
 rsc_upload(#rsc_upload{id=Id, format=json, data=Data}, Context) ->
-    try maybe_json_decode(Data) of
+    try decode_backup(Data, Context) of
         JSON -> restore_json(Id, JSON, Context)
     catch
         error:_ -> {error, badarg}
-    end.
+    end;
+rsc_upload(_, _) ->
+    {error, badarg}.
+
+decode_backup(Data, Context) when is_binary(Data) ->
+    true = byte_size(Data) =< m_backup:resource_limit(Context),
+    z_deserialize:json(Data, backup);
+decode_backup(Data, _) when is_map(Data) ->
+    true = z_deserialize:is_data(Data),
+    Data.
 
 %% A local backup must update the selected page, even when the original
 %% resource still exists. Do not fetch media or follow remote references.
 restore_json(Id, #{<<"zotonic_backup">> := 1, <<"categories">> := [_|_] = Categories,
-                   <<"resource">> := Props}, Context) when is_map(Props), map_size(Props) > 0 ->
+                   <<"resource">> := Props} = Backup, Context) when is_map(Props), map_size(Props) > 0 ->
     case lists:all(fun is_binary/1, Categories) of
-        true -> rsc_upload(Id, Props#{<<"computed_category">> => Categories}, Context);
+        true ->
+            %% Older backups did not distinguish filtered exports from complete snapshots.
+            Options = case maps:get(<<"complete">>, Backup, false) of
+                true -> [replace_custom_props];
+                _ -> []
+            end,
+            save_props(Id, Props#{<<"computed_category">> => Categories}, Options, Context);
         false -> {error, badarg}
     end;
 restore_json(_, #{<<"zotonic_backup">> := _}, _) ->
@@ -58,9 +62,13 @@ restore_json(Id, #{<<"uri">> := Uri, <<"resource">> := Props, <<"is_a">> := Cats
         when is_binary(Uri), is_map(Props), is_list(Cats) ->
     %% m_rsc_import resolves a local URI without updating the page.
     case z_context:is_site_url(Uri, Context) of
-        true ->
-            restore_json(Id, #{<<"zotonic_backup">> => 1, <<"categories">> => lists:reverse(Cats),
-                <<"resource">> => local_values(Props)}, Context);
+        true when Cats =/= [], map_size(Props) > 0 ->
+            %% Ordinary exports may contain only a subset of properties.
+            case lists:all(fun is_binary/1, Cats) of
+                true -> save_props(Id, (local_values(Props))#{<<"computed_category">> => lists:reverse(Cats)}, [], Context);
+                false -> {error, badarg}
+            end;
+        true -> {error, badarg};
         false -> import_json(Id, JSON, Context)
     end;
 restore_json(Id, JSON, Context) when is_map(JSON) ->
@@ -82,97 +90,20 @@ import_json(Id, JSON, Context) ->
         {error, _} = Error -> Error
     end.
 
-%% Older backups contain either native Erlang maps or BERT container tags.
-%% Only convert tags after decoding the external term safely.
-decode_bert(Data) ->
-    case z_upload:decode_term(Data) of
-        {ok, Term} ->
-            try from_bert(Term) catch error:_ -> invalid end;
-        _ -> invalid
-    end.
-
-from_bert({bert, nil}) -> [];
-from_bert({bert, true}) -> true;
-from_bert({bert, false}) -> false;
-from_bert({bert, dict, Pairs}) -> maps:from_list(from_bert(Pairs));
-from_bert(T) when is_list(T) -> lists:map(fun from_bert/1, T);
-from_bert(T) when is_tuple(T) -> list_to_tuple(from_bert(tuple_to_list(T)));
-from_bert(T) -> T.
-
-maybe_json_decode(Data) when is_binary(Data) ->
-    z_json:decode(Data);
-maybe_json_decode(Data) ->
-    Data.
-
-
-rsc_upload(Id, Props, Context) ->
-    Pairs = case is_map(Props) of
-        true -> maps:to_list(Props);
-        false -> Props
-    end,
-    case Pairs =/= [] andalso lists:all(fun
-        ({K, _}) -> is_atom(K) orelse is_binary(K);
-        (_) -> false
-    end, Pairs) of
-        true -> restore_props(Id, Props, Context);
-        false -> {error, badarg}
-    end.
-
-restore_props(undefined, Props, Context) ->
+save_props(undefined, Props, _Options, Context) ->
     m_rsc_update:insert(update_props(Props, Context), [{is_escape_texts, false}, is_import], Context);
-restore_props(Id, Props, Context) when is_integer(Id) ->
-    m_rsc_update:update(Id, update_props(Props, Context), [{is_escape_texts, false}, is_import], Context).
+save_props(Id, Props, Options, Context) when is_integer(Id) ->
+    m_rsc_update:update(Id, update_props(Props, Context), [{is_escape_texts, false}, is_import | Options], Context).
 
-update_props(Props, Context) when is_map(Props) ->
-    UpdateProps = maps:filter(
-        fun(K, _V) ->
-            is_updateable(K)
-        end,
-        Props),
-    UpdateProps#{
-        <<"category">> => map_category(Props, Context)
-    };
-update_props(Props, Context) when is_list(Props) ->
-    UpdateProps = lists:filter(fun({K,_}) ->
-                                    is_updateable(z_convert:to_binary(K))
-                               end,
-                               Props),
-    [{category, map_category(Props, Context)} | UpdateProps ].
+update_props(#{<<"computed_category">> := Categories} = Props, Context) ->
+    Update = maps:filter(fun(K, _) -> is_updateable(K) end, Props),
+    Update#{<<"category">> => map_category(Categories, Context)}.
 
-map_category(#{ <<"computed_category">> := CompCat }, Context) when is_list(CompCat) ->
-    case lists:dropwhile(fun(Name) ->
-                            case m_category:name_to_id(Name, Context) of
-                                {ok, _} -> false;
-                                {error, _} -> true
-                            end
-                         end,
-                         CompCat) of
-        [] -> other;
-        [N|_] -> N
-    end;
-%% The last native .bert exporter saved m_rsc:get/2 without computed_category.
-map_category(#{<<"category_id">> := Id}, Context) when is_integer(Id) ->
-    case m_category:id_to_name(Id, Context) of
-        undefined -> other;
-        Name -> Name
-    end;
-map_category(Props, _Context) when is_map(Props) ->
-    other;
-map_category(Props, Context) when is_list(Props) ->
-    case proplists:get_value(computed_category, Props) of
-        undefined ->
-            other;
-        List ->
-            case lists:dropwhile(fun(Name) ->
-                                    case m_category:name_to_id(Name, Context) of
-                                        {ok, _} -> false;
-                                        {error, _} -> true
-                                    end
-                                 end,
-                                 List) of
-                [] -> other;
-                [N|_] -> N
-            end
+map_category([], _) -> other;
+map_category([Name | Rest], Context) ->
+    case m_category:name_to_id(Name, Context) of
+        {ok, _} -> Name;
+        {error, _} -> map_category(Rest, Context)
     end.
 
 is_updateable(<<"id">>) -> false;

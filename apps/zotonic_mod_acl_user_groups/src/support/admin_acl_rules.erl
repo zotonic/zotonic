@@ -134,9 +134,12 @@ event1(#submit{message={acl_rule_import, []}}, Context) ->
     end,
     case Result of
         {ok, Data} ->
-            ContextAsync = z_context:prune_for_async(Context),
-            z_proc:spawn_md(fun() -> acl_user_groups_export:import(Data, ContextAsync) end),
-            z_render:dialog_close(z_render:growl(?__("Importing, the list of rules will refresh after importing.", Context), Context));
+            case acl_user_groups_export:import(Data, Context) of
+                ok ->
+                    z_render:dialog_close(z_render:growl(?__("ACL rules imported.", Context), Context));
+                {error, _} ->
+                    z_render:growl_error(?__("Could not import the ACL rules. No changes were saved.", Context), Context)
+            end;
         {error, _} ->
             z_render:growl_error(?__("Invalid ACL export file.", Context), Context)
     end;
