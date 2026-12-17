@@ -1405,10 +1405,10 @@ set_resp_headers(Headers, #context{cowreq=Req} = Context) when is_map(Req) ->
     Headers1 = lists:map(fun({Name, Value}) -> {Name, trim_header_value(Value)} end, Headers),
     #context{} = cowmachine_req:set_resp_headers(Headers1, Context).
 
-%% @doc Trim surrounding spaces and tabs, leaving CR and LF for header validation.
+%% @doc Trim all surrounding whitespace.
 -spec trim_header_value(binary()) -> binary().
 trim_header_value(Value) ->
-    iolist_to_binary(string:trim(Value, both, " \t")).
+    z_string:trim(Value).
 
 %% @doc Get a response header
 -spec get_resp_header(binary(), z:context()) -> binary() | undefined.
