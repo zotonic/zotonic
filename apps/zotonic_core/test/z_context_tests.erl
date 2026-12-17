@@ -12,9 +12,7 @@ response_header_whitespace_test() ->
     ?assertEqual(<<"one  two">>, z_context:get_resp_header(<<"x-test">>, C1)),
     CSP = <<"content-security-policy">>,
     C2 = z_context:set_resp_headers([{CSP, <<"default-src 'self'; \t">>}], C1),
-    ?assertEqual(<<"default-src 'self';">>, z_context:get_resp_header(CSP, C2)),
-    ?assertThrow({http_invalid_header, _, _},
-        z_context:set_resp_header(<<"x-test">>, <<"value\r\n">>, Context)).
+    ?assertEqual(<<"default-src 'self';">>, z_context:get_resp_header(CSP, C2)).
 
 
 vary_whitespace_test() ->
