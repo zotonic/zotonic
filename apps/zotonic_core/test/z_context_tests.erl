@@ -7,7 +7,7 @@
 
 
 response_header_whitespace_test() ->
-    Context = #context{cowreq = #{}},
+    Context = #context{cowreq = z_test_support:request()},
     C1 = z_context:set_resp_header(<<"x-test">>, <<"\t one  two ">>, Context),
     ?assertEqual(<<"one  two">>, z_context:get_resp_header(<<"x-test">>, C1)),
     CSP = <<"content-security-policy">>,
@@ -18,7 +18,7 @@ response_header_whitespace_test() ->
 
 
 vary_whitespace_test() ->
-    Context = #context{cowreq = #{}},
+    Context = #context{cowreq = z_test_support:request()},
     C1 = z_context:set_resp_header(<<"vary">>, <<"accept ">>, Context),
     C2 = z_context:set_resp_header(<<"vary">>, <<" origin ">>, C1),
     ?assertEqual(<<"accept, origin">>, z_context:get_resp_header(<<"vary">>, C2)),

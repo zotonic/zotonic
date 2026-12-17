@@ -1381,7 +1381,7 @@ csp_nonce(Context) ->
 %% @doc Set a response header for the request in the context.
 -spec set_resp_header(binary(), binary(), z:context()) -> z:context().
 set_resp_header(Header, Value, #context{cowreq=Req} = Context) when is_map(Req) ->
-    set_resp_header_1(Header, trim_header_value(Value), Context).
+    #context{} = set_resp_header_1(Header, trim_header_value(Value), Context).
 
 set_resp_header_1(<<"vary">>, <<"*">>, Context) ->
     cowmachine_req:set_resp_header(<<"vary">>, <<"*">>, Context);
@@ -1408,7 +1408,7 @@ set_resp_headers(Headers, #context{cowreq=Req} = Context) when is_map(Req) ->
 %% @doc Trim surrounding spaces and tabs, leaving CR and LF for header validation.
 -spec trim_header_value(binary()) -> binary().
 trim_header_value(Value) ->
-    string:trim(Value, both, " \t").
+    iolist_to_binary(string:trim(Value, both, " \t")).
 
 %% @doc Get a response header
 -spec get_resp_header(binary(), z:context()) -> binary() | undefined.
