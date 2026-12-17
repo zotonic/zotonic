@@ -144,7 +144,7 @@ websocket_start(Context) ->
                 false -> <<"mqtt">>
             end
     end,
-    Context3 = cowmachine_req:set_resp_header(<<"sec-websocket-protocol">>, Protocol, Context2),
+    Context3 = z_context:set_resp_header(<<"sec-websocket-protocol">>, Protocol, Context2),
     % MQTT CONNECT authentication happens after the WebSocket upgrade, so this
     % only increases the limit for users authenticated with the z.auth cookie.
     Context4 = case z_auth:is_auth(Context3) of

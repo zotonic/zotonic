@@ -6,6 +6,28 @@
 -define(SITE, zotonic_site_testsandbox).
 
 
+response_header_whitespace_test() ->
+    Context = #context{cowreq = #{}},
+    C1 = z_context:set_resp_header(<<"x-test">>, <<"\t one  two ">>, Context),
+    ?assertEqual(<<"one  two">>, z_context:get_resp_header(<<"x-test">>, C1)),
+    CSP = <<"content-security-policy">>,
+    C2 = z_context:set_resp_headers([{CSP, <<"default-src 'self'; \t">>}], C1),
+    ?assertEqual(<<"default-src 'self';">>, z_context:get_resp_header(CSP, C2)),
+    ?assertThrow({http_invalid_header, _, _},
+        z_context:set_resp_header(<<"x-test">>, <<"value\r\n">>, Context)).
+
+
+vary_whitespace_test() ->
+    Context = #context{cowreq = #{}},
+    C1 = z_context:set_resp_header(<<"vary">>, <<"accept ">>, Context),
+    C2 = z_context:set_resp_header(<<"vary">>, <<" origin ">>, C1),
+    ?assertEqual(<<"accept, origin">>, z_context:get_resp_header(<<"vary">>, C2)),
+    C3 = z_context:set_resp_header(<<"vary">>, <<" \t">>, C2),
+    ?assertEqual(C2, C3),
+    C4 = z_context:set_resp_header(<<"vary">>, <<" * ">>, C3),
+    ?assertEqual(<<"*">>, z_context:get_resp_header(<<"vary">>, C4)).
+
+
 new_before_depcache_starts_test() ->
     Site = context_without_depcache_test,
     Depcache = z_utils:name_for_site(z_depcache, Site),

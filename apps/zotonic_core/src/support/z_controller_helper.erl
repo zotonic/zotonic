@@ -307,12 +307,12 @@ encode_prep_qs(List) when is_list(List) ->
     StatusCode :: 307 | 308,
     RespContext :: z:context().
 redirect(IsPermanent, Url, Context) ->
-    Context1 = cowmachine_req:set_resp_headers([
+    Context1 = z_context:set_resp_headers([
             {<<"location">>, Url},
             {<<"cache-control">>, <<"no-store, no-cache, must-revalidate, private, post-check=0, pre-check=0">>}
         ],
         Context),
-    Context2 = case cowmachine_req:get_resp_header(<<"vary">>, Context1) of
+    Context2 = case z_context:get_resp_header(<<"vary">>, Context1) of
         undefined ->
             Vary = case z_context:get_cookie(<<"z.lang">>, Context1) of
                 None when None =:= <<>>; None =:= undefined ->
@@ -320,7 +320,7 @@ redirect(IsPermanent, Url, Context) ->
                 _ ->
                     <<"accept-language, cookie">>
             end,
-            cowmachine_req:set_resp_header(<<"vary">>, Vary, Context1);
+            z_context:set_resp_header(<<"vary">>, Vary, Context1);
         _ ->
             Context1
     end,
