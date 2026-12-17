@@ -5,7 +5,7 @@
 legacy_rejected_test() ->
     Data = term_to_binary([#{<<"title">> => <<"Old">>}]),
     ?assertEqual({error, badarg}, backup_rsc_upload:rsc_upload(
-        #rsc_upload{id=123, format=bert, data=Data}, #context{})).
+        #rsc_upload{id=123, format=json, data=Data}, #context{})).
 
 backup_limit_test_() ->
     z_test_support:isolated(fun() ->
@@ -20,7 +20,7 @@ backup_limit_test_() ->
         meck:expect(z_multipart_parse, init_config, fun(_) -> #{max_content_length => 65536} end),
         ?assertEqual(57344, m_backup:resource_limit(#context{})),
         meck:expect(cowmachine_req, set_resp_header, fun(_, _, C) -> C end),
-        C = z_context:set(backup_id, 123, #context{cowreq=#{}}),
+        C = z_context:set(backup_id, 123, #context{cowreq=z_test_support:request()}),
         ?assertMatch({Data, C} when is_binary(Data),
             controller_admin_backup_resource:process(<<"GET">>, undefined, undefined, C)),
         meck:expect(z_multipart_parse, init_config, fun(_) -> #{max_content_length => 2097152} end),

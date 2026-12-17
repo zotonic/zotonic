@@ -94,9 +94,7 @@ event(#submit{message={restore, Args}}, Context) ->
             z_render:growl_error(?__("Sorry, this is not a backup file or it is corrupted.", Context), Context);
         {error, Reason} ->
             Message = error_message(Reason, Context),
-            z_render:growl_error(Message, Context);
-        _Other ->
-            z_render:growl_error(?__("Sorry, there was an error replacing your page.", Context), Context)
+            z_render:growl_error(Message, Context)
     end.
 
 %% Page backups are JSON only.

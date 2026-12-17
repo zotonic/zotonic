@@ -32,7 +32,8 @@ json_records() ->
     ?assertEqual(Stored, z_db_pgsql_codec:decode(<<1, ListJson/binary>>, jsonb, [])),
     ?assertMatch(#{<<"_type">> := <<"rsc_list">>}, z_json:decode(ListJson)),
     ?assertEqual(Stored, z_deserialize:json(ListJson, backup)),
-    ?assertException(error, _, z_deserialize:json(z_json:encode(#rsc_list{list=[<<"bad">>]}), backup)),
+    Invalid = #{<<"_type">> => <<"rsc_list">>, <<"list">> => [<<"bad">>]},
+    ?assertException(error, _, z_deserialize:json(z_json:encode(Invalid), backup)),
     ?assertEqual({error, badarg}, ubf(Stored, data)),
     lists:foreach(fun(Text) ->
         Title = #trans{tr=[{en, Text}]},
@@ -109,7 +110,7 @@ ubf_records() ->
     end, [[Event], {fileuploader, <<"session">>}, Event#postback_event{data=fields(#email{})},
           Event#postback_event{data=fields({fileuploader, 1})},
           Event#postback_event{triggervalue={fileuploader, <<"session">>}},
-          {ratio, 1, 0}, {trans, [{en, #email{}}]}, #rsc_tree{tree=[#email{}]}]).
+          {ratio, 1, 0}, {trans, [{en, #email{}}]}, {rsc_tree, undefined, [#email{}]}]).
 
 ubf(T, Policy) ->
     {ok, Body} = z_ubf:encode(T),

@@ -31,7 +31,8 @@
 %% @doc Encode an Erlang term to JSON. Ensure all '/' characters in the JSON
 %% are escaped for safe embedding the generated JSON in HTML text. Malformed
 %% UTF-8 is replaced with U+FFFD without changing valid text or stored data.
--spec encode(binary() | map() | list() | number() | boolean() | null | undefined) -> binary().
+%% Tuples include registered records and datetimes.
+-spec encode(binary() | map() | list() | tuple() | number() | boolean() | null | undefined) -> binary().
 encode(Erlang) ->
     Json = try jsxrecord:encode(Erlang)
     catch

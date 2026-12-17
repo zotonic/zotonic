@@ -50,7 +50,7 @@
 ]).
 
 -ifdef(TEST).
--export([copy_attachments/1, encode_attachment/2]).
+-include_lib("eunit/include/eunit.hrl").
 -endif.
 
 -include_lib("zotonic.hrl").
@@ -2277,3 +2277,11 @@ opt_dkim(Context) ->
         undefined -> [];
         Options when is_list(Options) -> Options
     end.
+
+-ifdef(TEST).
+encode_attachment_test() ->
+    U = #upload{filename= <<"a.txt">>, tmpfile= <<"invalid.mailspool">>, mime= <<"text/plain">>},
+    ?assertEqual({error, upload_not_tempfile}, encode_attachment(U, #context{})),
+    Data = U#upload{tmpfile=undefined, data= <<"ok">>},
+    ?assertMatch({<<"text">>, <<"plain">>, _, _, <<"ok">>}, encode_attachment(Data, #context{})).
+-endif.

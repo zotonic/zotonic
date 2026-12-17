@@ -26,7 +26,7 @@ resource_backup() ->
         Original = m_rsc:get(Id, C),
         ?assertEqual(maps:get(<<"backup_refs">>, Props), maps:get(<<"backup_refs">>, Original)),
         ?assertEqual(maps:get(<<"backup_label">>, Props), maps:get(<<"backup_label">>, Original)),
-        Req = z_context:set_q(<<"id">>, integer_to_binary(Id), C#context{cowreq=#{}}),
+        Req = z_context:set_q(<<"id">>, integer_to_binary(Id), C#context{cowreq=z_test_support:request()}),
         {false, _} = controller_admin_backup_resource:is_authorized(
             z_context:set_q(<<"id">>, integer_to_binary(Id), z_context:new(zotonic_site_testsandbox))),
         {true, Authorized} = controller_admin_backup_resource:is_authorized(Req),
@@ -73,7 +73,7 @@ restore(Id, Filename, Data, C) ->
     end.
 
 snapshot(Id, Context) ->
-    Req = z_context:set_q(<<"id">>, integer_to_binary(Id), Context#context{cowreq=#{}}),
+    Req = z_context:set_q(<<"id">>, integer_to_binary(Id), Context#context{cowreq=z_test_support:request()}),
     {true, Authorized} = controller_admin_backup_resource:is_authorized(Req),
     {Data, _} = controller_admin_backup_resource:process(<<"GET">>, undefined, undefined, Authorized),
     Data.

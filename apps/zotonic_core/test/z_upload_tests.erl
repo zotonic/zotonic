@@ -1,8 +1,4 @@
 -module(z_upload_tests).
-%% Capture the build flag before eunit.hrl defines TEST for this module.
--ifdef(TEST).
--define(TEST_EXPORTS, true).
--endif.
 -include_lib("eunit/include/eunit.hrl").
 -include_lib("zotonic_core/include/zotonic.hrl").
 
@@ -30,12 +26,15 @@ upload_test() ->
     after file:delete(File) end.
 
 term_test() ->
+    %% ETF LIST_EXT with one integer and an upload as the improper tail.
+    <<131, Tail/binary>> = term_to_binary(#upload{}),
+    Improper = <<131, 108, 1:32, 97, 1, Tail/binary>>,
     T = #{<<"test">> => binary:copy(<<"abc">>, 100)},
     ?assertEqual({ok, T}, z_upload:decode_term(term_to_binary(T, [compressed]))),
     lists:foreach(fun(B) -> ?assertEqual({error, badarg}, z_upload:decode_term(B)) end,
         [term_to_binary(self()), term_to_binary({fun erlang:abs/1}),
          term_to_binary(#{<<"attachments">> => [#upload{}]}),
-         term_to_binary([ok | #upload{}]),
+         Improper,
          <<131,80,16777217:32>>, <<(term_to_binary(T))/binary,0>>,
          <<131,119,24,"not_an_existing_atom_xyz">>]).
 
@@ -87,11 +86,12 @@ validation_log_test_() ->
         end
     end).
 
--ifdef(TEST_EXPORTS).
-attachment_test() ->
-    U = #upload{filename= <<"a.txt">>, tmpfile= <<"invalid.mailspool">>, mime= <<"text/plain">>},
-    ?assertEqual({error, invalid_attachment}, z_email_server:copy_attachments(#email{attachments=[U]})),
-    ?assertEqual({error, upload_not_tempfile}, z_email_server:encode_attachment(U, #context{})),
-    Data = U#upload{tmpfile=undefined, data= <<"ok">>},
-    ?assertMatch({<<"text">>, <<"plain">>, _, _, <<"ok">>}, z_email_server:encode_attachment(Data, #context{})).
--endif.
+attachment_test_() ->
+    z_test_support:isolated(fun() ->
+        meck:new(m_site, [no_link]),
+        meck:expect(m_site, environment, fun(_) -> development end),
+        U = #upload{filename= <<"a.txt">>, tmpfile= <<"invalid.mailspool">>, mime= <<"text/plain">>},
+        Email = #email{to= <<"nobody@example.test">>, attachments=[U]},
+        ?assertEqual({error, invalid_attachment}, z_email_server:send(<<"test">>, Email, #context{})),
+        ?assertEqual({error, invalid_attachment}, z_email_server:send_queued(<<"test">>, Email, #context{}))
+    end).
