@@ -25,6 +25,9 @@
 {% endblock %}
 
 {% block widget_content_nolang %}
+    <section class="survey-question-options-section">
+        <h4 class="survey-question-section-title">{_ Question options _}</h4>
+
 <div class="row view-expanded">
     <div class="col-lg-6 col-md-6 question-options">
       <div class="form-group">
@@ -43,7 +46,7 @@
           <div class="radio">
               <label>
                   <input type="radio" id="block-{{name}}-input_type" name="blocks[].input_type~{{ name }}" value="submit" {% if blk.input_type == 'submit' %}checked="checked"{% endif %} />
-                  {_ Submit on clicking an option _}
+                  {_ Submit on clicking _}
               </label>
           </div>
 
@@ -65,4 +68,5 @@
         </div>
     </div>
 </div>
+    </section>
 {% endblock %}

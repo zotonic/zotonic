@@ -1,5 +1,9 @@
 #editcol {
-	max-width: 800px;
+	max-width: 1100px;
+}
+/* Surveys need room for both the outline and the question editor. */
+#editcol:has(#admin-survey-questions) {
+	max-width: none;
 }
 nav.navbar .checkbox.inline {
 	color:white;

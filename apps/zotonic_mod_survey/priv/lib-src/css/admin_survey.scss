@@ -1,6 +1,7 @@
 @import "survey_status";
 @import "survey_charts";
 @import "survey_result";
+@import "survey_editor_tools";
 
 .table {
     .survey-status-cell {
@@ -74,85 +75,159 @@
 }
 
 ol.pages {
-    counter-reset:pages;
-
+    counter-reset: pages;
     > li {
         position: relative;
         list-style: none;
-
-        &:before  {
-            content: counter(pages);
-            counter-increment: pages;
-            position: absolute;
-            left: -0.5em;
-            top: -0.2em;
-            padding: 0 0.4em;
-            background-color: var(--bs-primary);
-            color: var(--bs3-nav-pills-active-color);
-            border: 4px solid var(--z-admin-surface);
-            border-radius: 0.8em;
-            font-size: 3em;
-            min-width: 1.8em;
-            text-align: center;
-        }
+        counter-increment: pages;
     }
+}
+
+.survey-page-header {
+    position: sticky;
+    top: var(--survey-outline-top, 1rem);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    // Every page bar is light blue; the current page's "Page N" label is a blue block.
+    padding: 0.65rem;
+    margin-bottom: 0.75rem;
+    border: 0;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--bs-primary) 12%, var(--z-admin-surface, #fff));
+    h3 { margin: 0; font-size: 1em; font-weight: 600; }
+    .options { flex-shrink: 0; }
+}
+
+.survey-page-number::before { content: counter(pages); }
+
+.survey-page-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 0;
+    padding: 0.3rem 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    // No caret; like the outline, the label becomes a blue block when its page is selected.
+    padding: 0.45rem 0.7rem;
+    border-radius: 5px;
+    &:hover { text-decoration: none; }
+    &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 3px; }
+    // A small caret after "Page N": down when the page is open, right when it is closed.
+    &::after {
+        content: "\f0d7"; // fa-caret-down
+        width: 0.6em;
+        font: normal 0.85em/1 FontAwesome;
+        opacity: 0.6;
+    }
+    &[aria-expanded="false"]::after { content: "\f0da"; } // fa-caret-right
+}
+.survey-page-collapsed > .questions,
+.survey-page-collapsed > .jumps { display: none; }
+.survey-page-collapsed > .survey-page-header { margin-bottom: 0; }
+.page.is-current > .survey-page-header {
+    .survey-page-toggle { background: var(--bs-primary); color: var(--bs3-nav-pills-active-color, #fff); }
 }
 
 .meta-data .buttons {
     margin-right: 10px;
 }
 
-.page-header {
-    cursor: move;
-    border-color: var(--bs-primary);
-    border-width: 3px;
+.jumps {
+    container: survey-jumps / inline-size;
+    margin-top: 1.75rem;
 }
-
-.page-header:hover {
-    background-color: var(--z-admin-surface-hover);
-}
-
-.jump-list {
-    padding: 0.5em;
-    margin-left: 12px;
-    // min-height: 2em;
-    list-style: none;
-    border-top: 1px solid var(--z-admin-table-border);
-    border-bottom: 1px solid var(--z-admin-table-border);
-
-    .page-jump {
-        background-color: var(--z-admin-surface-muted);
-
-        display: -ms-grid;
-        -ms-grid-columns: auto 1fr;
-        -ms-grid-rows: auto;
-
-        display: grid;
-        grid-template-columns: auto 1fr;
-        grid-template-rows: auto;
-
-        > .drag-handle {
-            -ms-grid-column: 1;
-            -ms-grid-row: 1;
-
-            grid-column: 1;
-            grid-row-start: 1;
-
-            cursor: move;
-            background: repeat-y url("/lib/images/grippy2.png") 3px 0;
-            padding: 15px;
-            cursor: drag;
-        }
-
-        > .page-jump-details {
-            -ms-grid-column: 2;
-            -ms-grid-row: 1;
-
-            grid-column: 2;
-            grid-row-start: 1;
-
-        }
+.survey-page-options {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--z-admin-table-border);
+    border-inline-start: 4px solid var(--bs-primary);
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--bs-primary) 8%, var(--z-admin-surface));
+    .survey-page-options-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin: 0;
+        font-size: 1em;
+        font-weight: 600;
+        > span { font-size: 0.85em; font-weight: normal; color: var(--z-admin-text-light); }
+        // "Page 1 - options": one line of text, the number styled like the words around it.
+        &:has(> .survey-page-number) { display: block; }
+        > .survey-page-number { font: inherit; color: inherit; }
     }
+    .survey-page-options-description { margin: 0 0 0.3rem; font-size: 0.85em; color: var(--z-admin-text-light); }
+    > label.checkbox { display: block; position: relative; margin: 0; padding-inline-start: 1.5rem; line-height: 1.45; }
+    // Override the admin's .form-group > label checkbox positioning.
+    &.form-group > label.checkbox > input[type="checkbox"] {
+        position: absolute;
+        inset-inline-start: 0;
+        top: 0.2em;
+        margin: 0;
+        width: 1.2rem;
+        height: 1.2rem;
+    }
+}
+.jump-list {
+    padding: 0;
+    margin: 0;
+    min-height: 1rem;
+    list-style: none;
+    .page-jump {
+        display: grid;
+        grid-template-columns: 1.2rem minmax(0, 1fr);
+        margin-bottom: 0.75rem;
+        border: 1px solid var(--z-admin-table-border);
+        border-radius: 6px;
+        background: var(--z-admin-surface);
+        > .drag-handle {
+            cursor: grab;
+            background: repeat-y url("/lib/images/grippy2.png") 2px top;
+            opacity: 0.5;
+            align-self: stretch;
+            margin: 0;
+        }
+        > .page-jump-details {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 0.6rem 1rem;
+            padding: 0.8rem 1rem 0.8rem 0.4rem;
+            min-width: 0;
+        }
+        .page-jump-condition, .page-jump-destination { min-width: 0; }
+        label { display: block; font-size: 0.85em; font-weight: 600; margin-bottom: 0.3rem; }
+        .jump-condition { font-family: var(--bs-font-monospace, monospace); font-size: 0.9em; }
+        .page-jump-picker {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0 0.4rem;
+            align-items: start;
+            .jump-target { cursor: pointer; }
+            .survey-field-message { grid-column: 1 / -1; }
+        }
+        .survey-field-message { margin: 0.3rem 0 0; font-size: 0.8em; line-height: 1.4; }
+        .survey-field-message:empty { display: none; }
+        .survey-condition-questions {
+            margin-top: 0.4rem;
+            font-size: 0.8em;
+            .survey-condition-questions-label { display: block; color: var(--z-admin-text-light); }
+            .btn { display: block; width: 100%; margin-top: 0.25rem; padding: 0.25rem 0.4rem; text-align: start; white-space: normal; font-size: inherit; }
+            .survey-item-name { display: block; font-weight: 600; }
+            .survey-item-caption { display: block; margin-top: 0.1rem; color: var(--z-admin-text-light); overflow-wrap: anywhere; }
+        }
+        .page-jump-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 0.4rem; }
+    }
+}
+@container survey-jumps (max-width: 34rem) {
+    .jump-list .page-jump > .page-jump-details { grid-template-columns: minmax(0, 1fr); }
 }
 
 .question-list {
@@ -164,61 +239,257 @@ ol.pages {
 
     > li.block {
         position: relative;
-
-        display: -ms-grid;
-        -ms-grid-columns: auto 1fr auto;
-        -ms-grid-rows: auto 1fr;
-
         display: grid;
-        grid-template-columns: auto 1fr auto;
-        grid-template-rows: auto 1fr;
+        grid-template-columns: minmax(0, 1fr) auto;
+        margin-bottom: 1.5rem;
+        border: 1px solid var(--z-admin-table-border);
+        border-radius: 6px;
+        background: var(--z-admin-surface);
 
-        margin-bottom: 10px;
-        background-color: var(--z-admin-surface);
+        > .survey-question-heading { grid-column: 1; grid-row: 1; }
+        // Level with the name (same top, same height), also when the heading has more lines.
+        > .actions { grid-column: 2; grid-row: 1; align-self: start; margin: 1rem 1rem 0 0; }
+        > .block-options { grid-column: 1 / -1; min-width: 0; padding: 1rem 1.2rem; border-top: 1px solid var(--z-admin-table-border); }
+    }
+}
 
-        > .drag-handle {
-            -ms-grid-column: 1;
-            -ms-grid-row: 1;
-            -ms-grid-row-span: 3;
+// Questions: the question content on the left, a settings column on the right with the
+// move buttons and the question options. A narrow question list keeps the stacked layout.
+.question-list { container: survey-questions / inline-size; }
+@container survey-questions (min-width: 40rem) {
+    .question-list > li.block:has(> .block-options .survey-question-options-section) {
+        --survey-side-width: 14.4rem;
+        grid-template-columns: minmax(0, 1fr) var(--survey-side-width);
+        // The gray settings column runs the full height of the block.
+        background: linear-gradient(to left,
+            var(--z-admin-surface-muted) var(--survey-side-width),
+            var(--z-admin-table-border) var(--survey-side-width),
+            var(--z-admin-table-border) calc(var(--survey-side-width) + 1px),
+            var(--z-admin-surface) calc(var(--survey-side-width) + 1px));
 
-            grid-column: 1;
-            grid-row-start: 1;
-            grid-row-end: 3;
+        > .survey-question-heading { padding-bottom: 0.6rem; }
+        > .actions { justify-self: end; align-self: start; margin: 1rem 1.2rem 0 0; }
+        > .block-options { padding: 0; border-top: 0; }
 
-            cursor: move;
-            background: repeat-y url("/lib/images/grippy2.png") 3px 0;
-            padding: 15px;
-            cursor: drag;
+        // Everything stays in the left column except the question options section. The
+        // language-independent part flows into the grid, so answer lists (Thurstone, Multiple
+        // choice) stay on the left. The options span all rows; the last row is flexible, so a
+        // tall options column adds space below the content instead of between its parts.
+        > .block-options > .widget {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) var(--survey-side-width);
+            grid-template-rows: repeat(20, auto) 1fr;
+            align-items: start;
+
+            // max-width keeps full-width items, such as the answer table, inside the side margins.
+            > *, > .widget-content.nolang > * { grid-column: 1; min-width: 0; max-width: calc(100% - 2.4rem); margin-inline: 1.2rem; }
+            > .widget-content.nolang { display: contents; }
+            > .widget-content:not(.nolang):not(:empty) { padding-bottom: 0.5rem; }
+            > .widget-content.nolang > .survey-question-options-section {
+                grid-column: 2;
+                grid-row: 1 / -1;
+                margin: 0;
+                // The full column width; the 2.4rem side margins above are for the left column.
+                max-width: none;
+                padding: 0.4rem 1.2rem 1rem;
+            }
         }
 
-        > .row {
-            -ms-grid-column: 2;
-            -ms-grid-column-span: 3;
-            -ms-grid-row: 1;
-            grid-column: 2 / 4;
-            grid-row: 1;
-
-            padding-left: 0;
+        .widget-content.nolang .survey-question-options-section {
+            > .survey-question-section-title { display: none; }
+            // The column is narrow: Bootstrap grid columns stack instead of sitting side by side.
+            .row { display: block; width: auto; margin-inline: 0; }
+            [class*="col-"] { float: none; width: auto; padding-inline: 0; min-width: 0; }
+            // Menus and fields fit the column; a long option is cut off instead of sticking out.
+            select.form-control, input.form-control { width: 100% !important; min-width: 0; max-width: 100%; }
         }
+    }
 
-        > .actions {
-            -ms-grid-column: 3;
-            -ms-grid-row: 2;
-            grid-column: 3;
-            grid-row: 2;
+    .question-list > li.block:has(> .block-options .survey-question-options-section):has(input[name="blocks[].is_disabled"]:checked) {
+        background: var(--z-admin-surface-muted);
+    }
+}
 
-            padding: 0 2px 2px 0;
+.survey-question-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+    min-width: 0;
+    padding: 1rem 1.2rem;
+}
+// The question type: a box like the arrow buttons next to it, but not a button.
+.actions > .survey-question-type.btn {
+    cursor: default;
+    pointer-events: none;
+    color: var(--z-admin-text-light);
+    white-space: nowrap;
+}
+// On the name's line, at the right next to the type and arrow buttons.
+.survey-incoming-jumps, .survey-incoming-conditions {
+    flex: 0 1 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.4rem;
+    font-size: 0.8em;
+    color: var(--z-admin-text-light);
+    > .btn {
+        margin: 0;
+        padding: 0.1rem 0.4rem;
+        min-height: 0;
+        font-size: inherit;
+        line-height: 1.4;
+    }
+}
+// The question name sits in the top-left corner and reads as the block's title;
+// it shows its field border on hover and focus.
+.survey-question-name {
+    flex: 0 1 16rem;
+    min-width: 0;
+    .form-control {
+        width: 100%;
+        margin: 0 0 0 -0.4rem;
+        padding-inline: 0.4rem;
+        border-color: transparent;
+        background: transparent;
+        box-shadow: none;
+        font-weight: 600;
+        color: var(--z-admin-text, #333);
+        // As high as the type and arrow buttons next to it, so the name is centered with them.
+        padding-block: 4px;
+    }
+    .form-control:hover { border-color: var(--z-admin-table-border); }
+    .form-control:focus { border-color: var(--z-admin-table-border); background: var(--z-admin-surface); }
+}
+
+// Reserve badge space so toggling the setting does not change header height or wrapping.
+// Visibility follows the actual setting, including unsaved edits and new questions.
+// (Required has no badge: its checkbox in the settings column already shows it.)
+.survey-disabled-marker {
+    display: inline-block;
+    visibility: hidden;
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    background: var(--z-admin-surface);
+    color: var(--z-admin-text-light);
+    border: 1px solid var(--z-admin-table-border);
+    font-size: 0.9em;
+    font-weight: 600;
+}
+.question-list > .block:has(input[name="blocks[].is_disabled"]:checked) {
+    background: var(--z-admin-surface-muted);
+
+    > .survey-question-heading .survey-disabled-marker { visibility: visible; }
+}
+
+// Scope the denser controls to survey questions, not other admin widgets.
+.question-list > .block > .block-options {
+    .widget { margin-bottom: 0; border: 0; box-shadow: none; background: transparent; }
+    // Leave a useful writing area below wrapped rich-text toolbars.
+    .tox-tinymce:not(.tox-fullscreen),
+    .z-tiptap:not(.is-fullscreen) { min-height: clamp(280px, 38vh, 380px); }
+    .z-tiptap:not(.is-fullscreen) {
+        display: flex;
+        flex-direction: column;
+        .z-tiptap-toolbar { flex-shrink: 0; }
+        .z-tiptap-content { display: flex; flex: 1; }
+        .z-tiptap-body { flex: 1; min-width: 0; min-height: 12rem; }
+    }
+    textarea.body { min-height: 12rem; }
+    &:has(textarea.body) { padding-top: 0; }
+    fieldset:has(textarea.body) {
+        margin-inline: -1.2rem;
+        min-inline-size: 0;
+        .tox-tinymce:not(.tox-fullscreen),
+        .z-tiptap:not(.is-fullscreen) { border-width: 0 0 1px; border-radius: 0; }
+        .z-tiptap:not(.is-fullscreen) > .z-tiptap-toolbar { border-radius: 0; }
+    }
+    .widget-content { padding: 0; }
+    .widget-content:empty { display: none; }
+    .form-group { margin-bottom: 1rem; }
+    .help-block { margin: 0.5rem 0; font-size: 0.9em; }
+    .checkbox { margin: 0.4rem 0; }
+    .checkbox label, label.checkbox {
+        position: relative;
+        padding-inline-start: 1.8rem;
+        line-height: 1.45;
+        font-weight: normal;
+    }
+    .checkbox input[type="checkbox"] {
+        position: absolute;
+        inset-inline-start: 0;
+        top: 0.2em;
+        margin: 0;
+        width: 1.2rem;
+        height: 1.2rem;
+    }
+    // True/False and Yes/No: each option circle sits left of its label field, both options on one row.
+    div:has(> .radio-inline > input.form-control) {
+        display: flex;
+        gap: 1.5rem;
+    }
+    .radio-inline:has(> input.form-control) {
+        display: flex;
+        flex: 1 1 0;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 0;
+        margin: 0;
+        padding-inline-start: 0;
+        > input[type="radio"] { position: static; flex: none; margin: 0; }
+        > input.form-control { float: none; flex: 1; width: auto; min-width: 0; }
+    }
+    .question-options:has(> .checkbox), .survey-question-settings {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: 0.2rem 0.8rem;
+        > .form-group { grid-column: 1 / -1; }
+    }
+    .survey-question-settings {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--z-admin-table-border);
+    }
+    .survey-question-options-section {
+        .form-group { margin-bottom: 0.5rem; }
+        .checkbox { margin: 0.15rem 0; }
+        .checkbox label, label.checkbox {
+            min-height: 0;
+            padding-inline-start: 1.35rem;
+            font-size: 0.85em;
+            line-height: 1.4;
         }
+        .checkbox input[type="checkbox"] {
+            width: 1rem;
+            height: 1rem;
+            top: 0.15em;
+        }
+    }
+    .survey-question-options-section .survey-question-settings {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+    .survey-question-section-title {
+        margin: 0.75rem 0 0.6rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--z-admin-table-border);
+        font-size: 0.95em;
+        font-weight: 600;
+    }
+    .survey-answer-table {
+        margin-bottom: 0.75rem;
+        th { font-size: 0.85em; font-weight: 600; }
+        td { vertical-align: top; padding: 0.6rem 0.4rem; }
+        textarea { min-height: 4.5rem; resize: vertical; }
+        .test-controls textarea { margin-top: 0.5rem; }
     }
 }
 
 label.block-type {
     padding: 4px;
     color: var(--z-admin-text-light);
-}
-
-.hide-expanded .view-expanded {
-    display: none;
 }
 
 #survey .shortanswer input,
@@ -246,34 +517,372 @@ label.block-type {
 }
 
 #modal-question {
-    margin-top: 0;
-    top: 10px;
-
-    .hover {
-        background-color: var(--z-admin-surface-hover);
+    .modal-content { max-height: calc(100dvh - 4rem); display: flex; flex-direction: column; }
+    .modal-header, .modal-footer { flex-shrink: 0; }
+    .modal-header h3 { margin: 0; }
+    .modal-body { overflow-y: auto; min-height: 0; }
+    .modal-footer { display: flex; justify-content: flex-end; }
+    .survey-block-group + .survey-block-group { margin-top: 1.5rem; }
+    .survey-block-group h4 { margin: 0 0 0.7rem; font-size: 1em; font-weight: 600; }
+    .survey-block-choices {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.8rem;
+        @media (max-width: 700px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (max-width: 480px) { grid-template-columns: 1fr; }
     }
-
-    .col-md-4 {
-        min-height: 5em;
+    .survey-block-choice {
+        position: relative;
+        padding: 1rem 2.5rem 1rem 1rem;
+        border: 1px solid var(--z-admin-table-border);
+        border-radius: 6px;
+        background: var(--z-admin-surface);
+        color: var(--z-admin-text);
+        text-align: start;
+        font: inherit;
         cursor: pointer;
+        strong { display: block; margin-bottom: 0.35rem; font-weight: 600; }
+        span { display: block; color: var(--z-admin-text-light); font-size: 0.9em; line-height: 1.4; }
+        &::after { content: "+"; position: absolute; inset-inline-end: 0.9rem; top: 0.8rem; color: var(--bs-primary); font-size: 1.3em; }
+        &:hover { border-color: var(--bs-primary); background: color-mix(in srgb, var(--bs-primary) 7%, var(--z-admin-surface)); }
+        &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
     }
-    .col-md-4 input,
-    .col-md-4 textarea,
-    .col-md-4 select {
-        cursor: pointer;
-        pointer-events: none;
-    }
+}
 
-    .form-inline {
-        input {
-            width: 4em;
-            height: 2em;
-            margin-bottom: 4px;
-        }
-        select {
-            width: auto;
-            height: auto;
-            margin-bottom: 4px;
+.survey-score-progress {
+    display: none;
+}
+
+.survey-score-bar {
+    width: 100%;
+}
+
+// The drawer with question types on the left (_admin_survey_question_editor.tpl). Closed it is
+// a blue tab with a plus at the left edge; open it is a panel, and the page moves to the right
+// so the survey outline stays free to drop on.
+$survey-drawer-width: 16rem;
+// Out of the editor's grid: only its fixed parts show.
+.survey-drawer { position: absolute; width: 0; height: 0; }
+.survey-drawer-tab {
+    position: fixed;
+    left: 0;
+    top: 8rem;
+    z-index: 1030;
+    width: 2.25rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0 6px 6px 0;
+    background: var(--bs-primary, #0fa2db);
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    &:hover, &:focus-visible { filter: brightness(0.92); }
+    &[hidden] { display: none; }
+}
+// Room for the panel only while it shows: open, and on the Questions tab.
+.admin-container:has(.tab-pane.active .survey-drawer-panel:not([hidden])) { margin-left: $survey-drawer-width; }
+.survey-drawer-panel {
+    position: fixed;
+    left: 0;
+    top: 50px;
+    bottom: 0;
+    z-index: 1030;
+    width: $survey-drawer-width;
+    overflow-y: auto;
+    padding: 0 0.8rem 1rem;
+    border-right: 1px solid var(--z-admin-table-border);
+    background: var(--z-admin-surface, #fff);
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.08);
+    &[hidden] { display: none; }
+}
+.survey-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 -0.8rem 0.6rem;
+    padding: 0.6rem 0.8rem;
+    background: var(--bs-primary, #0fa2db);
+    color: #fff;
+}
+.survey-drawer-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: inherit;
+}
+.survey-drawer-close {
+    padding: 0 0.3rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+.survey-drawer-hint {
+    margin: 0 0 0.8rem;
+    font-size: 0.85em;
+    color: var(--z-admin-text-light);
+}
+.survey-drawer-group {
+    margin-bottom: 0.8rem;
+    h4 {
+        margin: 0 0 0.3rem;
+        font-size: 0.8em;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--z-admin-text-light);
+    }
+}
+.survey-drawer-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin-bottom: 0.35rem;
+    padding: 0.45rem 0.6rem 0.45rem 0.75rem;
+    border: 1px solid var(--z-admin-table-border);
+    border-left: 3px solid var(--bs-primary, #0fa2db);
+    border-radius: 4px;
+    background: var(--z-admin-surface, #fff);
+    cursor: grab;
+    &:hover, &:focus-visible {
+        border-color: var(--bs-primary, #0fa2db);
+        outline: none;
+    }
+    &.is-lifted { opacity: 0.5; }
+}
+.survey-drawer-name { font-weight: 600; }
+.survey-drawer-desc {
+    font-size: 0.8em;
+    line-height: 1.3;
+    color: var(--z-admin-text-light);
+}
+.survey-drawer-drop {
+    position: fixed;
+    z-index: 1040;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--bs-primary, #0fa2db);
+    pointer-events: none;
+    &[hidden] { display: none; }
+}
+.survey-disabled-marker + :is(.survey-incoming-jumps, .survey-incoming-conditions) { margin-left: auto; }
+// Level with the name field and the buttons (both 29px high), not with the taller name wrapper.
+.survey-question-heading > :is(.survey-incoming-jumps, .survey-incoming-conditions) { align-self: flex-start; min-height: 29px; }
+// A sticky page header is a layer of its own: with its Page actions menu open it goes above
+// the next page headers, so the whole menu shows.
+.survey-page-header:has(> .options.open, > .options .dropdown-menu.show) { z-index: 20; }
+
+// Matching questions: an example under the answers field; "read more…" unfolds the help.
+.survey-matching-help {
+    margin: 0.4rem 0 0;
+    > summary {
+        display: block;
+        cursor: pointer;
+        list-style: none;
+        &::-webkit-details-marker { display: none; }
+        // The admin puts ▶ / ▼ before every summary; this help has "read more…" instead.
+    }
+    .survey-help-more { margin-left: 0.25rem; color: var(--bs-link-color, #0fa2db); }
+    > summary:hover .survey-help-more { text-decoration: underline; }
+    // Open, the first pair is in the list below, so only "Example:" stays.
+    &[open] :is(.survey-help-more, .survey-matching-help-first) { display: none; }
+    &, &[open] { > summary:first-of-type::before { content: none; } }
+    > p { margin: 0.4rem 0 0; }
+    .survey-matching-help-pairs { font-family: var(--bs-font-monospace, monospace); font-size: 0.95em; }
+}
+
+// Short answer: Min and Max of a number or date range on one line.
+.survey-minmax {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    > .control-label { margin: 0; padding: 0; white-space: nowrap; }
+    > .form-control { flex: 1 1 0; min-width: 0; }
+    > .form-control + .control-label { margin-left: 0.4rem; }
+}
+
+// Page jump: "If [question] [comparison] [value] then [destination] [OK]" above Condition,
+// with the created query under it.
+.page-jump-details > .survey-jump-builder {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--bs-primary) 25%, var(--z-admin-surface, #fff));
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--bs-primary) 4%, var(--z-admin-surface, #fff));
+    .survey-jump-builder-word { font-weight: 600; }
+    .form-control { width: auto; height: 32px; margin: 0; }
+    // Fixed width: the long labels of the open menu must not widen the field.
+    .survey-jump-builder-question { width: 18.5rem; }
+    .survey-jump-builder-operator { min-width: 7.5rem; }
+    .survey-jump-builder-value { width: 8rem; }
+    .survey-jump-builder-destination { min-width: 12rem; max-width: 18rem; }
+    .survey-jump-builder-ok { margin-left: auto; min-width: 4rem; }
+    .survey-jump-query {
+        flex: 1 0 100%;
+        margin: 0;
+        font-size: 0.85em;
+        color: var(--z-admin-text-light);
+        &:empty { display: none; }
+        &.is-warning { color: var(--bs-warning-text-emphasis, #664d03); }
+        code { color: var(--z-admin-text); background: var(--z-admin-surface-muted, #f1f1f1); }
+    }
+    .survey-jump-query-label { font-weight: 600; }
+}
+
+// The Condition and Destination fields stay in the form, hidden: the If row fills them in,
+// and they are what is saved.
+.page-jump-details {
+    &:has(> .survey-jump-builder) > :is(.page-jump-condition, .page-jump-destination) { display: none; }
+}
+
+// Page options and page jumps: one white card under the questions.
+.page > .jumps {
+    margin-top: 1rem;
+    border: 1px solid var(--z-admin-table-border);
+    border-radius: 6px;
+    background: var(--z-admin-surface, #fff);
+    > .survey-page-options {
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0.9rem 1rem 0.8rem;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        // The heading on its own line, the two options next to each other under it.
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 2rem;
+        > .survey-page-options-heading { flex: 1 0 100%; }
+        > label.checkbox { font-weight: normal; }
+    }
+    > .survey-page-jumps-heading {
+        margin: 0;
+        padding: 0.8rem 1rem 0.2rem;
+        border-top: 1px solid var(--z-admin-table-border);
+        font-size: 0.8em;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--z-admin-text-light);
+    }
+    > .jump-list {
+        margin: 0;
+        padding: 0 1rem;
+        .page-jump {
+            // No drag handle: the If row starts at the card's left edge.
+            grid-template-columns: minmax(0, 1fr);
+            > .drag-handle { display: none; }
+            margin: 0;
+            border: 0;
+            border-radius: 0;
+            background: none;
+            + .page-jump { border-top: 1px dashed var(--z-admin-table-border); }
+            > .page-jump-details { padding: 0.45rem 0; gap: 0; }
         }
     }
+    > .survey-add-actions { margin: 0; padding: 0.1rem 1rem 0.7rem; }
+}
+// The If row of a jump: no box of its own, Go to question and Delete as icons at its end.
+.page > .jumps .page-jump-details > .survey-jump-builder {
+    padding: 0;
+    border: 0;
+    background: none;
+    // OK as blue text, with Go to question and Delete right of it on the same line.
+    .survey-jump-builder-ok {
+        margin-left: auto;
+        min-width: 0;
+        padding: 0.25rem 0.5rem;
+        border: 0;
+        background: none;
+        color: var(--bs-primary);
+        font-weight: 600;
+        &:hover, &:focus-visible { text-decoration: underline; }
+    }
+    > .page-jump-actions { display: flex; gap: 0.1rem; margin-left: -0.3rem; }
+    .survey-jump-query { margin-top: -0.15rem; }
+}
+.survey-jump-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    font-size: 0;
+    color: var(--z-admin-text-light);
+    text-decoration: none;
+    &::before { font: normal 15px/1 FontAwesome; }
+    &.survey-jump-go::before { content: "\f063"; } // fa-arrow-down
+    &.survey-jump-delete::before { content: "\f014"; }
+    &:hover, &:focus-visible { background: var(--z-admin-surface-muted, #f1f1f1); color: var(--z-admin-text); text-decoration: none; }
+    &.survey-jump-delete:hover { color: var(--bs-danger, #d9534f); }
+}
+// "Add question" and "Add page jump" inside a page: small text links with a +.
+#admin-survey-questions .page .survey-add-action {
+    padding: 0.3rem 0;
+    border: 0;
+    background: none;
+    color: var(--bs-primary);
+    font-size: 0.95em;
+    &:hover, &:active { background: none; text-decoration: underline; }
+}
+
+// Short answer: Validation at the top of the options column, Min and Max on one line under
+// it, then a thin line above Required and the other options.
+.survey-short-answer-validation {
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--z-admin-table-border);
+    > .form-group { margin: 0; }
+    > .question-validation {
+        > .control-label { display: block; margin: 0 0 0.25rem; padding: 0; }
+        select.form-control { width: 100%; }
+    }
+    > .survey-validation-range {
+        margin-top: 0.5rem;
+        .help-block { margin: 0.35rem 0 0; font-size: 0.85em; }
+    }
+}
+
+// Text in a survey: "Show as" at the top of the options column, a line under it.
+.survey-block-show-as {
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--z-admin-table-border);
+    fieldset .form-group { display: block !important; margin: 0; }
+    .control-label { display: block; margin: 0 0 0.25rem; padding: 0; text-align: start; }
+    select.form-control { width: 100% !important; }
+}
+
+// "Jumps from" and "Conditions on" at the top of the grey options column.
+.survey-question-options-section > :is(.survey-incoming-jumps, .survey-incoming-conditions) {
+    margin-bottom: 0.6rem;
+    // A line under the last of them, above the other options.
+    &:not(:has(+ :is(.survey-incoming-jumps, .survey-incoming-conditions))) {
+        margin-bottom: 0.9rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid var(--z-admin-table-border);
+    }
+}
+// The question's own column ends with a white margin, so a full-width text editor toolbar
+// doesn't touch the grey options column.
+@container survey-questions (min-width: 40rem) {
+    .question-list > li.block:has(> .block-options .survey-question-options-section) > .block-options > .widget > .widget-content > .tab-pane > fieldset {
+        margin-right: 0;
+    }
+}
+
+// "Jumps from: Page 4": the page buttons are yellow.
+.survey-incoming-jumps > .btn {
+    background: #fac112;
+    border-color: #fac112;
+    color: #333;
+    &:hover, &:focus-visible { background: color-mix(in srgb, #fac112 85%, #000); border-color: color-mix(in srgb, #fac112 85%, #000); color: #222; }
 }

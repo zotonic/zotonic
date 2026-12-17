@@ -25,7 +25,11 @@
 {% endblock %}
 
 {% block widget_content_nolang %}
+    <section class="survey-question-options-section">
+        <h4 class="survey-question-section-title">{_ Question options _}</h4>
+
     <div class="form-group view-expanded question-options">
         {% include "blocks/_admin_survey_question_options.tpl" %}
     </div>
+    </section>
 {% endblock %}

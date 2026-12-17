@@ -12,6 +12,14 @@ const parsing = new JSDOM('');
 globalThis.document = parsing.window.document;
 globalThis.NodeFilter = parsing.window.NodeFilter;
 
+// Clicks a toolbar button, or its item in the More (…) menu when it is not a button.
+function control(doc, name) {
+    const button = doc.querySelector(`.z-tiptap-toolbar:not([hidden]) > [data-command="${name}"]`);
+    if (button) return button;
+    doc.querySelector('.z-tiptap-toolbar:not([hidden]) [data-command="more"]').click();
+    return doc.querySelector(`.z-tiptap-menu [data-command="${name}"]`);
+}
+
 function page(content = '<p>Hello world</p>', configuration = {}, profile = 'advanced', policy) {
     const dom = new JSDOM('<form id="form"><label for="body-en">Body</label><textarea id="body-en" name="body$en" lang="en" class="z_editor-init"></textarea><section hidden id="nl"><textarea id="body-nl" name="body$nl" lang="nl" class="z_editor-init"></textarea></section></form>', {
         url: 'https://example.test/admin/edit/1', pretendToBeVisual: true, runScripts: 'outside-only'
@@ -613,7 +621,7 @@ test('link dialogs return to the originating editor after language switching', (
     try {
         const editor = p.api.get('body-en');
         editor.commands.setTextSelection({ from: 1, to: 6 });
-        p.window.document.querySelector('[data-command="zlink"]').click();
+        control(p.window.document, 'zlink').click();
         assert.equal(p.events[0].name, 'zlink');
         assert.equal(p.events[0].args.language, 'en');
         p.window.document.querySelector('#nl').hidden = false;
@@ -710,12 +718,14 @@ test('late translated configuration refreshes existing editor labels without los
             paragraph: 'Alinea', table: 'Tabel', insertTable: 'Tabel invoegen'
         } });
         const doc = p.window.document;
-        assert.equal(doc.querySelector('[data-command="zlink"]').title, 'Interne link invoegen');
-        assert.equal(doc.querySelector('[data-command="zlink"]').getAttribute('aria-label'), 'Interne link invoegen');
+        assert.equal(control(doc, 'zlink').textContent, 'Interne link invoegen');
+        doc.querySelector('[data-command="more"]').click();
         assert.equal(doc.querySelector('.z-tiptap-toolbar').getAttribute('aria-label'), 'Tekstopmaak');
-        assert.equal(doc.querySelector('select[aria-label="Opmaak"] option').textContent, 'Alinea');
-        assert.equal(doc.querySelector('select[aria-label="Tabel"]').title, 'Tabel');
-        assert.equal(doc.querySelector('option[value="insertTable"]').textContent, 'Tabel invoegen');
+        assert.equal(doc.querySelector('[data-command="format"][aria-label="Opmaak"]').textContent, 'Alinea');
+        assert.equal(doc.querySelector('[data-command="table"][aria-label="Tabel"]').title, 'Tabel');
+        doc.querySelector('[data-command="table"]').click();
+        assert.equal(doc.querySelector('.z-tiptap-menu [data-command="insertTable"]').textContent, 'Tabel invoegen');
+        doc.querySelector('[data-command="table"]').click();
         assert.equal(doc.querySelector('.z-tiptap-media-properties').title, 'Media-eigenschappen');
         assert.equal(doc.querySelector('.z-tiptap-media img').title, 'Media-eigenschappen');
         p.api.save();
@@ -905,8 +915,11 @@ test('form reset restores original text', async () => {
 test('table controls insert a table, add a row, and remove the table', () => {
     const p = page();
     try {
-        const menu = [...p.window.document.querySelectorAll('select')].find(el => el.getAttribute('aria-label') === 'table');
-        const choose = value => { menu.value = value; menu.dispatchEvent(new p.window.Event('change')); };
+        const doc = p.window.document;
+        const choose = value => {
+            doc.querySelector('.z-tiptap-toolbar [data-command="table"]').click();
+            doc.querySelector(`.z-tiptap-menu [data-command="${value}"]`).click();
+        };
         choose('insertTable');
         assert.equal(p.window.document.querySelectorAll('.z-tiptap-body tr').length, 3);
         choose('addRowAfter');

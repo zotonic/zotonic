@@ -32,6 +32,7 @@ Available Model API Paths
 | `get` | `/results/+id/...` | Return prepared public result summary for survey `+id` when `survey_show_results` is enabled or caller may download results; otherwise `eacces`. |
 | `get` | `/all_results/+list/...` | Return editable-only full result matrix for survey id `+list[1]`, sorted by column `+list[2]`, with captions row followed by answer rows. |
 | `get` | `/all_results/+id/...` | Return editable-only full result matrix for survey `+id` (`[captions | answers]`) from stored submissions. |
+| `get` | `/has_score_revision/+id/...` | Return whether an editor has a saved scoring revision for this survey. |
 | `get` | `/list_results/+id/...` | Return editable-only list view of survey submissions for `+id` via `list_results/2`. |
 | `get` | `/get_result/+surveyid/+answerid/...` | Return one submission (`+answerid`) for survey `+surveyid`; requires `view_result` ACL when a row exists. The result includes `answers_edit` for form prefilling and `answered_blocks` for compact result views. Status metadata is included only when the survey is editable. |
 | `get` | `/captions/+surveyid/...` | Return survey result/export captions for `+surveyid` from question block metadata. |
@@ -148,6 +149,8 @@ m_get([ <<"all_results">>, Id | Rest ], _Msg, Context) ->
                     {error, eacces}
             end
     end;
+m_get([ <<"has_score_revision">>, Id | Rest ], _Msg, Context) ->
+    {ok, {survey_regrade:has_revision(m_rsc:rid(Id, Context), Context), Rest}};
 m_get([ <<"list_results">>, Id | Rest ], _Msg, Context) ->
     case m_rsc:rid(Id, Context) of
         undefined ->
@@ -386,17 +389,18 @@ replace_survey_submission(SurveyId, {user, UserId}, Answers, Context) ->
             replace_survey_submission(SurveyId, AnswerId, Answers, Context)
     end;
 replace_survey_submission(SurveyId, AnswerId, Answers, Context) when is_integer(AnswerId) ->
+    replace_survey_submission_1(SurveyId, AnswerId, Answers, [], Context).
+
+replace_survey_submission_1(SurveyId, AnswerId, Answers, ProtectedFlags, Context) ->
     ExistingAnswers = case single_result(SurveyId, AnswerId, Context) of
         [] -> [];
         Result -> proplists:get_value(answers, Result, [])
     end,
-    Answers1 = protect_editor_only_answers(SurveyId, Answers, ExistingAnswers, Context),
-    {Points, AnswersPoints} = survey_test_results:calc_test_results(SurveyId, Answers1, Context),
-    Update = #{
+    Answers1 = protect_uneditable_answers(SurveyId, Answers, ExistingAnswers, ProtectedFlags, Context),
+    Submission = survey_test_results:submission(SurveyId, Answers1, Context),
+    Update = Submission#{
         <<"modified">> => erlang:universaltime(),
-        <<"modifier_id">> => z_acl:user(Context),
-        <<"points">> => Points,
-        <<"answers">> => AnswersPoints
+        <<"modifier_id">> => z_acl:user(Context)
     },
     case z_db:update(
         survey_answers,
@@ -445,12 +449,12 @@ replace_editor_only_submission(SurveyId, AnswerId, Answers, Context) ->
                     SubmittedEditorAnswers = [
                         Answer
                         || Answer <- Answers,
-                           is_editor_only_answer(Answer, EditorOnlyBlocks)
+                           is_block_answer(Answer, EditorOnlyBlocks)
                     ],
                     RespondentAnswers = [
                         Answer
                         || Answer <- ExistingAnswers,
-                           not is_editor_only_answer(Answer, EditorOnlyBlocks)
+                           not is_block_answer(Answer, EditorOnlyBlocks)
                     ],
                     MergedAnswers = RespondentAnswers ++ SubmittedEditorAnswers,
                     case lists:sort(MergedAnswers) =:= lists:sort(ExistingAnswers) of
@@ -528,7 +532,8 @@ insert_survey_submission(SurveyId, UserId, PersistentId, Answers, Context) ->
                 undefined ->
                     insert_survey_submission_1(SurveyId, UserId, PersistentId, Answers, Context);
                 AnsId ->
-                    replace_survey_submission(SurveyId, AnsId, Answers, Context)
+                    %% Taking the survey never submits disabled questions, even for editors.
+                    replace_survey_submission_1(SurveyId, AnsId, Answers, [<<"is_disabled">>], Context)
             end
     end.
 
@@ -610,65 +615,73 @@ do_insert_checked(SurveyId, UserId, PersistentId, Answers, Context) ->
 
 %% @private
 do_insert_unchecked(SurveyId, UserId, PersistentId, Answers, Context) ->
-    Answers1 = protect_editor_only_answers(SurveyId, Answers, [], Context),
-    {Points, AnswersPoints} = survey_test_results:calc_test_results(SurveyId, Answers1, Context),
+    Answers1 = protect_uneditable_answers(SurveyId, Answers, [], [], Context),
+    Submission = survey_test_results:submission(SurveyId, Answers1, Context),
     z_db:insert(
         survey_answers,
-        #{
+        Submission#{
             <<"survey_id">> => SurveyId,
             <<"user_id">> => UserId,
             <<"persistent">> => PersistentId,
             <<"is_anonymous">> => z_convert:to_bool(m_rsc:p_no_acl(SurveyId, survey_anonymous, Context)),
             <<"language">> => z_context:language(Context),
-            <<"points">> => Points,
-            <<"answers">> => AnswersPoints,
             <<"submitted">> => erlang:universaltime()
         },
         Context).
 
-%% @private Non-editors cannot supply values for editor-only questions. When an
-%% answer is replaced, retain the protected values from the stored submission.
-protect_editor_only_answers(SurveyId, Answers, ExistingAnswers, Context) ->
-    case z_acl:rsc_editable(SurveyId, Context) of
-        true ->
+%% @private Respondents cannot supply values for disabled or editor-only questions.
+%% Retain these answers from the stored row, including compound question answers.
+%% Survey editors can still change them through the result editor.
+protect_uneditable_answers(SurveyId, Answers, ExistingAnswers, ProtectedFlags, Context) ->
+    Flags = case z_acl:rsc_editable(SurveyId, Context) of
+        true -> ProtectedFlags;
+        false -> [<<"is_editor_only">>, <<"is_disabled">> | ProtectedFlags]
+    end,
+    case Flags of
+        [] ->
             Answers;
-        false ->
-            EditorOnlyBlocks = editor_only_block_names(SurveyId, Context),
+        _ ->
+            ProtectedBlocks = block_names_with_flags(SurveyId, Flags, Context),
             ExistingProtected = [
                 Answer
                 || Answer <- ExistingAnswers,
-                   is_editor_only_answer(Answer, EditorOnlyBlocks)
+                   is_block_answer(Answer, ProtectedBlocks)
             ],
             ExistingProtectedNames = [ Name || {Name, _} <- ExistingProtected ],
             SubmittedUnprotected = [
                 Answer
                 || {Name, _} = Answer <- Answers,
-                   not is_editor_only_answer(Answer, EditorOnlyBlocks),
+                   not is_block_answer(Answer, ProtectedBlocks),
                    not lists:member(Name, ExistingProtectedNames)
             ],
             SubmittedUnprotected ++ ExistingProtected
     end.
 
 editor_only_block_names(SurveyId, Context) ->
+    block_names_with_flags(SurveyId, [<<"is_editor_only">>], Context).
+
+block_names_with_flags(SurveyId, Flags, Context) ->
     case m_rsc:p_no_acl(SurveyId, <<"blocks">>, Context) of
         Questions when is_list(Questions) ->
             [
                 maps:get(<<"name">>, Question)
                 || Question <- Questions,
                    maps:is_key(<<"name">>, Question),
-                   z_convert:to_bool(maps:get(<<"is_editor_only">>, Question, false))
+                   lists:any(
+                       fun(Flag) -> z_convert:to_bool(maps:get(Flag, Question, false)) end,
+                       Flags)
             ];
         _ ->
             []
     end.
 
-is_editor_only_answer({Name, Props}, EditorOnlyBlocks) when is_list(Props) ->
+is_block_answer({Name, Props}, BlockNames) when is_list(Props) ->
     BlockName = proplists:get_value(
         block,
         Props,
         proplists:get_value(<<"block">>, Props, Name)),
-    lists:member(BlockName, EditorOnlyBlocks) orelse lists:member(Name, EditorOnlyBlocks);
-is_editor_only_answer(_Answer, _EditorOnlyBlocks) ->
+    lists:member(BlockName, BlockNames) orelse lists:member(Name, BlockNames);
+is_block_answer(_Answer, _BlockNames) ->
     false.
 
 %% @private Set the submission date only when a participant edits their own answer.
@@ -946,31 +959,31 @@ survey_results_prompts(SurveyId, IsForceAnonymous, IsIncludeStatus, Context) whe
     case get_questions(SurveyId, Context) of
         NQs0 when is_list(NQs0) ->
             NQs = drop_hidden_results(NQs0),
-            {MaxPoints, PassPercent} = test_pass_values(SurveyId, Context),
             IsAnonymous = IsForceAnonymous orelse z_convert:to_bool(m_rsc:p_no_acl(SurveyId, survey_anonymous, Context)),
             IsStatusAllowed = IsIncludeStatus andalso z_acl:rsc_editable(SurveyId, Context),
             {ok, ExtraColumns} = result_columns(SurveyId, text, Context),
-            Rows = z_db:assoc_props("
+            Rows0 = z_db:assoc_props("
                         select *
                         from survey_answers
                         where survey_id = $1
                         order by created asc",
                         [SurveyId],
                         Context),
+            Rows = with_scores(SurveyId, Rows0, Context),
+            HasScores = lists:any(fun(Row) -> proplists:is_defined(score, Row) end, Rows),
             Answers = [
                 user_answer_row(
                     SurveyId,
                     Row,
                     NQs,
-                    MaxPoints,
-                    PassPercent,
+                    HasScores,
                     IsAnonymous,
                     IsStatusAllowed,
                     ExtraColumns,
                     Context)
                 || Row <- Rows
             ],
-            Hs = [ {B, answer_header(B, MaxPoints, Context)} || {_,B} <- NQs ],
+            Hs = [ {B, answer_header(B, HasScores, Context)} || {_,B} <- NQs ],
             Prompts = [ {B, z_trans:lookup_fallback(answer_prompt(B), Context)} || {_,B} <- NQs ],
             Hs1 = lists:flatten([
                 case IsAnonymous of
@@ -983,8 +996,8 @@ survey_results_prompts(SurveyId, IsForceAnonymous, IsIncludeStatus, Context) whe
                         ]
                 end,
                 status_headers(IsStatusAllowed, IsAnonymous, Context),
-                case MaxPoints of
-                    0 -> [];
+                case HasScores of
+                    false -> [];
                     _ -> [
                             ?__(<<"Passed">>, Context),
                             ?__(<<"Score">>, Context),
@@ -1000,8 +1013,8 @@ survey_results_prompts(SurveyId, IsForceAnonymous, IsIncludeStatus, Context) whe
                     false -> [ <<>>, <<>>, <<>> ]
                 end,
                 [ <<>> || _ <- status_headers(IsStatusAllowed, IsAnonymous, Context) ],
-                case MaxPoints of
-                    0 -> [];
+                case HasScores of
+                    false -> [];
                     _ -> [ <<>>, <<>>, <<>> ]
                 end,
                 lists:map(
@@ -1038,17 +1051,46 @@ maybe_length(_) -> 1.
 repeat(_B, N) when N =< 0 -> [];
 repeat(B, N) -> [ B | repeat(B,N-1) ].
 
-test_pass_values(SurveyId, Context) ->
-    case m_rsc:p_no_acl(SurveyId, survey_test_percentage, Context) of
-        undefined -> {0,0};
-        <<>> -> {0,0};
-        Percentage ->
-            {survey_test_results:max_points(SurveyId, Context), z_convert:to_integer(Percentage)}
+%% Legacy submissions have no snapshot. Resolve their defaults once per batch.
+with_scores(SurveyId, Rows, Context) ->
+    Settings = [ score_settings(Row) || Row <- Rows ],
+    NeedsDefaults = fun({Max, Pass}) -> Max =:= undefined orelse Pass =:= undefined end,
+    {DefaultMax, DefaultPass} = case lists:any(NeedsDefaults, Settings) of
+        true ->
+            {survey_test_results:max_points(SurveyId, Context),
+             survey_test_results:pass_percentage(SurveyId, Context)};
+        false ->
+            {0, false}
+    end,
+    lists:zipwith(
+        fun(Row, {Max, Pass}) ->
+            with_score(Row, z_utils:coalesce([Max, DefaultMax]), z_utils:coalesce([Pass, DefaultPass]))
+        end,
+        Rows,
+        Settings).
+
+%% list_results keeps props nested. Single results and exports merge them into the row.
+score_settings(Row) ->
+    case proplists:get_value(props, Row) of
+        Props when is_map(Props) ->
+            {maps:get(<<"max_points">>, Props, undefined),
+             maps:get(<<"pass_percentage">>, Props, undefined)};
+        _ ->
+            {proplists:get_value(max_points, Row), proplists:get_value(pass_percentage, Row)}
     end.
 
-user_answer_row(SurveyId, Row, Questions, MaxPoints, PassPercent, IsAnonymous, IsIncludeStatus, ExtraColumns, Context) ->
-    Points = proplists:get_value(points, Row),
-    Answers = proplists:get_value(answers, Row),
+with_score(Row, Max, Pass) ->
+    case survey_test_results:score(proplists:get_value(points, Row, 0), Max, Pass) of
+        undefined -> Row;
+        Score -> [{score, Score} | Row]
+    end.
+
+user_answer_row(SurveyId, Row, Questions, HasScores, IsAnonymous, IsIncludeStatus, ExtraColumns, Context) ->
+    Answers = proplists:get_value(answers, Row, []),
+    Scoring = case HasScores andalso not proplists:is_defined(score, Row) of
+        true -> ungraded;
+        false -> HasScores
+    end,
     ByBlock = [
         {proplists:get_value(block, Ans), {Name, Ans}}
         || {Name, Ans} <- Answers
@@ -1058,11 +1100,11 @@ user_answer_row(SurveyId, Row, Questions, MaxPoints, PassPercent, IsAnonymous, I
      lists:flatten([
         opt_userinfo(IsAnonymous, Row, Context),
         opt_status(IsIncludeStatus, IsAnonymous, Row, Context),
-        opt_totals(Points, MaxPoints, PassPercent),
+        opt_totals(HasScores, Row),
         [
             answer_row_question(proplists:get_all_values(QId, ByBlock),
                                 Question,
-                                MaxPoints > 0,
+                                Scoring,
                                 Context)
             || {QId, Question} <- Questions
         ],
@@ -1168,17 +1210,17 @@ status_modifier_name(ModifierId, Context) ->
         z_acl:sudo(Context)),
     iolist_to_binary(Name).
 
-opt_totals(_Points, 0, _PassPercent) -> [];
-opt_totals(Points, MaxPoints, PassPercent) ->
-    Perc = Points/MaxPoints * 100,
-    [
-        case Perc >= PassPercent of
-            true -> <<"+">>;
-            false -> <<"-">>
-        end,
-        z_convert:to_binary(Points),
-        z_convert:to_binary(erlang:round(Perc))
-    ].
+opt_totals(false, _Row) -> [];
+opt_totals(true, Row) ->
+    case proplists:get_value(score, Row) of
+        undefined -> [<<>>, <<>>, <<>>];
+        #{<<"is_passed">> := Passed, <<"percentage">> := Percent} ->
+            [
+                case Passed of true -> <<"+">>; false -> <<"-">> end,
+                z_convert:to_binary(proplists:get_value(points, Row)),
+                z_convert:to_binary(Percent)
+            ]
+    end.
 
 %% @doc private
 answer_row_question(QAnswers, #{ <<"type">> := Type } = Q, false, Context) ->
@@ -1191,8 +1233,16 @@ answer_row_question(QAnswers, #{ <<"type">> := Type } = Q, false, Context) ->
             ],
             M:prep_answer(Q, Answers, Context)
     end;
+%% Mixed exports need the same column count, but an ungraded answer
+%% must not be reported as having earned zero points.
+answer_row_question(QAnswers, Q, ungraded, Context) ->
+    Values = answer_row_question(QAnswers, Q, false, Context),
+    case has_score_column(Q) of
+        true -> [ [V, <<>>] || V <- ensure_list(Values) ];
+        false -> Values
+    end;
 answer_row_question(QAnswers, Q, true, Context) ->
-    case z_convert:to_bool(maps:get(<<"is_test">>, Q, false)) of
+    case has_score_column(Q) of
         false ->
             answer_row_question(QAnswers, Q, false, Context);
         true ->
@@ -1203,6 +1253,13 @@ answer_row_question(QAnswers, Q, true, Context) ->
             end
     end.
 
+%% Feedback-only questions (e.g. matching) have no points column.
+has_score_column(#{ <<"is_test">> := true, <<"type">> := Type }) ->
+    Module = mod_survey:module_name(Type),
+    erlang:function_exported(Module, prep_answer_score, 3);
+has_score_column(_) ->
+    false.
+
 %% @doc private
 question_prepare(B, Context) ->
     case mod_survey:module_name(maps:get(<<"type">>, B, undefined)) of
@@ -1211,14 +1268,14 @@ question_prepare(B, Context) ->
     end.
 
 %% @doc private
-answer_header(Block, MaxPoints, Context) ->
+answer_header(Block, HasScores, Context) ->
     Type = maps:get(<<"type">>, Block, undefined),
     case mod_survey:module_name(Type) of
         undefined -> [];
         M ->
             Hs = M:prep_answer_header(Block, Context),
-            case z_convert:to_bool(maps:get(<<"is_test">>, Block, false)) of
-                true when MaxPoints > 0 ->
+            case HasScores andalso has_score_column(Block) of
+                true ->
                     lists:flatten([
                             [H,<<"#">>]
                             || H <- ensure_list(Hs)
@@ -1369,14 +1426,15 @@ prepare_result_view(Result) ->
 
 -spec list_results(m_rsc:resource_id(), z:context()) -> list().
 list_results(SurveyId, Context) when is_integer(SurveyId) ->
-    z_db:assoc("
+    Rows = z_db:assoc("
         select *
         from survey_answers
         where survey_id = $1
         order by created
         ",
         [SurveyId],
-        Context).
+        Context),
+    with_scores(SurveyId, Rows, Context).
 
 -spec single_result(m_rsc:resource_id(), integer(), z:context()) -> list().
 single_result(SurveyId, AnswerId, Context) when is_integer(SurveyId), is_integer(AnswerId) ->
@@ -1422,7 +1480,8 @@ single_result(SurveyId, UserId, PersistentId, Context) ->
     Row :: proplists:proplist(),
     Context :: z:context(),
     Row1 :: proplists:proplist().
-filter_single_result(SurveyId, Row, Context) ->
+filter_single_result(SurveyId, Row0, Context) ->
+    [Row] = with_scores(SurveyId, [Row0], Context),
     case z_acl:rsc_editable(SurveyId, Context) of
         true ->
             Row;

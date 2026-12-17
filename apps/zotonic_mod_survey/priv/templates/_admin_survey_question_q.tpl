@@ -4,44 +4,42 @@
 	<li class="block" id="{{ #s }}">
 {% endif %}
 
-	<div class="drag-handle"></div>
 
     <!-- New block entry -->
 	<input type="hidden" name="blocks[]." value="">
 	<input type="hidden" class="block-type" name="blocks[].type" value="{{ blk.type|default:block_type }}" />
 
-	<div class="row">
-		<div class="col-md-12">
-			<br>
-			<label class="block-type col-md-2">{{ blk.type|replace:"survey_":""|escape }}</label>
-			<div class="col-md-4">
-				<input name="blocks[].name"
-	                   id="block-{{ #s }}-name"
-					   type="text"
-					   class="form-control block-name"
-					   placeholder="{_ name _}"
-					   value="{{ blk.name|escape }}"
-	                   noautocomplete
-	                   required
-				>
-			</div>
-		</div>
-		<div class="col-md-12">
-			<div class="block-options">
-				{% optional include ["blocks/_admin_edit_block_li_",blk.type,".tpl"]|join name=element_id blk=blk id=id is_new=is_new %}
-			</div>
-		</div>
-	</div>
+    <header class="survey-question-heading">
+        {# The name sits in the top-left corner; its label is for screen readers only. #}
+        <div class="survey-question-name">
+            <label for="block-{{ #s }}-name" class="sr-only">{_ Question name _}</label>
+            <input name="blocks[].name" id="block-{{ #s }}-name" type="text"
+                   class="form-control block-name" placeholder="{_ name _}"
+                   value="{{ blk.name|escape }}" autocomplete="off" data-1p-ignore="true" noautocomplete required>
+        </div>
+        <span class="survey-disabled-marker">{_ Disabled _}</span>
+    </header>
+    <div class="block-options">
+        {% if blk.type == "header" or blk.type == "text" %}
+            {# The general header and text blocks, plus a survey options column with Hide from results. #}
+            {% include ["blocks/_admin_survey_block_li_",blk.type,".tpl"]|join name=element_id blk=blk id=id is_new=is_new is_copy=is_copy %}
+        {% else %}
+            {% optional include ["blocks/_admin_edit_block_li_",blk.type,".tpl"]|join name=element_id blk=blk id=id is_new=is_new is_copy=is_copy %}
+        {% endif %}
+    </div>
 
 	<div class="actions btn-group pull-right">
+		{# The question type, in a box the size of the buttons next to it. #}
+		<span class="btn btn-default btn-sm survey-question-type">{{ blk.type|default:block_type|replace:"survey_":""|replace:"_":" "|escape }}</span>
 		<a class="btn btn-default btn-sm question-up" href="#question-up" title="{_ Move question up _}">&uarr;</a>
-		<a class="btn btn-default btn-sm question-down" href="#question-down" style="margin-right: 10px" title="{_ Move question down _}">&darr;</a>
-		<a class="btn btn-default btn-sm dropdown-toggle" data-toggle="dropdown" href="#">
+		<a class="btn btn-default btn-sm question-down" href="#question-down" title="{_ Move question down _}">&darr;</a>
+		<a class="btn btn-default btn-sm dropdown-toggle" data-toggle="dropdown" href="#" aria-label="{_ Question actions _}">
 			<span class="caret"></span>
 		</a>
-		<ul class="dropdown-menu" role="menu" aria-labelledby="dLabel">
+		<ul class="dropdown-menu" role="menu" >
 			<li><a tabindex="-1" href="#question-below">{_ Add question after _}</a></li>
 			<li><a tabindex="-1" href="#question-delete">{_ Delete question _}</a></li>
+			<li><a tabindex="-1" href="#question-copy">{_ Copy question _}</a></li>
 		</ul>
 	</div>
 

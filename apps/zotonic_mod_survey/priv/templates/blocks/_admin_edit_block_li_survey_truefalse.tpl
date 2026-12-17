@@ -41,14 +41,18 @@
 {% endblock %}
 
 {% block widget_content_nolang %}
+    <section class="survey-question-options-section">
+        <h4 class="survey-question-section-title">{_ Question options _}</h4>
+
     <div class="form-group view-expanded question-options">
         <div class="checkbox">
             <label>
                 <input type="checkbox" id="block-{{name}}-input_type" name="blocks[].input_type" value="submit" {% if blk.input_type == 'submit' %}checked="checked"{% endif %}>
-                {_ Submit on clicking an option _}
+                {_ Submit on clicking _}
             </label>
         </div>
 
         {% include "blocks/_admin_survey_question_options.tpl" %}
     </div>
+    </section>
 {% endblock %}

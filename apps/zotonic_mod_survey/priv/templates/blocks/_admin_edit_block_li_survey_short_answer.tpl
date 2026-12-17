@@ -32,7 +32,12 @@
 {% endblock %}
 
 {% block widget_content_nolang %}
-    <div class="form-group view-expanded question-validation">
+    <section class="survey-question-options-section">
+        <h4 class="survey-question-section-title">{_ Question options _}</h4>
+
+    {# Validation first, above Required and the other options. #}
+    <div class="view-expanded survey-short-answer-validation">
+    <div class="form-group question-validation">
         <label class="control-label" for="block-{{name}}-validation">{_ Validation _}</label>
         <div>
             <select class="form-control" id="block-{{name}}-validation" name="blocks[].validation">
@@ -61,21 +66,20 @@
         });
     {% endjavascript %}
 
-    <div class="form-group view-expanded question-options">
-        <div {% if blk.validation != "numericality" and blk.validation != 'date' %}style="display: none"{% endif %} class="form-group" id="{{ #range }}">
-            <div class="row">
-                <div class="col-sm-6">
-                    <label class="control-label">{_ Minimal value _}</label>
-                    <input class="form-control" type="text" id="block-{{name}}-minval" name="blocks[].minval" value="{{ blk.minval }}">
-                </div>
-                <div class="col-sm-6">
-                    <label class="control-label">{_ Maximal value _}</label>
-                    <input class="form-control" type="text" id="block-{{name}}-maxval" name="blocks[].maxval" value="{{ blk.maxval }}">
-                </div>
+        <div {% if blk.validation != "numericality" and blk.validation != 'date' %}style="display: none"{% endif %} class="form-group survey-validation-range" id="{{ #range }}">
+            {# Min and max on one line. #}
+            <div class="survey-minmax">
+                <label class="control-label" for="block-{{name}}-minval">{_ Min _}</label>
+                <input class="form-control" type="text" id="block-{{name}}-minval" name="blocks[].minval" value="{{ blk.minval }}">
+                <label class="control-label" for="block-{{name}}-maxval">{_ Max _}</label>
+                <input class="form-control" type="text" id="block-{{name}}-maxval" name="blocks[].maxval" value="{{ blk.maxval }}">
             </div>
-            <p class="help-block">{_ For date ranges you can also use relative dates, like <code>-5 year</code>. _}</p>
+            <p class="help-block">{_ Relative dates work too, like <code>-5 year</code>. _}</p>
         </div>
+    </div>
 
+    <div class="form-group view-expanded question-options">
         {% include "blocks/_admin_survey_question_options.tpl" %}
     </div>
+    </section>
 {% endblock %}

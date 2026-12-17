@@ -8,8 +8,20 @@
 {% if id.is_editable %}
     {% with m.survey.result_columns[id].html as columns %}
     {% with m.survey.list_results[id] as rs %}
-    {% with id|survey_test_max_points as max_points %}
+    {% with rs|filter_by:"score" as scored_results %}
     {% if rs %}
+        {% with m.survey.has_score_revision[id] as can_undo %}
+            {% if scored_results or can_undo or id|survey_test_max_points or rs|filter_by:"points":"gt":0 %}
+                <p>
+                    {% button class="btn btn-default" text=_"Recalculate scores…"
+                              postback={preview_scores id=id} delegate="survey_admin" %}
+                    {% if can_undo %}
+                        {% button class="btn btn-default" text=_"Undo recalculation…"
+                                  postback={preview_scores id=id is_undo} delegate="survey_admin" %}
+                    {% endif %}
+                </p>
+            {% endif %}
+        {% endwith %}
         <table class="table table-striped">
             <tr>
                 <th style="text-align:right">#</th>
@@ -20,7 +32,7 @@
                 {% for col, colname in columns %}
                     <th>{{ colname }}</th>
                 {% endfor %}
-                {% if id.survey_test_percentage %}
+                {% if scored_results %}
                     <th style="text-align: right; width: 10%; min-width: 30px;">{_ Score _}</th>
                     <th style="text-align: right; width: 10%; min-width: 30px;">{_ Points _}</th>
                     <th style="width: 10%; min-width: 30px;">{_ Pass? _}</th>
@@ -102,16 +114,18 @@
                             </td>
                         {% endfor %}
                     {% endwith %}
-                    {% if id.survey_test_percentage %}
-                        <td style="text-align: right">{{ (r.points / max_points * 100)|round }}%</td>
-                        <td style="text-align: right">{{ r.points }} / {{ max_points }}</td>
+                    {% if r.score %}
+                        <td style="text-align: right">{{ r.score.percentage }}%</td>
+                        <td style="text-align: right">{{ r.points }} / {{ r.score.max_points }}</td>
                         <td>
-                            {% if r.points >= max_points * (id.survey_test_percentage / 100) %}
+                            {% if r.score.is_passed %}
                                 {_ Passed _}
                             {% else %}
                                 {_ Failed _}
                             {% endif %}
                         </td>
+                    {% elseif scored_results %}
+                        <td></td><td></td><td></td>
                     {% endif %}
                     <td>
                         <div class="pull-right">

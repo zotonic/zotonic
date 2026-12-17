@@ -9,18 +9,81 @@
 
 -include_lib("zotonic_core/include/zotonic.hrl").
 
+score_operation(Args) ->
+    case proplists:get_value(is_undo, Args, false) of
+        true -> undo;
+        false -> recalculate
+    end.
+
+score_error(Reason, Context) ->
+    Message = case Reason of
+        eacces -> ?__("You are not allowed to change these results.", Context);
+        stale -> ?__("The survey or its results changed. Preview the scores again.", Context);
+        edited -> ?__("A result was edited after recalculation. Undo would overwrite those changes, so no scores were restored.", Context);
+        _ -> ?__("Could not update the scores. No results were changed.", Context)
+    end,
+    z_render:growl_error(Message, Context).
+
+%% Send progress to the initiating browser via the existing MQTT transport.
+%% The notification context is independent of the scoring transaction.
+run_scores(Id, Operation, Token, Target, Context) ->
+    Progress = fun(Done, Total) ->
+        Render = #render{
+            template = "_survey_score_progress.tpl",
+            vars = [{done, Done}, {total, Total}, {is_undo, Operation =:= undo}]
+        },
+        z_transport:reply_actions(z_render:update(Target, Render, Context))
+    end,
+    Result = survey_regrade:confirm(Id, Operation, Token, Progress, Context),
+    Reply = case Result of
+        {ok, #{changed := Changed, total := Total}} ->
+            z_render:dialog(?__("Scores updated", Context), "_survey_score_progress.tpl",
+                [{done, Total}, {total, Total}, {changed, Changed}, {is_undo, Operation =:= undo},
+                 {backdrop, static}, {keyboard, false}], Context);
+        {error, Reason} ->
+            score_error(Reason, z_render:dialog_close(Context));
+        {rollback, _} ->
+            score_error(rollback, z_render:dialog_close(Context))
+    end,
+    z_transport:reply_actions(Reply).
+
+event(#postback{message={preview_scores, Args}}, Context) ->
+    Id = proplists:get_value(id, Args),
+    Operation = score_operation(Args),
+    case survey_regrade:preview(Id, Operation, Context) of
+        {ok, Summary} ->
+            Title = case Operation of
+                recalculate -> ?__("Recalculate scores?", Context);
+                undo -> ?__("Undo score recalculation?", Context)
+            end,
+            z_render:dialog(Title, "_dialog_survey_scores.tpl",
+                [{id, Id}, {preview, Summary}, {is_undo, Operation =:= undo},
+                 {backdrop, static}, {keyboard, false}], Context);
+        {error, Reason} ->
+            score_error(Reason, Context)
+    end;
+event(#postback{message={confirm_scores, Args}}, Context) ->
+    Id = proplists:get_value(id, Args),
+    Token = proplists:get_value(token, Args),
+    Operation = score_operation(Args),
+    Target = proplists:get_value(progress, Args),
+    Async = z_context:prune_for_async(Context),
+    z_proc:spawn_md(fun() -> run_scores(Id, Operation, Token, Target, Async) end),
+    Context;
 event(#postback{message={insert_block, Args}}, Context) ->
     {id, QId} = proplists:lookup(id, Args),
     Id = m_rsc:rid(QId, Context),
     Block = z_string:to_name( z_context:get_q(<<"block">>, Context) ),
     Element = z_context:get_q(<<"element">>, Context),
+    {Blk, IsCopy} = copied_block(Block, z_context:get_q(<<"fields">>, Context)),
     Vars = [
         {element_id, Element},
         {id, Id},
         {is_editable, z_acl:rsc_editable(Id, Context)},
         {edit_language, edit_language(Context)},
         {r_language, r_language(Context)},
-        {blk, #{ <<"type">> => Block }},
+        {blk, Blk},
+        {is_copy, IsCopy},
         is_new
     ],
     z_render:update(
@@ -404,6 +467,23 @@ ans(Ans, [Name|Names]) ->
             end
     end.
 
+
+%% @doc A copied question arrives as the form fields of the original question, as
+%% submitted on save. Parse them like a save does; without fields it is a new question.
+copied_block(Block, Fields) when is_binary(Fields), Fields =/= <<>> ->
+    try
+        Qs = [ {K, V} || [K, V] <- z_json:decode(Fields), is_binary(K), is_binary(V) ],
+        case z_props:from_qs(Qs) of
+            {ok, #{ <<"blocks">> := [ Blk | _ ] }} when is_map(Blk) ->
+                {Blk#{ <<"type">> => Block }, true};
+            _ ->
+                {#{ <<"type">> => Block }, false}
+        end
+    catch
+        _:_ -> {#{ <<"type">> => Block }, false}
+    end;
+copied_block(Block, _) ->
+    {#{ <<"type">> => Block }, false}.
 
 edit_language(Context) ->
     case z_context:get_q(<<"edit_language">>, Context) of

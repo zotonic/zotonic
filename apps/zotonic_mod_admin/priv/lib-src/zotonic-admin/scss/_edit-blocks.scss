@@ -64,3 +64,8 @@ ul.blocks.ui-sortable {
     }
 
 }
+
+
+.block-page {
+    .page-connect[hidden], .page-disconnect[hidden] { display: none; }
+}

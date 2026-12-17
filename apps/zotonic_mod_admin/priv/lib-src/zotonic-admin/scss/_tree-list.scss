@@ -116,6 +116,10 @@ ul.tree-list.connections-list-detailed {
 }
 
 .admin-parent-collections {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
     margin-bottom: 12px;
-    &:empty { display: none; }
+    &:not(:has(> a)) { display: none; }
 }
