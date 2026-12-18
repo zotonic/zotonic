@@ -2,6 +2,33 @@
 -module(z_cafs_preview_tests).
 -include_lib("eunit/include/eunit.hrl").
 -include_lib("zotonic_core/include/zotonic.hrl").
+-include_lib("zotonic_core/include/zotonic_file.hrl").
+
+merge_preview_test_() -> {timeout, 120, fun merge_preview/0}.
+merge_preview() ->
+    C = context(),
+    {Loser, #{<<"filename">> := File}, _} = source(C),
+    {ok, Winner} = m_rsc:insert(#{<<"category_id">> => article}, C),
+    try
+        Image = filename:join(code:priv_dir(zotonic_site_testsandbox), "files/archive/koe.jpg"),
+        {ok, Data} = file:read_file(Image),
+        {ok, Poster} = m_media:save_preview(Loser, Data, <<"image/jpeg">>, C),
+        Path = image_path(Loser, [{width, 47}], C),
+        Paths = [File, Poster, Path],
+        %% Warm the public file entries while the loser still owns the medium.
+        [ ?assertMatch({ok, #z_file_info{acls = [Loser]}}, z_file_request:lookup_file(P, C))
+          || P <- Paths ],
+        {ok, Hash} = z_cafs_preview:lookup_current(Path, C),
+        ok = m_rsc:merge_delete(Winner, Loser, C),
+        ?assertEqual(Path, image_path(Winner, [{width, 47}], C)),
+        [ ?assertMatch({ok, #z_file_info{acls = [Winner]}}, z_file_request:lookup_file(P, C))
+          || P <- Paths ],
+        ?assertEqual(Winner, z_db:q1("select rsc_id from cafs_preview_usage where path=$1", [Path], C)),
+        ?assertEqual({ok, Hash}, z_cafs_preview:lookup_current(Path, C))
+    after
+        m_rsc:delete(Winner, C),
+        m_rsc:delete(Loser, C)
+    end.
 
 edited_preview_test_() -> {timeout,120,fun edited_preview/0}.
 edited_preview() ->
