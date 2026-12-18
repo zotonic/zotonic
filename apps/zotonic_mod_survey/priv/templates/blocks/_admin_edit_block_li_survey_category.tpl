@@ -52,7 +52,7 @@
 <div class="row view-expanded">
     <div class="col-lg-6 col-md-6 question-options">
       <div class="form-group">
-          {% include "blocks/_admin_survey_question_options.tpl" %}
+          {% include "blocks/_admin_survey_question_options.tpl" is_answers_beside_option %}
       </div>
     </div>
 

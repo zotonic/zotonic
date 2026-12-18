@@ -420,24 +420,29 @@ form.z_form_invalid .alert.z_invalid {
 
 /* Likert: the words wrap when needed, the points spread over the space between them. */
 .survey-likert-line { display: flex; align-items: center; gap: 12px; }
-.survey-likert-word { flex: 0 1 auto; max-width: 33%; min-width: 0; overflow-wrap: break-word; line-height: 1.25; }
+.survey-likert-word { flex: 0 0 auto; width: min-content; max-width: 33%; overflow-wrap: normal; line-height: 1.25; }
 .survey-likert-word-end { text-align: right; }
-.survey-likert-points { flex: 1 1 auto; display: flex; justify-content: space-between; gap: 4px; min-width: 0; }
-.survey-likert-point-choice { display: flex; justify-content: center; margin: 0; padding: 4px 2px; cursor: pointer; }
-.survey-likert-point-choice input[type="radio"] { position: static; margin: 0; }
+/* The points share the space between the words; each circle is as large as its share allows,
+   up to the size of the other answer circles (26px). */
+.survey-likert-points { flex: 1 1 auto; display: flex; min-width: 0; container-type: inline-size; }
+.survey-likert-point-choice { flex: 1 1 0; display: flex; justify-content: center; margin: 0; padding: 4px 0; cursor: pointer; }
+.survey-likert-point-choice input[type="radio"] { position: static; margin: 0; -webkit-appearance: none; appearance: none; flex: none; width: clamp(10px, calc(100cqw / var(--survey-likert-n, 5) - 4px), 26px); height: auto; aspect-ratio: 1; border: 2px solid #8a8a8a; border-radius: 50%; background: #fff; cursor: pointer; }
+.survey-likert-point-choice input[type="radio"]:hover { border-color: #0fa2db; }
+.survey-likert-point-choice input[type="radio"]:checked { border-color: #0fa2db; background: radial-gradient(circle, #0fa2db 0 42%, #fff 46%); }
+.survey-likert-point-choice input[type="radio"]:focus-visible { outline: 2px solid #0fa2db; outline-offset: 2px; }
 
 /* Multiple choice as a drop-down menu: only as wide as its longest answer. */
 .survey-thurstone.type-select select { width: auto; max-width: 100%; }
 /* The multiple choice drop-down menu: only as wide as its longest answer. */
 .survey-multiple-choice select.form-control { width: auto; max-width: 100%; }
-/* Answers beside question: the question on the left, the menu on the right, so questions stack;
+/* Answers next to question: the question on the left half, the answers on the right half, so questions stack;
    an explanation goes under them. */
-.survey-answers-beside { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; }
-.survey-answers-beside > .control-label { order: 1; flex: 0 0 calc(50% - 8px); min-width: 0; margin-bottom: 0; }
-.survey-answers-beside > .controls { order: 2; flex: 1 1 0; min-width: 0; }
-/* Answers beside: the question uses half the width, the drop-down menu the other half. */
-.survey-answers-beside > .controls select { width: 100%; }
-.survey-answers-beside > .help-block { order: 3; flex-basis: 100%; }
+.survey-answers-beside, .survey-answers-beside-cell > .form-group { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; }
+.survey-answers-beside > .control-label, .survey-answers-beside-cell > .form-group > .control-label { order: 1; flex: 0 0 calc(50% - 8px); min-width: 0; margin-bottom: 0; }
+/* The answer field (whatever is not the question or its explanation) takes the other half. */
+.survey-answers-beside > :not(.control-label):not(.help-block), .survey-answers-beside-cell > .form-group > :not(.control-label):not(.help-block) { order: 2; flex: 1 1 0; min-width: 0; margin-left: 0; }
+.survey-answers-beside select.form-control, .survey-answers-beside-cell > .form-group select.form-control { width: 100%; }
+.survey-answers-beside > .help-block, .survey-answers-beside-cell > .form-group > .help-block { order: 3; flex-basis: 100%; }
 
 /* For editors: a small pen to the right of each question, to edit it. */
 .survey-block-cell { position: relative; }
@@ -447,3 +452,5 @@ form.z_form_invalid .alert.z_invalid {
 /* The side panel came back to the question that was edited: a short yellow highlight. */
 @keyframes survey-block-return { 0%, 40% { box-shadow: 0 0 0 6px #fff3b0; background-color: #fff3b0; } 100% { box-shadow: 0 0 0 6px transparent; } }
 .survey-block-return { animation: survey-block-return 1.6s ease-out; }
+/* The country menu: never wider than about 3 to 4 times the word "Afghanistan". */
+.survey-country select.form-control { max-width: 20rem; }

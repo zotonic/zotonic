@@ -56,7 +56,7 @@
 			<div class="survey-blocks">
 			{% if is_feedback_view %}
 				{% for blk in questions %}
-					{% with (blk.type == "text")|if:blk.style:blk.width as block_width %}<div class="survey-block-cell{% if block_width|match:"^w(25|33|50|66|75)$" %} survey-block-{{ block_width }}{% endif %}{% if blk.type /= "text" and blk.background_color|match:"^#([0-9a-fA-F]{3}){1,2}$" %} survey-block-bg" style="--survey-block-bg: {{ blk.background_color }}{% endif %}">{% include "_survey_block_edit_pen.tpl" %}
+					{% with (blk.type == "text")|if:blk.style:blk.width as block_width %}<div class="survey-block-cell{% if block_width|match:"^w(25|33|50|66|75)$" %} survey-block-{{ block_width }}{% endif %}{% if blk.is_answers_beside|last|to_boolean %} survey-answers-beside-cell{% endif %}{% if blk.type /= "text" and blk.background_color|match:"^#([0-9a-fA-F]{3}){1,2}$" %} survey-block-bg" style="--survey-block-bg: {{ blk.background_color }}{% endif %}">{% include "_survey_block_edit_pen.tpl" %}
 					{% optional include ["blocks/_block_view_",blk.type,".tpl"]|join
 								id=id
 								blk=blk
@@ -71,7 +71,7 @@
 			{% else %}
 				{% with answers ++ answers_novalidate as answers_prefill %}
 					{% for blk in questions %}
-						{% with (blk.type == "text")|if:blk.style:blk.width as block_width %}<div class="survey-block-cell{% if block_width|match:"^w(25|33|50|66|75)$" %} survey-block-{{ block_width }}{% endif %}{% if blk.type /= "text" and blk.background_color|match:"^#([0-9a-fA-F]{3}){1,2}$" %} survey-block-bg" style="--survey-block-bg: {{ blk.background_color }}{% endif %}">{% include "_survey_block_edit_pen.tpl" %}
+						{% with (blk.type == "text")|if:blk.style:blk.width as block_width %}<div class="survey-block-cell{% if block_width|match:"^w(25|33|50|66|75)$" %} survey-block-{{ block_width }}{% endif %}{% if blk.is_answers_beside|last|to_boolean %} survey-answers-beside-cell{% endif %}{% if blk.type /= "text" and blk.background_color|match:"^#([0-9a-fA-F]{3}){1,2}$" %} survey-block-bg" style="--survey-block-bg: {{ blk.background_color }}{% endif %}">{% include "_survey_block_edit_pen.tpl" %}
 						{% if blk.is_editor_only and not id.is_editable %}
 							<div class="survey-editor-only-answer">
 								<span class="survey-editor-only-label">{_ Editor only _}</span>

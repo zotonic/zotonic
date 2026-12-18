@@ -244,6 +244,23 @@
             void cell.offsetWidth;
             cell.classList.add('survey-block-return');
         };
+        // "Go to question in panel" under the three dots: show the question in the panel. When it is
+        // not on the panel's current page, the panel starts the survey again and goes to it.
+        $(questions).on('click', 'a[href="#question-panel"]', function(event) {
+            event.preventDefault();
+            const name = nameOf(this.closest('li.block'));
+            if (!name) return;
+            let win, doc;
+            try { win = frame.contentWindow; doc = frame.contentDocument; } catch (e) { return; }
+            if (!win || !/^https?:$/.test(win.location.protocol)) return;
+            if ([...doc.querySelectorAll('.survey-edit-block')].some(p => p.dataset.blockName === name)) {
+                goTo(win, doc, name);
+                return;
+            }
+            pending = name;
+            pendingAt = Date.now();
+            win.location.reload();
+        });
         frame.addEventListener('load', function() {
             let win, doc;
             try { win = frame.contentWindow; doc = frame.contentDocument; } catch (e) { return; }
@@ -267,6 +284,12 @@
             }
         });
     })();
+    // "Answers next to question": the checkbox sets the hidden field before it to 1 or nothing.
+    document.getElementById('admin-survey-questions')?.addEventListener('change', function(event) {
+        const check = event.target.closest('.survey-answers-beside-check');
+        const field = check?.previousElementSibling;
+        if (field?.name === 'blocks[].is_answers_beside') field.value = check.checked ? '1' : '';
+    });
     // Opened from the pen next to a question in the survey: show that question.
     (function() {
         const params = new URLSearchParams(window.location.search);

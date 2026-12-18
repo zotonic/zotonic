@@ -4189,3 +4189,7 @@ button.survey-behavior-note[hidden] {
 #admin-survey-questions li.block.survey-question-has-bg {
   background-color: var(--survey-block-bg);
 }
+
+body:not(.admin-preview-open) #admin-survey-questions .survey-panel-goto-item {
+  display: none;
+}

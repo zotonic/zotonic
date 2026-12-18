@@ -46,8 +46,10 @@
         {# The menu next to the question, so questions can be stacked. #}
         <div class="checkbox">
             <label>
-                <input type="checkbox" name="blocks[].is_answers_beside" value="1" {% if blk.is_answers_beside %}checked="checked"{% endif %}>
-                {_ Answers beside question _}
+                {# An unticked box sends nothing and the old value would stay, so the hidden field always sends 1 or nothing. #}
+                <input type="hidden" name="blocks[].is_answers_beside" value="{% if blk.is_answers_beside|last|to_boolean %}1{% endif %}">
+                <input type="checkbox" class="nosubmit survey-answers-beside-check" {% if blk.is_answers_beside|last|to_boolean %}checked="checked"{% endif %}>
+                {_ Answers next to question _}
             </label>
         </div>
         {% include "blocks/_admin_survey_question_options.tpl" %}

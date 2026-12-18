@@ -40,6 +40,8 @@
 			<li><a tabindex="-1" href="#question-below">{_ Add question after _}</a></li>
 			<li><a tabindex="-1" href="#question-delete">{_ Delete question _}</a></li>
 			<li><a tabindex="-1" href="#question-copy">{_ Copy question _}</a></li>
+			{# Only while the side panel is open: show this question in the panel. #}
+			<li class="survey-panel-goto-item"><a tabindex="-1" href="#question-panel">{_ Go to question in panel _}</a></li>
 		</ul>
 	</div>
 

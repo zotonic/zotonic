@@ -138,7 +138,7 @@
         <h4 class="survey-question-section-title">{_ Question options _}</h4>
 
     <div class="form-group view-expanded question-options">
-        {% include "blocks/_admin_survey_question_options.tpl" %}
+        {% include "blocks/_admin_survey_question_options.tpl" is_answers_beside_option %}
     </div>
     </section>
 {% endblock %}

@@ -1770,3 +1770,8 @@ button.survey-behavior-note {
 
 // A question with a background color shows it on its card.
 #admin-survey-questions li.block.survey-question-has-bg { background-color: var(--survey-block-bg); }
+
+// "Go to question in panel" in the question menu: only while the side panel is open.
+body:not(.admin-preview-open) #admin-survey-questions .survey-panel-goto-item {
+    display: none;
+}

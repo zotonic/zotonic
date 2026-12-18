@@ -9,7 +9,7 @@
     <p><b>{{ result.answers[blk.name].answer|escape|default:"-" }}</b></p>
 </div>
 {% else %}
-<div class="form-group survey-short-answer survey-multiple-choice question-{{ nr }} {% if not blk.prompt %}noprompt{% endif %} {% if blk.is_answers_beside %}survey-answers-beside{% endif %}">
+<div class="form-group survey-short-answer survey-multiple-choice question-{{ nr }} {% if not blk.prompt %}noprompt{% endif %} {% if blk.is_answers_beside|last|to_boolean %}survey-answers-beside{% endif %}">
     <label class="control-label" for="{{ #id }}">{{ blk.prompt }}</label>
     {% if blk.explanation %}
         <p class="help-block">{{ blk.explanation|linebreaksbr }}</p>

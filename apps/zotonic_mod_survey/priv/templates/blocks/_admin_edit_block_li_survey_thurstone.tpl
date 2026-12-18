@@ -159,23 +159,15 @@
                     {_ Randomize answers _}
                 </label>
             </div>
-            {# Only for a drop-down menu: the menu next to the question, so questions can be stacked. #}
-            <div class="checkbox survey-answers-beside-option" id="block-{{name}}-answers-beside" {% if blk.input_type != "select" %}hidden{% endif %}>
+            {# The answers next to the question, so questions can be stacked. #}
+            <div class="checkbox survey-answers-beside-option">
                 <label>
-                    <input type="checkbox" name="blocks[].is_answers_beside" value="1" {% if blk.is_answers_beside %}checked="checked"{% endif %}>
-                    {_ Answers beside question _}
+                    {# An unticked box sends nothing and the old value would stay, so the hidden field always sends 1 or nothing. #}
+                    <input type="hidden" name="blocks[].is_answers_beside" value="{% if blk.is_answers_beside|last|to_boolean %}1{% endif %}">
+                    <input type="checkbox" class="nosubmit survey-answers-beside-check" {% if blk.is_answers_beside|last|to_boolean %}checked="checked"{% endif %}>
+                    {_ Answers next to question _}
                 </label>
             </div>
-            {% javascript %}
-                (function() {
-                    const option = document.getElementById('block-{{ name }}-answers-beside');
-                    const behavior = document.getElementById('block-{{ name }}-input_type');
-                    if (!option || !behavior) return;
-                    const show = () => { option.hidden = behavior.value !== 'select'; };
-                    behavior.addEventListener('change', show);
-                    show();
-                })();
-            {% endjavascript %}
             {% include "blocks/_admin_survey_question_options.tpl" %}
             <div class="checkbox test-controls" {% if not blk.is_test %}style="display:none"{% endif %}>
                 <label>
