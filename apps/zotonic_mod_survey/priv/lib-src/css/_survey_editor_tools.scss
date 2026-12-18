@@ -121,7 +121,9 @@
             margin-top: 0.2rem;
             line-height: 1.4;
             font-size: 0.85em;
-            color: var(--z-admin-text-light);
+            // Black text, not bold, slightly lighter than the question name above it.
+            font-weight: 400;
+            color: color-mix(in srgb, var(--z-admin-text, #333) 82%, #fff);
             &:empty { display: none; }
         }
     }
@@ -130,7 +132,25 @@
         border-top: 1px solid var(--z-admin-table-border);
         background: var(--z-admin-surface-muted);
         summary { padding: 1rem; line-height: 2rem; cursor: pointer; font-weight: 600; }
-        .survey-problem-count { font-size: 0.85em; color: var(--z-admin-text-light); }
+        // An alert icon before "Problems" and the number as an orange badge after it.
+        .survey-problems-icon { margin-right: 0.3rem; color: #e07b00; }
+        summary:has(.survey-problem-count[hidden]) .survey-problems-icon { color: var(--z-admin-text-light); }
+        .survey-problem-count {
+            display: inline-block;
+            min-width: 1.35rem;
+            height: 1.35rem;
+            margin-left: 0.3rem;
+            padding: 0 0.4rem;
+            border-radius: 0.7rem;
+            background: #e07b00;
+            color: #fff;
+            font-size: 0.75em;
+            font-weight: 700;
+            line-height: 1.35rem;
+            text-align: center;
+            vertical-align: 0.1em;
+            &[hidden] { display: none; }
+        }
     }
     .survey-problems-body {
         // Reserve the header's height; only the content below it scrolls.
@@ -225,8 +245,7 @@
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 0.6rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--z-admin-table-border);
+            padding-bottom: 0.4rem;
             .btn {
                 height: 100%;
                 margin: 0;
@@ -243,9 +262,11 @@
             gap: 0.7rem;
             margin: 0.8rem 0 0.4rem;
             padding: 0.5rem 0.7rem;
-            border-inline-start: 3px solid var(--bs-primary);
+            // Like the page bars in the editor: blue, with white "Page N".
+            border: 0;
             border-radius: 4px;
-            background: color-mix(in srgb, var(--bs-primary) 9%, var(--z-admin-surface));
+            background: var(--bs-primary);
+            color: #fff;
             font-size: 1em;
             font-weight: 600;
         }
@@ -259,7 +280,6 @@
             font-size: 0.85em;
             line-height: 1.4;
         }
-        .survey-destination-page-number { padding: 0.3rem 0.6rem; border-radius: 4px; background: var(--bs-primary); color: #fff; font-size: 0.85em; }
         .survey-destination-questions { margin-inline-start: 1rem; padding-inline-start: 0.6rem; border-inline-start: 1px solid var(--z-admin-table-border); }
     }
 }
@@ -270,6 +290,8 @@
 #admin-survey-questions .block,
 #admin-survey-questions .page-jump { scroll-margin-top: 1rem; }
 #admin-survey-questions .survey-current { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+// The page options already sit inside the page's blue frame (left, bottom, right): no extra box.
+#admin-survey-questions .survey-page-options.survey-current { outline: 0; }
 
 .survey-with-tools.survey-compact {
     grid-template-columns: minmax(0, 1fr);
@@ -414,6 +436,7 @@ dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
         @media (max-width: 600px) { > li { grid-template-columns: 1fr; gap: 0.5rem; } }
     }
     .survey-flow-warning { color: var(--bs-warning-text-emphasis, #664d03); background: var(--bs-warning-bg-subtle, #fff3cd); padding: 0.3rem 0.5rem; border-radius: 3px; }
+    .survey-flow-warning .survey-go-to-other { display: inline; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
     .survey-flow-shadowed { border-inline-start: 3px solid var(--bs-warning-border-subtle, #ffe69c); }
     .survey-flow-disabled {
         color: var(--z-admin-text-light);
@@ -574,7 +597,9 @@ dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
         font-size: 0.8em;
         line-height: 1.4;
         > .survey-outline-options-icon { flex: 0 0 18px; display: flex; height: 18px; }
-        > .survey-outline-options-lines { padding-top: 1px; }
+        // The conditions: normal weight, dark grey. Helvetica Neue on Windows has only one
+        // heavy-looking face, so a lighter system font comes first.
+        > .survey-outline-options-lines { padding-top: 1px; color: #444; font-family: "Segoe UI", Arial, sans-serif; font-weight: 400; }
     }
     .survey-outline-page > ul:has(+ .survey-outline-options) { margin-bottom: 0; padding-bottom: 0.2rem; }
     .survey-outline-questions[hidden] + .survey-outline-options { display: none; }
@@ -584,4 +609,303 @@ dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
         min-width: 0;
         > span { overflow-wrap: anywhere; }
     }
+}
+
+// Rounded search bar (Material search bar): grey pill with a magnifier, no border.
+.survey-search-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 1rem;
+    border-radius: 22px;
+    background: #eef0f2;
+    transition: background-color 0.15s, box-shadow 0.15s;
+    &:hover { background: #e6e8eb; }
+    &:focus-within { background: #fff; box-shadow: 0 0 0 2px var(--bs-primary); }
+    .survey-search-bar-icon::before {
+        content: "\f002"; // fa-search
+        font: normal 15px/1 FontAwesome;
+        color: var(--z-admin-text-light);
+    }
+    input[type="search"] {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        margin-left: 0.75rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--z-admin-text);
+        font-size: 15px;
+        outline: none;
+        box-shadow: none;
+        &::placeholder { color: var(--z-admin-text-light); }
+    }
+}
+.survey-destination-dialog .survey-destination-help { margin: 0 0 0.75rem; }
+
+// "You are here" on the right of the chosen destination.
+.survey-destination-dialog .survey-destination-options .btn[aria-current="true"] {
+    position: relative;
+    padding-inline-end: 7.5rem;
+    .survey-destination-here {
+        position: absolute;
+        top: 50%;
+        right: 0.8rem;
+        transform: translateY(-50%);
+        color: var(--bs-primary);
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+}
+
+// A question with a warning: an alert icon at the right, next to its other icons.
+.survey-tools .survey-outline {
+    .survey-outline-references > .survey-outline-alert {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 1.2rem;
+        color: #e07b00;
+        font-size: 0.9em;
+        cursor: help;
+    }
+    .survey-outline-question-row:has(.survey-outline-references > :nth-child(3)) .survey-outline-name { padding-inline-end: 5.6rem; }
+}
+
+// The outline folds away; its icons move into the Questions bar and the questions take the room.
+.survey-tools .survey-outline-controls > .survey-outline-collapse {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #474747;
+    font-size: 18px;
+    &:hover, &:focus-visible { background: rgba(0, 0, 0, 0.08); }
+}
+.survey-tools .survey-column-header .survey-outline-count { margin-left: auto; }
+.survey-with-tools.survey-outline-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    > .survey-tools { display: none !important; }
+    // The Questions bar shows the outline's icons instead of its title.
+    .survey-question-column > .survey-column-header {
+        padding-block: 0.6rem;
+        > h3 { display: none; }
+    }
+}
+// The outline's icons in a row in the Questions bar, while the outline is folded away.
+.survey-outline-rail {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem;
+    margin-inline-start: -0.5rem;
+    &[hidden] { display: none; }
+    hr { width: 0; height: 22px; margin: 0 0.3rem; border: 0; border-inline-start: 1px solid var(--z-admin-table-border); }
+    button {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #474747;
+        font-size: 16px;
+        &:hover, &:focus-visible { background: rgba(0, 0, 0, 0.08); }
+    }
+    .survey-rail-open { font-size: 18px; }
+    // The same blue plus as next to Flow.
+    .survey-rail-add { background: var(--bs-primary, #0fa2db); color: #fff; font-size: 24px; font-weight: 300; line-height: 1;
+        &:hover, &:focus-visible { background: var(--bs-primary, #0fa2db); filter: brightness(0.92); } }
+    // Expand and Collapse show their word next to the icon, as a rounded pill.
+    :is(.survey-rail-expand, .survey-rail-collapse) {
+        gap: 0.3rem;
+        width: auto;
+        padding: 0 0.6rem;
+        border-radius: 17px;
+        font-size: 13px;
+        .fa { font-size: 14px; }
+    }
+    // The alert with its number as a small accent at its upper right, as on the outline's top line.
+    .survey-rail-problems {
+        justify-content: flex-start;
+        width: 40px;
+        padding-left: 9px;
+        border-radius: 17px;
+        color: #e07b00;
+    }
+    // Options sits on its own at the right end of the bar; grey while the options are hidden.
+    .survey-rail-options {
+        gap: 0.3rem;
+        width: auto;
+        margin-inline-start: auto;
+        padding: 0 0.6rem;
+        border-radius: 17px;
+        font-size: 13px;
+        .fa { font-size: 14px; }
+        &[aria-pressed="false"] { color: #999; }
+    }
+    .survey-rail-count {
+        position: absolute;
+        top: 0;
+        left: 20px;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 8px;
+        background: #e07b00;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 16px;
+        &[hidden] { display: none; }
+    }
+}
+
+// In the open outline the buttons take the top line and the title sits below them.
+.survey-tools {
+    > .survey-outline-controls { border-bottom: 1px solid var(--z-admin-table-border); }
+    > .survey-column-header { border-bottom: 0; padding-bottom: 0.2rem; }
+}
+// The problems alert with its number as a badge, right after Search; « stands alone at the right end.
+.survey-tools .survey-outline-controls {
+    flex-wrap: nowrap;
+    // The alert with its number as a small accent at its upper right; the button is wide enough
+    // that the number does not touch the next button.
+    > .survey-outline-problems {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        flex: none;
+        width: 40px;
+        height: 28px;
+        padding: 0 0 0 6px;
+        border: 0;
+        border-radius: 14px;
+        background: transparent;
+        color: #e07b00;
+        font-size: 16px;
+        &[hidden] { display: none; }
+        &:hover, &:focus-visible { background: rgba(0, 0, 0, 0.08); }
+        > .survey-outline-problem-count {
+            position: absolute;
+            top: -3px;
+            left: 17px;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            border-radius: 8px;
+            background: #e07b00;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 16px;
+            text-align: center;
+        }
+    }
+}
+.survey-tools .survey-outline-controls > .survey-outline-collapse { margin-inline-start: auto; }
+
+// The Questions bar only shows while the outline is folded away, to hold the outline's icons.
+.survey-with-tools:not(.survey-outline-collapsed) > .survey-question-column > .survey-column-header { display: none; }
+
+// The problems, just opened from an alert: a short yellow highlight that fades away.
+.survey-tools .survey-problems.survey-problems-flash { animation: survey-problems-flash 1.4s ease-out; }
+@keyframes survey-problems-flash {
+    0%, 25% { background-color: #fff3b0; } // then back to its own background
+}
+@media (prefers-reduced-motion: reduce) {
+    .survey-tools .survey-problems.survey-problems-flash { animation-duration: 0.01s; }
+}
+
+// A page's options area, just jumped to: a short yellow highlight that fades away.
+#admin-survey-questions .survey-flash { animation: survey-problems-flash 1.4s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+    #admin-survey-questions .survey-flash { animation-duration: 0.01s; }
+}
+
+// The destination page of a page jump, just jumped to: a yellow layer over the whole page that fades away.
+#admin-survey-questions .page.survey-page-flash { position: relative; }
+#admin-survey-questions .page.survey-page-flash::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: #fff3b0;
+    mix-blend-mode: multiply;
+    animation: survey-page-flash 3.2s ease-out forwards;
+}
+@keyframes survey-page-flash {
+    0%, 30% { opacity: 1; }
+    100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #admin-survey-questions .page.survey-page-flash::after { animation-duration: 0.01s; }
+}
+
+// A jump to Stop or Submit has nowhere to go: a small popover under its arrow says so.
+.survey-jump-notice {
+    position: fixed;
+    z-index: 1060;
+    max-width: 18rem;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    color: #333;
+    font-size: 13px;
+    line-height: 1.4;
+    box-shadow: 0 4px 14px #0002;
+}
+.survey-jump-notice::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: calc(var(--arrow-left, 50%) - 6px);
+    width: 10px;
+    height: 10px;
+    border-left: 1px solid #ddd;
+    border-top: 1px solid #ddd;
+    background: #fff;
+    transform: rotate(45deg);
+}
+
+// Survey flow: the other question with the same name, just reached with "Go to other".
+.survey-flow-flash { animation: survey-flow-flash 1.6s ease-out; }
+@keyframes survey-flow-flash {
+    0%, 30% { background-color: #fff3b0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .survey-flow-flash { animation-duration: 0.01s; }
+}
+
+// Survey flow: a page card just reached from the graph. A yellow layer over the whole card, header
+// included, that fades away (the same fade as a page jump's destination page).
+.survey-flow-card-flash { position: relative; }
+.survey-flow-card-flash::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    border-radius: inherit;
+    background: #fff3b0;
+    mix-blend-mode: multiply;
+    animation: survey-page-flash 1.6s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+    .survey-flow-card-flash::after { animation-duration: 0.01s; }
 }

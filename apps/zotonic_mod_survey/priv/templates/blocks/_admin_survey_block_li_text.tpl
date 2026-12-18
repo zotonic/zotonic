@@ -1,13 +1,11 @@
 {% extends "blocks/_admin_edit_block_li_text.tpl" %}
 
 {# A text in a survey: the general text block, with an options column on the right:
-   Show as, a line, then Hide from results. #}
+   Show as (also the width), Background color, a line, then Hide from results. #}
 {% block widget_content_nolang %}
     <section class="survey-question-options-section">
         <h4 class="survey-question-section-title">{_ Question options _}</h4>
-        <div class="view-expanded survey-block-show-as">
-            {% include "_admin_edit_block_show_as.tpl" %}
-        </div>
+        {% include "blocks/_admin_survey_block_size_color.tpl" name=name blk=blk field="style" value=blk.style is_text %}
         <div class="form-group view-expanded question-options">
             <div class="checkbox">
                 <label>

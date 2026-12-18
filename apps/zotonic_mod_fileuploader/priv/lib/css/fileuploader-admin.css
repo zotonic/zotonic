@@ -171,3 +171,31 @@ body.dragover .fileuploader-page-overlay {
 .fileuploader-results details { margin: 8px 0; }
 .fileuploader-results summary { overflow-wrap: anywhere; }
 .fileuploader-collections { margin: 12px 0; }
+
+/* Upload feedback under a text editor: a little away from the edges, with an X to close it. */
+.fileuploader-editor { position: relative; display: flow-root; margin-inline: 6px; }
+.fileuploader-editor[hidden] { display: none; }
+.fileuploader-editor > .fileuploader-status { padding-inline-end: 40px; }
+.fileuploader-editor > .fileuploader-close {
+    position: absolute;
+    top: 21px; /* the status's 12px top margin, plus 9px */
+    inset-inline-end: 8px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: 20px;
+    line-height: 26px;
+    cursor: pointer;
+    opacity: .7;
+}
+.fileuploader-editor > .fileuploader-close:hover,
+.fileuploader-editor > .fileuploader-close:focus-visible { opacity: 1; background: #0000000f; }
+/* Not while uploading, and not without a message. */
+.fileuploader-editor[aria-busy="true"] > .fileuploader-close,
+.fileuploader-editor:has(> .fileuploader-status:empty) > .fileuploader-close { display: none; }
+:is(.tox-fullscreen, .mce-fullscreen, .z-tiptap.is-fullscreen) + .fileuploader-editor { margin-inline: 0; }
+:is(.tox-fullscreen, .mce-fullscreen, .z-tiptap.is-fullscreen) + .fileuploader-editor > .fileuploader-close { top: 6px; }

@@ -18435,7 +18435,7 @@ msgstr "Voeg een introductie of uitleg toe, inclusief geüploade of ingesloten a
 
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_thurstone.tpl:100
 msgid "Add answer"
-msgstr "Voeg een antwoord toe"
+msgstr "Voeg antwoord toe"
 
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_thurstone.tpl:26
 msgid "Add answer options here. Each stored value must be unique."

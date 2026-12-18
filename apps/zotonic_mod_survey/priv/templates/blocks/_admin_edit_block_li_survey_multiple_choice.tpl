@@ -43,6 +43,13 @@
             </label>
         </div>
 
+        {# The menu next to the question, so questions can be stacked. #}
+        <div class="checkbox">
+            <label>
+                <input type="checkbox" name="blocks[].is_answers_beside" value="1" {% if blk.is_answers_beside %}checked="checked"{% endif %}>
+                {_ Answers beside question _}
+            </label>
+        </div>
         {% include "blocks/_admin_survey_question_options.tpl" %}
     </div>
     </section>

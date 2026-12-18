@@ -55,7 +55,7 @@
 {% else %}
     {% with blk|survey_prepare_thurstone as props %}
     {% with answers[blk.name]|survey_answer_split:blk as ans %}
-    <div class="form-group survey-thurstone type-{{ blk.input_type|default:'single' }} question-{{ nr }} {% if not blk.prompt %}noprompt{% endif %}">
+    <div class="form-group survey-thurstone type-{{ blk.input_type|default:'single' }} question-{{ nr }} {% if not blk.prompt %}noprompt{% endif %} {% if blk.input_type == 'select' and blk.is_answers_beside %}survey-answers-beside{% endif %}">
         <label class="control-label">{{ blk.prompt }}</label>
         <div class="controls">
             {% if blk.input_type == 'multi' %}

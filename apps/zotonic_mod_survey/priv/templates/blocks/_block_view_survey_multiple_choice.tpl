@@ -9,12 +9,12 @@
     <p><b>{{ result.answers[blk.name].answer|escape|default:"-" }}</b></p>
 </div>
 {% else %}
-<div class="form-group survey-short-answer question-{{ nr }} {% if not blk.prompt %}noprompt{% endif %}">
+<div class="form-group survey-short-answer survey-multiple-choice question-{{ nr }} {% if not blk.prompt %}noprompt{% endif %} {% if blk.is_answers_beside %}survey-answers-beside{% endif %}">
     <label class="control-label" for="{{ #id }}">{{ blk.prompt }}</label>
     {% if blk.explanation %}
         <p class="help-block">{{ blk.explanation|linebreaksbr }}</p>
     {% endif %}
-    <div>
+    <div class="controls">
         <select class="form-control" name="{{ blk.name }}" id="{{ #id }}" value="{{ answers[blk.name]|escape }}">
             <option value="">{_ select… _}</option>
             {% for choice in blk.choices|split:"\n" %}

@@ -20,7 +20,7 @@
        data-page-no-back="{_ No Back button _}"
        data-page-jump-if="{_ if _}"
        data-jump-builder-if="{_ If _}"
-       data-jump-builder-then="{_ then _}"
+       data-jump-builder-then="{_ go to _}"
        data-jump-builder-question="{_ Choose a question _}"
        data-jump-builder-value="{_ Value _}"
        data-jump-builder-ok="{_ OK _}"
@@ -89,6 +89,7 @@
        data-disabled="{_ Disabled _}"
        data-choose-short="{_ Choose… _}"
        data-choose="{_ Choose destination _}"
+       data-you-are-here="{_ You are here _}"
        data-clear="{_ No destination _}"
        data-clear-description="{_ Clear the destination; do not jump. _}"
        data-stop="{_ Stop survey _}"
@@ -101,7 +102,10 @@
        data-no-pages="{_ No question pages _}"
        data-duplicate-first="{_ Duplicate question name · First occurrence. References may be ambiguous; jumps go to this question. _}"
        data-duplicate-later="{_ Duplicate question name · Later occurrence. References may be ambiguous; jumps go to the first question with this name. _}"
-       data-identifier-hint="{_ For use in expressions, prefer a name starting with a letter (A–Z or a–z), followed only by letters, digits (0–9), or underscores. _}"
+       data-go-to-other="{_ Go to other _}"
+       data-jump-stop="{_ You can't jump here. This will stop the survey. _}"
+       data-jump-submit="{_ You can't jump here. This will submit the survey. _}"
+       data-identifier-hint="{_ Only use letters, numbers and underscores (e.g. open_question_1) _}"
        data-duplicate-destination-first="{_ Duplicate name · First occurrence. The jump goes to this question. _}"
        data-duplicate-destination-later="{_ Duplicate name · Later occurrence. The jump goes to the first question with this name, not this one. _}"
        data-missing="{_ Destination does not exist. _}"
@@ -120,17 +124,25 @@
        data-too-long="{_ Condition is too long to validate (maximum 4096 bytes). _}"
        data-valid="{_ Condition syntax is valid. _}"
        data-problems="{_ Problems _}">
-    <header class="survey-column-header">
-        <h3>{_ Survey outline _}</h3>
-        <span class="survey-outline-count"></span>
-    </header>
+    {# The buttons on the top line, the title below them. #}
     <div class="survey-outline-controls">
+        <button type="button" class="btn btn-xs survey-add-questions" title="{_ Add questions _}" aria-label="{_ Add questions _}"
+                aria-controls="survey-drawer-panel"><span aria-hidden="true">+</span></button>
         <button type="button" class="btn btn-default btn-xs survey-show-flow" title="{_ Flow overview _}"><span class="fa fa-sitemap" aria-hidden="true"></span> {_ Flow _}</button>
         <button type="button" class="btn btn-default btn-xs survey-expand-all" title="{_ Expand all _}"><span class="fa fa-angle-double-down" aria-hidden="true"></span> {_ Expand _}</button>
         <button type="button" class="btn btn-default btn-xs survey-collapse-all" title="{_ Collapse all _}"><span class="fa fa-angle-double-up" aria-hidden="true"></span> {_ Collapse _}</button>
         <button type="button" class="btn btn-default btn-xs survey-search-toggle" title="{_ Search _}" aria-label="{_ Search _}"
                 aria-expanded="false" aria-controls="survey-outline-search-box"><span class="fa fa-search" aria-hidden="true"></span></button>
+        {# On the right: the number of problems (opens the list), and folding the outline away. #}
+        <button type="button" class="survey-outline-problems" title="{_ Problems _}" aria-label="{_ Problems _}" hidden><span class="fa fa-exclamation-triangle" aria-hidden="true"></span><span class="survey-outline-problem-count"></span></button>
+        <button type="button" class="btn btn-default btn-xs survey-outline-options" title="{_ Show or hide the question options _}" aria-pressed="true"><span class="fa fa-sliders" aria-hidden="true"></span> {_ Options _}</button>
+        <button type="button" class="survey-outline-collapse" title="{_ Collapse outline _}" aria-label="{_ Collapse outline _}"
+                aria-controls="survey-outline-rail"><span class="fa fa-angle-double-left" aria-hidden="true"></span></button>
     </div>
+    <header class="survey-column-header">
+        <h3>{_ Survey outline _}</h3>
+        <span class="survey-outline-count"></span>
+    </header>
     {# Opens from the search button; Escape or the clear button closes it and clears the search. #}
     <div class="survey-outline-search" id="survey-outline-search-box" hidden>
         <span class="fa fa-search survey-outline-search-icon" aria-hidden="true"></span>
@@ -144,7 +156,7 @@
     <p class="survey-outline-reorder-help help-block">{_ Drag pages or questions to reorder. Clear the search to enable dragging. _}</p>
     <nav class="survey-outline" aria-label="{_ Survey outline _}" tabindex="0"></nav>
     <details class="survey-problems">
-        <summary>{_ Problems _} <span class="survey-problem-count" aria-live="polite"></span></summary>
+        <summary><span class="fa fa-exclamation-triangle survey-problems-icon" aria-hidden="true"></span> {_ Problems _} <span class="survey-problem-count" aria-live="polite"></span></summary>
         <div class="survey-problems-body" tabindex="0" role="region" aria-label="{_ Problems _}">
             <p class="help-block">{_ These checks are advisory. Site-supplied variables and existing survey data are preserved. _}</p>
             <button type="button" class="btn btn-default survey-check">{_ Check conditions _}</button>
@@ -176,10 +188,14 @@
         </footer>
     </template>
     <template class="survey-destination-template">
-        <label for="survey-destination-search">{_ Search questions _}</label>
-        <input id="survey-destination-search" type="search" class="form-control" autocomplete="off"
-               placeholder="{_ Name, text, or page number _}">
-        <p class="help-block">{_ Choose a question, or stop or submit the survey. Names are resolved from the start of the survey. Duplicate destinations are marked with a warning. _}</p>
+        <p class="help-block survey-destination-help">{_ Choose a question to jump to, or stop or submit the survey. The first matching question is used, searching from the start of the survey. Duplicate destinations are marked with a warning. _}</p>
+        {# A rounded search bar: magnifier, then the field. #}
+        <div class="survey-search-bar">
+            <label for="survey-destination-search" class="sr-only">{_ Search questions _}</label>
+            <span class="survey-search-bar-icon" aria-hidden="true"></span>
+            <input id="survey-destination-search" type="search" autocomplete="off"
+                   placeholder="{_ Search by name, text, or page number _}">
+        </div>
         <div class="survey-destination-options"></div>
         <footer class="modal-footer survey-destination-footer">
             <button type="button" class="btn btn-default survey-destination-cancel" data-dismiss="modal">{_ Cancel _}</button>

@@ -319,9 +319,11 @@ ol.pages {
     padding: 1rem 1.2rem;
 }
 // The question type: a box like the arrow buttons next to it, but not a button.
+// The question type label: its text can be selected and copied.
 .actions > .survey-question-type.btn {
-    cursor: default;
-    pointer-events: none;
+    cursor: text;
+    user-select: text;
+    -webkit-user-select: text;
     color: var(--z-admin-text-light);
     white-space: nowrap;
 }
@@ -819,7 +821,7 @@ $survey-drawer-width: 16rem;
     color: var(--z-admin-text-light);
     text-decoration: none;
     &::before { font: normal 15px/1 FontAwesome; }
-    &.survey-jump-go::before { content: "\f063"; } // fa-arrow-down
+    &.survey-jump-go::before { content: "\f149"; } // fa-level-down: a jump down to the destination
     &.survey-jump-delete::before { content: "\f014"; }
     &:hover, &:focus-visible { background: var(--z-admin-surface-muted, #f1f1f1); color: var(--z-admin-text); text-decoration: none; }
     &.survey-jump-delete:hover { color: var(--bs-danger, #d9534f); }
@@ -834,20 +836,39 @@ $survey-drawer-width: 16rem;
     &:hover, &:active { background: none; text-decoration: underline; }
 }
 
-// Short answer: Validation at the top of the options column, Min and Max on one line under
-// it, then a thin line above Required and the other options.
+// Short answer: Validation in the left column, under the placeholder, the word and its field on
+// one line; Min and Max follow when it is a number or a date.
 .survey-short-answer-validation {
-    margin-bottom: 0.9rem;
-    padding-bottom: 0.9rem;
-    border-bottom: 1px solid var(--z-admin-table-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.4rem 1.2rem;
+    margin-bottom: 15px;
     > .form-group { margin: 0; }
     > .question-validation {
-        > .control-label { display: block; margin: 0 0 0.25rem; padding: 0; }
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        flex: 0 1 20rem;
+        > .control-label { margin: 0; padding: 0; white-space: nowrap; }
+        > div { flex: 1 1 auto; min-width: 0; }
         select.form-control { width: 100%; }
     }
     > .survey-validation-range {
-        margin-top: 0.5rem;
+        flex: 1 1 14rem;
         .help-block { margin: 0.35rem 0 0; font-size: 0.85em; }
+    }
+}
+@container survey-questions (min-width: 40rem) {
+    // The language part flows into the block's grid, so Validation can follow the placeholder.
+    .question-list > li.block:has(.survey-short-answer-validation) > .block-options > .widget {
+        > .widget-content:not(.nolang),
+        > .widget-content:not(.nolang) > .tab-pane.active { display: contents; }
+        > .widget-content:not(.nolang) > .tab-pane.active > * { grid-column: 1; min-width: 0; margin-inline: 1.2rem; }
+        > .widget-content:not(.nolang) > .tab-pane.active > :first-child { grid-row: 1; }
+        > .widget-content:not(.nolang) > .tab-pane.active > .survey-short-answer-explanation { grid-row: 2; }
+        > .widget-content:not(.nolang) > .tab-pane.active > .survey-short-answer-placeholder { grid-row: 3; }
+        > .widget-content.nolang > .survey-short-answer-validation { grid-row: 4; margin-bottom: 1.4rem; }
     }
 }
 
@@ -859,17 +880,73 @@ $survey-drawer-width: 16rem;
     fieldset .form-group { display: block !important; margin: 0; }
     .control-label { display: block; margin: 0 0 0.25rem; padding: 0; text-align: start; }
     select.form-control { width: 100% !important; }
+    // The menu's wrapper has 15px side padding from mod_admin: line it up with "Show as".
+    fieldset .form-group > div { padding-inline: 0; }
+    > .form-group { margin: 0 0 0.8rem; }
+    > .form-group:last-of-type { margin-bottom: 0; }
 }
+// Background color of a text block: a small circle that opens a popover with a code field and
+// color squares.
+.survey-show-as-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    > select.form-control { flex: 1 1 auto; min-width: 0; width: auto !important; text-overflow: ellipsis; }
+    > .survey-block-color { flex: none; margin: 0; }
+}
+.survey-block-color { position: relative; }
+.survey-block-color-dot {
+    display: block;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 50%;
+    cursor: pointer;
+    &.is-none { background: linear-gradient(135deg, #fff 45%, #999 45%, #999 55%, #fff 55%); }
+    &:hover, &[aria-expanded="true"] { box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08); }
+    &:focus-visible { outline: 2px solid var(--bs-primary, #0fa2db); outline-offset: 2px; }
+}
+.survey-block-color-pop {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 20;
+    width: 13rem;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.13);
+    &[hidden] { display: none; }
+    .control-label { display: block; margin: 0 0 4px; padding: 0; font-size: 12px; font-weight: 600; }
+}
+.survey-block-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 7px;
+}
+.survey-block-swatch {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    cursor: pointer;
+    &[aria-pressed="true"] { outline: 2px solid var(--bs-primary, #0fa2db); outline-offset: 2px; }
+    &:focus-visible { outline: 2px solid var(--bs-primary, #0fa2db); outline-offset: 2px; }
+    // No color: white with a gray slash.
+    &.is-none { background: linear-gradient(135deg, #fff 45%, #999 45%, #999 55%, #fff 55%); }
+}
+// The block's text editor shows the chosen background color.
+.survey-block-has-bg :is(.ProseMirror, .tiptap) { background-color: var(--survey-block-bg); }
 
 // "Jumps from" and "Conditions on" at the top of the grey options column.
 .survey-question-options-section > :is(.survey-incoming-jumps, .survey-incoming-conditions) {
     margin-bottom: 0.6rem;
-    // A line under the last of them, above the other options.
-    &:not(:has(+ :is(.survey-incoming-jumps, .survey-incoming-conditions))) {
-        margin-bottom: 0.9rem;
-        padding-bottom: 0.9rem;
-        border-bottom: 1px solid var(--z-admin-table-border);
-    }
+    // No lines between them and the options below.
+    .question-list > .block > .block-options & + .survey-question-section-title { border-top: 0; padding-top: 0; }
 }
 // The question's own column ends with a white margin, so a full-width text editor toolbar
 // doesn't touch the grey options column.
@@ -886,3 +963,810 @@ $survey-drawer-width: 16rem;
     color: #333;
     &:hover, &:focus-visible { background: color-mix(in srgb, #fac112 85%, #000); border-color: color-mix(in srgb, #fac112 85%, #000); color: #222; }
 }
+
+// The If row on one line (Michiel 2026-12-16, image variant 4): smaller fields, a wide question,
+// the operator as a sign, a narrow destination; the query line only under the rule being edited.
+.page > .jumps .page-jump-details > .survey-jump-builder {
+    gap: 0.4rem;
+    .form-control {
+        height: 26px;
+        padding: 0 0.4rem;
+        font-size: 13px;
+        line-height: 24px;
+    }
+    // Up to 250px: the question takes the room the other fields leave on the line.
+    .survey-jump-builder-question { flex: 1 1 12rem; width: auto; min-width: 0; max-width: 17.9rem; }
+    .survey-jump-builder-operator { flex: 0 0 3.2rem; width: auto; min-width: 0; }
+    .survey-jump-builder-value { flex: 0 1 6rem; width: auto; min-width: 3rem; }
+    // Wider, with room on the right so the text never runs under the dropdown caret.
+    .survey-jump-builder-destination { flex: 0 1 11.5rem; width: auto; min-width: 0; max-width: none; padding-inline-end: 1.6rem; }
+    .survey-jump-builder-ok { padding-inline: 0.3rem; font-size: 13px; }
+}
+.page > .jumps .page-jump:not(:focus-within) .survey-jump-query:not(.is-warning) { display: none; }
+
+// The questions column has no card of its own (Michiel 2026-12-16): the grey page background,
+// no border. The Questions bar and the page bars are exactly as wide as the question cards.
+.survey-question-column {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    > .survey-column-header {
+        margin-bottom: 0.75rem;
+        border: 1px solid var(--z-admin-table-border);
+        border-radius: 8px;
+        background: var(--z-admin-surface, #fff);
+    }
+    > .survey-add-actions { padding-inline: 0; border-top: 0; }
+}
+.survey-question-scroll {
+    padding-inline: 0;
+    background: transparent;
+    .survey-page-header,
+    .survey-page-options,
+    .jump-list { margin-inline: 0; }
+    .survey-page-header { border-radius: 5px; }
+}
+
+// The whole page bar is the darker Zotonic blue, with white "Page N" (Michiel 2026-12-16).
+// "Page N" is plain white text on it, also for the current page.
+.survey-question-scroll .survey-page-header {
+    background: var(--bs-primary, #0fa2db);
+    .survey-page-toggle { color: #fff; }
+}
+.survey-question-scroll .page.is-current > .survey-page-header .survey-page-toggle {
+    // Just white text on the blue bar, no block behind it (Michiel 2026-12-16).
+    background: none;
+    color: #fff;
+}
+
+// Outline page bars, like the main frame (Michiel 2026-12-16): only as high as the "Page N" label,
+// and the current page's whole bar dark blue with plain white text, no block behind the label.
+.survey-tools .survey-outline {
+    .survey-outline-page-button { padding: 0 0.65rem 0 0; }
+    .survey-outline-page-button.is-current {
+        background: var(--bs-primary, #0fa2db);
+        color: #fff;
+        .survey-outline-page-label { background: none; color: #fff; }
+        .survey-outline-page-count { color: rgba(255, 255, 255, 0.8); }
+    }
+}
+
+// "Page actions" on the blue page bar: just white text with its caret, no button shape
+// (Michiel 2026-12-16).
+.survey-question-scroll .survey-page-header > .options > .dropdown-toggle {
+    padding: 0.3rem 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: #fff;
+    font-size: 13px;
+    &:hover, &:focus-visible, &[aria-expanded="true"] { background: none; color: #fff; text-decoration: underline; }
+    &:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+}
+
+// Button question: the destination field, Choose destination and its help on the left, the button
+// preview next to them (Michiel 2026-12-16).
+.survey-button-destination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem 1.5rem;
+    > .form-group { flex: 1 1 16rem; max-width: 26rem; margin-bottom: 0.5rem; }
+    > .survey-button-preview { flex: 0 0 auto; padding-top: 0.2rem; }
+    .help-block { margin-bottom: 0; }
+}
+
+// Button question (Michiel 2026-12-16, image variant 4): Button text and Go to side by side,
+// each with a small title, the help text under both, then the explanation. Button style as a row
+// of color squares in the grey column, with the live button under them.
+.survey-field-title {
+    display: block;
+    margin: 0 0 0.25rem;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--z-admin-text-light);
+}
+@container survey-questions (min-width: 40rem) {
+    .question-list > li.block:has(> .block-options .survey-question-options-section):has(.survey-button-goto) > .block-options > .widget {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--survey-side-width);
+        > .widget-content:not(.nolang),
+        > .widget-content:not(.nolang) > .tab-pane.active { display: contents; }
+        > .widget-content:not(.nolang) > .tab-pane.active > .survey-button-text {
+            grid-column: 1; grid-row: 1; margin: 0 0.6rem 0 1.2rem;
+        }
+        > .widget-content.nolang > .survey-button-goto {
+            grid-column: 2; grid-row: 1; max-width: none; margin: 0 1.2rem 0 0.6rem;
+        }
+        > .widget-content.nolang > .survey-button-help { grid-column: 1 / 3; grid-row: 2; max-width: none; margin: 0.4rem 1.2rem 0.9rem; }
+        > .widget-content:not(.nolang) > .tab-pane.active > .survey-button-explanation {
+            grid-column: 1 / 3; grid-row: 3; margin: 0 1.2rem 1rem;
+        }
+        > .widget-content.nolang > .survey-question-options-section { grid-column: 3; }
+    }
+}
+.survey-button-goto {
+    margin-bottom: 0;
+    .survey-goto-field { position: relative; }
+    .survey-goto-field::after {
+        content: "\f0d7"; // fa-caret-down
+        position: absolute;
+        right: 0.5rem;
+        bottom: 16.5px; // the middle of the field, under the floating label
+        transform: translateY(50%);
+        font: normal 0.9em/1 FontAwesome;
+        color: var(--z-admin-text-light);
+        pointer-events: none;
+    }
+    // Stop and Submit: the sentence has its own caret.
+    .survey-goto-field:has(.survey-behavior-note:not([hidden]))::after { display: none; }
+    input.form-control { cursor: pointer; padding-right: 1.6rem; }
+    input.form-control[hidden] { display: none; }
+}
+.survey-button-text { margin-bottom: 0; }
+.survey-button-style {
+    .survey-button-style-select { display: none !important; }
+    .survey-button-swatches { display: flex; flex-wrap: nowrap; gap: 3px; }
+    .btn.survey-swatch {
+        flex: 0 0 auto;
+        width: 19px;
+        height: 19px;
+        min-width: 0;
+        min-height: 0;
+        padding: 0;
+        border-radius: 3px;
+        &[aria-checked="true"] { outline: 2px solid var(--bs-primary); outline-offset: 1px; }
+        &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 1px; }
+    }
+    .btn-default.survey-swatch { border: 1px solid #ccc; }
+    // "Inverse" is a Bootstrap 2 style the admin doesn't have: dark, as on the site.
+}
+
+// The button text field is the button itself, in its style; it grows with its text.
+.survey-button-text-input {
+    display: block;
+    field-sizing: content;
+    min-width: 9rem;
+    max-width: 100%;
+    text-align: center;
+    cursor: text;
+    &::placeholder { color: inherit; opacity: 0.65; }
+    &:focus { outline: 2px solid var(--bs-primary); outline-offset: 2px; box-shadow: none; }
+}
+// "Inverse" is a Bootstrap 2 style the admin doesn't have: dark, as on the site.
+.survey-button-style, .survey-button-text {
+    .btn-inverse, .btn-inverse:hover, .btn-inverse:focus { background: #363636; border-color: #222; color: #fff; }
+}
+
+// Behavior (Jump, Submit, Stop) under the button colors; Go to only shows for Jump.
+.survey-button-behavior { margin-top: 0.9rem; }
+.survey-button-goto[hidden], .survey-button-help[hidden] { display: none !important; }
+
+// The small Behavior menu in place of the "Go to" title: looks like the title, with a caret.
+.survey-behavior-mini-wrap {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 0.25rem;
+    &::after {
+        content: "\f0d7"; // fa-caret-down
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        font: normal 11px/1 FontAwesome;
+        color: var(--z-admin-text-light);
+        pointer-events: none;
+    }
+}
+.survey-behavior-mini {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 0 0.9rem 0 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--z-admin-text-light);
+    cursor: pointer;
+    &:hover { color: var(--z-admin-text); }
+    &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+}
+.survey-goto-field[hidden] { display: none !important; }
+
+// What Submit and Stop do, in place of the destination field.
+.survey-behavior-note {
+    margin: 0;
+    padding: 0.45rem 0;
+    font-size: 13px;
+    color: var(--z-admin-text);
+    &[hidden] { display: none; }
+}
+// More room between the button row and Explanation.
+@container survey-questions (min-width: 40rem) {
+    .question-list > li.block:has(> .block-options .survey-question-options-section):has(.survey-button-goto) > .block-options > .widget > .widget-content:not(.nolang) > .tab-pane.active > .survey-button-explanation {
+        margin-top: 1.4rem;
+    }
+}
+.survey-button-help { margin-bottom: 0 !important; text-align: right; }
+
+// A line under the button colors, above Disable question and Hide from results, as under
+// "Show as" for a text.
+.survey-question-options-section > .survey-button-style {
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--z-admin-table-border);
+}
+
+// Header size menu ("Header 2", with a caret), right after the word "Header" above the field.
+.survey-header-level-wrap {
+    margin: 0 0 0 0.5rem;
+    line-height: 1;
+    vertical-align: baseline;
+    .survey-behavior-mini { font-size: 12px; line-height: 1.2; }
+}
+.form-group.label-floating > label:has(.survey-header-level-wrap) { pointer-events: auto; }
+
+// The color dot next to the button, with its small picker of the 7 colors.
+.survey-color-dot-wrap {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 0.5rem;
+}
+.survey-color-dot.btn {
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    padding: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+    &.btn-inverse { background: #363636; border-color: #363636; }
+    &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+}
+.survey-color-pop {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    left: -6px;
+    display: flex;
+    gap: 3px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid var(--z-admin-table-border);
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
+    &[hidden] { display: none; }
+}
+
+// The button and its dot on one line.
+.survey-button-text {
+    .survey-button-text-input { display: inline-block; vertical-align: middle; max-width: calc(100% - 2rem); }
+}
+.survey-color-pop .btn.survey-swatch {
+    flex: 0 0 auto;
+    width: 19px;
+    height: 19px;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border-radius: 3px;
+    &[aria-checked="true"] { outline: 2px solid var(--bs-primary); outline-offset: 1px; }
+    &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 1px; }
+    &.btn-default { border: 1px solid #ccc; }
+    &.btn-inverse { background: #363636; border-color: #363636; }
+}
+
+// The saved button style: set by the color dot, never shown.
+select.survey-button-style-select[hidden] { display: none !important; }
+
+// Stop and Submit: a sentence in place of the destination field, looking like the field; click it to
+// choose again.
+button.survey-behavior-note {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 33px;
+    padding: 0.45rem 1.6rem 0.45rem 0.75rem;
+    border: 0;
+    border-bottom: 1px solid var(--z-admin-table-border);
+    background: var(--z-admin-surface-muted, #f7f7f7);
+    color: var(--z-admin-text);
+    font-size: 13px;
+    text-align: start;
+    cursor: pointer;
+    &::after {
+        content: "\f0d7"; // fa-caret-down
+        position: absolute;
+        right: 0.6rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font: normal 0.9em/1 FontAwesome;
+        color: var(--z-admin-text-light);
+    }
+    &:hover { background: var(--z-admin-surface-hover, #f0f0f0); }
+    &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 1px; }
+    &[hidden] { display: none; }
+}
+
+// Floating labels in the button question: the label row is always there, so the fields line up.
+.survey-button-text.label-floating,
+.survey-button-explanation.label-floating,
+.survey-goto-field.label-floating { padding-top: 20px; }
+.survey-button-text.label-floating > label,
+.survey-button-explanation.label-floating > label,
+.survey-goto-field.label-floating > label { font-size: 12px; }
+
+// No page jumps yet: "Add page jump" sits centered between the Page jumps title and the bottom of
+// the white area. (The empty list keeps its 14px drop zone.)
+.jumps > .jump-list:not(:has(> li)) + .survey-add-actions {
+    margin-top: -4px;
+    padding-top: 0;
+    padding-bottom: 12px;
+}
+
+// The header label is the size menu: "Header 2 (en)" with a caret. Its own text is hidden, and it
+// always shows, also while the field is empty.
+.form-group.label-floating > label:has(.survey-header-level-wrap) {
+    display: block;
+    font-size: 0;
+    .survey-header-level-wrap { margin: 0; }
+    .survey-behavior-mini {
+        font-size: 12px;
+        font-weight: 700;
+        color: inherit;
+    }
+}
+
+// Page options and jumps close the page: blue on the sides and bottom, open at the top, like the
+// bottom of a box that starts at the page bar.
+.pages > li.page > .jumps {
+    border: 2px solid var(--bs-primary);
+    border-top: 0;
+    border-radius: 0 0 8px 8px;
+}
+
+// No line above "Add question"; it is a white button with blue text.
+.pages > li.page > .questions > .question-list { border-bottom: 0; }
+// As much space above "Add question" as under it (the last question already has 21px under it).
+#admin-survey-questions .pages > li.page > .questions > .survey-add-actions { margin-top: -10.5px; }
+#admin-survey-questions .pages > li.page > .questions > .survey-add-actions .survey-add-action {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--z-admin-table-border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--bs-primary);
+    &:hover, &:focus { background: #fff; border-color: var(--bs-primary); color: var(--bs-primary); }
+}
+
+// Answers of multiple choice and Thurstone questions are only as tall as their text.
+#admin-survey-questions textarea[name^="blocks[].answers[].option"],
+#admin-survey-questions textarea[name^="blocks[].answers[].feedback"] {
+    field-sizing: content;
+    height: auto;
+    min-height: 33px;
+}
+
+// Answer table without lines: not under the column titles, not between or after the answers.
+#admin-survey-questions .survey-answer-table {
+    > thead > tr > th, > tbody > tr > td, > tbody > tr, > thead > tr { border: 0; }
+    border-bottom: 0;
+}
+
+// Add answer left, Answer behavior right, on one line and in the same text size.
+.survey-answers-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    // Answer behavior: on the right, in blue, as wide as its text.
+    .survey-behavior-mini-wrap {
+        margin: 0 0 0 auto;
+        &::after { color: var(--bs-primary, #0fa2db); }
+    }
+    .survey-answer-behavior {
+        field-sizing: content;
+        max-width: 100%;
+        font-size: 13.3px;
+        font-weight: 600;
+        text-align: right;
+        text-align-last: right;
+        color: var(--bs-primary, #0fa2db);
+        &:hover { color: var(--bs-primary, #0fa2db); text-decoration: underline; }
+        option { color: var(--z-admin-text); text-align: left; }
+    }
+}
+
+// Answer help: the quiz sentence follows the first one at normal line height; "Read more" folds open
+// how points work.
+#admin-survey-questions .help-block.survey-answers-help:has(+ .survey-answers-help) { margin-bottom: 0; }
+#admin-survey-questions .help-block.survey-answers-help + .help-block.survey-answers-help { margin-top: 0; }
+.survey-read-more {
+    display: inline;
+    > summary {
+        display: inline;
+        margin-left: 0.25rem;
+        color: var(--bs-primary);
+        cursor: pointer;
+        list-style: none;
+        &::-webkit-details-marker { display: none; }
+        &:hover { text-decoration: underline; }
+        &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+    }
+    &[open] > summary { display: none; }
+    > p { margin: 0.3rem 0 0; }
+}
+
+// Page block: its widget has one content part (no language tabs). Let it flow into the grid like the
+// other blocks, so the options go into the grey column.
+@container survey-questions (min-width: 40rem) {
+    .question-list > li.block:has(.survey-page-block) > .block-options > .widget {
+        > .widget-content { display: contents; }
+        > .widget-content > * { grid-column: 1; min-width: 0; max-width: calc(100% - 2.4rem); margin-inline: 1.2rem; }
+        > .widget-content > .survey-question-options-section {
+            grid-column: 2;
+            grid-row: 1 / -1;
+            margin: 0;
+            max-width: none;
+            padding: 0.4rem 1.2rem 1rem;
+            > .survey-question-section-title { display: none; }
+            select.form-control { width: 100% !important; min-width: 0; max-width: 100%; }
+        }
+    }
+}
+.survey-page-block {
+    margin-bottom: 1rem;
+    .page-connect[hidden], .page-disconnect[hidden] { display: none; }
+    // The page (or Connect a page) with "Show as" under it on the left, Disconnect on the right.
+    .survey-page-block-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        .survey-page-block-main { flex: 1 1 auto; min-width: 0; }
+        .rsc-item-wrapper:empty { display: none; }
+        .page-disconnect { flex: 0 0 auto; }
+    }
+    .survey-page-show-as-line {
+        display: flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        margin-top: 0.4rem;
+        font-size: 13.3px;
+        label { margin: 0; font-weight: 400; color: var(--z-admin-text-light); }
+        .survey-behavior-mini-wrap { margin: 0; }
+        .survey-page-show-as { field-sizing: content; font-size: 13.3px; font-weight: 600; color: var(--z-admin-text); }
+    }
+}
+.survey-answers-footer.survey-answers-footer-end { justify-content: flex-end; }
+.survey-category-choice {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    min-width: 0;
+    font-size: 13.3px;
+    label { margin: 0; font-weight: 400; color: var(--z-admin-text-light); }
+    .survey-behavior-mini-wrap { margin: 0; min-width: 0; &::after { color: var(--bs-primary, #0fa2db); } }
+    // The category menu is blue, like the answer behavior menu; "Choose category" until one is picked.
+    .survey-category-select {
+        field-sizing: content;
+        max-width: 100%;
+        font-size: 13.3px;
+        font-weight: 600;
+        color: var(--bs-primary, #0fa2db);
+        &:hover { color: var(--bs-primary, #0fa2db); text-decoration: underline; }
+        option { color: var(--z-admin-text); }
+    }
+}
+// Explanation fields start as one line, like the question field, and grow with the text.
+#admin-survey-questions textarea[name^="blocks[].explanation"] {
+    field-sizing: content;
+    min-height: 33px;
+}
+// A click anywhere on the blue page bar opens and closes the page; Page actions keeps its own cursor.
+#admin-survey-questions .survey-page-header { cursor: pointer; }
+#admin-survey-questions .survey-page-header .options { cursor: auto; }
+// The question's top right corner: the type as a small tag, then round icon buttons without a box.
+#admin-survey-questions .question-list > li.block > .actions.btn-group {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    > .btn {
+        float: none;
+        flex: none;
+        margin: 0;
+        border: 0;
+        border-radius: 50% !important;
+        background: transparent;
+        box-shadow: none;
+        width: 26px;
+        height: 32px;
+        padding: 0;
+        display: inline-grid;
+        place-items: center;
+        font-size: 18px;
+        line-height: 1;
+        color: #474747;
+        &:hover, &:focus-visible { background: rgba(0, 0, 0, 0.08); }
+    }
+    > .survey-question-type.btn {
+        width: auto;
+        height: auto;
+        margin-right: 10px;
+        padding: 3px 8px;
+        border: 1px solid #c8c8c8;
+        border-radius: 8px !important;
+        background: #fff;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 16px;
+        color: #474747;
+        text-transform: capitalize;
+    }
+    .survey-more-icon { font-size: 20px; font-weight: 700; }
+    // Only the three dots: no dropdown caret after them.
+    > .dropdown-toggle::after { display: none; }
+}
+// In the grey column: the type tag on the left, the arrows and dots pushed to the right.
+@container survey-questions (min-width: 40rem) {
+    #admin-survey-questions .question-list > li.block:has(> .block-options .survey-question-options-section) > .actions.btn-group {
+        justify-self: stretch;
+        margin-left: 1.2rem;
+        > .survey-question-type.btn { margin-right: auto; }
+    }
+}
+
+// A warning about the question name (such as a duplicate name) uses the full width of the card
+// header, on its own line under the name, with an alert icon on its left.
+.survey-question-name:has(> .survey-field-message:not(:empty)) {
+    display: contents;
+    > .form-control { flex: 0 1 16rem; min-width: 0; }
+    > .survey-field-message {
+        order: 10;
+        flex: 1 0 100%;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.4rem;
+        margin: -0.2rem 0 0;
+        &::before {
+            content: "\f071"; // fa-exclamation-triangle
+            flex: none;
+            font-family: FontAwesome;
+            line-height: inherit;
+        }
+        // "Go to other": an underlined link after the duplicate name warning.
+        .survey-go-to-other {
+            display: inline;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            text-decoration: underline;
+            cursor: pointer;
+            &:hover, &:focus-visible { text-decoration-thickness: 2px; }
+        }
+    }
+}
+
+// The Add questions panel opens from the + next to Flow (or in the folded outline), not from a
+// tab on the left edge of the screen.
+.survey-drawer-tab { display: none !important; }
+
+// The outline's buttons look like the folded outline's rail: round icon buttons without a box,
+// in the same order (+, Flow, Expand, Collapse, Search). The words show on hover as the title;
+// with the outline folded away, Expand and Collapse show theirs in the Questions bar.
+.survey-tools .survey-outline-controls {
+    align-items: center;
+    gap: 1px;
+    > .btn {
+        // Flex, not grid: the hidden word must not take a row of its own and push the icon up.
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        min-width: 28px;
+        height: 28px;
+        min-height: 28px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        box-shadow: none;
+        color: #474747;
+        font-size: 0;
+        .fa { font-size: 16px; }
+        &:hover, &:focus-visible { background: rgba(0, 0, 0, 0.08); }
+    }
+    // The same blue plus as in the rail.
+    > .survey-add-questions {
+        margin-inline-end: 6px; // a little air between the plus and Flow
+        background: var(--bs-primary, #0fa2db);
+        color: #fff;
+        > span { font-size: 24px; font-weight: 300; line-height: 1; }
+        &:hover, &:focus-visible { background: var(--bs-primary, #0fa2db); color: #fff; filter: brightness(0.92); }
+    }
+    > .survey-search-toggle.active { background: var(--bs-primary); color: #fff; }
+    // Options: grey while the question options are hidden.
+    > .survey-outline-options[aria-pressed="false"] { color: #aaa; }
+}
+
+// An arrow to the left of the button's "Go to" field.
+.survey-button-goto > .survey-goto-field::before {
+    content: "\f178"; // fa-long-arrow-right
+    position: absolute;
+    top: 20px;
+    right: 100%;
+    display: flex;
+    align-items: center;
+    height: 33px;
+    margin-right: 0.6rem;
+    color: #777;
+    font-family: FontAwesome;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+// Options hidden (the Options button in the Questions bar): no grey options column, the question
+// content uses the full width. Type, arrows and menu stay at the top right.
+.survey-options-hidden .question-list .survey-question-options-section { display: none; }
+@container survey-questions (min-width: 40rem) {
+    .survey-options-hidden .question-list > li.block:has(> .block-options .survey-question-options-section) {
+        grid-template-columns: minmax(0, 1fr) auto;
+        background: var(--z-admin-surface);
+        > .block-options > .widget { grid-template-columns: minmax(0, 1fr); }
+    }
+    .survey-options-hidden .question-list > li.block:has(> .block-options .survey-question-options-section):has(.survey-button-goto) > .block-options > .widget {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+// Options that appear again: a short yellow highlight over the whole options column.
+.survey-options-flash .question-list .survey-question-options-section {
+    align-self: stretch;
+    animation: survey-options-flash 1.4s ease-out;
+}
+@keyframes survey-options-flash {
+    0%, 25% { background-color: #fff3b0; } // then back to its own background
+}
+@media (prefers-reduced-motion: reduce) {
+    .survey-options-flash .question-list .survey-question-options-section { animation-duration: 0.01s; }
+}
+
+// Likert: "Strongly disagree" and "Strongly agree" take all the space left and right of the range.
+.form-group > .row.survey-likert-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    &::before, &::after { content: none; }
+    > [class*="col-"] { float: none; width: auto; padding: 0; }
+    > :first-child, > :last-child { flex: 1 1 0; min-width: 0; }
+    > :nth-child(2) { flex: none; }
+}
+// Likert: the range (1 … highest point) is a button; it opens a small menu for the number of points.
+.survey-likert-scale {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+.survey-likert-range {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 17px;
+    background: transparent;
+    color: #555;
+    cursor: pointer;
+    &:hover, &[aria-expanded="true"] { border-color: #ccc; background: #fff; }
+    &:focus-visible { outline: 2px solid var(--bs-primary, #0fa2db); outline-offset: 2px; }
+}
+.survey-likert-point {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 4px;
+    border: 1.5px solid #777;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+}
+// The pen after the range: the button can be clicked to change the number of points.
+.survey-likert-pen { flex: none; margin-left: 2px; color: var(--bs-primary, #0fa2db); }
+// Between the 1 and the highest number: three open circles of the same size.
+.survey-likert-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    i {
+        display: block;
+        box-sizing: border-box;
+        width: 11px;
+        height: 11px;
+        border: 1.5px solid #999;
+        border-radius: 50%;
+    }
+}
+// A question added from the Add questions drawer: a card flies from the drawer to its place,
+// then the question grows into view with a short yellow highlight.
+.survey-fly-ghost {
+    position: fixed;
+    z-index: 2000;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    overflow: hidden;
+    border: 1px solid var(--bs-primary, #0fa2db);
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+}
+// The space that opens for the new question, with a dotted line around it.
+#admin-survey-questions li.block.survey-block-slot {
+    min-height: 120px;
+    border-radius: 6px;
+    background: transparent;
+    box-shadow: none;
+    outline: 2px dashed var(--bs-primary, #0fa2db);
+    outline-offset: -2px;
+    animation: survey-block-slot-open 0.35s ease-out;
+    > * { visibility: hidden; }
+}
+@keyframes survey-block-slot-open {
+    from { min-height: 0; opacity: 0.3; }
+    to { min-height: 120px; opacity: 1; }
+}
+#admin-survey-questions li.block.survey-block-arrive {
+    position: relative;
+    animation: survey-block-grow 0.35s ease-out;
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        border-radius: 6px;
+        background: #fff3b0;
+        mix-blend-mode: multiply;
+        pointer-events: none;
+        animation: survey-block-arrive-flash 1.6s ease-out forwards;
+    }
+}
+@keyframes survey-block-grow {
+    from { transform: scale(0.92); opacity: 0.4; }
+    to { transform: none; opacity: 1; }
+}
+@keyframes survey-block-arrive-flash {
+    0%, 30% { opacity: 1; }
+    100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #admin-survey-questions li.block.survey-block-arrive { animation: none; }
+}
+.survey-likert-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    z-index: 20;
+    width: 11rem;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.13);
+    transform: translateX(-50%);
+    .control-label { display: block; margin: 0 0 4px; padding: 0; font-size: 12px; font-weight: 600; }
+    .form-control { width: 5rem; }
+    .help-block { margin: 4px 0 0; font-size: 12px; }
+}
+
+// A question with a background color shows it on its card.
+#admin-survey-questions li.block.survey-question-has-bg { background-color: var(--survey-block-bg); }

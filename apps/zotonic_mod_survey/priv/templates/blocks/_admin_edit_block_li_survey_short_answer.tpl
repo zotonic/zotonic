@@ -16,12 +16,12 @@
                placeholder="{_ Question with a short answer _} ({{ lang_code }})" />
     </div>
 
-    <div class="form-group view-expanded">
+    <div class="form-group view-expanded survey-short-answer-explanation">
         <textarea class="form-control" id="block-{{name}}-explanation{{ lang_code_for_id }}" name="blocks[].explanation{{ lang_code_with_dollar }}" rows="2"
                placeholder="{_ Explanation _} ({{ lang_code }})" >{{ blk.explanation|translation:lang_code  }}</textarea>
        </div>
 
-    <div class="form-group view-expanded">
+    <div class="form-group view-expanded survey-short-answer-placeholder">
         <input class="form-control" type="text" id="block-{{name}}-placeholder{{ lang_code_for_id }}" name="blocks[].placeholder{{ lang_code_with_dollar }}" value="{{ blk.placeholder|translation:lang_code  }}"
                placeholder="{_ Input value placeholder text _} ({{ lang_code }})" />
     </div>
@@ -32,10 +32,7 @@
 {% endblock %}
 
 {% block widget_content_nolang %}
-    <section class="survey-question-options-section">
-        <h4 class="survey-question-section-title">{_ Question options _}</h4>
-
-    {# Validation first, above Required and the other options. #}
+    {# Validation: language independent, shown in the left column under the placeholder. #}
     <div class="view-expanded survey-short-answer-validation">
     <div class="form-group question-validation">
         <label class="control-label" for="block-{{name}}-validation">{_ Validation _}</label>
@@ -77,6 +74,9 @@
             <p class="help-block">{_ Relative dates work too, like <code>-5 year</code>. _}</p>
         </div>
     </div>
+
+    <section class="survey-question-options-section">
+        <h4 class="survey-question-section-title">{_ Question options _}</h4>
 
     <div class="form-group view-expanded question-options">
         {% include "blocks/_admin_survey_question_options.tpl" %}

@@ -1,6 +1,7 @@
 {% msgctxt "media management" %}
 {% lib "css/fileuploader-admin.css" "js/z.fileuploader-folders.js" "js/z.fileuploader-admin.js" "js/z.fileuploader-editor.js" %}
 <div id="fileuploader-messages" hidden
+     data-close="{_ Close _}"
      data-folder-session-failed="{_ Could not open the import session. Please try selecting the folder again. _}"
      data-folder-file-changed="{_ This file differs from the previous import. Start a new import to save the changed file. _}"
      data-folder-hash-failed="{_ Could not verify this file. Retry to check it again. _}"

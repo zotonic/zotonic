@@ -83,3 +83,84 @@ form.z_form_invalid .alert.z_invalid {
 .do_survey_test_feedback.survey-test-wrong .survey-test-feedback-wrong {
     display: block;
 }
+
+// Text blocks in a survey: a width (Show as 25% … 75%) and a background color.
+.block-text-w25 { width: 25%; }
+.block-text-w33 { width: 33.333%; }
+.block-text-w50 { width: 50%; }
+.block-text-w66 { width: 66.666%; }
+.block-text-w75 { width: 75%; }
+@media (max-width: 600px) {
+    // On phones every text block is full width.
+    [class*="block-text-w"] { width: auto; }
+}
+.block-text-bg {
+    background-color: var(--block-text-bg);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    > :first-child { margin-top: 0; }
+    > :last-child { margin-bottom: 0; }
+}
+
+// Editors: allow skipping the required questions while testing, and a * after required questions.
+.survey-editor-skip {
+    margin: 1.5rem 0 1.2rem;
+    padding: 10px 14px;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    background: #f7f7f7;
+    font-size: 1.1em; // a bit smaller than the questions
+    line-height: 1.45;
+    .checkbox { margin: 0; }
+    .checkbox label { font-size: inherit; font-weight: 600; }
+    .help-block { margin: 4px 0 0 20px; font-size: inherit; color: #666; }
+}
+.survey-show-required .survey-question-required > .control-label::after {
+    content: " *";
+    color: #c00;
+}
+
+/* Survey blocks with a width (25% to 75%) sit next to each other; 24px between them. */
+.survey-blocks { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 24px; }
+.survey-block-cell { flex: 0 0 100%; min-width: 0; box-sizing: border-box; }
+.survey-block-cell.survey-block-w25 { flex-basis: calc(25% - 18px); }
+.survey-block-cell.survey-block-w33 { flex-basis: calc(33.333% - 16px); }
+.survey-block-cell.survey-block-w50 { flex-basis: calc(50% - 12px); }
+.survey-block-cell.survey-block-w66 { flex-basis: calc(66.666% - 8px); }
+.survey-block-cell.survey-block-w75 { flex-basis: calc(75% - 6px); }
+.survey-block-cell > [class*="block-text-w"] { width: auto; }
+.survey-block-cell.survey-block-bg { background-color: var(--survey-block-bg); padding: 12px 16px; border-radius: 6px; margin-bottom: 1rem; }
+@media (max-width: 600px) {
+    .survey-block-cell[class*="survey-block-w"] { flex-basis: 100%; }
+}
+
+/* Likert: the words wrap when needed, the points spread over the space between them. */
+.survey-likert-line { display: flex; align-items: center; gap: 12px; }
+.survey-likert-word { flex: 0 1 auto; max-width: 33%; min-width: 0; overflow-wrap: break-word; line-height: 1.25; }
+.survey-likert-word-end { text-align: right; }
+.survey-likert-points { flex: 1 1 auto; display: flex; justify-content: space-between; gap: 4px; min-width: 0; }
+.survey-likert-point-choice { display: flex; justify-content: center; margin: 0; padding: 4px 2px; cursor: pointer; }
+.survey-likert-point-choice input[type="radio"] { position: static; margin: 0; }
+
+/* Multiple choice as a drop-down menu: only as wide as its longest answer. */
+.survey-thurstone.type-select select { width: auto; max-width: 100%; }
+/* The multiple choice drop-down menu: only as wide as its longest answer. */
+.survey-multiple-choice select.form-control { width: auto; max-width: 100%; }
+/* Answers beside question: the question on the left, the menu on the right, so questions stack;
+   an explanation goes under them. */
+.survey-answers-beside { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; }
+.survey-answers-beside > .control-label { order: 1; flex: 0 0 calc(50% - 8px); min-width: 0; margin-bottom: 0; }
+.survey-answers-beside > .controls { order: 2; flex: 1 1 0; min-width: 0; }
+/* Answers beside: the question uses half the width, the drop-down menu the other half. */
+.survey-answers-beside > .controls select { width: 100%; }
+.survey-answers-beside > .help-block { order: 3; flex-basis: 100%; }
+
+/* For editors: a small pen to the right of each question, to edit it. */
+.survey-block-cell { position: relative; }
+.survey-edit-block { position: absolute; top: 2px; right: -20px; display: flex; padding: 2px; color: #d4d4d4; line-height: 0; }
+.survey-edit-block:hover, .survey-edit-block:focus-visible { color: #888; }
+.survey-block-cell.survey-block-bg > .survey-edit-block { top: 8px; }
+/* The side panel came back to the question that was edited: a short yellow highlight. */
+@keyframes survey-block-return { 0%, 40% { box-shadow: 0 0 0 6px #fff3b0; background-color: #fff3b0; } 100% { box-shadow: 0 0 0 6px transparent; } }
+.survey-block-return { animation: survey-block-return 1.6s ease-out; }

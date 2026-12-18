@@ -52,8 +52,11 @@
 			{% block before_questions %}
 			{% endblock %}
 
+			{# Blocks with a width (25% to 75%) sit next to each other. #}
+			<div class="survey-blocks">
 			{% if is_feedback_view %}
 				{% for blk in questions %}
+					{% with (blk.type == "text")|if:blk.style:blk.width as block_width %}<div class="survey-block-cell{% if block_width|match:"^w(25|33|50|66|75)$" %} survey-block-{{ block_width }}{% endif %}{% if blk.type /= "text" and blk.background_color|match:"^#([0-9a-fA-F]{3}){1,2}$" %} survey-block-bg" style="--survey-block-bg: {{ blk.background_color }}{% endif %}">{% include "_survey_block_edit_pen.tpl" %}
 					{% optional include ["blocks/_block_view_",blk.type,".tpl"]|join
 								id=id
 								blk=blk
@@ -63,10 +66,12 @@
 								nr=forloop.counter
 								is_survey_answer_view
 					%}
+					</div>{% endwith %}
 				{% endfor %}
 			{% else %}
 				{% with answers ++ answers_novalidate as answers_prefill %}
 					{% for blk in questions %}
+						{% with (blk.type == "text")|if:blk.style:blk.width as block_width %}<div class="survey-block-cell{% if block_width|match:"^w(25|33|50|66|75)$" %} survey-block-{{ block_width }}{% endif %}{% if blk.type /= "text" and blk.background_color|match:"^#([0-9a-fA-F]{3}){1,2}$" %} survey-block-bg" style="--survey-block-bg: {{ blk.background_color }}{% endif %}">{% include "_survey_block_edit_pen.tpl" %}
 						{% if blk.is_editor_only and not id.is_editable %}
 							<div class="survey-editor-only-answer">
 								<span class="survey-editor-only-label">{_ Editor only _}</span>
@@ -103,9 +108,11 @@
 									nr=forloop.counter
 							%}
 						{% endif %}
+						</div>{% endwith %}
 					{% endfor %}
 				{% endwith %}
 			{% endif %}
+			</div>
 
 			{% block after_questions %}
 			{% endblock %}
@@ -211,6 +218,77 @@
 		{% endif %}
 		</div>
 	</form>
+	{% if id.is_editable %}
+	{% javascript %}
+		// The pen next to a question: inside the editor's side panel it shows the question in the
+		// editor beside it, instead of opening a new page.
+		document.getElementById('{{ #q }}')?.addEventListener('click', function(event) {
+			const pen = event.target.closest('.survey-edit-block');
+			if (!pen) return;
+			let tools = null;
+			try { tools = window.parent !== window && window.parent.z_survey_editor_tools; } catch (e) { tools = null; }
+			if (!tools || !tools.goToBlockName) return;
+			event.preventDefault();
+			tools.goToBlockName(pen.dataset.blockName);
+		});
+	{% endjavascript %}
+	{% endif %}
+
+    {# Under the Next button: editors can test the survey without answering the required questions. #}
+    {% if id.is_editable and not is_feedback_view %}
+        <div class="survey-editor-skip" id="{{ #skip }}" data-survey-id="{{ id }}" data-form="{{ #q }}"
+             data-required="{% for blk in questions %}{% if blk.is_required %}{{ forloop.counter }} {% endif %}{% endfor %}">
+            <div class="checkbox">
+                <label>
+                    <input type="checkbox" class="nosubmit survey-editor-skip-required">
+                    {_ Skipping required questions allowed _}
+                </label>
+            </div>
+            <p class="help-block">{_ As you are allowed to edit this survey, you can skip the required questions to test it. A * is shown next to the required questions. _}</p>
+        </div>
+        {% javascript %}
+            (function() {
+                const box = document.getElementById('{{ #skip }}');
+                const form = document.getElementById(box?.dataset.form);
+                if (!box || !form) return;
+                const check = box.querySelector('.survey-editor-skip-required');
+                const key = 'survey-skip-required-' + box.dataset.surveyId;
+                try { check.checked = sessionStorage.getItem(key) === '1'; } catch (e) { }
+                // While skipping is on, a * is shown after the prompt of every required question.
+                const showStars = () => form.classList.toggle('survey-show-required', check.checked);
+                check.addEventListener('change', () => {
+                    try { sessionStorage.setItem(key, check.checked ? '1' : ''); } catch (e) { }
+                    showStars();
+                });
+                showStars();
+                // Mark the required questions.
+                box.dataset.required.trim().split(/\s+/).filter(Boolean).forEach(nr => {
+                    form.querySelectorAll('.question-' + nr).forEach(q => q.classList.add('survey-question-required'));
+                });
+                // Skipping: on submit, empty fields are left out of the validation (and are not sent).
+                // Fields with an answer are still checked, such as an email address.
+                const isEmpty = el => {
+                    if (el.type === 'radio' || el.type === 'checkbox') {
+                        return !Array.from(form.elements).some(other => other.name === el.name && other.checked);
+                    }
+                    if (el.tagName === 'SELECT' && el.multiple) return el.selectedOptions.length === 0;
+                    return String(el.value ?? '').trim() === '';
+                };
+                form.addEventListener('submit', event => {
+                    if (!check.checked || event.submitter?.formNoValidate) return;
+                    const skipped = [];
+                    Array.from(form.elements).forEach(el => {
+                        if (!el.name || el.disabled || !jQuery(el).data('z_postback_validation')) return;
+                        if (!isEmpty(el)) return;
+                        Array.from(form.elements)
+                            .filter(other => other.name === el.name && !other.disabled)
+                            .forEach(other => { other.disabled = true; skipped.push(other); });
+                    });
+                    if (skipped.length) setTimeout(() => skipped.forEach(el => { el.disabled = false; }), 1000);
+                }, true);
+            })();
+        {% endjavascript %}
+    {% endif %}
 	{% javascript %}
 		$('body').removeClass('survey-start').addClass('survey-question');
 
