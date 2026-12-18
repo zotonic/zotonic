@@ -15,6 +15,7 @@
        data-collapse="{_ Collapse page _}"
        data-page-jump="{_ Page jump _}"
        data-page="{_ Page _}"
+       data-page-nr="{% trans "Page {n}" n="{n}" %}"
        data-page-options="{_ Page options _}"
        data-page-no-next="{_ No Next button _}"
        data-page-no-back="{_ No Back button _}"

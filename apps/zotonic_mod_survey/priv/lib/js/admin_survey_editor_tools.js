@@ -15,7 +15,7 @@
     const fieldValue = field => (field.id ? window.tinymce?.get(field.id)?.getContent() : undefined) ?? field.value;
     const matches = (entry, query) => normalize(entry.search).includes(normalize(query));
     const referencePages = (fields, pageNumber, pageLabel) => [...new Set(fields.map(pageNumber))]
-        .sort((a, b) => a - b).map(page => `${pageLabel} ${page}`).join(', ');
+        .sort((a, b) => a - b).map(page => pageLabel.replace('{n}', page)).join(', ');
     const isQuestionIdentifier = name => /^[A-Za-z][A-Za-z0-9_]*$/.test(name);
     const counts = entries => entries.reduce((result, entry) => {
         result.set(entry.name, (result.get(entry.name) || 0) + 1);
@@ -139,11 +139,11 @@
             'node [shape=box, style="rounded,filled", fillcolor="#eaf6fc", color="#139bc4", fontname="Arial", fontsize=12];',
             'edge [fontname="Arial", fontsize=10, arrowsize=0.7];'];
         pages.forEach((page, index) => {
-            const label = `${text.page} ${index + 1}\n${shortLabel(page.entries.map(entry => entry.name || text.unnamed).join(', '))}`;
+            const label = `${text.pageNr.replace('{n}', index + 1)}\n${shortLabel(page.entries.map(entry => entry.name || text.unnamed).join(', '))}`;
             const hasDisabled = page.entries.some(entry => entry.disabled);
             const questionLabel = entry => shortLabel(entry.name || text.unnamed).replace(/[\r\n]/g, ' ')
                 + (entry.disabled ? ` [${text.disabled}]` : '');
-            const detailed = `${text.page} ${index + 1}\n${page.entries.map(questionLabel).join('\n')}`;
+            const detailed = `${text.pageNr.replace('{n}', index + 1)}\n${page.entries.map(questionLabel).join('\n')}`;
             lines.push(`p${index + 1} [id="flow-page-${index + 1}", label=${dotString(hasDisabled ? detailed : label)}];`);
         });
         const terminals = new Set();
@@ -661,14 +661,14 @@
         [...this.pages.children].forEach((other, index) => {
             if (index <= pageIndex) return;
             const first = this.entries.find(entry => entry.node.closest('.page') === other && entry.name && !entry.disabled);
-            if (first) destinations.push([first.name, `${this.text.page} ${index + 1} · ${first.name}`]);
+            if (first) destinations.push([first.name, `${this.pageLabel(index + 1)} · ${first.name}`]);
         });
         destinations.push(['submit', this.text.submit], ['stop', this.text.stop]);
         const destinationLabel = value => {
             const known = destinations.find(([name]) => name === value);
             if (known) return known[1];
             const entry = this.entries.find(candidate => candidate.name === value);
-            return entry ? `${this.text.page} ${entry.page} · ${value}` : value;
+            return entry ? `${this.pageLabel(entry.page)} · ${value}` : value;
         };
         const fillSelect = (select, placeholder, items, keep) => {
             const value = keep ?? select.value;
@@ -827,7 +827,7 @@
         code.textContent = condition || '—';
         const entry = this.entries.find(candidate => candidate.name === target);
         const where = target === 'stop' ? this.text.stop : target === 'submit' ? this.text.submit
-            : (destinationLabel ? destinationLabel(target) : entry ? `${this.text.page} ${entry.page} · ${target}` : target);
+            : (destinationLabel ? destinationLabel(target) : entry ? `${this.pageLabel(entry.page)} · ${target}` : target);
         query.append(label, ' ', code, ` → ${where || '…'}`);
     };
 
@@ -871,7 +871,7 @@
             + `<p>${escape(this.text.renameJumpsText)}</p>`
             + (duplicate ? `<p>${escape(this.text.renameDuplicateReferences)}</p>` : '')
             + '<div class="survey-rename-choices">' + references.map(([fields, label, id]) =>
-                `<label><input id="${id}" type="checkbox"${duplicate ? '' : ' checked'}> <span>${escape(label)}: <strong>${fields.length}</strong> — ${escape(referencePages(fields, field => this.pageNumber(field), this.text.page))}</span></label>`).join('') + '</div>';
+                `<label><input id="${id}" type="checkbox"${duplicate ? '' : ' checked'}> <span>${escape(label)}: <strong>${fields.length}</strong> — ${escape(referencePages(fields, field => this.pageNumber(field), this.text.pageNr))}</span></label>`).join('') + '</div>';
         window.z_dialog_confirm({
             title: escape(this.text.renameJumpsTitle),
             text: message,
@@ -965,7 +965,7 @@
                     group.append(label);
                     groups.push(group);
                 }
-                const control = button(`${this.text.page} ${row.page}`, () => this.go(row.node));
+                const control = button(`${this.pageLabel(row.page)}`, () => this.go(row.node));
                 control.title = row.help;
                 group.append(control);
             });
@@ -987,7 +987,7 @@
             ].forEach(([kind, symbol, label, sources]) => {
                 let indicator = group?.querySelector(`.survey-outline-${kind}`);
                 const description = sources?.size ? `${label} ${[...sources.keys()]
-                    .sort((a, b) => a - b).map(page => `${this.text.page} ${page}`).join(', ')}` : '';
+                    .sort((a, b) => a - b).map(page => `${this.pageLabel(page)}`).join(', ')}` : '';
                 if (!description) { indicator?.remove(); return; }
                 if (indicator?.title === description) return;
                 if (!group) {
@@ -1068,7 +1068,7 @@
             const label = jump ? this.text.pageJump : block?.querySelector('input.block-name')?.value || this.text.unnamed;
             const control = button('', () => {});
             control.dataset.referenceIndex = index;
-            appendQuestionLabel(control, `${this.text.page} ${this.pageNumber(input)} · ${label}`,
+            appendQuestionLabel(control, `${this.pageLabel(this.pageNumber(input))} · ${label}`,
                 isCondition ? input.value : jump?.querySelector('.jump-condition')?.value || this.text.unconditional);
             content.append(control);
         });
@@ -1087,8 +1087,13 @@
         });
     };
 
+    // "Page 3": one translatable text with the number in it.
+    ZSurveyEditorTools.prototype.pageLabel = function (n) {
+        return (this.text.pageNr || 'Page {n}').replace('{n}', n);
+    };
+
     ZSurveyEditorTools.prototype.caption = function (entry) {
-        return `${this.text.page} ${entry.page} · ${entry.name || this.text.unnamed}${entry.title ? ' · ' + entry.title : ''}`;
+        return `${this.pageLabel(entry.page)} · ${entry.name || this.text.unnamed}${entry.title ? ' · ' + entry.title : ''}`;
     };
 
     ZSurveyEditorTools.prototype.go = function (node) {
@@ -1250,7 +1255,7 @@
             // No separate number box: the label itself turns into a blue block when selected.
             const label = document.createElement('span');
             label.className = 'survey-outline-page-label';
-            label.textContent = `${this.text.page} ${index + 1}`;
+            label.textContent = `${this.pageLabel(index + 1)}`;
             const count = document.createElement('span');
             count.className = 'survey-outline-page-count';
             count.textContent = entries.length;
@@ -1337,7 +1342,7 @@
             if (target === 'stop') return this.text.stop;
             if (target === 'submit') return this.text.submit;
             const entry = this.entries.find(candidate => candidate.name === target);
-            return entry ? `${this.text.page} ${entry.page} · ${target}` : target || '…';
+            return entry ? `${this.pageLabel(entry.page)} · ${target}` : target || '…';
         };
         page.querySelectorAll('.jump-list .page-jump').forEach(jump => {
             // Stored conditions can contain HTML entities (&#39;); show them as typed.
@@ -1478,7 +1483,7 @@
             if (unresolved.length) {
                 const escape = value => jQuery('<span>').text(value).html();
                 window.z_dialog_alert({text: `<p>${escape(this.text.deleteUnrewritableConditions)}</p><ul>`
-                    + unresolved.map(({target, value}) => `<li>${escape(this.text.page)} ${this.pageNumber(target)}: <code>${escape(value)}</code></li>`).join('') + '</ul>'});
+                    + unresolved.map(({target, value}) => `<li>${escape(this.pageLabel(this.pageNumber(target)))}: <code>${escape(value)}</code></li>`).join('') + '</ul>'});
                 return null;
             }
             return changes;
@@ -1492,7 +1497,7 @@
             [targets, this.text.renameJumpsTargets],
             [conditions, this.text.renameJumpsConditions]
         ].filter(([fields]) => fields.length).map(([fields, label]) => {
-            const pages = referencePages(fields, field => this.pageNumber(field), this.text.page);
+            const pages = referencePages(fields, field => this.pageNumber(field), this.text.pageNr);
             return `<li>${escape(label)}: <strong>${fields.length}</strong> — ${escape(pages)}</li>`;
         }).join('') + '</ul>';
     };
@@ -1859,10 +1864,10 @@
             const card = document.createElement('section');
             card.className = 'survey-flow-page';
             card.tabIndex = -1;
-            card.setAttribute('aria-label', `${this.text.page} ${index + 1}`);
+            card.setAttribute('aria-label', `${this.pageLabel(index + 1)}`);
             const header = document.createElement('header');
             const title = document.createElement('h4');
-            title.textContent = `${this.text.page} ${index + 1}`;
+            title.textContent = `${this.pageLabel(index + 1)}`;
             header.append(title, button(this.text.flowEdit, () => edit(page.node)));
             card.append(header);
             const questions = document.createElement('details');
@@ -1902,7 +1907,7 @@
                 const destination = document.createElement('div');
                 destination.className = 'survey-flow-destination';
                 const label = route.terminal ? this.text[route.terminal]
-                    : route.page ? `${this.text.page} ${route.page}${route.entry ? ' · ' + route.entry.name : ''}`
+                    : route.page ? `${this.pageLabel(route.page)}${route.entry ? ' · ' + route.entry.name : ''}`
                     : route.target || this.text.clear;
                 if (route.page) {
                     const link = button(`→ ${label}`, () => {
@@ -2023,7 +2028,7 @@
                     }
                     node.setAttribute('tabindex', '0');
                     node.setAttribute('role', 'button');
-                    node.setAttribute('aria-label', `${this.text.page} ${index + 1}: ${page.entries.map(entry => (entry.name || this.text.unnamed) + (entry.disabled ? ` (${this.text.disabled})` : '')).join(', ')}`);
+                    node.setAttribute('aria-label', `${this.pageLabel(index + 1)}: ${page.entries.map(entry => (entry.name || this.text.unnamed) + (entry.disabled ? ` (${this.text.disabled})` : '')).join(', ')}`);
                     const select = () => {
                         showList();
                         cards[index].scrollIntoView({block: 'nearest'});
@@ -2051,7 +2056,7 @@
                     edge.querySelector('title')?.remove();
                     const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
                     title.textContent = flowRouteLabel(route, pages[index], this.text)
-                        + ' → ' + (route.terminal ? this.text[route.terminal] : route.target || `${this.text.page} ${route.page}`)
+                        + ' → ' + (route.terminal ? this.text[route.terminal] : route.target || `${this.pageLabel(route.page)}`)
                         + (route.issue ? ' · ' + this.text[route.issue] : '')
                         + (route.shadowed ? ' · ' + this.text.shadowed : '');
                     edge.prepend(title);
@@ -2158,7 +2163,7 @@
                     section.className = 'survey-destination-page';
                     const heading = document.createElement('h4');
                     heading.className = 'survey-destination-page-heading';
-                    heading.textContent = `${this.text.page} ${entry.page}`;
+                    heading.textContent = `${this.pageLabel(entry.page)}`;
                     const questions = document.createElement('div');
                     questions.className = 'survey-destination-questions';
                     section.append(heading, questions);
@@ -2267,7 +2272,7 @@
         group.append(label);
         rows.forEach(entry => {
             const control = button('', () => this.go(entry.node));
-            appendQuestionLabel(control, `${this.text.page} ${entry.page} · ${entry.name}`, entry.title);
+            appendQuestionLabel(control, `${this.pageLabel(entry.page)} · ${entry.name}`, entry.title);
             group.append(control);
         });
         input.parentElement.append(group);
@@ -2363,7 +2368,7 @@
             const control = button('', () => this.go(input));
             const page = document.createElement('span');
             page.className = 'survey-problem-page';
-            page.textContent = `${this.text.page} ${this.pageNumber(input)}`;
+            page.textContent = `${this.pageLabel(this.pageNumber(input))}`;
             control.append(page);
             const entry = this.entries.find(candidate => candidate.node === input.closest('.block'));
             if (entry) {
