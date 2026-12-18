@@ -618,18 +618,33 @@ merge(WinnerId, LoserId, Context) ->
                             ok;
                         1 ->
                             Depicts = depicts(LoserId, Context),
-                            1 = z_db:q("update medium set id = $1 where id = $2",
-                                [ WinnerId, LoserId ],
-                                Context),
+                            {ok, Paths} = move_medium(WinnerId, LoserId, Context),
                             [ z_depcache:flush(DepictId, Context) || DepictId <- Depicts ],
                             z_depcache:flush(LoserId, Context),
                             z_depcache:flush(WinnerId, Context),
+                            %% File entries cache the resource id for access checks.
+                            [ z_file_request:force_stale(P, Context) || P <- Paths, is_binary(P), P =/= <<>> ],
                             ok
                     end
             end;
         false ->
             {error, eacces}
     end.
+
+%% Move only usage for the current files. Older, replaced files retain their
+%% retirement deadlines, even when they share derivative bytes with these files.
+move_medium(WinnerId, LoserId, Context) ->
+    z_db:transaction(fun(Ctx) ->
+        [{File, Preview}] = z_db:q(
+            "update medium set id = $1 where id = $2 returning filename, preview_filename",
+            [WinnerId, LoserId], Ctx),
+        Rows = z_db:q(
+            "update cafs_preview_usage set rsc_id = $1, checked_at = '-infinity'
+             where rsc_id = $2 and filename in ($3, $4)
+             returning path",
+            [WinnerId, LoserId, File, Preview], Ctx),
+        {ok, [File, Preview | [ Path || {Path} <- Rows ]]}
+    end, Context).
 
 %% @doc Duplicate the media item from the id to the new-id. Called by m_rsc:duplicate/3
 -spec duplicate( m_rsc:resource(), m_rsc:resource(), z:context() ) -> ok | {error, term()}.
