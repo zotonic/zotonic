@@ -69,7 +69,7 @@
 
         {% if m.modules.active.mod_video %}
             <div class="form-group">
-                <div class="col-md-offset-3 col-md-9">
+                <div class="col-md-9 offset-md-3">
                     <label class="checkbox-inline">
                         <input type="checkbox" name="qfailed_video" value="1" {% if qargs.qfailed_video %}checked{% endif %}>
                         {_ Failed video conversions _}
@@ -80,7 +80,7 @@
 
         {% if m.modules.active.mod_backup %}
             <div class="form-group">
-                <div class="col-md-offset-3 col-md-9">
+                <div class="col-md-9 offset-md-3">
                     <label class="checkbox-inline">
                         <input type="checkbox" name="qedited_by_me" value="1" {% if qargs.qedited_by_me %}checked{% endif %}>
                         {_ Edited by me _}
