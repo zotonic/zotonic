@@ -21,9 +21,17 @@
 
 {% if not hide_all_connections %}
     <div class="form-group">
-        <a class="btn btn-default btn-sm" href="{% url admin_edges qhassubject=id %}">
-            ○→ {_ View all connections _}
-        </a>
+        {% if m.modules.active.mod_admin_predicate %}
+            <a class="btn btn-default btn-sm" href="{% url admin_edges qhassubject=id %}">
+                ○→ {_ View all connections _}
+            </a>
+        {% endif %}
+        {% if editor_shortcuts %}
+            {% if id.is_a.collection %}
+                <button type="button" class="btn btn-default btn-sm" hidden data-edit-jump="edit-contains">{{ m.rsc.haspart.title }}</button>
+            {% endif %}
+            <button type="button" class="btn btn-default btn-sm" hidden data-edit-jump="edit-depiction">{_ Attached media _}</button>
+        {% endif %}
         {% if m.acl.is_allowed.link[id] %}
             <button id="{{ #connect_object }}" type="button" class="btn btn-default btn-sm">
                 + {_ Add connection _}

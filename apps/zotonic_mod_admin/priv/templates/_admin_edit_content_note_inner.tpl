@@ -1,48 +1,21 @@
-<div class="alert alert-warning">
-    {% if m.admin_note.rsc[id] as note %}
-        <p class="text-muted">
+{% with m.admin_note.rsc[id] as note %}
+    {% if note %}
+        <div class="alert alert-warning">
+            <button type="button" id="rsc-note-btn" class="btn btn-default btn-xs pull-right">{_ Edit note _}</button>
             <small>
-                {{ note.modified|date:"Y-m-d H:i" }}
-                {% if note.modifier_id %}
-                    {_ by _}
-                    {% include "_name.tpl" id=note.modifier_id %}
-                {% endif %}
-                <span class="pull-right">
-                    <button id="rsc-note-btn" class="btn btn-default btn-xs">
-                        {_ Edit note _}
-                    </button>
-                    {% wire id="rsc-note-btn"
-                            action={dialog_open
-                                        title=_"Edit note"
-                                        template="_dialog_admin_rsc_note.tpl"
-                                        id=id
-                                    }
-                    %}
-                </span>
+                {_ Admin note _} · {{ note.modified|date:"Y-m-d H:i" }}
+                {% if note.modifier_id %}{_ by _} {% include "_name.tpl" id=note.modifier_id %}{% endif %}
             </small>
-        </p>
-        <hr>
-
-        <p>
-            {{ note.note|escape_link }}
-        </p>
+            <div>{{ note.note|escape_link }}</div>
+        </div>
     {% else %}
-        <p class="text-muted">
-            <small>
-                <span class="fa fa-info-circle"></span> {_ Add a note about this page. _}
-                <span class="pull-right">
-                    <button id="rsc-note-btn" class="btn btn-default btn-xs">
-                        {_ Add note _}
-                    </button>
-                    {% wire id="rsc-note-btn"
-                            action={dialog_open
-                                        title=_"Add note"
-                                        template="_dialog_admin_rsc_note.tpl"
-                                        id=id
-                                    }
-                    %}
-                </span>
-            </small>
-        </p>
+        <button type="button" id="rsc-note-btn" class="btn btn-default btn-xs">+ {_ Admin note _}</button>
     {% endif %}
-</div>
+    {% wire id="rsc-note-btn"
+        action={dialog_open
+            title=note|if:_"Edit note":_"Add note"
+            template="_dialog_admin_rsc_note.tpl"
+            id=id
+        }
+    %}
+{% endwith %}

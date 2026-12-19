@@ -1,14 +1,15 @@
 {# Shown on top of the resource edit page #}
 <div class="admin-header">
     <div class="admin-header-meta">
-        <a class="btn btn-default btn-xs"
+        <a class="edit-back"
            data-onclick-topic="model/location/post/redirect/back"
            href="{% url admin %}"
         >
-            &lt; {_ Back _}
+            <span class="fa fa-arrow-left" aria-hidden="true"></span> {_ Back _}
         </a>
         {% block header_meta %}
-            <span class='admin-edit-dates'>
+            <span class="edit-resource-id">#{{ id }}</span>
+            <span class="admin-edit-dates">
                 {_ Created: _} {{ id.created|date:"Y-m-d H:i" }}
                 {% if id.creator_id %}
                     {_ by _} <a href="{% url admin_edit_rsc id=id.creator_id %}">{% include "_name.tpl" id=id.creator_id %}</a>
@@ -19,8 +20,6 @@
                     {_ by _} <a href="{% url admin_edit_rsc id=id.modifier_id %}">{% include "_name.tpl" id=id.modifier_id %}</a>
                 {% endif %}
             </span>
-            &middot;
-            <span class="text-muted">{_ id: _}</span> {{ id }}
         {% endblock %}
     </div>
 
@@ -31,19 +30,21 @@
 
         {% with id.category_id as cat_id %}
             <div class="{% if depict %}admin-header-has-image{% endif %}">
-                {% include "_admin_pin_menu.tpl" id=id %}
-                <h2 {% include "_language_attrs.tpl" %}>
-                    {{ id.title|default:id.short_title|default:("<em>" ++ _"untitled" ++ "</em>")}}
+                <div class="edit-title">
+                    <h2 {% include "_language_attrs.tpl" %}>
+                        {{ id.title|default:id.short_title|default:("<em>" ++ _"untitled" ++ "</em>")}}
 
-                {% if id.is_protected %}
-                    &nbsp; <small class="fa fa-lock text-muted small" title="{_ Protected, not deletable _}"></small>
-                {% endif %}
+                    {% if id.is_protected %}
+                        &nbsp; <small class="fa fa-lock text-muted small" title="{_ Protected, not deletable _}"></small>
+                    {% endif %}
 
-                </h2>
-                <a class='btn btn-default btn-xs admin-btn-category' href="javascript:;" id="changecategory" title="{_ Change category _}">
-                    <span class="text-muted">{_ Category: _}</span>
+                    </h2>
+                    {% include "_admin_pin_menu.tpl" id=id %}
+                </div>
+                <a class="admin-btn-category" href="javascript:;" id="changecategory" title="{_ Change category _}">
+                    <span class="fa fa-tag" aria-hidden="true"></span>
                     {% for cid in m.category[cat_id].path|reversed %}
-                        {{ cid.title }} &gt;
+                        {{ cid.title }} ›
                     {% endfor %}
                     {{ cat_id.title }}
 
@@ -64,21 +65,12 @@
                     }
                 %}
 
-                <a class="btn btn-default btn-xs" href="{% url admin_overview_rsc qcat=cat_id %}">
+                <a class="edit-category-list" href="{% url admin_overview_rsc qcat=cat_id %}">
                     {% trans "Show all {title} pages" title=cat_id.title %}
                 </a>
 
-                {% if m.modules.active.mod_admin_predicate %}
-                    <a class="btn btn-default btn-xs" href="{% url admin_edges qhassubject=id %}" title="{_ View all connections _}">
-                        ○→ {_ Connections _}
-                    </a>
-                    <a class="btn btn-default btn-xs" href="{% url admin_edges qhasobject=id %}" title="{_ View all referrers _}">
-                        →○ {_ Referrers _}
-                    </a>
-                    <a class="btn btn-default btn-xs" href="{% url admin_edges_graph id=id %}" title="{_ View connection graph _}">
-                        ⋺ {_ Graph _}
-                    </a>
-                {% endif %}
+                {% include "_admin_authoritative_info.tpl" %}
+                {% live template="_admin_edit_parent_collections.tpl" topic={subject id=id predicate="haspart"} id=id %}
             </div>
         {% endwith %}
     {% endwith %}

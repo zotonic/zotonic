@@ -32,7 +32,7 @@
         {% endfor %}
     </ul>
 
-    {% if incoming.total > 50 %}
+    {% if incoming.total > 50 and m.modules.active.mod_admin_predicate %}
         <p class="help-block">
             <a href="{% url admin_edges qhasobject=id %}">
                 {% trans "And {n} more." n=incoming.total-50 %}

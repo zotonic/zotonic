@@ -25,7 +25,7 @@
     </p>
     <fieldset>
         <div class="form-group">
-            <label class="control-label">{_ Time zone for publication period and date range _}</label>
+            <label class="control-label" for="rsc-tz">{_ Time zone for publication period and date range _}</label>
             <div>
                 <select id="rsc-tz" name="tz" class="form-control">
                 {% with id.tz|default:m.req.timezone as timezone %}

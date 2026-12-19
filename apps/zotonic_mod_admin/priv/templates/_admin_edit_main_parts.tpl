@@ -2,6 +2,7 @@
 {% optional include "_translation_init_languages.tpl" %}
 
 {% catinclude "_admin_edit_basics.tpl" id show_header=false %}
+{% include "_admin_edit_dates.tpl" %}
 
 {% if id.is_a.collection %}
     {% include "_admin_edit_content_contains.tpl" %}

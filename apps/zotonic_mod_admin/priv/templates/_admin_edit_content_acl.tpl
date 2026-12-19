@@ -25,6 +25,7 @@
                         {_ Dependent _}
                     </label>
                 </div>
+                {% if not toolbar %}
                 <div class="col-md-6 text-right buttons">
                     {% if id.is_editable %}
                         {% button type="submit"
@@ -52,12 +53,15 @@
                         %}
                     {% endif %}
                 </div>
+                {% endif %}
             </div>
         </div>
     {% endblock %}
 
     <hr>
 
+    {# ACL providers can set data-access-label on a wrapper or mark a select
+       with data-access-label to show its current option in the publishing bar. #}
     {% block access_control %}
         <h4>{_ Access control _}</h4>
 

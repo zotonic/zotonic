@@ -19,9 +19,11 @@
 
 {% block widget_content %}
     <div class="form-group">
-        <a class="btn btn-default btn-sm" href="{% url admin_edges qhasobject=id %}">
-            →○ {_ View all referrers _}
-        </a>
+        {% if m.modules.active.mod_admin_predicate %}
+            <a class="btn btn-default btn-sm" href="{% url admin_edges qhasobject=id %}">
+                →○ {_ View all referrers _}
+            </a>
+        {% endif %}
         <button id="{{ #connect_subject }}" type="button" class="btn btn-default btn-sm">
             + {_ Add connection _}
         </button>

@@ -236,14 +236,9 @@
 }
 
 
-// TODO: html.no-touch only
-.widget.widget-active:not(.widget-expanded) {
-    .widget-header:hover {
-        $_transitionDuration: .1s;
-        $_transitionEffect: ease-in-out;
-        transition: background $_transitionDuration $_transitionEffect;
-        cursor: pointer;
-    }
+// Only collapsible headers have a toggle. Leave draggable block headers alone.
+.widget > .widget-header:not(.label-floating):has(> .widget-header-tools > :is(.z-icon-plus, .z-icon-minus)) {
+    cursor: pointer;
 }
 
 li {

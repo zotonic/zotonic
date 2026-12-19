@@ -1,10 +1,24 @@
 {% with id.s.haspart|is_visible|is_a:"collection" as parents %}
     {% if parents %}
-        <div class="admin-parent-collections">
-            <span class="text-muted">{_ Part of collection: _}</span>
-            {% for parent in parents %}
-                <a class="btn btn-default btn-xs" href="{% url admin_edit_rsc id=parent.id %}">{{ parent.title|default:parent.short_title }}</a>
-            {% endfor %}
-        </div>
+        <span class="admin-parent-collections">
+            {_ Part of collection: _}
+            {% with parents[1] as parent %}
+                <a href="{% url admin_edit_rsc id=parent.id %}">{{ parent.title|default:parent.short_title }}</a>
+            {% endwith %}
+            {% if parents|length > 1 %}
+                <span class="btn-group">
+                    <button class="btn btn-default btn-xs dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false">
+                        +{{ parents|length-1 }} <b class="caret"></b>
+                    </button>
+                    <ul class="dropdown-menu">
+                        {% for parent in parents %}
+                            {% if not forloop.first %}
+                                <li><a href="{% url admin_edit_rsc id=parent.id %}">{{ parent.title|default:parent.short_title }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                </span>
+            {% endif %}
+        </span>
     {% endif %}
 {% endwith %}

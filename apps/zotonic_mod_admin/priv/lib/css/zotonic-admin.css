@@ -1506,17 +1506,50 @@ ul.blocks.ui-sortable > li > .widget > .widget {
 }
 
 .system-content-warning {
-  background-color: #f0ad4e;
-  color: #fff;
-  padding: 6px 15px;
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 10px;
+  padding: 10px 15px 8px;
   margin: 0 -15px;
+  background: color-mix(in srgb, #f0ad4e 20%, var(--z-admin-surface));
+  color: var(--z-admin-text);
+  border-bottom: 1px solid color-mix(in srgb, #f0ad4e 45%, var(--z-admin-surface));
+}
+.system-content-warning > .fa {
+  color: color-mix(in srgb, #f0ad4e 48%, currentColor);
+  font-size: 1.15em;
+}
+.system-content-warning strong {
+  margin-inline-end: 0.5em;
 }
 .system-content-warning a {
   color: inherit;
+  font-size: 0.9em;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.system-content-warning a:hover {
-  color: #0a6d93;
+.system-content-warning a .fa {
+  margin-inline-start: 3px;
+}
+@media (max-width: 720px) {
+  .system-content-warning {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .system-content-warning > .fa {
+    align-self: start;
+    margin-top: 2px;
+  }
+  .system-content-warning strong {
+    display: block;
+  }
+  .system-content-warning a {
+    grid-column: 2;
+    justify-self: start;
+  }
 }
 
 .edit-page .system-content-warning {
@@ -1524,7 +1557,7 @@ ul.blocks.ui-sortable > li > .widget > .widget {
 }
 
 body.cg-system_content_group .system-content-warning, body.cat-meta .system-content-warning, body.name-administrator .system-content-warning, body.system-content .system-content-warning {
-  display: block;
+  display: grid;
 }
 body.cg-system_content_group .navbar > div, body.cat-meta .navbar > div, body.name-administrator .navbar > div, body.system-content .navbar > div {
   box-shadow: 0 4px 0 #f0ad4e;
@@ -1737,6 +1770,438 @@ div + .admin-edit-no-features {
     top: 114px;
   }
 }
+.admin-resource-editor {
+  --edit-accent: color-mix(in srgb, var(--bs-primary, #009edb) 72%, var(--z-admin-text));
+  --edit-tint: color-mix(in srgb, var(--bs-primary, #009edb) 10%, var(--z-admin-surface));
+}
+.admin-resource-editor .admin-container {
+  margin-top: 50px;
+}
+.admin-resource-editor .edit-masthead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 10px 0;
+}
+.admin-resource-editor .edit-masthead #edit_admin_header {
+  flex: 1 1 70%;
+  min-width: 0;
+}
+.admin-resource-editor .edit-masthead .admin-header {
+  margin: 0;
+}
+.admin-resource-editor .edit-masthead .admin-header .admin-header-meta {
+  display: flex;
+  gap: 5px 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 0.88em;
+}
+.admin-resource-editor .edit-masthead .admin-header .admin-header-meta .admin-edit-dates, .admin-resource-editor .edit-masthead .admin-header .admin-header-meta .admin-edit-dates a {
+  color: var(--z-admin-text-muted);
+}
+.admin-resource-editor .edit-masthead .edit-back, .admin-resource-editor .edit-masthead .edit-category-list {
+  color: var(--edit-accent);
+}
+.admin-resource-editor .edit-masthead .edit-resource-id {
+  font-variant-numeric: tabular-nums;
+  color: var(--z-admin-text-muted);
+}
+.admin-resource-editor .edit-masthead .admin-leader {
+  border-radius: 7px;
+  object-fit: cover;
+}
+.admin-resource-editor .edit-masthead .edit-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+.admin-resource-editor .edit-masthead .admin-header h2 {
+  margin: 0;
+  font-size: clamp(1.5em, 2vw, 2em);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.admin-resource-editor .edit-masthead .admin-btn-category {
+  display: inline-block;
+  background: var(--edit-tint);
+  color: var(--edit-accent);
+  border-radius: 5px;
+  padding: 3px 8px;
+  margin-inline-end: 8px;
+}
+.admin-resource-editor .edit-masthead .admin-btn-category .fa {
+  margin-inline-end: 3px;
+}
+.admin-resource-editor .edit-masthead .admin-btn-category, .admin-resource-editor .edit-masthead .edit-category-list, .admin-resource-editor .edit-masthead .admin-parent-collections {
+  font-size: 0.9em;
+}
+.admin-resource-editor .edit-masthead .edit-source {
+  margin-inline-start: 8px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: color-mix(in srgb, #ffb020 19%, var(--z-admin-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #da8c00 60%, transparent);
+  font-weight: 600;
+  color: var(--z-admin-text);
+  font-size: 0.9em;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.admin-resource-editor .edit-masthead .edit-source .fa {
+  margin-inline-end: 3px;
+  color: color-mix(in srgb, #da8c00 62%, currentColor);
+}
+.admin-resource-editor .edit-masthead .edit-source:hover, .admin-resource-editor .edit-masthead .edit-source:focus-visible {
+  background: color-mix(in srgb, #ffb020 34%, var(--z-admin-surface));
+}
+.admin-resource-editor .edit-masthead .admin-parent-collections {
+  margin-inline-start: 8px;
+}
+.admin-resource-editor .edit-masthead #admin-rsc-note:has(.alert) {
+  flex-basis: 100%;
+}
+.admin-resource-editor .edit-masthead .alert {
+  padding: 6px 12px;
+  margin: 0;
+  max-height: 7em;
+  overflow: auto;
+}
+.admin-resource-editor .edit-toolbar, .admin-resource-editor .edit-actions, .admin-resource-editor .edit-publishing, .admin-resource-editor .edit-flags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.admin-resource-editor .edit-toolbar, .admin-resource-editor .edit-publishing {
+  background: var(--z-admin-surface);
+  border-bottom: 1px solid var(--z-admin-table-border);
+  position: relative;
+  padding: 6px 10px;
+}
+.admin-resource-editor .edit-toolbar {
+  z-index: 31;
+  border-radius: 10px 10px 0 0;
+  padding-block: 0;
+  row-gap: 0;
+}
+.admin-resource-editor .edit-views {
+  display: flex;
+  align-self: stretch;
+  flex-wrap: wrap;
+  column-gap: 4px;
+}
+.admin-resource-editor .edit-views > button, .admin-resource-editor .edit-views > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  min-height: 46px;
+  background: transparent;
+  border: 0;
+  color: var(--z-admin-text);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.admin-resource-editor .edit-views > button .fa, .admin-resource-editor .edit-views > a .fa {
+  font-size: 0.93em;
+  color: var(--z-admin-text-muted);
+}
+.admin-resource-editor .edit-views > button:hover, .admin-resource-editor .edit-views > a:hover {
+  background: var(--z-admin-surface-hover);
+  text-decoration: none;
+}
+.admin-resource-editor .edit-views > button:focus-visible, .admin-resource-editor .edit-views > a:focus-visible {
+  outline: 2px solid var(--edit-accent);
+  outline-offset: -3px;
+}
+.admin-resource-editor .edit-views > button[aria-pressed=true], .admin-resource-editor .edit-views > a[aria-pressed=true] {
+  color: var(--edit-accent);
+  box-shadow: inset 0 -2px currentColor;
+}
+.admin-resource-editor .edit-views > button[aria-pressed=true] .fa, .admin-resource-editor .edit-views > a[aria-pressed=true] .fa {
+  color: inherit;
+}
+.admin-resource-editor .edit-views .edit-graph {
+  color: var(--edit-accent);
+}
+.admin-resource-editor .edit-views .edit-graph::before {
+  content: "";
+  height: 1.15em;
+  border-inline-start: 1px solid var(--z-admin-border);
+  margin-inline-start: -8px;
+  margin-inline-end: 6px;
+}
+.admin-resource-editor .edit-views [data-edit-target=connections] > span:not(.fa) {
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+.admin-resource-editor .edit-views [data-edit-target=connections] > span:not(.fa) strong {
+  font-weight: 600;
+  margin-inline-end: 3px;
+}
+.admin-resource-editor #rscform[data-formdirty] .edit-duplicate-clean,
+.admin-resource-editor #rscform:not([data-formdirty]) .edit-duplicate-dirty {
+  display: none;
+}
+.admin-resource-editor .edit-actions {
+  margin-inline-start: auto;
+  padding-block: 6px;
+  gap: 6px;
+}
+.admin-resource-editor .edit-actions #save_stay {
+  order: 2;
+}
+.admin-resource-editor .edit-actions #save_duplicate {
+  width: 100%;
+  text-align: start;
+  padding: 3px 20px;
+  border: 0;
+  background: transparent;
+}
+.admin-resource-editor .edit-actions #save_duplicate:hover, .admin-resource-editor .edit-actions #save_duplicate:focus {
+  background: var(--z-admin-surface-muted);
+}
+.admin-resource-editor .edit-actions .btn-group {
+  order: 3;
+}
+.admin-resource-editor .edit-publishing {
+  z-index: 30;
+  padding-block: 4px;
+}
+.admin-resource-editor .edit-publishing .btn-link {
+  padding: 4px 8px;
+  font-size: 0.93em;
+}
+.admin-resource-editor .edit-publishing .edit-status, .admin-resource-editor .edit-publishing .edit-date-jump {
+  display: none;
+}
+.admin-resource-editor .edit-publishing.is-compact .edit-status, .admin-resource-editor .edit-publishing.is-compact .edit-date-jump:not([hidden]) {
+  display: block;
+}
+.admin-resource-editor .edit-publishing.is-compact .edit-status[aria-expanded=false] + .edit-flags {
+  display: none;
+}
+.admin-resource-editor .edit-flags {
+  flex: 1 1 100%;
+  gap: 4px 14px;
+}
+.admin-resource-editor .edit-flags label {
+  margin: 0;
+  font-weight: normal;
+}
+.admin-resource-editor .edit-publishing-control {
+  min-width: 0;
+  display: grid;
+  justify-items: start;
+}
+.admin-resource-editor .edit-publishing-control .btn {
+  padding-block: 1px;
+}
+.admin-resource-editor .edit-publishing-control > span {
+  overflow-wrap: anywhere;
+  padding-inline: 8px;
+  font-size: 0.88em;
+  color: var(--z-admin-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.admin-resource-editor .edit-publishing-control > span:empty {
+  display: none;
+}
+.admin-resource-editor .edit-popover {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 0;
+  width: min(620px, 100%);
+  max-height: 55dvh;
+  overflow: auto;
+  background: var(--z-admin-surface);
+  border: 1px solid var(--z-admin-table-border);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.admin-resource-editor .edit-popover .widget {
+  margin-bottom: 0;
+}
+.admin-resource-editor .edit-ready {
+  container: edit-form/inline-size;
+}
+.admin-resource-editor .edit-ready .rscform-columns {
+  display: grid;
+  grid-template: minmax(0, 1fr)/minmax(0, 1fr);
+  gap: 20px;
+  padding-top: 12px;
+  min-height: 0;
+}
+.admin-resource-editor .edit-ready .rscform-columns #poststuff, .admin-resource-editor .edit-ready .rscform-columns #sidebar, .admin-resource-editor .edit-ready .rscform-columns #connections, .admin-resource-editor .edit-ready .rscform-columns #referrers, .admin-resource-editor .edit-ready .rscform-columns #tools {
+  min-width: 0;
+  min-height: 0;
+  grid-area: auto;
+}
+.admin-resource-editor .edit-ready .rscform-columns #sidebar {
+  display: grid;
+  grid-template: minmax(0, 1fr)/minmax(0, 1fr);
+  gap: 20px;
+}
+.admin-resource-editor .edit-ready .rscform-columns section > h3 {
+  margin: 0 0 8px;
+  font-size: 1.1em;
+}
+.admin-resource-editor .edit-ready[data-edit-view=content] :is(#referrers, #tools), .admin-resource-editor .edit-ready[data-edit-view=tools] :is(#poststuff, #referrers, #connections), .admin-resource-editor .edit-ready[data-edit-view=connections] :is(#poststuff, #tools) {
+  display: none;
+}
+.admin-resource-editor .edit-ready[data-edit-view=tools] #tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  align-items: start;
+  align-content: start;
+  gap: 16px;
+}
+.admin-resource-editor .edit-ready[data-edit-view=tools] #tools > .widget {
+  width: 100%;
+  min-width: 0;
+  max-width: 640px;
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+@container edit-form (min-width: 1040px) {
+  .admin-resource-editor .edit-ready[data-edit-view=content] .rscform-columns {
+    grid-template-columns: minmax(0, 1fr) clamp(320px, 30%, 500px);
+  }
+}
+@container edit-form (width < 1040px) {
+  .admin-resource-editor .edit-ready[data-edit-view=content] .rscform-columns #sidebar {
+    display: none;
+  }
+}
+@container edit-form (min-width: 720px) {
+  .admin-resource-editor .edit-ready[data-edit-view=connections] .rscform-columns #sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container edit-form (width < 720px) {
+  .admin-resource-editor .edit-ready[data-edit-view=connections] .rscform-columns #sidebar {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .admin-resource-editor .edit-ready[data-edit-view=connections] .rscform-columns #sidebar #connections {
+    order: -1;
+  }
+  .admin-resource-editor .edit-ready .edit-views {
+    column-gap: 0;
+  }
+  .admin-resource-editor .edit-ready .edit-views > button, .admin-resource-editor .edit-ready .edit-views > a {
+    min-height: 40px;
+    padding-inline: 7px;
+    gap: 4px;
+  }
+  .admin-resource-editor .edit-ready .edit-views .edit-graph::before {
+    margin-inline: -5px 3px;
+  }
+  .admin-resource-editor .edit-ready .edit-actions .btn {
+    padding: 5px 7px;
+  }
+  .admin-resource-editor .edit-ready .translation-action-label, .admin-resource-editor .edit-ready .edit-views .fa {
+    display: none;
+  }
+}
+.admin-resource-editor .edit-widget-hint, .admin-resource-editor [data-date-summary] {
+  font-size: 0.85em;
+  margin-inline-start: 0.5em;
+  color: var(--z-admin-text-muted);
+}
+.admin-resource-editor .edit-widget-hint {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: min(60%, 65ch);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.admin-resource-editor .edit-dates [data-timezone-jump] {
+  padding: 0;
+  vertical-align: baseline;
+  text-decoration: underline;
+}
+.admin-resource-editor .edit-dates > summary::before {
+  display: none;
+}
+.admin-resource-editor .edit-dates > summary::-webkit-details-marker {
+  display: none;
+}
+.admin-resource-editor .edit-dates[open] > summary .z-icon-plus, .admin-resource-editor .edit-dates:not([open]) > summary .z-icon-minus {
+  display: none;
+}
+.admin-resource-editor .edit-dates .date-range .row {
+  display: flex;
+  flex-wrap: wrap;
+}
+.admin-resource-editor .edit-dates .date-range .row > div {
+  flex: 1 1 255px;
+}
+.admin-resource-editor #translation-tabs .language-tabs {
+  display: flex;
+  flex-wrap: wrap;
+}
+@media (max-width: 900px), (max-height: 599px) {
+  .admin-resource-editor .edit-ready .edit-toolbar {
+    position: sticky;
+    top: 50px;
+  }
+  .admin-resource-editor .edit-ready #translation-tabs {
+    top: calc(50px + var(--toolbar-height, 0px));
+  }
+  .admin-resource-editor .edit-ready #poststuff .widget {
+    scroll-margin-top: calc(50px + var(--toolbar-height, 0px) + 60px);
+  }
+  .admin-resource-editor .edit-ready[data-edit-view=connections] .rscform-columns #sidebar {
+    grid-template-rows: auto auto;
+  }
+}
+@media (min-width: 901px) and (min-height: 600px) {
+  .admin-resource-editor .admin-container:has(.edit-ready) {
+    margin-inline: 0;
+    padding-inline: 15px;
+    height: calc(100dvh - 50px);
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+    overflow: clip;
+  }
+  .admin-resource-editor .admin-container:has(.edit-ready) .edit-masthead {
+    flex: none;
+    margin-top: calc(-1 * var(--edit-scroll, 0px));
+  }
+  .admin-resource-editor .edit-ready {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .admin-resource-editor .edit-ready .rscform-columns {
+    flex: 1;
+  }
+  .admin-resource-editor .edit-ready #poststuff, .admin-resource-editor .edit-ready #connections, .admin-resource-editor .edit-ready #referrers, .admin-resource-editor .edit-ready #tools {
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-top: 58px;
+    padding-bottom: 40px;
+  }
+  .admin-resource-editor .edit-ready #translation-tabs {
+    top: 0;
+  }
+}
+
 .form-field-error,
 .invalid {
   color: var(--z-admin-form-invalid-color);
@@ -3106,8 +3571,7 @@ ul.tree-list.connections-list-detailed .connection-detail {
   padding-top: 4px;
 }
 
-.widget.widget-active:not(.widget-expanded) .widget-header:hover {
-  transition: background 0.1s ease-in-out;
+.widget > .widget-header:not(.label-floating):has(> .widget-header-tools > :is(.z-icon-plus, .z-icon-minus)) {
   cursor: pointer;
 }
 

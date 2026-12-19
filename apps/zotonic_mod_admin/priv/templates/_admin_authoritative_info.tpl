@@ -1,16 +1,18 @@
 {% if id.is_visible and not id.is_authoritative %}
-    <div class="alert alert-warning" id="non-authoritative">
-        <span class="glyphicon glyphicon-info-sign"></span>
-        {_ This page is from another website. The original can be found at _}
-        <a href="{{ id.uri|escape }}" target="blank" rel="noopener noreferrer">{{ id.uri|escape }}</a>
-
-        {% if id.is_editable %}
-            <button class="btn btn-default btn-xs" id="{{ #refresh }}">{_ Fetch new version _}</button>
-            {% wire id=#refresh
-                postback={import_options id=id}
-                delegate=`z_admin_rsc_import`
-            %}
-            {% all include "_admin_rsc_import_status.tpl" id=id %}
-        {% endif %}
-    </div>
+    {% with id.uri|parse_url as source %}
+        <button type="button" class="edit-source" id="non-authoritative" aria-haspopup="dialog"
+                title="{_ View the original page and import details _}">
+            <span class="fa fa-globe" aria-hidden="true"></span>
+            {% if source.host %}
+                {% trans "Imported from {host}" host=source.host|escape %}
+            {% else %}
+                {_ Imported page _}
+            {% endif %}
+        </button>
+        {% wire id="non-authoritative" action={dialog_open
+            title=_"Imported page"
+            template="_dialog_admin_edit_source.tpl"
+            id=id
+        } %}
+    {% endwith %}
 {% endif %}

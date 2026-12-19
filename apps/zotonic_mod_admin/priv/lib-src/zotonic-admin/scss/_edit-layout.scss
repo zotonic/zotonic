@@ -1,0 +1,329 @@
+// The form's inline size already excludes the preview, including during a drag.
+.admin-resource-editor {
+    --edit-accent: color-mix(in srgb, var(--bs-primary, #009edb) 72%, var(--z-admin-text));
+    --edit-tint: color-mix(in srgb, var(--bs-primary, #009edb) 10%, var(--z-admin-surface));
+
+    .admin-container {
+        margin-top: $topbarHeight;
+    }
+    .edit-masthead {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        padding: 10px 0;
+        #edit_admin_header { flex: 1 1 70%; min-width: 0; }
+        .admin-header { margin: 0; }
+        .admin-header .admin-header-meta {
+            display: flex;
+            gap: 5px 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 0 0 8px;
+            padding: 0;
+            font-size: .88em;
+            .admin-edit-dates, .admin-edit-dates a { color: var(--z-admin-text-muted); }
+        }
+        .edit-back, .edit-category-list { color: var(--edit-accent); }
+        .edit-resource-id { font-variant-numeric: tabular-nums; color: var(--z-admin-text-muted); }
+        .admin-leader { border-radius: 7px; object-fit: cover; }
+        .edit-title { display: flex; align-items: center; margin-bottom: 5px; }
+        .admin-header h2 {
+            margin: 0;
+            font-size: clamp(1.5em, 2vw, 2em);
+            font-weight: 600;
+            letter-spacing: -.025em;
+            overflow-wrap: anywhere;
+        }
+        .admin-btn-category {
+            display: inline-block;
+            background: var(--edit-tint);
+            color: var(--edit-accent);
+            border-radius: 5px;
+            padding: 3px 8px;
+            margin-inline-end: 8px;
+            .fa { margin-inline-end: 3px; }
+        }
+        .admin-btn-category, .edit-category-list, .admin-parent-collections { font-size: .9em; }
+        .edit-source {
+            margin-inline-start: 8px;
+            padding: 3px 8px;
+            border: 0;
+            border-radius: 5px;
+            background: color-mix(in srgb, #ffb020 19%, var(--z-admin-surface));
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, #da8c00 60%, transparent);
+            font-weight: 600;
+            color: var(--z-admin-text);
+            font-size: .9em;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            vertical-align: middle;
+            .fa { margin-inline-end: 3px; color: color-mix(in srgb, #da8c00 62%, currentColor); }
+            &:hover, &:focus-visible { background: color-mix(in srgb, #ffb020 34%, var(--z-admin-surface)); }
+        }
+        .admin-parent-collections { margin-inline-start: 8px; }
+        #admin-rsc-note:has(.alert) { flex-basis: 100%; }
+        .alert { padding: 6px 12px; margin: 0; max-height: 7em; overflow: auto; }
+    }
+
+    .edit-toolbar, .edit-actions, .edit-publishing, .edit-flags {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    .edit-toolbar, .edit-publishing {
+        background: var(--z-admin-surface);
+        border-bottom: 1px solid var(--z-admin-table-border);
+        position: relative;
+        padding: 6px 10px;
+    }
+    .edit-toolbar {
+        z-index: 31;
+        border-radius: $radiusWidget $radiusWidget 0 0;
+        padding-block: 0;
+        row-gap: 0;
+    }
+    .edit-views {
+        display: flex;
+        align-self: stretch;
+        flex-wrap: wrap;
+        column-gap: 4px;
+
+        > button, > a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0 12px;
+            min-height: 46px;
+            background: transparent;
+            border: 0;
+            color: var(--z-admin-text);
+            font: inherit;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+
+            .fa { font-size: .93em; color: var(--z-admin-text-muted); }
+            &:hover { background: var(--z-admin-surface-hover); text-decoration: none; }
+            &:focus-visible { outline: 2px solid var(--edit-accent); outline-offset: -3px; }
+            &[aria-pressed=true] {
+                color: var(--edit-accent);
+                box-shadow: inset 0 -2px currentColor;
+                .fa { color: inherit; }
+            }
+        }
+        .edit-graph {
+            color: var(--edit-accent);
+            &::before {
+                content: "";
+                height: 1.15em;
+                border-inline-start: 1px solid var(--z-admin-border);
+                margin-inline-start: -8px;
+                margin-inline-end: 6px;
+            }
+        }
+        [data-edit-target=connections] > span:not(.fa) {
+            font-size: .9em;
+            font-variant-numeric: tabular-nums;
+            strong { font-weight: 600; margin-inline-end: 3px; }
+        }
+    }
+    #rscform[data-formdirty] .edit-duplicate-clean,
+    #rscform:not([data-formdirty]) .edit-duplicate-dirty { display: none; }
+
+    .edit-actions {
+        margin-inline-start: auto;
+        padding-block: 6px;
+        gap: 6px;
+        #save_stay { order: 2; }
+        #save_duplicate {
+            width: 100%;
+            text-align: start;
+            padding: 3px 20px;
+            border: 0;
+            background: transparent;
+            &:hover, &:focus { background: var(--z-admin-surface-muted); }
+        }
+        .btn-group { order: 3; }
+    }
+    .edit-publishing {
+        z-index: 30;
+        padding-block: 4px;
+        .btn-link { padding: 4px 8px; font-size: .93em; }
+        .edit-status, .edit-date-jump { display: none; }
+        &.is-compact {
+            .edit-status, .edit-date-jump:not([hidden]) { display: block; }
+            .edit-status[aria-expanded=false] + .edit-flags { display: none; }
+        }
+    }
+    .edit-flags {
+        flex: 1 1 100%;
+        gap: 4px 14px;
+        label { margin: 0; font-weight: normal; }
+    }
+    .edit-publishing-control {
+        min-width: 0;
+        display: grid;
+        justify-items: start;
+        .btn { padding-block: 1px; }
+        > span {
+            overflow-wrap: anywhere;
+            padding-inline: 8px;
+            font-size: .88em;
+            color: var(--z-admin-text-muted);
+            font-variant-numeric: tabular-nums;
+            &:empty { display: none; }
+        }
+    }
+    .edit-popover {
+        position: absolute;
+        top: 100%;
+        inset-inline-start: 0;
+        width: min(620px, 100%);
+        max-height: 55dvh;
+        overflow: auto;
+        background: var(--z-admin-surface);
+        border: 1px solid var(--z-admin-table-border);
+        border-radius: $radiusWidget;
+        box-shadow: 0 6px 18px rgb(0 0 0 / 15%);
+        .widget { margin-bottom: 0; }
+    }
+
+    .edit-ready {
+        container: edit-form / inline-size;
+        .rscform-columns {
+            display: grid;
+            grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+            gap: 20px;
+            padding-top: 12px;
+            min-height: 0;
+            #poststuff, #sidebar, #connections, #referrers, #tools {
+                min-width: 0;
+                min-height: 0;
+                grid-area: auto;
+            }
+            #sidebar {
+                display: grid;
+                grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+                gap: 20px;
+            }
+            section > h3 { margin: 0 0 8px; font-size: 1.1em; }
+        }
+        &[data-edit-view=content] :is(#referrers, #tools),
+        &[data-edit-view=tools] :is(#poststuff, #referrers, #connections),
+        &[data-edit-view=connections] :is(#poststuff, #tools) { display: none; }
+
+        // Share column widths across rows, including a partially filled last row.
+        &[data-edit-view=tools] #tools {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+            align-items: start;
+            align-content: start;
+            gap: 16px;
+
+            > .widget {
+                width: 100%;
+                min-width: 0;
+                max-width: 640px;
+                margin-bottom: 0;
+                overflow-wrap: anywhere;
+            }
+        }
+
+        @container edit-form (min-width: 1040px) {
+            &[data-edit-view=content] .rscform-columns {
+                grid-template-columns: minmax(0, 1fr) clamp(320px, 30%, 500px);
+            }
+        }
+        @container edit-form (width < 1040px) {
+            &[data-edit-view=content] .rscform-columns #sidebar { display: none; }
+        }
+        @container edit-form (min-width: 720px) {
+            &[data-edit-view=connections] .rscform-columns #sidebar {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @container edit-form (width < 720px) {
+            &[data-edit-view=connections] .rscform-columns #sidebar {
+                grid-template-rows: repeat(2, minmax(0, 1fr));
+                #connections { order: -1; }
+            }
+            .edit-views {
+                column-gap: 0;
+                > button, > a { min-height: 40px; padding-inline: 7px; gap: 4px; }
+                .edit-graph::before { margin-inline: -5px 3px; }
+            }
+            .edit-actions .btn { padding: 5px 7px; }
+            .translation-action-label, .edit-views .fa { display: none; }
+        }
+    }
+
+    .edit-widget-hint, [data-date-summary] {
+        font-size: .85em;
+        margin-inline-start: .5em;
+        color: var(--z-admin-text-muted);
+    }
+    .edit-widget-hint {
+        display: inline-block;
+        vertical-align: middle;
+        max-width: min(60%, 65ch);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        pointer-events: none; // The widget listens for clicks on the header itself.
+    }
+    .edit-dates {
+        [data-timezone-jump] { padding: 0; vertical-align: baseline; text-decoration: underline; }
+        // The admin theme adds a triangle independently of the browser marker.
+        > summary::before { display: none; }
+        > summary::-webkit-details-marker { display: none; }
+        &[open] > summary .z-icon-plus,
+        &:not([open]) > summary .z-icon-minus { display: none; }
+        .date-range .row { display: flex; flex-wrap: wrap; }
+        .date-range .row > div { flex: 1 1 255px; }
+    }
+    #translation-tabs .language-tabs { display: flex; flex-wrap: wrap; }
+
+    @media (max-width: 900px), (max-height: 599px) {
+        .edit-ready {
+            .edit-toolbar { position: sticky; top: $topbarHeight; }
+            #translation-tabs { top: calc(#{$topbarHeight} + var(--toolbar-height, 0px)); }
+            #poststuff .widget { scroll-margin-top: calc(#{$topbarHeight} + var(--toolbar-height, 0px) + 60px); }
+            &[data-edit-view=connections] .rscform-columns #sidebar { grid-template-rows: auto auto; }
+        }
+    }
+
+    @media (min-width: 901px) and (min-height: 600px) {
+        .admin-container:has(.edit-ready) {
+            // Keep the page gutters inside the clip so the warning can span them.
+            margin-inline: 0;
+            padding-inline: $baseMargin;
+            height: calc(100dvh - #{$topbarHeight});
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 0;
+            overflow: clip;
+            .edit-masthead {
+                flex: none;
+                margin-top: calc(-1 * var(--edit-scroll, 0px));
+            }
+        }
+        .edit-ready {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            .rscform-columns { flex: 1; }
+            #poststuff, #connections, #referrers, #tools {
+                overflow: auto;
+                overscroll-behavior: contain;
+                scroll-padding-top: 58px;
+                padding-bottom: 40px;
+            }
+            #translation-tabs { top: 0; }
+        }
+    }
+}
