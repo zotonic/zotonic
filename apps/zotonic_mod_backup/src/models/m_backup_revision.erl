@@ -56,6 +56,7 @@ Available Model API Paths
 | `get` | `/recent_edits` | Up to five visible pages by default (optional limit 1–20) and the current editor's latest retained edit time for each. |
 | `get` | `/can_view/+id/...` | Whether the caller may read this resource’s revisions. |
 | `get` | `/restore_options/+revision_id/...` | Authorized historical reference labels, followup suggestions, and a read-only media recovery pre-flight check. |
+| `get` | `/recent/+id/...` | Up to five latest revisions visible to the editor of this resource. |
 | `get` | `/list/+id/...` | Return revision history entries for resource `+id` as associative rows, newest-first where applicable. |
 | `get` | `/title/+id/...` | Return title for `+id`: current resource title when it exists, otherwise archived revision title (saved resource update permission). |
 | `get` | `/retention_months/...` | Return `mod_backup.revision_retention_months` (months to keep revision backups). |
@@ -147,9 +148,10 @@ m_get([ <<"can_view">>, Id | Rest ], _Msg, Context) ->
     {ok, {can_view(Id, Context), Rest}};
 m_get([ <<"restore_options">>, RevId | Rest ], _Msg, Context) ->
     {ok, {restore_options(RevId, Context), Rest}};
-m_get([ <<"list">>, Id | Rest ], _Msg, Context) ->
+m_get([ Path, Id | Rest ], _Msg, Context) when Path =:= <<"list">>; Path =:= <<"recent">> ->
     Id1 = m_rsc:rid(Id, Context),
     Revs = case can_view(Id1, Context) of
+        true when Path =:= <<"recent">> -> list_revisions_assoc(Id1, 5, Context);
         true -> list_revisions_assoc(Id1, Context);
         false -> []
     end,
@@ -548,16 +550,19 @@ list_revisions(Id, Context) when is_integer(Id) ->
 list_revisions(Id, Context) ->
     list_revisions(m_rsc:rid(Id, Context), Context).
 
-list_revisions_assoc(undefined, _Context) ->
+list_revisions_assoc(Id, Context) ->
+    %% PostgreSQL LIMIT NULL returns the complete history.
+    list_revisions_assoc(m_rsc:rid(Id, Context), undefined, Context).
+
+list_revisions_assoc(undefined, _Limit, _Context) ->
     [];
-list_revisions_assoc(Id, Context) when is_integer(Id) ->
+list_revisions_assoc(Id, Limit, Context) when is_integer(Id) ->
     z_db:assoc("
         select id, type, created, version, user_id, user_name
         from backup_revision
         where rsc_id = $1
-        order by created desc", [Id], Context);
-list_revisions_assoc(Id, Context) ->
-    list_revisions_assoc(m_rsc:rid(Id, Context), Context).
+        order by created desc, id desc
+        limit $2", [Id, Limit], Context).
 
 
 %% @doc Add a new edge to the edge backup log. Separate insert/delete events

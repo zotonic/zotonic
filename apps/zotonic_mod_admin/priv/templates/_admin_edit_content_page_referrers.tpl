@@ -24,18 +24,20 @@
                 →○ {_ View all referrers _}
             </a>
         {% endif %}
-        <button id="{{ #connect_subject }}" type="button" class="btn btn-default btn-sm">
-            + {_ Add connection _}
-        </button>
-        {% wire id=#connect_subject
-            action={dialog_open
-                template="_action_dialog_connect_select_predicate.tpl"
-                title=_"Add an incoming connection"
-                object_id=id
-                center=0
-                width="large"
-            }
-        %}
+        {% if m.admin.connect_predicates.incoming[id] %}
+            <button id="{{ #connect_subject }}" type="button" class="btn btn-default btn-sm">
+                + {_ Add connection _}
+            </button>
+            {% wire id=#connect_subject
+                action={dialog_open
+                    template="_action_dialog_connect_select_predicate.tpl"
+                    title=_"Add an incoming connection"
+                    object_id=id
+                    center=0
+                    width="large"
+                }
+            %}
+        {% endif %}
     </div>
 
     <div id="{{ #referrers_undo }}"></div>

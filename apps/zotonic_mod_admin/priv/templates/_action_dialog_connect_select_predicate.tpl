@@ -3,13 +3,11 @@
     <label for="{{ #predicate }}">{_ Predicate _}</label>
     <select id="{{ #predicate }}" class="form-control">
         <option value="">{_ Select a predicate _}</option>
-        {% for name, p in m.predicate %}
-            {% if not p.id.is_connections_hide
-                and ((subject_id and m.predicate.is_valid_subject_subcategory[name][subject_id.category_id])
-                    or (object_id and m.predicate.is_valid_object_subcategory[name][object_id.category_id])) %}
-                <option value="{{ name|escape }}">{{ p.title }}</option>
-            {% endif %}
-        {% endfor %}
+        {% with subject_id|if:"outgoing":"incoming" as direction %}
+            {% for pred in m.admin.connect_predicates[direction][subject_id|default:object_id]|sort:`title` %}
+                <option value="{{ pred.name|escape }}">{{ pred.title }}</option>
+            {% endfor %}
+        {% endwith %}
     </select>
     {% wire id=#predicate type="change"
         action={update target=#find_connection

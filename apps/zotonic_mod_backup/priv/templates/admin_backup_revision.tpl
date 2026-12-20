@@ -141,11 +141,12 @@
 			}
 		});
 
-		z_notify("rev-diff", {
-			id: {{ id }},
-			a: $('#revisions input[name="a"]:checked').val(),
-			z_delegate: `controller_admin_backup_revision`
-		});
+        // Only select a revision already present in this page's authorized list.
+        const requested = new URLSearchParams(window.location.search).get("revision");
+        const versions = $('#revisions input[name="a"]');
+        const selected = versions.filter(function() { return this.value === requested; });
+        if (selected.length) selected.prop("checked", true);
+        versions.filter(":checked").trigger("change");
 		{% endjavascript %}
 	{% endwith %}
 	{% endwith %}

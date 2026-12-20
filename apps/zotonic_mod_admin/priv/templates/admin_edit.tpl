@@ -17,13 +17,6 @@
         </div>
     {% endif %}
 
-    <div class="edit-masthead">
-        <div id="edit_admin_header">
-            {% include "_admin_edit_header.tpl" %}
-        </div>
-        {% include "_admin_edit_content_note.tpl" %}
-    </div>
-
     {% block admin_edit_form_pre %}{% endblock %}
 
     {% wire
@@ -49,7 +42,7 @@
                 </div>
 
                 {% block admin_edit_form_top %}{% endblock %}
-                {% catinclude "_admin_edit_main_parts.tpl" id %}
+                {% catinclude "_admin_edit_main_parts.tpl" id editorial %}
             </div>
 
             <div id="sidebar">

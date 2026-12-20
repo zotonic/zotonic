@@ -1,91 +1,279 @@
 // The form's inline size already excludes the preview, including during a drag.
 .admin-resource-editor {
+    --edit-gutter: 16px;
     --edit-accent: color-mix(in srgb, var(--bs-primary, #009edb) 72%, var(--z-admin-text));
     --edit-tint: color-mix(in srgb, var(--bs-primary, #009edb) 10%, var(--z-admin-surface));
 
+    --edit-line: color-mix(in srgb, var(--z-admin-text) 12%, var(--z-admin-surface));
+    --edit-side: color-mix(in srgb, var(--z-admin-text-muted) 7%, var(--z-admin-surface));
+
+    &:has(.edit-ready:not([data-edit-view=tools])) {
+        background-color: var(--z-admin-surface);
+    }
     .admin-container {
         margin-top: $topbarHeight;
     }
-    .edit-masthead {
+    .edit-masthead, .edit-toolbar {
+        position: relative;
         display: flex;
+        flex: none;
         align-items: center;
-        flex-wrap: wrap;
-        gap: 6px 12px;
-        padding: 10px 0;
-        #edit_admin_header { flex: 1 1 70%; min-width: 0; }
-        .admin-header { margin: 0; }
-        .admin-header .admin-header-meta {
-            display: flex;
-            gap: 5px 12px;
-            align-items: center;
-            flex-wrap: wrap;
-            margin: 0 0 8px;
-            padding: 0;
-            font-size: .88em;
-            .admin-edit-dates, .admin-edit-dates a { color: var(--z-admin-text-muted); }
-        }
-        .edit-back, .edit-category-list { color: var(--edit-accent); }
-        .edit-resource-id { font-variant-numeric: tabular-nums; color: var(--z-admin-text-muted); }
-        .admin-leader { border-radius: 7px; object-fit: cover; }
-        .edit-title { display: flex; align-items: center; margin-bottom: 5px; }
-        .admin-header h2 {
-            margin: 0;
-            font-size: clamp(1.5em, 2vw, 2em);
-            font-weight: 600;
-            letter-spacing: -.025em;
-            overflow-wrap: anywhere;
-        }
-        .admin-btn-category {
-            display: inline-block;
+        gap: 8px;
+        padding-inline: 0 var(--edit-gutter);
+        background: var(--z-admin-surface);
+        border-bottom: 1px solid var(--z-admin-table-border);
+    }
+    #edit_admin_header :is(.edit-back, .dropdown-toggle, .edit-details-jump, .edit-revisions a),
+    .admin-parent-collections > a,
+    .admin-parent-collections .dropdown-toggle {
+        &:hover, &:focus-visible {
             background: var(--edit-tint);
-            color: var(--edit-accent);
-            border-radius: 5px;
-            padding: 3px 8px;
-            margin-inline-end: 8px;
-            .fa { margin-inline-end: 3px; }
+            text-decoration: none;
         }
-        .admin-btn-category, .edit-category-list, .admin-parent-collections { font-size: .9em; }
-        .edit-source {
-            margin-inline-start: 8px;
-            padding: 3px 8px;
+    }
+    .edit-masthead {
+        z-index: 32;
+        flex-wrap: wrap;
+        row-gap: 0;
+        #edit_admin_header {
+            // Reserve Back's hit area independently of the category and title.
+            flex: none;
+            display: grid;
+            grid-auto-flow: column;
+            grid-template-columns: 40px minmax(0, max-content);
+            grid-auto-columns: max-content;
+            max-width: 100%;
+            align-items: center;
+            gap: 8px;
+            color: var(--z-admin-text-muted);
+            font-size: .93em;
+            .btn { padding-inline: 4px; color: inherit; }
+            .edit-back, .dropdown-toggle {
+                border-radius: 4px;
+            }
+            .edit-back {
+                display: grid;
+                place-items: center start;
+                padding-inline-start: var(--edit-gutter);
+                min-height: 34px;
+            }
+            .edit-user-slot:not(:has(.edit-user)) { display: none; }
+            .edit-user {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                color: var(--edit-accent);
+                font-size: 13px;
+            }
+            @container edit-form (width < 900px) {
+                .edit-user-label { display: none; }
+            }
+            .edit-category {
+                color: var(--edit-accent);
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+        }
+        .edit-history {
+            width: min(360px, 72cqi);
+            max-height: min(70dvh, 500px);
+            overflow: auto;
+            overscroll-behavior: contain;
+            padding: 0;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            font-size: 13px;
+            line-height: 1.45;
+            font-variant-numeric: tabular-nums;
+            .edit-history-dates {
+                display: grid;
+                grid-template-columns: auto 1fr;
+                gap: 12px 20px;
+                margin: 0;
+                padding: 16px;
+                dt { color: var(--z-admin-text-muted); font-weight: 500; }
+                dd { margin: 0; }
+                time { display: block; font-weight: 600; }
+            }
+            .edit-revisions {
+                border-top: 1px solid var(--edit-line);
+                padding-block: 12px 6px;
+                h4 { margin: 0 16px 6px; font-size: inherit; font-weight: 600; }
+                a {
+                    display: flex;
+                    align-items: baseline;
+                    flex-wrap: wrap;
+                    gap: 2px 12px;
+                    padding: 7px 16px;
+                    color: var(--z-admin-text);
+                }
+                span { color: var(--z-admin-text-muted); }
+                .edit-revisions-all {
+                    border-top: 1px solid var(--edit-line);
+                    margin-top: 6px;
+                    padding-top: 12px;
+                    color: var(--edit-accent);
+                }
+            }
+        }
+        .edit-compact-title {
+            min-width: 0;
+            flex: 1;
             border: 0;
-            border-radius: 5px;
-            background: color-mix(in srgb, #ffb020 19%, var(--z-admin-surface));
-            box-shadow: inset 0 0 0 1px color-mix(in srgb, #da8c00 60%, transparent);
+            background: none;
+            text-align: start;
             font-weight: 600;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
             color: var(--z-admin-text);
+            &:hover { color: var(--edit-accent); }
+            @media (prefers-reduced-motion: no-preference) {
+                animation: edit-title-in .15s ease-out;
+            }
+        }
+        @keyframes edit-title-in { from { opacity: 0; } }
+        .edit-actions { flex: none; max-width: 100%; }
+        .edit-actions > .btn-default, .edit-actions .dropdown-toggle, #rsc-note-btn {
+            background: transparent;
+            border-color: transparent;
+            box-shadow: none;
+            &:hover { background: var(--z-admin-surface-hover); }
+        }
+        #rsc-note-btn.has-note { color: var(--note-ink); background: var(--note-bg); }
+        #rsc-note-btn > :not(.fa-file-text-o), .edit-note-toggle { display: none; }
+    }
+
+    #admin-rsc-note {
+        --note-bg: color-mix(in srgb, #ffb020 12%, var(--z-admin-surface));
+        --note-ink: #895609;
+        [data-bs-theme="dark"] & { --note-ink: #ffd588; }
+    }
+    .edit-toolbar + #admin-rsc-note {
+        flex: none;
+        background: var(--note-bg);
+        color: var(--note-ink);
+        > div { display: flex; align-items: start; }
+        button {
+            padding: 8px 16px;
+            border: 0;
+            border-radius: 0;
+            background: none;
+            color: inherit;
+            font-size: 13px;
+            line-height: 20px;
+            &:hover, &:focus-visible { background: rgb(218 140 0 / 10%); }
+            &:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+        }
+        #rsc-note-btn {
+            display: flex;
+            flex: 1;
+            min-width: 0;
+            align-items: baseline;
+            gap: 10px;
+            text-align: start;
+            strong { white-space: nowrap; }
+        }
+        #edit-note-text {
+            flex: 1;
+            color: var(--z-admin-text);
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+        &:has([aria-expanded=true]) {
+            #edit-note-text {
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+                max-height: 25dvh;
+                overflow: auto;
+            }
+            .fa-angle-down { transform: rotate(180deg); }
+        }
+    }
+
+    .edit-article-context {
+        background: var(--z-admin-surface);
+        padding: 16px 16px 0;
+        border-radius: $radiusWidget $radiusWidget 0 0;
+        line-height: 24px;
+        position: relative;
+        &:has(.admin-leader) { padding-inline-start: 112px; }
+        .admin-leader {
+            position: absolute;
+            inset-inline-start: var(--edit-gutter);
+            top: 16px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+        .admin-parent-collections {
             font-size: .9em;
+            > a, .dropdown-toggle {
+                border-radius: 4px;
+            }
+        }
+        .edit-source {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #895609;
+            [data-bs-theme="dark"] & { color: #ffd588; }
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 24px;
             max-width: 100%;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
             vertical-align: middle;
-            .fa { margin-inline-end: 3px; color: color-mix(in srgb, #da8c00 62%, currentColor); }
-            &:hover, &:focus-visible { background: color-mix(in srgb, #ffb020 34%, var(--z-admin-surface)); }
+            .fa { margin-inline-end: 3px; }
+            &:hover, &:focus-visible { text-decoration: underline; }
         }
-        .admin-parent-collections { margin-inline-start: 8px; }
-        #admin-rsc-note:has(.alert) { flex-basis: 100%; }
-        .alert { padding: 6px 12px; margin: 0; max-height: 7em; overflow: auto; }
+        .edit-source + span .admin-parent-collections { margin-inline-start: 8px; }
+        + #edit-basics {
+            border-start-start-radius: 0;
+            border-start-end-radius: 0;
+            border-top: 0;
+            .widget-content { padding-top: 4px; }
+            .field-title {
+                padding: 0;
+                background: transparent;
+                border: 0;
+                box-shadow: none;
+                font-size: clamp(22px, 2.4cqi, 30px);
+                font-weight: 600;
+                letter-spacing: -.025em;
+                line-height: 1.2;
+                color: var(--z-admin-text);
+                resize: none;
+                overflow: hidden;
+                margin-bottom: 16px;
+                &:focus { box-shadow: 0 2px var(--edit-accent); }
+            }
+        }
+        @container edit-form (min-width: 560px) {
+            // Site templates can wrap the title and its label in a form group.
+            &:has(.admin-leader) + #edit-basics {
+                .form-group:has(> .field-title),
+                .field-title:not(.form-group > .field-title) {
+                    margin-inline-start: 96px;
+                    width: calc(100% - 96px);
+                }
+            }
+        }
     }
 
-    .edit-toolbar, .edit-actions, .edit-publishing, .edit-flags {
+    .edit-actions, .edit-publishing, .edit-toolbar {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: 4px;
-    }
-    .edit-toolbar, .edit-publishing {
-        background: var(--z-admin-surface);
-        border-bottom: 1px solid var(--z-admin-table-border);
-        position: relative;
-        padding: 6px 10px;
     }
     .edit-toolbar {
         z-index: 31;
-        border-radius: $radiusWidget $radiusWidget 0 0;
-        padding-block: 0;
+        justify-content: space-between;
         row-gap: 0;
     }
+    .edit-toolbar .edit-views > :first-child { padding-inline-start: var(--edit-gutter); }
     .edit-views {
         display: flex;
         align-self: stretch;
@@ -147,32 +335,52 @@
             background: transparent;
             &:hover, &:focus { background: var(--z-admin-surface-muted); }
         }
-        .btn-group { order: 3; }
+        .btn-group { order: 1; }
     }
     .edit-publishing {
-        z-index: 30;
+        gap: 4px 12px;
         padding-block: 4px;
-        .btn-link { padding: 4px 8px; font-size: .93em; }
-        .edit-status, .edit-date-jump { display: none; }
-        &.is-compact {
-            .edit-status, .edit-date-jump:not([hidden]) { display: block; }
-            .edit-status[aria-expanded=false] + .edit-flags { display: none; }
+        .btn-link { padding: 4px; font-size: .93em; }
+        .edit-status { font-weight: 600; color: var(--z-admin-text-muted); }
+        .edit-status.is-published { color: color-mix(in srgb, #00a36c 65%, var(--z-admin-text)); }
+        .edit-status::before { content: "●"; margin-inline-end: 6px; }
+        .edit-date-jump { display: none; }
+        &.is-compact .edit-date-jump:not([hidden]) {
+            display: block;
+            max-width: min(240px, 50cqi);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .edit-flags, .edit-protection {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+        }
+        .edit-flags {
+            padding: 16px;
+            &:not(:last-child) { border-bottom: 1px solid var(--edit-line); }
+            label { margin: 0; font-weight: normal; }
         }
     }
-    .edit-flags {
-        flex: 1 1 100%;
-        gap: 4px 14px;
-        label { margin: 0; font-weight: normal; }
-    }
-    .edit-publishing-control {
+    .edit-publishing .edit-publishing-control {
         min-width: 0;
         display: grid;
         justify-items: start;
-        .btn { padding-block: 1px; }
-        > span {
+        padding-block: 1px;
+        text-align: start;
+        white-space: normal;
+        cursor: pointer;
+        &:hover, &:focus {
+            text-decoration: none;
+        }
+        &:hover, &:focus-visible {
+            background: var(--edit-tint);
+        }
+        &:focus-visible { outline: 2px solid var(--edit-accent); }
+        > [data-period-summary], > [data-access-summary] {
             overflow-wrap: anywhere;
-            padding-inline: 8px;
-            font-size: .88em;
+            font-size: .95em;
             color: var(--z-admin-text-muted);
             font-variant-numeric: tabular-nums;
             &:empty { display: none; }
@@ -181,7 +389,7 @@
     .edit-popover {
         position: absolute;
         top: 100%;
-        inset-inline-start: 0;
+        inset-inline-end: 0;
         width: min(620px, 100%);
         max-height: 55dvh;
         overflow: auto;
@@ -216,6 +424,115 @@
         &[data-edit-view=tools] :is(#poststuff, #referrers, #connections),
         &[data-edit-view=connections] :is(#poststuff, #tools) { display: none; }
 
+        // Keep the article on one surface. Only the outgoing list is tinted.
+        &:not([data-edit-view=tools]) .rscform-columns {
+            gap: 0;
+            padding-top: 0;
+            background: var(--z-admin-surface);
+            #sidebar { gap: 0; }
+        }
+        #translation-tabs {
+            margin: 0;
+            background: var(--z-admin-surface);
+            .language-tabs {
+                border-color: var(--edit-line);
+                font-size: .93em;
+                > li > a { padding-inline: var(--edit-gutter); }
+                li.active > a { border-bottom-color: var(--edit-accent); color: var(--edit-accent); }
+                li:has(.translation-action-label) {
+                    margin-inline-start: auto;
+                    a { color: var(--z-admin-text-muted); }
+                }
+            }
+        }
+        #poststuff > .widget {
+            margin-bottom: 0;
+            border: 0;
+            border-radius: 0;
+            &:not(#edit-basics) { border-top: 1px solid var(--edit-line); }
+            > .widget-header { font-size: 1em; font-weight: 500; }
+        }
+        #edit-basics .field-summary:not(:focus) { background: transparent; }
+        #connections, #referrers {
+            padding-inline: 16px;
+            > h3 { margin: 0; padding-block: 12px; font-size: 1em; }
+            > .widget {
+                background: transparent;
+                border: 0;
+                > .widget-content { padding: 0; }
+            }
+            > .widget > .widget-content > .form-group:first-child {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px 14px;
+                .btn {
+                    background: transparent;
+                    border: 0;
+                    box-shadow: none;
+                    padding: 4px 0;
+                    color: var(--edit-accent);
+                    &:hover { text-decoration: underline; }
+                }
+            }
+        }
+        #connections {
+            background: var(--edit-side);
+            border-inline-start: 1px solid var(--edit-line);
+            > h3 {
+                position: relative;
+                margin: 3px -8px;
+                padding: 9px 8px;
+                padding-inline-end: 32px;
+                // Keep the label above the hover background.
+                &:has([data-edit-shortcut]:is(:hover, :focus-visible)) {
+                    background: var(--edit-tint);
+                    border-radius: 4px;
+                }
+            }
+            [data-edit-shortcut] {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                padding: 0 8px;
+                border: 0;
+                border-radius: 4px;
+                background: transparent;
+                color: var(--z-admin-text-muted);
+                text-align: end;
+                cursor: pointer;
+                &:hover, &:focus-visible { color: var(--edit-accent); }
+                &:focus-visible { outline: 2px solid var(--edit-accent); }
+            }
+            // Keep the add action on the heading line. Empty predicates
+            // retain a full-width drop target below their label.
+            .edit-relation {
+                position: relative;
+                padding-block: 8px;
+                h4 {
+                    margin: 0;
+                    padding-inline-end: 30%;
+                    font-size: .93em;
+                    font-weight: 500;
+                    line-height: 24px;
+                }
+                a[href="#connect"] {
+                    position: absolute;
+                    inset-block-start: 8px;
+                    inset-inline-end: 0;
+                    line-height: 24px;
+                    font-size: .9em;
+                    color: var(--edit-accent);
+                }
+                .connections-list { margin-block: 4px 0; }
+                &:not(:has(.connections-list li)) {
+                    padding-bottom: 0;
+                    h4 { color: var(--z-admin-text-muted); font-weight: normal; }
+                    .connections-list { margin-top: 0; }
+                }
+            }
+        }
+
         // Share column widths across rows, including a partially filled last row.
         &[data-edit-view=tools] #tools {
             display: grid;
@@ -235,7 +552,7 @@
 
         @container edit-form (min-width: 1040px) {
             &[data-edit-view=content] .rscform-columns {
-                grid-template-columns: minmax(0, 1fr) clamp(320px, 30%, 500px);
+                grid-template-columns: minmax(0, 1fr) clamp(320px, 26%, 480px);
             }
         }
         @container edit-form (width < 1040px) {
@@ -251,6 +568,12 @@
                 grid-template-rows: repeat(2, minmax(0, 1fr));
                 #connections { order: -1; }
             }
+            .edit-masthead, .edit-toolbar { padding-inline-end: 8px; }
+            .edit-masthead {
+                #edit_admin_header { min-height: 36px; }
+                .edit-compact-title { flex-basis: 110px; }
+                .edit-actions { flex-basis: 100%; justify-content: end; gap: 2px; }
+            }
             .edit-views {
                 column-gap: 0;
                 > button, > a { min-height: 40px; padding-inline: 7px; gap: 4px; }
@@ -259,6 +582,14 @@
             .edit-actions .btn { padding: 5px 7px; }
             .translation-action-label, .edit-views .fa { display: none; }
         }
+    }
+
+    @container edit-form (width < 560px) {
+        .edit-article-context:has(.admin-leader) { padding-inline-start: 16px; }
+        .edit-article-context .admin-leader { display: none; }
+        .edit-article-context:has(.admin-leader) + #edit-basics .field-title { margin-bottom: 12px; }
+        .edit-publishing { gap: 4px; }
+        .edit-publishing-control > span { max-width: 42cqi; }
     }
 
     .edit-widget-hint, [data-date-summary] {
@@ -277,11 +608,6 @@
     }
     .edit-dates {
         [data-timezone-jump] { padding: 0; vertical-align: baseline; text-decoration: underline; }
-        // The admin theme adds a triangle independently of the browser marker.
-        > summary::before { display: none; }
-        > summary::-webkit-details-marker { display: none; }
-        &[open] > summary .z-icon-plus,
-        &:not([open]) > summary .z-icon-minus { display: none; }
         .date-range .row { display: flex; flex-wrap: wrap; }
         .date-range .row > div { flex: 1 1 255px; }
     }
@@ -289,9 +615,10 @@
 
     @media (max-width: 900px), (max-height: 599px) {
         .edit-ready {
-            .edit-toolbar { position: sticky; top: $topbarHeight; }
-            #translation-tabs { top: calc(#{$topbarHeight} + var(--toolbar-height, 0px)); }
-            #poststuff .widget { scroll-margin-top: calc(#{$topbarHeight} + var(--toolbar-height, 0px) + 60px); }
+            .edit-masthead { position: sticky; top: $topbarHeight; }
+            .edit-toolbar { position: sticky; top: calc(#{$topbarHeight} + var(--masthead-height)); }
+            #translation-tabs { top: calc(#{$topbarHeight} + var(--masthead-height) + var(--toolbar-height, 0px)); }
+            #poststuff .widget { scroll-margin-top: calc(#{$topbarHeight} + var(--masthead-height) + var(--toolbar-height, 0px) + 60px); }
             &[data-edit-view=connections] .rscform-columns #sidebar { grid-template-rows: auto auto; }
         }
     }
@@ -306,10 +633,6 @@
             flex-direction: column;
             margin-bottom: 0;
             overflow: clip;
-            .edit-masthead {
-                flex: none;
-                margin-top: calc(-1 * var(--edit-scroll, 0px));
-            }
         }
         .edit-ready {
             flex: 1;
@@ -320,7 +643,7 @@
             #poststuff, #connections, #referrers, #tools {
                 overflow: auto;
                 overscroll-behavior: contain;
-                scroll-padding-top: 58px;
+                scroll-padding-top: var(--tabs-height, 58px);
                 padding-bottom: 40px;
             }
             #translation-tabs { top: 0; }

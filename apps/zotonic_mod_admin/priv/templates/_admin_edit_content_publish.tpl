@@ -1,24 +1,11 @@
-<div class="edit-toolbar" role="group" aria-label="{_ Page editor _}">
-    <div class="edit-views">
-        <button type="button" data-edit-target="content" aria-controls="poststuff" aria-pressed="true">
-            <span class="fa fa-pencil" aria-hidden="true"></span> {_ Content _}
-        </button>
-        <button type="button" data-edit-target="connections" aria-controls="referrers connections" aria-pressed="false">
-            <span class="fa fa-link" aria-hidden="true"></span> {_ Connections _}
-            {% if m.modules.active.mod_admin_predicate %}
-                {% live element="span" template="_admin_edit_edge_counts.tpl" topic={object id=id} topic={subject id=id} id=id %}
-            {% endif %}
-        </button>
-        <button type="button" data-edit-target="tools" aria-controls="tools" aria-pressed="false">
-            <span class="fa fa-list" aria-hidden="true"></span> {_ Details _}
-        </button>
-        {% if m.modules.active.mod_admin_predicate %}
-            <a class="edit-graph" href="{% url admin_edges_graph id=id %}" title="{_ View connection graph _}">
-                <span class="fa fa-share-alt" aria-hidden="true"></span> {_ Graph _}
-            </a>
-        {% endif %}
+<div class="edit-masthead" role="group" aria-label="{_ Page editor _}">
+    <div id="edit_admin_header">
+        {% include "_admin_edit_header.tpl" %}
     </div>
+    <button type="button" class="edit-compact-title" dir="auto" hidden
+            data-untitled="{_ Untitled _}" data-saved-title="{{ id.title|default:id.short_title|escape }}"></button>
     <div class="edit-actions">
+        {% include "_admin_edit_content_note.tpl" %}
         {% include "_admin_edit_save_buttons.tpl" save_id="save_stay" view_id="save_view" %}
         {% include "_admin_edit_preview_button.tpl" compact %}
         <div class="btn-group">
@@ -68,42 +55,67 @@
     </div>
 </div>
 
-<div class="edit-publishing">
-    <button type="button" class="btn btn-link edit-date-jump" hidden></button>
-    <button type="button" class="btn btn-link edit-status" aria-expanded="false"
-            data-published="{_ Published _}" data-draft="{_ Unpublished _}" data-featured="{_ Featured _}"></button>
-    <div class="edit-flags">
-        <label>
-            <input type="checkbox" id="is_published" name="is_published" value="1" {% if id.is_published %}checked{% endif %} {% if not id.is_editable %}disabled{% endif %}>
-            {_ Published _}
-        </label>
-        <label>
-            <input type="checkbox" id="is_featured" name="is_featured" value="1" {% if id.is_featured %}checked{% endif %} {% if not id.is_editable %}disabled{% endif %}>
-            {_ Featured _}
-        </label>
-        {% if not id.is_a.meta %}
-            <div class="edit-publishing-control">
-                <button type="button" class="btn btn-link" aria-expanded="false" aria-controls="edit-period" aria-describedby="edit-period-summary" data-edit-panel>
-                    {_ Publication period _} <b class="caret"></b>
-                </button>
+<div class="edit-toolbar">
+    <div class="edit-views">
+        <button type="button" data-edit-target="content" aria-controls="poststuff" aria-pressed="true">
+            {_ Content _}
+        </button>
+        <button type="button" data-edit-target="connections" aria-controls="referrers connections" aria-pressed="false">
+            {_ Connections _}
+            {% if m.modules.active.mod_admin_predicate %}
+                {% live element="span" template="_admin_edit_edge_counts.tpl" topic={object id=id} topic={subject id=id} id=id %}
+            {% endif %}
+        </button>
+        <button type="button" data-edit-target="tools" aria-controls="tools" aria-pressed="false">
+            <span class="fa fa-list" aria-hidden="true"></span> {_ Details _}
+        </button>
+        {% if m.modules.active.mod_admin_predicate %}
+            <a class="edit-graph" href="{% url admin_edges_graph id=id %}" title="{_ View connection graph _}">
+                <span class="fa fa-share-alt" aria-hidden="true"></span> {_ Graph _}
+            </a>
+        {% endif %}
+    </div>
+    <div class="edit-publishing">
+        <button type="button" class="btn btn-link edit-date-jump" hidden></button>
+        <button type="button" class="btn btn-link edit-publishing-control" data-edit-panel
+                aria-expanded="false" aria-controls="edit-period" aria-labelledby="edit-period-label"
+                {% if not id.is_a.meta %}aria-describedby="edit-period-summary" title="{_ Publication period _}"{% endif %}>
+            <span id="edit-period-label" class="edit-status"
+                  data-published="{_ Published _}" data-draft="{_ Unpublished _}" data-featured="{_ Featured _}"></span>
+            {% if not id.is_a.meta %}
                 <span id="edit-period-summary" data-period-summary
                       data-from="{_ From _}" data-until="{_ Until _}" data-empty="{_ No dates set _}"></span>
-            </div>
-        {% endif %}
-        <div class="edit-publishing-control">
-            <button type="button" class="btn btn-link" aria-expanded="false" aria-controls="edit-access" aria-describedby="edit-access-summary" data-edit-panel>
-                {_ Access control _} <b class="caret"></b>
-            </button>
+            {% endif %}
+        </button>
+        <button type="button" class="btn btn-link edit-publishing-control" data-edit-panel
+                aria-expanded="false" aria-controls="edit-access"
+                aria-labelledby="edit-access-label" aria-describedby="edit-access-summary">
+            <span id="edit-access-label">
+                {% live target="edit-access-label" template="_admin_edit_access_label.tpl" topic=id id=id %}
+            </span>
             <span id="edit-access-summary" data-access-summary></span>
-        </div>
-    </div>
-    {% if not id.is_a.meta %}
+        </button>
         <div id="edit-period" class="edit-popover" hidden>
-            {% include "_admin_edit_content_pub_period.tpl" show_opened %}
-            {% optional include "_admin_edit_content_timezone.tpl" %}
+            <div class="edit-flags">
+                <label>
+                    <input type="checkbox" id="is_published" name="is_published" value="1" {% if id.is_published %}checked{% endif %} {% if not id.is_editable %}disabled{% endif %}>
+                    {_ Published _}
+                </label>
+                <label>
+                    <input type="checkbox" id="is_featured" name="is_featured" value="1" {% if id.is_featured %}checked{% endif %} {% if not id.is_editable %}disabled{% endif %}>
+                    {_ Featured _}
+                </label>
+                <div class="edit-protection">
+                    {% include "_admin_edit_protection.tpl" %}
+                </div>
+            </div>
+            {% if not id.is_a.meta %}
+                {% include "_admin_edit_content_pub_period.tpl" show_opened %}
+                {% optional include "_admin_edit_content_timezone.tpl" %}
+            {% endif %}
         </div>
-    {% endif %}
-    <div id="edit-access" class="edit-popover" hidden>
-        {% include "_admin_edit_content_acl.tpl" noheader toolbar %}
+        <div id="edit-access" class="edit-popover" hidden>
+            {% include "_admin_edit_content_acl.tpl" noheader toolbar %}
+        </div>
     </div>
 </div>

@@ -11,7 +11,7 @@
                         {% catinclude "_rsc_edge_item.tpl" s_id %}
                     </a>
                     <span class="text-muted">{{ predicate_id.title }}</span>
-                    {% if m.acl.is_allowed.link[s_id] %}
+                    {% if m.admin.can_disconnect[s_id][predicate_id][id] %}
                         <button type="button" id="{{ #unlink.index }}" title="{_ Disconnect _}" aria-label="{_ Disconnect _}" class="z-btn-remove"></button>
                         {% wire id=#unlink.index
                             action={unlink

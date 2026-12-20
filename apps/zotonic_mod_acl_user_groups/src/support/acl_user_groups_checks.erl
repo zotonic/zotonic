@@ -258,6 +258,21 @@ acl_is_allowed(#acl_is_allowed{ action = insert, object = Cat }, Context) when i
     can_insert(Cat, Context);
 acl_is_allowed(#acl_is_allowed{ action = update, object = Id }, Context) ->
     can_rsc(Id, update, Context);
+%% Predicate chooser. Only check the known endpoint until a target is selected.
+acl_is_allowed(#acl_is_allowed{action = insert, object = #acl_edge{subject_id = S, predicate = P, object_id = undefined}}, Context)
+        when is_integer(S) ->
+    case P of
+        hasusergroup -> can_module(use, mod_acl_user_groups, Context) andalso can_rsc(S, view, Context);
+        hascollabmanager -> can_manage_collab(S, Context);
+        hascollabmember -> can_manage_collab(S, Context);
+        _ -> can_rsc(S, link, Context)
+    end;
+acl_is_allowed(#acl_is_allowed{action = insert, object = #acl_edge{subject_id = undefined, predicate = P, object_id = O}}, Context)
+        when is_integer(O) ->
+    case P of
+        hasusergroup -> can_link_user_group(O, Context);
+        _ -> can_rsc(O, view, Context)
+    end;
 acl_is_allowed(#acl_is_allowed{ object = #acl_edge{} = Edge }, Context) ->
     can_edge(Edge, Context);
 acl_is_allowed(#acl_is_allowed{ action = delete, object = Id }, Context) ->
@@ -1162,20 +1177,20 @@ has_common_collab_group(Id, #context{ acl = #aclug{ collab_groups = CGs }}=Conte
 has_common_collab_group(_Id, _Context) ->
     false.
 
-%% @doc Check if an edge can be made, special checks for the hasusergroup edge
+can_link_user_group(Id, Context) ->
+    m_rsc:is_a(Id, acl_user_group, Context)
+    andalso can_rsc(Id, link, Context)
+    andalso can_module(use, mod_acl_user_groups, Context).
+
+can_manage_collab(Id, Context) ->
+    m_rsc:is_a(Id, acl_collaboration_group, Context)
+    andalso can_rsc(Id, update, Context).
+
 can_edge(#acl_edge{ predicate = hasusergroup, subject_id = MemberId, object_id = UserGroupId }, Context) ->
-    m_rsc:is_a(UserGroupId, acl_user_group, Context)
-    andalso can_rsc(UserGroupId, link, Context)
-    andalso can_rsc(MemberId, view, Context)
-    andalso can_module(use, mod_acl_user_groups, Context);
-can_edge(#acl_edge{ predicate = hascollabmanager, subject_id = CollabGroupId, object_id = UserId }, Context) ->
-    m_rsc:is_a(CollabGroupId, acl_collaboration_group, Context)
-    andalso can_rsc(CollabGroupId, update, Context)
-    andalso can_rsc(UserId, view, Context);
-can_edge(#acl_edge{ predicate = hascollabmember, subject_id = CollabGroupId, object_id = UserId }, Context) ->
-    m_rsc:is_a(CollabGroupId, acl_collaboration_group, Context)
-    andalso can_rsc(CollabGroupId, update, Context)
-    andalso can_rsc(UserId, view, Context);
+    can_link_user_group(UserGroupId, Context) andalso can_rsc(MemberId, view, Context);
+can_edge(#acl_edge{ predicate = P, subject_id = CollabGroupId, object_id = UserId }, Context)
+        when P =:= hascollabmanager; P =:= hascollabmember ->
+    can_manage_collab(CollabGroupId, Context) andalso can_rsc(UserId, view, Context);
 can_edge(#acl_edge{ predicate = P, subject_id = SubjectId, object_id = ObjectId }, Context) when is_atom(P) ->
     can_rsc(SubjectId, link, Context)
     andalso can_rsc(ObjectId, view, Context).

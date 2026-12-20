@@ -1,5 +1,9 @@
 {% extends "admin_edit_widget_i18n.tpl" %}
 
+{% block widget_before %}
+    {% if editorial %}{% include "_admin_edit_article_context.tpl" %}{% endif %}
+{% endblock %}
+
 {% block widget_title %}
 {_ Basic _}
 <div class="widget-header-tools"></div>

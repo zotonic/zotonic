@@ -152,7 +152,7 @@
             display: block;
             position: absolute;
             top: $widgetVerticalPadding;
-            right: calc($widgetSidePadding + 26px); // make room for minify button
+            right: $widgetSidePadding;
             z-index: 1;
         }
 
@@ -171,16 +171,6 @@
             .z-btn-help {
                 color: var(--z-admin-widget-help-color);
             }
-        }
-
-        .z-icon-plus,
-        .z-icon-minus {
-            $_icon_size: 16px;
-            font-size: $_icon_size;
-            width: $_icon_size;
-            height: $_icon_size;
-            line-height: $_icon_size;
-            text-shadow: none;
         }
 
         .text-muted.pull-right {
@@ -236,9 +226,60 @@
 }
 
 
-// Only collapsible headers have a toggle. Leave draggable block headers alone.
-.widget > .widget-header:not(.label-floating):has(> .widget-header-tools > :is(.z-icon-plus, .z-icon-minus)) {
+// Native disclosures and JS widgets use the same leading chevron.
+details.widget > summary.widget-header,
+.widget-header:has(> .widget-toggle) {
     cursor: pointer;
+    &:hover, &:focus-within { background-color: var(--z-admin-surface-hover); }
+}
+
+details.widget > summary.widget-header {
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+}
+
+.widget-toggle {
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    width: 20px;
+    height: 24px;
+    margin-block: -4px;
+    margin-inline: -6px 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.widget-toggle::before,
+details.widget > summary.widget-header:first-of-type::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: solid var(--z-admin-text-muted);
+    border-width: 1.5px 1.5px 0 0;
+    transform: rotate(45deg);
+    @media (prefers-reduced-motion: no-preference) {
+        transition: transform .15s ease;
+    }
+}
+
+details.widget > summary.widget-header:first-of-type::before {
+    margin-inline-end: 12px;
+    vertical-align: 2px;
+}
+
+.widget-toggle:dir(rtl)::before,
+details.widget > summary.widget-header:dir(rtl)::before {
+    transform: rotate(-135deg);
+}
+
+.widget-toggle[aria-expanded="true"]::before,
+details.widget[open] > summary.widget-header:first-of-type::before {
+    transform: rotate(135deg);
 }
 
 li {

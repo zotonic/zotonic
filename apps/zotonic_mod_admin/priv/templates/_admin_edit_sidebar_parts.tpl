@@ -4,7 +4,21 @@
     {% include "_admin_edit_content_page_referrers.tpl" noheader %}
 </section>
 <section id="connections" aria-label="{_ Connections _}">
-    <h3>→ {_ Connections _}</h3>
+    <h3>
+        → {_ Connections _}
+        <button type="button" data-edit-shortcut="connections" hidden
+                aria-controls="referrers connections"
+                aria-label="{_ Show incoming and outgoing connections _}"
+                title="{_ Show incoming and outgoing connections _}">
+            <span class="fa fa-expand" aria-hidden="true"></span>
+        </button>
+        <button type="button" data-edit-shortcut="content" hidden
+                aria-controls="poststuff"
+                aria-label="{_ Back to Content _}"
+                title="{_ Back to Content _}">
+            <span class="fa fa-compress" aria-hidden="true"></span>
+        </button>
+    </h3>
     {% include "_admin_edit_content_page_connections.tpl" noheader editor_shortcuts %}
 </section>
 <section id="tools" aria-label="{_ Details _}">

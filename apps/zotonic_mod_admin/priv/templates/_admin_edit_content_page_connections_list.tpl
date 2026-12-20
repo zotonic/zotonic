@@ -22,7 +22,7 @@ Config key:
 <div class="unlink-wrapper">
     {% with m.edge.o[id][predicate] as edges %}
       {% with edges|length > edge_list_max_length as is_list_truncated %}
-        {% if not is_list_truncated %}
+        {% if not is_list_truncated and id.is_editable and can_add %}
           {% sorter id=list_id
                     tag={object_sorter predicate=predicate id=id}
                     group="edges"
@@ -42,7 +42,7 @@ Config key:
 {% endwith %}
 {% endwith %}
 
-{% if m.acl.is_allowed.link[id] %}
+{% if m.admin.can_connect[id][predicate] %}
   <a id="{{ #connect.predicate }}" href="#connect" class="{{ button_class|default:"" }}">{{ button_label|default:_"+ add" }}</a>
     {% wire
        id=#connect.predicate

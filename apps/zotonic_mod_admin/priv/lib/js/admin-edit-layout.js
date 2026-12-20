@@ -5,9 +5,12 @@
     const form = document.querySelector("#rscform[data-edit-view]");
     if (!form) return;
 
-    const container = form.closest(".admin-container");
     const content = form.querySelector("#poststuff");
-    const masthead = container.querySelector(".edit-masthead");
+    const masthead = form.querySelector(".edit-masthead");
+    const toolbar = form.querySelector(".edit-toolbar");
+    const compact = form.querySelector(".edit-compact-title");
+    const languages = content.querySelector("#translation-tabs");
+    const basics = content.querySelector("#edit-basics");
     const publishing = form.querySelector(".edit-publishing");
     const status = publishing.querySelector(".edit-status");
     const accessSummary = publishing.querySelector("[data-access-summary]");
@@ -17,6 +20,7 @@
     const dateSummary = dates?.querySelector("[data-date-summary]");
     const readOnlyRange = dateSummary?.textContent.trim();
     const targets = form.querySelectorAll("[data-edit-target]");
+    const shortcuts = form.querySelectorAll("[data-edit-shortcut]");
     const panels = publishing.querySelectorAll("[data-edit-panel]");
     const field = name => form.elements.namedItem(name);
     const dateFormat = new Intl.DateTimeFormat(document.documentElement.lang || undefined, {
@@ -32,21 +36,95 @@
         });
     }
 
+    function activeTitle() {
+        return basics?.querySelector(".tab-pane.active .field-title") || basics?.querySelector(".field-title");
+    }
+
     function updateHeader() {
-        const y = form.dataset.editView === "content" ? content.scrollTop : 0;
-        const offset = Math.min(masthead.offsetHeight, y / 2);
-        masthead.style.setProperty("--edit-scroll", offset + "px");
-        masthead.inert = offset > 0 && offset === masthead.offsetHeight;
-        publishing.classList.toggle("is-compact", y > 100);
-        if (y <= 100) status.setAttribute("aria-expanded", "false");
+        const title = activeTitle();
+        const edge = Math.max(content.getBoundingClientRect().top, toolbar.getBoundingClientRect().bottom,
+            languages?.getBoundingClientRect().bottom || 0);
+        const inContent = form.dataset.editView === "content";
+        const visible = inContent && title?.getClientRects().length && title.getBoundingClientRect().bottom > edge;
+        compact.hidden = !!visible;
+        publishing.classList.toggle("is-compact", inContent && !visible);
+    }
+
+    function updateTitle() {
+        const title = activeTitle();
+        const text = (title ? title.value.trim() : compact.dataset.savedTitle) || compact.dataset.untitled;
+        compact.textContent = text;
+        compact.title = text;
+        if (title?.matches("textarea") && title.clientWidth) {
+            // Wrap long headlines without introducing a second editable field.
+            title.style.height = "auto";
+            title.style.height = title.scrollHeight + "px";
+        }
+        updateHeader();
+    }
+
+    // Desktop has its own content scroller. Narrow layouts use the page scrollbar.
+    let pageOffset = 0;
+    let contentOffset = 0;
+    function pageScroll() {
+        return getComputedStyle(content).overflowY !== "auto";
+    }
+
+    // Move the existing live note, keeping one wired edit button and subscription.
+    const note = form.querySelector("#admin-rsc-note");
+    const noteHome = note?.parentElement;
+    const scrollers = {
+        content: [content],
+        tools: [form.querySelector("#tools")],
+        connections: [form.querySelector("#connections"), form.querySelector("#referrers")]
+    };
+    function updateNote() {
+        const text = note.querySelector("#edit-note-text");
+        const toggle = note.querySelector(".edit-note-toggle");
+        const inHeader = note.parentElement === noteHome;
+        if (!text && inHeader) return;
+
+        // Only collapse after scrolling past the strip's height. Wait for
+        // the top before restoring it so resizing the scroller cannot oscillate.
+        const threshold = inHeader ? 0 : note.offsetHeight;
+        const scrolled = pageScroll()
+            ? window.scrollY > threshold
+            : scrollers[form.dataset.editView].some(el => el?.scrollTop > threshold);
+        if (!text || scrolled) {
+            if (!inHeader) {
+                noteHome.prepend(note);
+                updateHeader();
+            }
+            return;
+        }
+        if (inHeader) {
+            toolbar.after(note);
+            updateHeader();
+        }
+        if (toggle.getAttribute("aria-expanded") !== "true") {
+            toggle.hidden = text.scrollWidth <= text.clientWidth && !text.textContent.includes("\n");
+        }
     }
 
     // Only change layout. Editors, live connections and module fields stay mounted.
     function showView(view) {
+        const previous = form.dataset.editView;
+        if (previous === "content" && view !== previous) {
+            contentOffset = content.scrollTop;
+            pageOffset = window.scrollY;
+            if (pageScroll()) window.scrollTo(0, 0);
+        }
         form.dataset.editView = view;
+        updateShortcuts(view);
         targets.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.editTarget === view)));
         showPanel();
-        updateHeader();
+        updateTitle();
+        if (previous !== view && view === "content") {
+            if (pageScroll()) window.scrollTo(0, pageOffset);
+            else content.scrollTop = contentOffset;
+            updateHeader();
+        }
+        if (note) updateNote();
         requestAnimationFrame(() => window.z_editor?.init());
     }
 
@@ -80,10 +158,11 @@
         const access = accessLabel();
         if (periodSummary) periodSummary.textContent = period || periodSummary.dataset.empty;
         accessSummary.textContent = access;
+        const published = field("is_published").checked;
+        status.classList.toggle("is-published", published);
         status.textContent = [
-            field("is_published").checked ? status.dataset.published : status.dataset.draft,
-            field("is_featured").checked && status.dataset.featured,
-            access, period
+            published ? status.dataset.published : status.dataset.draft,
+            field("is_featured").checked && status.dataset.featured
         ].filter(Boolean).join(" · ") + " ▾";
 
         if (!dates) return;
@@ -137,7 +216,6 @@
         if (field.closest("#connections, #referrers")) showView("connections");
         const panel = field.closest(".edit-popover");
         if (panel) {
-            status.setAttribute("aria-expanded", "true");
             showPanel(panel.id);
         }
         for (let parent = field.parentElement; parent && parent !== form; parent = parent.parentElement) {
@@ -146,21 +224,66 @@
     }
 
     targets.forEach(button => button.addEventListener("click", () => showView(button.dataset.editTarget)));
+    function updateShortcuts(view) {
+        shortcuts.forEach(button => {
+            button.hidden = button.dataset.editShortcut === view;
+        });
+    }
+    updateShortcuts(form.dataset.editView);
+    shortcuts.forEach(button => button.addEventListener("click", () => {
+        showView(button.dataset.editShortcut);
+        toolbar.querySelector('[data-edit-target][aria-pressed="true"]')?.focus({ preventScroll: true });
+    }));
     panels.forEach(button => button.addEventListener("click", () => {
         showPanel(button.getAttribute("aria-expanded") === "true" ? null : button.getAttribute("aria-controls"));
     }));
-    status.addEventListener("click", () => {
-        showPanel();
-        status.setAttribute("aria-expanded", String(status.getAttribute("aria-expanded") !== "true"));
-    });
-    function jumpTo(widget, focus) {
+    compact.addEventListener("click", () => {
         showView("content");
+        const tab = basics?.closest(".tab-pane");
+        if (tab && !tab.classList.contains("active")) {
+            $(form).find('a[href="#' + CSS.escape(tab.id) + '"]').tab("show");
+        }
+        requestAnimationFrame(() => {
+            content.scrollTop = 0;
+            if (pageScroll()) window.scrollTo(0, 0);
+            updateTitle();
+            activeTitle()?.focus({ preventScroll: true });
+        });
+    });
+
+    function jumpTo(widget, focus) {
+        reveal(widget);
+        if (widget.classList.contains("do_adminwidget")) {
+            $(widget).data("z-adminwidget")?.show(true);
+        }
         const tab = widget.closest(".tab-pane");
         if (tab) $(form).find('a[href="#' + CSS.escape(tab.id) + '"]').tab("show");
         requestAnimationFrame(() => {
             widget.scrollIntoView({ block: "start" });
             focus?.focus({ preventScroll: true });
         });
+    }
+
+    // Header indicators can be replaced on save or by a live module update.
+    // Only offer a shortcut when the corresponding Details widget is mounted.
+    const header = masthead.querySelector("#edit_admin_header");
+    function bindDetailsLinks() {
+        header.querySelectorAll("[data-edit-details]").forEach(indicator => {
+            const widget = document.getElementById(indicator.dataset.editDetails);
+            if (!widget?.closest("#tools") || indicator.closest("button")) return;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "btn btn-link edit-details-jump";
+            button.setAttribute("aria-label", indicator.title);
+            button.setAttribute("aria-controls", widget.id);
+            button.addEventListener("click", () => jumpTo(widget, widget.querySelector(".widget-toggle")));
+            indicator.before(button);
+            button.append(indicator);
+        });
+    }
+    if (header) {
+        bindDetailsLinks();
+        new MutationObserver(bindDetailsLinks).observe(header, { childList: true, subtree: true });
     }
 
     // Some predicates have dedicated content widgets with their own upload and sort wires.
@@ -202,11 +325,46 @@
     form.addEventListener("invalid", event => reveal(event.target), true);
     form.addEventListener("change", updateSummary);
     content.addEventListener("scroll", updateHeader, { passive: true });
-    const toolbar = form.querySelector(".edit-toolbar");
-    new ResizeObserver(() => {
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    const resize = new ResizeObserver(() => {
+        form.style.setProperty("--masthead-height", masthead.offsetHeight + "px");
         form.style.setProperty("--toolbar-height", toolbar.offsetHeight + "px");
-    }).observe(toolbar);
-    new ResizeObserver(updateHeader).observe(masthead);
+        form.style.setProperty("--tabs-height", (languages?.offsetHeight || 0) + "px");
+        updateHeader();
+    });
+    [masthead, toolbar, languages].filter(Boolean).forEach(el => resize.observe(el));
+    if (basics) {
+        const observer = new MutationObserver(updateTitle);
+        const width = new ResizeObserver(updateTitle);
+        basics.querySelectorAll(".field-title").forEach(title => {
+            // A live thumbnail can change the title width without resizing its parent.
+            width.observe(title);
+            title.addEventListener("input", updateTitle);
+            title.addEventListener("change", updateTitle);
+            title.addEventListener("keydown", event => {
+                if (event.key === "Enter" && !event.isComposing) event.preventDefault();
+            });
+        });
+        basics.querySelectorAll(".tab-pane").forEach(pane => observer.observe(pane, { attributeFilter: ["class"] }));
+        const outer = basics.closest(".tab-pane");
+        if (outer) observer.observe(outer, { attributeFilter: ["class"] });
+    }
     updateSummary();
     form.classList.add("edit-ready");
+    if (note) {
+        note.addEventListener("click", event => {
+            const toggle = event.target.closest(".edit-note-toggle");
+            if (toggle) {
+                toggle.setAttribute("aria-expanded", toggle.getAttribute("aria-expanded") !== "true");
+                updateNote();
+            }
+        });
+        new MutationObserver(updateNote).observe(note, { childList: true, subtree: true });
+        new ResizeObserver(updateNote).observe(form);
+        for (const el of [...Object.values(scrollers).flat(), window]) {
+            el?.addEventListener("scroll", updateNote, { passive: true });
+        }
+        updateNote();
+    }
+    updateTitle();
 })();

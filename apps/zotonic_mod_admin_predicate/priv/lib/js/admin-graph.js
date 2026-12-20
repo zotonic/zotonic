@@ -1612,6 +1612,8 @@
   // Toggle whether only path-related elements are visible.
   function setPathOnlyMode(enabled) {
     pathOnlyMode = Boolean(enabled);
+    togglePathOnlyButton?.setAttribute("aria-pressed", String(pathOnlyMode));
+    togglePathOnlyButton?.classList.toggle("is-active", pathOnlyMode);
     if (pathOnlyMode) {
       showActiveNeighborsInPathOnly = false;
     }
@@ -2128,9 +2130,7 @@
   if (togglePathOnlyButton) {
     togglePathOnlyButton.addEventListener("click", () => {
       setPathOnlyMode(!pathOnlyMode);
-      togglePathOnlyButton.classList.toggle("is-active", pathOnlyMode);
     });
-    togglePathOnlyButton.classList.toggle("is-active", pathOnlyMode);
   }
 
   // Adjust the camera zoom with sensible fallbacks.
