@@ -1,161 +1,76 @@
 {% extends "admin_base.tpl" %}
 
-{% block title %}{_ Revisions for _} {{ id.title }}{% endblock %}
+{% block title %}{_ Revisions for _} {{ m.backup_revision.title[id]|escape_check }}{% endblock %}
+
+{% block bodyclass %}admin-revisions-page{% endblock %}
 
 {% block head_extra %}
-	<style type="text/css" nonce="{{ m.req.csp_nonce }}">
-		#revisions label {
-			display: inline-block;
-			height: 20px;
-			width: 20px;
-			text-align: center;
-			margin: 0 0 1px 0;
-			padding: 0;
-		}
-		.diff-omitted {
-			color: #999;
-			color: white;
-		}
-		ins {
-			color: green;
-		}
-		del {
-			color: red;
-		}
-	</style>
+    {% lib "css/admin-revisions.css" %}
 {% endblock %}
 
-
 {% block content %}
-
 {% if not m.backup_revision.can_view[id] %}
     <div class="alert alert-warning" role="alert">{_ You are not allowed to see the revisions. _}</div>
 {% else %}
-	{% with not id.exists as is_deleted %}
-	{% with m.backup_revision.list[id] as revs %}
-		<div class="admin-header">
-        	<h2>
-        		<span class="text-muted">{_ Revisions for _}:</span>
-            {{ m.backup_revision.title[id]|escape|default:_"Untitled" }}
-        	</h2>
-
-	    	{% if id.exists %}
-			    <p>
-		    		<a class="btn btn-default" href="{% url admin_edit_rsc id=id %}">
-		    			{_ Back to the edit page _}
-		    		</a>
-			    </p>
-	    	{% endif %}
-
-		    <p>
-		    	{_ Check and possibly restore an earlier version of your page. _}<br>
-		    	{% trans "Revisions are kept for {n} months." n=m.backup_revision.retention_months %}<br>
-				{% trans "Revisions of active users are kept for {n} days." n=m.backup_revision.user_retention_days %}<br>
-				{% trans "Revisions of deleted users are kept for {n} days." n=m.backup_revision.deleted_user_retention_days %}
-		    </p>
-		</div>
-
-		<div class="row">
-
-			<div class="col-lg-3 col-md-3">
-				<ul class="nav nav-list nav-stacked" id="revisions">
-				{% if id.exists %}
-					<li class="active">
-						<label class="rev-a"><input type="radio" name="a" value="latest" checked /></label>
-						<label class="rev-b"><input type="radio" name="b" value="latest" checked /></label>
-						<span>
-							{{ id.modified|date:"Y-m-d H:i" }}
-							{{ id.modifier_id.title }}
-						</span>
-					</li>
-				{% endif %}
-				{% for rev in revs %}
-					{% if forloop.first %}
-					<li>
-                        <h4>{_ Previous versions _}</h4>
-					</li>
-					{% endif %}
-					<li>
-						<label class="rev-a">
-							<input type="radio" name="a" value="{{ rev.id }}" {% if forloop.first and is_deleted %} checked{% endif %}>
-						</label>
-						<label class="rev-b">
-							<input type="radio" name="b" value="{{ rev.id }}" {% if forloop.first and is_deleted %} checked{% else %}style="visibility: hidden"{% endif %}>
-						</label>
-						<span>
-							{{ rev.created|date:_"Y-m-d H:i" }}
-							{{ rev.user_id.title|default:rev.user_name|escape }}
-						</span>
-					</li>
-				{% endfor %}
-				</ul>
-			</div>
-
-			<div class="col-lg-9 col-md-9">
-				<div id="page-diff" >
-				</div>
-			</div>
-
-		</div>
-
-		{% javascript %}
-		$('#revisions input').change(function(event) {
-			var a = $('#revisions input[name="a"]:checked').val();
-			var b = $('#revisions input[name="b"]:checked').val();
-			var is_show = false;
-			$('#revisions input[name="a"]').each(function() {
-				if ($(this).val() == b) {
-					is_show = true;
-				}
-				if (is_show) {
-					$(this).css({visibility: "visible"});
-				} else {
-					$(this).css({visibility: "hidden"});
-				}
-			});
-			is_show = true;
-			$('#revisions input[name="b"]').each(function() {
-				if (is_show) {
-					$(this).css({visibility: "visible"});
-				} else {
-					$(this).css({visibility: "hidden"});
-				}
-				if ($(this).val() == a) {
-					is_show = false;
-				}
-			});
-
-			if (a == b) {
-				z_notify("rev-diff", {
-					id: {{ id }},
-					a: a,
-					z_delegate: `controller_admin_backup_revision`
-				});
-			} else {
-				z_notify("rev-diff", {
-					id: {{ id  }},
-					a: a,
-					b: b,
-					z_delegate: `controller_admin_backup_revision`
-				});
-			}
-		});
-
-        // Only select a revision already present in this page's authorized list.
-        const requested = new URLSearchParams(window.location.search).get("revision");
-        const versions = $('#revisions input[name="a"]');
-        const selected = versions.filter(function() { return this.value === requested; });
-        if (selected.length) selected.prop("checked", true);
-        versions.filter(":checked").trigger("change");
-		{% endjavascript %}
-	{% endwith %}
-	{% endwith %}
+    <div class="admin-revisions">
+        <header class="revision-header">
+            {% if id.exists %}
+                <a href="{% url admin_edit_rsc id=id %}" title="{_ Back to the edit page _}" aria-label="{_ Back to the edit page _}"><span class="fa fa-arrow-left" aria-hidden="true"></span></a>
+                <span>{{ id.category_id.title }}</span>
+            {% else %}
+                <a href="{% url admin_backup_deleted %}" title="{_ Deleted pages _}" aria-label="{_ Deleted pages _}"><span class="fa fa-arrow-left" aria-hidden="true"></span></a>
+                <strong class="text-danger">{_ Deleted _}</strong>
+            {% endif %}
+            <span>#{{ id }}</span>
+            {% with m.backup_revision.title[id]|default:_"Untitled" as title %}
+                <h2 title="{{ title|escape_check }}">{{ title|escape_check }}</h2>
+            {% endwith %}
+        </header>
+        {% if history.selected %}
+            <div class="revision-layout">
+                <aside>
+                    <h3><span class="fa fa-history" aria-hidden="true"></span> {_ Revisions _}</h3>
+                    <select class="form-control revision-picker" aria-label="{_ Select a revision _}" data-revision-url>
+                        {% for rev in history.list %}
+                            <option value="{% url admin_backup_revision id=id revision=rev.key view=q.view %}" {% if rev.key == history.selected.key %}selected{% endif %}>
+                                {% include "_admin_revision_option.tpl" %}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <nav aria-label="{_ Revisions _}">
+                        {% for rev in history.list %}
+                            {% if rev.day %}<div class="revision-day">{{ rev.created|date:_"j M Y" }}</div>{% endif %}
+                            <a href="{% url admin_backup_revision id=id revision=rev.key view=q.view %}" {% if rev.key == history.selected.key %}aria-current="page"{% endif %}>
+                                <time>{{ rev.created|date:"H:i" }}</time>
+                                <span>{{ rev.user_id.title|default:rev.user_name|default:_"Unknown"|escape_check }}</span>
+                                <small>{% if rev.current %}{_ Current _}{% else %}v{{ rev.version }}{% endif %}</small>
+                            </a>
+                        {% endfor %}
+                    </nav>
+                    <details class="revision-retention">
+                        <summary>{_ Retention _}</summary>
+                        <p>{% trans "Revisions are kept for {n} months." n=m.backup_revision.retention_months %}</p>
+                        <p>{% trans "Revisions of active users are kept for {n} days." n=m.backup_revision.user_retention_days %}</p>
+                        <p>{% trans "Revisions of deleted users are kept for {n} days." n=m.backup_revision.deleted_user_retention_days %}</p>
+                    </details>
+                </aside>
+                <section id="page-diff">
+                    {% if history.unavailable %}
+                        <p class="alert alert-warning" role="alert">{_ The requested revision is unavailable. Select another revision. _}</p>
+                    {% else %}
+                        {% include "_admin_backup_diff.tpl" a=history.selected %}
+                    {% endif %}
+                </section>
+            </div>
+        {% else %}
+            <p class="alert alert-info">{_ No saved revisions are available. _}</p>
+        {% endif %}
+    </div>
 {% endif %}
-
 {% endblock %}
+
+{% block footer %}{% endblock %}
 
 {% block js_extra %}
-	{% lib "js/wdiff.js" "js/modules/z.make_diff.js" %}
+    {% lib "js/admin-revisions.js" %}
 {% endblock %}
-
-

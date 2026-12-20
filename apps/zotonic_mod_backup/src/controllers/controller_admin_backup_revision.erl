@@ -22,12 +22,12 @@
     zotonic_keywords => ["reference", "operator", "controller", "backup_and_restore", "resource", "query"]
 }).
 -moduledoc("
-Shows the admin backup revisions screen where you can see older version for a [resource](/id/doc_glossary#term-resource).
+Compare saved versions of a [resource](/id/doc_glossary#term-resource).
+The URL selects the revision, comparison and saved-page view.
 
 Handled events
 --------------
 
-* The `rev-diff` postback notification compares two selected revisions.
 * `{revert, Args}` restores a selected revision and, when requested, its edges
   and dependent resources.
 ").
@@ -53,31 +53,11 @@ is_authorized(Context) ->
 
 
 process(_Method, _AcceptedCT, _ProvidedCT, Context) ->
-    Vars = [
-        {id, m_rsc:rid(z_context:get_q(<<"id">>, Context), Context)},
-        {page_admin_backup, true}
-    ],
-	Html = z_template:render("admin_backup_revision.tpl", Vars, Context),
-	z_context:output(Html, Context).
-
-
-event(#postback_notify{message= <<"rev-diff">>}, Context) ->
     Id = m_rsc:rid(z_context:get_q(<<"id">>, Context), Context),
-    case m_backup_revision:can_view(Id, Context) of
-        true ->
-            A = z_context:get_q(<<"a">>, Context),
-            B = z_context:get_q(<<"b">>, Context),
-            PropsA = fetch_props(Id, A, Context),
-            PropsB = fetch_props(Id, B, Context),
-            case check_access(PropsA, PropsB, Context) of
-                true ->
-                    update_diff(Id, PropsA, PropsB, Context);
-                false ->
-                    z_render:growl_error(?__("You are not allowed to see the revisions", Context), Context)
-            end;
-        false ->
-            z_render:growl_error(?__("You are not allowed to see the revisions", Context), Context)
-    end;
+    Vars = [{id, Id}, {page_admin_backup, true}, {history, backup_revision_view:load(Id, Context)}],
+    Html = z_template:render("admin_backup_revision.tpl", Vars, Context),
+    z_context:output(Html, Context).
+
 event(#submit{message={revert, Args}}, Context) ->
     Context1 = z_render:wire([
             {unmask, [ {body, true} ]},
@@ -124,67 +104,3 @@ do_revert(Id, RevId, Options, Context) ->
         {error, _} ->
             z_render:growl_error(?__("Sorry, there was an error replacing your page.", Context), Context)
     end.
-
-update_diff(_Id, undefined, undefined, Context) ->
-    Context;
-update_diff(Id, {ok, A}, undefined, Context) ->
-    Vars = [
-        {id, Id},
-        {a, A},
-        {b, undefined},
-        {diff, format_diff(A, #{}, Context)}
-    ],
-    z_render:update("page-diff", #render{template="_admin_backup_diff.tpl", vars=Vars}, Context);
-update_diff(Id, {ok, A}, {ok, B}, Context) ->
-    Vars = [
-        {id, Id},
-        {a, A},
-        {b, B},
-        {diff, format_diff(A, B, Context)}
-    ],
-    z_render:update("page-diff", #render{template="_admin_backup_diff.tpl", vars=Vars}, Context).
-
-
-fetch_props(_Id, undefined, _Context) ->
-    undefined;
-fetch_props(Id, "latest", Context) ->
-    fetch_props(Id, <<"latest">>, Context);
-fetch_props(Id, <<"latest">>, Context) ->
-    {ok, #{
-        <<"id">> => 0,
-        <<"rsc_id">> => Id,
-        <<"user_id">> => m_rsc:p(Id, <<"modifier_id">>, Context),
-        <<"created">> => m_rsc:p(Id, <<"modified">>, Context),
-        <<"version">> => m_rsc:p(Id, <<"version">>, Context),
-        <<"data">> => m_rsc:get(Id, Context)
-    }};
-fetch_props(Id, Rev, Context) ->
-    RevId = z_convert:to_integer(Rev),
-    case m_backup_revision:get_revision(RevId, Context) of
-        {ok, #{ <<"rsc_id">> := RscId }} = Ok when RscId =:= Id ->
-            Ok;
-        _ ->
-            undefined
-    end.
-
-
-check_access(undefined, undefined, _Context) ->
-    true;
-check_access({ok, PropsA}, undefined, Context) ->
-    m_backup_revision:can_view(maps:get(<<"rsc_id">>, PropsA), Context);
-check_access(undefined, {ok, PropsA}, Context) ->
-    m_backup_revision:can_view(maps:get(<<"rsc_id">>, PropsA), Context);
-check_access({ok, PropsA}, {ok, PropsB}, Context) ->
-    case {maps:get(<<"rsc_id">>, PropsA),
-          maps:get(<<"rsc_id">>, PropsB)}
-    of
-        {Id,Id} -> m_backup_revision:can_view(Id, Context);
-        _ -> false
-    end.
-
-
-format_diff(A, B, Context) ->
-    admin_rsc_diff:format(
-                    maps:get(<<"data">>, A, undefined),
-                    maps:get(<<"data">>, B, undefined),
-                    Context).

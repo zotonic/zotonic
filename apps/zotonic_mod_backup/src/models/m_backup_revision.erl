@@ -310,16 +310,16 @@ revert_edges(RscId, Options, Created, Context) ->
             []
     end,
     Edges = Objects ++ Subjects,
-    % Incoming edges are only recovered if the resource currently exists.
+    % Outgoing edges start at this page. Incoming edges end here.
     Recover = lists:foldl(
         fun
-            ({SubjectId, Predicate, ObjectId, false}, Acc) when RevertIn, RscId =:= SubjectId ->
+            ({SubjectId, Predicate, ObjectId, false}, Acc) when RevertOut, RscId =:= SubjectId ->
                 Acc#{ {SubjectId, Predicate, ObjectId} => insert };
-            ({SubjectId, Predicate, ObjectId, true}, Acc) when RevertIn, RscId =:= SubjectId ->
+            ({SubjectId, Predicate, ObjectId, true}, Acc) when RevertOut, RscId =:= SubjectId ->
                 Acc#{ {SubjectId, Predicate, ObjectId} => delete };
-            ({SubjectId, Predicate, ObjectId, false}, Acc) when RevertOut, RscId =:= ObjectId ->
+            ({SubjectId, Predicate, ObjectId, false}, Acc) when RevertIn, RscId =:= ObjectId ->
                 Acc#{ {SubjectId, Predicate, ObjectId} => insert };
-            ({SubjectId, Predicate, ObjectId, true}, Acc) when RevertOut, RscId =:= ObjectId ->
+            ({SubjectId, Predicate, ObjectId, true}, Acc) when RevertIn, RscId =:= ObjectId ->
                 Acc#{ {SubjectId, Predicate, ObjectId} => delete };
             (_E, Acc) ->
                 Acc
@@ -923,6 +923,9 @@ restore_options(RevId, Context) ->
                 {Key, reference_option(Key, Props, Saved, Context)}
                 || Key <- [<<"category_id">>, <<"content_group_id">>] ]),
             References#{
+                <<"created">> => Created,
+                <<"version">> => maps:get(<<"version">>, Props, undefined),
+                <<"changes">> => backup_revision_diff:restore_summary(RscId, Props, Context),
                 <<"is_content_group_required">> => is_content_group_required(Props, Context),
                 <<"media">> => media_preflight(RscId, Created, Context)
             };
