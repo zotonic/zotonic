@@ -37,7 +37,7 @@ Available Model API Paths
 | `get` | `/+user/is_allowed_reset/...` | Return whether the current user may reset 2FA for user `+user` (self or admin-identity edit rights). |
 | `get` | `/mode/...` | Return site-wide 2FA mode from `mod_auth2fa.mode` (`0=optional`, `1=ask`, `2=required`, `3=forced`). |
 | `get` | `/user_mode/...` | Return effective 2FA mode for the current user (site mode combined with ACL user-group `acl_2fa` settings). |
-| `get` | `/session_mode/...` | Return effective 2FA mode for the current session; only username/password and autologon-cookie sessions enforce user mode. |
+| `get` | `/session_mode/...` | Return effective 2FA mode for the current session; local password, passkey and autologon-cookie sessions enforce user mode. |
 | `get` | `/clock_check` | Return clock skew report for payload timestamp (`delta`, `delta_abs`, `delta_acceptable`, `is_ok`). No further lookups. |
 | `get` | `/clock_check/+timestamp/...` | Return clock skew report for explicit `+timestamp` (`delta`, `delta_abs`, `delta_acceptable`, `is_ok`). |
 
@@ -165,9 +165,10 @@ is_allowed_reset(undefined, _Context) ->
 is_allowed_reset(1, Context) ->
     z_acl:user(Context) =:= 1;
 is_allowed_reset(UserId, Context) ->
-    (z_acl:user(Context) =:= UserId)
-    orelse (z_acl:rsc_editable(UserId, Context)
-            andalso z_acl:is_allowed(use, mod_admin_identity, Context)).
+    case z_acl:user(Context) of
+        UserId -> user_mode(Context) < 2;
+        _ -> m_authentication:can_admin_recover(UserId, Context)
+    end.
 
 %% @doc Check if for this session the TOTP dialog has been shown.
 -spec set_totp_requested(Context) -> ok | {error, Reason} when
@@ -198,13 +199,14 @@ mode(Context) ->
         _ -> 0
     end.
 
-%% @doc Check the totp mode for the current session of the user. Only if the
-%% session is authenticated using username_pw we will enforce the 2FA code.
+%% @doc Apply the site and group enrollment policy to all local logins.
 %% 0 = optional, 1 = ask, 2 = required, 3 = forced
 -spec session_mode( z:context() ) -> 0 | 1 | 2 | 3.
 session_mode(Context) ->
     case auth_service(Context) of
         <<"username_pw">> -> user_mode(Context);
+        <<"passkey">> -> user_mode(Context);
+        <<"username_pw_passkey">> -> user_mode(Context);
         <<"autologon_cookie">> -> user_mode(Context);
         _ -> 0
     end.

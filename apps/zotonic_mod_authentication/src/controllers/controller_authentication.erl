@@ -33,6 +33,7 @@ same JSON or UBF representation negotiated by the request.
 -author("Marc Worrell <marc@worrell.nl>").
 
 -export([
+    logon_verified/3, logon_verified/4,
     service_available/1,
     allowed_methods/1,
     content_types_accepted/1,
@@ -41,8 +42,6 @@ same JSON or UBF representation negotiated by the request.
 ]).
 
 -include_lib("zotonic_core/include/zotonic.hrl").
-
--define(RESET_TOKEN_MAXAGE, 48*3600).
 
 service_available(Context) ->
     Context1 = z_context:set_noindex_header(Context),
@@ -127,8 +126,42 @@ handle_cmd(Cmd, _Payload, Context) ->
 
 -spec logon( map(), z:context() ) -> { map(), z:context() }.
 logon(Payload, Context) ->
-    {Result, Context1} = logon_1(z_notifier:first(#logon_submit{ payload = Payload }, Context), Payload, #{}, Context),
-    maybe_add_logon_options(Result, Payload, Context1).
+    CheckContext = z_context:set(auth_password_login, true, Context),
+    case z_notifier:first(#logon_submit{payload = Payload}, CheckContext) of
+        {error, {Reason, UserId}} when Reason =:= need_passcode; Reason =:= passcode ->
+            {Prompt, Ctx} = maybe_add_logon_options(#{status => error, error => Reason}, Payload, Context),
+            second_factor(UserId, Payload, Prompt, Ctx);
+        Checked ->
+            {Result, Context1} = logon_1(Checked, Payload, #{}, Context),
+            maybe_add_logon_options(Result, Payload, Context1)
+    end.
+
+%% Keep the normal passcode prompt if no alternative is available. Only
+%% an opaque session-bound reference may reach the rendered login form.
+second_factor(UserId, #{<<"password">> := Password} = Payload, #{options := Options} = Prompt, Context)
+        when is_binary(Password), is_integer(UserId), UserId > 1 ->
+    case z_acl:user(Context) =:= undefined
+        andalso z_utils:is_empty(maps:get(<<"authuser">>, Payload, undefined))
+        andalso m_authentication:is_valid_password(Password, Context)
+        andalso z_notifier:first({auth_second_factor, UserId}, Context)
+    of
+        {ok, Ref} when is_binary(Ref) ->
+            {Prompt#{options := Options#{second_factor => Ref}}, Context};
+        _ -> {Prompt, Context}
+    end;
+second_factor(_, _, Prompt, Context) ->
+    {Prompt, Context}.
+
+%% @doc Complete a login after a trusted module has verified the credential
+%% and applied the site's authentication checks. No request options are copied.
+-spec logon_verified(pos_integer(), binary(), z:context()) -> {map(), z:context()}.
+logon_verified(UserId, Service, Context) ->
+    logon_verified(UserId, Service, false, Context).
+
+-spec logon_verified(pos_integer(), binary(), boolean(), z:context()) -> {map(), z:context()}.
+logon_verified(UserId, Service, Remember, Context) ->
+    Ctx = z_context:set(auth_service, Service, Context),
+    logon_1({ok, UserId}, #{<<"setautologon">> => Remember}, #{auth_service => Service}, Ctx).
 
 logon_1({ok, UserId}, Payload, AuthOptions, Context) when is_integer(UserId) ->
     case z_auth:logon(UserId, Context) of
@@ -244,6 +277,7 @@ log_logon(UserId, #{ <<"token">> := Token }, Context) when is_binary(Token) ->
 log_logon(UserId, #{}, Context) ->
     ?LOG_NOTICE(#{
         text => <<"Logon of user">>,
+        auth_service => z_context:get(auth_service, Context),
         in => zotonic_mod_authentication,
         audit => auth,
         result => ok,
@@ -461,7 +495,6 @@ change_1(UserId, Username, Password, NewPassword, Passcode, Context) ->
                 {OK, UserId} when OK =:= ok; OK =:= expired ->
                     case reset_1(UserId, Username, NewPassword, LogonPayload, Context) of
                         ok ->
-                            delete_reminder_secret(UserId, Context),
                             Options = z_context:get(auth_options, Context, #{}),
                             Options1 = Options#{
                                 auth_service => <<"username_pw">>
@@ -516,34 +549,12 @@ reset(#{
         ok ->
             case auth_precheck(Username, Context) of
                 ok ->
-                    case get_by_reminder_secret(Secret, Context) of
+                    case recover(Secret, Username, NewPassword, Payload, Context) of
                         {ok, UserId} ->
-                            case m_rsc:p_no_acl(UserId, <<"is_published">>, Context) of
-                                true ->
-                                    case m_identity:get_username(UserId, Context) of
-                                        undefined ->
-                                            ?LOG_ERROR(#{
-                                                text => <<"Password reset for user without username">>,
-                                                in => zotonic_mod_authentication,
-                                                audit => auth,
-                                                result => error,
-                                                reason => no_username,
-                                                user_id => UserId
-                                            }),
-                                            { #{ status => error, error => username }, Context };
-                                        Username ->
-                                            case reset_1(UserId, Username, NewPassword, Payload, Context) of
-                                                ok ->
-                                                    logon_1({ok, UserId}, Payload, #{}, Context);
-                                                {error, Reason} ->
-                                                    { #{ status => error, error => Reason }, Context }
-                                            end
-                                    end;
-                                false ->
-                                    { #{ status => error, error => user_not_enabled }, Context }
-                            end;
-                        undefined ->
-                            { #{ status => error, error => unknown_code }, Context }
+                            z_notifier:notify_sync({auth_recovered, UserId, password}, Context),
+                            logon_1({ok, UserId}, Payload, #{}, Context);
+                        {error, Reason} ->
+                            { #{ status => error, error => Reason }, Context }
                     end;
                 {error, ratelimit} ->
                     { #{ status => error, error => ratelimit }, Context };
@@ -560,6 +571,34 @@ reset(_Payload, Context) ->
         message => <<"Missing one of: secret, username, password, passcode">>
     }, Context }.
 
+
+%% Hold the reminder and its authorizing identity through the password
+%% write, cookie rotation and reminder deletion. Failed checks roll back,
+%% so a second-factor retry can still use the same link.
+recover(Secret, Username, Password, Payload, Context) ->
+    Result = z_db:transaction(fun(Ctx) ->
+        case m_authentication:get_by_reminder_secret(Secret, Ctx) of
+            {ok, UserId} ->
+                case z_db:q_row(
+                    "select i.key, r.is_published from identity i join rsc r on r.id=i.rsc_id
+                     where i.type='username_pw' and i.rsc_id=$1 for update of i", [UserId], Ctx)
+                of
+                    {Username, true} ->
+                        case reset_1(UserId, Username, Password, Payload, Ctx) of
+                            ok -> {ok, UserId};
+                            {error, Reason} -> {rollback, {reset, Reason}}
+                        end;
+                    {Username, false} -> {error, user_not_enabled};
+                    _ -> {error, unknown_code}
+                end;
+            undefined -> {error, unknown_code}
+        end
+    end, Context),
+    case Result of
+        {rollback, {reset, Reason}} -> {error, Reason};
+        {rollback, _} -> {error, error};
+        Other -> Other
+    end.
 
 reset_1(UserId, Username, Password, Payload, Context) ->
     case auth_postcheck(UserId, Payload, Context) of
@@ -641,7 +680,7 @@ return_status(Payload, Context) ->
 check_reminder_secret(#{ <<"secret">> := Secret, <<"username">> := Username }, Context) when is_binary(Secret), is_binary(Username) ->
     case z_notifier:first( #auth_reset{ username = Username }, Context ) of
         Ok when Ok =:= undefined; Ok =:= ok ->
-            case get_by_reminder_secret(Secret, Context) of
+            case m_authentication:get_by_reminder_secret(Secret, Context) of
                 {ok, UserId} ->
                     case m_identity:get_username(UserId, Context) of
                         FoundUsername when FoundUsername =:= Username ->
@@ -689,36 +728,6 @@ check_reminder_secret(_Payload, _Context) ->
         error => args,
         message => <<"Missing username and/or secret">>
     }.
-
-get_by_reminder_secret(Code, Context) ->
-    MaxAge = case z_convert:to_integer( m_config:get_value(mod_authentication, reset_token_maxage, Context) ) of
-        undefined -> ?RESET_TOKEN_MAXAGE;
-        MA -> MA
-    end,
-    case m_identity:lookup_by_type_and_key(logon_reminder_secret, Code, Context) of
-        undefined ->
-            undefined;
-        Row ->
-            {rsc_id, UserId} = proplists:lookup(rsc_id, Row),
-            {modified, Modified} = proplists:lookup(modified, Row),
-            ModifiedTm = z_datetime:datetime_to_timestamp(Modified),
-            case z_datetime:timestamp() < ModifiedTm + MaxAge of
-                true ->
-                    {ok, UserId};
-                false ->
-                    ?LOG_INFO(#{
-                        text => <<"Accessing expired reminder secret for user">>,
-                        in => zotonic_mod_authentication,
-                        audit => auth,
-                        result => warning,
-                        reason => expired_secret,
-                        user_id => UserId
-                    }),
-                    delete_reminder_secret(UserId, Context),
-                    undefined
-            end
-    end.
-
 %% @doc Delete the reminder secret of the user
 delete_reminder_secret(Id, Context) ->
     m_identity:delete_by_type(Id, logon_reminder_secret, Context).

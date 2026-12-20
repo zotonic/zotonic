@@ -1,0 +1,455 @@
+// Copyright 2026 Marc Worrell
+// SPDX-License-Identifier: Apache-2.0
+// Run only through Zotonic's testsandbox. Credentials arrive on a private pipe.
+import { strict as assert } from "node:assert";
+import { spawn } from "node:child_process";
+import { EventEmitter, once } from "node:events";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { createInterface } from "node:readline";
+import { setTimeout as delay } from "node:timers/promises";
+
+import { firefoxArgs, firefoxPage } from "./firefox.mjs";
+
+const executable = process.env.CHROME_BIN || (process.platform === "darwin"
+    ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "chromium");
+
+// DevTools pipe frames are NUL-delimited JSON. Only commands have IDs.
+// Never expose browser control over a listening socket.
+function devtools(chrome, events) {
+    const pending = new Map();
+    let buffer = "";
+    let sequence = 0;
+    chrome.stdio[4].setEncoding("utf8").on("data", chunk => {
+        const frames = (buffer + chunk).split("\0");
+        buffer = frames.pop();
+        for (const frame of frames) {
+            const { id, result, error, method, sessionId } = JSON.parse(frame);
+            if (method === "Page.loadEventFired") events.emit("loaded:" + sessionId);
+            pending.get(id)?.(result, error);
+            pending.delete(id);
+        }
+    });
+    chrome.once("exit", () => {
+        for (const reply of pending.values()) reply(null, { message: "Chrome exited" });
+        pending.clear();
+    });
+    return (method, params = {}, sessionId) => new Promise((resolve, reject) => {
+        const id = ++sequence;
+        const timer = setTimeout(() => {
+            pending.delete(id);
+            reject(new Error(method + " timed out"));
+        }, 20000);
+        pending.set(id, (result, error) => {
+            clearTimeout(timer);
+            if (error) reject(new Error(method + ": " + error.message));
+            else resolve(result);
+        });
+        chrome.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + "\0");
+    });
+}
+
+async function chromePage(chrome, origin) {
+    const events = new EventEmitter();
+    const send = devtools(chrome, events);
+    const {targetId} = await send("Target.createTarget", {url: "about:blank"});
+    let {sessionId} = await send("Target.attachToTarget", {targetId, flatten: true});
+    const page = (method, params) => send(method, params, sessionId);
+    const evaluate = async (fn, ...args) => {
+        const {result, exceptionDetails} = await page("Runtime.evaluate", {
+            expression: "(" + fn + ")(..." + JSON.stringify(args) + ")",
+            awaitPromise: true, returnByValue: true, userGesture: true
+        });
+        if (exceptionDetails) throw new Error(exceptionDetails.exception?.description || exceptionDetails.text);
+        return result.value;
+    };
+    const loaded = () => once(events, "loaded:" + sessionId, {signal: AbortSignal.timeout(15000)});
+    const visit = async path => {
+        const [, nav] = await Promise.all([loaded(), page("Page.navigate", {url: origin + path})]);
+        if (nav.errorText) throw new Error(nav.errorText);
+        assert.equal(await evaluate(() => location.origin), origin);
+    };
+    await page("Page.enable");
+    await page("Network.enable");
+    await page("Network.setBlockedURLs", {urls: ["*maskable_icon*", "*manifest.json*"]});
+    await page("WebAuthn.enable", {enableUI: false});
+    await page("WebAuthn.addVirtualAuthenticator", {options: {
+        protocol: "ctap2", transport: "internal", hasResidentKey: true,
+        hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true
+    }});
+    const switchContext = async () => {
+        const ownerSession = sessionId;
+        const {browserContextId} = await send("Target.createBrowserContext");
+        const other = await send("Target.createTarget", {url: "about:blank", browserContextId});
+        ({sessionId} = await send("Target.attachToTarget", {targetId: other.targetId, flatten: true}));
+        await page("Page.enable");
+        await page("Network.enable");
+        await page("Network.setBlockedURLs", {urls: ["*maskable_icon*", "*manifest.json*"]});
+        return async () => {
+            sessionId = ownerSession;
+            await send("Target.disposeBrowserContext", {browserContextId});
+        };
+    };
+    return {evaluate, visit, switchContext};
+}
+
+async function test(browser, profile, {origin, username, password, passcode, recover, reset, replacement, firefox, signup, fallback}) {
+    assert.match(origin, /^https:\/\/localhost(:\d+)?$/);
+    const {evaluate, visit, switchContext} = firefox
+        ? await firefoxPage(profile, origin)
+        : await chromePage(browser, origin);
+    await visit("/robots.txt");
+    const begin = (withHeader) => evaluate(async flag => {
+        const headers = {"Content-Type": "application/json"};
+        if (flag) headers["X-Zotonic-Passkey"] = "1";
+        const response = await fetch("/zotonic-passkey", {
+            method: "POST", headers, body: JSON.stringify({cmd: "begin"})
+        });
+        return response.ok ? (await response.json()).error : response.status;
+    }, withHeader);
+    assert.equal(await begin(true), 403, "Anonymous registration must fail");
+    const auth = cmd => evaluate(async cmd => {
+        const response = await fetch("/zotonic-auth", {
+            method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
+            body: JSON.stringify({cmd})
+        });
+        const status = await response.json();
+        return [status.is_authenticated, status.username, status.options?.auth_service];
+    }, cmd);
+    const openLogin = async () => {
+        // Log out from a static page so the session worker cannot race
+        // Page.navigate with its own redirect on logoff.
+        await visit("/robots.txt");
+        assert.equal((await auth("logoff"))[0], false);
+        await visit("/logon?p=%2Flogon%2Fpasskeys");
+    };
+    const passkeyLogin = async expected => {
+        await openLogin();
+        for (let i = 0; i < 100; i++) {
+            if (await evaluate(() => !!document.querySelector("[data-passkey-submit]"))) break;
+            await delay(100);
+        }
+        // A revoked key still exists on the authenticator. Verify that the
+        // server sees and rejects its assertion, then rejects a replay.
+        if (!expected) await evaluate(() => {
+            const send = window.fetch.bind(window);
+            window.fetch = async (url, opts) => {
+                const response = await send(url, opts);
+                if (typeof url === "string" && url.includes("zotonic-passkey") &&
+                        JSON.parse(opts.body).cmd === "login_finish") {
+                    const replay = await send(url, opts);
+                    window.loginErrors = [(await response.clone().json()).error, (await replay.json()).error];
+                }
+                return response;
+            };
+        });
+        await evaluate(() => document.querySelector("[data-passkey-submit]").click());
+        for (let i = 0; i < 120; i++) {
+            await delay(100);
+            const state = await evaluate(() => ({
+                success: !!document.querySelector("#passkey-manager") && document.readyState === "complete",
+                error: document.querySelector('[data-passkey-login] [role="alert"]')?.textContent
+            })).catch(() => undefined);
+            if (state?.success || state?.error) {
+                assert.equal(state.success, expected, state.error || "Unexpected passkey login");
+                if (expected) assert.deepEqual(await auth("status"), [true, username, "passkey"]);
+                else {
+                    assert.deepEqual(await evaluate(() => window.loginErrors), ["failed", "invalid_challenge"]);
+                    assert.equal((await auth("status"))[0], false);
+                }
+                return;
+            }
+        }
+        throw new Error("Passkey login did not complete");
+    };
+    const change = async (action, label) => {
+        const before = await evaluate(() => performance.timeOrigin);
+        await evaluate((action, label, password, passcode) => {
+            document.querySelector('[data-action="' + action + '"]').click();
+            if (label) document.querySelector("#passkey-name").value = label;
+            if (password) document.querySelector("#passkey-password").value = password;
+            else if (document.querySelector("#passkey-password")) throw new Error("Unexpected password prompt");
+            if (passcode) document.querySelector("#passkey-code").value = passcode;
+            document.querySelector("#passkey-form").requestSubmit();
+        }, action, label, signup ? null : password, passcode);
+        for (let i = 0; i < 100; i++) {
+            await delay(120);
+            const status = await evaluate(() => ({
+                start: performance.timeOrigin, ready: document.readyState,
+                error: document.querySelector("#passkey-error")?.textContent,
+                names: [...document.querySelectorAll("#passkey-manager [data-id] h3")].map(h => h.textContent)
+            })).catch(() => undefined);
+            if (status?.error) throw new Error(action + ": " + status.error + " " + JSON.stringify(await evaluate(() => window.lastCommand)));
+            if (status?.ready === "complete" && status.start !== before) {
+                assert.deepEqual(status.names, label ? [label] : []);
+                return;
+            }
+        }
+        throw new Error(action + " did not complete");
+    };
+    const ownerId = async () => {
+        const owner = await evaluate(async () => {
+            const response = await fetch("/zotonic-auth", {
+                method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
+                body: JSON.stringify({cmd: "status"})
+            });
+            return (await response.json()).user_id;
+        });
+        assert.ok(owner > 1);
+        return owner;
+    };
+    const adminLogin = async () => {
+        assert.equal(await evaluate(async () => {
+            const response = await fetch("/zotonic-auth", {
+                method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
+                body: JSON.stringify({cmd: "logon", username: "admin", password: "admin"})
+            });
+            return (await response.json()).user_id;
+        }), 1);
+    };
+    const recovery = async recover => {
+        const path = "/logon/passkeys/revoke/" + recover;
+        if (recover) {
+            await visit(path);
+            assert.equal(await evaluate(() => !!document.querySelector("#passkey-recovery")), false);
+        }
+        await visit("/robots.txt");
+        const restore = await switchContext();
+        await visit("/robots.txt");
+        if (reset) {
+            const submitReset = () => evaluate(async (username, password, secret) => {
+                const response = await fetch("/zotonic-auth", {
+                    method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
+                    body: JSON.stringify({cmd: "reset", username, password, secret, passcode: ""})
+                });
+                const status = await response.json();
+                return status.error || status.is_authenticated;
+            }, username, replacement, reset);
+            const attempts = await Promise.all([submitReset(), submitReset()]);
+            assert.equal(attempts.filter(result => result === true).length, 1);
+            assert.ok(attempts.includes("unknown_code"));
+            assert.equal(await submitReset(), "unknown_code");
+        } else {
+            await adminLogin();
+            await visit(path);
+            await evaluate(() => {
+                const form = document.querySelector("#passkey-recovery");
+                document.querySelector("#recovery-password").value = "admin";
+                if (form.checkValidity()) throw new Error("Missing required confirmation");
+                document.querySelector("#recovery-confirm").click();
+                form.requestSubmit();
+            });
+            for (let i = 0; i < 100; i++) {
+                await delay(100);
+                if (await evaluate(() => !document.querySelector("#recovery-done").hidden)) break;
+            }
+            assert.equal(await evaluate(() => document.querySelector("#recovery-done").hidden), false);
+        }
+        assert.equal((await auth("status"))[0], true);
+        await restore();
+        assert.equal((await auth("status"))[0], false, "Owner session survived recovery");
+    };
+    if (signup) {
+        const wait = async selector => {
+            for (let i = 0; i < 100; i++) {
+                if (await evaluate(s => !!document.querySelector(s), selector).catch(() => false)) return;
+                await delay(120);
+            }
+            const details = await evaluate(() => document.body.innerText.slice(-400));
+            throw new Error("Missing " + selector + " " + details.replaceAll("\n", " "));
+        };
+        await visit("/signup?p=%2Flogon%2Fpasskeys");
+        await wait("#signup-email-input");
+        const code = once(lines, "line", {signal: AbortSignal.timeout(20000)});
+        await evaluate(email => {
+            document.querySelector("#signup-email-input").value = email;
+            document.querySelector("#signup_form").requestSubmit();
+        }, username);
+        await wait("#signup-code-input");
+        await evaluate(value => {
+            document.querySelector("#signup-code-input").value = value;
+            document.querySelector("#signup_form_step2").requestSubmit();
+        }, (await code)[0]);
+        await wait("#signup-use-passkey:not([hidden])");
+        assert.ok(await evaluate(() => document.querySelector("#password").required));
+        await evaluate(() => document.querySelector("#signup-use-passkey").click());
+        await wait("#signup-create-passkey");
+        if (fallback) {
+            await evaluate(() => document.querySelector("#signup-use-password").click());
+            await wait("#signup_form_step3 #password");
+        }
+        await evaluate(password => {
+            const form = document.querySelector("#signup_form_step3");
+            if (password) form.elements.password.value = password;
+            else if (form.elements.password) throw new Error("Unexpected password input");
+            for (const name of ["name_first", "name_surname"]) {
+                if (form.elements[name]) form.elements[name].value = "Tester";
+            }
+            if (!form.elements.signup_tos_agree.required) throw new Error("Missing terms");
+            form.elements.signup_tos_agree.click();
+            if (!password) document.querySelector("#signup-create-passkey").click();
+        }, fallback ? password : null);
+        if (!fallback) await wait("#signup-passkey-ready:not([hidden])");
+        await evaluate(() => document.querySelector("#signup_form_step3").requestSubmit());
+        await wait("#passkey-manager");
+        if (fallback) {
+            assert.deepEqual(await auth("status"), [true, username, "username_pw"]);
+            return;
+        }
+        assert.deepEqual(await auth("status"), [true, username, "passkey"]);
+        await passkeyLogin(true);
+        await change("rename", "First passkey");
+        await assert.rejects(change("remove", null), /Restore a working password/);
+        if (!firefox) {
+            const owner = await ownerId();
+            await recovery(owner);
+            await passkeyLogin(false);
+        }
+        return;
+    }
+    const login = await evaluate(async (username, password, passcode) => {
+        const result = await fetch("/zotonic-auth", {
+            method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
+            body: JSON.stringify({cmd: "logon", username, password, passcode})
+        });
+        const status = await result.json();
+        return status.is_authenticated || status.error;
+    }, username, password, passcode);
+    assert.equal(login, true, "Sandbox login failed");
+    await visit("/logon/sessions");
+    assert.ok(await evaluate(() => document.querySelector('a[href*="/logon/passkeys"]') !== null),
+        "Missing account settings link");
+    await visit("/logon/passkeys");
+    assert.ok(await evaluate(() => document.querySelector("#passkey-add:enabled") !== null),
+        "Passkey management unavailable");
+    assert.equal(await begin(false), 403, "Missing custom header must fail");
+    assert.equal(await begin(true), "reauthenticate", "Session alone must not authorize registration");
+    // Intercept the real finish response once, then resend that exact request.
+    await evaluate(() => {
+        const create = navigator.credentials.create.bind(navigator.credentials);
+        navigator.credentials.create = async options => {
+            try { return await create(options); }
+            catch (e) { window.lastCommand = ["create", e.name, e.message]; throw e; }
+        };
+        const send = window.fetch.bind(window);
+        window.fetch = async (url, opts) => {
+            const response = await send(url, opts);
+            if (typeof url !== "string" || !url.includes("zotonic-passkey")) return response;
+            const cmd = JSON.parse(opts.body).cmd;
+            window.lastCommand = [cmd, response.status, (await response.clone().json()).error];
+            if (cmd === "finish") {
+                const replay = await send(url, opts);
+                sessionStorage.setItem("replay", (await replay.json()).error);
+            }
+            return response;
+        };
+    });
+    await change("add", "Browser key");
+    assert.equal(await evaluate(() => sessionStorage.getItem("replay")), "invalid_challenge");
+    await change("rename", "Key <test> & laptop");
+    if (passcode) {
+        const waitFor = async selector => {
+            for (let i = 0; i < 120; i++) {
+                if (await evaluate(s => !!document.querySelector(s), selector).catch(() => false)) return;
+                await delay(100);
+            }
+            throw new Error("Missing " + selector);
+        };
+        await openLogin();
+        await waitFor("#logon_form #username");
+        const twoSteps = await evaluate(username => {
+            const form = document.querySelector("#logon_form");
+            form.elements.username.value = username;
+            if (!form.elements.is_username_check) return false;
+            form.requestSubmit();
+            return true;
+        }, username);
+        if (twoSteps) await waitFor("#logon_form:not(:has([name=is_username_check])) #password");
+        await evaluate(password => {
+            const form = document.querySelector("#logon_form");
+            form.elements.password.value = password;
+            form.requestSubmit();
+        }, password);
+        await waitFor("[data-second-factor] [data-passkey-submit]");
+        assert.equal((await auth("status"))[0], false, "Password alone authenticated");
+        assert.ok(await evaluate(() => !!document.querySelector("#logon_form #passcode:required")));
+        await evaluate(() => {
+            const send = window.fetch.bind(window);
+            window.fetch = async (url, opts) => {
+                const response = await send(url, opts);
+                if (typeof url === "string" && url.includes("zotonic-passkey") &&
+                        JSON.parse(opts.body).cmd === "second_options") {
+                    const options = (await response.clone().json()).publicKey;
+                    sessionStorage.setItem("allowedKeys", options.allowCredentials.length);
+                }
+                return response;
+            };
+            document.querySelector("[data-second-factor] [data-passkey-submit]").click();
+        });
+        await waitFor("#passkey-manager");
+        assert.equal(await evaluate(() => sessionStorage.getItem("allowedKeys")), "1");
+        assert.deepEqual(await auth("status"), [true, username, "username_pw_passkey"]);
+        const owner = await ownerId();
+        await visit("/robots.txt");
+        const restore = await switchContext();
+        await visit("/robots.txt");
+        await adminLogin();
+        await visit("/admin/edit/" + owner);
+        await waitFor("#auth2fa button");
+        await evaluate(() => document.querySelector("#auth2fa button").click());
+        await waitFor("[data-auth2fa-remove] input[name=password]:required");
+        const submit = password => evaluate(password => {
+            const form = document.querySelector("[data-auth2fa-remove]");
+            form.elements.password.value = password;
+            form.requestSubmit();
+        }, password);
+        await submit("incorrect");
+        await waitFor("[data-auth2fa-remove] .text-danger:not([style*='none'])");
+        await submit("admin");
+        await waitFor("body:not(:has([data-auth2fa-remove]))");
+        assert.equal((await auth("status"))[0], true);
+        await restore();
+        assert.equal((await auth("status"))[0], false, "Owner session survived TOTP reset");
+        return;
+    }
+    await passkeyLogin(true);
+    if (recover || reset) {
+        await recovery(recover);
+    } else {
+        await change("remove", null);
+    }
+    await passkeyLogin(!!reset);
+}
+
+const lines = createInterface({input: process.stdin});
+const [input] = await once(lines, "line");
+
+const profile = await mkdtemp(join(tmpdir(), "zotonic-passkey-"));
+const params = JSON.parse(input);
+const firefox = process.env.FIREFOX_BIN || (process.platform === "darwin"
+    ? "/Applications/Firefox.app/Contents/MacOS/firefox" : "firefox");
+const browser = params.firefox
+    ? spawn(firefox, await firefoxArgs(profile), {stdio: "ignore"})
+    : spawn(executable, [
+    "--headless", "--no-first-run", "--disable-background-networking", "--allow-insecure-localhost",
+    "--user-data-dir=" + profile, "--remote-debugging-pipe", "about:blank"
+], {stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"]});
+try {
+    await once(browser, "spawn");
+    await test(browser, profile, params);
+    console.log("PASS Zotonic passkey registration, replay rejection, rename, login and revocation");
+} finally {
+    if (browser.pid && browser.exitCode === null && browser.signalCode === null) {
+        const exited = once(browser, "exit");
+        browser.kill();
+        await Promise.race([exited, delay(3000, undefined, {ref: false})]);
+        if (browser.signalCode === null && browser.exitCode === null) {
+            browser.kill("SIGKILL");
+            await exited;
+        }
+    }
+    lines.close();
+    process.stdin.unref();
+    await rm(profile, {recursive: true, force: true, maxRetries: 3});
+}

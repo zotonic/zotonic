@@ -46,6 +46,8 @@ Available Model API Paths
 
 -behaviour(zotonic_model).
 
+-define(RESET_TOKEN_MAXAGE, 48*3600).
+
 -export([
     m_get/3,
     m_post/3,
@@ -56,6 +58,9 @@ Available Model API Paths
 
     send_reminder/2,
     set_reminder_secret/2,
+    get_by_reminder_secret/2,
+    can_admin_recover/2,
+    reauthenticate/2,
 
     auth_token/2,
     cookie_token/2,
@@ -261,7 +266,7 @@ handle_auth_confirm(Auth, Url, Context) ->
                 in => zotonic_mod_authentication,
                 result => error,
                 reason => no_auth,
-                auth => Auth
+                service => Auth#auth_validated.service
             }),
             {error, nohandler};
         {ok, UserId} ->
@@ -282,7 +287,7 @@ handle_auth_confirm(Auth, Url, Context) ->
                         in => zotonic_mod_authentication,
                         result => error,
                         reason => Reason,
-                        auth => Auth
+                        service => Auth#auth_validated.service
                     }),
                     Err
             end;
@@ -292,7 +297,7 @@ handle_auth_confirm(Auth, Url, Context) ->
                 in => zotonic_mod_authentication,
                 result => error,
                 reason => Reason,
-                auth => Auth
+                service => Auth#auth_validated.service
             }),
             {error, signup}
     end.
@@ -330,8 +335,44 @@ auth_checked(Username, IsAccepted, Context) when is_binary(Username) ->
     z_notifier:first(#auth_checked{ username = Username, is_accepted = IsAccepted }, Context).
 
 
-%% @doc Send password reminders to everybody with the given email address in one of their
-%% registered email-identities. The email is sent to the primary email address of the user.
+%% Recovery of another account requires an enabled identity administrator
+%% in a direct writable session. Callers must also verify fresh credentials.
+-spec can_admin_recover(term(), z:context()) -> boolean().
+can_admin_recover(User, Context) when is_integer(User), User > 1, User =< 2147483647 ->
+    Actor = z_acl:user(Context),
+    Options = z_context:get(auth_options, Context, #{}),
+    is_integer(Actor) andalso Actor =/= User
+        andalso not z_acl:is_sudo(Context)
+        andalso not z_acl:is_read_only(Context)
+        andalso not maps:is_key(sudo_user_id, Options)
+        andalso not lists:member(maps:get(auth_service, Options, undefined), [<<"sudo">>, <<"autologon_cookie">>])
+        andalso z_auth:is_enabled(Actor, Context)
+        andalso z_acl:is_allowed(use, mod_admin_identity, Context)
+        andalso z_acl:rsc_editable(User, Context);
+can_admin_recover(_, _) -> false.
+
+%% Reuse the normal password, rate-limit and TOTP checks. Never forward
+%% client-supplied usernames, account IDs, or TOTP enrollment parameters.
+-spec reauthenticate(map(), z:context()) -> {ok, binary()} | {error, atom()}.
+reauthenticate(#{<<"password">> := Password} = Request, Context)
+        when is_binary(Password), byte_size(Password) > 0, byte_size(Password) =< 1024 ->
+    UserId = z_acl:user(Context),
+    Username = case UserId of
+        1 -> <<"admin">>;
+        _ -> m_identity:get_username(UserId, Context)
+    end,
+    Code = maps:get(<<"passcode">>, Request, <<>>),
+    Payload = #{<<"username">> => Username, <<"password">> => Password, <<"passcode">> => Code},
+    case is_binary(Username) andalso is_binary(Code) andalso byte_size(Code) =< 32 andalso
+            z_notifier:first(#logon_submit{payload = Payload}, Context) of
+        {ok, UserId} -> {ok, Username};
+        {error, ratelimit} -> {error, ratelimit};
+        _ -> {error, reauthenticate}
+    end;
+reauthenticate(_, _) -> {error, reauthenticate}.
+
+%% @doc Send reset links only to the requested, verified email identity.
+%% Keep the public response independent of account existence.
 -spec request_reminder( map(), z:context() ) -> {ok, map()} | {error, email}.
 request_reminder(Payload, Context) ->
     case maps:find(<<"email">>, Payload) of
@@ -367,30 +408,14 @@ request_reminder(Payload, Context) ->
             {error, email}
     end.
 
-%% @doc Find all users with a certain email address or username identity. The email
-%% address is already normalized.
--spec lookup_email_identities(EmailOrUsername, Context) -> UserIds when
-    EmailOrUsername :: binary(),
-    Context :: z:context(),
-    UserIds :: [ m_rsc:resource_id() ].
-lookup_email_identities(<<>>, _Context) ->
-    [];
-lookup_email_identities(EmailOrUsername, Context) ->
-    Es = m_identity:lookup_by_type_and_key_multi(email, EmailOrUsername, Context),
-    Us = m_identity:lookup_by_type_and_key_multi(username_pw, EmailOrUsername, Context),
-    RscIds = lists:usort([ proplists:get_value(rsc_id, Row) || Row <- Es ++ Us ]),
-    lists:filter(
-        fun (RscId) ->
-            case m_identity:get_username(RscId, Context) of
-                undefined -> false;
-                <<"admin">> -> false;
-                _ -> true
-            end
-        end,
-        RscIds).
+lookup_email_identities(Email, Context) ->
+    [ Id || {Id} <- z_db:q(
+        "select distinct e.rsc_id from identity e
+         join identity u on u.rsc_id=e.rsc_id and u.type='username_pw'
+         where e.type='email' and e.key=$1 collate ucs_basic and e.is_verified
+           and e.rsc_id <> 1 and u.key <> 'admin'", [Email], Context) ].
 
-
-%% @doc Email a reset code to the user.
+%% @doc Explicit reminder requests use the verified primary address.
 send_reminder(Id, Context) ->
     Email = m_rsc:p_no_acl(Id, <<"email_raw">>, Context),
     send_reminder(Id, Email, Context).
@@ -406,48 +431,64 @@ send_reminder(1, _Email, _Context) ->
     }),
     {error, admin};
 send_reminder(undefined, Email, Context) ->
-    send_password_reset_email(Email, <<>>, undefined, [], Context);
+    send_password_reset_email(Email, [], Context);
 send_reminder(Id, Email, Context) ->
-    PrefEmail = case m_rsc:p_no_acl(Id, <<"email_raw">>, Context) of
-        undefined -> Email;
-        <<>> -> Email;
-        E -> m_identity:normalize_key(email, E)
-    end,
-    case m_identity:get_username(Id, Context) of
-        undefined ->
-            send_reminder(undefined, Email, Context);
-        Username when Username =/= <<"admin">> ->
-            Vars = [
-                {recipient_id, Id},
-                {id, Id},
-                {secret, set_reminder_secret(Id, Context)},
-                {username, Username},
-                {email, PrefEmail}
-            ],
-            ContextUser = z_acl:logon(Id, Context),
-            send_password_reset_email(Email, Username, Id, Vars, ContextUser),
-            case Email of
-                PrefEmail -> ok;
-                _ ->
-                    send_password_reset_email(PrefEmail, Username, Id, Vars, ContextUser)
-            end
+    Address = m_identity:normalize_key(email, Email),
+    case z_db:q_row(
+        "select e.id, u.key from identity e
+         join identity u on u.rsc_id=e.rsc_id and u.type='username_pw'
+         where e.rsc_id=$1 and e.type='email' and e.key=$2 collate ucs_basic
+           and e.is_verified and u.key <> 'admin'", [Id, Address], Context)
+    of
+        undefined -> {error, noemail};
+        {Identity, Username} ->
+            Code = set_reminder_secret(Id, {email, Identity, Address}, Context),
+            Vars = [{recipient_id, Id}, {id, Id}, {secret, Code},
+                    {username, Username}, {email, Address}],
+            send_password_reset_email(Address, Vars, z_acl:logon(Id, Context))
     end.
 
-%% Send and log sending the password reset email
-send_password_reset_email(Email, Username, Id, Vars, Context) ->
-    z:info(
-      "Sending password reset email for user ~s(~p) to ~s", [Username, Id, Email],
-      [ {module, ?MODULE} ],
-      Context),
+send_password_reset_email(Email, Vars, Context) ->
     z_email:send_render(Email, "email_password_reset.tpl", Vars, Context).
 
-%% @doc Set the unique reminder code for the account.
--spec set_reminder_secret( m_rsc:resource_id(), z:context() ) -> binary().
+%% @doc Only for a successful login with an expired password. Mailed
+%% links always carry the identity that authorized delivery.
+-spec set_reminder_secret(m_rsc:resource_id(), z:context()) -> binary().
 set_reminder_secret(Id, Context) ->
-    Code = z_ids:id(24),
-    ok = m_identity:set_by_type(Id, <<"logon_reminder_secret">>, Code, Context),
+    set_reminder_secret(Id, expired_password, Context).
+
+set_reminder_secret(Id, Proof, Context) ->
+    Code = binary:encode_hex(crypto:strong_rand_bytes(24), lowercase),
+    ok = m_identity:set_by_type(Id, <<"logon_reminder_secret">>, Code, Proof, Context),
     Code.
 
+
+%% @doc Validate the proof and hold the rows until transaction end.
+%% A standalone lookup is a preview only. Recheck inside the reset transaction.
+-spec get_by_reminder_secret(binary(), z:context()) -> {ok, pos_integer()} | undefined.
+get_by_reminder_secret(Code, Context) ->
+    MaxAge = case z_convert:to_integer( m_config:get_value(mod_authentication, reset_token_maxage, Context) ) of
+        undefined -> ?RESET_TOKEN_MAXAGE;
+        MA -> MA
+    end,
+    case z_db:q_row(
+        "select rsc_id, propb from identity
+         where type='logon_reminder_secret' and key=$1 collate ucs_basic
+           and modified > clock_timestamp() - $2::integer * interval '1 second'
+         for update", [Code, MaxAge], Context)
+    of
+        {UserId, expired_password} -> {ok, UserId};
+        {UserId, {email, Id, Address}} ->
+            case z_db:q1(
+                "select true from identity where id=$1 and rsc_id=$2 and type='email'
+                   and key=$3 collate ucs_basic and is_verified for share",
+                [Id, UserId, Address], Context)
+            of
+                true -> {ok, UserId};
+                _ -> undefined
+            end;
+        _ -> undefined
+    end.
 
 %% @doc If authentication was possible, then return auth tokens and cookie url.
 -spec auth_tokens( map(), z:context() ) -> {ok, map()} | {error, term()}.

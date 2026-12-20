@@ -1,0 +1,8 @@
+%% -*- mode: erlang -*-
+[
+    {passkey_manage, ["logon", "passkeys"], controller_template,
+        [{template, <<"auth_passkeys.tpl">>}, {acl, is_auth}, nocache, seo_noindex, notrack]},
+    {passkey_revoke, ["logon", "passkeys", "revoke", id], controller_template,
+        [{template, <<"auth_passkey_revoke.tpl">>}, {acl, is_auth}, nocache, seo_noindex, notrack]},
+    {passkey_api, ["zotonic-passkey"], controller_auth_passkey, [sensitive, notrack]}
+].

@@ -22,6 +22,7 @@
 </nav>
 
 <h1>{_ Sessions overview _}</h1>
+{% all include "_sessions_user_actions.tpl" %}
 
 <p>
     {_ On this page you can see the recent logins and the active sessions for your account: _}

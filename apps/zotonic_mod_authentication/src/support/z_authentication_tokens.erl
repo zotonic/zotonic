@@ -427,14 +427,12 @@ decode_onetime_token(OnetimeToken, Context) ->
                         _ ->
                             {error, user_secret}
                     end;
-                {ok, Unexpected} ->
+                {ok, _Unexpected} ->
                     ?LOG_ERROR(#{
-                        text => <<"authentication: token mismatch from sid">>,
+                        text => <<"authentication: one-time token mismatch">>,
                         in => zotonic_mod_authentication,
                         result => error,
-                        reason => token_mismatch,
-                        sid => SId,
-                        unexpected => Unexpected
+                        reason => token_mismatch
                     }),
                     {error, mismatch};
                 {error, Reason} = Error ->

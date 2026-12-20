@@ -1,0 +1,128 @@
+%% Copyright 2026 Marc Worrell
+%% SPDX-License-Identifier: Apache-2.0
+-module(auth_passkey_signup_tests).
+-include_lib("eunit/include/eunit.hrl").
+-include_lib("zotonic_core/include/zotonic.hrl").
+
+signup_test_() ->
+    {setup, fun setup/0, fun cleanup/1, fun({C, _}) ->
+        [{"Rollback if the first credential cannot be stored", {timeout, 30, fun() -> rollback(C) end}} |
+         [{atom_to_list(Engine), {timeout, 95, fun() -> browser(Engine, C) end}}
+         || {Engine, Flag} <- [{chrome, "ZOTONIC_PASSKEY_BROWSER"}, {firefox, "ZOTONIC_PASSKEY_FIREFOX"},
+                               {password_fallback, "ZOTONIC_PASSKEY_BROWSER"}],
+            os:getenv(Flag) =:= "1"]]
+    end}.
+
+setup() ->
+    ok = z_sites_manager:await_startup(zotonic_site_testsandbox),
+    C = z_context:new(zotonic_site_testsandbox),
+    Activate = [M || M <- [mod_signup, mod_auth_passkey], not z_module_manager:active(M, C)],
+    [ok = z_module_manager:activate_await(M, C) || M <- Activate],
+    ok = z_module_manager:upgrade_await(C),
+    ok = await_signup_templates(C, 100),
+    {C, Activate}.
+
+%% Module activation can overlap an earlier asynchronous index scan.
+%% Wait for the optional credential choice before opening a browser.
+await_signup_templates(C, Remaining) ->
+    case z_module_indexer:find(template, <<"_signup_credential_choice.tpl">>, C) of
+        {ok, _} -> ok;
+        {error, enoent} when Remaining > 0 ->
+            case Remaining rem 10 of
+                0 -> z_module_indexer:reindex(C);
+                _ -> ok
+            end,
+            timer:sleep(100),
+            await_signup_templates(C, Remaining - 1);
+        {error, enoent} -> error(signup_template_missing)
+    end.
+
+cleanup({C, Activate}) ->
+    [z_module_manager:deactivate(M, C) || M <- lists:reverse(Activate)],
+    ok.
+
+rollback(C) ->
+    Email = <<"rollback-signup@example.com">>,
+    Props = #{<<"email">> => Email, <<"title">> => <<"Test signup">>},
+    Identities = [{identity, {username_pw, {Email, passkey}, true, true}},
+                  {identity, {email, Email, false, true}}],
+    Self = self(),
+    Store = fun(Id, _) -> Self ! {attempted, Id}, {error, duplicate_credential} end,
+    ?assertEqual({error, invalid_passkey}, mod_signup:signup_with_passkey(Props, Identities, Store, C)),
+    receive
+        {attempted, Id} ->
+            ?assertEqual(false, z_db:q1("select exists(select 1 from rsc where id=$1)", [Id], C))
+    after 1000 -> error(no_store_attempt)
+    end,
+    ?assertEqual(undefined, m_identity:lookup_by_username(Email, C)),
+    ?assertEqual([], m_identity:lookup_users_by_verified_type_and_key(email, Email, C)),
+    ?assertEqual({error, invalid_passkey}, mod_signup:signup_with_passkey(Props,
+        [{user_id, 1} | Identities], Store, C)).
+
+browser(password_fallback, C) ->
+    Admin = z_acl:logon(1, C),
+    Previous = m_config:get_value(mod_authentication, password_disable_leak_check, C),
+    try
+        ok = m_config:set_value(mod_authentication, password_disable_leak_check, <<"1">>, Admin),
+        run(password_fallback, C)
+    after
+        case Previous of
+            undefined -> m_config:delete(mod_authentication, password_disable_leak_check, Admin);
+            _ -> m_config:set_value(mod_authentication, password_disable_leak_check, Previous, Admin)
+        end
+    end;
+browser(Engine, C) -> run(Engine, C).
+
+run(Engine, C) ->
+    Email = <<"signup-", (binary:encode_hex(crypto:strong_rand_bytes(8), lowercase))/binary, "@example.com">>,
+    {ok, #{origins := [Origin]}} = z_auth_passkey:rp(C),
+    Parent = self(),
+    ok = meck:new(z_email, [passthrough, no_link]),
+    try
+        ok = meck:expect(z_email, send, fun
+            (#email{to = To, html_tpl = "email_signup_code.tpl", vars = Vars}, _) when To =:= Email ->
+                Parent ! {code, proplists:get_value(code, Vars)},
+                {ok, <<"mock">>};
+            (_, _) -> {ok, <<"mock">>}
+        end),
+        Script = filename:absname("apps/zotonic_mod_auth_passkey/test/browser/manage.mjs"),
+        Port = open_port({spawn_executable, os:find_executable("node")},
+                         [binary, exit_status, use_stdio, stderr_to_stdout, {args, [Script]}]),
+        Password = <<"Aa9!", (binary:encode_hex(crypto:strong_rand_bytes(16)))/binary>>,
+        Params = #{origin => Origin, username => Email, signup => true, firefox => Engine =:= firefox,
+                   fallback => Engine =:= password_fallback, password => Password},
+        true = port_command(Port, [json:encode(Params), $\n]),
+        wait_browser(Port),
+        [Identity] = m_identity:lookup_users_by_verified_type_and_key(email, Email, C),
+        User = proplists:get_value(rsc_id, Identity),
+        case Engine of
+            password_fallback ->
+                ?assertEqual({ok, User}, m_identity:check_username_pw(Email, Password, C)),
+                ?assertEqual(0, z_db:q1("select count(*) from auth_passkey where rsc_id=$1", [User], C));
+            _ ->
+                ?assertEqual(false, m_auth_passkey:password_available(User, C)),
+                ?assertEqual(Engine =:= chrome,
+                    z_db:q1("select revoked is not null from auth_passkey where rsc_id=$1", [User], C)),
+                ?assertMatch({error, _}, m_identity:check_username_pw(Email, Password, C)),
+                ?assertEqual(1, z_db:q1("select count(*) from auth_passkey where rsc_id=$1 and last_used is not null",
+                                       [User], C))
+        end
+    after
+        meck:unload(z_email),
+        [m_rsc:delete(proplists:get_value(rsc_id, I), z_acl:logon(1, C)) || I <- m_identity:lookup_users_by_verified_type_and_key(email, Email, C)]
+    end.
+
+wait_browser(Port) ->
+    receive
+        {code, Code} ->
+            true = port_command(Port, [z_convert:to_binary(Code), $\n]),
+            wait_browser(Port);
+        {Port, {data, Data}} ->
+            io:format("~ts", [Data]),
+            wait_browser(Port);
+        {Port, {exit_status, 0}} -> ok;
+        {Port, {exit_status, N}} -> error({browser_exit, N})
+    after 80000 ->
+        port_close(Port),
+        error(browser_timeout)
+    end.

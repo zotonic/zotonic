@@ -888,6 +888,11 @@ flush_idn(RscId, Context) ->
 notify(RscId, Action, Type, Key, IsVerified, Context) ->
     flush(RscId, Context),
     Type1 = z_convert:to_binary(Type),
+    % Complete credential cleanup before the username can be reused.
+    case {Action, Type1} of
+        {delete, <<"username_pw">>} -> z_notifier:notify_sync({auth_account_removed, RscId}, Context);
+        _ -> ok
+    end,
     z_mqtt:publish(
         [ <<"model">>, <<"identity">>, <<"event">>, RscId, Type1 ],
         #{
@@ -957,7 +962,7 @@ ensure_username_pw_1(Id, Username, Context) ->
 -spec reset_password(UserId, Context) -> ok | {error, Reason} when
     UserId :: m_rsc:resource(),
     Context :: z:context(),
-    Reason :: enoent | eacces | nouser.
+    Reason :: enoent | eacces | nouser | database.
 reset_password(undefined, _Context) ->
     {error, enoent};
 reset_password(?ACL_ADMIN_USER_ID, Context) ->
@@ -976,15 +981,18 @@ reset_password(UserId, Context)  when is_integer(UserId) ->
         true ->
             NewPassword = z_ids:password(),
             Hash = hash(NewPassword),
-            case z_db:q("
-                update identity
-                set propb = $2
-                where rsc_id = $1
-                  and type = 'username_pw'",
-                [ UserId, ?DB_PROPS(Hash) ],
-                Context)
-            of
-                0 ->
+            %% Keep the reset marker until set_username_pw_trans/4 installs
+            %% a chosen password. The random hash cannot serve as a fallback.
+            case z_db:transaction(fun(Ctx) ->
+                ok = delete_by_type(UserId, logon_reminder_secret, Ctx),
+                case z_db:q("update identity set propb=$2, prop1='password_reset'
+                             where rsc_id=$1 and type='username_pw'",
+                            [UserId, ?DB_PROPS(Hash)], Ctx) of
+                    0 -> {rollback, nouser};
+                    1 -> reset_auth_tokens(UserId, Ctx)
+                end
+            end, Context) of
+                {rollback, nouser} ->
                     ?LOG_WARNING(#{
                         in => zotonic_core,
                         text => <<"Password reset of user, but no username_pw identity">>,
@@ -994,8 +1002,10 @@ reset_password(UserId, Context)  when is_integer(UserId) ->
                         user => UserId
                     }),
                     {error, nouser};
-                1 ->
-                    reset_auth_tokens(UserId, Context),
+                {rollback, _} ->
+                    {error, database};
+                ok ->
+                    z_notifier:notify_sync({auth_recovered, UserId, password}, Context),
                     notify(UserId, update, <<"username_pw">>, undefined, true, Context),
                     ?LOG_INFO(#{
                         in => zotonic_core,
@@ -1144,7 +1154,8 @@ check_username_pw_do(Username, Password, QueryArgs, Context) when is_map(QueryAr
     NormalizedUsername = normalize_key(username_pw, Username),
     case z_notifier:first(#auth_precheck{ username =  NormalizedUsername }, Context) of
         Ok when Ok =:= ok; Ok =:= undefined ->
-            case post_check( check_username_pw_1(NormalizedUsername, Password, Context), QueryArgs, Context ) of
+            PasswordResult = check_username_pw_1(NormalizedUsername, Password, Context),
+            case post_check(PasswordResult, QueryArgs, Context) of
                 {ok, RscId} ->
                     z_notifier:notify_sync(
                         #auth_checked{
@@ -1164,7 +1175,7 @@ check_username_pw_do(Username, Password, QueryArgs, Context) when is_map(QueryAr
                         Context),
                     {error, {expired, RscId}};
                 {error, need_passcode} = Error ->
-                    Error;
+                    password_prompt(Error, PasswordResult, Context);
                 {error, set_passcode} = Error ->
                     Error;
                 Error ->
@@ -1175,11 +1186,21 @@ check_username_pw_do(Username, Password, QueryArgs, Context) when is_map(QueryAr
                             is_accepted = false
                         },
                         Context),
-                    Error
+                    password_prompt(Error, PasswordResult, Context)
             end;
         {error, _} = Error ->
             Error
     end.
+
+%% Only the login controller needs the verified account for a second
+%% factor. Never infer it from a submitted name, even on a TOTP retry.
+password_prompt({error, Reason} = Error, {ok, UserId}, Context)
+        when Reason =:= need_passcode; Reason =:= passcode ->
+    case z_context:get(auth_password_login, Context) of
+        true -> {error, {Reason, UserId}};
+        _ -> Error
+    end;
+password_prompt(Error, _, _) -> Error.
 
 post_check({ok, RscId}, QueryArgs, Context) ->
     case z_notifier:first(#auth_postcheck{ id = RscId, query_args = QueryArgs }, Context) of
@@ -2154,6 +2175,9 @@ set_propb_1(IdnId, PropB, Context) ->
     end.
 
 
+%% A username reserved by passwordless signup has no local password.
+check_hash(_, _, _, undefined, _) ->
+    {error, password};
 check_hash(RscId, Username, Password, Hash, Context) ->
     PwMatch = #identity_password_match{
         rsc_id = RscId,

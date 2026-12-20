@@ -1,5 +1,5 @@
 {# Step 3 of the signup.
- # Request the user's name, email address, username and password.
+ # Request the user's name, email address, username and authentication method.
  #}
 <p class="clearfix">
     <strong>{{ email|escape }}</strong>
@@ -18,9 +18,12 @@
             show_signup_name_prefix|default_if_none:m.signup.config.show_signup_name_prefix,
             show_signup_name_last|default_if_none:m.signup.config.show_signup_name_last
        as show_signup_name_first, show_signup_name_prefix, show_signup_name_last %}
+    {% if is_code_checked and not signup_props.user_id and not m.acl.user %}
+        {% all include "_signup_credential_choice.tpl" %}
+    {% endif %}
     {% wire id="signup_form_step3"
             type="submit"
-            postback={signup_email_step3 email=email page=page props=props signup_props=signup_props form_fields=signup_form_fields
+            postback={signup_email_step3 passkey_ref=passkey_ref email=email page=page props=props signup_props=signup_props form_fields=signup_form_fields
                 show_signup_name_first=show_signup_name_first
                 show_signup_name_prefix=show_signup_name_prefix
                 show_signup_name_last=show_signup_name_last}
@@ -99,6 +102,9 @@
                 {% endblock %}
             {% endif %}
 
+            {% if passkey_ref %}
+                {% include "_signup_passkey.tpl" %}
+            {% else %}
             {% block signup_form_fields_password %}
                 <div class="form-group" id="signup_password">
                     <label for="password" class="control-label">{_ Password _}</label>
@@ -149,6 +155,8 @@
                     {% endjavascript %}
                 </p>
             {% endblock %}
+
+            {% endif %}
 
             {% block signup_form_fields_tos %}
                 <input type="hidden" name="signup_terms_token" value="{{ m.authentication_terms.signup_token|escape }}">

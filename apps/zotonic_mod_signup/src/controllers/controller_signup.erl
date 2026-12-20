@@ -120,6 +120,15 @@ override the shape of the final step. It uses the configuration exposed through
 `m.signup.config.username_equals_email` to decide whether the username is hidden
 and equal to the email address, or entered separately by the user.
 
+Passkey alternative
+-------------------
+
+When `mod_auth_passkey` is active, a new user can choose a passkey after
+email verification. The signed `signup_method` postback switches the final
+form. The signed `passkey_ref` selects verification instead of password
+validation. Only a verified registration can create a passwordless account.
+Terms, profile fields, identity checks and one-time login still apply.
+
 Email address confirmation
 --------------------------
 
@@ -591,6 +600,20 @@ event(#submit{ message={signup_email_step2, Args} }, Context) ->
                     ]}
                 ], Context1)
     end;
+event(#postback{message={signup_method, Args}}, Context) ->
+    % These arguments are signed by the verified step-three form.
+    {email, Email} = proplists:lookup(email, Args),
+    Vars = [{is_code_checked, true} | proplists:delete(method, Args)],
+    case proplists:get_value(method, Args) of
+        password -> render_method(Vars, Context);
+        passkey ->
+            case z_notifier:first({signup_passkey, begin_registration, Email}, Context) of
+                {ok, Ref, Options} ->
+                    render_method([{passkey_ref, Ref}, {passkey_options, iolist_to_binary(json:encode(Options))} | Vars], Context);
+                _ ->
+                    z_render:growl_error(?__("Could not start passkey registration. Please try again.", Context), Context)
+            end
+    end;
 event(#submit{ message={signup_email_step3, Args} }, Context) ->
     % Check:
     % - check the email address in the args with the email address in the post data
@@ -605,7 +628,8 @@ event(#submit{ message={signup_email_step3, Args} }, Context) ->
                     FormProps1 = FormProps#{
                         <<"email">> => Email
                     },
-                    SignupProps = fetch_signup_props(Email, XsSignupProps, Context),
+                    PasskeyRef = proplists:get_value(passkey_ref, Args),
+                    SignupProps = fetch_signup_props(Email, XsSignupProps, PasskeyRef, Context),
                     % Check uniqueness of the username and email again
                     UsernameCheck = username_idn_check(SignupProps, Context),
                     EmailCheck = email_idn_check(SignupProps, Context),
@@ -626,7 +650,7 @@ event(#submit{ message={signup_email_step3, Args} }, Context) ->
                             % All ok - do the signup
                             TermsToken = z_context:get_q(<<"signup_terms_token">>, Context),
                             SignupResult = case m_authentication_terms:validate_signup(TermsToken, Context) of
-                                ok -> signup(FormProps1, SignupProps, Page, Context);
+                                ok -> signup(FormProps1, SignupProps, PasskeyRef, Page, Context);
                                 {error, _} -> {error, terms_changed}
                             end,
                             case SignupResult of
@@ -639,6 +663,8 @@ event(#submit{ message={signup_email_step3, Args} }, Context) ->
                                         ], ContextError);
                                 {error, terms_changed} ->
                                     z_render:growl_error(?__("The terms have changed. Please reload this page and review them before signing up.", Context), Context);
+                                {error, invalid_passkey} ->
+                                    z_render:wire({show, [{target, "signup_error_passkey"}]}, Context);
                                 {error, username} ->
                                     z_render:wire([
                                             {hide, [ {target, <<".signup-error">>} ]},
@@ -768,11 +794,18 @@ form_props(Args, Context) ->
         FormFields),
     {FormProps, XsSignupProps}.
 
+render_method(Vars, Context) ->
+    z_render:update("signup-email-step3",
+                    #render{template = "_signup_with_email_step3.tpl", vars = Vars}, Context).
+
 %% Fetch the signup identities. Either from the XsSignupProps passed by the signup
 %% caller, or from the query arguments.
-fetch_signup_props(Email, XsSignupProps, Context) ->
+fetch_signup_props(Email, XsSignupProps, PasskeyRef, Context) ->
     Username = normalize_username(z_context:get_q(<<"username">>, Context)),
-    Password = z_string:trim(z_context:get_q_validated(<<"password">>, Context)),
+    Password = case PasskeyRef of
+        Ref when is_binary(Ref), byte_size(Ref) =:= 43 -> passkey;
+        _ -> z_string:trim(z_context:get_q_validated(<<"password">>, Context))
+    end,
     SignupProps = [
         {identity, {username_pw, {Username, Password}, true, true}}
         | XsSignupProps
@@ -840,11 +873,21 @@ find_identity(Type, [{identity, {IdnType, _, _, _} = Idn} | _]) when Type =:= Id
 find_identity(Type, [_ | SignupProps])  ->
     find_identity(Type, SignupProps).
 
-%% @doc Sign up a new user. Check if the identity is available.
-signup(Props, SignupProps, Page, Context) ->
+create_account(#{<<"email">> := Email} = Props, SignupProps, Ref, Context)
+        when is_binary(Ref), byte_size(Ref) =:= 43 ->
+    Json = z_context:get_q(<<"signup_credential">>, Context),
+    case z_notifier:first({signup_passkey, finish, Email, Ref, Json}, Context) of
+        {ok, Store} when is_function(Store, 2) ->
+            mod_signup:signup_with_passkey(Props, SignupProps, Store, Context);
+        _ -> {error, invalid_passkey}
+    end;
+create_account(Props, SignupProps, _, Context) ->
     UserId = proplists:get_value(user_id, SignupProps),
     SignupProps1 = proplists:delete(user_id, SignupProps),
-    case mod_signup:signup_existing(UserId, Props, SignupProps1, false, Context) of
+    mod_signup:signup_existing(UserId, Props, SignupProps1, false, Context).
+
+signup(Props, SignupProps, PasskeyRef, Page, Context) ->
+    case create_account(Props, SignupProps, PasskeyRef, Context) of
         {ok, NewUserId} ->
             ensure_published(NewUserId, z_acl:sudo(Context)),
             {ok, ContextUser} = z_auth:logon(NewUserId, Context),
@@ -862,6 +905,8 @@ signup(Props, SignupProps, Page, Context) ->
                     #{
                         % TODO: determine which identity was used for the signup
                     };
+                {username_pw, {Username, passkey}, true, true} ->
+                    #{auth_service => <<"passkey">>, auth_service_uid => Username};
                 {username_pw, {Username, _Password}, _IsUnique, _IsVerified} ->
                     #{
                         auth_service => <<"username_pw">>,

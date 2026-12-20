@@ -72,9 +72,17 @@ The public email signup is staged:
 3. The visitor enters the code. A valid code is deleted and the final account
    details form is rendered.
 4. The final form posts resource fields and signup identities. The controller
-   rechecks username and email uniqueness, calls `signup_existing/5`, logs the
-   new user on, and sends a one-time authentication token to the client auth
-   model for the browser redirect.
+   rechecks username and email uniqueness and validates the displayed terms.
+   Password signup uses `signup_existing/5`. With `mod_auth_passkey` enabled,
+   a new user can instead create a passkey. The final form uses a signed
+   challenge reference and `signup_with_passkey/4` commits the new account
+   and verified key together. Both paths log the new user on and send a
+   one-time authentication token to the client auth model for the redirect.
+
+For passkey signup, the identity in the signup notifications is
+`{username_pw, {Username, passkey}, true, true}`. The atom identifies the
+method to observers. The database reserves the username with no password
+hash. Site-specific signup checks should account for this case.
 
 The lower level `#signup{}` notification and `signup/4` API skip the staged
 email-code controller flow. They still run the signup preflight checks, insert
@@ -329,6 +337,7 @@ This module handles the following notifier callbacks:
 
     signup/4,
     signup_existing/5,
+    signup_with_passkey/4,
     request_verification/2
 ]).
 
@@ -586,17 +595,58 @@ check_identity(UserId, [_|Idents], Context) ->
     check_identity(UserId, Idents, Context).
 
 
+%% @doc Create only a new account. Store is supplied by the verifier, never
+%% by the browser. Do not send signup notifications until the key is durable.
+signup_with_passkey(#{<<"email">> := Email} = Props, SignupProps, Store, Context)
+        when is_function(Store, 2) ->
+    maybe
+        undefined ?= z_acl:user(Context),
+        undefined ?= proplists:get_value(user_id, SignupProps),
+        {ok, #{<<"email">> := Email} = P, S} ?= check_signup(Props, SignupProps, Context),
+        undefined ?= proplists:get_value(user_id, S),
+        [{username_pw, {Username, passkey}, true, true}] ?=
+            [I || {identity, {username_pw, _, _, _} = I} <- S],
+        true ?= lists:member({identity, {email, Email, false, true}}, S),
+        {ok, Id} ?= z_db:transaction(fun(Ctx) ->
+            create_passkey_user(P, S, Email, Username, Store, Ctx)
+        end, Context),
+        signup_complete(Id, true, P, S, signup_context(Id, Context))
+    else
+        {error, _} = Error -> Error;
+        _ -> {error, invalid_passkey}
+    end.
+
+create_passkey_user(Props, SignupProps, Email, Username, Store, Context) ->
+    % Serialize parallel final forms for the same verified email address.
+    _ = z_db:q1("select pg_advisory_xact_lock(hashtext($1))",
+                [m_identity:normalize_key(email, Email)], Context),
+    maybe
+        [] ?= m_identity:lookup_users_by_verified_type_and_key(email, Email, Context),
+        {ok, Id} ?= insert_or_update(undefined, props_to_rsc(Props, true, Context), Context),
+        Ctx = signup_context(Id, Context),
+        {ok, _} ?= m_identity:insert_unique(Id, username_pw, Username, [{is_verified, true}], Ctx),
+        [ensure_identity(Id, I, Ctx) || {identity, {Type, _, _, _} = I} <- SignupProps, Type =/= username_pw],
+        true ?= m_identity:is_email_verified(Id, Ctx),
+        {ok, _} ?= Store(Id, Ctx),
+        {ok, Id}
+    else
+        _ -> {rollback, invalid_passkey}
+    end.
+
+signup_context(Id, Context) ->
+    LoggedIn = z_acl:logon(Id, Context),
+    case m_rsc:p_no_acl(Id, <<"creator_id">>, Context) of
+        Id -> z_acl:sudo(LoggedIn);
+        _ -> LoggedIn
+    end.
+
 %% @doc Insert or update a new user, return the user id on success. Assume all args are ok as we did
 %% a preflight check and users sign up slowly (ie. no race condition)
 do_signup(UserId, Props, SignupProps, RequestConfirm, Context) ->
     IsVerified = not RequestConfirm orelse has_verified_identity(SignupProps),
     case insert_or_update(UserId, props_to_rsc(Props, IsVerified, Context), Context) of
         {ok, NewUserId} ->
-            ContextLogon = z_acl:logon(NewUserId, Context),
-            ContextUser = case m_rsc:p_no_acl(NewUserId, <<"creator_id">>, Context) of
-                NewUserId -> z_acl:sudo(ContextLogon);
-                _ -> ContextLogon
-            end,
+            ContextUser = signup_context(NewUserId, Context),
             ensure_identities(NewUserId, SignupProps, ContextUser),
             case IsVerified of
                 false ->
@@ -604,16 +654,19 @@ do_signup(UserId, Props, SignupProps, RequestConfirm, Context) ->
                         proplists:get_value(ready_page, SignupProps), ContextUser);
                 true -> ok
             end,
-            z_notifier:notify_sync(#signup_done{id=NewUserId, is_verified=IsVerified, props=Props, signup_props=SignupProps}, ContextUser),
-            case IsVerified of
-                true -> z_notifier:map(#signup_confirm{id=NewUserId}, ContextUser);
-                false -> nop
-            end,
-            maybe_add_depiction(NewUserId, Props, ContextUser),
-            {ok, NewUserId};
+            signup_complete(NewUserId, IsVerified, Props, SignupProps, ContextUser);
         {error, Reason} ->
             {error, Reason}
     end.
+
+signup_complete(NewUserId, IsVerified, Props, SignupProps, ContextUser) ->
+    z_notifier:notify_sync(#signup_done{id=NewUserId, is_verified=IsVerified, props=Props, signup_props=SignupProps}, ContextUser),
+    case IsVerified of
+        true -> z_notifier:map(#signup_confirm{id=NewUserId}, ContextUser);
+        false -> nop
+    end,
+    maybe_add_depiction(NewUserId, Props, ContextUser),
+    {ok, NewUserId}.
 
 %% @doc Optionally add a depiction using the 'depiction_url' in the user's props
 -spec maybe_add_depiction( UserId :: m_rsc:resource_id(), map(), z:context() ) -> ok | {error, term()}.

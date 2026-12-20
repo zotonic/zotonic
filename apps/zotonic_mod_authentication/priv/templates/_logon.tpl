@@ -26,3 +26,4 @@ style_boxed: creates a background around the form
 
 {% worker name="auth-ui" src="js/zotonic.auth-ui.worker.js" %}
 
+{% all include "_logon_scripts.tpl" %}
