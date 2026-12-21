@@ -346,11 +346,11 @@ run_cmd_task(Cmd, RunOpts, Opts) ->
                     [] ->
                         ok;
                     StdErr ->
-                        ?LOG_ERROR(#{
-                            text => <<"Unexpected output from run of command task">>,
+                        ?LOG_WARNING(#{
+                            text => <<"Command succeeded with output on stderr">>,
                             in => zotonic_core,
                             command => Cmd,
-                            result => error,
+                            result => ok,
                             reason => iolist_to_binary(StdErr)
                         }),
                         ok

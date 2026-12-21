@@ -258,7 +258,7 @@ model.present = function(data) {
             }
             is_next = true;
         } else {
-            console.log("Fileuploader request without files ", data.upload);
+            console.error("Fileuploader request without files");
             self.publish(data.response_topic, { status: "error", error: "No files" });
         }
     } else if (data.delete_upload) {
@@ -336,7 +336,11 @@ model.present = function(data) {
             r.cancelled = true;
             r.uploads.forEach(f => self.publish("bridge/origin/model/fileuploader/post/delete/" + f.upload, {}));
             // failed - publish message to failure topic
-            console.error("fileuploader failed", r);
+            // Requests contain signed postbacks, form fields and reuse tokens.
+            // Raw server errors can also contain request data.
+            const reason = ["eacces", "file_not_allowed", "too_large"].includes(r.error)
+                ? r.error : "upload_failed";
+            console.error("fileuploader failed", reason, r.error_count);
             if (r.failure_topic) {
                 self.publish(r.failure_topic, {...r.failure_msg, error: r.error});
             }

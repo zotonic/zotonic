@@ -2,7 +2,7 @@
 
 {% block title %}{_ Edit _} “{{ id.title|default:id.short_title }}”{% endblock %}
 
-{% block bodyclass %}edit-page cg-{{ id.content_group_id.name }} {% for cat,_ in id.is_a %}cat-{{ cat }} {% endfor %} name-{{ id.name }}{% endblock %}
+{% block bodyclass %}edit-page admin-resource-editor cg-{{ id.content_group_id.name }} {% for cat,_ in id.is_a %}cat-{{ cat }} {% endfor %} name-{{ id.name }}{% endblock %}
 
 {% block bodyattr %} data-rsc-id="{{ id.id }}" {% endblock %}
 
@@ -17,14 +17,6 @@
         </div>
     {% endif %}
 
-    <div id="edit_admin_header">
-        {% include "_admin_edit_header.tpl" %}
-    </div>
-
-    {% live template="_admin_edit_parent_collections.tpl" topic={subject id=id predicate="haspart"} id=id %}
-
-    {% include "_admin_authoritative_info.tpl" %}
-
     {% block admin_edit_form_pre %}{% endblock %}
 
     {% wire
@@ -37,35 +29,38 @@
             id=id
         }
     %}
-    <form id="rscform" method="post" action="postback" class="form do_formdirty">
-    	<input type="hidden" name="id" value="{{ id }}" />
+    <form id="rscform" data-edit-view="content" method="post" action="postback" class="form do_formdirty">
+        <input type="hidden" name="id" value="{{ id }}" />
         {% include "_admin_edit_version.tpl" id=id %}
 
-    	<div class="rscform-columns">
-    		<div id="poststuff">
+        {% include "_admin_edit_content_publish.tpl" %}
+
+        <div class="rscform-columns">
+            <div id="poststuff">
                 <div id="translation-tabs" class="minimalTabs">
                     {% include "_admin_translation_tabs.tpl" prefix=#prefix r_language=r_language top %}
                 </div>
 
                 {% block admin_edit_form_top %}{% endblock %}
-    			{% catinclude "_admin_edit_main_parts.tpl" id %}
-    		</div>
+                {% catinclude "_admin_edit_main_parts.tpl" id editorial %}
+            </div>
 
-    		<div id="sidebar">
-    			{% catinclude "_admin_edit_sidebar_parts.tpl" id %}
-    		</div>
-    	</div>
+            <div id="sidebar">
+                {% catinclude "_admin_edit_sidebar_parts.tpl" id %}
+            </div>
+        </div>
     </form>
 
     {% block admin_edit_form_post %}{% endblock %}
 
-    </div>
-
+    {% lib "js/admin-edit-layout.js" %}
     {% include "_admin_edit_preview.tpl" %}
     {% include "_admin_edit_preview_context.tpl" %}
     {% include "_admin_edit_js.tpl" %}
 {% endblock %}
 
 {% block editor %}
-	{% include "_editor.tpl" %}
+    {% include "_editor.tpl" %}
 {% endblock %}
+
+{% block footer %}{% endblock %}

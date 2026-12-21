@@ -30,12 +30,12 @@ data. An export consists of a data provider and an encoder:
 
 * The data provider supplies a header and rows. It can be a module named in the
   dispatch rule, or a set of observers for the export notifications.
-* The encoder turns those values into CSV, XLSX, JSON, Atom, RSS, JSON Feed, iCalendar, BERT, or
+* The encoder turns those values into CSV, XLSX, JSON, Atom, RSS, JSON Feed, iCalendar, or
   UBF output.
 
 The response is streamed by `controller_export_resource` or `controller_export`.
-Most encoders can emit rows immediately. XLSX and BERT collect their rows and
-create the final document in the footer phase.
+Most encoders can emit rows immediately. XLSX collects its rows and
+creates the final document in the footer phase.
 
 
 Syndication feeds
@@ -113,7 +113,7 @@ separate site settings according to how the encoder uses memory:
 | Configuration | Default | Formats |
 | --- | --- | --- |
 | `mod_export.query_max_rows_streaming` | 50,000 | CSV, JSON, Atom, RSS, JSON Feed, ICS and UBF; emit rows incrementally. |
-| `mod_export.query_max_rows_non_streaming` | 1,000 anonymous / 20,000 logged in | XLSX and BERT; buffer the complete export before producing the final file. |
+| `mod_export.query_max_rows_non_streaming` | 1,000 anonymous / 20,000 logged in | XLSX buffers the complete export before producing the final file. |
 
 Set positive integers in Admin's configuration editor. Missing, invalid, zero
 or negative values use the corresponding default. Request `page` selects a page and `pagelen` can
@@ -149,7 +149,7 @@ adds export content types to the View menu on admin edit pages and adds an Expor
 block. Both a single resource and a
 [query resource](/id/doc_developerguide_search#guide-query-resources) can be
 exported. Query export pages default to at most 50,000 resources for streaming
-formats; XLSX/BERT default to 1,000 for anonymous users and 20,000 for logged-in
+formats; XLSX defaults to 1,000 for anonymous users and 20,000 for logged-in
 users. An explicit configuration overrides either default.
 
 
@@ -403,7 +403,6 @@ Export formats
 | `rss` | `application/rss+xml` | RSS 2.0, using category-specific `rss/entry.tpl` templates. |
 | `jsonfeed` | `application/feed+json` | JSON Feed 1.1, with visible resource ids as rows. Downloads use `.json`. |
 | `ics` | `text/calendar` | iCalendar stream rendered with `ical/feed_start.tpl` and `ical/entry.tpl`. |
-| `bert` | `application/x-bert` | Erlang external term containing full resource maps for integer resource-id rows. |
 | `ubf` | `text/x-ubf` | UBF stream containing resource maps for integer resource-id rows. |
 
 For XLSX presentation metadata, wrap a value with
@@ -444,7 +443,7 @@ This module handles the following notifier callbacks:
         key => query_max_rows_non_streaming,
         type => integer,
         default => 1000,
-        description => "Maximum rows per query export page for XLSX and BERT, which buffer the complete export. "
+        description => "Maximum rows per query export page for XLSX, which buffers the complete export. "
                        "Must be positive; missing or invalid values use 1000 for anonymous users and 20000 for logged-in users. "
                        "An explicit value applies to both. Does not affect the feed page cap of 100."
     }

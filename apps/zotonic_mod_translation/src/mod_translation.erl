@@ -486,6 +486,7 @@ Delegate callbacks:
     observe_url_rewrite/3,
     observe_dispatch_rewrite/3,
     observe_scomp_script_render/2,
+    observe_admin_dashboard_attention/3,
     observe_admin_menu/3,
     observe_language_detect/2,
 
@@ -1422,3 +1423,18 @@ observe_language_detect(#language_detect{ text = Text, is_editable_only = false 
 -spec gettext_installed() -> boolean().
 gettext_installed() ->
     os:find_executable("msgcat") =/= false andalso os:find_executable("msgmerge") =/= false.
+
+
+-spec observe_admin_dashboard_attention(#admin_dashboard_attention{}, list(), z:context()) -> list().
+observe_admin_dashboard_attention(#admin_dashboard_attention{}, Acc, Context) ->
+    Language = z_context:language(Context),
+    Languages = z_language:editable_languages(Context),
+    case length(Languages) > 1 andalso lists:member(Language, Languages) of
+        true ->
+            Code = atom_to_binary(Language),
+            Name = z_language:localized_name(Language, Context),
+            [#{sort => 400,
+               title => iolist_to_binary([?__("Texts without translation", Context), <<" (">>, Name, <<")">>]),
+               filters => [{<<"qcat">>, <<"text">>}, {<<"qnotlanguage">>, Code}]} | Acc];
+        false -> Acc
+    end.

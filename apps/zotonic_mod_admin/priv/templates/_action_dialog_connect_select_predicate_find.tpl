@@ -1,10 +1,6 @@
 {# Resolve the selected predicate before rendering signed connection postbacks. #}
-{% with m.rsc[q.triggervalue].id as predicate_id %}
-    {% if predicate_id.is_a.predicate
-        and not predicate_id.is_connections_hide
-        and ((subject_id and m.predicate.is_valid_subject_subcategory[predicate_id][subject_id.category_id])
-            or (object_id and m.predicate.is_valid_object_subcategory[predicate_id][object_id.category_id]))
-    %}
+{% with m.rsc[q.triggervalue].id, subject_id|if:"outgoing":"incoming" as predicate_id, direction %}
+    {% if predicate_id and predicate_id|member:m.admin.connect_predicates[direction][subject_id|default:object_id] %}
         {% with subject_id|if:(m.predicate.object_category[predicate_id]|first):(m.predicate.subject_category[predicate_id]|first) as category %}
         {% include "_action_dialog_connect.tpl"
             intent="connect"

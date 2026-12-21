@@ -22,14 +22,17 @@
 
 -export([
     encode/1,
+    encode_storage/1,
     decode/1,
+    decode/2,
     json_escape/1
 ]).
 
 %% @doc Encode an Erlang term to JSON. Ensure all '/' characters in the JSON
 %% are escaped for safe embedding the generated JSON in HTML text. Malformed
 %% UTF-8 is replaced with U+FFFD without changing valid text or stored data.
--spec encode(binary() | map() | list() | number() | boolean() | null | undefined) -> binary().
+%% Tuples include registered records and datetimes.
+-spec encode(binary() | map() | list() | tuple() | number() | boolean() | null | undefined) -> binary().
 encode(Erlang) ->
     Json = try jsxrecord:encode(Erlang)
     catch
@@ -37,6 +40,35 @@ encode(Erlang) ->
         error:unexpected_end -> jsxrecord:encode(repair_utf8(Erlang))
     end,
     binary:replace(Json, <<"/">>, <<"\\/">>, [ global ]).
+
+%% @doc Stored JSON and page backups restore #rsc_list{} records. Escape
+%% the same discriminator on ordinary maps and proplists so they stay data.
+%% Escape the prefix itself as well. See z_deserialize:walk/4.
+-spec encode_storage(term()) -> binary().
+encode_storage(Term) ->
+    encode(storage_value(Term)).
+
+storage_value(Map) when is_map(Map) ->
+    maps:map(fun storage_field/2, Map);
+storage_value(List) when is_list(List) ->
+    lists:map(fun
+        ({K, V}) when K =:= <<"_type">>; K =:= '_type' -> {K, storage_field(K, V)};
+        (V) -> storage_value(V)
+    end, List);
+storage_value(Tuple) when is_tuple(Tuple) ->
+    list_to_tuple(lists:map(fun storage_value/1, tuple_to_list(Tuple)));
+storage_value(Value) ->
+    Value.
+
+storage_field(Key, Type) when Key =:= <<"_type">>; Key =:= '_type' ->
+    case Type of
+        rsc_list -> <<"$zotonic:rsc_list">>;
+        <<"rsc_list">> -> <<"$zotonic:rsc_list">>;
+        <<"$zotonic:", _/binary>> -> <<"$zotonic:", Type/binary>>;
+        _ -> storage_value(Type)
+    end;
+storage_field(_, Value) ->
+    storage_value(Value).
 
 %% Keep the normal encoder fast; only walk the term after a UTF-8 error.
 %% Tuples retain their shape so jsxrecord can still encode records and dates.
@@ -63,10 +95,13 @@ repair_utf8_binary(Bin, Acc) ->
 
 %% @doc Decode a JSON binary to an Erlang term.
 -spec decode(binary() | undefined) -> term().
-decode(undefined) ->
-    undefined;
 decode(Json) ->
-    jsxrecord:decode(Json).
+    z_deserialize:json(Json, data).
+
+%% @doc Decode stored JSON using the epgsql codec callback.
+-spec decode(binary() | undefined, database) -> term().
+decode(Json, database) ->
+    z_deserialize:json(Json, database).
 
 %%% ESCAPE JSON %%%
 

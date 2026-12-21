@@ -409,6 +409,16 @@ test('sticky survey offsets are relative to the frontend scrollport, while navig
         assert.equal(editor.viewable.top, nested ? 52 : 50);
         assert.equal(editor.viewable.bottom, 800);
         assert.equal(properties.get('--survey-outline-height'), nested ? '732px' : '734px');
+        if (nested) {
+            const tabs = {getClientRects: () => [1], getBoundingClientRect: () => ({height: 40}),
+                style: {position: 'sticky', top: '0px'}};
+            parent.contains = element => element === tabs;
+            context.document.querySelectorAll = () => [header, tabs];
+            resize.call(editor);
+            assert.equal(properties.get('--survey-outline-top'), '40px');
+            assert.equal(editor.viewable.top, 92);
+            assert.equal(properties.get('--survey-outline-height'), '692px');
+        }
     }
 });
 

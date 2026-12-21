@@ -1343,6 +1343,84 @@ you are free to add your own submenus.
 
 -optional_callbacks([ observe_admin_menu/3, pid_observe_admin_menu/4 ]).
 
+%% Type: foldl
+-doc(#{
+    zotonic_keywords => [
+        "reference", "backend_developer", "notification",
+        "user_interface_and_interaction", "module", "configuration"
+    ]
+}).
+-doc("""
+Register panels that the current user can add to the admin dashboard.
+
+Type: [foldl](/id/doc_developerguide_notifications#notification-foldl)
+
+`#admin_dashboard_panels{}` has no fields. The accumulator starts as
+`[]`. Prepend your `m_admin_dashboard:panel()` maps and return the list.
+Return the accumulator unchanged if the user lacks access.
+
+Each panel needs a stable, unique `id` (atom or binary), a `title` and a
+trusted template filename as a binary. The initial order uses ascending
+`sort` (default 1000), then the panel ID. Set `is_default => false` to
+offer the panel in Customize without enabling it by default.
+
+```erlang
+observe_admin_dashboard_panels(#admin_dashboard_panels{}, Acc, Context) ->
+    case z_acl:is_allowed(use, mod_news, Context) of
+        true ->
+            [#{id => mod_news_latest, title => ?__("Latest news", Context),
+               template => <<"_dashboard_news.tpl">>, sort => 250, lazy => true} | Acc];
+        false ->
+            Acc
+    end.
+```
+
+Keep registration cheap. With `lazy => true` the template renders when the
+panel comes into view. Fetch data and recheck permissions at render time.
+See [Dashboard panels and layout](model#admin_dashboard) for display options.
+""").
+-callback observe_admin_dashboard_panels(#admin_dashboard_panels{}, [map()], z:context()) -> [map()].
+-doc("Process observer for `admin_dashboard_panels`. The first argument is the module PID.").
+-callback pid_observe_admin_dashboard_panels(pid(), #admin_dashboard_panels{}, [map()], z:context()) -> [map()].
+-optional_callbacks([observe_admin_dashboard_panels/3, pid_observe_admin_dashboard_panels/4]).
+
+%% Type: foldl
+-doc(#{
+    zotonic_keywords => [
+        "reference", "backend_developer", "notification",
+        "content_authoring", "logging_and_monitoring", "query"
+    ]
+}).
+-doc("""
+Add links to the **Needs attention** panel on the admin dashboard.
+
+Type: [foldl](/id/doc_developerguide_notifications#notification-foldl)
+
+`#admin_dashboard_attention{}` has no fields. The accumulator starts as
+`[]`. Prepend `m_admin_attention:item()` maps for work the current user
+can access. Return the accumulator unchanged if there is nothing to add.
+
+Supply a `title` and integer `sort` for each item. The panel groups items
+under `failed`, `review` (default) or `schedule` and sorts each group by
+ascending `sort`. For a pages overview, supply `filters` as query arguments.
+The model uses the same filters to count matches and build the link.
+
+```erlang
+observe_admin_dashboard_attention(#admin_dashboard_attention{}, Acc, Context) ->
+    [#{title => ?__("Unpublished pages I created", Context), sort => 100,
+       filters => [{<<"qattention">>, <<"drafts">>}]} | Acc].
+```
+
+For another destination, supply `count`, `dispatch` and `args` instead of
+`filters`. Check access to the destination and count only entries visible
+to the user. The [attention model](model#admin_attention) omits zero counts
+and items whose destination cannot be resolved.
+""").
+-callback observe_admin_dashboard_attention(#admin_dashboard_attention{}, [map()], z:context()) -> [map()].
+-doc("Process observer for `admin_dashboard_attention`. The first argument is the module PID.").
+-callback pid_observe_admin_dashboard_attention(pid(), #admin_dashboard_attention{}, [map()], z:context()) -> [map()].
+-optional_callbacks([observe_admin_dashboard_attention/3, pid_observe_admin_dashboard_attention/4]).
+
 %% Fetch the menu id belonging to a certain resource.
 %% Type: first
 -doc(#{
@@ -2299,7 +2377,7 @@ Return:
 `#rsc_upload{}` properties:
 
 *   id: `m_rsc:resource()|undefined`
-*   format: `json|bert`
+*   format: `json`
 *   data: `binary|map`
 ").
 -callback observe_rsc_upload(#rsc_upload{}, z:context()) -> Result when
@@ -2796,6 +2874,56 @@ Return:
     Groups :: [ m_rsc:resource_id() ].
 
 -optional_callbacks([ observe_acl_user_groups/2, pid_observe_acl_user_groups/3 ]).
+
+%% Type: first
+-doc(#{
+    zotonic_keywords => [
+        "reference", "backend_developer", "notification",
+        "authorization_and_access_control", "metadata", "authorize"
+    ]
+}).
+-doc("""
+Let the ACL provider define which shared pin lists or dashboard layouts
+the current user can access. Personal scopes are added separately.
+
+Type: [first](/id/doc_developerguide_notifications#notification-first)
+
+`#acl_admin_pin_scopes{}` has two fields.
+
+* `site` is the proposed site scope, editable by administrators by default.
+* `purpose` is `pins` (default) for shared bookmarks or `dashboard` for
+  shared layouts. For layouts, omit pin-only scopes and groups without
+  permission to use `mod_admin`.
+
+Return the complete list of `m_admin_pin:scope()` maps, including `site`
+if it should remain available. Returning `[]` disables sharing for this
+purpose. Returning `undefined` lets the next observer decide. If none
+answers, the supplied site scope is used.
+
+Each scope needs a stable, site-unique binary `key`, a plain-text or
+translated `title` and an `editable` flag. Prefix keys with the provider
+name and reserve `user:` for personal lists. Only return authorized scopes.
+
+For example, an ACL provider can allow shared pins while limiting layouts
+to the site and personal dashboards.
+
+```erlang
+observe_acl_admin_pin_scopes(#acl_admin_pin_scopes{purpose = pins, site = Site}, Context) ->
+    team_pin_scopes(Context) ++ [Site];
+observe_acl_admin_pin_scopes(#acl_admin_pin_scopes{purpose = dashboard, site = Site}, _Context) ->
+    [Site].
+```
+
+Set `dashboard_editable` to override `editable` for layouts. Set `applies`
+to `false` for a group the user manages without inheriting its layout.
+Lower `dashboard_priority` values take precedence (default 20), with list
+order breaking ties. See [Pin scopes](model#admin_pin) and
+[Dashboard inheritance](model#admin_dashboard).
+""").
+-callback observe_acl_admin_pin_scopes(#acl_admin_pin_scopes{}, z:context()) -> [map()] | undefined.
+-doc("Process observer for `acl_admin_pin_scopes`. The first argument is the module PID.").
+-callback pid_observe_acl_admin_pin_scopes(pid(), #acl_admin_pin_scopes{}, z:context()) -> [map()] | undefined.
+-optional_callbacks([observe_acl_admin_pin_scopes/2, pid_observe_acl_admin_pin_scopes/3]).
 
 %% Return the maximum upload size for the current user.
 %% Type: first

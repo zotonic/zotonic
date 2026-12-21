@@ -30,7 +30,9 @@
 
                 <div class="checkbox-list{% if not forloop.last %} checkbox-list--separated{% endif %}">
                     {% for id in cat.resources %}
-                        {% if id.is_visible %}
+                        {% if id.is_visible and (intent != "connect"
+                            or (id|member:oids and m.admin.can_disconnect[subject_id][predicate][id])
+                            or (not id|member:oids and m.acl.is_allowed.link[subject_id][predicate][id])) %}
                             {% with id.summary|striptags as description %}
                                 <div
                                     class="checkbox connection-checkbox{% if description %} connection-checkbox--described{% endif %}"

@@ -6,7 +6,7 @@
                      or (object_id and  m.edge.id[id][predicate][object_id])))
        as is_connected
     %}
-    {% with (subject_id and m.acl.is_allowed.link[subject_id])
+    {% with intent == "connect" or (subject_id and m.acl.is_allowed.link[subject_id])
          or (object_id and m.acl.is_allowed.link[id])
        as is_linkable
     %}

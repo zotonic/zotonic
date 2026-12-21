@@ -22,7 +22,11 @@
 -include_lib("zotonic_core/include/zotonic.hrl").
 -include_lib("zotonic_core/include/zotonic_file.hrl").
 
-backfill_authorization_test() ->
+%% Keep database and queue call counts separate from testsandbox workers.
+backfill_authorization_test_() ->
+    z_test_support:isolated(fun backfill_authorization/0).
+
+backfill_authorization() ->
     meck:new(z_db, [passthrough]),
     meck:new(z_pivot_rsc, [passthrough]),
     try
@@ -39,7 +43,10 @@ backfill_authorization_test() ->
         ?assertEqual({error, unavailable}, m_media_text:reindex_all(#context{user_id = 1}))
     after meck:unload([z_db, z_pivot_rsc]) end.
 
-backfill_batches_test() ->
+backfill_batches_test_() ->
+    z_test_support:isolated(fun backfill_batches/0).
+
+backfill_batches() ->
     Context = #context{db = {media_text_test_pool, z_db_pgsql}},
     Medium = #{<<"id">> => 42, <<"filename">> => <<"document.csv">>,
         <<"mime">> => <<"text/csv">>},
@@ -106,7 +113,11 @@ upload_discards_derived_text_test() ->
             id = insert_rsc, mime = <<"application/pdf">>, options = []
         }, Medium, #context{})).
 
-stale_result_test() ->
+stale_result_test_() ->
+    %% Keep the database mocks and update counts separate from testsandbox workers.
+    z_test_support:isolated(fun stale_result/0).
+
+stale_result() ->
     Context = #context{},
     Original = #{<<"filename">> => <<"old.pdf">>, <<"mime">> => <<"application/pdf">>},
     meck:new(z_db, [passthrough]),
@@ -135,7 +146,10 @@ stale_result_test() ->
         meck:unload([z_db, z_pivot_rsc, z_depcache])
     end.
 
-queue_lifecycle_test() ->
+queue_lifecycle_test_() ->
+    z_test_support:isolated(fun queue_lifecycle/0).
+
+queue_lifecycle() ->
     Medium = #{<<"filename">> => <<"document.txt">>, <<"mime">> => <<"text/plain">>},
     meck:new(z_pivot_rsc, [passthrough]),
     try

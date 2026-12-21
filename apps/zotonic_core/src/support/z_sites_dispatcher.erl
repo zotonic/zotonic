@@ -459,7 +459,8 @@ maybe_flatten([]) -> <<>>.
 
 
 set_server_header(Req) ->
-    cowboy_req:set_resp_header(<<"server">>, cowmachine_response:server_header(), Req).
+    Server = z_context:trim_header_value(cowmachine_response:server_header()),
+    cowboy_req:set_resp_header(<<"server">>, Server, Req).
 
 raw_path(Req) ->
     Path = drop_extra_slashes(cowboy_req:path(Req)),
@@ -476,7 +477,8 @@ drop_extra_slashes(Path) ->
     Path.
 
 redirect(Uri, IsPermanent, Req) ->
-    Req1 = cowboy_req:set_resp_header(<<"location">>, Uri, set_server_header(Req)),
+    Location = z_context:trim_header_value(Uri),
+    Req1 = cowboy_req:set_resp_header(<<"location">>, Location, set_server_header(Req)),
     {stop, cowboy_req:reply(case IsPermanent of true -> 301; false -> 302 end, Req1)}.
 
 %% ---------------------------------------------------------------------------------------

@@ -123,6 +123,26 @@ var z_editor = (function ($) {
         }
     };
 
+    function attachDialogUI(editor, dialog) {
+        // TinyMCE 5 appends its menus and dialogs to the body during render,
+        // outside the native modal's interactive subtree. Capture only the
+        // first new UI root after this editor starts its synchronous render.
+        editor.once('ScriptsLoaded', () => {
+            const observer = new MutationObserver(records => {
+                for (const record of records) {
+                    const root = Array.from(record.addedNodes).find(node => node.matches?.('.tox-tinymce-aux'));
+                    if (root) {
+                        observer.disconnect();
+                        dialog.appendChild(root);
+                        break;
+                    }
+                }
+            });
+            observer.observe(document.body, { childList: true });
+            editor.once('init remove', () => observer.disconnect());
+        });
+    }
+
     initEditor = function($el) {
         var id, options, setup, initInstanceCallback;
         id = $el.attr('id');
@@ -141,6 +161,8 @@ var z_editor = (function ($) {
         }
         setup = options.setup;
         options.setup = function(editor) {
+            const dialog = $el[0].closest('dialog');
+            if (dialog) attachDialogUI(editor, dialog);
             window.z_editor_link_policy?.tinyMCE(editor, $el[0]);
             window.z_tinymce_fullscreen(editor);
             editor.on('drop', event => window.z_fileuploader?.tinyMCEDrop(editor, event));

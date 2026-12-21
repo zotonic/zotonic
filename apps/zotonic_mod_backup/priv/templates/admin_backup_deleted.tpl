@@ -79,7 +79,9 @@
                             {{ m.rsc[m.rsc_gone[r.creator_id].followup].title }}
                         </td>
                         <td>
-                            <a href="{% url admin_backup_revision id=r.id %}" class="btn btn-xs btn-default">{_ Revisions _}</a>
+                            <a href="{% url admin_backup_revision id=r.id %}" class="btn btn-default text-nowrap">
+                                <span class="fa fa-history" aria-hidden="true"></span> {_ Revisions _}
+                            </a>
                         </td>
                     </tr>
                 {% endfor %}

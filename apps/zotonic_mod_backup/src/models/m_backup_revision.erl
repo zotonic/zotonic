@@ -53,8 +53,10 @@ Available Model API Paths
 
 | Method | Path pattern | Description |
 | --- | --- | --- |
+| `get` | `/recent_edits` | Up to five visible pages by default (optional limit 1–20) and the current editor's latest retained edit time for each. |
 | `get` | `/can_view/+id/...` | Whether the caller may read this resource’s revisions. |
 | `get` | `/restore_options/+revision_id/...` | Authorized historical reference labels, followup suggestions, and a read-only media recovery pre-flight check. |
+| `get` | `/recent/+id/...` | Up to five latest revisions visible to the editor of this resource. |
 | `get` | `/list/+id/...` | Return revision history entries for resource `+id` as associative rows, newest-first where applicable. |
 | `get` | `/title/+id/...` | Return title for `+id`: current resource title when it exists, otherwise archived revision title (saved resource update permission). |
 | `get` | `/retention_months/...` | Return `mod_backup.revision_retention_months` (months to keep revision backups). |
@@ -78,6 +80,7 @@ Available Model API Paths
     restore_options/2,
 
     list_deleted/2,
+    edited_by_me/1,
 
     revision_title/2,
     historical_label/2,
@@ -88,6 +91,7 @@ Available Model API Paths
     list_revisions/2,
     list_revisions_assoc/2,
 
+    edge_revert_start/1,
     edge_insert/4,
     edge_delete/4,
 
@@ -131,13 +135,24 @@ Available Model API Paths
 
 %% @doc Fetch the value for the key from a model source
 -spec m_get( list(), zotonic_model:opt_msg(), z:context() ) -> zotonic_model:return().
+m_get([ <<"recent_edits">>, Limit | Rest ], _Msg, Context) when is_integer(Limit), Limit >= 1, Limit =< 20 ->
+    case can_list_edits(Context) of
+        true -> {ok, {recent_edits(Limit, Context), Rest}};
+        false -> {error, eacces}
+    end;
+m_get([ <<"recent_edits">> | Rest ], _Msg, Context) ->
+    case can_list_edits(Context) of
+        true -> {ok, {recent_edits(5, Context), Rest}};
+        false -> {error, eacces}
+    end;
 m_get([ <<"can_view">>, Id | Rest ], _Msg, Context) ->
     {ok, {can_view(Id, Context), Rest}};
 m_get([ <<"restore_options">>, RevId | Rest ], _Msg, Context) ->
     {ok, {restore_options(RevId, Context), Rest}};
-m_get([ <<"list">>, Id | Rest ], _Msg, Context) ->
+m_get([ Path, Id | Rest ], _Msg, Context) when Path =:= <<"list">>; Path =:= <<"recent">> ->
     Id1 = m_rsc:rid(Id, Context),
     Revs = case can_view(Id1, Context) of
+        true when Path =:= <<"recent">> -> list_revisions_assoc(Id1, 5, Context);
         true -> list_revisions_assoc(Id1, Context);
         false -> []
     end,
@@ -162,6 +177,40 @@ m_get([ <<"deleted_user_retention_days">> | Rest ], _Msg, Context) ->
     {ok, {backup_config:deleted_user_retention_days(Context), Rest}};
 m_get(_Vs, _Msg, _Context) ->
     {error, unknown_path}.
+
+can_list_edits(Context) ->
+    is_integer(z_acl:user(Context)) andalso z_acl:is_allowed(use, mod_admin, Context).
+
+%% Join one row per page. The normal resource search still applies visibility,
+%% publication and category filters before limiting the result.
+-spec edited_by_me(z:context()) -> #search_sql_term{}.
+edited_by_me(Context) ->
+    case can_list_edits(Context) of
+        false -> #search_sql_term{where = [<<"false">>]};
+        true ->
+            #search_sql_term{
+                join_inner = #{
+                    <<"my_edits">> => {
+                        <<"(select user_id, rsc_id, max(created) as edited
+                            from backup_revision where type = 'P' group by user_id, rsc_id)">>,
+                        [<<"my_edits.rsc_id = rsc.id and my_edits.user_id = ">>, '$1']
+                    }
+                },
+                args = [z_acl:user(Context)],
+                sort = [<<"my_edits.edited desc">>, <<"rsc.id desc">>]
+            }
+    end.
+
+%% Fetch the user's timestamps in one batch, without reading revision bodies.
+recent_edits(Limit, Context) ->
+    #search_result{result = Results} = z_search:search({query, [
+        {edited_by_me, true}, {query_id, admin_overview_query}, {is_published, all}
+    ]}, {1, Limit}, Context),
+    Ids = [Id || Id <- Results, z_acl:rsc_visible(Id, Context)],
+    Times = z_db:q("select rsc_id, max(created) from backup_revision
+                    where user_id = $1 and type = 'P' and rsc_id = any($2::int[])
+                    group by rsc_id", [z_acl:user(Context), Ids], Context),
+    #{ids => Ids, dates => maps:from_list(Times)}.
 
 
 %% @doc Revert a resource to the given revision. Also restores edges and the medium record that
@@ -234,10 +283,15 @@ revert_if_dependent(RscId, Options, Context) ->
             Error
     end.
 
+%% @doc First edge log timestamp included in both restore and comparison.
+-spec edge_revert_start(calendar:datetime()) -> calendar:datetime().
+edge_revert_start(Created) ->
+    z_datetime:prev_second(Created, ?DELTA_LOG_REVERT).
+
 %% @doc Replay all edges in reverse. This creates a view of all edges at a certain
 %% moment in time. If the resource was deleted, then we also recover all referring edges.
 revert_edges(RscId, Options, Created, Context) ->
-    CreatedEdge = z_datetime:prev_second(Created, ?DELTA_LOG_REVERT),
+    CreatedEdge = edge_revert_start(Created),
     Objects = z_db:q("
         select subject_id, predicate, object_id, is_insert
         from backup_edge_log
@@ -262,16 +316,16 @@ revert_edges(RscId, Options, Created, Context) ->
             []
     end,
     Edges = Objects ++ Subjects,
-    % Incoming edges are only recovered if the resource currently exists.
+    % Outgoing edges start at this page. Incoming edges end here.
     Recover = lists:foldl(
         fun
-            ({SubjectId, Predicate, ObjectId, false}, Acc) when RevertIn, RscId =:= SubjectId ->
+            ({SubjectId, Predicate, ObjectId, false}, Acc) when RevertOut, RscId =:= SubjectId ->
                 Acc#{ {SubjectId, Predicate, ObjectId} => insert };
-            ({SubjectId, Predicate, ObjectId, true}, Acc) when RevertIn, RscId =:= SubjectId ->
+            ({SubjectId, Predicate, ObjectId, true}, Acc) when RevertOut, RscId =:= SubjectId ->
                 Acc#{ {SubjectId, Predicate, ObjectId} => delete };
-            ({SubjectId, Predicate, ObjectId, false}, Acc) when RevertOut, RscId =:= ObjectId ->
+            ({SubjectId, Predicate, ObjectId, false}, Acc) when RevertIn, RscId =:= ObjectId ->
                 Acc#{ {SubjectId, Predicate, ObjectId} => insert };
-            ({SubjectId, Predicate, ObjectId, true}, Acc) when RevertOut, RscId =:= ObjectId ->
+            ({SubjectId, Predicate, ObjectId, true}, Acc) when RevertIn, RscId =:= ObjectId ->
                 Acc#{ {SubjectId, Predicate, ObjectId} => delete };
             (_E, Acc) ->
                 Acc
@@ -502,16 +556,19 @@ list_revisions(Id, Context) when is_integer(Id) ->
 list_revisions(Id, Context) ->
     list_revisions(m_rsc:rid(Id, Context), Context).
 
-list_revisions_assoc(undefined, _Context) ->
+list_revisions_assoc(Id, Context) ->
+    %% PostgreSQL LIMIT NULL returns the complete history.
+    list_revisions_assoc(m_rsc:rid(Id, Context), undefined, Context).
+
+list_revisions_assoc(undefined, _Limit, _Context) ->
     [];
-list_revisions_assoc(Id, Context) when is_integer(Id) ->
+list_revisions_assoc(Id, Limit, Context) when is_integer(Id) ->
     z_db:assoc("
         select id, type, created, version, user_id, user_name
         from backup_revision
         where rsc_id = $1
-        order by created desc", [Id], Context);
-list_revisions_assoc(Id, Context) ->
-    list_revisions_assoc(m_rsc:rid(Id, Context), Context).
+        order by created desc, id desc
+        limit $2", [Id, Limit], Context).
 
 
 %% @doc Add a new edge to the edge backup log. Separate insert/delete events
@@ -767,6 +824,8 @@ install(Context) ->
                     z_db:flush(Context)
             end
     end,
+    [] = z_db:q("create index if not exists backup_revision_user_edits
+                  on backup_revision (user_id, rsc_id, created desc) where type = 'P'", Context),
     case z_db:table_exists(backup_edge_log, Context) of
         false ->
             [] = z_db:q("
@@ -870,6 +929,9 @@ restore_options(RevId, Context) ->
                 {Key, reference_option(Key, Props, Saved, Context)}
                 || Key <- [<<"category_id">>, <<"content_group_id">>] ]),
             References#{
+                <<"created">> => Created,
+                <<"version">> => maps:get(<<"version">>, Props, undefined),
+                <<"changes">> => backup_revision_diff:restore_summary(RscId, Props, Context),
                 <<"is_content_group_required">> => is_content_group_required(Props, Context),
                 <<"media">> => media_preflight(RscId, Created, Context)
             };
@@ -975,7 +1037,8 @@ restore_props_locked(Id, Props, Props1, IsNew, Ctx) ->
     case can_view(Id, Ctx) of
         false -> {rollback, {error, eacces}};
         true ->
-            UpdateOptions = [is_import, {is_acl_check, not IsNew}],
+            % A live restore also clears editable custom fields added after the snapshot.
+            UpdateOptions = [is_import, {is_acl_check, not IsNew}, {replace_custom_props, not IsNew}],
             ResourceProps = maps:remove(<<"backup_uri_aliases">>, Props1),
             case m_rsc_update:update(Id, ResourceProps, UpdateOptions, Ctx) of
                 {ok, _} = Ok ->

@@ -2,6 +2,7 @@
     {% with m.filestore.health as health %}
         {% if health.high_error_rate or health.prolonged %}
             <div class="alert alert-warning" role="alert">
+                {% include "_admin_status_warning_icon.tpl" %}
                 <strong>{_ Cloud file store needs attention _}</strong>
                 {% if health.high_error_rate %}
                     <p>{_ Remote file reads are failing frequently. _}

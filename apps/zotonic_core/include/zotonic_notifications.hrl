@@ -311,6 +311,16 @@
 %% Return: list of admin menu items
 -record(admin_menu, {}).
 
+%% @doc Collect dashboard panels accessible to the current user.
+%% Type: foldl
+%% Return: list of m_admin_dashboard:panel() maps
+-record(admin_dashboard_panels, {}).
+
+%% @doc Collect actionable dashboard links for the current user.
+%% Type: foldl
+%% Return: list of m_admin_attention:item() maps
+-record(admin_dashboard_attention, {}).
+
 %% @doc Fetch the menu id belonging to a certain resource
 %% Type: first
 -record(menu_rsc, {
@@ -576,7 +586,7 @@
 %% Return: {ok, Id} or {error, Reason}, return {error, badarg} when the data is corrupt.
 -record(rsc_upload, {
     id :: m_rsc:resource() | undefined,
-    format :: json | bert,
+    format :: json,
     data :: binary() | map()
 }).
 
@@ -699,6 +709,16 @@
 %% Type: first
 %% Return: ``[ m_rsc:resource_id() ]`` or ``undefined``
 -record(acl_user_groups, {}).
+
+%% @doc Shared scopes visible to this user. An ACL can include the supplied
+%% site scope, replace it or return [] for personal use only. For dashboard
+%% layouts, omit pin-only scopes and groups that cannot use mod_admin.
+%% Type: first
+%% Return: list of m_admin_pin:scope() maps or undefined for the site default.
+-record(acl_admin_pin_scopes, {
+    site :: map(),
+    purpose = pins :: pins | dashboard
+}).
 
 %% @doc Return the maximum upload size in bytes for the current user, as defined by the ACL configuration.
 %% Type: first

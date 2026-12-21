@@ -29,7 +29,13 @@
 </h3>
 
 <p class="help-block">
-    {_ Log of all outgoing and incoming email. For every email we log different states. _}
+    {% if q.status == "delivery_issues" %}
+        {_ Each message appears once, with its latest failure or pending retry in the last hour. _}
+        {_ If many addresses are affected, check the outgoing relay and the receiving servers’ replies for signs of blocklisting. _}
+        <a href="{% url admin_log_email %}">{_ Show all statuses _}</a>
+    {% else %}
+        {_ Log of all outgoing and incoming email. For every email we log different states. _}
+    {% endif %}
 </p>
 
 {% if m.modules.active.mod_email_status and q.to and not q.to|match:"%" %}
@@ -102,7 +108,7 @@
     template=q.template
 }] as result
 %}
-<form id="log_filter" method="GET" action="{% url log_email %}">
+<form id="log_filter" method="GET" action="{% url admin_log_email %}">
     <table class="table data-table">
         <thead>
             <tr>
@@ -150,6 +156,7 @@
                 <td class="col-lg-1 col-md-1">
             <select class="form-control" id="log_status" name="status" style="width: 95%">
                 <option value="">{_ All _}</option>
+                <option value="delivery_issues" {% if q.status == 'delivery_issues' %}selected="selected"{% endif %}>{_ Delivery problems in the last hour _}</option>
                 <option value="sending" {% if q.status == 'sending' %}selected="selected"{% endif %}>{_ Sending _}</option>
                 <option value="sent" {% if q.status == 'sent' %}selected="selected"{% endif %}>{_ Sent _}</option>
                 <option value="relayed" {% if q.status == 'relayed' %}selected="selected"{% endif %}>{_ Relayed _}</option>

@@ -28,25 +28,18 @@
         <p>
         	<a href="{% url admin_backup_revision id=id %}">{_ List and restore an earlier version _}</a>
         </p>
-    {% endif %}
-
-    <p>
-        {% if m.modules.active.mod_export %}
-            <a href="{% url export_rsc type="bert" id=id %}" class="btn btn-default">{_ Download backup file _}</a>
-        {% endif %}
-    	{% button
-    	    text=_"Restore backup"
-    	    class="btn btn-default"
-    		action={dialog_open
-    		    title=_"Restore backup"
-    		    template="_dialog_backup_upload.tpl"
-    		    id=id
-    		}
-    	%}
-    </p>
-
-    {% if not m.modules.active.mod_export %}
-        <p class="text-warning"><i class="fa fa-info-circle"></i> {_ Enable <tt>mod_export</tt> to download backup files. _}</p>
+        <p>
+            <a href="{% url admin_backup_resource id=id %}" class="btn btn-default">{_ Download backup file _}</a>
+            {% button
+                text=_"Restore backup"
+                class="btn btn-default"
+                action={dialog_open
+                    title=_"Restore backup"
+                    template="_dialog_backup_upload.tpl"
+                    id=id
+                }
+            %}
+        </p>
     {% endif %}
 </div>
 

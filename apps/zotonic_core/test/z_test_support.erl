@@ -1,6 +1,6 @@
 %% @doc Run mock-based EUnit fixtures outside the live integration-test VM.
 -module(z_test_support).
--export([isolated/1, run/1]).
+-export([isolated/1, run/1, request/0]).
 -include_lib("eunit/include/eunit.hrl").
 
 %% Meck mocks affect every process in a VM, including live testsandbox workers.
@@ -48,3 +48,13 @@ run(Tests) ->
         file:close(Io),
         file:delete(Path)
     end.
+
+%% @doc Minimal complete request for controller tests that set response headers.
+-spec request() -> cowboy_req:req().
+request() ->
+    #{method => <<"GET">>, version => 'HTTP/1.1',
+      scheme => <<"https">>, host => <<"localhost">>, port => 443,
+      path => <<"/">>, qs => <<>>, headers => #{},
+      peer => {{127, 0, 0, 1}, 12345}, sock => {{127, 0, 0, 1}, 443},
+      pid => self(), ref => test_listener, streamid => 1,
+      cert => undefined, has_body => false, body_length => 0}.

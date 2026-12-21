@@ -1,48 +1,26 @@
-<div class="alert alert-warning">
-    {% if m.admin_note.rsc[id] as note %}
-        <p class="text-muted">
-            <small>
-                {{ note.modified|date:"Y-m-d H:i" }}
-                {% if note.modifier_id %}
-                    {_ by _}
-                    {% include "_name.tpl" id=note.modifier_id %}
-                {% endif %}
-                <span class="pull-right">
-                    <button id="rsc-note-btn" class="btn btn-default btn-xs">
-                        {_ Edit note _}
-                    </button>
-                    {% wire id="rsc-note-btn"
-                            action={dialog_open
-                                        title=_"Edit note"
-                                        template="_dialog_admin_rsc_note.tpl"
-                                        id=id
-                                    }
-                    %}
-                </span>
-            </small>
-        </p>
-        <hr>
-
-        <p>
-            {{ note.note|escape_link }}
-        </p>
-    {% else %}
-        <p class="text-muted">
-            <small>
-                <span class="fa fa-info-circle"></span> {_ Add a note about this page. _}
-                <span class="pull-right">
-                    <button id="rsc-note-btn" class="btn btn-default btn-xs">
-                        {_ Add note _}
-                    </button>
-                    {% wire id="rsc-note-btn"
-                            action={dialog_open
-                                        title=_"Add note"
-                                        template="_dialog_admin_rsc_note.tpl"
-                                        id=id
-                                    }
-                    %}
-                </span>
-            </small>
-        </p>
+{% with m.admin_note.rsc[id].note|trim as note %}
+    <button type="button" class="btn btn-default{% if note %} has-note{% endif %}" id="rsc-note-btn"
+            aria-label="{% if note %}{_ Edit note _}{% else %}{_ Add note _}{% endif %}"
+            {% if note %}aria-describedby="edit-note-text"{% endif %}
+            title="{% if note %}{{ note|escape }}{% else %}{_ Add note _}{% endif %}">
+        <span class="fa fa-file-text-o" aria-hidden="true"></span>
+        {% if note %}
+            <strong>{_ Admin note _}</strong>
+            <span id="edit-note-text" dir="auto">{{ note|escape }}</span>
+            <span class="fa fa-pencil" aria-hidden="true"></span>
+        {% endif %}
+    </button>
+    {% if note %}
+        <button type="button" class="edit-note-toggle" aria-expanded="false"
+                aria-controls="edit-note-text" aria-label="{_ Show full note _}" hidden>
+            <span class="fa fa-angle-down" aria-hidden="true"></span>
+        </button>
     {% endif %}
-</div>
+    {% wire id="rsc-note-btn"
+        action={dialog_open
+            title=note|if:_"Edit note":_"Add note"
+            template="_dialog_admin_rsc_note.tpl"
+            id=id
+        }
+    %}
+{% endwith %}

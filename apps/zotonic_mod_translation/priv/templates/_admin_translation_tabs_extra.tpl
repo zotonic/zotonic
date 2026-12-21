@@ -2,12 +2,12 @@
 {% if top or button %}
     {% if top %}
         <li class="tab-action">
-            <a href="#" role="button" id="language-add" title="{_ Add a new language or change languages. _}">
-                + {_ Translate _}
+            <a href="#" role="button" id="language-add" aria-label="{_ Add a new language or change languages. _}" title="{_ Add a new language or change languages. _}">
+                <span class="fa fa-cog" aria-hidden="true"></span>
             </a>
         </li>
     {% else %}
-        <a class="btn btn-primary" href="#" role="button" id="language-add" title="{_ Add a new language or change languages. _}">
+        <a class="btn btn-primary" href="#" role="button" id="language-add" aria-label="{_ Add a new language or change languages. _}" title="{_ Add a new language or change languages. _}">
             {_ Translate _}
         </a>
     {% endif %}
@@ -38,8 +38,8 @@
     {% if top %}
         <li class="tab-action">
             <a id="{{ #showtexts }}" href="{% url admin_translation_texts id=id close=1 qargs=%{"in": tree_id|default:q["in"]|default:((id.is_a.menu or id.is_a.collection)|if:id:undefined)} %}" target="_showtexts"
-               title="{_ Show all translated texts in a new tab. _}">
-                {_ Show translations _} <span class="fa fa-external-link"></span>
+               aria-label="{_ Show translations _}" title="{_ Show all translated texts in a new tab. _}">
+                <span class="translation-action-label">{_ Show translations _}</span> <span class="fa fa-external-link"></span>
             </a>
         </li>
     {% endif %}

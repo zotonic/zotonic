@@ -76,12 +76,41 @@ qcat
 
 <h2>{_ Search results _}</h2>
 
-<p>
+<div class="clearfix form-group">
+    {% if not m.acl.is_read_only and q.qargs|admin_filter_count %}
+        <div class="dropdown pull-right">
+            <button type="button" class="btn btn-link btn-xs dropdown-toggle" data-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">
+                {_ Save search _} <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-right">
+                <li>
+                    <a href="#" id="{{ #dashboard }}">{_ Add to dashboard _}</a>
+                    {% wire id=#dashboard action={dialog_open
+                        title=_"Add search to dashboard"
+                        template="_dialog_admin_dashboard_search.tpl"
+                        filters=q.qargs
+                    } %}
+                </li>
+                {% if m.acl.insert[`admin_content_query`] %}
+                    <li>
+                        <a href="#" id="{{ #query }}">{_ Save as admin query _}</a>
+                        {% wire id=#query action={dialog_open
+                            title=_"Save as admin query"
+                            template="_dialog_admin_dashboard_search.tpl"
+                            filters=q.qargs
+                            as_query
+                        } %}
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    {% endif %}
     <span id="sel-count">0</span> <span class="text-muted">{_ Selected _}</span>
 
     <button class="btn btn-default btn-xs" id="csel-update">{_ Update _}...</button>
     <button class="btn btn-default btn-xs" id="csel-delete">{_ Delete _}...</button>
-</p>
+</div>
 
 <table class="table table-striped do_adminLinkedTable">
     <thead>

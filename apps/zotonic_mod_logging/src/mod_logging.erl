@@ -72,6 +72,7 @@ Accepted Events
 This module handles the following notifier callbacks:
 
 - `observe_acl_is_allowed`: Allow access to log resources only for users with the required log-view permissions.
+- `observe_admin_dashboard_attention`: Warn about elevated outgoing email failures.
 - `observe_admin_menu`: Add log viewers and log configuration entries to the admin menu.
 - `observe_search_query`: Provide module-specific search query handlers with ACL-aware filtering.
 - `observe_tick_1h`: Delete expired log records during hourly maintenance.
@@ -144,6 +145,7 @@ other request-specific values differ.
     csp_reports/1,
     clear_csp_reports/1,
     observe_admin_menu/3,
+    observe_admin_dashboard_attention/3,
     is_ui_ratelimit_check/1,
     is_log_client_allowed/1,
     is_log_client_session/1,
@@ -340,6 +342,17 @@ clear_csp_reports(Context) ->
     case z_module_manager:whereis(?MODULE, Context) of
         {ok, Pid} -> gen_server:call(Pid, clear_csp_reports);
         {error, _} -> {error, ignored}
+    end.
+
+-spec observe_admin_dashboard_attention(#admin_dashboard_attention{}, list(), z:context()) -> list().
+observe_admin_dashboard_attention(#admin_dashboard_attention{}, Acc, Context) ->
+    case m_log_email:delivery_alert(Context) of
+        0 -> Acc;
+        Count ->
+            [#{sort => 50, group => failed,
+               title => ?__("Email delivery problems in the last hour", Context),
+               count => Count, dispatch => admin_log_email,
+               args => [{status, delivery_issues}, {severity, 4}]} | Acc]
     end.
 
 observe_admin_menu(#admin_menu{}, Acc, Context) ->

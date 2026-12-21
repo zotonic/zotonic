@@ -31,6 +31,8 @@
     stop/2,
     status/1,
     status/2,
+    take/2,
+    take/3,
     exists/1,
     upload/3,
     upload/4
@@ -177,6 +179,26 @@ upload(Name, Offset, Data) when is_binary(Name) ->
     Name :: binary(), Context :: z:context().
 status(Name, Context) -> authorized_call(Name, status, Context).
 
+%% The caller owns the destination monitor. Only the worker may close
+%% and move the file, serialized with all writes and cancellation.
+-spec take(binary(), z:context()) -> {ok, #upload{}} | {error, term()}.
+take(Name, Context) ->
+    case status(Name, Context) of
+        {ok, #{pid := Pid, size := Size}} -> take(Name, {Pid, Size}, Context);
+        Error -> Error
+    end.
+
+-spec take(binary(), {pid(), non_neg_integer()}, z:context()) -> {ok, #upload{}} | {error, term()}.
+take(Name, {Pid, Size}, Context) ->
+    {ok, {Monitor, File}} = z_upload:monitored_new(),
+    case authorized_call(Name, {take, File, Pid, Size}, Context) of
+        {ok, Filename} ->
+            {ok, #upload{filename=Filename, tmpfile=File, tmpmonitor=Monitor}};
+        Error ->
+            z_tempfile:monitored_detach(Monitor),
+            Error
+    end.
+
 -spec stop(Name, Context) -> ok | {error, enoent | eacces} when
     Name :: binary(), Context :: z:context().
 stop(Name, Context) -> authorized_call(Name, stop, Context).
@@ -195,7 +217,7 @@ authorized_call(Name, Request, Context) when is_binary(Name) ->
                 undefined -> {error, enoent};
                 Pid ->
                     try gen_server:call(Pid, {authorized, owner(Context), Request})
-                    catch exit:{noproc, _} -> {error, enoent} end
+                    catch exit:{Reason, _} when Reason =:= noproc; Reason =:= normal -> {error, enoent} end
             end
     end;
 authorized_call(_, _, _) -> {error, enoent}.
@@ -236,6 +258,20 @@ init([Name, Filename, Size, Context]) ->
 handle_call({authorized, Owner, Request}, From, #state{owner=Owner} = State)
         when Owner =/= undefined ->
     case Request of
+        {take, _, Pid, Size} when Pid =/= self(); Size =/= State#state.size ->
+            {reply, {error, stale_upload}, State, ?TIMEOUT};
+        {take, _, _, _} when State#state.received =/= State#state.size ->
+            {reply, {error, file_incomplete}, State, ?TIMEOUT};
+        {take, File, _, _} ->
+            Result = case file:close(State#state.fd) of
+                ok ->
+                    case file:rename(State#state.file, File) of
+                        ok -> {ok, State#state.filename};
+                        Error -> Error
+                    end;
+                Error -> Error
+            end,
+            {stop, normal, Result, State};
         stop ->
             _ = file:close(State#state.fd),
             {stop, normal, ok, State};
@@ -254,6 +290,8 @@ handle_call(pre_alloc, _From, #state{ fd = Fd, size = Size } = State) ->
     end;
 handle_call(status, _From, State) ->
     {reply, {ok, state_status(State)}, State, ?TIMEOUT};
+handle_call({upload, _, _}, _From, #state{size=N, received=N} = State) ->
+    {reply, {error, complete}, State, ?TIMEOUT};
 handle_call({upload, Offset, _Data}, _From, State) when Offset < 0 ->
     {reply, {error, offset}, State, ?TIMEOUT};
 handle_call({upload, _Offset, Data}, _From, State) when size(Data) =:= 0 ->
@@ -341,6 +379,7 @@ bytes(Size) ->
 %% @doc Return the status of this uploader.
 state_status(State) ->
     #{
+        pid => self(),
         name => State#state.name,
         filename => State#state.filename,
         uploaded_file => State#state.file,

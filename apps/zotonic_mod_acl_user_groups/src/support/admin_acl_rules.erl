@@ -127,14 +127,22 @@ event1(#submit{ message = {set_upload_permissions, _Args} }, Context) ->
     z_render:growl(?__("Upload settings saved", Context), Context);
 
 event1(#submit{message={acl_rule_import, []}}, Context) ->
-    #upload{tmpfile=TmpFile} = z_context:get_q_validated(<<"upload_file">>, Context),
-    {ok, Binary} = file:read_file(TmpFile),
-    ContextAsync = z_context:prune_for_async(Context),
-    z_proc:spawn_md(fun() ->
-                    Data = binary_to_term(Binary),
-                    acl_user_groups_export:import(Data, ContextAsync)
-                 end),
-    z_render:dialog_close(z_render:growl(?__("Importing, the list of rules will refresh after importing.", Context), Context));
+    Upload = z_context:get_q_validated(<<"upload_file">>, Context),
+    Result = case z_upload:read_import(Upload) of
+        {ok, Binary} -> acl_user_groups_export:decode(Binary);
+        Error -> Error
+    end,
+    case Result of
+        {ok, Data} ->
+            case acl_user_groups_export:import(Data, Context) of
+                ok ->
+                    z_render:dialog_close(z_render:growl(?__("ACL rules imported.", Context), Context));
+                {error, _} ->
+                    z_render:growl_error(?__("Could not import the ACL rules. No changes were saved.", Context), Context)
+            end;
+        {error, _} ->
+            z_render:growl_error(?__("Invalid ACL export file.", Context), Context)
+    end;
 
 event1(#submit{message=acl_collab_config}, Context) ->
     CollabGroupLink = z_context:get_q(<<"collab_group_link">>, Context),

@@ -2,7 +2,7 @@
 pkgs.mkShell {
   buildInputs = with pkgs; [
     bashInteractive
-    erlang_28
+    erlang_29
     rebar3
     erlfmt
     imagemagick

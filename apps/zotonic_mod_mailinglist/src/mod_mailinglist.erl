@@ -230,6 +230,8 @@ Delegate callbacks:
     observe_email_bounced/2,
     event/2,
     observe_admin_menu/3,
+    observe_admin_dashboard_attention/3,
+    observe_admin_dashboard_panels/3,
     queue_mailing/4,
     ensure_scheduled_task/1,
     is_allowed_to_send/2,
@@ -1051,6 +1053,21 @@ send_mailing_process(ListId, PageId, Options, Context) ->
     queue_mailing(ListId, PageId, Options, Context).
 
 
+observe_admin_dashboard_panels(#admin_dashboard_panels{}, Acc, Context) ->
+    case z_acl:is_allowed(use, mod_mailinglist, Context) of
+        true ->
+            [#{
+                id => mailinglist_recent,
+                is_list => true,
+                title => ?__("Recent mailings", Context),
+                sort => 150,
+                template => <<"_admin_dashboard_mailinglist.tpl">>
+            } | Acc];
+        false ->
+            Acc
+    end.
+
+
 observe_admin_menu(#admin_menu{}, Acc, Context) ->
     [
         #menu_item{
@@ -1079,3 +1096,14 @@ run_action(Action, Id, Context) when is_integer(Id) ->
     end;
 run_action(_, _, Context) ->
     Context.
+
+
+-spec observe_admin_dashboard_attention(#admin_dashboard_attention{}, list(), z:context()) -> list().
+observe_admin_dashboard_attention(#admin_dashboard_attention{}, Acc, Context) ->
+    case z_acl:is_allowed(use, mod_mailinglist, Context) of
+        true ->
+            [#{sort => 600, group => failed, title => ?__("Failed mailings", Context),
+               count => m_mailinglist_run:failed_count(Context),
+               dispatch => admin_mailings, args => [{status, failed}]} | Acc];
+        false -> Acc
+    end.

@@ -124,6 +124,7 @@
     set_csp_nonce/2,
     csp_nonce/1,
 
+    trim_header_value/1,
     set_resp_header/3,
     set_resp_headers/2,
     get_resp_header/2,
@@ -695,7 +696,7 @@ set_render_state(RS, Context) ->
 %%      Always filter the #upload{} arguments to prevent upload of non-temp files.
 -spec set_q(binary()|string()|atom(), z:qvalue(), z:context()) -> z:context().
 set_q(Key, #upload{ tmpfile = TmpFile } = Upload, Context) when TmpFile =/= undefined ->
-    set_q(Key, Upload#upload{ tmpfile = undefined }, Context);
+    set_q(Key, Upload#upload{ tmpfile = undefined, tmpmonitor = undefined }, Context);
 set_q(Key, Value, Context) when is_binary(Key) ->
     Qs = get_q_all(Context),
     Qs1 = lists:keydelete(Key, 1, Qs),
@@ -741,7 +742,7 @@ set_q(KVs, Context) when is_list(KVs) ->
     Context :: z:context(),
     NewContext :: z:context().
 add_q(Key, #upload{ tmpfile = TmpFile } = Upload, Context) when TmpFile =/= undefined ->
-    add_q(Key, Upload#upload{ tmpfile = undefined }, Context);
+    add_q(Key, Upload#upload{ tmpfile = undefined, tmpmonitor = undefined }, Context);
 add_q(Key, Value, Context) when is_binary(Key) ->
     Qs = get_q_all(Context),
     z_context:set('q', [{Key,Value}|Qs], Context);
@@ -979,28 +980,15 @@ get_q_validated(Key, _Context) ->
 
 %% @doc Keep the tempfiles alive by attaching the current process to its monitors
 -spec q_upload_keepalive( boolean(), z:context() ) -> ok.
-q_upload_keepalive(true, Context) ->
-    Qs = get_q_all(Context),
-    lists:map(
-        fun
-            (#upload{ tmpmonitor = Pid }) when is_pid(Pid) ->
-                z_tempfile:monitored_attach(Pid);
-            (_) ->
-                ok
-        end,
-        Qs),
-    ok;
-q_upload_keepalive(false, Context) ->
-    Qs = get_q_all(Context),
-    lists:map(
-        fun
-            (#upload{ tmpmonitor = Pid }) when is_pid(Pid) ->
-                z_tempfile:monitored_detach(Pid);
-            (_) ->
-                ok
-        end,
-        Qs),
-    ok.
+q_upload_keepalive(Keep, Context) ->
+    Action = case Keep of
+        true -> fun z_upload:attach/1;
+        false -> fun z_upload:detach/1
+    end,
+    lists:foreach(fun
+        ({_, #upload{} = Upload}) -> Action(Upload);
+        (_) -> ok
+    end, get_q_all(Context)).
 
 %% ------------------------------------------------------------------------------------
 %% Set logger metadata for the current process
@@ -1392,25 +1380,35 @@ csp_nonce(Context) ->
 
 %% @doc Set a response header for the request in the context.
 -spec set_resp_header(binary(), binary(), z:context()) -> z:context().
-set_resp_header(<<"vary">>, <<"*">>, #context{cowreq=Req} = Context) when is_map(Req) ->
-    #context{} = cowmachine_req:set_resp_header(<<"vary">>, <<"*">>, Context);
-set_resp_header(<<"vary">>, Value, #context{cowreq=Req} = Context) when is_map(Req) ->
-    #context{} = case cowmachine_req:get_resp_header(<<"vary">>, Context) of
+set_resp_header(Header, Value, #context{cowreq=Req} = Context) when is_map(Req) ->
+    #context{} = set_resp_header_1(Header, trim_header_value(Value), Context).
+
+set_resp_header_1(<<"vary">>, <<"*">>, Context) ->
+    cowmachine_req:set_resp_header(<<"vary">>, <<"*">>, Context);
+set_resp_header_1(<<"vary">>, Value, Context) ->
+    case cowmachine_req:get_resp_header(<<"vary">>, Context) of
         undefined ->
-            #context{} = cowmachine_req:set_resp_header(<<"vary">>, Value, Context);
+            cowmachine_req:set_resp_header(<<"vary">>, Value, Context);
         <<"*">> ->
             Context;
+        _ when Value =:= <<>> ->
+            Context;
         Curr ->
-            Value1 = <<Curr/binary, ", ", Value/binary>>,
-            #context{} = cowmachine_req:set_resp_header(<<"vary">>, Value1, Context)
+            cowmachine_req:set_resp_header(<<"vary">>, <<Curr/binary, ", ", Value/binary>>, Context)
     end;
-set_resp_header(Header, Value, #context{cowreq=Req} = Context) when is_map(Req) ->
-    #context{} = cowmachine_req:set_resp_header(Header, Value, Context).
+set_resp_header_1(Header, Value, Context) ->
+    cowmachine_req:set_resp_header(Header, Value, Context).
 
 %% @doc Set multiple response headers for the request in the context.
 -spec set_resp_headers([ {binary(), binary()} ], z:context()) -> z:context().
 set_resp_headers(Headers, #context{cowreq=Req} = Context) when is_map(Req) ->
-    #context{} = cowmachine_req:set_resp_headers(Headers, Context).
+    Headers1 = lists:map(fun({Name, Value}) -> {Name, trim_header_value(Value)} end, Headers),
+    #context{} = cowmachine_req:set_resp_headers(Headers1, Context).
+
+%% @doc Trim all surrounding whitespace.
+-spec trim_header_value(binary()) -> binary().
+trim_header_value(Value) ->
+    z_string:trim(Value).
 
 %% @doc Get a response header
 -spec get_resp_header(binary(), z:context()) -> binary() | undefined.
@@ -1522,7 +1520,7 @@ parse_post_body(Context) ->
 %% z_context:ensure_all/1.
 -spec set_nocache_headers(z:context()) -> z:context().
 set_nocache_headers(Context = #context{cowreq=Req}) when is_map(Req) ->
-    Context1 = #context{} = cowmachine_req:set_resp_headers([
+    Context1 = #context{} = set_resp_headers([
             {<<"cache-control">>, <<"no-store, no-cache, must-revalidate, private, post-check=0, pre-check=0">>},
             {<<"expires">>, <<"Wed, 10 Dec 2008 14:30:00 GMT">>},
             {<<"p3p">>, <<"CP=\"NOI ADM DEV PSAi COM NAV OUR OTRo STP IND DEM\"">>},

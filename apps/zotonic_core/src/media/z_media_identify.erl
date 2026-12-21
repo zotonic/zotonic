@@ -52,7 +52,7 @@
 
 %% @doc Caching version of identify/3. Fetches information about an image, returns width, height, type, etc.
 -spec identify( #upload{} | file:filename_all(), z:context() ) -> {ok, media_info()} | {error, term()}.
-identify(#upload{tmpfile=undefined, data=Data, filename=Filename}, Context) when is_binary(Data) ->
+identify(#upload{tmpfile=undefined, tmpmonitor=undefined, data=Data, filename=Filename}, Context) when is_binary(Data) ->
     TmpFile = z_tempfile:new(),
     case file:write_file(TmpFile, Data) of
         ok ->
@@ -69,9 +69,12 @@ identify(#upload{tmpfile=undefined, data=Data, filename=Filename}, Context) when
             }),
             Error
     end;
-identify(#upload{tmpfile=File, filename=Filename}, Context) ->
+identify(#upload{tmpfile=File, filename=Filename} = Upload, Context) ->
     % Don't cache identify results for uploaded files
-    identify_file(File, Filename, Context);
+    case z_upload:validate(Upload) of
+        ok -> identify_file(File, Filename, Context);
+        Error -> Error
+    end;
 identify(File, Context) ->
     identify(File, File, Context).
 
@@ -582,7 +585,6 @@ extension(<<"audio/x-m4a">>, _PreferExtension) -> <<".m4a">>;
 extension(<<"audio/mp4">>, _PreferExtension) -> <<".m4a">>;
 extension(<<"audio/mp4a-latm">>, _PreferExtension) -> <<".m4a">>;
 extension(<<"application/pgp-keys">>, _PreferExtension) -> <<".asc">>;
-extension(<<"application/x-bert">>, _PreferExtension) -> <<".bert">>;
 % Fonts have since 2017 their own mime types- https://tools.ietf.org/html/rfc8081#section-4.4.5
 extension(<<"font/woff">>, _PreferExtension) -> <<".woff">>;
 extension(<<"font/woff2">>, _PreferExtension) -> <<".woff2">>;
@@ -618,7 +620,6 @@ first_extension([ Ext | _ ]) ->
 guess_mime(File) ->
     case z_string:to_lower( filename:extension( File ) ) of
         <<".jsonld">> -> <<"application/ld+json">>;
-        <<".bert">> -> <<"application/x-bert">>;
         % JFIF is JPEG, but is missing from the extension-based MIME database.
         <<".jfif">> -> <<"image/jpeg">>;
         % Fonts have since 2017 their own mime types- https://tools.ietf.org/html/rfc8081#section-4.4.5
@@ -759,7 +760,6 @@ is_compressible_type(<<"application">>, <<"json">>) -> true;
 is_compressible_type(<<"application">>, <<"xml">>) -> true;
 is_compressible_type(<<"application">>, <<"x-www-form-urlencoded">>) -> true;
 is_compressible_type(<<"application">>, <<"wasm">>) -> true;
-is_compressible_type(<<"application">>, <<"x-bert">>) -> true;
 is_compressible_type(<<"font">>, <<"ttf">>) -> true;
 is_compressible_type(<<"font">>, <<"otf">>) -> true;
 is_compressible_type(_Type, Subtype) ->

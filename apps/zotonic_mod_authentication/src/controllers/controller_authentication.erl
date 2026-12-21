@@ -27,7 +27,7 @@ This controller manages all authentication cookies. It is called by the `auth` m
 It accepts POST requests and dispatches commands including logon, logoff,
 session refresh, automatic-logon configuration, password changes and resets,
 user switching, one-time tokens, and authentication status. Responses use the
-same JSON, UBF, or BERT representation negotiated by the request.
+same JSON or UBF representation negotiated by the request.
 ").
 
 -author("Marc Worrell <marc@worrell.nl>").
@@ -56,7 +56,6 @@ content_types_accepted(Context) ->
     {[
         {<<"application">>, <<"json">>, []},
         {<<"text">>, <<"x-ubf">>, []},
-        {<<"application">>, <<"x-bert">>, []},
         {<<"application">>, <<"x-www-form-urlencoded">>, []},
         {<<"multipart">>, <<"form-data">>, []}
     ], Context}.
@@ -64,8 +63,7 @@ content_types_accepted(Context) ->
 content_types_provided(Context) ->
     {[
         {<<"application">>, <<"json">>, []},
-        {<<"text">>, <<"x-ubf">>, []},
-        {<<"application">>, <<"x-bert">>, []}
+        {<<"text">>, <<"x-ubf">>, []}
     ], Context}.
 
 process(<<"POST">>, AcceptedCT, ProvidedCT, Context) ->

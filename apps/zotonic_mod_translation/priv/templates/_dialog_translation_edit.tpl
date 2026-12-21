@@ -8,7 +8,9 @@
                 target=args.target
             }
             delegate=`mod_translation` %}
-    <form id="{{ #form }}" method="post" action="postback" class="form do_formdirty" data-translation-edit-form>
+    <form id="{{ #form }}" method="post" action="postback" class="form do_formdirty" data-translation-edit-form
+          data-id="{{ id }}"
+          {% if field.type == `html` %}data-link-policy="{{ m.link_policy.editor[id]|to_json|escape }}"{% endif %}>
         {% include "_admin_edit_version.tpl" id=id edit_version=edit_version version_form=#form is_dialog %}
         {% if source_languages and m.translation.has_translation_service %}
             <details class="form-group" data-translation-source

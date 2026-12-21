@@ -80,6 +80,7 @@ no properties other than `menu` and the modification metadata changed. Derived
     is_escape_texts = true,
     is_acl_check = true,
     is_import = false,
+    replace_custom_props = false,
     is_no_touch = false,
     update_reason = update,
     tz = <<"UTC">>,
@@ -524,6 +525,7 @@ update(Id, Props, Context) ->
 %%      is_acl_check    (default: true)
 %%      no_touch        (default: false)
 %%      is_import       (default: false)
+%%      replace_custom_props - clear omitted visible custom properties on full imports
 %% Other options:
 %%      tz - forced timezone for date conversions
 %%      default_tz - timezone if no other timezone in update or options, this
@@ -676,6 +678,9 @@ update_translation_merge_props(Raw, Props, Language, Context) ->
         maps:keys(Props1)),
     MergedTop#{ <<"language">> => Languages }.
 
+%% URL approvals apply to the entire resource, including all translations.
+update_translation_merge_value([ <<"link_follow_url_list">> ], _, Incoming, _, _, _) ->
+    Incoming;
 update_translation_merge_value([ <<"blocks">> ], Existing, Incoming, Language, Languages, Context) when is_map(Incoming); is_list(Incoming) ->
     update_translation_merge_blocks(Existing, Incoming, Language, Languages, Context);
 update_translation_merge_value(Path, Existing, Incoming, Language, Languages, Context) when is_map(Incoming) ->
@@ -952,6 +957,7 @@ update_1(Id, PropsOrFun, Options, Context) when is_integer(Id); Id =:= insert_rs
         is_acl_check = proplists:get_value(is_acl_check, Options,
                                 proplists:get_value(acl_check, Options, true)),
         is_import = IsImport,
+        replace_custom_props = IsImport andalso proplists:get_bool(replace_custom_props, Options),
         update_reason = proplists:get_value(update_reason, Options, update),
         is_no_touch = proplists:get_bool(no_touch, Options)
                       andalso z_acl:is_admin(Context),
@@ -1159,16 +1165,35 @@ update_transaction_fun_props_1(#rscupd{id = Id} = RscUpd, Raw, Func, Context) ->
             {rollback, Error}
     end.
 
+%% Compare against the locked row, after coercing submitted values. Passing
+%% deletions through the property filters would turn absent booleans into false.
+replace_custom_props(#rscupd{replace_custom_props=true, id=Id}, Raw, Props, Context) when is_integer(Id) ->
+    Columns = [atom_to_binary(K, utf8) || K <- z_db:column_names(rsc, Context)],
+    Custom = maps:without(Columns, Raw),
+    maps:fold(fun(K, _, Acc) ->
+        case is_protected(K, true)
+            orelse not z_acl:rsc_prop_visible(Id, K, Context)
+            orelse not z_acl:is_allowed_prop(update, Id, K, Context) of
+            true -> maps:remove(K, Acc);
+            false when is_map_key(K, Acc) -> Acc;
+            false -> Acc#{K => undefined}
+        end
+    end, Props, Custom);
+replace_custom_props(_, _, Props, _) ->
+    Props.
+
 update_transaction_filter_props(#rscupd{id = Id} = RscUpd, UpdateProps, Raw, Context) ->
     {Edges, UpdateProps1} = split_edges(UpdateProps),
-    EditableProps = props_filter_protected( props_filter( props_trim(UpdateProps1), RscUpd, Context), RscUpd),
+    Filtered = props_filter_protected(props_filter(props_trim(UpdateProps1), RscUpd, Context), RscUpd),
+    %% Resolve deletions and permissions before applying the link policy to HTML.
+    EditableProps = replace_custom_props(RscUpd, Raw, Filtered, Context),
     FollowBefore = z_link_policy:stored_urls(maps:get(<<"link_follow_url_list">>, Raw, [])),
     FollowUrls = z_link_policy:normalize_list(maps:get(<<"link_follow_url_list">>, EditableProps, FollowBefore)),
     SafeSubmitted0 = escape_props(RscUpd#rscupd.is_escape_texts, EditableProps, FollowUrls, Context),
     % The property filter has decoded stored URLs, even for already escaped input.
-    SafeSubmitted = case maps:is_key(<<"link_follow_url_list">>, EditableProps) of
-        true -> SafeSubmitted0#{ <<"link_follow_url_list">> => [z_html:escape(U) || U <- FollowUrls] };
-        false -> SafeSubmitted0
+    SafeSubmitted = case maps:get(<<"link_follow_url_list">>, EditableProps, undefined) of
+        undefined -> SafeSubmitted0;
+        _ -> SafeSubmitted0#{ <<"link_follow_url_list">> => [z_html:escape(U) || U <- FollowUrls] }
     end,
     % A change to the URL policy must also rewrite HTML which was not submitted.
     % Keep already escaped stored properties separate from fresh input.

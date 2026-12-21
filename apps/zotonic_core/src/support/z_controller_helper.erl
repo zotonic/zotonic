@@ -183,8 +183,6 @@ decode_request_noz({<<"text">>, <<"javascript">>, _}, Context) ->
     from_json(Context);
 decode_request_noz({<<"text">>, <<"x-ubf">>, _} = Mime, Context) ->
     decode_request(Mime, Context);
-decode_request_noz({<<"application">>, <<"x-bert">>, _} = Mime, Context) ->
-    decode_request(Mime, Context);
 decode_request_noz({<<"application">>, Subtype, _}, Context) ->
     case binary:split(Subtype, <<"+">>) of
         [_, <<"json">>] -> from_json(Context);
@@ -222,12 +220,10 @@ decode_request({<<"text">>, <<"javascript">>, _}, Context) ->
     from_json(Context);
 decode_request({<<"text">>, <<"x-ubf">>, _}, Context) ->
     {Body, Context1} = req_body(Context),
-    {Data, _Rest} = z_ubf:decode(Body),
-    {Data, Context1};
-decode_request({<<"application">>, <<"x-bert">>, _}, Context) ->
-    {Body, Context1} = req_body(Context),
-    Data = erlang:binary_to_term(Body, [safe]),
-    {Data, Context1};
+    case z_deserialize:ubf(Body, decode_policy(Context)) of
+        {ok, Data} -> {Data, Context1};
+        {error, badarg} -> throw({stop_request, 400})
+    end;
 decode_request({<<"application">>, Subtype, _}, Context) ->
     case binary:split(Subtype, <<"+">>) of
         [_, <<"json">>] -> from_json(Context);
@@ -235,6 +231,12 @@ decode_request({<<"application">>, Subtype, _}, Context) ->
     end;
 decode_request(_CT, Context) ->
     decode_request_1(Context).
+
+decode_policy(Context) ->
+    case z_context:get_controller_module(Context) of
+        controller_mqtt_transport -> transport;
+        _ -> data
+    end.
 
 decode_request_1(Context) ->
     case cowmachine_req:method(Context) of
@@ -246,8 +248,11 @@ decode_request_1(Context) ->
 %% @doc Decode the incoming body
 from_json(Context) ->
     {Body, Context1} = req_body(Context),
-    Data = z_json:decode(Body),
-    {Data, Context1}.
+    try z_deserialize:json(Body, decode_policy(Context)) of
+        Data -> {Data, Context1}
+    catch
+        error:_ -> throw({stop_request, 400})
+    end.
 
 %% @doc Make a map from the query arguments.
 from_qs(Context) ->
@@ -277,8 +282,6 @@ encode_response({<<"text">>, <<"javascript">>, _}, Data) ->
 encode_response({<<"text">>, <<"x-ubf">>, _}, Data) ->
     {ok, UBF} = z_ubf:encode(Data),
     UBF;
-encode_response({<<"application">>, <<"x-bert">>, _}, Data) ->
-    erlang:term_to_binary(Data);
 encode_response({<<"application">>, <<"x-www-form-urlencoded">>, _}, Data) ->
     cow_qs:qs( encode_prep_qs(Data) ).
 
@@ -304,12 +307,12 @@ encode_prep_qs(List) when is_list(List) ->
     StatusCode :: 307 | 308,
     RespContext :: z:context().
 redirect(IsPermanent, Url, Context) ->
-    Context1 = cowmachine_req:set_resp_headers([
+    Context1 = z_context:set_resp_headers([
             {<<"location">>, Url},
             {<<"cache-control">>, <<"no-store, no-cache, must-revalidate, private, post-check=0, pre-check=0">>}
         ],
         Context),
-    Context2 = case cowmachine_req:get_resp_header(<<"vary">>, Context1) of
+    Context2 = case z_context:get_resp_header(<<"vary">>, Context1) of
         undefined ->
             Vary = case z_context:get_cookie(<<"z.lang">>, Context1) of
                 None when None =:= <<>>; None =:= undefined ->
@@ -317,7 +320,7 @@ redirect(IsPermanent, Url, Context) ->
                 _ ->
                     <<"accept-language, cookie">>
             end,
-            cowmachine_req:set_resp_header(<<"vary">>, Vary, Context1);
+            z_context:set_resp_header(<<"vary">>, Vary, Context1);
         _ ->
             Context1
     end,

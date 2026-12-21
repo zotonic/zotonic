@@ -55,6 +55,40 @@
             </div>
         </div>
 
+        <div class="form-group">
+            <label class="col-md-3 control-label" for="{{ #attention }}">{_ Needs attention _}</label>
+            <div class="col-md-9">
+                <select id="{{ #attention }}" name="qattention" class="form-control">
+                    <option value=""></option>
+                    <option value="drafts" {% if qargs.qattention == "drafts" %}selected{% endif %}>{_ Unpublished pages I created _}</option>
+                    <option value="expiring" {% if qargs.qattention == "expiring" %}selected{% endif %}>{_ Pages expiring in the next 7 days _}</option>
+                    <option value="scheduled" {% if qargs.qattention == "scheduled" %}selected{% endif %}>{_ Scheduled publications _}</option>
+                </select>
+            </div>
+        </div>
+
+        {% if m.modules.active.mod_video %}
+            <div class="form-group">
+                <div class="col-md-9 offset-md-3">
+                    <label class="checkbox-inline">
+                        <input type="checkbox" name="qfailed_video" value="1" {% if qargs.qfailed_video %}checked{% endif %}>
+                        {_ Failed video conversions _}
+                    </label>
+                </div>
+            </div>
+        {% endif %}
+
+        {% if m.modules.active.mod_backup %}
+            <div class="form-group">
+                <div class="col-md-9 offset-md-3">
+                    <label class="checkbox-inline">
+                        <input type="checkbox" name="qedited_by_me" value="1" {% if qargs.qedited_by_me %}checked{% endif %}>
+                        {_ Edited by me _}
+                    </label>
+                </div>
+            </div>
+        {% endif %}
+
         {% block meta %}
         {% endblock %}
 

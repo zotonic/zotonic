@@ -98,6 +98,9 @@
 }).
 
 %% Query argument value for uploaded files. Also used for email attachments.
+%% Only server code may construct this record. Never register its file
+%% path and monitor fields with the JSON record decoder.
+-ifndef(ZOTONIC_JSXRECORD).
 -record(upload, {
     filename :: binary() | undefined,
     tmpfile :: file:filename_all() | undefined,
@@ -105,6 +108,7 @@
     data = undefined :: binary() | undefined,
     mime = undefined :: binary() | undefined
 }).
+-endif.
 
 
 %% @doc e-mail notification used by z_email and z_email_server.

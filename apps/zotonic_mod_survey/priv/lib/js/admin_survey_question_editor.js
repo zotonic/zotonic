@@ -214,8 +214,8 @@ ZSurveyEditor.prototype.action = function(e) {
 		    const node = $block[0];
 		    const move = {node, parent: node.parentElement, next: node.nextElementSibling, previous: node.previousElementSibling};
 		    let top = $block.offset().top;
-		    let $editcol = $block.closest('#editcol-wrapper');
-		    let etop = $editcol.scrollTop();
+		    const scroller = window.z_survey_editor_tools?.scrollContainer
+		        || node.closest('#editcol-wrapper') || window;
 		    z_editor_save($block);
 		    z_editor_remove($block);
 		    if ($(e.target).attr('href') == '#question-down') {
@@ -247,11 +247,7 @@ ZSurveyEditor.prototype.action = function(e) {
 		    $block.effect("highlight", {}, 1000)
 		    	.find(".widget").effect("highlight", {}, 1000);
 		    let delta = $block.offset().top - top;
-		    if ($editcol.length) {
-			    $editcol.scrollTop(etop + delta);
-			} else {
-				window.scrollTo({ top: window.scrollY + delta, behavior: 'smooth' });
-			}
+		    scroller.scrollBy({ top: delta, behavior: scroller === window ? 'smooth' : 'instant' });
 			break;
 		case '#question-above':
 			this.question_new(e, 'above');

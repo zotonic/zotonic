@@ -28,6 +28,16 @@ backup/restore individual [resource](/id/doc_glossary#term-resource) items.
 
 
 
+Page backups
+------------
+
+Editors can download a JSON file with the saved properties and category of the page.
+Restoring a complete backup removes editable custom properties added since the backup.
+Permission-filtered backups and older JSON files update only the properties they contain.
+Local resource references keep their IDs.
+Connections, media files and unsaved changes are excluded. The download and
+restore limit for JSON backups is 16 MiB or less if restricted by upload settings.
+
 Daily backup of database and files
 ----------------------------------
 
@@ -72,6 +82,10 @@ Per-resource revision log
 -------------------------
 
 If a resource is updated or deleted then a copy of the resource data is saved to a revision log.
+
+Use `m.search[{query edited_by_me pagelen=5}]` to list pages edited by the
+current admin user, including those subsequently edited by others. The filter uses retained
+page revisions, excludes deletion records, and sorts by the user's latest edit by default.
 
 Using the revision log a resource can be rolled back to an older revision or, when deleted, recovered.
 
@@ -180,6 +194,7 @@ This module handles the following notifier callbacks:
 - `observe_rsc_update_done`: Save a resource revision snapshot after successful updates.
 - `observe_rsc_upload`: Include uploaded files in backup revision tracking and metadata.
 - `observe_search_query`: Provide module-specific search query handlers with ACL-aware filtering.
+- `observe_search_query_term`: Filter resources by the current user's retained revisions.
 - `observe_tick_24h`: Run daily backup retention and cleanup tasks according to site environment settings.
 
 ").
@@ -191,7 +206,7 @@ This module handles the following notifier callbacks:
 -mod_prio(600).
 -mod_provides([backup]).
 -mod_depends([]).
--mod_schema(6).
+-mod_schema(7).
 -mod_config([
         #{
             key => daily_dump,
@@ -269,6 +284,7 @@ This module handles the following notifier callbacks:
     observe_rsc_upload/2,
 
     observe_search_query/2,
+    observe_search_query_term/2,
     observe_tick_24h/2,
     observe_m_config_update/2,
 
@@ -383,6 +399,14 @@ observe_media_update_done(#media_update_done{ id = Id, action = update, post_pro
 observe_media_update_done(#media_update_done{ id = Id, action = delete, pre_props = Props }, Context) ->
     m_backup_revision:medium_delete(Id, Props, Context).
 
+
+observe_search_query_term(#search_query_term{term = <<"edited_by_me">>, arg = Enabled}, Context) ->
+    case z_convert:to_bool(Enabled) of
+        true -> m_backup_revision:edited_by_me(Context);
+        false -> []
+    end;
+observe_search_query_term(#search_query_term{}, _Context) ->
+    undefined.
 
 observe_search_query(#search_query{ name = <<"backup_deleted">>, offsetlimit = OffsetLimit }, Context) ->
     m_backup_revision:list_deleted(OffsetLimit, Context);

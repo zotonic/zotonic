@@ -15,8 +15,12 @@
         if (!form) return null;
         if (forms.has(form)) return forms.get(form);
         const id = textarea.dataset.id || form.dataset.id || form.elements.namedItem('id')?.value || '';
-        const config = configurations.get(String(id));
-        if (!config) return null;
+        const defaults = configurations.get(String(id));
+        if (!defaults) return null;
+        // A newly opened translation form can be newer than the overview page.
+        const config = form.dataset.linkPolicy
+            ? { ...defaults, ...JSON.parse(form.dataset.linkPolicy) }
+            : defaults;
         const approved = new Set(config.urls.map(normalize));
         const decided = new Set(approved);
         let resetVersion = 0;

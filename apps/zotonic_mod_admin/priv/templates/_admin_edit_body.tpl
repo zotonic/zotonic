@@ -2,6 +2,7 @@
 
 {% block widget_title %}
 {_ Content _}
+<span class="edit-widget-hint">{_ Main body text _}</span>
 <div class="widget-header-tools"></div>
 {% endblock %}
 

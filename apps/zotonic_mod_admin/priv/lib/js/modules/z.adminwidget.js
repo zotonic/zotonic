@@ -27,24 +27,30 @@ $.widget("z.adminwidget",
     {
         var self = this;
         self.element.addClass("widget-active");
-        self.item = self.element.find("div.widget-content");
-        self.header = self.element.find(".widget-header");
-        if (self.header.length === 0) {
-            self.header = self.element.find(".language-tabs");
-        }
-        self.tools = self.header.find(".widget-header-tools");
-        if (self.tools.length == 0) {
-            self.tools = $("<div>").appendTo(self.header).addClass("widget-header-tools");
-        }
-        self.tabs = self.element.find(".language-tabs");
-        var doMinify = self.options.minifier || $(self.element).attr("data-minifier");
-        if (doMinify) {
-            self.icon = $("<i>").appendTo(self.tools).css("cursor", "pointer");
-            self.header
-                .on("mouseover", function(){self.icon.addClass('white');})
-                .on("mouseout", function(){self.icon.removeClass('white');})
-                .attr("title", z_translate("Click to toggle"))
-                .click(function(ev){self.toggle(ev);});
+        // A module may inject another widget with its own collapse state.
+        const owned = selector => self.element.find(selector).filter(function() {
+            return !$(this).parentsUntil(self.element, ".widget-content, details").length;
+        });
+        self.item = owned("div.widget-content");
+        self.header = owned(".widget-header:not(summary)").first();
+        self.tabs = owned(".language-tabs");
+        const doMinify = self.options.minifier || self.element.attr("data-minifier");
+        if (doMinify && !self.icon) {
+            if (!self.header.length) self.header = self.tabs.first();
+            if (!self.header.length) return;
+
+            const title = self.header.clone().find(".widget-header-tools, .edit-widget-hint").remove().end().text().trim();
+            self.icon = $("<button>", {
+                type: "button",
+                class: "widget-toggle",
+                "aria-label": z_translate("Click to toggle") + " " + title
+            });
+            if (self.header.is("ul")) {
+                $("<li>").append(self.icon).prependTo(self.header);
+            } else {
+                self.header.prepend(self.icon);
+            }
+            self.header.on("click", ev => self.toggle(ev));
 
             var id = self.element.attr("id");
             cotonic.broker.call("model/sessionStorage/get/adminwidget-"+id)
@@ -63,14 +69,15 @@ $.widget("z.adminwidget",
     },
 
     toggle: function(ev) {
-        if (    $(ev.target).hasClass('widget-header')
-            ||  $(ev.target).hasClass('z-icon-plus')
-            ||  $(ev.target).hasClass('z-icon-minus')) {
-            var self = this;
-            var id = self.element.attr("id");
-            cotonic.broker.publish("model/sessionStorage/post/adminwidget-"+id, !self.showing);
-            ev.stopPropagation();
-        }
+        // Leave help, module actions and editable block names to their own handlers.
+        if (ev.target !== this.icon[0] && $(ev.target).closest(
+            "a, button, input, select, textarea, label, [role=button], [contenteditable], .widget-header-tools",
+            ev.currentTarget
+        ).length) return;
+
+        const id = this.element.attr("id");
+        cotonic.broker.publish("model/sessionStorage/post/adminwidget-"+id, !this.showing);
+        ev.stopPropagation();
     },
 
     setVisible: function(v, skipAnim) {
@@ -85,7 +92,7 @@ $.widget("z.adminwidget",
         } else {
             self.item.slideUp(200);
         }
-        self.icon.attr("class", "z-icon z-icon-plus");
+        self.icon?.attr("aria-expanded", "false");
         self.element.removeClass("widget-expanded");
         self.showing = false;
     },
@@ -103,9 +110,7 @@ $.widget("z.adminwidget",
                 }
             }
         });
-        if (self.icon) {
-            self.icon.attr("class", "z-icon z-icon-minus");
-        }
+        self.icon?.attr("aria-expanded", "true");
         self.element.addClass("widget-expanded");
         self.showing = true;
 

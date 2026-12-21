@@ -391,7 +391,10 @@
             if (!header.getClientRects().length) return;
             const style = getComputedStyle(header);
             if (style.position === 'fixed' || style.position === 'sticky') {
-                top = Math.max(top, (parseFloat(style.top) || 0) + header.getBoundingClientRect().height);
+                // Sticky language tabs inside the desktop editor start at the pane's top.
+                const inset = style.position === 'sticky' && this.scrollContainer !== window
+                    && this.scrollContainer.contains(header) ? scrollportTop : 0;
+                top = Math.max(top, inset + (parseFloat(style.top) || 0) + header.getBoundingClientRect().height);
             }
         });
         // The measured header stack already includes the full sticky offset.

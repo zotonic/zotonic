@@ -44,7 +44,7 @@
             </div>
 
             <p class="text-danger" style="display: none" id="signup-code-error">
-                {_ The code you entered is incorrect. Please try again. _}
+                {_ The code is incorrect or expired. After five failed attempts, request a new code. _}
             </p>
 
             <p class="text-danger" style="display: none" id="signup-code-ratelimit">
@@ -107,7 +107,9 @@
 
 {% if error and error != `exists` %}
     <div class="signup-error">
-        {% if error == `email_send_failed` %}
+        {% if error == `ratelimit` %}
+            <p class="text-danger">{_ Too many code requests. Please try again later. _}</p>
+        {% elseif error == `email_send_failed` %}
             <p class="text-danger">
                 {% trans "Could not send email to <strong>{email}</strong>. Please check the email address and try again."
                          email=email|escape
