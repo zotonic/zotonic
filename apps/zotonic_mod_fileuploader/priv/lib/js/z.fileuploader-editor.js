@@ -17,10 +17,19 @@
             status.className = 'fileuploader-status';
             status.setAttribute('role', 'status');
             status.setAttribute('aria-live', 'polite');
-            zone.append(status);
+            // A small X closes the feedback; the next drop shows it again.
+            const close = document.createElement('button');
+            close.type = 'button';
+            close.className = 'fileuploader-close';
+            close.setAttribute('aria-label', messages().close || 'Close');
+            close.title = messages().close || 'Close';
+            close.textContent = '×';
+            close.addEventListener('click', () => { zone.hidden = true; });
+            zone.append(status, close);
             host.after(zone);
             zones.set(host, zone);
         }
+        zone.hidden = false;
         return zone;
     }
 
@@ -98,6 +107,13 @@
             }
         });
     }
+
+    // Saving the page closes the upload feedback of its editors ("Save the page to keep your
+    // changes" is done); feedback of uploads still running stays.
+    document.addEventListener('submit', event => {
+        event.target.querySelectorAll?.('.fileuploader-editor:not([aria-busy="true"])')
+            .forEach(zone => { zone.hidden = true; });
+    }, true);
 
     Object.assign(window.z_fileuploader, {editorDrop, tinyMCEDrop, filesIn});
 })();

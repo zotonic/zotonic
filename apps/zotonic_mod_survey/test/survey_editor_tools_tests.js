@@ -275,7 +275,7 @@ test('flow graph renders with bundled Viz and safely quotes labels, loops and wa
     const {flowDot, flowRoutes} = require('../priv/lib/js/admin_survey_editor_tools.js');
     const fs = require('node:fs');
     const vm = require('node:vm');
-    const text = {page: 'Page', unnamed: 'Unnamed', flowAlways: 'Always', flowButton: 'Button',
+    const text = {pageNr: 'Page {n}', unnamed: 'Unnamed', flowAlways: 'Always', flowButton: 'Button',
         flowOtherwise: 'Otherwise', flowNext: 'Continue', stop: 'Stop', submit: 'Submit', missing: 'Missing'};
     const name = '日本語 العربية é quote " and \\ slash <script>&';
     const entries = [{name, page: 1}, {name, page: 2}];
@@ -477,7 +477,7 @@ test('rename prompt updates targets only after confirmation and preserves later 
             pages: {querySelectorAll: selector => selector === '.question-list > .block' ? [node]
                 : selector === '.jump-condition' ? [condition] : action === 'condition-only' ? [] : [target],
                 contains: () => true},
-            text: {renameJumpsTitle: 'Update?', renameJumpsText: 'Update these references?',
+            text: {pageNr: 'Page {n}', renameJumpsTitle: 'Update?', renameJumpsText: 'Update these references?',
                 renameJumpsTargets: 'Incoming jumps', renameJumpsConditions: 'Condition expressions',
                 renameJumpsUpdate: 'Update', renameJumpsKeep: 'Keep'}, refresh() { refreshed++; }};
         context.window.ZSurveyEditorTools.prototype.offerRenameJumps.call(editor, input);
@@ -527,7 +527,7 @@ test('rename Undo restores the label and all targets together without another pr
         const editor = {pageNumber: field => field.page || 1, questionNames: new WeakMap([[input, 'old']]),
             pages: {querySelectorAll: selector => selector === '.question-list > .block' ? [node] : selector === '.jump-condition' ? conditions : targets,
                 contains: field => field.isConnected},
-            text: {renameJumpsTitle: 'Update?', renameJumpsText: 'Update these references?',
+            text: {pageNr: 'Page {n}', renameJumpsTitle: 'Update?', renameJumpsText: 'Update these references?',
                 renameJumpsTargets: 'Incoming jumps', renameJumpsConditions: 'Condition expressions',
                 renameJumpsUpdate: 'Update', renameJumpsKeep: 'Keep',
                 renameJumpsDone: 'Renamed', renameJumpsUndone: 'Restored'}, refresh() {}};
@@ -620,6 +620,7 @@ test('referenced deletion offers only neighbouring destinations and preserves la
         const entries = [previous, node.previousElementSibling, node, node.nextElementSibling, next].filter(Boolean)
             .map(node => ({node, name: node.querySelector('input.block-name').value}));
         const editor = {entries, refresh() {}, cache: new Map(),
+            pageLabel: context.window.ZSurveyEditorTools.prototype.pageLabel,
             caption: context.window.ZSurveyEditorTools.prototype.caption,
             deletionReferenceSummary: context.window.ZSurveyEditorTools.prototype.deletionReferenceSummary,
             redirectChoicesHtml: context.window.ZSurveyEditorTools.prototype.redirectChoicesHtml,
@@ -628,7 +629,7 @@ test('referenced deletion offers only neighbouring destinations and preserves la
             pages: {contains: () => true, querySelectorAll: selector =>
                 selector === '.question-list > .block' ? [previous, node, next]
                 : selector === '.jump-condition' ? [condition] : action === 'conditions-only' ? [] : [target]},
-            text: {chooseReplacement: 'Choose another', page: 'Page', deleteKeepTargets: 'Keep', deleteNext: 'Next', deletePrevious: 'Previous',
+            text: {chooseReplacement: 'Choose another', pageNr: 'Page {n}', deleteKeepTargets: 'Keep', deleteNext: 'Next', deletePrevious: 'Previous',
                 deleteReferences: 'References', renameJumpsTargets: 'Jumps', renameJumpsConditions: 'Conditions',
                 deleteConditions: 'Review expressions', deleteRedirect: 'Redirect', deleteReferencedTitle: 'Delete?',
                 deleteQuestion: 'Delete', deleteCancel: 'Cancel'},
@@ -666,6 +667,7 @@ test('page deletion warns about external references only and waits for confirmat
         const entries = [{name: 'question', node: question}];
         if (scenario === 'duplicate') entries.unshift({name: 'question', node: other});
         const editor = {entries, refresh() {}, cache: new Map(),
+            pageLabel: context.window.ZSurveyEditorTools.prototype.pageLabel,
             caption: context.window.ZSurveyEditorTools.prototype.caption,
             deletionReferenceSummary: context.window.ZSurveyEditorTools.prototype.deletionReferenceSummary,
             redirectChoicesHtml: context.window.ZSurveyEditorTools.prototype.redirectChoicesHtml,
@@ -674,7 +676,7 @@ test('page deletion warns about external references only and waits for confirmat
             pages: {contains: () => true, querySelectorAll: selector => selector === '.jump-condition'
                 ? ['both', 'condition'].includes(scenario) ? [condition, internalCondition] : [internalCondition]
                 : ['both', 'jump', 'duplicate'].includes(scenario) ? [jump, internalJump] : [internalJump]},
-            text: {chooseReplacement: 'Choose another', deleteRedirect: 'Redirect', deleteKeepTargets: 'Keep', deletePageReferences: 'References', renameJumpsTargets: 'Jumps',
+            text: {pageNr: 'Page {n}', chooseReplacement: 'Choose another', deleteRedirect: 'Redirect', deleteKeepTargets: 'Keep', deletePageReferences: 'References', renameJumpsTargets: 'Jumps',
                 renameJumpsConditions: 'Conditions', deletePageReview: 'Review references',
                 deleteReferencedPageTitle: 'Delete page?', deletePage: 'Delete', deleteCancel: 'Cancel'},
             deleteItem(...args) { deleted = args; }};
@@ -728,6 +730,7 @@ test('page deletion skips empty and disabled-only pages to redirect to enabled q
             page: node === next ? 8 : 2, title: node === next ? 'Where do you live?' : 'What is your age?'}));
         const targets = [{value: ' question '}, {value: 'second'}];
         const editor = {entries, refresh() {}, cache: new Map(),
+            pageLabel: context.window.ZSurveyEditorTools.prototype.pageLabel,
             caption: context.window.ZSurveyEditorTools.prototype.caption,
             deletionReferenceSummary: context.window.ZSurveyEditorTools.prototype.deletionReferenceSummary,
             redirectChoicesHtml: context.window.ZSurveyEditorTools.prototype.redirectChoicesHtml,
@@ -735,7 +738,7 @@ test('page deletion skips empty and disabled-only pages to redirect to enabled q
             pageNumber: field => field.page || 1,
             pages: {contains: () => true, querySelectorAll: selector => selector === '.question-list > .block'
                 ? blocks : selector === '.jump-condition' ? [] : targets},
-            text: {chooseReplacement: 'Choose another', page: 'Page', deleteNextPage: 'Next', deletePreviousPage: 'Previous', deleteKeepTargets: 'Keep',
+            text: {chooseReplacement: 'Choose another', pageNr: 'Page {n}', deleteNextPage: 'Next', deletePreviousPage: 'Previous', deleteKeepTargets: 'Keep',
                 deletePageReferences: 'References', renameJumpsTargets: 'Jumps', deletePageReview: 'Review',
                 deleteRedirect: 'Redirect', deleteReferencedPageTitle: 'Delete?', deletePage: 'Delete', deleteCancel: 'Cancel'},
             deleteItem(node, afterChange, changes) { deleted = changes; }};
@@ -776,7 +779,7 @@ test('deletion reference summaries list distinct source pages in numeric order f
     }; }};
     vm.createContext(context);
     vm.runInContext(fs.readFileSync(require.resolve('../priv/lib/js/admin_survey_editor_tools.js'), 'utf8'), context);
-    const editor = {text: {page: 'Page', renameJumpsTargets: 'Incoming jumps', renameJumpsConditions: '<Conditions>'},
+    const editor = {text: {pageNr: 'Page {n}', renameJumpsTargets: 'Incoming jumps', renameJumpsConditions: '<Conditions>'},
         pageNumber: field => field.page};
     const summary = context.window.ZSurveyEditorTools.prototype.deletionReferenceSummary;
     const html = summary.call(editor, [{page: 10}, {page: 2}, {page: 2}], [{page: 5}, {page: 1}]);
@@ -831,7 +834,7 @@ test('duplicate-name renames default to keeping references and allow independent
             const editor = {pageNumber: field => field.page || 1, questionNames: new WeakMap([[input, 'old']]), refresh() {},
                 pages: {contains: () => true, querySelectorAll: selector => selector === '.question-list > .block'
                     ? later ? [other, node] : [node, other] : selector === '.jump-condition' ? [condition] : [jump]},
-                text: {page: 'Page', renameJumpsTitle: 'Update?', renameJumpsText: 'Choose references', renameJumpsTargets: 'Jumps',
+                text: {pageNr: 'Page {n}', renameJumpsTitle: 'Update?', renameJumpsText: 'Choose references', renameJumpsTargets: 'Jumps',
                     renameJumpsConditions: 'Conditions', renameDuplicateReferences: 'Duplicate name',
                     renameJumpsUpdate: 'Update', renameJumpsKeep: 'Keep', renameJumpsDone: 'Updated', renameJumpsUndone: 'Restored'}};
             context.window.ZSurveyEditorTools.prototype.offerRenameJumps.call(editor, input);

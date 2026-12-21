@@ -54,7 +54,7 @@
           </label>
         </div>
 
-        {% include "blocks/_admin_survey_question_options.tpl" %}
+        {% include "blocks/_admin_survey_question_options.tpl" is_answers_beside_option %}
     </div>
     </section>
 {% endblock %}

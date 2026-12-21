@@ -20,8 +20,9 @@ function ZSurveyEditor() {
 }
 
 // The drawer on the left with the question types (see _admin_survey_question_editor.tpl).
-// Drag a type into the survey outline: a blue line shows where the question goes. A click or
-// Enter adds it under the selected question, or at the end of the last page.
+// Drag a type into the survey outline or between the question cards: a blue line shows where
+// the question goes. A click or Enter adds it under the selected question, or at the end of
+// the last page.
 ZSurveyEditor.prototype.drawer = function() {
 	var self = this;
 	var drawer = document.getElementById('survey-drawer');
@@ -69,24 +70,81 @@ ZSurveyEditor.prototype.drawer = function() {
 	document.getElementById('survey-drawer-close').addEventListener('click', function() { setOpen(false); tab.focus(); });
 	try { if (localStorage.getItem('survey-drawer-open') === '1') setOpen(true); } catch (e) {}
 
+	// The question touched last: clicked or focused in the questions, or picked in the outline.
+	var lastTouched = null;
+	function touch(e) {
+		var t = e.target;
+		if (!t.closest) return;
+		var row = t.closest('#admin-survey-questions .survey-outline-question-row');
+		var block = row ? $(row).data('survey-node') : t.closest('#admin-survey-questions ol.pages li.block');
+		if (block && block.matches && block.matches('li.block')) lastTouched = block;
+	}
+	document.addEventListener('pointerdown', touch, true);
+	document.addEventListener('focusin', touch, true);
+
+	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	// The new question grows into view with a short yellow highlight.
+	function arrive(added) {
+		added.classList.remove('survey-block-arrive');
+		void added.offsetWidth;
+		added.classList.add('survey-block-arrive');
+		added.addEventListener('animationend', function done(ev) {
+			if (ev.target !== added || ev.animationName !== 'survey-block-arrive-flash') return;
+			added.classList.remove('survey-block-arrive');
+			added.removeEventListener('animationend', done);
+		});
+	}
+	// First a space opens with a dotted line around it; then a card with the type's name flies
+	// from the drawer item into that space, and the question grows in.
+	function fly(from, added) {
+		if (!from || reduceMotion || !from.getBoundingClientRect || !from.offsetParent) { arrive(added); return; }
+		added.classList.add('survey-block-slot');
+		setTimeout(function() { flyIn(from, added); }, 380);
+	}
+	function flyIn(from, added) {
+		var a = from.getBoundingClientRect();
+		var b = added.getBoundingClientRect();
+		var to = { left: b.left, top: b.top, width: b.width, height: b.height };
+		var ghost = document.createElement('div');
+		ghost.className = 'survey-fly-ghost';
+		ghost.textContent = (from.querySelector('.survey-drawer-name') || from).textContent.trim();
+		ghost.style.left = a.left + 'px';
+		ghost.style.top = a.top + 'px';
+		ghost.style.width = a.width + 'px';
+		ghost.style.height = a.height + 'px';
+		document.body.appendChild(ghost);
+		var anim = ghost.animate([
+			{ left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', opacity: 1 },
+			{ left: to.left + 'px', top: to.top + 'px', width: to.width + 'px', height: to.height + 'px', opacity: 0.85 }
+		], { duration: 550, easing: 'cubic-bezier(.3,.7,.3,1)' });
+		anim.onfinish = anim.oncancel = function() {
+			ghost.remove();
+			added.classList.remove('survey-block-slot');
+			arrive(added);
+		};
+	}
+
 	// Add a question of this type: 'above' or 'below' a question, or 'append' to a page.
-	function add(type, where, node) {
+	function add(type, where, node, from) {
 		self._event_target = node;
 		self._event_where = where;
 		self.question_add_select(type);
 		var added = document.getElementById('zsurvey' + (self._unique_id - 1));
 		if (added) {
+			lastTouched = added;
 			window.z_survey_editor_tools?.setQuestionPageExpanded(added.closest('.page'), true);
-			added.scrollIntoView({ block: 'center', behavior: 'smooth' });
+			added.scrollIntoView({ block: 'center', behavior: 'instant' });
+			fly(from, added);
 		}
 	}
-	function addHere(type) {
-		var current = document.querySelector('#admin-survey-questions .block.survey-current');
+	function addHere(type, from) {
+		var current = lastTouched && lastTouched.isConnected && lastTouched.offsetParent ? lastTouched : null;
+		current = current || document.querySelector('#admin-survey-questions .block.survey-current');
 		if (current) {
-			add(type, 'below', current);
+			add(type, 'below', current, from);
 		} else {
 			var lists = document.querySelectorAll('#admin-survey-questions .pages > .page .question-list');
-			if (lists.length) add(type, 'append', lists[lists.length - 1]);
+			if (lists.length) add(type, 'append', lists[lists.length - 1], from);
 		}
 	}
 
@@ -127,11 +185,42 @@ ZSurveyEditor.prototype.drawer = function() {
 		var nav = outline();
 		return nav && nav.contains(e.target);
 	}
+	function mainPages() { return document.querySelector('#admin-survey-questions ol.pages'); }
+	function overMain(e) {
+		var pages = mainPages();
+		return pages && pages.contains(e.target);
+	}
+	// Where a drop goes between the question cards: above the first card whose middle is below
+	// the pointer, or at the end of the page.
+	function findMainTarget(y) {
+		var pages = mainPages();
+		if (!pages) return null;
+		var page = Array.prototype.find.call(pages.children, function(p) {
+			var r = p.getBoundingClientRect();
+			return p.offsetParent && y >= r.top && y <= r.bottom;
+		});
+		var qlist = page && page.querySelector('.question-list');
+		if (!qlist) return null;
+		var lr = qlist.getBoundingClientRect();
+		var blocks = Array.prototype.filter.call(qlist.children, function(b) {
+			return b.matches('.block') && b.offsetParent;
+		});
+		for (var i = 0; i < blocks.length; i++) {
+			var r = blocks[i].getBoundingClientRect();
+			if (y < r.top + r.height / 2) {
+				return { where: 'above', node: blocks[i], y: r.top - 5, r: lr };
+			}
+		}
+		var last = blocks[blocks.length - 1];
+		var bottom = last ? last.getBoundingClientRect().bottom + 5 : lr.top;
+		if (!qlist.offsetParent) bottom = page.querySelector('.survey-page-header, .page-header')?.getBoundingClientRect().bottom || page.getBoundingClientRect().top;
+		return { where: 'append', node: qlist, y: bottom, r: qlist.offsetParent ? lr : page.getBoundingClientRect() };
+	}
 
 	list.querySelectorAll('.survey-drawer-item').forEach(function(item) {
-		item.addEventListener('click', function() { addHere(item.dataset.blockType); });
+		item.addEventListener('click', function() { addHere(item.dataset.blockType, item); });
 		item.addEventListener('keydown', function(e) {
-			if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); addHere(item.dataset.blockType); }
+			if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); addHere(item.dataset.blockType, item); }
 		});
 		item.addEventListener('dragstart', function(e) {
 			dragType = item.dataset.blockType;
@@ -148,8 +237,9 @@ ZSurveyEditor.prototype.drawer = function() {
 	});
 	document.addEventListener('dragover', function(e) {
 		if (!dragType) return;
-		if (!overOutline(e)) { line.hidden = true; target = null; return; }
-		target = findTarget(e.clientY);
+		if (overOutline(e)) target = findTarget(e.clientY);
+		else if (overMain(e)) target = findMainTarget(e.clientY);
+		else { line.hidden = true; target = null; return; }
 		if (target) {
 			e.preventDefault();
 			e.dataTransfer.dropEffect = 'copy';
@@ -157,12 +247,16 @@ ZSurveyEditor.prototype.drawer = function() {
 		showLine(target);
 	});
 	document.addEventListener('drop', function(e) {
-		if (!dragType || !overOutline(e)) return;
+		if (!dragType || !(overOutline(e) || overMain(e))) return;
 		e.preventDefault();
-		var t = target || findTarget(e.clientY);
+		var t = target || (overOutline(e) ? findTarget(e.clientY) : findMainTarget(e.clientY));
 		var type = dragType;
 		line.hidden = true;
-		if (t) add(type, t.where, t.node);
+		if (t) {
+			add(type, t.where, t.node);
+			var dropped = document.getElementById('zsurvey' + (self._unique_id - 1));
+			if (dropped) arrive(dropped);
+		}
 	});
 };
 
