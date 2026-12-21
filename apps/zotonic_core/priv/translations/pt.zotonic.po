@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-21 11:14\n"
+"PO-Revision-Date: 2026-12-21 11:32\n"
 "Last-Translator: \n"
 "Language-Team: Portuguese\n"
 "MIME-Version: 1.0\n"
@@ -230,7 +230,7 @@ msgstr "O recurso neste URL foi removido."
 
 #: zotonic_core/src/support/z_validation.erl:178
 msgid "The upload exceeds the size or file count limit."
-msgstr "O upload excede o limite de tamanho ou de número de ficheiros."
+msgstr "O carregamento excede o limite de tamanho ou de número de ficheiros."
 
 #: zotonic_core/src/support/z_fetch.erl:222
 msgid "Too many requests for the remote server, try again later."
@@ -647,7 +647,7 @@ msgstr "Regras de conteúdo para membros e gestores dos grupos de colaboração"
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:141
 msgid "Could not import the ACL rules. No changes were saved."
-msgstr ""
+msgstr "Não foi possível importar as regras da ACL. Não foram guardadas quaisquer alterações."
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:43
 msgid "Could not move to collaboration group."
@@ -807,7 +807,7 @@ msgstr "Importar a versão em edição das regras ACL"
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:144
 msgid "Invalid ACL export file."
-msgstr ""
+msgstr "Ficheiro de exportação de ACL inválido."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:40
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rules_import.tpl:17
@@ -1631,7 +1631,7 @@ msgstr "Sobre as categorias"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:12
 msgid "About system content"
-msgstr ""
+msgstr "Sobre o conteúdo do sistema"
 
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:24
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:220
@@ -1715,7 +1715,7 @@ msgstr "Adicionar ligações a"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "Add dates"
-msgstr ""
+msgstr "Adicionar datas"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:95
 msgid "Add media content"
@@ -1774,7 +1774,7 @@ msgstr "Admin"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:8
 msgid "Admin note"
-msgstr ""
+msgstr "Nota do administrador"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:7
 msgid "Advanced"
@@ -1964,7 +1964,7 @@ msgstr "Voltar"
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:17
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:18
 msgid "Back to Content"
-msgstr ""
+msgstr "Voltar ao conteúdo"
 
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:25
 msgid "Background work"
@@ -2025,7 +2025,7 @@ msgstr "Alterar a categoria desta página"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:43
 msgid "Change time zone"
-msgstr ""
+msgstr "Alterar o fuso horário"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:25
 msgid "Changing the defaults for"
@@ -2297,7 +2297,7 @@ msgstr "Criado em"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:25
 msgid "Created and modified"
-msgstr ""
+msgstr "Criado e alterado"
 
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:3
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:40
@@ -2376,7 +2376,7 @@ msgstr "Data início/fim"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:5
 msgid "Dates"
-msgstr ""
+msgstr "Datas"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:23
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:25
@@ -2663,7 +2663,7 @@ msgstr "Telefone de emergência"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:11
 msgid "Enable mod_ratelimit to limit repeated login attempts, password resets and signup code requests."
-msgstr ""
+msgstr "Ative o mod_ratelimit para limitar as tentativas repetidas de início de sessão, as redefinições de palavra-passe e os pedidos de códigos de registo."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:21
 msgid "Enter a URL or embed code. It will be analyzed and you can choose how to import the data."
@@ -2710,7 +2710,7 @@ msgstr "Erro, uri duplicado. Por favor, altere o uri."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:5
 msgid "Event dates"
-msgstr ""
+msgstr "Datas do evento"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:11
 msgid "Every page can have a date range. For example if the page is an event or description of someone’s life."
@@ -2878,7 +2878,7 @@ msgstr "Siga as conexões e importe tudo (cópia profunda)."
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "From"
-msgstr ""
+msgstr "De"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:84
 msgid "Full width"
@@ -2946,7 +2946,7 @@ msgstr "Oculto"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:10
 msgid "Hidden from search"
-msgstr ""
+msgstr "Oculto nos resultados da pesquisa"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:73
 msgid "Hide page from searches (depends on the search query)"
@@ -3017,12 +3017,12 @@ msgstr "Conteúdo importado"
 
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:4
 msgid "Imported from {host}"
-msgstr ""
+msgstr "Importado de {host}"
 
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:10
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:14
 msgid "Imported page"
-msgstr ""
+msgstr "Página importada"
 
 #: zotonic_mod_admin/priv/templates/_rsc_import_deleted_options.tpl:7
 #: zotonic_mod_admin/priv/templates/_rsc_import_deleted_options.tpl:9
@@ -3040,7 +3040,7 @@ msgstr "Importações"
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:3
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:85
 msgid "Incoming"
-msgstr ""
+msgstr "De entrada"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:78
 msgid "Indexed by search engines"
@@ -3210,7 +3210,7 @@ msgstr "Principal"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_body.tpl:5
 msgid "Main body text"
-msgstr ""
+msgstr "Texto principal"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:5
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:2
@@ -3519,7 +3519,7 @@ msgstr "Sem imagens ligadas."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 msgid "No dates set"
-msgstr ""
+msgstr "Ainda não foram definidas datas"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_meta_features.tpl:23
 msgid "No features are enabled for this meta-resource."
@@ -3652,7 +3652,7 @@ msgstr "Abrir painel"
 
 #: zotonic_mod_admin/priv/templates/_admin_features.category.tpl:20
 msgid "Open the date fields below the title and summary. When off, editors can still expand the dates."
-msgstr ""
+msgstr "Abra os campos de data abaixo do título e do resumo. Mesmo quando esta opção estiver desativada, os editores continuam a poder expandir as datas."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media_metadata.tpl:15
 msgid "Orientation"
@@ -3688,7 +3688,7 @@ msgstr "Ligações de página"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:1
 msgid "Page editor"
-msgstr ""
+msgstr "Editor de páginas"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:29
@@ -3698,7 +3698,7 @@ msgstr "Caminho da página"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:9
 msgid "Page path, unique name and URI"
-msgstr ""
+msgstr "Caminho da página, nome único e URI"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:10
 msgid "Page referrers"
@@ -3835,7 +3835,7 @@ msgstr "Problemas"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:4
 msgid "Proceed with care"
-msgstr ""
+msgstr "Proceda com cuidado"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_protection.tpl:11
 msgid "Protect"
@@ -3859,7 +3859,7 @@ msgstr "Protegido, não apagável"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_access_label.tpl:3
 msgid "Public"
-msgstr ""
+msgstr "Público"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_pub_period.tpl:47
 msgid "Publication date of original article"
@@ -4185,7 +4185,7 @@ msgstr "Guardar e ver"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:28
 msgid "Save and duplicate…"
-msgstr ""
+msgstr "Guardar e duplicar…"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:97
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:99
@@ -4368,16 +4368,16 @@ msgstr "Mostrar como"
 
 #: zotonic_mod_admin/priv/templates/_admin_features.category.tpl:18
 msgid "Show dates prominently in Content"
-msgstr ""
+msgstr "Destacar as datas em Conteúdo"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:15
 msgid "Show full note"
-msgstr ""
+msgstr "Mostrar nota completa"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:12
 msgid "Show incoming and outgoing connections"
-msgstr ""
+msgstr "Mostrar ligações de entrada e de saída"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:55
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:56
@@ -4586,7 +4586,7 @@ msgstr "Endereço, linha 2"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:9
 msgid "Street, city and contact details"
-msgstr ""
+msgstr "Rua, cidade e dados de contacto"
 
 #: zotonic_mod_admin/src/mod_admin.erl:652
 msgid "Structure"
@@ -4814,7 +4814,7 @@ msgstr "Há um erro na consulta:"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_contains.tpl:4
 msgid "These are the pages in this collection."
-msgstr ""
+msgstr "Estas são as páginas desta coleção."
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:23
 msgid "These defaults apply across the site. Group and personal settings take precedence."
@@ -4923,7 +4923,7 @@ msgstr "Este caminho de página está a ser utilizado por outra página."
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_edit_source.tpl:3
 msgid "This page was imported from another website."
-msgstr ""
+msgstr "Esta página foi importada de outro site."
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:16
 msgid "This query is no longer available."
@@ -5090,7 +5090,7 @@ msgstr "Alterações não guardadas"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "Until"
-msgstr ""
+msgstr "Até"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
@@ -5288,7 +5288,7 @@ msgstr "Ver status"
 
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:5
 msgid "View the original page and import details"
-msgstr ""
+msgstr "Ver a página original e os detalhes da importação"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:7
@@ -5316,7 +5316,7 @@ msgstr "Visível até"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_access_label.tpl:3
 msgid "Visible to anonymous visitors"
-msgstr ""
+msgstr "Visível para visitantes anónimos"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:81
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_preview.tpl:38
@@ -5364,11 +5364,11 @@ msgstr "Já existe uma pesquisa com este nome."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:8
 msgid "You are editing system content ({category})."
-msgstr ""
+msgstr "Está a editar conteúdo do sistema ({category})."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:6
 msgid "You are editing the Site Administrator account."
-msgstr ""
+msgstr "Está a editar a conta de Administrador do site."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_duplicate_rsc.tpl:1
 msgid "You are going to duplicate the page"
@@ -5541,7 +5541,7 @@ msgstr "no grupo de conteúdos"
 #: zotonic_mod_backup/priv/templates/_admin_revision_option.tpl:1
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:10
 msgid "j M Y, H:i"
-msgstr ""
+msgstr "j M Y, H:i"
 
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:84
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:11
@@ -6835,7 +6835,7 @@ msgstr "Ao adicionar credenciais a uma pessoa, essa pessoa torna-se um utilizado
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:8
 msgid "You"
-msgstr ""
+msgstr "O próprio utilizador"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:126
 msgid "You are not allowed to create the person page."
@@ -6905,7 +6905,7 @@ msgstr "A sua nova palavra-passe é demasiado curta ou não é suficientemente f
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:3
 msgid "Your user account"
-msgstr ""
+msgstr "A sua conta de utilizador"
 
 #: zotonic_mod_admin_identity/priv/templates/email_admin_new_user.tpl:20
 msgid "Your username is:"
@@ -9574,7 +9574,7 @@ msgstr "Cópias de Segurança de Administração"
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:46
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:74
 msgid "After"
-msgstr ""
+msgstr "Depois"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:88
 msgid "After the page has been restored, you will be redirected to the edit page."
@@ -9582,7 +9582,7 @@ msgstr "Após o restauro da página, será redirecionado para a página de ediç
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:13
 msgid "All revisions"
-msgstr ""
+msgstr "Todas as revisões"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_backup_now.tpl:4
 msgid "At any moment you can make a backup of your system."
@@ -9615,7 +9615,7 @@ msgstr "Cópias de segurança"
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:45
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:73
 msgid "Before"
-msgstr ""
+msgstr "Antes"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:53
 msgid "Block"
@@ -9623,7 +9623,7 @@ msgstr "Bloco"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:17
 msgid "Blocks"
-msgstr ""
+msgstr "Blocos"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_backup_config.tpl:71
 msgid "By default the backup of the database and files are not encrypted. It is\n"
@@ -9633,11 +9633,11 @@ msgstr "Por predefinição, a cópia de segurança da base de dados e dos fichei
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:26
 msgid "Changes"
-msgstr ""
+msgstr "Alterações"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:15
 msgid "Changes to the current page"
-msgstr ""
+msgstr "Alterações à página atual"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:16
 msgid "Click on <b>List and restore an earlier version</b> to get an overview of earlier saved versions of this page.<br/>You can also save the complete contents of a page to a file. Later you can reload this file, replacing the current page contents. Note that the file does not contain your unsaved changes. Connections and media are not saved as well."
@@ -9654,15 +9654,15 @@ msgstr "O armazenamento de ficheiros na nuvem está ativado. Os ficheiros locais
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:29
 msgid "Compare with"
-msgstr ""
+msgstr "Comparar com"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:7
 msgid "Compare with the current version"
-msgstr ""
+msgstr "Comparar com a versão atual"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:67
 msgid "Connections to restore"
-msgstr ""
+msgstr "Ligações a restabelecer"
 
 #: zotonic_mod_backup/src/actions/action_backup_backup_start.erl:65
 msgid "Could not start the backup because a backup is already in progress."
@@ -9673,7 +9673,7 @@ msgstr "Não foi possível iniciar a cópia de segurança porque já está uma e
 #: zotonic_mod_backup/priv/templates/_admin_revision_option.tpl:1
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:47
 msgid "Current"
-msgstr ""
+msgstr "Atual"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:5
 #: zotonic_mod_base/priv/templates/directory_index.tpl:16
@@ -9757,7 +9757,7 @@ msgstr "Se utilizar o módulo Cloud File Store, os ficheiros eliminados podem se
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:68
 msgid "Leave a direction unchecked to keep its current connections."
-msgstr ""
+msgstr "Deixe uma direção sem assinalar para manter as suas ligações atuais."
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:29
 msgid "List and restore an earlier version"
@@ -9777,11 +9777,11 @@ msgstr "Fazer uma cópia de segurança diária da base de dados."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:67
 msgid "Markup"
-msgstr ""
+msgstr "Marcação"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:4
 msgid "Maximum size"
-msgstr ""
+msgstr "Tamanho máximo"
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:17
 msgid "Media file availability could not be confirmed. You can continue restoring the page, but its media or saved preview image might not be recovered."
@@ -9797,7 +9797,7 @@ msgstr "Os ficheiros multimédia só podem ser recuperados se ainda não tiverem
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:56
 msgid "Moved from {from} to {to}"
-msgstr ""
+msgstr "Movido de {from} para {to}"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:66
 msgid "No backups present."
@@ -9805,11 +9805,11 @@ msgstr "Não há backups presentes."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:93
 msgid "No differences found."
-msgstr ""
+msgstr "Não foram encontradas diferenças."
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:63
 msgid "No saved revisions are available."
-msgstr ""
+msgstr "Não existem revisões guardadas disponíveis."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:57
 msgid "Not uploaded to filestore"
@@ -9834,11 +9834,11 @@ msgstr "Original"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:85
 msgid "Outgoing"
-msgstr ""
+msgstr "De saída"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:60
 msgid "Page content"
-msgstr ""
+msgstr "Conteúdo da página"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_backup_config.tpl:100
 msgid "Please make sure you store the backup encryption password in a safe <u>external</u> location."
@@ -9846,7 +9846,7 @@ msgstr "Certifique-se de que guarda a palavra-passe de encriptação das cópias
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:4
 msgid "Recent revisions"
-msgstr ""
+msgstr "Revisões recentes"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:78
 msgid "Recover incoming connections from other pages"
@@ -9867,11 +9867,11 @@ msgstr "Para recuperar uma página eliminada, é necessário ter permissão para
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:58
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:88
 msgid "Removed"
-msgstr ""
+msgstr "Removido"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:13
 msgid "Restore an earlier revision"
-msgstr ""
+msgstr "Restaurar uma revisão anterior"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:34
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:37
@@ -9893,12 +9893,12 @@ msgstr "Restaurar a página"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:17
 msgid "Restore page…"
-msgstr ""
+msgstr "Restaurar a página…"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:12
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:93
 msgid "Restore revision"
-msgstr ""
+msgstr "Restaurar revisão"
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:11
 msgid "Restoring this version can replace the media currently attached to the page."
@@ -9906,7 +9906,7 @@ msgstr "A restauração desta versão pode substituir os ficheiros multimédia a
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:52
 msgid "Retention"
-msgstr ""
+msgstr "Período de conservação"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_content_publish.tpl:6
 msgid "Revert to an earlier revision of this page."
@@ -9943,11 +9943,11 @@ msgstr "As revisões dos utilizadores eliminados são mantidas durante {n} dias.
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:27
 msgid "Saved page"
-msgstr ""
+msgstr "Página guardada"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:4
 msgid "Select a JSON backup."
-msgstr ""
+msgstr "Selecione uma cópia de segurança em formato JSON."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:47
 msgid "Select a category"
@@ -9959,7 +9959,7 @@ msgstr "Selecione um grupo de conteúdos"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:34
 msgid "Select a revision"
-msgstr ""
+msgstr "Selecione uma revisão"
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:118
 msgid "Select valid replacements for the missing references before restoring this page."
@@ -10052,7 +10052,7 @@ msgstr "O ficheiro original desta versão já não está disponível. A página 
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_revision_panel.tpl:2
 msgid "The requested revision is unavailable. Select another revision."
-msgstr ""
+msgstr "A revisão solicitada não está disponível. Selecione outra revisão."
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:8
 msgid "The saved preview image for this version is no longer available."
@@ -10060,11 +10060,11 @@ msgstr "A imagem de pré-visualização guardada para esta versão já não est�
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:41
 msgid "This is the only available revision."
-msgstr ""
+msgstr "Esta é a única revisão disponível."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:12
 msgid "This replaces the current page with the selected revision. Earlier revisions remain in the history."
-msgstr ""
+msgstr "Isto substitui a página atual pela revisão selecionada. As revisões anteriores permanecem no histórico."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:11
 msgid "This will overwrite your page with the contents of the backup file."
@@ -10139,7 +10139,7 @@ msgstr "descarregar ficheiros"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:43
 msgid "j M Y"
-msgstr ""
+msgstr "j M Y"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:15
 msgid "this backup is in progress"
@@ -18289,7 +18289,7 @@ msgstr "Podem ser adicionados vários códigos de uma só vez, separados por ví
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:10
 msgid "No indexing"
-msgstr ""
+msgstr "Sem indexação"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:60
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:62
@@ -18308,7 +18308,7 @@ msgstr "Slug da página"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:9
 msgid "Page slug, search title and description"
-msgstr ""
+msgstr "Slug da página, título de pesquisa e descrição"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:37
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:39
@@ -18629,7 +18629,7 @@ msgstr "Obrigado por se registar. Por favor, confirme o seu endereço de e-mail 
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:47
 msgid "The code is incorrect or expired. After five failed attempts, request a new code."
-msgstr ""
+msgstr "O código está incorreto ou expirou. Após cinco tentativas sem sucesso, solicite um novo código."
 
 #: zotonic_mod_signup/src/controllers/controller_signup.erl:680
 msgid "The email address you entered does not match the email address you provided in the previous step. Please check your input and try again."
@@ -18663,7 +18663,7 @@ msgstr "Para se registar, tem de aceitar os Termos de Serviço e as políticas d
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:111
 #: zotonic_mod_signup/src/controllers/controller_signup.erl:727
 msgid "Too many code requests. Please try again later."
-msgstr ""
+msgstr "Existem demasiados pedidos de código. Por favor, tente novamente mais tarde."
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:51
 msgid "Too many tries, you can try to signup again in an hour."
@@ -19629,11 +19629,11 @@ msgstr "Foi preenchido para:"
 
 #: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_upload.tpl:27
 msgid "JPEG, PNG, GIF or WebP"
-msgstr ""
+msgstr "JPEG, PNG, GIF ou WebP"
 
 #: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_upload.tpl:28
 msgid "JPEG, PNG, GIF, WebP, PDF, plain text or CSV"
-msgstr ""
+msgstr "JPEG, PNG, GIF, WebP, PDF, texto simples ou CSV"
 
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:65
 msgid "Jump to a question on a next page."
@@ -19866,7 +19866,7 @@ msgstr "Pessoa"
 
 #: zotonic_mod_survey/src/mod_survey.erl:1640
 msgid "Please check your uploads. Include all required files and use a supported file type and size."
-msgstr ""
+msgstr "Por favor, verifique os ficheiros que enviou. Certifique-se de que inclui todos os ficheiros necessários e que utiliza um tipo e tamanho de ficheiro compatíveis."
 
 #: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:121
 #: zotonic_mod_survey/src/mod_survey.erl:566
