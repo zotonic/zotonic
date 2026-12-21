@@ -365,7 +365,11 @@ observe_logon_submit(#logon_submit{
         {ok, 1} ->
             {ok, 1};
         {ok, UserId} ->
-            case m_authentication:is_valid_password(Password, Context) of
+            %% A policy change can make the old password too short. Its
+            %% postcheck already ran, so don't ask for another code while
+            %% replacing it. An expired identity still returns expired below.
+            case z_context:get(auth_password_change, Context, false)
+                 orelse m_authentication:is_valid_password(Password, Context) of
                 true ->
                     {ok, UserId};
                 false ->

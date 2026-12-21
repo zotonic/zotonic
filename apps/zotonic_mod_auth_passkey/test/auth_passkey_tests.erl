@@ -41,6 +41,8 @@ passkey_test_() ->
             {acl, fun acl/3},
             {disabled, fun disabled/3},
             {storage, fun storage/3},
+            {schema_upgrade, fun schema_upgrade/3},
+            {password_change_totp, fun password_change_totp/3},
             {concurrent_registration, fun concurrency/3},
             {session_binding, fun session_binding/3},
             {challenge_accounts, fun challenge_accounts/3},
@@ -194,6 +196,86 @@ storage(A, B, C) ->
     ?assertEqual({error,enoent}, m_auth_passkey:lookup(Id, A)),
     ?assertEqual({error,enoent}, m_auth_passkey:revoke(Row, A)),
     ?assertEqual({error,duplicate_credential}, Insert(Key)).
+
+%% Shadow the site tables only on the test connection. Include an old
+%% handle whose login was replaced and one whose login was removed.
+schema_upgrade(_, _, C) ->
+    Result = z_db:transaction(fun(Ctx) ->
+        z_db:q("create temporary table identity (
+                    id int primary key, rsc_id int, type text, created timestamptz
+                ) on commit drop", Ctx),
+        z_db:q("create temporary table auth_passkey_user (
+                    rsc_id int, rp_id text, user_handle bytea, created timestamptz,
+                    primary key (rsc_id, rp_id)
+                ) on commit drop", Ctx),
+        z_db:q("create temporary table auth_passkey (
+                    id int primary key, rsc_id int, rp_id text, credential_id bytea,
+                    foreign key (rsc_id, rp_id) references auth_passkey_user on delete cascade
+                ) on commit drop", Ctx),
+        z_db:q("insert into identity values
+                    (10,2,'username_pw',now()), (11,3,'username_pw',now()+interval '1 day'),
+                    (12,4,'email',now())", Ctx),
+        z_db:q("insert into auth_passkey_user
+                select n, 'example.org', decode(repeat('ab',32),'hex'), now()
+                from generate_series(2,4) as n", Ctx),
+        z_db:q("insert into auth_passkey select rsc_id, rsc_id, rp_id, decode('affe','hex')
+                from auth_passkey_user", Ctx),
+        ok = mod_auth_passkey:manage_schema({upgrade, 2}, Ctx),
+        ?assertEqual([{2,10},{3,undefined},{4,undefined}],
+            z_db:q("select rsc_id, identity_id from auth_passkey_user order by rsc_id", Ctx)),
+        ok = m_auth_passkey:reconcile(Ctx),
+        ?assertEqual([{2, <<"affe">>}],
+            z_db:q("select rsc_id, encode(credential_id,'hex') from auth_passkey", Ctx)),
+        1 = z_db:q("delete from pg_temp.identity where id=10", Ctx),
+        1 = z_db:q("insert into identity values (13,2,'username_pw',now())", Ctx),
+        ok = mod_auth_passkey:manage_schema({upgrade, 2}, Ctx),
+        ok = m_auth_passkey:reconcile(Ctx),
+        ?assertEqual(0, z_db:q1("select count(*) from auth_passkey", Ctx)),
+        ok
+    end, C),
+    ?assertEqual(ok, Result).
+
+%% Only the HTTP body is stubbed. Exercise the real logon observer, TOTP
+%% counter, password transaction and session generation for each account.
+password_change_totp(A, B, C) ->
+    with_config(mod_authentication, password_disable_leak_check, <<"1">>, fun() ->
+        ok = meck:new(z_controller_helper, [passthrough, no_link]),
+        try
+            ok = meck:expect(z_controller_helper, decode_request, fun(_, Ctx) ->
+                {z_context:get(test_body, Ctx), Ctx}
+            end),
+            change_with_totp(A, false, C),
+            change_with_totp(B, true, C)
+        after
+            meck:unload(z_controller_helper)
+        end
+    end, C).
+
+change_with_totp(A, Expired, C) ->
+    User = z_acl:user(A),
+    Old = password(A, C),
+    New = z_convert:to_binary(z_ids:password()),
+    Secret = crypto:strong_rand_bytes(20),
+    Admin = z_acl:logon(1, C),
+    ok = m_auth2fa:totp_set(User, Secret, Admin),
+    ok = m_identity:set_expired(User, Expired, Admin),
+    Bound = z_auth_generation:capture(session(A)),
+    Before = z_auth_generation:snapshot(Bound),
+    Change = fun(Code) ->
+        Body = #{<<"cmd">> => <<"change">>, <<"password">> => Old,
+                 <<"password_reset">> => New, <<"passcode">> => Code},
+        Mime = {<<"application">>, <<"json">>, []},
+        {Response, _} = controller_authentication:process(<<"POST">>, Mime, Mime,
+            z_context:set(test_body, Body, Bound)),
+        json:decode(iolist_to_binary(Response))
+    end,
+    ?assertMatch(#{<<"error">> := <<"passcode">>}, Change(<<"invalid">>)),
+    ?assert(z_auth_generation:valid(User, Before, C)),
+    Code = totp(Secret),
+    ?assertMatch(#{<<"status">> := <<"ok">>}, Change(Code)),
+    ?assertNot(z_auth_generation:valid(User, Before, C)),
+    ?assertNot(m_auth2fa:is_valid_totp(User, Code, C)),
+    ?assertEqual({error, need_passcode}, m_identity:check_username_pw(m_identity:get_username(User, C), New, C)).
 
 concurrency(A, B, C) ->
     Handle = fun() -> m_auth_passkey:user_handle(A) end,

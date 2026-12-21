@@ -2,11 +2,13 @@
 %% SPDX-License-Identifier: Apache-2.0
 -module(auth_passkey_signup_tests).
 -include_lib("eunit/include/eunit.hrl").
+-export([reject_signup/3]).
 -include_lib("zotonic_core/include/zotonic.hrl").
 
 signup_test_() ->
     {setup, fun setup/0, fun cleanup/1, fun({C, _}) ->
-        [{"Password and passkey compete for one email", {timeout, 30, fun() -> competing_forms(C) end}},
+        [{"Signup observer feedback survives rollback", fun() -> observer_feedback(C) end},
+         {"Password and passkey compete for one email", {timeout, 30, fun() -> competing_forms(C) end}},
          {"Rollback if the first credential cannot be stored", {timeout, 30, fun() -> rollback(C) end}} |
          [{atom_to_list(Engine), {timeout, 95, fun() -> browser(Engine, C) end}}
          || {Engine, Flag} <- [{chrome, "ZOTONIC_PASSKEY_BROWSER"}, {firefox, "ZOTONIC_PASSKEY_FIREFOX"},
@@ -42,6 +44,37 @@ await_signup_templates(C, Remaining) ->
 cleanup({C, Activate}) ->
     [z_module_manager:deactivate(M, C) || M <- lists:reverse(Activate)],
     ok.
+
+reject_signup(signup_check, {ok, #{<<"email">> := <<"rejected@example.com">>}, _}, Ctx) ->
+    case z_context:get(reject_signup, Ctx) of
+        feedback -> {error, z_context:set(form_message, <<"Invitation required">>, Ctx)};
+        reason -> {error, invitation_required}
+    end;
+reject_signup(_, Acc, _) -> Acc.
+
+observer_feedback(C) ->
+    Email = <<"rejected@example.com">>,
+    Submit = fun(Reason, Store) ->
+        Credential = case Store of
+            undefined -> <<"a-strong-RandomPass123%">>;
+            _ -> passkey
+        end,
+        Identities = [{identity, {username_pw, {Email, Credential}, true, true}},
+                      {identity, {email, Email, false, true}}],
+        mod_signup:signup_verified(undefined, #{<<"email">> => Email}, Identities, Store,
+                                   z_context:set(reject_signup, Reason, C))
+    end,
+    ok = z_notifier:observe(signup_check, {?MODULE, reject_signup}, 1, C),
+    try
+        lists:foreach(fun(Store) ->
+            ?assertEqual({error, invitation_required}, Submit(reason, Store)),
+            {error, #context{dbc = undefined} = Feedback} = Submit(feedback, Store),
+            ?assertEqual(<<"Invitation required">>, z_context:get(form_message, Feedback))
+        end, [undefined, fun(_, _) -> error(unexpected_insert) end]),
+        ?assertEqual([], m_identity:lookup_users_by_verified_type_and_key(email, Email, C))
+    after
+        z_notifier:detach(signup_check, C)
+    end.
 
 competing_forms(C) ->
     Email = <<"signup-race@example.com">>,
@@ -129,7 +162,12 @@ run(Engine, C) ->
         Port = open_port({spawn_executable, os:find_executable("node")},
                          [binary, exit_status, use_stdio, stderr_to_stdout, {args, [Script]}]),
         Password = <<"Aa9!", (binary:encode_hex(crypto:strong_rand_bytes(16)))/binary>>,
-        Params = #{origin => Origin, username => Email, signup => true, firefox => Engine =:= firefox,
+        Prefill = case Engine of
+            chrome -> prefilled_signup(Email, C);
+            password_fallback -> prefilled_signup(Email, C);
+            _ -> #{}
+        end,
+        Params = Prefill#{origin => Origin, username => Email, signup => true, firefox => Engine =:= firefox,
                    mandatory => Engine =:= mandatory, fallback => Engine =:= password_fallback, password => Password},
         true = port_command(Port, [json:encode(Params), $\n]),
         wait_browser(Port),
@@ -138,6 +176,13 @@ run(Engine, C) ->
                 [Email, "email_passkey_changed.tpl", [{passkey_action, signup_passkey}], '_'])),
         [Identity] = m_identity:lookup_users_by_verified_type_and_key(email, Email, C),
         User = proplists:get_value(rsc_id, Identity),
+        case Prefill of
+            #{signupUrl := _} ->
+                ?assertEqual([{Email, true, true}, {<<"other-", Email/binary>>, false, false}],
+                    z_db:q("select key, is_unique, is_verified from identity
+                            where rsc_id=$1 and type='email' order by is_verified desc", [User], C));
+            _ -> ok
+        end,
         ?assertEqual(Engine =:= mandatory, m_auth2fa:is_totp_enabled(User, C)),
         case Engine of
             password_fallback ->
@@ -155,6 +200,17 @@ run(Engine, C) ->
         meck:unload(z_email),
         [m_rsc:delete(proplists:get_value(rsc_id, I), z_acl:logon(1, C)) || I <- m_identity:lookup_users_by_verified_type_and_key(email, Email, C)]
     end.
+
+%% Exercise the public signup URL with an unrelated address first and
+%% a case variant of the mailbox that will receive the verification code.
+prefilled_signup(Email, C) ->
+    Sid = z_ids:id(),
+    Props = [{ready_page, <<"/logon/passkeys">>},
+             {identity, {email, <<"other-", Email/binary>>, false, false}},
+             {identity, {email, string:uppercase(Email), true, false}}],
+    {ok, Url} = z_notifier:first(#signup_url{props = #{<<"email">> => Email}, signup_props = Props},
+                                 z_context:set_session_id(Sid, C)),
+    #{signupUrl => Url, signupSid => Sid}.
 
 wait_browser(Port) ->
     receive

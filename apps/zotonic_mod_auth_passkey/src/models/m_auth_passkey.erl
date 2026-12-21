@@ -403,7 +403,11 @@ manage_schema(install, Context) ->
 manage_schema({upgrade, 2}, Context) ->
     %% Once detached, never backfill a handle on reinstall. The identity
     %% must already have existed when a legacy handle was created.
-    case z_db:column_exists(auth_passkey_user, identity_id, Context) of
+    %% Read the actual table, including DDL in this transaction. Cached
+    %% column metadata can predate an install or a repeated upgrade.
+    case z_db:q1("select exists(select 1 from pg_attribute
+                    where attrelid='auth_passkey_user'::regclass
+                    and attname='identity_id' and not attisdropped)", Context) of
         true -> ok;
         false ->
             z_db:q("alter table auth_passkey_user add column identity_id integer

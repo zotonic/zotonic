@@ -114,7 +114,7 @@ function decodeSetupKey(text) {
     return Buffer.from(bits.join("").match(/.{8}/g).map(b => parseInt(b, 2)));
 }
 
-async function test(browser, profile, {origin, username, password, totpKey, recover, reset, replacement, firefox, signup, fallback, mandatory}) {
+async function test(browser, profile, {origin, username, password, totpKey, recover, reset, replacement, firefox, signup, fallback, mandatory, signupUrl, signupSid}) {
     // Login, add and rename each require their own step.
     let lastStep = -1;
     const nextCode = async () => {
@@ -312,11 +312,17 @@ async function test(browser, profile, {origin, username, password, totpKey, reco
             const details = await evaluate(() => document.body.innerText.replace(/[A-Z2-7]{32}/g, "[redacted]").slice(-400));
             throw new Error("Missing " + selector + " " + details.replaceAll("\n", " "));
         };
-        await visit("/signup?p=%2Flogon%2Fpasskeys");
-        await wait("#signup-email-input");
+        if (signupUrl) {
+            await evaluate(sid => {
+                document.cookie = "cotonic-sid=" + sid + "; Path=/; Secure; SameSite=Strict";
+            }, signupSid);
+        }
+        await visit(signupUrl || "/signup?p=%2Flogon%2Fpasskeys");
+        await wait(signupUrl ? "#signup-go-step1-1" : "#signup-email-input");
         const code = once(lines, "line", {signal: AbortSignal.timeout(20000)});
         await evaluate(email => {
-            document.querySelector("#signup-email-input").value = email;
+            const input = document.querySelector("#signup-email-input");
+            if (input) input.value = email;
             document.querySelector("#signup_form").requestSubmit();
         }, username);
         await wait("#signup-code-input");

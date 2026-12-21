@@ -701,7 +701,10 @@ signup_verified(User, #{<<"email">> := Email} = Props, SignupProps, Store, Conte
                     [m_identity:normalize_key(email, Email)], Ctx),
         maybe
             [] ?= m_identity:lookup_users_by_verified_type_and_key(email, Email, Ctx),
-            {ok, #{<<"email">> := Email} = P, S} ?= check_signup(Props, SignupProps, Ctx),
+            {ok, #{<<"email">> := Email} = P, S} ?= case check_signup(Props, SignupProps, Ctx) of
+                {error, Reason} -> {preflight, Reason};
+                Checked -> Checked
+            end,
             undefined ?= proplists:get_value(user_id, S),
             [{username_pw, {Username, Credential}, true, true}] ?=
                 [I || {identity, {username_pw, _, _, _} = I} <- S],
@@ -726,7 +729,7 @@ signup_verified(User, #{<<"email">> := Email} = Props, SignupProps, Store, Conte
             {ok, Id, P, S, z_auth_generation:clock(Ctx)}
         else
             [_|_] -> {rollback, duplicate};
-            {error, {identity_in_use, _} = Reason} -> {rollback, Reason};
+            {preflight, Rejection} -> {rollback, {preflight, Rejection}};
             _ -> {rollback, invalid_signup}
         end
     end, Context),
@@ -735,7 +738,11 @@ signup_verified(User, #{<<"email">> := Email} = Props, SignupProps, Store, Conte
             {ok, NewId} = signup_complete(NewId, true, VerifiedProps, Identities, signup_context(NewId, Context)),
             {ok, NewId, Generation};
         {rollback, duplicate} -> {error, duplicate};
-        {rollback, {identity_in_use, _} = Error} -> {error, Error};
+        %% Preserve observer feedback without returning the transaction's
+        %% database connection to a controller after rollback.
+        {rollback, {preflight, #context{} = Feedback}} ->
+            {error, z_db:transaction_clear(Feedback)};
+        {rollback, {preflight, Reason}} -> {error, Reason};
         {rollback, _} when is_function(Store) -> {error, invalid_passkey};
         {rollback, _} -> {error, invalid_signup}
     end.

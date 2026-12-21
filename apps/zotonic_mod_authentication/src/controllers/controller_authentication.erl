@@ -515,9 +515,11 @@ change_1(UserId, Username, Password, NewPassword, Passcode, Context) ->
     },
     case m_authentication:acceptable_password(NewPassword, Context) of
         ok ->
-            case z_notifier:first(#logon_submit{ payload = LogonPayload }, Context) of
-                {OK, UserId} when OK =:= ok; OK =:= expired ->
-                    case change_password(UserId, Username, NewPassword, LogonPayload, Context) of
+            Generation0 = z_auth_generation:snapshot(Context),
+            CheckContext = z_context:set(auth_password_change, true, Context),
+            case z_notifier:first(#logon_submit{ payload = LogonPayload }, CheckContext) of
+                {Status, UserId} when Status =:= ok; Status =:= expired ->
+                    case change_password(Status, UserId, Username, NewPassword, LogonPayload, Generation0, Context) of
                         {ok, Generation} ->
                             Options = z_context:get(auth_options, Context, #{}),
                             Options1 = Options#{
@@ -624,12 +626,16 @@ recover(Secret, Username, Password, Payload, Context) ->
         Other -> Other
     end.
 
-change_password(UserId, Username, Password, Payload, Context) ->
-    Generation = z_auth_generation:snapshot(Context),
+change_password(Status, UserId, Username, Password, Payload, Generation, Context) ->
     case z_db:transaction(fun(Ctx) ->
         maybe
             ok ?= z_auth_generation:guard(UserId, Generation, Ctx),
-            ok ?= reset_1(UserId, Username, Password, Payload, Ctx),
+            %% The normal password check already consumed the second
+            %% factor. An expired identity stops before that postcheck.
+            ok ?= case Status of
+                ok -> store_password(UserId, Username, Password, Ctx);
+                expired -> reset_1(UserId, Username, Password, Payload, Ctx)
+            end,
             {ok, z_auth_generation:clock(Ctx)}
         else
             {error, Reason} -> {rollback, {reset, Reason}}
@@ -643,16 +649,7 @@ change_password(UserId, Username, Password, Payload, Context) ->
 reset_1(UserId, Username, Password, Payload, Context) ->
     case auth_postcheck(UserId, Payload, Context) of
         ok ->
-            case m_identity:set_username_pw(UserId, Username, Password, z_acl:sudo(Context)) of
-                ok ->
-                    ContextLoggedon = z_acl:logon(UserId, Context),
-                    delete_reminder_secret(UserId, ContextLoggedon),
-                    ok;
-                {error, password_match} ->
-                    {error, password_change_match};
-                {error, _} ->
-                    {error, error}
-            end;
+            store_password(UserId, Username, Password, Context);
         {error, need_passcode} = Error ->
             Error;
         {error, set_passcode} = Error ->
@@ -674,6 +671,15 @@ reset_1(UserId, Username, Password, Payload, Context) ->
             Error;
         _Error ->
             {error, error}
+    end.
+
+store_password(UserId, Username, Password, Context) ->
+    case m_identity:set_username_pw(UserId, Username, Password, z_acl:sudo(Context)) of
+        ok ->
+            delete_reminder_secret(UserId, z_acl:logon(UserId, Context)),
+            ok;
+        {error, password_match} -> {error, password_change_match};
+        {error, _} -> {error, error}
     end.
 
 %% @doc Return information about the current user and request language/timezone

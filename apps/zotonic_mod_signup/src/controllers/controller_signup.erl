@@ -144,8 +144,8 @@ on success or after five failed attempts. Sending (including resending) and
 checking use separate `#auth_precheck{}` keys for the normalized email address.
 This confirms that the visitor can read the mailbox before the account is
 created. The verified email is then added to the signup identities as
-`{identity, {email, Email, false, true}}` unless an email identity was already
-supplied in `signup_props`.
+`{identity, {email, Email, false, true}}` unless the matching identity already
+specifies uniqueness. Other supplied identities keep their verification status.
 
 The second check is the account identity confirmation handled by `mod_signup`
 and `controller_signup_confirm`. If signup is requested with confirmation
@@ -834,20 +834,21 @@ fetch_signup_props(Email, XsSignupProps, PasskeyRef, Context) ->
         {identity, {username_pw, {Username, Password}, true, true}}
         | XsSignupProps
     ],
-    case z_utils:is_empty(Email) of
-        true ->
-            SignupProps;
-        false ->
-            case find_identity(email, SignupProps) of
-                undefined ->
-                    [
-                        {identity, {email, Email, false, true}}
-                        | SignupProps
-                    ];
-                {email, _, _, _} ->
-                    SignupProps
-            end
-    end.
+    verified_email(Email, SignupProps).
+
+%% The signed form identifies the mailbox that passed verification. Keep
+%% its uniqueness setting and leave all other supplied identities alone.
+%% Put the verified address first for the controller's email preflight.
+verified_email(Email, SignupProps) ->
+    Normalized = m_identity:normalize_key(email, Email),
+    Matches = fun
+        ({identity, {Type, Address, _, _}}) when Type =:= email; Type =:= <<"email">> ->
+            m_identity:normalize_key(email, Address) =:= Normalized;
+        (_) -> false
+    end,
+    {Existing, Rest} = lists:partition(Matches, SignupProps),
+    Unique = lists:any(fun({identity, {_, _, IsUnique, _}}) -> IsUnique end, Existing),
+    [{identity, {email, Email, Unique, true}} | Rest].
 
 %% @doc Fetch the value of the property, either form the XsProps passed by the
 %% signup caller, or from a query argument. Optionally the query argument is
