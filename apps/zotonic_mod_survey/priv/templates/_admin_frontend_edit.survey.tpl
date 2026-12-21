@@ -24,7 +24,6 @@
 		<div id="tinyinit2">
 			{% lazy action={script script="z_editor_init();"} action={remove target="tinyinit2"} %}
 		</div>
-		{% include "_admin_survey_edit_email_text.tpl" %}
 	</div>
 
 	<div class="tab-pane" id="survey-questions">

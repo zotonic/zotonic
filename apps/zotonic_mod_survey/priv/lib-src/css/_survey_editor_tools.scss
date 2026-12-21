@@ -81,7 +81,8 @@
         .survey-outline-page-button[aria-expanded="false"] .survey-outline-page-label::after { content: "\f0da"; } // fa-caret-right
         .is-current .survey-outline-page-label { background: var(--bs-primary); color: var(--bs3-nav-pills-active-color, white); }
         .survey-outline-page-count { margin-inline-start: auto; font-size: 0.8em; color: var(--z-admin-text-light); }
-        .survey-outline-page > ul { margin-inline-start: 1.2rem; border-inline-start: 1px solid var(--z-admin-table-border); padding-inline-start: 0.6rem; }
+        /* No line: the question names start where the line was (1.2rem minus the 0.8rem padding of the question button). */
+        .survey-outline-page > ul { margin-inline-start: 0.4rem; }
         .survey-outline-question { padding: 0.6rem 0.8rem; margin: 0.2rem 0; }
         .survey-outline-question.is-disabled {
             color: var(--z-admin-text-light);
@@ -127,6 +128,7 @@
             &:empty { display: none; }
         }
     }
+    .survey-problems[hidden], .survey-rail-problems[hidden] { display: none !important; }
     .survey-problems {
         flex: 0 0 auto;
         border-top: 1px solid var(--z-admin-table-border);

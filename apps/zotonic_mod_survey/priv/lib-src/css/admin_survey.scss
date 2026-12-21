@@ -1775,3 +1775,121 @@ button.survey-behavior-note {
 body:not(.admin-preview-open) #admin-survey-questions .survey-panel-goto-item {
     display: none;
 }
+
+/* A little space above the Description, Settings, Questions and Results tabs. */
+/* Moved right by the corner rounding of the boxes below, so the active tab never sits on the rounded corner. */
+.survey-edit-tabs { margin-top: 10px; padding-left: 10px; border-bottom: 0; }
+/* The same space above the language tabs (English, ...). */
+body.edit-page.cat-survey #translation-tabs { padding-top: 10px; }
+
+/* The Description tab is never wider than the questions column (and its page bar) on the Questions tab. */
+#survey-basics { max-width: 1100px; }
+
+/* Settings tab: never wider than the questions column; each section (Answering, Filling in, ...) in its own white box, like a question. */
+#survey-settings {
+    max-width: 1100px;
+    #content-survey > .widget-content {
+        > fieldset {
+            background: #fff;
+            border: 1px solid var(--z-admin-table-border, #e5e5e5);
+            border-radius: 10px;
+            padding: 14px 20px 4px;
+            margin-bottom: 21px;
+            > h4 { margin-top: 0; }
+        }
+        > hr { display: none; }
+    }
+}
+
+/* Survey edit page looks like the dashboard: gray page, white boxes with rounded corners. */
+$survey-page-gray: #f2f1f0;
+// Higher specificity than the editor's own .admin-resource-editor:has(.edit-ready) surface rules.
+html body.edit-page.cat-survey.admin-resource-editor {
+    background: $survey-page-gray;
+    // The language tabs are sticky: gray like the page, so the questions do not show through above the Page bar.
+    #translation-tabs { background: $survey-page-gray; }
+    .edit-masthead, .edit-toolbar, .rscform-columns, #poststuff,
+    #poststuff > .tab-content, #poststuff > .tab-content > .tab-pane {
+        background: transparent;
+    }
+    #poststuff > .nav-tabs > li.active > a { background: #fff; }
+    // Description and Settings: every widget is a white rounded box.
+    // Only the boxes directly in a tab: a widget inside a question keeps the question's own (gray-column) background.
+    #poststuff > .tab-content > .tab-pane > .widget {
+        background: #fff;
+        border: 0;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+    // Settings: the sections are the boxes, so their widget is only a frame.
+    #survey-settings #content-survey {
+        background: transparent;
+        // No "Settings" title: the tab already says it, and the first boxes sit right under the tab.
+        > .widget-header { display: none; }
+        > .widget-content { padding: 0; border-top: 0; }
+        > .widget-content > fieldset { border: 0; }
+    }
+    // Questions: the outline and the questions touch the Questions tab, like the Results boxes.
+    #survey-questions > .survey-with-tools { margin-top: 0; }
+    // Questions: outline, toolbar and question boxes.
+    .survey-outline, .survey-outline-controls, #admin-survey-questions li.block {
+        border-color: transparent;
+        border-radius: 10px;
+    }
+    // Connections and incoming connections: white boxes on the gray.
+    #referrers { background: #fff; border-radius: 10px; margin: 0 0 15px; padding-inline: 15px; }
+    #connections {
+        background: #fff;
+        border: 0;
+        border-radius: 10px;
+        margin: 0 0 15px 15px;
+        padding-inline: 15px;
+    }
+}
+
+/* Settings: boxes in pairs (Answering + Filling in, Maximum submissions + Show after submit, Progress + Test pass), Handling across the full width, some space on the right. */
+#survey-settings {
+    padding-inline-end: 24px;
+    #content-survey > .widget-content {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 21px;
+        align-items: stretch;
+        > fieldset.survey-settings-handling { grid-column: 1 / -1; }
+        @media (max-width: 900px) { grid-template-columns: minmax(0, 1fr); }
+    }
+    // The confirmation email text in Handling: a widget inside the box, with a taller editor.
+    #edit-survey-email-text {
+        margin: 12px 0 10px;
+        border: 1px solid var(--z-admin-table-border, #e5e5e5);
+        border-radius: 10px;
+        .ProseMirror, .tiptap, textarea { min-height: 320px; }
+    }
+}
+
+/* Checkbox and radio labels: a second line lines up with the first, not under the box. */
+html body.edit-page.cat-survey.admin-resource-editor #poststuff label:has(> input:is([type="checkbox"], [type="radio"])) {
+    position: relative;
+    padding-left: 22px;
+    > input:is([type="checkbox"], [type="radio"]) {
+        position: absolute;
+        left: 0;
+        top: 0.15em;
+        margin: 0;
+    }
+}
+
+/* Under the survey tabs: no empty picture/collection strip. It shows the page picture, authoritative info and collections; hide it when there's none. */
+html body.edit-page.cat-survey.admin-resource-editor #poststuff #survey-basics > .edit-article-context:not(:has(span > *, > :not(span))) { display: none; + .widget { padding-top: 16px; .field-title { margin-bottom: 6px; } } }
+
+// A narrow question list: the gray options column moves under the question. That whole
+// section stays gray, edge to edge and down to the bottom of the question.
+@container survey-questions (max-width: 39.99rem) {
+    .question-list > li.block > .block-options .widget-content.nolang > .survey-question-options-section {
+        margin: 1rem -1.2rem -1rem;
+        padding: 0.8rem 1.2rem 1rem;
+        background: var(--z-admin-surface-muted);
+        border-top: 1px solid var(--z-admin-table-border);
+        border-radius: 0 0 10px 10px;
+    }
+}

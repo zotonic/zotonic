@@ -442,10 +442,11 @@
   font-size: 0.8em;
   color: var(--z-admin-text-light);
 }
+.survey-tools .survey-outline {
+  /* No line: the question names start where the line was (1.2rem minus the 0.8rem padding of the question button). */
+}
 .survey-tools .survey-outline .survey-outline-page > ul {
-  margin-inline-start: 1.2rem;
-  border-inline-start: 1px solid var(--z-admin-table-border);
-  padding-inline-start: 0.6rem;
+  margin-inline-start: 0.4rem;
 }
 .survey-tools .survey-outline .survey-outline-question {
   padding: 0.6rem 0.8rem;
@@ -514,6 +515,9 @@
 }
 .survey-tools .survey-outline .survey-outline-title:empty {
   display: none;
+}
+.survey-tools .survey-problems[hidden], .survey-tools .survey-rail-problems[hidden] {
+  display: none !important;
 }
 .survey-tools .survey-problems {
   flex: 0 0 auto;
@@ -4192,4 +4196,154 @@ button.survey-behavior-note[hidden] {
 
 body:not(.admin-preview-open) #admin-survey-questions .survey-panel-goto-item {
   display: none;
+}
+
+/* A little space above the Description, Settings, Questions and Results tabs. */
+/* Moved right by the corner rounding of the boxes below, so the active tab never sits on the rounded corner. */
+.survey-edit-tabs {
+  margin-top: 10px;
+  padding-left: 10px;
+  border-bottom: 0;
+}
+
+/* The same space above the language tabs (English, ...). */
+body.edit-page.cat-survey #translation-tabs {
+  padding-top: 10px;
+}
+
+/* The Description tab is never wider than the questions column (and its page bar) on the Questions tab. */
+#survey-basics {
+  max-width: 1100px;
+}
+
+/* Settings tab: never wider than the questions column; each section (Answering, Filling in, ...) in its own white box, like a question. */
+#survey-settings {
+  max-width: 1100px;
+}
+#survey-settings #content-survey > .widget-content > fieldset {
+  background: #fff;
+  border: 1px solid var(--z-admin-table-border, #e5e5e5);
+  border-radius: 10px;
+  padding: 14px 20px 4px;
+  margin-bottom: 21px;
+}
+#survey-settings #content-survey > .widget-content > fieldset > h4 {
+  margin-top: 0;
+}
+#survey-settings #content-survey > .widget-content > hr {
+  display: none;
+}
+
+/* Survey edit page looks like the dashboard: gray page, white boxes with rounded corners. */
+html body.edit-page.cat-survey.admin-resource-editor {
+  background: #f2f1f0;
+}
+html body.edit-page.cat-survey.admin-resource-editor #translation-tabs {
+  background: #f2f1f0;
+}
+html body.edit-page.cat-survey.admin-resource-editor .edit-masthead, html body.edit-page.cat-survey.admin-resource-editor .edit-toolbar, html body.edit-page.cat-survey.admin-resource-editor .rscform-columns, html body.edit-page.cat-survey.admin-resource-editor #poststuff,
+html body.edit-page.cat-survey.admin-resource-editor #poststuff > .tab-content, html body.edit-page.cat-survey.admin-resource-editor #poststuff > .tab-content > .tab-pane {
+  background: transparent;
+}
+html body.edit-page.cat-survey.admin-resource-editor #poststuff > .nav-tabs > li.active > a {
+  background: #fff;
+}
+html body.edit-page.cat-survey.admin-resource-editor #poststuff > .tab-content > .tab-pane > .widget {
+  background: #fff;
+  border: 0;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+html body.edit-page.cat-survey.admin-resource-editor #survey-settings #content-survey {
+  background: transparent;
+}
+html body.edit-page.cat-survey.admin-resource-editor #survey-settings #content-survey > .widget-header {
+  display: none;
+}
+html body.edit-page.cat-survey.admin-resource-editor #survey-settings #content-survey > .widget-content {
+  padding: 0;
+  border-top: 0;
+}
+html body.edit-page.cat-survey.admin-resource-editor #survey-settings #content-survey > .widget-content > fieldset {
+  border: 0;
+}
+html body.edit-page.cat-survey.admin-resource-editor #survey-questions > .survey-with-tools {
+  margin-top: 0;
+}
+html body.edit-page.cat-survey.admin-resource-editor .survey-outline, html body.edit-page.cat-survey.admin-resource-editor .survey-outline-controls, html body.edit-page.cat-survey.admin-resource-editor #admin-survey-questions li.block {
+  border-color: transparent;
+  border-radius: 10px;
+}
+html body.edit-page.cat-survey.admin-resource-editor #referrers {
+  background: #fff;
+  border-radius: 10px;
+  margin: 0 0 15px;
+  padding-inline: 15px;
+}
+html body.edit-page.cat-survey.admin-resource-editor #connections {
+  background: #fff;
+  border: 0;
+  border-radius: 10px;
+  margin: 0 0 15px 15px;
+  padding-inline: 15px;
+}
+
+/* Settings: boxes in pairs (Answering + Filling in, Maximum submissions + Show after submit, Progress + Test pass), Handling across the full width, some space on the right. */
+#survey-settings {
+  padding-inline-end: 24px;
+}
+#survey-settings #content-survey > .widget-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 21px;
+  align-items: stretch;
+}
+#survey-settings #content-survey > .widget-content > fieldset.survey-settings-handling {
+  grid-column: 1/-1;
+}
+@media (max-width: 900px) {
+  #survey-settings #content-survey > .widget-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#survey-settings #edit-survey-email-text {
+  margin: 12px 0 10px;
+  border: 1px solid var(--z-admin-table-border, #e5e5e5);
+  border-radius: 10px;
+}
+#survey-settings #edit-survey-email-text .ProseMirror, #survey-settings #edit-survey-email-text .tiptap, #survey-settings #edit-survey-email-text textarea {
+  min-height: 320px;
+}
+
+/* Checkbox and radio labels: a second line lines up with the first, not under the box. */
+html body.edit-page.cat-survey.admin-resource-editor #poststuff label:has(> input:is([type=checkbox], [type=radio])) {
+  position: relative;
+  padding-left: 22px;
+}
+html body.edit-page.cat-survey.admin-resource-editor #poststuff label:has(> input:is([type=checkbox], [type=radio])) > input:is([type=checkbox], [type=radio]) {
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  margin: 0;
+}
+
+/* Under the survey tabs: no empty picture/collection strip. It shows the page picture, authoritative info and collections; hide it when there's none. */
+html body.edit-page.cat-survey.admin-resource-editor #poststuff #survey-basics > .edit-article-context:not(:has(span > *, > :not(span))) {
+  display: none;
+}
+html body.edit-page.cat-survey.admin-resource-editor #poststuff #survey-basics > .edit-article-context:not(:has(span > *, > :not(span))) + .widget {
+  padding-top: 16px;
+}
+html body.edit-page.cat-survey.admin-resource-editor #poststuff #survey-basics > .edit-article-context:not(:has(span > *, > :not(span))) + .widget .field-title {
+  margin-bottom: 6px;
+}
+
+@container survey-questions (max-width: 39.99rem) {
+  .question-list > li.block > .block-options .widget-content.nolang > .survey-question-options-section {
+    margin: 1rem -1.2rem -1rem;
+    padding: 0.8rem 1.2rem 1rem;
+    background: var(--z-admin-surface-muted);
+    border-top: 1px solid var(--z-admin-table-border);
+    border-radius: 0 0 10px 10px;
+  }
 }

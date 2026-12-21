@@ -138,3 +138,40 @@
             });
     {% endjavascript %}
 {% endif %}
+
+{# For editors: a small pen after the survey title (the page heading comes from the site, so it is found by its text).
+   In the editor's side panel it opens the Description tab beside it; elsewhere it opens the editor there. #}
+{% if id.is_editable %}
+    <template id="{{ #title_pen }}">
+        <a class="survey-edit-title" href="{% url admin_edit_rsc id=id %}#description"
+           title="{_ Edit description _}" aria-label="{_ Edit description _}">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                <path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16v4z M13.5 6.5l4 4" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </a>
+    </template>
+    {% javascript %}
+        (function() {
+            const title = "{{ id.title|escapejs }}".trim();
+            if (!title || document.querySelector('.survey-edit-title')) return;
+            const heading = [...document.querySelectorAll('h1, h2')].find(h => h.textContent.trim() === title);
+            const template = document.getElementById('{{ #title_pen }}');
+            if (!heading || !template) return;
+            heading.prepend(template.content.cloneNode(true));
+            heading.querySelector('.survey-edit-title').addEventListener('click', function(event) {
+                let doc = null;
+                try { doc = window.parent !== window && window.parent.document; } catch (e) { doc = null; }
+                const tab = doc && doc.querySelector('a[href="#survey-basics"]');
+                if (!tab) return;
+                event.preventDefault();
+                doc.querySelector('button[data-edit-target="content"][aria-pressed="false"]')?.click();
+                tab.click();
+                const scroller = doc.getElementById('poststuff');
+                if (scroller) scroller.scrollTop = 0;
+                window.parent.scrollTo(0, 0);
+                setTimeout(function() { doc.querySelector('#survey-basics .field-title')?.focus({ preventScroll: true }); }, 100);
+            });
+        })();
+    {% endjavascript %}
+{% endif %}

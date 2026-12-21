@@ -423,6 +423,17 @@
         &[data-edit-view=content] :is(#referrers, #tools),
         &[data-edit-view=tools] :is(#poststuff, #referrers, #connections),
         &[data-edit-view=connections] :is(#poststuff, #tools) { display: none; }
+        // Connections column closed with its X: the content takes the full width.
+        &[data-edit-view=content][data-connections-closed] .rscform-columns {
+            grid-template-columns: minmax(0, 1fr);
+            #sidebar { display: none; }
+        }
+        &:not([data-edit-view=content]) .edit-connections-close { display: none; }
+        // The expand sign sits to the left of the X.
+        &[data-edit-view=content] #connections > h3 {
+            padding-inline-end: 60px;
+            [data-edit-shortcut] { width: auto; inset-inline-end: 28px; }
+        }
 
         // Keep the article on one surface. Only the outgoing list is tinted.
         &:not([data-edit-view=tools]) .rscform-columns {
@@ -488,6 +499,22 @@
                     background: var(--edit-tint);
                     border-radius: 4px;
                 }
+            }
+            .edit-connections-close {
+                position: absolute;
+                inset-block: 0;
+                inset-inline-end: 0;
+                width: 28px;
+                padding: 0;
+                border: 0;
+                border-radius: 4px;
+                background: transparent;
+                color: var(--z-admin-text-muted);
+                font-size: 1.4em;
+                line-height: 1;
+                cursor: pointer;
+                &:hover, &:focus-visible { color: var(--edit-accent); background: var(--edit-tint); }
+                &:focus-visible { outline: 2px solid var(--edit-accent); }
             }
             [data-edit-shortcut] {
                 position: absolute;

@@ -171,3 +171,7 @@ form.z_form_invalid .alert.z_invalid {
 .survey-block-return { animation: survey-block-return 1.6s ease-out; }
 /* The country menu: never wider than about 3 to 4 times the word "Afghanistan". */
 .survey-country select.form-control { max-width: 20rem; }
+
+/* The pen at the right of the survey title, for editors: the title wraps to the left of it, the pen stays on the first line. */
+.survey-edit-title { float: right; display: flex; margin: 0.35em 0 0 10px; padding: 2px; color: #d4d4d4; line-height: 0; }
+.survey-edit-title:hover, .survey-edit-title:focus-visible { color: #888; }

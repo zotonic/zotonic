@@ -2391,6 +2391,14 @@
         const problemCount = this.tools.querySelector('.survey-problem-count');
         problemCount.textContent = problems.length;
         problemCount.hidden = !problems.length;
+        // No problems: no Problems bar under the outline and no alert in the folded outline's icons.
+        const problemsBar = this.tools.querySelector('.survey-problems');
+        if (problemsBar) {
+            problemsBar.hidden = !problems.length;
+            if (!problems.length) problemsBar.open = false;
+        }
+        const railProblems = this.root.querySelector('.survey-rail-problems');
+        if (railProblems) railProblems.hidden = !problems.length;
         const railCount = this.root.querySelector('.survey-rail-count');
         if (railCount) {
             railCount.textContent = problems.length;

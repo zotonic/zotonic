@@ -193,7 +193,7 @@
 
 	<hr>
 
-	<fieldset>
+	<fieldset class="survey-settings-handling">
 		<h4>{_ Handling _}</h4>
 
 		<p class="help-block">{_ After the form is submitted, an email with all answers can be sent to the configured email addresses below. _}</p>
@@ -252,6 +252,9 @@
 					</label>
 				</div>
 			{% endwith %}
+
+			{# The text above the answers in the confirmation email, only needed when that email is sent. #}
+			{% include "_admin_survey_edit_email_text.tpl" %}
 		</div>
 
 		{% if handlers %}

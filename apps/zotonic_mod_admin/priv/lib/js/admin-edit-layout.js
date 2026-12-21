@@ -109,6 +109,8 @@
     // Only change layout. Editors, live connections and module fields stay mounted.
     function showView(view) {
         const previous = form.dataset.editView;
+        // Opening the Connections view brings the closed connections column back.
+        if (view === "connections") setConnectionsClosed(false);
         if (previous === "content" && view !== previous) {
             contentOffset = content.scrollTop;
             pageOffset = window.scrollY;
@@ -222,6 +224,23 @@
             if (parent.matches("details")) parent.open = true;
         }
     }
+
+    // The X on the connections column closes it, also on the next pages, until the Connections view is opened.
+    function setConnectionsClosed(closed) {
+        if (closed) form.dataset.connectionsClosed = "1";
+        else delete form.dataset.connectionsClosed;
+        try {
+            if (closed) localStorage.setItem("z-admin-edit-connections-closed", "1");
+            else localStorage.removeItem("z-admin-edit-connections-closed");
+        } catch (e) { }
+    }
+    try {
+        if (localStorage.getItem("z-admin-edit-connections-closed")) form.dataset.connectionsClosed = "1";
+    } catch (e) { }
+    form.querySelector(".edit-connections-close")?.addEventListener("click", () => {
+        setConnectionsClosed(true);
+        toolbar.querySelector('[data-edit-target="connections"]')?.focus({ preventScroll: true });
+    });
 
     targets.forEach(button => button.addEventListener("click", () => showView(button.dataset.editTarget)));
     function updateShortcuts(view) {

@@ -1,5 +1,5 @@
 
-<ul class="nav nav-tabs">
+<ul class="nav nav-tabs survey-edit-tabs">
   <li class="active"><a href="#survey-basics" data-toggle="tab" data-tab-hash="description">{_ Description _}</a></li>
   <li><a href="#survey-settings" data-toggle="tab" data-tab-hash="settings">{_ Settings _}</a></li>
   <li><a href="#survey-questions" data-toggle="tab" data-tab-hash="questions">{_ Questions _}</a></li>
@@ -42,7 +42,6 @@
         <div id="tinyinit2">
             {% lazy action={script script="z_editor_init();"} action={remove target="tinyinit2"} %}
         </div>
-        {% include "_admin_survey_edit_email_text.tpl" %}
      </div>
 
      <div class="tab-pane" id="survey-questions">
