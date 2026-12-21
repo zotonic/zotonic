@@ -137,8 +137,9 @@ There are two email checks in the complete signup lifecycle.
 The first check happens before account creation. `signup_email_step1` sends the
 short code rendered by `email_signup_code.tpl`. Codes are stored in the
 `mod_signup` gen_server under the tag `{signup, EmailNorm}`. They are replaced on
-resend, expire by generational garbage collection, are rate-limit checked through
-`#auth_precheck{}`, and are deleted after a successful `signup_email_step2`.
+resend and expire by generational garbage collection. A check consumes the code
+on success or after five failed attempts. Sending (including resending) and
+checking use separate `#auth_precheck{}` keys for the normalized email address.
 This confirms that the visitor can read the mailbox before the account is
 created. The verified email is then added to the signup identities as
 `{identity, {email, Email, false, true}}` unless an email identity was already
@@ -363,6 +364,13 @@ precheck_managed(Email, Page, Context) ->
 
 send_code(Email, Context) ->
     EmailNorm = m_identity:normalize_key(email, Email),
+    Key = <<"onetime-code-send <", EmailNorm/binary, ">">>,
+    case precheck_ratelimit(Key, Context) of
+        ok -> send_code(Email, EmailNorm, Context);
+        {error, _} -> {error, ratelimit}
+    end.
+
+send_code(Email, EmailNorm, Context) ->
     {ok, Code} = mod_signup:new_onetime_code({signup, EmailNorm}, Context),
     z_email:send(#email{
             to = Email,
@@ -374,10 +382,7 @@ send_code(Email, Context) ->
 
 is_ratelimit_code(Email, Context) ->
     Key = <<"onetime-code-check <", Email/binary, ">">>,
-    case z_notifier:first(#auth_precheck{ username = Key }, Context) of
-        undefined -> false;
-        {error, _} -> true
-    end.
+    precheck_ratelimit(Key, Context) =/= ok.
 
 normalize_username(undefined) ->
     <<>>;
@@ -420,9 +425,13 @@ event(#submit{ message={signup_email_step1, Args0} }, Context) ->
                                 {is_email_verified, false},
                                 {user_external, []}
                             ];
-                        {error, _Reason} ->
+                        {error, Reason} ->
+                            Error = case Reason of
+                                ratelimit -> ratelimit;
+                                _ -> email_send_failed
+                            end,
                             [
-                                {error, email_send_failed},
+                                {error, Error},
                                 {email, Email},
                                 {message_nr, undefined},
                                 {is_code_sent, false},
@@ -561,7 +570,6 @@ event(#submit{ message={signup_email_step2, Args} }, Context) ->
                 false ->
                     case mod_signup:check_onetime_code({signup, EmailNorm}, Code, Context) of
                         true ->
-                            ok = mod_signup:delete_onetime_code({signup, EmailNorm}, Context),
                             % Code is correct, render step3
                             Vars = [
                                 {is_code_checked, true}
@@ -741,6 +749,8 @@ event(#postback{ message={signup_resend_code, Args} }, Context) ->
                     ]
                 },
                 Context1);
+        {error, ratelimit} ->
+            z_render:growl_error(?__("Too many code requests. Please try again later.", Context), Context);
         {error, _Reason} ->
             z_render:update("signup-email-step2", #render{ template = "_signup_with_email_step2.tpl", vars = [
                 {error, email_send_failed},
