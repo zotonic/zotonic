@@ -55,9 +55,9 @@ remove existing keys. Reload the page after correcting configuration.
 
 ## Email signup
 
-With `mod_signup` enabled, verify the email code, choose **Use a passkey
-instead of a password**, create the key, accept the terms and finish signup.
-Select **Use a password instead** to return to the ordinary form. Unsupported
+With `mod_signup` enabled, verify the email code, enter your details and
+select **Create passkey**. Accept the terms and finish signup.
+Select **Use a password instead** to use the ordinary form. Unsupported
 browsers keep the password flow. Use the default final email form or preserve
 its credential choice, signed postback arguments and terms validation when
 overriding it. Existing-account linking uses the original flow.

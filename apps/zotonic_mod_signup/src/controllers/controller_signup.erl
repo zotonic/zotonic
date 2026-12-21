@@ -123,9 +123,10 @@ and equal to the email address, or entered separately by the user.
 Passkey alternative
 -------------------
 
-When `mod_auth_passkey` is active, a new user can choose a passkey after
-email verification. The signed `signup_method` postback switches the final
-form. The signed `passkey_ref` selects verification instead of password
+When `mod_auth_passkey` is active, supported browsers default to creating a
+passkey after email verification. Password signup remains available.
+The signed `signup_method` postback switches the final form. The signed
+`passkey_ref` selects verification instead of password
 validation. Only a verified registration can create a passwordless account.
 The signed `signup_grant` must accompany method changes and final submission.
 An expired grant requires restarting signup. Both methods check terms and
@@ -527,12 +528,7 @@ event(#submit{ message={signup_email_step1, Args0} }, Context) ->
         andalso not HasLogonLink ->
             % Email was verified, no external providers, no errors and no existing account
             % Skip step 2 and continue to the signup form of step3
-            Vs = [
-                {email, Email},
-                {signup_grant, mod_signup:new_grant(Email, Context)}, {is_code_checked, true}
-            ],
-            Vars1 = z_utils:props_merge(Vs, Args),
-            Context1 = z_render:update("signup-email-step3", #render{ template = "_signup_with_email_step3.tpl", vars = Vars1 }, Context),
+            Context1 = signup_details(Email, z_utils:props_merge([{email, Email}], Args), Context),
             z_render:wire([
                     {hide, [ {target, "signup-login"}]},
                     {hide, [ {target, "signup-services"}]},
@@ -573,11 +569,7 @@ event(#submit{ message={signup_email_step2, Args} }, Context) ->
                     case mod_signup:check_onetime_code({signup, EmailNorm}, Code, Context) of
                         true ->
                             % Code is correct, render step3
-                            Vars = [
-                                {signup_grant, mod_signup:new_grant(Email, Context)}, {is_code_checked, true}
-                                | Args
-                            ],
-                            Context1 = z_render:update("signup-email-step3", #render{ template = "_signup_with_email_step3.tpl", vars = Vars }, Context),
+                            Context1 = signup_details(Email, Args, Context),
                             z_render:wire([
                                     {hide, [ {target, "signup-email-step1"} ]},
                                     {hide, [ {target, "signup-email-step2"} ]},
@@ -595,11 +587,7 @@ event(#submit{ message={signup_email_step2, Args} }, Context) ->
                     end
             end;
         true ->
-            Vars = [
-                {signup_grant, mod_signup:new_grant(Email, Context)}, {is_code_checked, true}
-                | Args
-            ],
-            Context1 = z_render:update("signup-email-step3", #render{ template = "_signup_with_email_step3.tpl", vars = Vars }, Context),
+            Context1 = signup_details(Email, Args, Context),
             z_render:wire([
                     {hide, [ {target, "signup-email-step1"} ]},
                     {hide, [ {target, "signup-email-step2"} ]},
@@ -761,16 +749,35 @@ event(#postback{ message={signup_resend_code, Args} }, Context) ->
 grant_error(Context) ->
     z_render:growl_error(?__("This signup form has expired. Please start again.", Context), Context).
 
+%% The browser preference only selects the initial form. Both methods
+%% require the same verified email grant and signed submission.
+signup_details(Email, Args, Context) ->
+    Grant = mod_signup:new_grant(Email, Context),
+    Vars = [{signup_grant, Grant}, {is_code_checked, true} | Args],
+    SignupProps = proplists:get_value(signup_props, Args, []),
+    case z_context:get_q(<<"prefer_passkey">>, Context) =:= <<"1">>
+         andalso is_binary(Grant)
+         andalso z_acl:user(Context) =:= undefined
+         andalso proplists:get_value(user_id, SignupProps) =:= undefined of
+        true -> render_passkey(Email, Vars, Context);
+        false -> render_method(Vars, Context)
+    end.
+
 signup_method(Email, Args, Context) ->
-    Vars = [{is_code_checked, true} | proplists:delete(method, Args)],
+    Vars = [{is_code_checked, true}, {is_method_switch, true} | proplists:delete(method, Args)],
     case proplists:get_value(method, Args) of
         password -> render_method(Vars, Context);
-        passkey ->
-            case z_notifier:first({signup_passkey, begin_registration, Email}, Context) of
-                {ok, Ref, Options} ->
-                    render_method([{passkey_ref, Ref}, {passkey_options, iolist_to_binary(json:encode(Options))} | Vars], Context);
-                _ ->
-                    z_render:growl_error(?__("Could not start passkey registration. Please try again.", Context), Context)
+        passkey -> render_passkey(Email, Vars, Context)
+    end.
+
+render_passkey(Email, Vars, Context) ->
+    case z_notifier:first({signup_passkey, begin_registration, Email}, Context) of
+        {ok, Ref, Options} ->
+            render_method([{passkey_ref, Ref}, {passkey_options, iolist_to_binary(json:encode(Options))} | Vars], Context);
+        _ ->
+            case proplists:get_bool(is_method_switch, Vars) of
+                true -> z_render:growl_error(?__("Could not start passkey registration. Please try again.", Context), Context);
+                false -> render_method(Vars, Context)
             end
     end.
 

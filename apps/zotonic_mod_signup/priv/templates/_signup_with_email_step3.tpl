@@ -18,9 +18,6 @@
             show_signup_name_prefix|default_if_none:m.signup.config.show_signup_name_prefix,
             show_signup_name_last|default_if_none:m.signup.config.show_signup_name_last
        as show_signup_name_first, show_signup_name_prefix, show_signup_name_last %}
-    {% if is_code_checked and not signup_props.user_id and not m.acl.user %}
-        {% all include "_signup_credential_choice.tpl" %}
-    {% endif %}
     {% wire id="signup_form_step3"
             type="submit"
             postback={signup_email_step3 signup_grant=signup_grant passkey_ref=passkey_ref email=email page=page props=props signup_props=signup_props form_fields=signup_form_fields
@@ -48,7 +45,7 @@
                                 only_on_blur
                             %}
 
-                            {% wire action={focus target="name_first"} %}
+                            {% if not is_method_switch %}{% wire action={focus target="name_first"} %}{% endif %}
                         </div>
                     {% endif %}
 
@@ -102,8 +99,13 @@
                 {% endblock %}
             {% endif %}
 
+            {% if is_method_switch and not passkey_ref %}
+                {% all include "_signup_credential_choice.tpl" %}
+            {% endif %}
+
             {% if passkey_ref %}
                 {% include "_signup_passkey.tpl" %}
+                {% all include "_signup_credential_choice.tpl" %}
             {% else %}
             {% block signup_form_fields_password %}
                 <div class="form-group" id="signup_password">

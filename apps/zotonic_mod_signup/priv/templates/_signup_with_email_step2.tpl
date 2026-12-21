@@ -37,6 +37,7 @@
         %}
 
         <form id="signup_form_step2" action="postback">
+            {% all include "_signup_credential_preference.tpl" form_id="signup_form_step2" %}
             <div class="form-group">
                 <label for="signup-code-input" class="control-label">{_ Verification code _}</label>
                 

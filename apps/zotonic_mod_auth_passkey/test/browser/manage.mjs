@@ -114,7 +114,7 @@ function decodeSetupKey(text) {
     return Buffer.from(bits.join("").match(/.{8}/g).map(b => parseInt(b, 2)));
 }
 
-async function test(browser, profile, {origin, username, password, totpKey, recover, reset, replacement, firefox, signup, fallback, mandatory, signupUrl, signupSid}) {
+async function test(browser, profile, {origin, username, password, totpKey, recover, reset, replacement, firefox, signup, fallback, unsupported, mandatory, signupUrl, signupSid}) {
     // Login, add and rename each require their own step.
     let lastStep = -1;
     const nextCode = async () => {
@@ -319,6 +319,9 @@ async function test(browser, profile, {origin, username, password, totpKey, reco
         }
         await visit(signupUrl || "/signup?p=%2Flogon%2Fpasskeys");
         await wait(signupUrl ? "#signup-go-step1-1" : "#signup-email-input");
+        if (unsupported) {
+            await evaluate(() => Object.defineProperty(window, "PublicKeyCredential", {value: undefined}) && true);
+        }
         const code = once(lines, "line", {signal: AbortSignal.timeout(20000)});
         await evaluate(email => {
             const input = document.querySelector("#signup-email-input");
@@ -330,20 +333,43 @@ async function test(browser, profile, {origin, username, password, totpKey, reco
             document.querySelector("#signup-code-input").value = value;
             document.querySelector("#signup_form_step2").requestSubmit();
         }, (await code)[0]);
-        await wait("#signup-use-passkey:not([hidden])");
-        assert.ok(await evaluate(() => document.querySelector("#password").required));
-        await evaluate(() => document.querySelector("#signup-use-passkey").click());
-        await wait("#signup-create-passkey");
-        if (fallback) {
+        await wait(unsupported ? "#signup_form_step3 #password" : "#signup-create-passkey");
+        await evaluate(unsupported => {
+            const form = document.querySelector("#signup_form_step3");
+            const create = form.querySelector("#signup-create-passkey");
+            const alternative = form.querySelector("#signup-use-password");
+            if (unsupported) {
+                if (create || alternative || form.querySelector("#signup-use-passkey")) throw new Error("Unexpected passkey choice");
+            } else if (form.elements.password || !create || !alternative ||
+                       !(create.compareDocumentPosition(alternative) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+                throw new Error("Expected passkey first with a password alternative");
+            }
+            for (const name of ["name_first", "surprefix", "name_surname"]) {
+                const field = form.elements[name];
+                if (!field) continue;
+                if (create && !(field.compareDocumentPosition(create) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+                    throw new Error("Expected name fields before the method choice");
+                }
+                field.value = name === "surprefix" ? "de" : "Tester";
+            }
+        }, unsupported);
+        if (!unsupported && (fallback || !firefox && !mandatory)) {
             await evaluate(() => document.querySelector("#signup-use-password").click());
             await wait("#signup_form_step3 #password");
+            if (!fallback) {
+                await evaluate(() => document.querySelector("#signup-use-passkey").click());
+                await wait("#signup-create-passkey");
+            }
         }
         await evaluate(password => {
             const form = document.querySelector("#signup_form_step3");
+            if (password && !form.elements.password.required) throw new Error("Password must be required");
             if (password) form.elements.password.value = password;
             else if (form.elements.password) throw new Error("Unexpected password input");
-            for (const name of ["name_first", "name_surname"]) {
-                if (form.elements[name]) form.elements[name].value = "Tester";
+            for (const name of ["name_first", "surprefix", "name_surname"]) {
+                if (form.elements[name] && form.elements[name].value !== (name === "surprefix" ? "de" : "Tester")) {
+                    throw new Error("Lost " + name + " when switching methods");
+                }
             }
             if (!form.elements.signup_tos_agree.required) throw new Error("Missing terms");
             form.elements.signup_tos_agree.click();

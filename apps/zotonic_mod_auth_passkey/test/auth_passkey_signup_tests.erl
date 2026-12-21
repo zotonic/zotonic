@@ -13,6 +13,7 @@ signup_test_() ->
          [{atom_to_list(Engine), {timeout, 95, fun() -> browser(Engine, C) end}}
          || {Engine, Flag} <- [{chrome, "ZOTONIC_PASSKEY_BROWSER"}, {firefox, "ZOTONIC_PASSKEY_FIREFOX"},
                                {mandatory, "ZOTONIC_PASSKEY_BROWSER"},
+                               {unsupported, "ZOTONIC_PASSKEY_BROWSER"},
                                {password_fallback, "ZOTONIC_PASSKEY_BROWSER"}],
             os:getenv(Flag) =:= "1"]]
     end}.
@@ -131,12 +132,12 @@ browser(mandatory, C) ->
             _ -> m_config:set_value(mod_auth2fa, mode, Previous, Admin)
         end
     end;
-browser(password_fallback, C) ->
+browser(Engine, C) when Engine =:= password_fallback; Engine =:= unsupported ->
     Admin = z_acl:logon(1, C),
     Previous = m_config:get_value(mod_authentication, password_disable_leak_check, C),
     try
         ok = m_config:set_value(mod_authentication, password_disable_leak_check, <<"1">>, Admin),
-        run(password_fallback, C)
+        run(Engine, C)
     after
         case Previous of
             undefined -> m_config:delete(mod_authentication, password_disable_leak_check, Admin);
@@ -167,11 +168,13 @@ run(Engine, C) ->
             password_fallback -> prefilled_signup(Email, C);
             _ -> #{}
         end,
+        PasswordSignup = Engine =:= password_fallback orelse Engine =:= unsupported,
         Params = Prefill#{origin => Origin, username => Email, signup => true, firefox => Engine =:= firefox,
-                   mandatory => Engine =:= mandatory, fallback => Engine =:= password_fallback, password => Password},
+                   mandatory => Engine =:= mandatory, fallback => PasswordSignup,
+                   unsupported => Engine =:= unsupported, password => Password},
         true = port_command(Port, [json:encode(Params), $\n]),
         wait_browser(Port),
-        ?assertEqual(case Engine of password_fallback -> 0; _ -> 1 end,
+        ?assertEqual(case PasswordSignup of true -> 0; false -> 1 end,
             meck:num_calls(z_email, sendq_render,
                 [Email, "email_passkey_changed.tpl", [{passkey_action, signup_passkey}], '_'])),
         [Identity] = m_identity:lookup_users_by_verified_type_and_key(email, Email, C),
@@ -184,11 +187,11 @@ run(Engine, C) ->
             _ -> ok
         end,
         ?assertEqual(Engine =:= mandatory, m_auth2fa:is_totp_enabled(User, C)),
-        case Engine of
-            password_fallback ->
+        case PasswordSignup of
+            true ->
                 ?assertEqual({ok, User}, m_identity:check_username_pw(Email, Password, C)),
                 ?assertEqual(0, z_db:q1("select count(*) from auth_passkey where rsc_id=$1", [User], C));
-            _ ->
+            false ->
                 ?assertEqual(false, m_auth_passkey:password_available(User, C)),
                 ?assertEqual(Engine =:= chrome,
                     z_db:q1("select revoked is not null from auth_passkey where rsc_id=$1", [User], C)),
