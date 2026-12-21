@@ -23,7 +23,7 @@
     {% endif %}
     {% wire id="signup_form_step3"
             type="submit"
-            postback={signup_email_step3 passkey_ref=passkey_ref email=email page=page props=props signup_props=signup_props form_fields=signup_form_fields
+            postback={signup_email_step3 signup_grant=signup_grant passkey_ref=passkey_ref email=email page=page props=props signup_props=signup_props form_fields=signup_form_fields
                 show_signup_name_first=show_signup_name_first
                 show_signup_name_prefix=show_signup_name_prefix
                 show_signup_name_last=show_signup_name_last}

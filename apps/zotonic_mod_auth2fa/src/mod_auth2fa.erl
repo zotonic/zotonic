@@ -140,15 +140,14 @@ event(#submit{ message={auth2fa_set, Args} }, Context) ->
         Id =:= UserId ->
             Secret1 = z_auth2fa_base32:decode(Secret),
             Code = z_context:get_q(<<"passcode">>, Context),
-            case m_auth2fa:is_valid_totp_test(Secret1, Code) of
-                true ->
-                    ok = m_auth2fa:totp_set(UserId, Secret1, Context),
+            case m_auth2fa:enroll(UserId, Secret1, Code, Context) of
+                ok ->
                     Context1 = z_render:dialog_close(Context),
                     z_render:wire({alert, [
                         {title, ?__("Success", Context1)},
                         {text, ?__("Two-factor authentication has been enabled for your account.", Context1)}
                     ]}, Context1);
-                false ->
+                {error, _} ->
                     z_render:wire(proplists:get_all_values(onerror, Args), Context)
             end;
         true ->
@@ -213,38 +212,40 @@ observe_auth_postcheck(#auth_postcheck{ service = Service, id = UserId, query_ar
                         false -> {error, passcode}
                     end
             end;
-        false when Service =:= passkey ->
-            % Enroll through the password flow when local 2FA is mandatory.
+        false when Service =:= passkey; Service =:= username_pw ->
             case mode(UserId, Context) of
-                3 -> {error, set_passcode};
+                3 -> enroll(Service, UserId, QueryArgs, Context);
                 _ -> undefined
-            end;
-        false when Service =:= username_pw ->
-            % Could also have a POST of the new passcode secret to be set.
-            % In that case the passcode can be set for the user and 'undefined'
-            % returned
-            case mode(UserId, Context) of
-                3 ->
-                    case maps:get(<<"code-new">>, QueryArgs, undefined) of
-                        CodeNew when is_binary(CodeNew), CodeNew =/= <<>> ->
-                            Secret = z_auth2fa_base32:decode(CodeNew),
-                            Code = maps:get(<<"test_passcode">>, QueryArgs, <<>>),
-                            case m_auth2fa:is_valid_totp_test(Secret, Code) of
-                                true ->
-                                    % Save the new 2FA code
-                                    m_auth2fa:totp_set(UserId, Secret, Context),
-                                    undefined;
-                                false ->
-                                    {error, set_passcode_error}
-                            end;
-                        _ ->
-                            {error, set_passcode}
-                    end;
-                _ ->
-                    undefined
             end;
         false ->
             undefined
+    end.
+
+enroll(passkey, User, #{<<"enrollment">> := Token, <<"passcode">> := Code}, Context)
+        when is_binary(Token), byte_size(Token) =< 1024 ->
+    try
+        {ok, Sid} = z_context:session_id(Context),
+        Binding = crypto:hash(sha256, Sid),
+        {ok, {passkey_totp, User, Binding, Generation, Secret}} = z_crypto:decode_value_expire(Token, Context),
+        {Generation, Secret}
+    of
+        {Gen, Key} ->
+            finish_enrollment(User, Key, Code, z_auth_generation:bind(Gen, Context))
+    catch _:_ -> {error, set_passcode_error}
+    end;
+enroll(username_pw, User, #{<<"code-new">> := Encoded, <<"test_passcode">> := Code}, Context)
+        when byte_size(Encoded) =:= 32 ->
+    try z_auth2fa_base32:decode(Encoded) of
+        Secret -> finish_enrollment(User, Secret, Code, Context)
+    catch _:_ -> {error, set_passcode_error}
+    end;
+enroll(_, _, _, _) ->
+    {error, set_passcode}.
+
+finish_enrollment(User, Secret, Code, Context) ->
+    case m_auth2fa:enroll(User, Secret, Code, Context) of
+        ok -> undefined;
+        {error, _} -> {error, set_passcode_error}
     end.
 
 mode(UserId, Context) ->

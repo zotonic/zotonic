@@ -62,6 +62,9 @@ browsers keep the password flow. Use the default final email form or preserve
 its credential choice, signed postback arguments and terms validation when
 overriding it. Existing-account linking uses the original flow.
 
+Preserve `signup_grant` on both method changes and final submission.
+It expires after ten minutes. The initial session uses `signup_passkey`
+until a signed login establishes `passkey` authentication.
 The new account reserves a username without setting a password hash.
 Recovery through the verified email can establish a password. Add another
 key on an independent device and keep that mailbox accessible. An abandoned
@@ -73,7 +76,10 @@ the corresponding account and credential have committed on the site.
 The login screen offers discoverable passkeys without a username. Login
 requires authenticator user verification and the site's authentication
 checks. If TOTP is enabled, enter the code and use the passkey again with
-a fresh challenge. Mandatory TOTP enrollment uses the password flow.
+a fresh challenge. With forced enrollment, signup redirects to login.
+Use the passkey, scan the QR code, then enter a code and use the passkey
+again within five minutes. Each TOTP step can be used once, including
+the step that confirmed enrollment. Wait for a new code before another action.
 A successful assertion uses the normal Zotonic session with auth_service
 set to passkey. Revocation prevents new logins with that credential.
 

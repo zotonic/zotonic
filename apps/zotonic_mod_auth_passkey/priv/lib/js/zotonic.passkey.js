@@ -9,7 +9,7 @@
         });
         if (!response.ok) throw new Error("failed");
         const result = await response.json();
-        if (result.status !== "ok") throw new Error(result.error);
+        if (result.status !== "ok") throw Object.assign(new Error(result.error), {setup: result});
         return result;
     };
 
@@ -43,6 +43,7 @@
 
     // The auth UI worker replaces the login form after page load.
     // Send only a cookie status check through Cotonic, never an assertion.
+    const enrollments = new WeakMap();
     const login = async event => {
         const button = event.target.closest("[data-passkey-submit]");
         if (!button || button.disabled) return;
@@ -68,12 +69,19 @@
             await request(box, {
                 cmd: second ? "second_finish" : "login_finish",
                 challenge_id: options.challenge_id,
-                credential: credential.toJSON(), passcode,
+                credential: credential.toJSON(), passcode, enrollment: enrollments.get(box),
                 remember: !!button.form?.elements.rememberme?.checked
             });
             cotonic.broker.publish("model/auth/post/check", {});
         } catch (e) {
-            if (code && e.message === "need_passcode") {
+            if (e.message === "set_passcode" && e.setup?.enrollment) {
+                const setup = box.querySelector("[data-passkey-setup]");
+                setup.querySelector("img").src = e.setup.image;
+                setup.querySelector("code").textContent = e.setup.secret;
+                enrollments.set(box, e.setup.enrollment);
+                setup.hidden = false;
+            }
+            if (code && ["need_passcode", "set_passcode", "set_passcode_error"].includes(e.message)) {
                 code.parentElement.hidden = false;
                 code.focus();
             }

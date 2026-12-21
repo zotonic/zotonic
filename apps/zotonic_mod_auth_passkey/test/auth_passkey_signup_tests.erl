@@ -6,9 +6,11 @@
 
 signup_test_() ->
     {setup, fun setup/0, fun cleanup/1, fun({C, _}) ->
-        [{"Rollback if the first credential cannot be stored", {timeout, 30, fun() -> rollback(C) end}} |
+        [{"Password and passkey compete for one email", {timeout, 30, fun() -> competing_forms(C) end}},
+         {"Rollback if the first credential cannot be stored", {timeout, 30, fun() -> rollback(C) end}} |
          [{atom_to_list(Engine), {timeout, 95, fun() -> browser(Engine, C) end}}
          || {Engine, Flag} <- [{chrome, "ZOTONIC_PASSKEY_BROWSER"}, {firefox, "ZOTONIC_PASSKEY_FIREFOX"},
+                               {mandatory, "ZOTONIC_PASSKEY_BROWSER"},
                                {password_fallback, "ZOTONIC_PASSKEY_BROWSER"}],
             os:getenv(Flag) =:= "1"]]
     end}.
@@ -41,6 +43,31 @@ cleanup({C, Activate}) ->
     [z_module_manager:deactivate(M, C) || M <- lists:reverse(Activate)],
     ok.
 
+competing_forms(C) ->
+    Email = <<"signup-race@example.com">>,
+    Props = #{<<"email">> => Email, <<"title">> => <<"Signup race">>},
+    Parent = self(),
+    Submit = fun(Name, Credential, Store) ->
+        spawn_link(fun() ->
+            S = [{identity, {username_pw, {Name, Credential}, true, true}},
+                 {identity, {email, Email, false, true}}],
+            receive go -> ok end,
+            Parent ! {self(), mod_signup:signup_verified(undefined, Props, S, Store, C)}
+        end)
+    end,
+    Password = Submit(<<"race-password">>, <<"a-strong-RandomPass123%">>, undefined),
+    Passkey = Submit(<<"race-passkey">>, passkey, fun(_, _) -> {ok, test} end),
+    try
+        Password ! go,
+        Passkey ! go,
+        Results = [receive {Pid, Result} -> Result after 15000 -> error(timeout) end || Pid <- [Password, Passkey]],
+        ?assertMatch([{error, duplicate}, {ok, _, _}], lists:sort(Results)),
+        ?assertMatch([_], m_identity:lookup_users_by_verified_type_and_key(email, Email, C))
+    after
+        [m_rsc:delete(proplists:get_value(rsc_id, I), z_acl:logon(1, C))
+            || I <- m_identity:lookup_users_by_verified_type_and_key(email, Email, C)]
+    end.
+
 rollback(C) ->
     Email = <<"rollback-signup@example.com">>,
     Props = #{<<"email">> => Email, <<"title">> => <<"Test signup">>},
@@ -59,6 +86,18 @@ rollback(C) ->
     ?assertEqual({error, invalid_passkey}, mod_signup:signup_with_passkey(Props,
         [{user_id, 1} | Identities], Store, C)).
 
+browser(mandatory, C) ->
+    Admin = z_acl:logon(1, C),
+    Previous = m_config:get_value(mod_auth2fa, mode, C),
+    try
+        ok = m_config:set_value(mod_auth2fa, mode, <<"3">>, Admin),
+        run(mandatory, C)
+    after
+        case Previous of
+            undefined -> m_config:delete(mod_auth2fa, mode, Admin);
+            _ -> m_config:set_value(mod_auth2fa, mode, Previous, Admin)
+        end
+    end;
 browser(password_fallback, C) ->
     Admin = z_acl:logon(1, C),
     Previous = m_config:get_value(mod_authentication, password_disable_leak_check, C),
@@ -90,11 +129,12 @@ run(Engine, C) ->
                          [binary, exit_status, use_stdio, stderr_to_stdout, {args, [Script]}]),
         Password = <<"Aa9!", (binary:encode_hex(crypto:strong_rand_bytes(16)))/binary>>,
         Params = #{origin => Origin, username => Email, signup => true, firefox => Engine =:= firefox,
-                   fallback => Engine =:= password_fallback, password => Password},
+                   mandatory => Engine =:= mandatory, fallback => Engine =:= password_fallback, password => Password},
         true = port_command(Port, [json:encode(Params), $\n]),
         wait_browser(Port),
         [Identity] = m_identity:lookup_users_by_verified_type_and_key(email, Email, C),
         User = proplists:get_value(rsc_id, Identity),
+        ?assertEqual(Engine =:= mandatory, m_auth2fa:is_totp_enabled(User, C)),
         case Engine of
             password_fallback ->
                 ?assertEqual({ok, User}, m_identity:check_username_pw(Email, Password, C)),

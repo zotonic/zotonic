@@ -57,8 +57,9 @@ verify(Mode, #{<<"challenge_id">> := Id} = Request, Origin, Context) ->
         true ?= m_identity:is_user(User, Context) andalso z_auth:is_enabled(User, Context),
         Username = m_identity:get_username(User, Context),
         true ?= is_binary(Username) andalso Username =/= <<>>,
-        ok ?= policy(Mode, User, Username, Request, Context),
-        ok ?= record_login(User, Generation, Stored, Verified, Context),
+        Bound = z_auth_generation:bind(Generation, Context),
+        Policy = fun(Ctx) -> policy(Mode, User, Username, Request, Ctx) end,
+        ok ?= authorize(Mode, Request, Policy, User, Generation, Stored, Verified, Bound),
         z_notifier:notify_sync(#auth_checked{id = User, username = Username, is_accepted = true}, Context),
         {ok, User, Generation}
     else
@@ -67,15 +68,30 @@ verify(Mode, #{<<"challenge_id">> := Id} = Request, Origin, Context) ->
     end;
 verify(_, _, _, _) -> {error, invalid_challenge}.
 
-%% The challenge predates account discovery. Recheck under the same lock
-%% as recovery before recording a successful assertion.
-record_login(User, Generation, Stored, Verified, Context) ->
+%% Enrollment changes the account. Commit it only if the assertion is
+%% still current, including its signature counter and live credential.
+authorize(login, #{<<"enrollment">> := _}, Policy, User, Generation, Stored, Verified, Context) ->
+    record_login(User, Generation, Stored, Verified, Policy, Context);
+authorize(Mode, _, Policy, User, Generation, Stored, Verified, Context) ->
+    case Policy(Context) of
+        ok -> record_login(User, Generation, Stored, Verified, fun(_) -> ok end, Context);
+        {error, set_passcode} when Mode =:= login ->
+            m_auth2fa:passkey_enrollment(User, Context);
+        Error -> Error
+    end.
+
+record_login(User, Generation, Stored, Verified, Finish, Context) ->
     case z_db:transaction(fun(Ctx) ->
         maybe
             ok ?= z_auth_generation:guard(User, Generation, Ctx),
-            m_auth_passkey:record_login(Stored, Verified, Ctx)
+            ok ?= m_auth_passkey:record_login(Stored, Verified, Ctx),
+            ok ?= Finish(Ctx),
+            ok
+        else
+            {error, Reason} -> {rollback, {rejected, Reason}}
         end
     end, Context) of
+        {rollback, {rejected, Reason}} -> {error, Reason};
         {rollback, _} -> {error, database};
         Result -> Result
     end.
@@ -86,7 +102,11 @@ policy(Mode, User, Username, Request, Context) when Mode =:= login; Mode =:= rea
         true ->
             maybe
                 ok ?= check(#auth_precheck{username = Username}, Context),
-                postcheck(User, Username, Code, Context)
+                Args = case Mode of
+                    login -> maps:with([<<"enrollment">>], Request);
+                    reauthentication -> #{}
+                end,
+                postcheck(User, Username, Args#{<<"passcode">> => Code}, Context)
             end;
         false -> {error, invalid_credential}
     end;
@@ -112,8 +132,8 @@ verify_signature(Assertion, Stored, Expected) ->
 
 %% Match the normal login notifications. A prompt to supply or enroll a
 %% second factor is not a rejected passcode.
-postcheck(User, Username, Code, Context) ->
-    Event = #auth_postcheck{service = passkey, id = User, query_args = #{<<"passcode">> => Code}},
+postcheck(User, Username, Args, Context) ->
+    Event = #auth_postcheck{service = passkey, id = User, query_args = Args},
     case check(Event, Context) of
         ok -> ok;
         {error, need_passcode} = Prompt -> Prompt;

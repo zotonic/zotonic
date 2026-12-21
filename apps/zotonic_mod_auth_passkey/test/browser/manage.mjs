@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Run only through Zotonic's testsandbox. Credentials arrive on a private pipe.
 import { strict as assert } from "node:assert";
+import { createHmac } from "node:crypto";
 import { spawn } from "node:child_process";
 import { EventEmitter, once } from "node:events";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -101,7 +102,29 @@ async function chromePage(chrome, origin) {
     return {evaluate, visit, switchContext};
 }
 
-async function test(browser, profile, {origin, username, password, passcode, recover, reset, replacement, firefox, signup, fallback}) {
+function totp(key, step) {
+    const counter = Buffer.alloc(8);
+    counter.writeBigUInt64BE(BigInt(step));
+    const hash = createHmac("sha1", key).update(counter).digest();
+    return String((hash.readUInt32BE(hash[19] & 15) & 0x7fffffff) % 1000000).padStart(6, "0");
+}
+
+function decodeSetupKey(text) {
+    const bits = [...text].map(c => "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567".indexOf(c).toString(2).padStart(5, "0"));
+    return Buffer.from(bits.join("").match(/.{8}/g).map(b => parseInt(b, 2)));
+}
+
+async function test(browser, profile, {origin, username, password, totpKey, recover, reset, replacement, firefox, signup, fallback, mandatory}) {
+    // Login, add and rename each require their own step.
+    let lastStep = -1;
+    const nextCode = async () => {
+        if (!totpKey) return null;
+        const now = Math.floor(Date.now() / 30000);
+        const step = Math.max(now, lastStep + 1);
+        if (step > now + 1) await delay((step - 1) * 30000 - Date.now() + 300);
+        lastStep = step;
+        return totp(Buffer.from(totpKey, "base64"), step);
+    };
     assert.match(origin, /^https:\/\/localhost(:\d+)?$/);
     const {evaluate, visit, switchContext} = firefox
         ? await firefoxPage(profile, origin)
@@ -179,7 +202,7 @@ async function test(browser, profile, {origin, username, password, passcode, rec
             else if (document.querySelector("#passkey-password")) throw new Error("Unexpected password prompt");
             if (passcode) document.querySelector("#passkey-code").value = passcode;
             document.querySelector("#passkey-form").requestSubmit();
-        }, action, label, signup ? null : password, passcode);
+        }, action, label, signup ? null : password, await nextCode());
         for (let i = 0; i < 100; i++) {
             await delay(120);
             const status = await evaluate(() => ({
@@ -286,7 +309,7 @@ async function test(browser, profile, {origin, username, password, passcode, rec
                 if (await evaluate(s => !!document.querySelector(s), selector).catch(() => false)) return;
                 await delay(120);
             }
-            const details = await evaluate(() => document.body.innerText.slice(-400));
+            const details = await evaluate(() => document.body.innerText.replace(/[A-Z2-7]{32}/g, "[redacted]").slice(-400));
             throw new Error("Missing " + selector + " " + details.replaceAll("\n", " "));
         };
         await visit("/signup?p=%2Flogon%2Fpasskeys");
@@ -322,12 +345,28 @@ async function test(browser, profile, {origin, username, password, passcode, rec
         }, fallback ? password : null);
         if (!fallback) await wait("#signup-passkey-ready:not([hidden])");
         await evaluate(() => document.querySelector("#signup_form_step3").requestSubmit());
+        if (mandatory) {
+            await wait("[data-passkey-submit]");
+            assert.equal((await auth("status"))[0], false);
+            await evaluate(() => document.querySelector("[data-passkey-submit]").click());
+            await wait("[data-passkey-setup]:not([hidden])");
+            assert.equal((await auth("status"))[0], false);
+            const setupKey = await evaluate(() => document.querySelector("[data-passkey-setup] code").textContent);
+            const value = totp(decodeSetupKey(setupKey), Math.floor(Date.now() / 30000));
+            await evaluate(code => {
+                document.querySelector("[data-passkey-login] input").value = code;
+                document.querySelector("[data-passkey-submit]").click();
+            }, value);
+            await wait("#passkey-manager");
+            assert.deepEqual(await auth("status"), [true, username, "passkey"]);
+            return;
+        }
         await wait("#passkey-manager");
         if (fallback) {
             assert.deepEqual(await auth("status"), [true, username, "username_pw"]);
             return;
         }
-        assert.deepEqual(await auth("status"), [true, username, "passkey"]);
+        assert.deepEqual(await auth("status"), [true, username, "signup_passkey"]);
         await passkeyLogin(true);
         await change("rename", "First passkey");
         await assert.rejects(change("remove", null), /Restore a working password/);
@@ -345,7 +384,7 @@ async function test(browser, profile, {origin, username, password, passcode, rec
         });
         const status = await result.json();
         return status.is_authenticated || status.error;
-    }, username, password, passcode);
+    }, username, password, await nextCode());
     assert.equal(login, true, "Sandbox login failed");
     await visit("/logon/sessions");
     assert.ok(await evaluate(() => document.querySelector('a[href*="/logon/passkeys"]') !== null),
@@ -378,7 +417,7 @@ async function test(browser, profile, {origin, username, password, passcode, rec
     await change("add", "Browser key");
     assert.equal(await evaluate(() => sessionStorage.getItem("replay")), "invalid_challenge");
     await change("rename", "Key <test> & laptop");
-    if (passcode) {
+    if (totpKey) {
         const waitFor = async selector => {
             for (let i = 0; i < 120; i++) {
                 if (await evaluate(s => !!document.querySelector(s), selector).catch(() => false)) return;

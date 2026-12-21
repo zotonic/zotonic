@@ -89,11 +89,14 @@ request_origin(Context) ->
     end.
 
 response({ok, Result}) -> Result#{status => ok};
+response({error, {set_passcode, Setup}}) ->
+    Setup#{status => error, error => set_passcode};
 response({error, Reason}) ->
     Error = case Reason of
         need_passcode -> need_passcode;
         passcode -> need_passcode;
         set_passcode -> set_passcode;
+        set_passcode_error -> set_passcode_error;
         ratelimit -> ratelimit;
         limit -> limit;
         duplicate_credential -> duplicate_credential;

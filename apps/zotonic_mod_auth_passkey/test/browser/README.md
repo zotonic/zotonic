@@ -63,5 +63,7 @@ rename the key with a fresh assertion and check the last-key guard.
 Chrome then checks that a reauthenticated administrator can revoke this sole
 key and that the old session and credential stop working. A separate Chrome
 scenario switches back to password signup and checks that no key was
-stored. Firefox enables only a test soft token and allows the self-signed sandbox
+stored. Chrome also verifies forced TOTP signup, including the anonymous
+state before enrollment and a fresh assertion with the QR setup key's code.
+Firefox enables only a test soft token and allows the self-signed sandbox
 certificate for WebAuthn inside its disposable profile.

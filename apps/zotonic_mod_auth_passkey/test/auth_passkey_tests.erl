@@ -29,6 +29,8 @@ passkey_test_() ->
             {factor_invalidation, fun factor_invalidation/3},
             {admin_recovery, fun admin_recovery/3},
             {verified_reminders, fun verified_reminders/3},
+            {totp_replay, fun totp_replay/3},
+            {forced_enrollment, fun forced_enrollment/3},
             {admin_totp, fun admin_totp/3},
             {required_methods, fun required_methods/3},
             {account_removal, fun account_removal/3},
@@ -431,7 +433,7 @@ browser_run(Scenario, C) ->
             second ->
                 Secret = crypto:strong_rand_bytes(20),
                 ok = m_auth2fa:totp_set(User, Secret, Admin),
-                Input#{passcode => totp(Secret)};
+                Input#{totpKey => base64:encode(Secret)};
             reset -> Input#{reset => mailed_link(User, Admin),
                              replacement => z_convert:to_binary(z_ids:password())};
             recovery -> Input#{recover => User};
@@ -662,10 +664,10 @@ login_policy(A, _, C) ->
     OldMode = m_config:get_value(mod_auth2fa, mode, C),
     try
         ok = m_config:set_value(mod_auth2fa, mode, <<"3">>, Admin),
-        ?assertEqual({error, set_passcode}, Verify(Sign(1, 13))),
+        ?assertMatch({error, {set_passcode, #{}}}, Verify(Sign(1, 13))),
         ok = m_config:set_value(mod_auth2fa, mode, <<"2">>, Admin),
         [ ?assertEqual(2, m_auth2fa:session_mode(z_context:set(auth_options, #{auth_service => Service}, A)))
-          || Service <- [<<"passkey">>, <<"username_pw_passkey">>] ],
+          || Service <- [<<"signup_passkey">>, <<"passkey">>, <<"username_pw_passkey">>] ],
         ?assertEqual(0, m_auth2fa:session_mode(z_context:set(auth_options, #{auth_service => <<"external">>}, A)))
     after
         case OldMode of
@@ -1005,6 +1007,37 @@ mailed_link(User, Admin) ->
     after
         meck:unload(z_email)
     end.
+
+totp_replay(A, B, C) ->
+    User = z_acl:user(A),
+    Secret = crypto:strong_rand_bytes(20),
+    ok = m_auth2fa:totp_set(User, Secret, C),
+    Code = totp(Secret),
+    Check = fun() -> m_auth2fa:is_valid_totp(User, Code, C) end,
+    ?assertEqual([false, true], race(Check, Check)),
+    ?assertNot(Check()),
+    %% Two enrollment submissions must never replace each other's secret.
+    Other = z_acl:user(B),
+    Set = fun() -> m_auth2fa:enroll(Other, Secret, Code, C) end,
+    ?assertEqual([ok, {error, already_set}], race(Set, Set)),
+    ?assertNot(m_auth2fa:is_valid_totp(Other, Code, C)).
+
+forced_enrollment(A, _, C) ->
+    User = z_acl:user(A),
+    {_, Sign, Verify} = login_key(A, C),
+    with_config(mod_auth2fa, mode, <<"3">>, fun() ->
+        {error, {set_passcode, #{enrollment := Token, secret := Encoded}}} = Verify(Sign(1, 13)),
+        Code = totp(z_auth2fa_base32:decode(Encoded)),
+        Finish = fun(Tok, Value) ->
+            Verify((Sign(2, 13))#{<<"enrollment">> => Tok, <<"passcode">> => Value})
+        end,
+        ?assertEqual({error, set_passcode_error}, Finish(<<"invalid">>, Code)),
+        ?assertEqual({error, set_passcode_error}, Finish(Token, <<"bad">>)),
+        ?assertNot(m_auth2fa:is_totp_enabled(User, C)),
+        ?assertMatch({ok, User, _}, Finish(Token, Code)),
+        ?assert(m_auth2fa:is_totp_enabled(User, C)),
+        ?assertEqual({error, passcode}, Verify((Sign(3, 13))#{<<"passcode">> => Code}))
+    end, C).
 
 admin_totp(A, _, C) ->
     User = z_acl:user(A),

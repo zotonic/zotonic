@@ -127,7 +127,9 @@ When `mod_auth_passkey` is active, a new user can choose a passkey after
 email verification. The signed `signup_method` postback switches the final
 form. The signed `passkey_ref` selects verification instead of password
 validation. Only a verified registration can create a passwordless account.
-Terms, profile fields, identity checks and one-time login still apply.
+The signed `signup_grant` must accompany method changes and final submission.
+An expired grant requires restarting signup. Both methods check terms and
+identity uniqueness before issuing the one-time login or requiring TOTP.
 
 Email address confirmation
 --------------------------
@@ -137,7 +139,7 @@ There are two email checks in the complete signup lifecycle.
 The first check happens before account creation. `signup_email_step1` sends the
 short code rendered by `email_signup_code.tpl`. Codes are stored in the
 `mod_signup` gen_server under the tag `{signup, EmailNorm}`. They are replaced on
-resend and expire by generational garbage collection. A check consumes the code
+resend and expire after 15 minutes. A check consumes the code
 on success or after five failed attempts. Sending (including resending) and
 checking use separate `#auth_precheck{}` keys for the normalized email address.
 This confirms that the visitor can read the mailbox before the account is
@@ -527,7 +529,7 @@ event(#submit{ message={signup_email_step1, Args0} }, Context) ->
             % Skip step 2 and continue to the signup form of step3
             Vs = [
                 {email, Email},
-                {is_code_checked, true}
+                {signup_grant, mod_signup:new_grant(Email, Context)}, {is_code_checked, true}
             ],
             Vars1 = z_utils:props_merge(Vs, Args),
             Context1 = z_render:update("signup-email-step3", #render{ template = "_signup_with_email_step3.tpl", vars = Vars1 }, Context),
@@ -572,7 +574,7 @@ event(#submit{ message={signup_email_step2, Args} }, Context) ->
                         true ->
                             % Code is correct, render step3
                             Vars = [
-                                {is_code_checked, true}
+                                {signup_grant, mod_signup:new_grant(Email, Context)}, {is_code_checked, true}
                                 | Args
                             ],
                             Context1 = z_render:update("signup-email-step3", #render{ template = "_signup_with_email_step3.tpl", vars = Vars }, Context),
@@ -594,7 +596,7 @@ event(#submit{ message={signup_email_step2, Args} }, Context) ->
             end;
         true ->
             Vars = [
-                {is_code_checked, true}
+                {signup_grant, mod_signup:new_grant(Email, Context)}, {is_code_checked, true}
                 | Args
             ],
             Context1 = z_render:update("signup-email-step3", #render{ template = "_signup_with_email_step3.tpl", vars = Vars }, Context),
@@ -611,16 +613,9 @@ event(#submit{ message={signup_email_step2, Args} }, Context) ->
 event(#postback{message={signup_method, Args}}, Context) ->
     % These arguments are signed by the verified step-three form.
     {email, Email} = proplists:lookup(email, Args),
-    Vars = [{is_code_checked, true} | proplists:delete(method, Args)],
-    case proplists:get_value(method, Args) of
-        password -> render_method(Vars, Context);
-        passkey ->
-            case z_notifier:first({signup_passkey, begin_registration, Email}, Context) of
-                {ok, Ref, Options} ->
-                    render_method([{passkey_ref, Ref}, {passkey_options, iolist_to_binary(json:encode(Options))} | Vars], Context);
-                _ ->
-                    z_render:growl_error(?__("Could not start passkey registration. Please try again.", Context), Context)
-            end
+    case mod_signup:valid_grant(proplists:get_value(signup_grant, Args), Email, Context) of
+        true -> signup_method(Email, Args, Context);
+        false -> grant_error(Context)
     end;
 event(#submit{ message={signup_email_step3, Args} }, Context) ->
     % Check:
@@ -658,7 +653,9 @@ event(#submit{ message={signup_email_step3, Args} }, Context) ->
                             % All ok - do the signup
                             TermsToken = z_context:get_q(<<"signup_terms_token">>, Context),
                             SignupResult = case m_authentication_terms:validate_signup(TermsToken, Context) of
-                                ok -> signup(FormProps1, SignupProps, PasskeyRef, Page, Context);
+                                ok ->
+                                    Grant = proplists:get_value(signup_grant, Args),
+                                    signup(FormProps1, SignupProps, PasskeyRef, Page, Grant, Context);
                                 {error, _} -> {error, terms_changed}
                             end,
                             case SignupResult of
@@ -669,6 +666,7 @@ event(#submit{ message={signup_email_step3, Args} }, Context) ->
                                             {hide, [ {target, <<".signup-error">>} ]},
                                             {fade_in, [ {target, <<"signup_error_generic">>} ]}
                                         ], ContextError);
+                                {error, invalid_grant} -> grant_error(Context);
                                 {error, terms_changed} ->
                                     z_render:growl_error(?__("The terms have changed. Please reload this page and review them before signing up.", Context), Context);
                                 {error, invalid_passkey} ->
@@ -758,6 +756,22 @@ event(#postback{ message={signup_resend_code, Args} }, Context) ->
                 {message_nr, undefined},
                 {is_code_sent, false}
             ]}, Context)
+    end.
+
+grant_error(Context) ->
+    z_render:growl_error(?__("This signup form has expired. Please start again.", Context), Context).
+
+signup_method(Email, Args, Context) ->
+    Vars = [{is_code_checked, true} | proplists:delete(method, Args)],
+    case proplists:get_value(method, Args) of
+        password -> render_method(Vars, Context);
+        passkey ->
+            case z_notifier:first({signup_passkey, begin_registration, Email}, Context) of
+                {ok, Ref, Options} ->
+                    render_method([{passkey_ref, Ref}, {passkey_options, iolist_to_binary(json:encode(Options))} | Vars], Context);
+                _ ->
+                    z_render:growl_error(?__("Could not start passkey registration. Please try again.", Context), Context)
+            end
     end.
 
 username_idn_check(SignupProps, Context) ->
@@ -888,57 +902,33 @@ create_account(#{<<"email">> := Email} = Props, SignupProps, Ref, Context)
     Json = z_context:get_q(<<"signup_credential">>, Context),
     case z_notifier:first({signup_passkey, finish, Email, Ref, Json}, Context) of
         {ok, Store} when is_function(Store, 2) ->
-            mod_signup:signup_with_passkey(Props, SignupProps, Store, Context);
+            mod_signup:signup_verified(undefined, Props, SignupProps, Store, Context);
         _ -> {error, invalid_passkey}
     end;
 create_account(Props, SignupProps, _, Context) ->
     UserId = proplists:get_value(user_id, SignupProps),
     SignupProps1 = proplists:delete(user_id, SignupProps),
-    mod_signup:signup_existing(UserId, Props, SignupProps1, false, Context).
+    mod_signup:signup_verified(UserId, Props, SignupProps1, undefined, Context).
 
-signup(Props, SignupProps, PasskeyRef, Page, Context) ->
-    case create_account(Props, SignupProps, PasskeyRef, Context) of
-        {ok, NewUserId} ->
+signup(#{<<"email">> := Email} = Props, SignupProps, PasskeyRef, Page, Grant, Context) ->
+    Create = fun() -> create_account(Props, SignupProps, PasskeyRef, Context) end,
+    case mod_signup:with_grant(Grant, Email, Create, Context) of
+        {ok, NewUserId, Generation} ->
             ensure_published(NewUserId, z_acl:sudo(Context)),
-            {ok, ContextUser} = z_auth:logon(NewUserId, Context),
-            %% Record only the revisions shown in the signup form. If they changed
-            %% during signup (or storing fails), the normal agreement prompt remains.
+            Bound = z_auth_generation:bind(Generation, Context),
+            Owner = z_acl:logon(NewUserId, Bound),
             _ = m_authentication_terms:accept_signup(
-                z_context:get_q(<<"signup_terms_token">>, Context), ContextUser),
-            Location = m_signup:confirm_redirect(
-                get_redirect_page(SignupProps, Page), ContextUser),
-            % Post a onetime-token to the auth worker on the page
-            % The auth worker will exchange it for a valid cookie and then perform
-            % the redirect to the url.
-            AuthOptions = case find_identity(username_pw, SignupProps) of
-                undefined ->
-                    #{
-                        % TODO: determine which identity was used for the signup
-                    };
-                {username_pw, {Username, passkey}, true, true} ->
-                    #{auth_service => <<"passkey">>, auth_service_uid => Username};
-                {username_pw, {Username, _Password}, _IsUnique, _IsVerified} ->
-                    #{
-                        auth_service => <<"username_pw">>,
-                        auth_service_uid => Username
-                    }
-            end,
-            case z_authentication_tokens:encode_onetime_token(NewUserId, AuthOptions, ContextUser) of
-                {ok, Token} ->
-                    AuthMsg = #{
-                        token => Token,
-                        url => Location
-                    },
-                    z_mqtt:publish(<<"~client/model/auth/post/onetime-token">>, AuthMsg, Context),
-                    {ok, z_render:wire({mask, []}, Context)};
-                {error, Reason} = Error ->
-                    ?LOG_ERROR(#{
-                        text => <<"Error making onetime token">>,
-                        in => zotonic_mod_signup,
-                        result => error,
-                        reason => Reason
-                    }),
-                    Error
+                z_context:get_q(<<"signup_terms_token">>, Context), Owner),
+            Location = m_signup:confirm_redirect(get_redirect_page(SignupProps, Page), Owner),
+            case z_module_manager:active(mod_auth2fa, Context) andalso
+                 (m_auth2fa:user_mode(Owner) =:= 3 orelse m_auth2fa:is_totp_enabled(NewUserId, Context)) of
+                true ->
+                    %% Registration alone cannot satisfy enforced enrollment.
+                    Url = z_dispatcher:url_for(logon, [{p, Location}], Context),
+                    {ok, z_render:wire({redirect, [{location, Url}]}, Context)};
+                false ->
+                    {ok, ContextUser} = z_auth:logon(NewUserId, Bound),
+                    signup_session(NewUserId, SignupProps, Location, ContextUser, Context)
             end;
         {error, {identity_in_use, username_pw}} ->
             {error, username};
@@ -948,6 +938,20 @@ signup(Props, SignupProps, PasskeyRef, Page, Context) ->
             {error, ContextError};
         {error, _Reason} = Error ->
             Error
+    end.
+
+signup_session(User, SignupProps, Location, Owner, Context) ->
+    {username_pw, {Username, Credential}, _, _} = find_identity(username_pw, SignupProps),
+    Service = case Credential of
+        passkey -> <<"signup_passkey">>;
+        _ -> <<"username_pw">>
+    end,
+    Options = #{auth_service => Service, auth_service_uid => Username},
+    case z_authentication_tokens:encode_onetime_token(User, Options, Owner) of
+        {ok, Token} ->
+            z_mqtt:publish(<<"~client/model/auth/post/onetime-token">>, #{token => Token, url => Location}, Context),
+            {ok, z_render:wire({mask, []}, Context)};
+        {error, _} = Error -> Error
     end.
 
 get_redirect_page(SignupProps, Page) ->
