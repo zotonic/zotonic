@@ -344,6 +344,20 @@
             title.addEventListener("keydown", event => {
                 if (event.key === "Enter" && !event.isComposing) event.preventDefault();
             });
+            title.addEventListener("paste", event => {
+                if (event.defaultPrevented || title.readOnly || title.disabled) return;
+                const text = event.clipboardData?.getData("text/plain");
+                if (!text) return;
+                const line = text.replace(/[\r\n\u2028\u2029]+/g, " ");
+                if (line === text) return;
+
+                event.preventDefault();
+                // Native insertion keeps the paste in the browser's undo history.
+                if (!document.execCommand("insertText", false, line)) {
+                    title.setRangeText(line, title.selectionStart, title.selectionEnd, "end");
+                    title.dispatchEvent(new Event("input", { bubbles: true }));
+                }
+            });
         });
         basics.querySelectorAll(".tab-pane").forEach(pane => observer.observe(pane, { attributeFilter: ["class"] }));
         const outer = basics.closest(".tab-pane");

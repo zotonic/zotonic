@@ -57,13 +57,13 @@ event(#postback{message={translation_edit, Args}}, Context) ->
     end;
 event(#submit{message={translation_save, Args}, form = Form}, Context) ->
     case load(Args, Context) of
-        {ok, Id, Language, _Raw, _Field} ->
+        {ok, Id, Language, _Raw, Field} ->
             Block = proplists:get_value(block, Args),
             Property = proplists:get_value(property, Args),
             Value = z_context:get_q(<<"translation_text">>, Context),
             Result = case is_binary(Value) of
                 true ->
-                    Props = patch(Block, Property, Value),
+                    Props = with_link_policy(Field, patch(Block, Property, Value), Context),
                     admin_edit_version:save(
                         Id, z_context:get_q(<<"z_edit_version">>, Context),
                         fun(Ctx) -> m_rsc:update_translation(Id, Language, Props, Ctx) end,
@@ -104,6 +104,17 @@ event(#submit{message={translation_save, Args}, form = Form}, Context) ->
         {error, _} ->
             denied(Context)
     end.
+
+%% Only HTML editors submit page-wide approvals. An absent field leaves them
+%% untouched, whereas an empty field revokes the last approval.
+with_link_policy(#{type := html}, Props, Context) ->
+    case z_context:get_q(<<"link_follow_url_list">>, Context) of
+        Urls when is_binary(Urls) ->
+            Props#{<<"link_follow_url_list">> => z_link_policy:normalize_list(Urls)};
+        _ -> Props
+    end;
+with_link_policy(_, Props, _Context) ->
+    Props.
 
 %% Read the source on the server; translating never saves or advances the edit version.
 -spec translate(map(), z:context()) -> {ok, binary()} | {error, term()}.
