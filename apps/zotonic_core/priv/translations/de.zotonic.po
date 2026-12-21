@@ -21419,3 +21419,1318 @@ msgstr "Start"
 msgid "stop"
 msgstr "Stop"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:9
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:51
+msgid "Move undone."
+msgstr "Verschieben rückgängig gemacht."
+
+#: zotonic_mod_admin/priv/templates/blocks/_admin_edit_block_li_page.tpl:9
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_li_page.tpl:8
+msgid "Page connection restored."
+msgstr "Seitenverbindung wiederhergestellt."
+
+#: zotonic_mod_admin/priv/templates/blocks/_admin_edit_block_li_page.tpl:9
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_li_page.tpl:8
+msgid "Page disconnected."
+msgstr "Seitenverbindung getrennt."
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:83
+msgid "Add column before"
+msgstr "Spalte davor einfügen"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:83
+msgid "Add row before"
+msgstr "Zeile davor einfügen"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:74
+msgid "Align"
+msgstr "Ausrichten"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:74
+msgid "Blocks"
+msgstr "Blöcke"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:89
+msgid "Border"
+msgstr "Rahmen"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:89
+msgid "Bottom"
+msgstr "Unten"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:78
+msgid "Bullet list style"
+msgstr "Aufzählungsstil"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:91
+msgid "Cell padding"
+msgstr "Zellenabstand"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:85
+msgid "Cell properties"
+msgstr "Zelleneigenschaften"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:79
+msgid "Circle"
+msgstr "Kreis"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:94
+msgid "Class"
+msgstr "Klasse"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:43
+msgid "Div"
+msgstr "Div"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:66
+msgid "Find and replace"
+msgstr "Suchen und ersetzen"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:95
+msgid "First row is a header"
+msgstr "Erste Zeile ist eine Kopfzeile"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:86
+msgid "For example 100% or 400px."
+msgstr "Zum Beispiel 100% oder 400px."
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:94
+msgid "For example table, table-striped or table-condensed."
+msgstr "Zum Beispiel table, table-striped oder table-condensed."
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:95
+msgid "Header cell"
+msgstr "Kopfzelle"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:73
+msgid "Headings"
+msgstr "Überschriften"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:75
+msgid "Inline code"
+msgstr "Inline-Code"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:72
+msgid "Insert"
+msgstr "Einfügen"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:81
+msgid "Lowercase Roman numerals"
+msgstr "Kleine römische Ziffern"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:80
+msgid "Lowercase letters"
+msgstr "Kleinbuchstaben"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:69
+msgid "Match case"
+msgstr "Groß-/Kleinschreibung beachten"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:88
+msgid "Middle"
+msgstr "Mitte"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:90
+msgid "No border"
+msgstr "Kein Rahmen"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:82
+msgid "No list"
+msgstr "Keine Liste"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:70
+msgid "No matches"
+msgstr "Keine Treffer"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:74
+msgid "Nothing here"
+msgstr "Keine Einträge"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:78
+msgid "Numbered list style"
+msgstr "Nummerierungsstil"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:77
+msgid "Open link in a new tab"
+msgstr "Link in neuem Tab öffnen"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:69
+msgid "Replace all"
+msgstr "Alle ersetzen"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:67
+msgid "Replace with"
+msgstr "Ersetzen durch"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:75
+msgid "Select all"
+msgstr "Alles auswählen"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:93
+msgid "Shown above the table. Leave empty for no caption."
+msgstr "Wird über der Tabelle angezeigt. Leer lassen für keine Beschriftung."
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:76
+msgid "Small text"
+msgstr "Kleiner Text"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:65
+msgid "Source code"
+msgstr "Quellcode"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:79
+msgid "Square"
+msgstr "Quadrat"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:85
+msgid "Table properties"
+msgstr "Tabelleneigenschaften"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:77
+msgid "Text actions"
+msgstr "Textaktionen"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:90
+msgid "Thin lines"
+msgstr "Dünne Linien"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:84
+msgid "Toggle header cell"
+msgstr "Kopfzelle umschalten"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:73
+msgid "Tools"
+msgstr "Werkzeuge"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:88
+msgid "Top"
+msgstr "Oben"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:81
+msgid "Uppercase Roman numerals"
+msgstr "Große römische Ziffern"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:80
+msgid "Uppercase letters"
+msgstr "Großbuchstaben"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:87
+msgid "Vertical alignment"
+msgstr "Vertikale Ausrichtung"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:70
+msgid "Whole words"
+msgstr "Ganze Wörter"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:86
+msgid "Width"
+msgstr "Breite"
+
+#: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:71
+msgid "{n} of {total}"
+msgstr "{n} von {total}"
+
+#: zotonic_mod_fileuploader/priv/templates/_fileuploader_admin.tpl:4
+msgctxt "media management"
+msgid "Close"
+msgstr "Schließen"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_size_color.tpl:14
+msgid "25% width block"
+msgstr "Block mit 25% Breite"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_size_color.tpl:13
+msgid "33% width block"
+msgstr "Block mit 33% Breite"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_size_color.tpl:12
+msgid "50% width block"
+msgstr "Block mit 50% Breite"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_size_color.tpl:11
+msgid "66% width block"
+msgstr "Block mit 66% Breite"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_size_color.tpl:10
+msgid "75% width block"
+msgstr "Block mit 75% Breite"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_size_color.tpl:33
+msgid "A color code, like #fff3c4. Leave empty for no color."
+msgstr "Ein Farbcode, z. B. #fff3c4. Leer lassen für keine Farbe."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:85
+msgid "A longer response with multiple lines of text."
+msgstr "Eine längere Antwort mit mehreren Textzeilen."
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:10
+msgid "A passing result can become a failure, or the other way around."
+msgstr "Ein bestandenes Ergebnis kann zu einem nicht bestandenen werden oder umgekehrt."
+
+#: zotonic_mod_survey/src/support/survey_admin.erl:22
+msgid "A result was edited after recalculation. Undo would overwrite those changes, so no scores were restored."
+msgstr "Ein Ergebnis wurde nach der Neuberechnung bearbeitet. Das Rückgängigmachen würde diese Änderungen überschreiben, daher wurden keine Punktzahlen wiederhergestellt."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:81
+msgid "A single line of text, a number, email, phone number or date."
+msgstr "Eine einzelne Textzeile, eine Zahl, E-Mail-Adresse, Telefonnummer oder ein Datum."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:122
+msgid "Add an introduction or explanation with rich text and media."
+msgstr "Fügen Sie eine Einleitung oder Erklärung mit formatiertem Text und Medien hinzu."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:130
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:17
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:22
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:40
+msgid "Add questions"
+msgstr "Fragen hinzufügen"
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:32
+msgid "All scores and scoring settings are already up to date."
+msgstr "Alle Punktzahlen und Bewertungseinstellungen sind bereits aktuell."
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:6
+msgid "All stored answers will be scored again using the saved survey’s correct answers, point values and passing percentage. This replaces the previous scores and passing requirements."
+msgstr "Alle gespeicherten Antworten werden anhand der richtigen Antworten, Punktwerte und des Bestehensprozentsatzes der gespeicherten Umfrage neu bewertet. Dies ersetzt die bisherigen Punktzahlen und Bestehensanforderungen."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:62
+msgid "Also update references in condition expressions"
+msgstr "Auch Verweise in Bedingungsausdrücken aktualisieren"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:121
+msgid "Always jump to this destination."
+msgstr "Immer zu diesem Ziel springen."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:122
+msgid "An earlier unconditional jump skips this rule."
+msgstr "Ein früherer bedingungsloser Sprung überspringt diese Regel."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_category.tpl:42
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_thurstone.tpl:84
+msgid "Answer behavior"
+msgstr "Antwortverhalten"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:74
+msgid "Answer option deleted."
+msgstr "Antwortoption gelöscht."
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:30
+msgid "Answers and submission dates stay unchanged. No emails will be sent."
+msgstr "Antworten und Einsendedaten bleiben unverändert. Es werden keine E-Mails gesendet."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_multiple_choice.tpl:52
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_thurstone.tpl:168
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_question_options.tpl:11
+msgid "Answers next to question"
+msgstr "Antworten neben der Frage"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:9
+msgid "Are you sure only editors can answer this question? Everyone else sees the question and the editors' answer, but can't change it."
+msgstr "Sollen wirklich nur Redakteure diese Frage beantworten können? Alle anderen sehen die Frage und die Antwort der Redakteure, können sie aber nicht ändern."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:5
+msgid "Are you sure you want to disable this question? It won't be shown anymore, but the answers given so far stay in the results."
+msgstr "Möchten Sie diese Frage wirklich deaktivieren? Sie wird nicht mehr angezeigt, aber die bisher gegebenen Antworten bleiben in den Ergebnissen erhalten."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:7
+msgid "Are you sure you want to hide this question from the results? Its answers are still stored, but they won't show in the results and exports."
+msgstr "Möchten Sie diese Frage wirklich in den Ergebnissen ausblenden? Ihre Antworten bleiben gespeichert, erscheinen aber nicht in den Ergebnissen und Exporten."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:13
+msgid "Are you sure you want to remove the Back button from this page? People can't go back from the next page to change their answers here. If a question has correct or wrong feedback, it shows right after this page."
+msgstr "Möchten Sie die Zurück-Schaltfläche wirklich von dieser Seite entfernen? Teilnehmende können dann nicht von der nächsten Seite zurückkehren, um ihre Antworten hier zu ändern. Hat eine Frage Feedback für richtig oder falsch, wird es direkt nach dieser Seite angezeigt."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:11
+msgid "Are you sure you want to remove the Next button from this page? People can only leave this page through a button question with a page jump. Without one, they get stuck and their answers aren't submitted."
+msgstr "Möchten Sie die Weiter-Schaltfläche wirklich von dieser Seite entfernen? Teilnehmende können diese Seite dann nur über eine Schaltflächenfrage mit Seitensprung verlassen. Ohne eine solche kommen sie nicht weiter und ihre Antworten werden nicht übermittelt."
+
+#: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:247
+msgid "As you are allowed to edit this survey, you can skip the required questions to test it. A * is shown next to the required questions."
+msgstr "Da Sie diese Umfrage bearbeiten dürfen, können Sie die Pflichtfragen zum Testen überspringen. Neben den Pflichtfragen wird ein * angezeigt."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:88
+msgid "Back navigation to this page is disabled."
+msgstr "Die Rückkehr zu dieser Seite ist deaktiviert."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_size_color.tpl:26
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_size_color.tpl:28
+msgid "Background color"
+msgstr "Hintergrundfarbe"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_matching.tpl:31
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_matching.tpl:36
+msgid "Banana = yellow"
+msgstr "Banane = gelb"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_size_color.tpl:37
+msgid "Blue"
+msgstr "Blau"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:177
+msgid "Blue: page jumps. Purple: button jumps. Dashed: default continuation. Orange: warnings or skipped rules."
+msgstr "Blau: Seitensprünge. Lila: Schaltflächensprünge. Gestrichelt: Standardfortsetzung. Orange: Warnungen oder übersprungene Regeln."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_matching.tpl:38
+msgid "Blueberry = blue"
+msgstr "Heidelbeere = blau"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:24
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:25
+msgid "Button color"
+msgstr "Schaltflächenfarbe"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_likert.tpl:40
+msgid "Change the number of points"
+msgstr "Anzahl der Punkte ändern"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:163
+msgid "Check conditions"
+msgstr "Bedingungen prüfen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:123
+msgid "Checking conditions…"
+msgstr "Bedingungen werden geprüft …"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:109
+msgid "Choose a country from a list."
+msgstr "Wählen Sie ein Land aus einer Liste."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:113
+msgid "Choose a destination."
+msgstr "Wählen Sie ein Ziel."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:25
+msgid "Choose a question"
+msgstr "Frage auswählen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:29
+msgid "Choose a question and a destination first."
+msgstr "Wählen Sie zuerst eine Frage und ein Ziel."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:192
+msgid "Choose a question to jump to, or stop or submit the survey. The first matching question is used, searching from the start of the survey. Duplicate destinations are marked with a warning."
+msgstr "Wählen Sie eine Frage als Sprungziel oder beenden bzw. übermitteln Sie die Umfrage. Verwendet wird die erste passende Frage, gesucht ab dem Anfang der Umfrage. Doppelte Ziele werden mit einer Warnung markiert."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:75
+msgid "Choose a type to add it to this page."
+msgstr "Wählen Sie einen Typ, um ihn dieser Seite hinzuzufügen."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:58
+msgid "Choose another question"
+msgstr "Andere Frage auswählen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:72
+msgid "Choose another question to also update condition references. References you do not update remain unchanged and need review after deletion."
+msgstr "Wählen Sie eine andere Frage, um auch die Verweise in Bedingungen zu aktualisieren. Nicht aktualisierte Verweise bleiben unverändert und müssen nach dem Löschen überprüft werden."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:57
+msgid "Choose another question to also update condition references. Review any expressions left unchanged after deletion."
+msgstr "Wählen Sie eine andere Frage, um auch die Verweise in Bedingungen zu aktualisieren. Überprüfen Sie nach dem Löschen alle unverändert gebliebenen Ausdrücke."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:89
+msgid "Choose between two answers."
+msgstr "Wählen Sie zwischen zwei Antworten."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_category.tpl:34
+msgid "Choose category"
+msgstr "Kategorie auswählen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:92
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_j.tpl:22
+msgid "Choose destination"
+msgstr "Ziel auswählen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:93
+msgid "Choose one or more answers from a list."
+msgstr "Wählen Sie eine oder mehrere Antworten aus einer Liste."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:91
+msgid "Choose…"
+msgstr "Auswählen …"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:95
+msgid "Clear the destination; do not jump."
+msgstr "Ziel entfernen; nicht springen."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:153
+msgid "Close search"
+msgstr "Suche schließen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:134
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:43
+msgid "Collapse"
+msgstr "Einklappen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:134
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:43
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_page.tpl:15
+msgid "Collapse all"
+msgstr "Alle einklappen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:140
+msgid "Collapse outline"
+msgstr "Gliederung einklappen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:15
+msgid "Collapse page"
+msgstr "Seite einklappen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:105
+msgid "Complete a sentence with text fields or choices."
+msgstr "Vervollständigen Sie einen Satz mit Textfeldern oder Auswahlmöglichkeiten."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_j.tpl:12
+msgid "Condition"
+msgstr "Bedingung"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:44
+msgid "Condition expressions"
+msgstr "Bedingungsausdrücke"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:125
+msgid "Condition is too long to validate (maximum 4096 bytes)."
+msgstr "Die Bedingung ist zu lang für die Prüfung (maximal 4096 Byte)."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:126
+msgid "Condition syntax is valid."
+msgstr "Die Syntax der Bedingung ist gültig."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:124
+msgid "Condition validation is unavailable. Try checking again."
+msgstr "Die Prüfung der Bedingung ist nicht verfügbar. Versuchen Sie es erneut."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:37
+msgid "Conditions on:"
+msgstr "Bedingungen auf:"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:114
+msgid "Content and navigation"
+msgstr "Inhalt und Navigation"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_q.tpl:42
+msgid "Copy question"
+msgstr "Frage kopieren"
+
+#: zotonic_mod_survey/priv/templates/_admin_block_thurstone_answer.tpl:11
+msgid "Correct answer"
+msgstr "Richtige Antwort"
+
+#: zotonic_mod_survey/src/support/survey_admin.erl:23
+msgid "Could not update the scores. No results were changed."
+msgstr "Die Punktzahlen konnten nicht aktualisiert werden. Es wurden keine Ergebnisse geändert."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:126
+msgid "Create a jump to another question or block."
+msgstr "Erstellen Sie einen Sprung zu einer anderen Frage oder einem anderen Block."
+
+#: zotonic_mod_survey/priv/templates/_admin_block_thurstone_answer.tpl:6
+msgid "Delete answer"
+msgstr "Antwort löschen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:70
+msgid "Delete question page"
+msgstr "Fragenseite löschen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:67
+msgid "Delete referenced question page?"
+msgstr "Referenzierte Fragenseite löschen?"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:53
+msgid "Delete referenced question?"
+msgstr "Referenzierte Frage löschen?"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:76
+msgid "Deleted item restored."
+msgstr "Gelöschtes Element wiederhergestellt."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_j.tpl:18
+msgid "Destination"
+msgstr "Ziel"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:112
+msgid "Destination does not exist."
+msgstr "Das Ziel existiert nicht."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_question_disabled.tpl:4
+msgid "Disable question"
+msgstr "Frage deaktivieren"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:4
+msgid "Disable question?"
+msgstr "Frage deaktivieren?"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:14
+msgid "Don't show this again"
+msgstr "Nicht mehr anzeigen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:26
+msgid "Drag a question type into the survey outline, or click it to add it under the selected question."
+msgstr "Ziehen Sie einen Fragetyp in die Gliederung der Umfrage oder klicken Sie darauf, um ihn unter der ausgewählten Frage hinzuzufügen."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:157
+msgid "Drag pages or questions to reorder. Clear the search to enable dragging."
+msgstr "Ziehen Sie Seiten oder Fragen, um sie neu anzuordnen. Leeren Sie die Suche, um das Ziehen zu ermöglichen."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_j.tpl:9
+msgid "Drag to reorder page jumps"
+msgstr "Ziehen, um Seitensprünge neu anzuordnen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:79
+msgid "Drawing the graph…"
+msgstr "Diagramm wird gezeichnet …"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:110
+msgid "Duplicate name · First occurrence. The jump goes to this question."
+msgstr "Doppelter Name · Erstes Vorkommen. Der Sprung führt zu dieser Frage."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:111
+msgid "Duplicate name · Later occurrence. The jump goes to the first question with this name, not this one."
+msgstr "Doppelter Name · Späteres Vorkommen. Der Sprung führt zur ersten Frage mit diesem Namen, nicht zu dieser."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:104
+msgid "Duplicate question name · First occurrence. References may be ambiguous; jumps go to this question."
+msgstr "Doppelter Fragename · Erstes Vorkommen. Verweise können mehrdeutig sein; Sprünge führen zu dieser Frage."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:105
+msgid "Duplicate question name · Later occurrence. References may be ambiguous; jumps go to the first question with this name."
+msgstr "Doppelter Fragename · Späteres Vorkommen. Verweise können mehrdeutig sein; Sprünge führen zur ersten Frage mit diesem Namen."
+
+#: zotonic_mod_survey/priv/templates/_survey_block_edit_pen.tpl:5
+msgid "Edit question"
+msgstr "Frage bearbeiten"
+
+#: zotonic_mod_survey/priv/templates/_survey_block_edit_pen.tpl:5
+msgid "Edit question: {name}"
+msgstr "Frage bearbeiten: {name}"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:97
+msgid "End the survey without submitting answers."
+msgstr "Die Umfrage beenden, ohne Antworten zu übermitteln."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:147
+msgid "Existing page or media"
+msgstr "Vorhandene Seite oder Medien"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:133
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:42
+msgid "Expand"
+msgstr "Ausklappen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:133
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:42
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_page.tpl:14
+msgid "Expand all"
+msgstr "Alle ausklappen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:3
+msgid "Expand page"
+msgstr "Seite ausklappen"
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:27
+msgid "Failed to passed"
+msgstr "Von nicht bestanden zu bestanden"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:119
+msgid "Filter does not accept these arguments"
+msgstr "Der Filter akzeptiert diese Argumente nicht"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:68
+msgid "First enabled question on the next available page"
+msgstr "Erste aktivierte Frage auf der nächsten verfügbaren Seite"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:69
+msgid "First enabled question on the previous available page"
+msgstr "Erste aktivierte Frage auf der vorherigen verfügbaren Seite"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:186
+msgid "Fit width"
+msgstr "An Breite anpassen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:132
+msgid "Flow"
+msgstr "Ablauf"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:132
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:41
+msgid "Flow overview"
+msgstr "Ablaufübersicht"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:169
+msgid "Flow view"
+msgstr "Ablaufansicht"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_likert.tpl:54
+msgid "From 2 to 10."
+msgstr "Von 2 bis 10."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_size_color.tpl:9
+msgid "Full width block"
+msgstr "Block mit voller Breite"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:60
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:61
+msgid "Go to"
+msgstr "Gehe zu"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:38
+msgid "Go to a condition that refers to this question."
+msgstr "Zu einer Bedingung wechseln, die auf diese Frage verweist."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:106
+msgid "Go to other"
+msgstr "Zum anderen Vorkommen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_q.tpl:44
+msgid "Go to question in panel"
+msgstr "Zur Frage im Bereich wechseln"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:49
+msgid "Go to the source jump. Conditional jumps are included."
+msgstr "Zum Ausgangssprung wechseln. Bedingte Sprünge sind enthalten."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_size_color.tpl:40
+msgid "Gray"
+msgstr "Grau"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_size_color.tpl:38
+msgid "Green"
+msgstr "Grün"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_li_header.tpl:9
+msgid "Header 1"
+msgstr "Überschrift 1"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_li_header.tpl:10
+msgid "Header 2"
+msgstr "Überschrift 2"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_li_header.tpl:11
+msgid "Header 3"
+msgstr "Überschrift 3"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_li_header.tpl:12
+msgid "Header 4"
+msgstr "Überschrift 4"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_li_header.tpl:8
+msgid "Header size"
+msgstr "Überschriftengröße"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:117
+msgid "Heading"
+msgstr "Überschrift"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:6
+msgid "Hide from results?"
+msgstr "In den Ergebnissen ausblenden?"
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:22
+msgid "Higher percentage"
+msgstr "Höherer Prozentsatz"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:23
+msgid "If"
+msgstr "Wenn"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:148
+msgid "Include another page, video or image."
+msgstr "Eine andere Seite, ein Video oder ein Bild einbinden."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:43
+msgid "Incoming jumps"
+msgstr "Eingehende Sprünge"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:118
+msgid "Introduce a section of the survey."
+msgstr "Einen Abschnitt der Umfrage einleiten."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:117
+msgid "Invalid condition"
+msgstr "Ungültige Bedingung"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:50
+msgid "Item moved."
+msgstr "Element verschoben."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:39
+msgid "Jumps from:"
+msgstr "Sprünge von:"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:64
+msgid "Keep existing jump targets"
+msgstr "Bestehende Sprungziele beibehalten"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:46
+msgid "Keep existing references"
+msgstr "Bestehende Verweise beibehalten"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_matching.tpl:39
+msgid "Kiwi = green"
+msgstr "Kiwi = grün"
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:23
+msgid "Lower percentage"
+msgstr "Niedrigerer Prozentsatz"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:101
+msgid "Match each item with an answer."
+msgstr "Ordnen Sie jedem Element eine Antwort zu."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:100
+msgid "Matching"
+msgstr "Zuordnung"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_short_answer.tpl:71
+msgid "Max"
+msgstr "Max."
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:13
+msgid "Maximum score of {points}, with {pass}% needed to pass."
+msgstr "Maximale Punktzahl {points}, zum Bestehen sind {pass}% erforderlich."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_short_answer.tpl:69
+msgid "Min"
+msgstr "Min."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:114
+msgid "More than one question matches this destination."
+msgstr "Mehr als eine Frage passt zu diesem Ziel."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:92
+msgid "Multiple choice or quiz"
+msgstr "Multiple Choice oder Quiz"
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:9
+msgid "New questions count towards the maximum, even for people who never saw them. Their percentages may drop."
+msgstr "Neue Fragen zählen zum Maximum, auch für Personen, die sie nie gesehen haben. Deren Prozentsätze können sinken."
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:24
+msgid "Newly graded"
+msgstr "Neu bewertet"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:87
+msgid "Next button hidden; continuing requires a button or an answer that submits the page."
+msgstr "Weiter-Schaltfläche ausgeblendet; zum Fortfahren ist eine Schaltfläche oder eine Antwort nötig, die die Seite übermittelt."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:65
+msgid "Next enabled question"
+msgstr "Nächste aktivierte Frage"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:21
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_page.tpl:46
+msgid "No Back button"
+msgstr "Keine Zurück-Schaltfläche"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:20
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_page.tpl:42
+msgid "No Next button"
+msgstr "Keine Weiter-Schaltfläche"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_size_color.tpl:46
+msgid "No color"
+msgstr "Keine Farbe"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:94
+msgid "No destination"
+msgstr "Kein Ziel"
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:25
+msgid "No longer graded"
+msgstr "Nicht mehr bewertet"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:100
+msgid "No matching questions"
+msgstr "Keine passenden Fragen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:103
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:56
+msgid "No question pages"
+msgstr "Keine Fragenseiten"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:102
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_page.tpl:26
+msgid "No questions"
+msgstr "Keine Fragen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:101
+msgid "No references to this question."
+msgstr "Keine Verweise auf diese Frage."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:120
+msgid "Not a question name; check that the site supplies this variable"
+msgstr "Kein Fragename; prüfen Sie, ob die Website diese Variable bereitstellt"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:59
+msgid "Nothing was deleted. Please select an enabled replacement question before deleting."
+msgstr "Es wurde nichts gelöscht. Wählen Sie vor dem Löschen eine aktivierte Ersatzfrage aus."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:61
+msgid "Nothing was deleted. The conditions below could not be updated safely. Choose a question name that can be used in expressions, edit these conditions, or retry with condition updates turned off."
+msgstr "Es wurde nichts gelöscht. Die folgenden Bedingungen konnten nicht sicher aktualisiert werden. Wählen Sie einen Fragenamen, der in Ausdrücken verwendet werden kann, bearbeiten Sie diese Bedingungen oder versuchen Sie es erneut mit deaktivierter Aktualisierung der Bedingungen."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_likert.tpl:51
+msgid "Number of points"
+msgstr "Anzahl der Punkte"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:8
+msgid "Only editors can answer?"
+msgstr "Nur Redakteure können antworten?"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:144
+msgid "Only on the last questions page. The file is attached to the result email."
+msgstr "Nur auf der letzten Fragenseite. Die Datei wird an die Ergebnis-E-Mail angehängt."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:109
+msgid "Only use letters, numbers and underscores (e.g. open_question_1)"
+msgstr "Verwenden Sie nur Buchstaben, Ziffern und Unterstriche (z. B. open_question_1)"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:38
+msgid "Open outline"
+msgstr "Gliederung öffnen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:71
+msgid "Other parts of the survey refer to questions on this page:"
+msgstr "Andere Teile der Umfrage verweisen auf Fragen auf dieser Seite:"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:56
+msgid "Other parts of the survey refer to this question:"
+msgstr "Andere Teile der Umfrage verweisen auf diese Frage:"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:86
+msgid "Otherwise continue"
+msgstr "Andernfalls fortfahren"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_page.tpl:5
+msgid "Page actions"
+msgstr "Seitenaktionen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:75
+msgid "Page and its questions deleted."
+msgstr "Seite und ihre Fragen gelöscht."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:16
+msgid "Page jump"
+msgstr "Seitensprung"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:73
+msgid "Page jump deleted."
+msgstr "Seitensprung gelöscht."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_page.tpl:51
+msgid "Page jumps"
+msgstr "Seitensprünge"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:18
+msgid "Page {n}"
+msgstr "Seite {n}"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:173
+msgid "Pages are shown in order. Arrows show button jumps, page conditions and the default continuation. Conditions are checked in order; the first matching page jump wins."
+msgstr "Seiten werden der Reihe nach angezeigt. Pfeile zeigen Schaltflächensprünge, Seitenbedingungen und die Standardfortsetzung. Bedingungen werden der Reihe nach geprüft; der erste passende Seitensprung gilt."
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:26
+msgid "Passed to failed"
+msgstr "Von bestanden zu nicht bestanden"
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:19
+msgid "Preview of results"
+msgstr "Vorschau der Ergebnisse"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:66
+msgid "Previous enabled question"
+msgstr "Vorherige aktivierte Frage"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:127
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:138
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:160
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:161
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:45
+msgid "Problems"
+msgstr "Probleme"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_matching.tpl:34
+msgid "Put one pair on each line: the item, an equals sign, and its answer. Respondents match each item with the right answer."
+msgstr "Geben Sie ein Paar pro Zeile ein: das Element, ein Gleichheitszeichen und die zugehörige Antwort. Teilnehmende ordnen jedem Element die richtige Antwort zu."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:28
+msgid "Query:"
+msgstr "Abfrage:"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_q.tpl:36
+msgid "Question actions"
+msgstr "Fragenaktionen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:52
+msgid "Question deleted."
+msgstr "Frage gelöscht."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_q.tpl:15
+msgid "Question name"
+msgstr "Fragename"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:48
+msgid "Question name and references restored."
+msgstr "Fragename und Verweise wiederhergestellt."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:80
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_category.tpl:50
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_country.tpl:26
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_likert.tpl:138
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_long_answer.tpl:29
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_matching.tpl:53
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_multiple_choice.tpl:37
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_narrative.tpl:37
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_short_answer.tpl:79
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_thurstone.tpl:140
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_truefalse.tpl:45
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_upload.tpl:29
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_yesno.tpl:47
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_li_header.tpl:61
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_li_page.tpl:38
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_li_text.tpl:7
+msgid "Question options"
+msgstr "Fragenoptionen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:47
+msgid "Question renamed and references updated."
+msgstr "Frage umbenannt und Verweise aktualisiert."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_likert.tpl:16
+msgid "Question with a scale"
+msgstr "Frage mit einer Skala"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:81
+msgid "Questions and blocks"
+msgstr "Fragen und Blöcke"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:36
+msgid "Questions used:"
+msgstr "Verwendete Fragen:"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:97
+msgid "Rate agreement from disagree to agree, on 2 to 10 points."
+msgstr "Zustimmung von „stimme nicht zu“ bis „stimme zu“ bewerten, auf 2 bis 10 Punkten."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_thurstone.tpl:45
+msgid "Read more"
+msgstr "Weiterlesen"
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:50
+msgid "Recalculate 1 result"
+msgstr "1 Ergebnis neu berechnen"
+
+#: zotonic_mod_survey/src/support/survey_admin.erl:56
+msgid "Recalculate scores?"
+msgstr "Punktzahlen neu berechnen?"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:16
+msgid "Recalculate scores…"
+msgstr "Punktzahlen neu berechnen …"
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:50
+msgid "Recalculate {count} results"
+msgstr "{count} Ergebnisse neu berechnen"
+
+#: zotonic_mod_survey/priv/templates/_survey_score_progress.tpl:4
+msgid "Recalculated and updated 1 result."
+msgstr "1 Ergebnis neu berechnet und aktualisiert."
+
+#: zotonic_mod_survey/priv/templates/_survey_score_progress.tpl:8
+msgid "Recalculated {total} results and updated {changed}."
+msgstr "{total} Ergebnisse neu berechnet und {changed} aktualisiert."
+
+#: zotonic_mod_survey/priv/templates/_survey_score_progress.tpl:14
+msgid "Recalculating 1 result…"
+msgstr "1 Ergebnis wird neu berechnet …"
+
+#: zotonic_mod_survey/priv/templates/_survey_score_progress.tpl:18
+msgid "Recalculating {done} of {total} results…"
+msgstr "{done} von {total} Ergebnissen werden neu berechnet …"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:63
+msgid "Redirect incoming jumps"
+msgstr "Eingehende Sprünge umleiten"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_short_answer.tpl:74
+msgid "Relative dates work too, like <code>-5 year</code>."
+msgstr "Relative Datumsangaben funktionieren auch, z. B. <code>-5 year</code>."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:12
+msgid "Remove the Back button?"
+msgstr "Zurück-Schaltfläche entfernen?"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:10
+msgid "Remove the Next button?"
+msgstr "Weiter-Schaltfläche entfernen?"
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:8
+msgid "Removed and disabled questions no longer count."
+msgstr "Entfernte und deaktivierte Fragen zählen nicht mehr."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_question_options.tpl:19
+msgid "Required"
+msgstr "Erforderlich"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:115
+msgid "Reserved question name"
+msgstr "Reservierter Fragename"
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:48
+msgid "Restore 1 result"
+msgstr "1 Ergebnis wiederherstellen"
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:48
+msgid "Restore {count} results"
+msgstr "{count} Ergebnisse wiederherstellen"
+
+#: zotonic_mod_survey/priv/templates/_survey_score_progress.tpl:4
+msgid "Restored 1 result."
+msgstr "1 Ergebnis wiederhergestellt."
+
+#: zotonic_mod_survey/priv/templates/_survey_score_progress.tpl:6
+msgid "Restored scores for {changed} of {total} results."
+msgstr "Punktzahlen für {changed} von {total} Ergebnissen wiederhergestellt."
+
+#: zotonic_mod_survey/priv/templates/_survey_score_progress.tpl:14
+msgid "Restoring 1 result…"
+msgstr "1 Ergebnis wird wiederhergestellt …"
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:34
+msgid "Restoring the previous scores deletes the saved revision."
+msgstr "Beim Wiederherstellen der vorherigen Punktzahlen wird die gespeicherte Revision gelöscht."
+
+#: zotonic_mod_survey/priv/templates/_survey_score_progress.tpl:16
+msgid "Restoring {done} of {total} results…"
+msgstr "{done} von {total} Ergebnissen werden wiederhergestellt …"
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:21
+msgid "Same displayed percentage or still ungraded"
+msgstr "Gleicher angezeigter Prozentsatz oder weiterhin unbewertet"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:96
+msgid "Scale"
+msgstr "Skala"
+
+#: zotonic_mod_survey/priv/templates/_survey_score_progress.tpl:22
+msgid "Score update progress"
+msgstr "Fortschritt der Punktzahlaktualisierung"
+
+#: zotonic_mod_survey/src/support/survey_admin.erl:40
+msgid "Scores updated"
+msgstr "Punktzahlen aktualisiert"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:198
+msgid "Search by name, text, or page number"
+msgstr "Nach Name, Text oder Seitennummer suchen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:152
+msgid "Search name, text, or page number"
+msgstr "Name, Text oder Seitennummer suchen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:150
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:195
+msgid "Search questions"
+msgstr "Fragen durchsuchen"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:176
+msgid "Select a page to see its details. Hover over an arrow for the full condition."
+msgstr "Wählen Sie eine Seite aus, um ihre Details zu sehen. Bewegen Sie den Mauszeiger über einen Pfeil, um die vollständige Bedingung anzuzeigen."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:41
+msgid "Select which references to update to the new question name. Unchecked references will stay unchanged."
+msgstr "Wählen Sie aus, welche Verweise auf den neuen Fragenamen aktualisiert werden sollen. Nicht ausgewählte Verweise bleiben unverändert."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:139
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:47
+msgid "Show or hide the question options"
+msgstr "Fragenoptionen ein- oder ausblenden"
+
+#: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:244
+msgid "Skipping required questions allowed"
+msgstr "Überspringen von Pflichtfragen erlaubt"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:60
+msgid "Some conditions could not be checked yet. They may refer to this question or page. Review them before continuing."
+msgstr "Einige Bedingungen konnten noch nicht geprüft werden. Sie verweisen möglicherweise auf diese Frage oder Seite. Überprüfen Sie sie, bevor Sie fortfahren."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:96
+msgid "Stop survey"
+msgstr "Umfrage beenden"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:63
+msgid "Stop without submitting."
+msgstr "Beenden ohne zu übermitteln."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_matching.tpl:37
+msgid "Strawberry = red"
+msgstr "Erdbeere = rot"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_category.tpl:45
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_thurstone.tpl:88
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_truefalse.tpl:51
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_yesno.tpl:53
+msgid "Submit on clicking"
+msgstr "Beim Klicken übermitteln"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:98
+msgid "Submit survey"
+msgstr "Umfrage übermitteln"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:99
+msgid "Submit the answers and finish the survey."
+msgstr "Die Antworten übermitteln und die Umfrage abschließen."
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:62
+msgid "Submit the results up to here."
+msgstr "Die Ergebnisse bis hierher übermitteln."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:77
+msgid "Survey flow"
+msgstr "Umfrageablauf"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:179
+msgid "Survey flow graph"
+msgstr "Ablaufdiagramm der Umfrage"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:144
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:158
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:37
+msgid "Survey outline"
+msgstr "Gliederung der Umfrage"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:50
+msgid "Survey questions"
+msgstr "Umfragefragen"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:66
+msgid "The first matching question is used, searching from the start of the survey."
+msgstr "Verwendet wird die erste passende Frage, gesucht ab dem Anfang der Umfrage."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:80
+msgid "The graph could not be drawn. You can still use the detailed overview."
+msgstr "Das Diagramm konnte nicht gezeichnet werden. Sie können weiterhin die detaillierte Übersicht verwenden."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:116
+msgid "The names “stop” and “submit” are reserved for survey actions. Please choose another question name."
+msgstr "Die Namen „stop“ und „submit“ sind für Umfrageaktionen reserviert. Wählen Sie bitte einen anderen Fragenamen."
+
+#: zotonic_mod_survey/src/support/survey_admin.erl:21
+msgid "The survey or its results changed. Preview the scores again."
+msgstr "Die Umfrage oder ihre Ergebnisse haben sich geändert. Zeigen Sie die Vorschau der Punktzahlen erneut an."
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:15
+msgid "There is no maximum score or passing requirement. Recalculation will remove percentages and pass/fail results."
+msgstr "Es gibt keine maximale Punktzahl und keine Bestehensanforderung. Bei der Neuberechnung werden Prozentsätze und Bestanden/Nicht-bestanden-Ergebnisse entfernt."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:162
+msgid "These checks are advisory. Site-supplied variables and existing survey data are preserved."
+msgstr "Diese Prüfungen sind nur Hinweise. Von der Website bereitgestellte Variablen und vorhandene Umfragedaten bleiben erhalten."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:42
+msgid "This name is used by more than one question. References may belong to another occurrence. They will stay unchanged unless you select them below."
+msgstr "Dieser Name wird von mehr als einer Frage verwendet. Verweise können zu einem anderen Vorkommen gehören. Sie bleiben unverändert, sofern Sie sie nicht unten auswählen."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:174
+msgid "This overview uses your current edits. Conditions are displayed, not evaluated. Select a destination to follow it here, or edit a page to return to the questions."
+msgstr "Diese Übersicht verwendet Ihre aktuellen Änderungen. Bedingungen werden angezeigt, nicht ausgewertet. Wählen Sie ein Ziel, um ihm hier zu folgen, oder bearbeiten Sie eine Seite, um zu den Fragen zurückzukehren."
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:4
+msgid "This restores the scores and passing requirements from before the last recalculation. It leaves newer submissions alone. Older results without saved scoring settings will again use the current survey settings."
+msgstr "Dadurch werden die Punktzahlen und Bestehensanforderungen von vor der letzten Neuberechnung wiederhergestellt. Neuere Einsendungen bleiben unberührt. Ältere Ergebnisse ohne gespeicherte Bewertungseinstellungen verwenden wieder die aktuellen Umfrageeinstellungen."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:19
+msgid "Undo recalculation…"
+msgstr "Neuberechnung rückgängig machen …"
+
+#: zotonic_mod_survey/src/support/survey_admin.erl:57
+msgid "Undo score recalculation?"
+msgstr "Neuberechnung der Punktzahlen rückgängig machen?"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:118
+msgid "Unknown filter"
+msgstr "Unbekannter Filter"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:89
+msgid "Unnamed question"
+msgstr "Unbenannte Frage"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:40
+msgid "Update question references?"
+msgstr "Verweise auf die Frage aktualisieren?"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:45
+msgid "Update references"
+msgstr "Verweise aktualisieren"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:140
+msgid "Use pages in a category as answer options."
+msgstr "Seiten einer Kategorie als Antwortoptionen verwenden."
+
+#: zotonic_mod_survey/priv/templates/_survey_score_progress.tpl:25
+msgid "View results"
+msgstr "Ergebnisse anzeigen"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_survey_block_size_color.tpl:36
+msgid "Yellow"
+msgstr "Gelb"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:88
+msgid "Yes or no"
+msgstr "Ja oder nein"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:93
+msgid "You are here"
+msgstr "Sie sind hier"
+
+#: zotonic_mod_survey/priv/templates/_dialog_survey_scores.tpl:36
+msgid "You can undo only the latest recalculation, and only while the affected results remain unedited."
+msgstr "Sie können nur die letzte Neuberechnung rückgängig machen, und nur solange die betroffenen Ergebnisse nicht bearbeitet wurden."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:107
+msgid "You can't jump here. This will stop the survey."
+msgstr "Hierhin kann nicht gesprungen werden. Dadurch wird die Umfrage beendet."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:108
+msgid "You can't jump here. This will submit the survey."
+msgstr "Hierhin kann nicht gesprungen werden. Dadurch wird die Umfrage übermittelt."
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:184
+msgid "Zoom in"
+msgstr "Vergrößern"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:185
+msgid "Zoom out"
+msgstr "Verkleinern"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:35
+msgid "at least"
+msgstr "mindestens"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:33
+msgid "at most"
+msgstr "höchstens"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:30
+msgid "is"
+msgstr "ist"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:31
+msgid "is not"
+msgstr "ist nicht"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:32
+msgid "less than"
+msgstr "kleiner als"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_tools.tpl:34
+msgid "more than"
+msgstr "größer als"
+
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_page.tpl:37
+msgid "options"
+msgstr "Optionen"
+
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_matching.tpl:32
+msgid "read more…"
+msgstr "weiterlesen …"

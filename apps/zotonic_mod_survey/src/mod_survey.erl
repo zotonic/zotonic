@@ -33,7 +33,7 @@ Survey question types
 
 | Type | Description |
 | ---- | ----------- |
-| likert | A five-point scale from completely disagree (1) to completely agree (5). |
+| likert | A scale from completely disagree (1) to completely agree (2 to 10 points, default 5). |
 | short answer | A single-line text field with optional validation such as email, date, or numeric. |
 | long answer | A multi-line text field. |
 | matching | Match each item to one of the supplied options. |
@@ -1499,7 +1499,7 @@ go_button_target(Submitter, Questions, Answers, Context) ->
             (_) -> true
         end,
         Questions),
-    TargetName = maps:get(<<"target">>, Button, <<>>),
+    TargetName = button_target(Button),
     % The target might be a jump block, evaluate any jump conditions at
     % the block, or just skip if the jump target is a normal question block.
     case resolve_jump(TargetName, Questions, Answers, [], Context) of
@@ -1580,13 +1580,29 @@ test(Q, Answers, Context) ->
             Name = maps:get(<<"name">>, Q, undefined),
             case proplists:get_value(Name, Answers) of
                 <<"yes">> ->
-                    Target = maps:get(<<"target">>, Q, undefined),
+                    Target = button_target(Q),
                     case z_utils:is_empty(Target) of
                         true -> ok;
                         false -> {jump, Target}
                     end;
                 _ ->
                     ok
+            end
+    end.
+
+%% @doc Where a button goes. Its behavior, "submit" or "stop", wins over its destination.
+%% Without a behavior ("jump", or a button from before behaviors) the destination is used;
+%% the destination "submit" or "stop" (legacy) also submits or stops the survey.
+button_target(Button) ->
+    case maps:get(<<"behavior">>, Button, undefined) of
+        <<"submit">> -> <<"submit">>;
+        <<"stop">> -> <<"stop">>;
+        _ ->
+            Target = z_string:trim(z_convert:to_binary(maps:get(<<"target">>, Button, <<>>))),
+            case z_string:to_lower(Target) of
+                <<"submit">> -> <<"submit">>;
+                <<"stop">> -> <<"stop">>;
+                _ -> Target
             end
     end.
 
