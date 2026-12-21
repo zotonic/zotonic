@@ -56,6 +56,20 @@ jobs:
           apt-get update
           apt-get -y install sudo libseccomp-dev imagemagick ghostscript ffmpeg file libimage-exiftool-perl curl ca-certificates python3
           adduser --disabled-login zotonic
+      - name: Install passkey test browsers
+        if: matrix.otp_version == 29
+        run: |
+          apt-get install -y --no-install-recommends nodejs chromium firefox-esr fonts-liberation
+          node --version
+          chromium --version
+          firefox-esr --version
+          # Docker restricts Chromium's namespace sandbox. Limit these flags
+          # to the disposable browser used against the local testsandbox.
+          cat > /usr/local/bin/zotonic-test-chromium <<'EOF'
+          #!/bin/sh
+          exec /usr/bin/chromium --no-sandbox --disable-dev-shm-usage "$@"
+          EOF
+          chmod 755 /usr/local/bin/zotonic-test-chromium
       - name: Install pinned Xberg CLI
         run: sh docker/install-xberg.sh
       - name: Compile
@@ -66,10 +80,16 @@ jobs:
         run: |
           ZOTONIC_DBHOST=postgres bin/zotonic connectdb
           chown -R zotonic .
+          # Pass the browser settings through sudo only on OTP 29.
+          set --
+          if [ "${{ matrix.otp_version }}" = 29 ]; then
+            set -- ZOTONIC_PASSKEY_BROWSER=1 ZOTONIC_PASSKEY_FIREFOX=1 \
+              CHROME_BIN=/usr/local/bin/zotonic-test-chromium FIREFOX_BIN=/usr/bin/firefox-esr
+          fi
           # erlexec uses SHELL; the disabled-login account has a non-login shell.
           # OTP 26 derives filename encoding from the locale; cover Unicode paths.
           sudo -u zotonic env SHELL=/bin/sh LANG=C.UTF-8 LC_ALL=C.UTF-8 \
-            ZOTONIC_DBHOST=postgres bin/zotonic runtests
+            ZOTONIC_DBHOST=postgres "$@" bin/zotonic runtests
       - name: XRef
         run: make xref
       - name: Sandbox integration tests

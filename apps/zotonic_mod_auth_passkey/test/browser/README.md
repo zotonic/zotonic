@@ -1,5 +1,12 @@
 # Passkey browser test
 
+The GitHub Actions Test workflow runs both browser suites as part of the
+OTP 29 test job. OTP 27 and 28.5 run the Erlang tests only. The CI job uses
+Debian Chromium and Firefox ESR as the unprivileged Zotonic user. Docker
+blocks Chromium's namespace sandbox, so the job uses a dedicated launcher
+with sandboxing disabled for these localhost tests only. Keep the default
+browser sandbox enabled when running locally.
+
 From the Zotonic checkout, with the local HTTPS testsandbox and its test
 database configured, run
 
