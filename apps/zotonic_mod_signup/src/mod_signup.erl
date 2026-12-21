@@ -342,6 +342,7 @@ This module handles the following notifier callbacks:
     code_change/3
 ]).
 
+-define(CODE_ATTEMPTS, 5).
 -define(CODE_TIMEOUT, 900_000). % 15 minutes
 -define(CODE_CG, 10).           % 10 generations for CG
 
@@ -451,6 +452,7 @@ request_verification(UserId, [Ident|Rest], Requested, Context) ->
 new_onetime_code(Tag, Context) ->
     gen_server:call(z_utils:name_for_site(?MODULE, z_context:site(Context)), {new_code, Tag}).
 
+%% @doc Consume a matching code or spend one of its five attempts.
 -spec check_onetime_code(Tag, Code, Context) -> boolean() when
     Tag :: term(),
     Context :: z:context(),
@@ -489,17 +491,19 @@ init(Args) ->
 
 handle_call({new_code, Tag}, _From, #{ codes := Codes } = State) ->
     Code = new_code(),
+    Entry = {Code, ?CODE_ATTEMPTS},
     Codes1 = tag_delete(Tag, Codes),
     Codes2 = case Codes1 of
-        [] -> [ #{ Tag => Code } ];
-        [H|Ts] -> [ H#{ Tag => Code } | Ts ]
+        [] -> [ #{ Tag => Entry } ];
+        [H|Ts] -> [ H#{ Tag => Entry } | Ts ]
     end,
     State1 = State#{
         codes => Codes2
     },
     {reply, {ok, Code}, State1};
 handle_call({check, Tag, Code}, _From, #{ codes := Codes } = State) ->
-    {reply, tag_check(Tag, Code, Codes), State};
+    {Match, Codes1} = tag_check(Tag, Code, Codes),
+    {reply, Match, State#{ codes => Codes1 }};
 handle_call({delete, Tag}, _From, #{ codes := Codes } = State) ->
     Codes1 = tag_delete(Tag, Codes),
     {reply, ok, State#{ codes => Codes1 }};
@@ -532,8 +536,22 @@ code_change(_OldVsn, State, _Extra) ->
 tag_delete(Tag, Codes) ->
     lists:map(fun(C) -> maps:remove(Tag, C) end, Codes).
 
-tag_check(Tag, Code, Codes) ->
-    lists:any(fun(C) -> maps:find(Tag, C) =:= {ok, Code} end, Codes).
+%% Keep retries in the original generation so they do not extend the expiry.
+tag_check(Tag, Code, [Generation | Rest]) ->
+    case Generation of
+        #{ Tag := {Code, _} } ->
+            {true, [maps:remove(Tag, Generation) | Rest]};
+        #{ Tag := {Expected, N} } when N > 1 ->
+            {false, [Generation#{ Tag := {Expected, N - 1} } | Rest]};
+        #{ Tag := _ } ->
+            % Last attempt or an old entry without an attempt count.
+            {false, [maps:remove(Tag, Generation) | Rest]};
+        #{} ->
+            {Match, Rest1} = tag_check(Tag, Code, Rest),
+            {Match, [Generation | Rest1]}
+    end;
+tag_check(_, _, []) ->
+    {false, []}.
 
 new_code() ->
     prepend(integer_to_binary(z_ids:number(999999))).

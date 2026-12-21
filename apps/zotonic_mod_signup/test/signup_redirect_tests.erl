@@ -141,10 +141,12 @@ concurrent_confirmation_test() ->
 signup_template_test() ->
     Context = context(),
     {ok, _} = application:ensure_all_started(template_compiler),
-    Filename = filename:join(code:priv_dir(zotonic_mod_signup), "templates/_signup_with_email_step1.tpl"),
-    {ok, Source} = file:read_file(Filename),
-    ?assertMatch({ok, _}, template_compiler:compile_binary(Source,
-        unicode:characters_to_binary(Filename), [{runtime, z_template_compiler_runtime}], Context)).
+    lists:foreach(fun(Template) ->
+        Filename = filename:join([code:priv_dir(zotonic_mod_signup), "templates", Template]),
+        {ok, Source} = file:read_file(Filename),
+        ?assertMatch({ok, _}, template_compiler:compile_binary(Source,
+            unicode:characters_to_binary(Filename), [{runtime, z_template_compiler_runtime}], Context))
+    end, ["_signup_with_email_step1.tpl", "_signup_with_email_step2.tpl"]).
 
 context() ->
     ok = z_sites_manager:await_startup(zotonic_site_testsandbox),
