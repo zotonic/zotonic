@@ -28,6 +28,7 @@ The URL selects the revision, comparison and saved-page view.
 Handled events
 --------------
 
+* `{show_revision, Args}` updates the comparison panel without reloading the timeline.
 * `{revert, Args}` restores a selected revision and, when requested, its edges
   and dependent resources.
 ").
@@ -58,6 +59,22 @@ process(_Method, _AcceptedCT, _ProvidedCT, Context) ->
     Html = z_template:render("admin_backup_revision.tpl", Vars, Context),
     z_context:output(Html, Context).
 
+event(#postback{message={show_revision, Args}}, Context) ->
+    Id = proplists:get_value(id, Args),
+    % A late response can only update its own request's target.
+    case z_context:get_q(<<"seq">>, Context) of
+        Seq when is_binary(Seq), byte_size(Seq) =< 10 ->
+            case re:run(Seq, <<"^[0-9]+$">>, [{capture, none}]) of
+                match ->
+                    History = backup_revision_view:load(Id, Context),
+                    z_render:update(<<"revision-panel-", Seq/binary>>, #render{
+                        template = "_admin_backup_revision_panel.tpl",
+                        vars = [{id, Id}, {history, History}]
+                    }, Context);
+                nomatch -> Context
+            end;
+        _ -> Context
+    end;
 event(#submit{message={revert, Args}}, Context) ->
     Context1 = z_render:wire([
             {unmask, [ {body, true} ]},

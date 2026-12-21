@@ -1,12 +1,67 @@
-// Highlight text nodes only. Historical HTML must never become executable markup.
 (function () {
     "use strict";
     const root = document.querySelector(".admin-revisions");
-    if (!root) return;
+    const diff = root?.querySelector("#page-diff");
+    if (!diff) return;
+    const panel = diff.firstElementChild;
+    const picker = root.querySelector(".revision-picker");
+    const links = Array.from(root.querySelectorAll("nav a"));
+    let seq = 0;
+    let fallback;
+    let restoreFocus;
 
-    root.querySelectorAll("[data-revision-url]").forEach(select => {
-        select.addEventListener("change", () => window.location.assign(select.value));
+    function showRevision(href) {
+        const url = new URL(href, location.href);
+        const revision = url.searchParams.get("revision");
+        const view = url.searchParams.get("view") || "";
+        // Only rewrite the timeline URLs when switching between Changes and Saved page.
+        if (view && view !== new URL(location.href).searchParams.get("view")) {
+            links.forEach((link, index) => {
+                const target = new URL(link.href);
+                target.searchParams.set("view", view);
+                link.href = target.href;
+                picker.options[index].value = target.href;
+            });
+        }
+        const index = links.findIndex(link => link.dataset.revision === revision);
+        root.querySelector("nav [aria-current]")?.removeAttribute("aria-current");
+        links[index]?.setAttribute("aria-current", "page");
+        picker.selectedIndex = index;
+        history.replaceState(history.state, "", url);
+        restoreFocus = panel.contains(document.activeElement)
+            ? (document.activeElement.matches("select") ? "select" : ".revision-modes [aria-current]")
+            : null;
+        panel.id = "revision-panel-" + (++seq);
+        panel.inert = true;
+        diff.setAttribute("aria-busy", "true");
+        clearTimeout(fallback);
+        // Recover via the same URL if the postback connection is lost.
+        fallback = setTimeout(() => location.replace(url), 15000);
+        z_event("backup-revision", {
+            seq: String(seq), revision, view, compare: url.searchParams.get("compare") || ""
+        });
+    }
+
+    root.addEventListener("click", event => {
+        const link = event.target.closest("nav a, .revision-modes a");
+        if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
+            event.ctrlKey || event.shiftKey || event.altKey || !window.z_event) return;
+        event.preventDefault();
+        showRevision(link.href);
     });
+    root.addEventListener("change", event => {
+        if (event.target.matches("[data-revision-url]")) showRevision(event.target.value);
+    });
+    new MutationObserver(() => {
+        clearTimeout(fallback);
+        highlightDiff();
+        diff.scrollTop = 0;
+        panel.inert = false;
+        diff.removeAttribute("aria-busy");
+        if (restoreFocus && document.activeElement === document.body) {
+            panel.querySelector(restoreFocus)?.focus({ preventScroll: true });
+        }
+    }).observe(panel, { childList: true });
     const active = root.querySelector("nav [aria-current]");
     if (active) {
         const nav = active.parentElement;
@@ -46,6 +101,7 @@
         return [removed, added];
     }
 
+    // Historical HTML must remain text, including after a panel update.
     function highlight(node, words, changed, tag) {
         const fragment = document.createDocumentFragment();
         for (let i = 0; i < words.length;) {
@@ -60,10 +116,15 @@
         node.replaceChildren(fragment);
     }
 
-    root.querySelectorAll("[data-word-diff]").forEach(pair => {
+    function highlightPair(pair) {
         const nodes = Array.from(pair.querySelectorAll(".revision-text"));
         const words = nodes.map(node => node.textContent.match(/[\p{L}\p{M}\p{N}]+|\s+|[^\s]/gu) || []);
         const marks = changes(words[0], words[1]);
         nodes.forEach((node, i) => highlight(node, words[i], marks[i], i ? "ins" : "del"));
-    });
+    }
+
+    function highlightDiff() {
+        panel.querySelectorAll("[data-word-diff]").forEach(highlightPair);
+    }
+    highlightDiff();
 })();

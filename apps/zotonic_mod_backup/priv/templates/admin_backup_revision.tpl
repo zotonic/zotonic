@@ -27,6 +27,7 @@
             {% endwith %}
         </header>
         {% if history.selected %}
+            {% wire name="backup-revision" postback={show_revision id=id} delegate=`controller_admin_backup_revision` %}
             <div class="revision-layout">
                 <aside>
                     <h3><span class="fa fa-history" aria-hidden="true"></span> {_ Revisions _}</h3>
@@ -40,7 +41,7 @@
                     <nav aria-label="{_ Revisions _}">
                         {% for rev in history.list %}
                             {% if rev.day %}<div class="revision-day">{{ rev.created|date:_"j M Y" }}</div>{% endif %}
-                            <a href="{% url admin_backup_revision id=id revision=rev.key view=q.view %}" {% if rev.key == history.selected.key %}aria-current="page"{% endif %}>
+                            <a href="{% url admin_backup_revision id=id revision=rev.key view=q.view %}" data-revision="{{ rev.key }}" {% if rev.key == history.selected.key %}aria-current="page"{% endif %}>
                                 <time>{{ rev.created|date:"H:i" }}</time>
                                 <span>{{ rev.user_id.title|default:rev.user_name|default:_"Unknown"|escape_check }}</span>
                                 <small>{% if rev.current %}{_ Current _}{% else %}v{{ rev.version }}{% endif %}</small>
@@ -54,12 +55,8 @@
                         <p>{% trans "Revisions of deleted users are kept for {n} days." n=m.backup_revision.deleted_user_retention_days %}</p>
                     </details>
                 </aside>
-                <section id="page-diff">
-                    {% if history.unavailable %}
-                        <p class="alert alert-warning" role="alert">{_ The requested revision is unavailable. Select another revision. _}</p>
-                    {% else %}
-                        {% include "_admin_backup_diff.tpl" a=history.selected %}
-                    {% endif %}
+                <section id="page-diff" aria-live="polite">
+                    <div>{% include "_admin_backup_revision_panel.tpl" %}</div>
                 </section>
             </div>
         {% else %}
