@@ -1,7 +1,9 @@
 {% extends "email_base.tpl" %}
 {% block title %}{_ Your passkeys have changed _}{% endblock %}
 {% block body %}
-    {% if passkey_action == `added` %}
+    {% if passkey_action == `signup_passkey` %}
+        <p>{_ Your account was created with a passkey. No password was set. _}</p>
+    {% elseif passkey_action == `added` %}
         <p>{_ A passkey was added to your account. _}</p>
     {% elseif passkey_action == `admin_revoked` %}
         <p>{_ An administrator revoked all your passkeys and signed you out on all devices. _}</p>

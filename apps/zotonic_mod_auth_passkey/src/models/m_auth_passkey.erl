@@ -34,7 +34,7 @@ establish recent authentication and consume the ceremony before calling
 
 -export([passwordless/1, insert_signup/3, can_revoke/2, password_available/2]).
 -export([challenge_credentials/3, login_credential/3, record_login/3]).
--export([m_get/3, can_manage/1, user_handle/1, insert/3, lookup/2, list/1, rename/3, revoke/2, manage_schema/2]).
+-export([m_get/3, can_manage/1, user_handle/1, insert/3, lookup/2, list/1, rename/3, revoke/2, manage_schema/2, reconcile/1]).
 
 -include_lib("zotonic_core/include/zotonic.hrl").
 
@@ -104,12 +104,15 @@ user_handle(Context) ->
 new_handle(UserId, RpId, Context) ->
     maybe
         <<_:256>> = Random ?= webauthn_client_data:challenge(),
-        Hex = z_db:q1("
-            insert into auth_passkey_user (rsc_id, rp_id, user_handle)
-            values ($1,$2,decode($3, 'hex'))
+        <<_:512>> = Hex ?= z_db:q1("
+            insert into auth_passkey_user (rsc_id, rp_id, user_handle, identity_id)
+            select $1,$2,decode($3, 'hex'),id from identity where rsc_id=$1 and type='username_pw'
             on conflict (rsc_id, rp_id) do update set user_handle = auth_passkey_user.user_handle
             returning encode(user_handle, 'hex')", [UserId, RpId, binary:encode_hex(Random)], Context),
         {ok, binary:decode_hex(Hex)}
+    else
+        undefined -> {error, eacces};
+        Error -> Error
     end.
 
 -spec list(z:context()) -> {ok, [map()]} | {error, term()}.
@@ -173,7 +176,9 @@ credential(UserId, RpId, Id, Context) ->
                    public_key as credential_public_key_cbor, algorithm, sign_count,
                    uv_initialized, backup_eligible, backup_state, encode(aaguid,'hex') as aaguid, transports
             from auth_passkey join auth_passkey_user using (rsc_id, rp_id)
-            where rsc_id=$1 and rp_id=$2 and credential_id=decode($3, 'hex') and revoked is null",
+            where rsc_id=$1 and rp_id=$2 and credential_id=decode($3, 'hex') and revoked is null
+              and exists (select 1 from identity i where i.id=identity_id
+                          and i.type='username_pw' and i.rsc_id=$1)",
             [UserId, RpId, binary:encode_hex(Id)], [{keys, atom}], Context),
         {ok, Row#{credential_id => Id,
                   user_handle := binary:decode_hex(maps:get(user_handle, Row)),
@@ -200,8 +205,9 @@ insert_signup(User, #{rp_id := RpId, user_handle := Handle} = Key, Context) when
         {ok, #{rp_id := RpId}} ?= z_auth_passkey:rp(Context),
         {ok, Max} ?= z_auth_passkey:max_credentials(Context),
         ok ?= validate(Key, RpId),
-        1 ?= z_db:q("insert into auth_passkey_user (rsc_id, rp_id, user_handle)
-                     values ($1,$2,decode($3,'hex')) on conflict do nothing",
+        1 ?= z_db:q("insert into auth_passkey_user (rsc_id, rp_id, user_handle, identity_id)
+                     select $1,$2,decode($3,'hex'),id from identity
+                     where rsc_id=$1 and type='username_pw' on conflict do nothing",
                     [User, RpId, binary:encode_hex(Handle)], Context),
         insert_locked(User, Key, <<"Passkey">>, Max, Context)
     else
@@ -393,4 +399,35 @@ manage_schema(install, Context) ->
             unique (rp_id, credential_id)
         )", Context),
     z_db:q("create index if not exists auth_passkey_owner on auth_passkey (rsc_id, rp_id)", Context),
+    manage_schema({upgrade, 2}, Context);
+manage_schema({upgrade, 2}, Context) ->
+    %% Once detached, never backfill a handle on reinstall. The identity
+    %% must already have existed when a legacy handle was created.
+    case z_db:column_exists(auth_passkey_user, identity_id, Context) of
+        true -> ok;
+        false ->
+            z_db:q("alter table auth_passkey_user add column identity_id integer
+                    references identity(id) on delete set null", Context),
+            z_db:q("update auth_passkey_user h set identity_id=i.id from identity i
+                    where i.rsc_id=h.rsc_id and i.type='username_pw' and i.created <= h.created", Context)
+    end,
+    z_db:q("create index if not exists auth_passkey_identity on auth_passkey_user(identity_id)", Context),
     ok.
+
+%% The FK detaches the handle even if the module is disabled. A merge can
+%% also move an identity to a different resource. Drop only obsolete handles
+%% and their keys, never attach them to a new login on the same resource.
+-spec reconcile(z:context()) -> ok.
+reconcile(Context) ->
+    case z_db:has_connection(Context) of
+        false -> ok;
+        true ->
+            Rows = z_db:q("delete from auth_passkey_user h where not exists (
+                            select 1 from identity i where i.id=h.identity_id
+                            and i.rsc_id=h.rsc_id and i.type='username_pw')
+                           returning h.rsc_id", Context),
+            [ ?LOG_NOTICE(#{text => <<"Removed detached passkey handle">>, audit => auth,
+                            action => passkey_detached, in => zotonic_mod_auth_passkey, user_id => User})
+              || {User} <- Rows ],
+            ok
+    end.

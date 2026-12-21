@@ -95,14 +95,27 @@ changed(Action, Row, Context) ->
 %% browser to retry registration with a consumed challenge.
 notify_owner(Action, User, Context) ->
     try
-        case m_identity:is_email_verified(User, Context) of
-            true ->
-                Email = m_rsc:p_no_acl(User, email_raw, Context),
-                {ok, _} = z_email:sendq_render(Email, "email_passkey_changed.tpl",
-                                              [{passkey_action, Action}], Context);
-            false -> ok
+        %% Check this exact address against a live verified identity. Never
+        %% send a notification to a new, unverified primary address.
+        Email = m_rsc:p_no_acl(User, email_raw, Context),
+        Address = m_identity:normalize_key(email, Email),
+        case z_db:q1("select key from identity where rsc_id=$1 and type='email'
+                      and is_verified and key=$2 collate ucs_basic", [User, Address], Context) of
+            Verified when is_binary(Verified), Verified =/= <<>> ->
+                case z_email:sendq_render(Verified, "email_passkey_changed.tpl",
+                                          [{passkey_action, Action}], Context) of
+                    {ok, _} -> ok;
+                    _ -> notification_failed(Action, User, enqueue)
+                end;
+            _ -> notification_failed(Action, User, no_verified_primary)
         end
     catch _:_ ->
-        ?LOG_WARNING(#{text => <<"Could not queue passkey notification">>,
-                       in => zotonic_mod_auth_passkey, user_id => User, action => Action})
+        notification_failed(Action, User, exception)
     end.
+
+%% SMTP exceptions may contain addresses and message bodies.
+notification_failed(Action, User, Reason) ->
+    ?LOG_WARNING(#{text => <<"Could not queue passkey notification">>,
+                   in => zotonic_mod_auth_passkey, audit => auth, user_id => User,
+                   action => Action, result => error, reason => Reason}),
+    ok.

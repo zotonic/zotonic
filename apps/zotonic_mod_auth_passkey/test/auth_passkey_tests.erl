@@ -33,6 +33,7 @@ passkey_test_() ->
             {forced_enrollment, fun forced_enrollment/3},
             {admin_totp, fun admin_totp/3},
             {required_methods, fun required_methods/3},
+            {module_lifecycle, fun module_lifecycle/3},
             {account_removal, fun account_removal/3},
             {account_merge, fun account_merge/3},
             {password_recovery, fun password_recovery/3},
@@ -594,9 +595,44 @@ notifications(A, _, C) ->
         [ ?assert(meck:called(z_email, sendq_render,
                               [Email, "email_passkey_changed.tpl", [{passkey_action, Action}], '_']))
           || Action <- [added, removed] ],
-        ?assertEqual(2, meck:num_calls(z_email, sendq_render, '_'))
+        ?assertEqual(2, meck:num_calls(z_email, sendq_render, '_')),
+        ok = meck:expect(z_email, sendq_render, fun(_, _, _, _) -> {error, queue_down} end),
+        {_, _} = assertion_key(A, C),
+        ?assertEqual({ok, #{revoked => 1}}, z_auth_passkey_recovery:admin_revoke(User, Admin)),
+        ?assertEqual({ok, []}, m_auth_passkey:list(A)),
+        ?assert(meck:called(z_email, sendq_render,
+                            [Email, "email_passkey_changed.tpl", [{passkey_action, admin_revoked}], '_'])),
+        assert_redacted_mail_failure(User, C),
+        1 = z_db:q("update identity set is_verified=false where type='email' and rsc_id=$1 and key=$2",
+                   [User, Email], C),
+        ok = z_auth_passkey_manage:notify_owner(recovered, User, C),
+        ?assertEqual(4, meck:num_calls(z_email, sendq_render, '_'))
     after
         meck:unload(z_email)
+    end.
+
+%% A provider exception may include the whole message. Only a fixed reason
+%% and account metadata should survive in the authentication audit report.
+assert_redacted_mail_failure(User, Context) ->
+    Filter = fun
+        (#{msg := {report, #{in := zotonic_mod_auth_passkey, reason := exception} = Report}}, Parent) ->
+            Parent ! {mail_audit, Report},
+            ignore;
+        (_, _) -> ignore
+    end,
+    ok = logger:add_primary_filter(passkey_notification_test, {Filter, self()}),
+    try
+        ok = meck:expect(z_email, sendq_render, fun(_, _, _, _) -> error({mail_down, <<"private">>}) end),
+        ok = z_auth_passkey_manage:notify_owner(recovered, User, Context),
+        receive
+            {mail_audit, Report} ->
+                ?assertEqual(#{text => <<"Could not queue passkey notification">>, audit => auth,
+                               in => zotonic_mod_auth_passkey, result => error, reason => exception,
+                               action => recovered, user_id => User}, Report)
+        after 1000 -> error(missing_mail_audit)
+        end
+    after
+        logger:remove_primary_filter(passkey_notification_test)
     end.
 
 %% Generate a real ES256 assertion over the server's public challenge.
@@ -885,6 +921,33 @@ required_methods(A, _, C) ->
     ?assertMatch({ok, [_]}, m_auth_passkey:list(S)),
     ?assertEqual({ok, #{revoked => 1}}, z_auth_passkey_recovery:admin_revoke(User, Admin)).
 
+module_lifecycle(A, B, C) ->
+    Admin = z_acl:logon(1, C),
+    User = z_acl:user(A),
+    {ok, Handle} = m_auth_passkey:user_handle(A),
+    {_, Sign, Verify} = login_key(A, C),
+    Pending = Sign(0, 13),
+    {_, OtherSign, OtherVerify} = login_key(B, C),
+    {ok, Pid} = z_module_manager:whereis(mod_auth_passkey, C),
+    Monitor = monitor(process, Pid),
+    try
+        ok = z_module_manager:deactivate(mod_auth_passkey, C),
+        receive {'DOWN', Monitor, process, Pid, _} -> ok after 10000 -> error(deactivate_timeout) end,
+        ok = z_module_manager:upgrade_await(C),
+        ok = m_identity:delete_username(User, Admin),
+        ok = m_identity:set_username_pw(User, <<"replacement-login">>, z_ids:password(), Admin),
+        ok = m_identity:reset_password(z_acl:user(B), Admin),
+        ?assertEqual(true, z_db:q1("select identity_id is null from auth_passkey_user where rsc_id=$1", [User], C))
+    after
+        ok = z_module_manager:activate_await(mod_auth_passkey, C),
+        ok = z_module_manager:upgrade_await(C)
+    end,
+    ?assertEqual({error, invalid_challenge}, Verify(Pending)),
+    ?assertMatch({error, _}, Verify(Sign(0, 13))),
+    ?assertEqual({ok, []}, m_auth_passkey:list(A)),
+    ?assertNotEqual({ok, Handle}, m_auth_passkey:user_handle(A)),
+    ?assertMatch({ok, _, _}, OtherVerify(OtherSign(0, 13))).
+
 account_removal(A, _, C) ->
     User = z_acl:user(A),
     Admin = z_acl:logon(1, C),
@@ -1056,7 +1119,19 @@ admin_totp(A, _, C) ->
         ?assert(Submit(#{}, Admin)),
         ?assert(Submit(#{<<"password">> => <<"admin">>}, Admin)),
         ?assert(Submit(#{<<"password">> => <<"incorrect">>, <<"passcode">> => totp(Secret)}, Admin)),
-        ?assertNot(Submit(#{<<"password">> => <<"admin">>, <<"passcode">> => totp(Secret)}, Admin))
+        {_, _} = assertion_key(A, C),
+        Email = <<"totp-reset@example.test">>,
+        {ok, User} = m_rsc:update(User, #{email => Email}, Admin),
+        ok = m_identity:set_verified(User, email, Email, Admin),
+        ok = meck:new(z_email, [passthrough, no_link]),
+        try
+            ok = meck:expect(z_email, sendq_render, fun(_, _, _, _) -> {ok, <<"mock">>} end),
+            ?assertNot(Submit(#{<<"password">> => <<"admin">>, <<"passcode">> => totp(Secret)}, Admin)),
+            ?assert(meck:called(z_email, sendq_render,
+                [Email, "email_passkey_changed.tpl", [{passkey_action, totp_reset}], '_']))
+        after
+            meck:unload(z_email)
+        end
     after
         ok = m_auth2fa:totp_disable(1, Admin)
     end.

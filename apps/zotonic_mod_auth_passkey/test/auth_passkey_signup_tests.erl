@@ -118,6 +118,7 @@ run(Engine, C) ->
     Parent = self(),
     ok = meck:new(z_email, [passthrough, no_link]),
     try
+        ok = meck:expect(z_email, sendq_render, fun(_, _, _, _) -> {ok, <<"mock">>} end),
         ok = meck:expect(z_email, send, fun
             (#email{to = To, html_tpl = "email_signup_code.tpl", vars = Vars}, _) when To =:= Email ->
                 Parent ! {code, proplists:get_value(code, Vars)},
@@ -132,6 +133,9 @@ run(Engine, C) ->
                    mandatory => Engine =:= mandatory, fallback => Engine =:= password_fallback, password => Password},
         true = port_command(Port, [json:encode(Params), $\n]),
         wait_browser(Port),
+        ?assertEqual(case Engine of password_fallback -> 0; _ -> 1 end,
+            meck:num_calls(z_email, sendq_render,
+                [Email, "email_passkey_changed.tpl", [{passkey_action, signup_passkey}], '_'])),
         [Identity] = m_identity:lookup_users_by_verified_type_and_key(email, Email, C),
         User = proplists:get_value(rsc_id, Identity),
         ?assertEqual(Engine =:= mandatory, m_auth2fa:is_totp_enabled(User, C)),

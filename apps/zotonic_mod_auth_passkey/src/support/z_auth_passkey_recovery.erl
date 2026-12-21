@@ -58,6 +58,7 @@ account_removed(User, Context) ->
     case has_handle(User, Context) of
         true ->
             {ok, Count} = revoke(User, removed, Context),
+            z_db:q("delete from auth_passkey_user where rsc_id=$1 and identity_id is null", [User], Context),
             completed(account_removed, User, Count, Context);
         false -> ok
     end.

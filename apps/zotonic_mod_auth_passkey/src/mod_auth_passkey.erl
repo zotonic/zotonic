@@ -119,6 +119,39 @@ address. Revocation on the site does not delete copies on a device.
 Enrollment, renaming and listing remain owner-only. A switched user, read-only
 session or remember-me login cannot authorize changes.
 
+### Recovery settings and monitoring
+
+Review `mod_authentication.reset_token_maxage` (seconds, default 172800)
+against the site's recovery policy. Set a positive lifetime that accommodates
+mail delivery. Leave `mod_authentication.email_reminder_if_nomatch` off
+unless you intend to send responses to unknown addresses. A successful
+reset signs in the recovering browser. Other sessions are invalidated.
+A reset alone cannot contain a compromised passkey.
+
+First-passkey signup, owner registration and removal, administrative
+revocation, recovery, account removal and merges queue a notice for the
+verified primary address. Renames are logged without mail. Check the
+authentication audit log for counter anomalies and notification errors.
+The reasons `no_verified_primary`, `enqueue` and `exception` distinguish a
+missing verified address from queue or provider failures. Check outbound
+mail separately for delivery failures after enqueueing. A queue failure
+does not undo a credential change.
+
+### Disabling and re-enabling
+
+Before disabling Passkeys, verify a fallback for passwordless users and
+confirm access to an administrator account. Disablement stops ceremonies
+and discards pending challenges. It does not sign out existing sessions or
+revoke saved keys. Use explicit revocation before shutdown if needed.
+Passkey mail and audit observers are inactive while disabled.
+
+Schema version 2 binds each handle to its username identity. At upgrade,
+only identities already present when the handle was created can be linked.
+On startup, the module removes handles and credentials whose identity was
+deleted, replaced or moved. Normal password resets preserve this binding.
+Check `passkey_detached` events and arrange re-enrollment for affected users.
+Back up the database before upgrading and test the fallback after reactivation.
+
 ## Deployment and limits
 
 The module is the per-site challenge server. Challenges live on the issuing
@@ -158,7 +191,7 @@ operator must ensure the site hostname is a domain under their control.
 -mod_title("Passkeys").
 -mod_description("WebAuthn passkey login and management for new and existing accounts").
 -mod_depends([authentication]).
--mod_schema(1).
+-mod_schema(2).
 -mod_config([
     #{key => rp_id, type => string, description => "WebAuthn relying party domain"},
     #{key => rp_name, type => string, description => "Display name of the relying party"},
@@ -172,7 +205,7 @@ operator must ensure the site hostname is a domain under their control.
 -export([manage_schema/2, start_link/1, init/1, handle_call/3, handle_cast/2, handle_info/2, format_status/1]).
 -export([issue_challenge/3, take_challenge/3, take_bound/3, has_session/1, invalidate_user/2]).
 -export([pid_observe_identity_update_done/3, pid_observe_m_config_update/3]).
--export([observe_signup_passkey/2]).
+-export([observe_signup_passkey/2, observe_signup_done/2]).
 -export([observe_auth_second_factor/2, second_factor_options/2, take_second_factor/2]).
 -export([observe_auth_invalidating/2, observe_rsc_merge/2, observe_auth_account_removed/2, observe_auth_recovered/2]).
 -export_type([purpose/0]).
@@ -255,6 +288,18 @@ observe_signup_passkey({signup_passkey, begin_registration, Email}, Context) ->
     issue_challenge({signup, Email}, #{}, Context);
 observe_signup_passkey({signup_passkey, finish, Email, Id, Json}, Context) ->
     z_auth_passkey_signup:verify(Email, Id, Json, Context).
+
+%% The signup transaction has committed. Do not copy signup properties
+%% into mail or logs, as they can also contain passwords.
+observe_signup_done(#signup_done{id = User, is_verified = true, signup_props = Props}, Context) ->
+    case lists:keyfind(username_pw, 1, proplists:get_all_values(identity, Props)) of
+        {username_pw, {_, passkey}, true, true} ->
+            ?LOG_NOTICE(#{text => <<"Account created with a passkey">>,
+                          in => ?MODULE, audit => auth, action => signup_passkey, user_id => User}),
+            z_auth_passkey_manage:notify_owner(signup_passkey, User, Context);
+        _ -> ok
+    end;
+observe_signup_done(_, _) -> ok.
 
 observe_auth_second_factor({auth_second_factor, User}, Context) ->
     case z_module_manager:active(mod_auth2fa, Context)
@@ -382,6 +427,7 @@ start_link(Args) ->
 init(Args) ->
     {context, Context} = proplists:lookup(context, Args),
     logger:set_process_metadata(#{site => z_context:site(Context), module => ?MODULE}),
+    ok = m_auth_passkey:reconcile(Context),
     schedule_sweep(),
     {ok, #state{}}.
 
