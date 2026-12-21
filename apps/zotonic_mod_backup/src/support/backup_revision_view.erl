@@ -9,23 +9,42 @@ load(Id, Context) ->
         true ->
             Saved = [ (maps:from_list(R))#{key => integer_to_binary(proplists:get_value(id, R))}
                       || R <- m_backup_revision:list_revisions_assoc(Id, Context) ],
-            History = timeline(m_rsc:get(Id, Context), Saved),
+            History = timeline(m_rsc:get(Id, Context), Saved, Context),
             select(Id, History, Context)
     end.
 
 %% mod_backup saves post-update properties. Do not compare the latest version
 %% with its own backup. Keep its revision id as an alias for old bookmarks.
-timeline(undefined, Saved) -> Saved;
-timeline(Props, Saved) ->
+timeline(undefined, Saved, _) -> Saved;
+timeline(Props, Saved, Context) ->
     Version = maps:get(<<"version">>, Props, undefined),
     Current = #{key => <<"latest">>, current => true, version => Version,
                 created => maps:get(<<"modified">>, Props, undefined),
                 user_id => maps:get(<<"modifier_id">>, Props, undefined)},
     case Saved of
-        [#{version := Version, key := Key} | Rest] when is_integer(Version) ->
-            [Current#{alias => Key} | Rest];
+        [#{version := Version, key := Key} = Rev | Rest] when is_integer(Version) ->
+            case has_restore_changes(Rev, Context) of
+                true -> [Current | Saved];
+                false -> [Current#{alias => Key} | Rest]
+            end;
         _ -> [Current | Saved]
     end.
+
+%% Edge and medium changes need not increment the page version. Only edges
+%% use the replay margin. Keep full timestamp precision for media.
+has_restore_changes(#{id := Rev, created := Created}, Context) ->
+    z_db:q1("
+        select exists (
+            select 1 from backup_edge_log e
+            where (e.subject_id = r.rsc_id or e.object_id = r.rsc_id)
+              and e.timestamp >= $2
+        ) or exists (
+            select 1 from backup_medium_log m
+            where m.rsc_id = r.rsc_id
+              and (m.medium_created > r.created or m.medium_deleted > r.created)
+        )
+        from backup_revision r where r.id = $1",
+        [Rev, m_backup_revision:edge_revert_start(Created)], Context) =:= true.
 
 select(_, [], _) -> #{};
 select(Id, [First|Rest] = History, Context) ->
@@ -94,14 +113,19 @@ props(Id, #{id := Rev}, Context) ->
 %% excluding inaccessible resources, rather than treating edges as properties.
 connections(_, undefined, _, _) -> [];
 connections(Id, From, To, Context) ->
-    Until = case To of #{current := true} -> undefined; _ -> maps:get(created, To) end,
+    %% Events at the newer cutoff are replayed by both restores.
+    Start = m_backup_revision:edge_revert_start(maps:get(created, From)),
+    Until = case To of
+        #{current := true} -> undefined;
+        #{created := Created} -> m_backup_revision:edge_revert_start(Created)
+    end,
     Rows = z_db:q("
         select subject_id, predicate, object_id, sum(case when is_insert then 1 else -1 end)
         from backup_edge_log
         where (subject_id = $1 or object_id = $1)
-          and timestamp > $2 and ($3::timestamptz is null or timestamp <= $3)
+          and timestamp >= $2 and ($3::timestamptz is null or timestamp < $3)
         group by subject_id, predicate, object_id order by predicate, subject_id, object_id",
-        [Id, maps:get(created, From), Until], Context),
+        [Id, Start, Until], Context),
     [ #{outgoing => S =:= Id, predicate => P, resource => Other, added => N > 0}
       || {S,P,O,N} <- Rows, N =/= 0,
          Other <- [case S of Id -> O; _ -> S end],

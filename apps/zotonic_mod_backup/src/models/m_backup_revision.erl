@@ -91,6 +91,7 @@ Available Model API Paths
     list_revisions/2,
     list_revisions_assoc/2,
 
+    edge_revert_start/1,
     edge_insert/4,
     edge_delete/4,
 
@@ -282,10 +283,15 @@ revert_if_dependent(RscId, Options, Context) ->
             Error
     end.
 
+%% @doc First edge log timestamp included in both restore and comparison.
+-spec edge_revert_start(calendar:datetime()) -> calendar:datetime().
+edge_revert_start(Created) ->
+    z_datetime:prev_second(Created, ?DELTA_LOG_REVERT).
+
 %% @doc Replay all edges in reverse. This creates a view of all edges at a certain
 %% moment in time. If the resource was deleted, then we also recover all referring edges.
 revert_edges(RscId, Options, Created, Context) ->
-    CreatedEdge = z_datetime:prev_second(Created, ?DELTA_LOG_REVERT),
+    CreatedEdge = edge_revert_start(Created),
     Objects = z_db:q("
         select subject_id, predicate, object_id, is_insert
         from backup_edge_log
@@ -1031,7 +1037,8 @@ restore_props_locked(Id, Props, Props1, IsNew, Ctx) ->
     case can_view(Id, Ctx) of
         false -> {rollback, {error, eacces}};
         true ->
-            UpdateOptions = [is_import, {is_acl_check, not IsNew}],
+            % A live restore also clears editable custom fields added after the snapshot.
+            UpdateOptions = [is_import, {is_acl_check, not IsNew}, {replace_custom_props, not IsNew}],
             ResourceProps = maps:remove(<<"backup_uri_aliases">>, Props1),
             case m_rsc_update:update(Id, ResourceProps, UpdateOptions, Ctx) of
                 {ok, _} = Ok ->
