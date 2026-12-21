@@ -2,6 +2,7 @@
     {% with m.media_text.xberg_status as status %}
         {% if status and not status.available %}
             <div class="alert alert-warning" role="alert">
+                {% include "_admin_status_warning_icon.tpl" %}
                 <strong>{_ Xberg unavailable _}</strong>
                 {% if status.mode == `remote` %}
                     {_ No reachable media runner reports compatible Xberg support. Install Xberg on a media runner and check its connection. _}

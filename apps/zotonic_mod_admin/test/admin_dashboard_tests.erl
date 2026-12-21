@@ -29,6 +29,27 @@ layout_test() ->
     ?assertEqual([<<"c">>, <<"a">>, <<"d">>], [I || #{enabled := true, id := I} <- Layout]),
     ?assertEqual([<<"b">>], [I || #{enabled := false, id := I} <- Layout]).
 
+ratelimit_alert_test() ->
+    ok = z_sites_manager:await_startup(zotonic_site_testsandbox),
+    Anonymous = z_context:set_language(en, z_context:new(zotonic_site_testsandbox)),
+    Admin = z_acl:logon(1, Anonymous),
+    Templates = z_module_indexer:find_all(template, <<"_admin_status_alert.tpl">>, Admin),
+    [Alert] = [T || #module_index{module = mod_admin} = T <- Templates],
+    % Simulate both configurations without changing the running site's modules.
+    Modules = z_module_manager:get_modules(Admin),
+    try
+        z_memo:set('m.active', lists:delete(mod_ratelimit, Modules)),
+        Html = render(Alert, Admin),
+        ?assertNotEqual(nomatch, binary:match(Html, <<"module_search=mod_ratelimit">>)),
+        ?assertNotEqual(nomatch, binary:match(Html, <<"fa-exclamation-triangle">>)),
+        ?assertEqual(nomatch, binary:match(Html, <<"<strong>Warning!</strong>">>)),
+        ?assertEqual(nomatch, binary:match(render(Alert, Anonymous), <<"mod_ratelimit">>)),
+        z_memo:set('m.active', [mod_ratelimit | Modules]),
+        ?assertEqual(nomatch, binary:match(render(Alert, Admin), <<"mod_ratelimit">>))
+    after
+        z_memo:delete('m.active')
+    end.
+
 dashboard_test() ->
     ok = z_sites_manager:await_startup(zotonic_site_testsandbox),
     Anonymous = z_context:set_csp_nonce(z_context:set_language(en, z_context:new(zotonic_site_testsandbox))),
