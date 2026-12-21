@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-21 11:14\n"
+"PO-Revision-Date: 2026-12-21 11:33\n"
 "Last-Translator: \n"
 "Language-Team: Romanian\n"
 "MIME-Version: 1.0\n"
@@ -2050,7 +2050,7 @@ msgstr "Schimbați categoria acestei pagini"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:43
 msgid "Change time zone"
-msgstr "Schimbă fusul orar"
+msgstr "Schimbați fusul orar"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:25
 msgid "Changing the defaults for"
@@ -2735,7 +2735,7 @@ msgstr "Eroare: URI duplicat. Schimbați URI-ul."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:5
 msgid "Event dates"
-msgstr "Datele evenimentelor"
+msgstr "Datele evenimentului"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:11
 msgid "Every page can have a date range. For example if the page is an event or description of someone’s life."
@@ -2971,7 +2971,7 @@ msgstr "Ascuns"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:10
 msgid "Hidden from search"
-msgstr "Ascuns de căutare"
+msgstr "Ascuns în rezultatele căutării"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:73
 msgid "Hide page from searches (depends on the search query)"
@@ -3065,7 +3065,7 @@ msgstr "Importuri"
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:3
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:85
 msgid "Incoming"
-msgstr "Primite"
+msgstr "De intrare"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:78
 msgid "Indexed by search engines"
@@ -4210,7 +4210,7 @@ msgstr "Salvați &amp; vizualizați"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:28
 msgid "Save and duplicate…"
-msgstr "Salvați și copiați…"
+msgstr "Salvați și duplicați…"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:97
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:99
@@ -4397,12 +4397,12 @@ msgstr "Afișați datele în mod vizibil în conținut"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:15
 msgid "Show full note"
-msgstr "Afișează nota completă"
+msgstr "Afișați nota completă"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:12
 msgid "Show incoming and outgoing connections"
-msgstr "Afișează conexiunile de intrare și de ieșire"
+msgstr "Afișați conexiunile de intrare și de ieșire"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:55
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:56
@@ -5115,7 +5115,7 @@ msgstr "Modificări nesalvate"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "Until"
-msgstr "Până când"
+msgstr "Până la"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
@@ -6860,7 +6860,7 @@ msgstr "Când adăugați date de autentificare unei persoane, aceasta devine uti
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:8
 msgid "You"
-msgstr "Tu"
+msgstr "Dvs."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:126
 msgid "You are not allowed to create the person page."
@@ -6930,7 +6930,7 @@ msgstr "Noua parolă este prea scurtă sau insuficient de sigură. Folosiți o l
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:3
 msgid "Your user account"
-msgstr "Contul tău de utilizator"
+msgstr "Contul dvs. de utilizator"
 
 #: zotonic_mod_admin_identity/priv/templates/email_admin_new_user.tpl:20
 msgid "Your username is:"
@@ -9687,7 +9687,7 @@ msgstr "Comparați cu"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:7
 msgid "Compare with the current version"
-msgstr "Compară cu versiunea actuală"
+msgstr "Comparați cu versiunea curentă"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:67
 msgid "Connections to restore"
@@ -9839,7 +9839,7 @@ msgstr "Nu s-au constatat diferențe."
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:63
 msgid "No saved revisions are available."
-msgstr "Nu există versiuni salvate disponibile."
+msgstr "Nu există revizii salvate."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:57
 msgid "Not uploaded to filestore"
@@ -9876,7 +9876,7 @@ msgstr "Păstrați parola de criptare a copiilor de siguranță într-o locație
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:4
 msgid "Recent revisions"
-msgstr "Revizuiri recente"
+msgstr "Revizii recente"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:78
 msgid "Recover incoming connections from other pages"
@@ -9901,7 +9901,7 @@ msgstr "Eliminat"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:13
 msgid "Restore an earlier revision"
-msgstr "Restaurează o versiune anterioară"
+msgstr "Restaurați o revizie anterioară"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:34
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:37
@@ -9923,12 +9923,12 @@ msgstr "Restaurați pagina"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:17
 msgid "Restore page…"
-msgstr "Reîncarcă pagina…"
+msgstr "Restaurați pagina…"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:12
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:93
 msgid "Restore revision"
-msgstr "Restaurează revizia"
+msgstr "Restaurați revizia"
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:11
 msgid "Restoring this version can replace the media currently attached to the page."
@@ -9936,7 +9936,7 @@ msgstr "Restaurarea acestei versiuni poate înlocui conținutul media atașat î
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:52
 msgid "Retention"
-msgstr "Retenție"
+msgstr "Perioada de păstrare"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_content_publish.tpl:6
 msgid "Revert to an earlier revision of this page."
@@ -9989,7 +9989,7 @@ msgstr "Selectați un grup de conținut"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:34
 msgid "Select a revision"
-msgstr "Selectați o versiune"
+msgstr "Selectați o revizie"
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:118
 msgid "Select valid replacements for the missing references before restoring this page."
@@ -10091,7 +10091,7 @@ msgstr "Imaginea de previzualizare salvată pentru această versiune nu mai este
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:41
 msgid "This is the only available revision."
-msgstr "Aceasta este singura versiune disponibilă."
+msgstr "Aceasta este singura revizie disponibilă."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:12
 msgid "This replaces the current page with the selected revision. Earlier revisions remain in the history."
