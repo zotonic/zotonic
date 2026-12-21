@@ -68,6 +68,7 @@ Available Model API Paths
     new_totp_image_url/2,
 
     totp_disable/2,
+    remove_totp/2,
     totp_set/3
 
 ]).
@@ -251,6 +252,20 @@ user_group_mode(Context) ->
             end;
         false ->
             0
+    end.
+
+%% The event handler checks permission and fresh proof. Administrative
+%% recovery must invalidate sessions even without the passkey module.
+-spec remove_totp(pos_integer(), z:context()) -> ok.
+remove_totp(User, Context) ->
+    case z_acl:user(Context) of
+        User -> totp_disable(User, Context);
+        _ ->
+            ok = z_db:transaction(fun(Ctx) ->
+                ok = totp_disable(User, Ctx),
+                z_auth_generation:invalidate(User, Ctx)
+            end, Context),
+            z_notifier:notify_sync({auth_recovered, User, totp}, Context)
     end.
 
 %% @doc Remove the totp tokens and disable totp for the user

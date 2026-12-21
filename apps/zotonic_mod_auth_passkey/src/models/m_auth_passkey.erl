@@ -215,7 +215,7 @@ insert(Credential, Name, Context) ->
         {ok, Limit} ?= z_auth_passkey:max_credentials(Context),
         ok ?= check_name(Name),
         ok ?= validate(Credential, RpId),
-        Result = z_db:transaction(fun(Ctx) ->
+        write(UserId, fun(Ctx) ->
             %% Serialize the quota check and insert on this account's handle.
             HandleHex = z_db:q1("
                 select encode(user_handle, 'hex') from auth_passkey_user
@@ -224,11 +224,21 @@ insert(Credential, Name, Context) ->
                 false -> {error, wrong_owner};
                 true -> insert_locked(UserId, Credential, Name, Limit, Ctx)
             end
-        end, Context),
-        case Result of
-            {rollback, _} -> {error, database};
-            Other -> Other
+        end, Context)
+    end.
+
+%% Preserve the generation checked at the start of management until
+%% the credential write has committed, including rename and removal.
+write(User, Fun, Context) ->
+    Generation = z_auth_generation:snapshot(Context),
+    case z_db:transaction(fun(Ctx) ->
+        maybe
+            ok ?= z_auth_generation:guard(User, Generation, Ctx),
+            Fun(Ctx)
         end
+    end, Context) of
+        {rollback, _} -> {error, database};
+        Result -> Result
     end.
 
 validate(#{type := <<"public-key">>, rp_id := RpId, user_handle := <<_:256>>,
@@ -286,12 +296,14 @@ rename(Id, Name, Context) when is_integer(Id), Id > 0, Id =< 2147483647 ->
     maybe
         {ok, UserId, RpId} ?= owner(write, Context),
         ok ?= check_name(Name),
-        case z_db:q("update auth_passkey set name=$4
-                     where id=$1 and rsc_id=$2 and rp_id=$3 and revoked is null",
-                    [Id, UserId, RpId, Name], Context) of
-            1 -> ok;
-            0 -> {error, enoent}
-        end
+        write(UserId, fun(Ctx) ->
+            case z_db:q("update auth_passkey set name=$4
+                         where id=$1 and rsc_id=$2 and rp_id=$3 and revoked is null",
+                        [Id, UserId, RpId, Name], Ctx) of
+                1 -> ok;
+                0 -> {error, enoent}
+            end
+        end, Context)
     end;
 rename(_, _, _) -> {error, enoent}.
 
@@ -301,7 +313,7 @@ rename(_, _, _) -> {error, enoent}.
 revoke(Id, Context) when is_integer(Id), Id > 0, Id =< 2147483647 ->
     maybe
         {ok, UserId, RpId} ?= owner(write, Context),
-        Result = z_db:transaction(fun(Ctx) ->
+        Result = write(UserId, fun(Ctx) ->
             z_db:q("select rsc_id from auth_passkey_user where rsc_id=$1 and rp_id=$2 for update",
                    [UserId, RpId], Ctx),
             case z_db:q("select id from auth_passkey
@@ -318,7 +330,6 @@ revoke(Id, Context) when is_integer(Id), Id > 0, Id =< 2147483647 ->
             ok ->
                 _ = mod_auth_passkey:invalidate_user(UserId, Context),
                 ok;
-            {rollback, _} -> {error, database};
             Error -> Error
         end
     end;

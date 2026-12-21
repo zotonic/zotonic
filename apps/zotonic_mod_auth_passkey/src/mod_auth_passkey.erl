@@ -122,6 +122,13 @@ the same Cotonic session, validated authentication cookie and account.
 Email signup uses signed form postbacks on the anonymous MQTT bridge.
 Its challenges are bound to the session, client and verified email.
 
+Discoverable login challenges capture the site's authentication generation
+before the account is known. The verifier checks the identified account's
+last invalidation under a database lock. Registration and second-factor
+completion also retain the generation from the original proof. Recovery
+therefore rejects outstanding attempts for that account while other accounts
+can finish their own ceremonies.
+
 Each site supports 1024 sessions with four outstanding ceremonies
 each. Issuance is limited to 12 requests per authentication cookie and 120
 per peer per minute. Email signup uses the session for the cookie budget. This budget is independent of username-based login
@@ -157,17 +164,17 @@ operator must ensure the site hostname is a domain under their control.
 ]).
 
 -export([manage_schema/2, start_link/1, init/1, handle_call/3, handle_cast/2, handle_info/2, format_status/1]).
--export([issue_challenge/3, take_challenge/3, has_session/1, invalidate_user/2]).
+-export([issue_challenge/3, take_challenge/3, take_bound/3, has_session/1, invalidate_user/2]).
 -export([pid_observe_identity_update_done/3, pid_observe_m_config_update/3]).
 -export([observe_signup_passkey/2]).
 -export([observe_auth_second_factor/2, second_factor_options/2, take_second_factor/2]).
--export([observe_rsc_delete/2, observe_rsc_merge/2, observe_auth_account_removed/2, observe_auth_recovered/2]).
+-export([observe_auth_invalidating/2, observe_rsc_merge/2, observe_auth_account_removed/2, observe_auth_recovered/2]).
 -export_type([purpose/0]).
 
 -type purpose() :: registration | {signup, binary()} | login | reauthentication | {second_factor, pos_integer()}.
 -type expected() :: webauthn:expected() | webauthn:authentication_options().
 
--record(entry, {expires, purpose, user_id, expected, public, factor_version}).
+-record(entry, {expires, purpose, user_id, expected, generation, public, factor_version}).
 -record(state, {pending = #{}, rates = #{}}).
 
 -define(MAX_SESSIONS, 1024).
@@ -192,6 +199,7 @@ issue_challenge(Purpose, Options, Context) when is_map(Options) ->
         ok ?= call(Pid, {admit, Device, m_req:get(peer_ip, Context)}),
         {ok, Timeout} ?= z_auth_passkey:challenge_timeout(Context),
         {ok, RP} ?= z_auth_passkey:rp(Context),
+        Generation = z_auth_generation:snapshot(Context),
         {ok, Public, Expected} ?= z_auth_passkey:options(Purpose, Options, RP, Context),
         <<_:256>> = Random ?= webauthn_client_data:challenge(),
         Id = base64:encode(Random, #{mode => urlsafe, padding => false}),
@@ -202,7 +210,7 @@ issue_challenge(Purpose, Options, Context) when is_map(Options) ->
         BrowserTimeout = min(maps:get(<<"timeout">>, Public), Timeout * 1000),
         Options1 = Public#{<<"timeout">> := BrowserTimeout},
         Entry0 = #entry{expires = now_ms() + Timeout * 1000, purpose = Purpose,
-                        user_id = UserId, expected = Expected},
+                        user_id = UserId, expected = Expected, generation = Generation},
         Entry = case Purpose of
             {second_factor, _} ->
                 Entry0#entry{public = Options1, factor_version = factor_version(UserId, Context)};
@@ -216,15 +224,23 @@ issue_challenge(_, _, _) -> {error, invalid_options}.
 %% @doc Consume before decoding or verifying the browser response. No failure
 %% path restores a challenge. A different session cannot consume this one.
 -spec take_challenge(binary(), purpose(), z:context()) -> {ok, expected()} | {error, term()}.
-take_challenge(Id, Purpose, Context) when is_binary(Id), byte_size(Id) =:= 43 ->
+take_challenge(Id, Purpose, Context) ->
+    maybe
+        {ok, Expected, _} ?= take_bound(Id, Purpose, Context),
+        {ok, Expected}
+    end.
+
+-spec take_bound(binary(), purpose(), z:context()) ->
+    {ok, expected(), non_neg_integer()} | {error, term()}.
+take_bound(Id, Purpose, Context) when is_binary(Id), byte_size(Id) =:= 43 ->
     maybe
         {ok, Session, _} ?= binding(Purpose, Context),
         {ok, Pid} ?= server(Context),
-        {ok, #entry{user_id = Owner, expected = Expected}} ?= call(Pid, {take, Session, Id, Purpose}),
+        {ok, #entry{user_id = Owner, expected = Expected, generation = Generation}} ?= call(Pid, {take, Session, Id, Purpose}),
         ok ?= z_auth_passkey:check_expected(Purpose, Owner, Expected, Context),
-        {ok, Expected}
+        {ok, Expected, Generation}
     end;
-take_challenge(_, _, _) -> {error, invalid_challenge}.
+take_bound(_, _, _) -> {error, invalid_challenge}.
 
 %% Only called for an anonymous password login awaiting a TOTP code.
 %% Keep allowCredentials out of the MQTT-rendered form.
@@ -254,16 +270,16 @@ second_factor_options(_, _) -> {error, invalid_challenge}.
 
 %% Recover the password-verified account from the consumed entry, never
 %% from the browser, even when the authenticator supplies a user handle.
--spec take_second_factor(binary(), z:context()) -> {ok, pos_integer(), expected()} | {error, term()}.
+-spec take_second_factor(binary(), z:context()) -> {ok, pos_integer(), expected(), non_neg_integer()} | {error, term()}.
 take_second_factor(Ref, Context) when is_binary(Ref), byte_size(Ref) =:= 43 ->
     maybe
         {ok, Session, _} ?= binding(Context),
         {ok, Pid} ?= server(Context),
         {ok, #entry{purpose = {second_factor, User} = Purpose, expected = Expected,
-                    factor_version = Version}} ?= call(Pid, {take, Session, Ref, second_factor}),
+                    factor_version = Version, generation = Generation}} ?= call(Pid, {take, Session, Ref, second_factor}),
         ok ?= z_auth_passkey:check_expected(Purpose, User, Expected, Context),
         case Version =/= undefined andalso Version =:= factor_version(User, Context) of
-            true -> {ok, User, Expected};
+            true -> {ok, User, Expected, Generation};
             false -> {error, invalid_challenge}
         end
     end;
@@ -318,8 +334,9 @@ invalidate_user(UserId, Context) when is_integer(UserId), UserId > 0 ->
         call(Pid, {invalidate, UserId})
     end.
 
-observe_rsc_delete(#rsc_delete{id = User}, Context) ->
-    z_auth_passkey_recovery:deleted(User, Context).
+observe_auth_invalidating({auth_invalidating, User}, Context) ->
+    _ = invalidate_user(User, Context),
+    ok.
 
 observe_rsc_merge(#rsc_merge{winner_id = Winner, loser_id = Loser}, Context) ->
     z_auth_passkey_recovery:merge(Winner, Loser, Context).

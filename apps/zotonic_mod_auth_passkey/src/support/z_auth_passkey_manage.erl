@@ -19,7 +19,7 @@ handle(#{<<"cmd">> := <<"admin_revoke">>, <<"user_id">> := User,
     end;
 handle(Request, Origin, Context) ->
     case mod_auth_passkey:has_session(Context) andalso m_auth_passkey:can_manage(Context) of
-        true -> command(Request, Origin, Context);
+        true -> command(Request, Origin, z_auth_generation:bind(z_auth_generation:snapshot(Context), Context));
         false -> {error, eacces}
     end.
 
@@ -43,11 +43,12 @@ command(#{<<"cmd">> := <<"begin">>} = Request, Origin, Context) ->
     end;
 command(#{<<"cmd">> := <<"finish">>, <<"challenge_id">> := Id} = Request, Origin, Context) ->
     maybe
-        {ok, Expected} ?= mod_auth_passkey:take_challenge(Id, registration, Context),
+        {ok, Expected, Generation} ?= mod_auth_passkey:take_bound(Id, registration, Context),
+        Bound = z_auth_generation:bind(Generation, Context),
         ok ?= check_origin(Origin, Expected),
         {ok, Response} ?= z_auth_passkey_json:registration(maps:get(<<"credential">>, Request, undefined)),
         {ok, Credential} ?= webauthn:verify_registration(Response, Expected#{origins := [Origin]}),
-        {ok, Row} ?= m_auth_passkey:insert(Credential, maps:get(<<"name">>, Request, <<>>), Context),
+        {ok, Row} ?= m_auth_passkey:insert(Credential, maps:get(<<"name">>, Request, <<>>), Bound),
         changed(added, Row, Context)
     end;
 command(#{<<"cmd">> := <<"rename">>, <<"id">> := Id, <<"name">> := Name} = Request, Origin, Context)
@@ -74,7 +75,7 @@ check_origin(Origin, #{origins := Origins}) ->
 owner_proof(#{<<"credential">> := _} = Request, Origin, Context) ->
     case m_auth_passkey:passwordless(Context)
             andalso z_auth_passkey_login:reauthenticate(Request, Origin, Context) of
-        {ok, User} -> {ok, m_identity:get_username(User, Context)};
+        {ok, User, _} -> {ok, m_identity:get_username(User, Context)};
         _ -> {error, reauthenticate}
     end;
 owner_proof(Request, _, Context) ->

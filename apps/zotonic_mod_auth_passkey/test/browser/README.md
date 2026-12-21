@@ -32,8 +32,11 @@ then tries to clear TOTP with an incorrect password, retries with the correct
 one and checks that the owner session closes. The Erlang tests
 check the resulting database records. No physical key is needed.
 
-Two recovery scenarios use separate Chrome browser contexts for the old
-session and the recovery action. The password reset test uses a disposable
+Chrome recovery scenarios use separate browser contexts for the old
+session and the recovery action. A third, anonymous context signs a login
+assertion before password recovery. It submits the held assertion after
+recovery and checks that the session remains anonymous.
+The password reset test uses a disposable
 link captured from the verified address’s mocked email, races two submissions,
 checks that exactly one succeeds, rejects a later replay and signs
 back in with the retained passkey. The test temporarily disables the

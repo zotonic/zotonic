@@ -15,30 +15,30 @@ start(Context) ->
 
 %% Take the challenge before interpreting any assertion fields. Neither
 %% account identifiers nor verification policy come from the login form.
--spec verify(map(), binary(), z:context()) -> {ok, pos_integer()} | {error, term()}.
+-spec verify(map(), binary(), z:context()) -> {ok, pos_integer(), non_neg_integer()} | {error, term()}.
 verify(Request, Origin, Context) ->
     verify(login, Request, Origin, Context).
 
--spec verify_second_factor(map(), binary(), z:context()) -> {ok, pos_integer()} | {error, term()}.
+-spec verify_second_factor(map(), binary(), z:context()) -> {ok, pos_integer(), non_neg_integer()} | {error, term()}.
 verify_second_factor(Request, Origin, Context) ->
     verify(second_factor, Request, Origin, Context).
 
 %% A fresh owner assertion proves a management action. Never issue a
 %% session or consume a discoverable login challenge here.
--spec reauthenticate(map(), binary(), z:context()) -> {ok, pos_integer()} | {error, term()}.
+-spec reauthenticate(map(), binary(), z:context()) -> {ok, pos_integer(), non_neg_integer()} | {error, term()}.
 reauthenticate(Request, Origin, Context) ->
     verify(reauthentication, Request, Origin, Context).
 
 take(reauthentication, Id, Context) ->
     maybe
         true ?= m_auth_passkey:can_manage(Context),
-        {ok, Expected} ?= mod_auth_passkey:take_challenge(Id, reauthentication, Context),
-        {ok, z_acl:user(Context), Expected}
+        {ok, Expected, Generation} ?= mod_auth_passkey:take_bound(Id, reauthentication, Context),
+        {ok, z_acl:user(Context), Expected, Generation}
     end;
 take(login, Id, Context) ->
     maybe
-        {ok, Expected} ?= mod_auth_passkey:take_challenge(Id, login, Context),
-        {ok, undefined, Expected}
+        {ok, Expected, Generation} ?= mod_auth_passkey:take_bound(Id, login, Context),
+        {ok, undefined, Expected, Generation}
     end;
 take(second_factor, Id, Context) ->
     mod_auth_passkey:take_second_factor(Id, Context).
@@ -46,7 +46,7 @@ take(second_factor, Id, Context) ->
 verify(Mode, #{<<"challenge_id">> := Id} = Request, Origin, Context) ->
     maybe
         true ?= Mode =:= reauthentication orelse z_acl:user(Context) =:= undefined,
-        {ok, Owner, #{rp_id := RpId, origins := Origins} = Expected} ?= take(Mode, Id, Context),
+        {ok, Owner, #{rp_id := RpId, origins := Origins} = Expected, Generation} ?= take(Mode, Id, Context),
         true ?= lists:member(Origin, Origins),
         Credential = maps:get(<<"credential">>, Request, undefined),
         {ok, Assertion} ?= z_auth_passkey_json:assertion(Credential, maps:get(user_handle, Expected, undefined)),
@@ -58,14 +58,27 @@ verify(Mode, #{<<"challenge_id">> := Id} = Request, Origin, Context) ->
         Username = m_identity:get_username(User, Context),
         true ?= is_binary(Username) andalso Username =/= <<>>,
         ok ?= policy(Mode, User, Username, Request, Context),
-        ok ?= m_auth_passkey:record_login(Stored, Verified, Context),
+        ok ?= record_login(User, Generation, Stored, Verified, Context),
         z_notifier:notify_sync(#auth_checked{id = User, username = Username, is_accepted = true}, Context),
-        {ok, User}
+        {ok, User, Generation}
     else
         {error, _} = Error -> Error;
         _ -> {error, invalid_credential}
     end;
 verify(_, _, _, _) -> {error, invalid_challenge}.
+
+%% The challenge predates account discovery. Recheck under the same lock
+%% as recovery before recording a successful assertion.
+record_login(User, Generation, Stored, Verified, Context) ->
+    case z_db:transaction(fun(Ctx) ->
+        maybe
+            ok ?= z_auth_generation:guard(User, Generation, Ctx),
+            m_auth_passkey:record_login(Stored, Verified, Ctx)
+        end
+    end, Context) of
+        {rollback, _} -> {error, database};
+        Result -> Result
+    end.
 
 policy(Mode, User, Username, Request, Context) when Mode =:= login; Mode =:= reauthentication ->
     Code = maps:get(<<"passcode">>, Request, <<>>),

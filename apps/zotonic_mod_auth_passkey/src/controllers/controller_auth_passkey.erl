@@ -60,8 +60,9 @@ dispatch(Request, Origin, Context) ->
         Result -> reply(Result, Context)
     end.
 
-complete({ok, User}, Service, Remember, Context) ->
-    case controller_authentication:logon_verified(User, Service, Remember, Context) of
+complete({ok, User, Generation}, Service, Remember, Context) ->
+    Bound = z_auth_generation:bind(Generation, Context),
+    case controller_authentication:logon_verified(User, Service, Remember, Bound) of
         {#{status := ok, is_authenticated := true}, Ctx} -> reply({ok, #{}}, Ctx);
         _ -> reply({error, failed}, Context)
     end;

@@ -100,11 +100,7 @@ event(#submit{ message={auth2fa_remove, Args} }, Context) ->
         true ->
             case confirm_removal(Id, UserId, Context) of
                 true ->
-                    ok = m_auth2fa:totp_disable(Id, Context),
-                    case Id =/= UserId of
-                        true -> z_notifier:notify_sync({auth_recovered, Id, totp}, Context);
-                        false -> ok
-                    end,
+                    ok = m_auth2fa:remove_totp(Id, Context),
                     z_render:dialog_close(Context);
                 false ->
                     z_render:wire(proplists:get_all_values(onerror, Args), Context)

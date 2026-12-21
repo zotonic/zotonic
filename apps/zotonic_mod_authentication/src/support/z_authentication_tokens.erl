@@ -85,9 +85,10 @@ req_auth_cookie(Context) ->
         undefined ->
             Context;
         AuthCookie ->
-            case decode_auth_token(AuthCookie, Context) of
-                {ok, {UserId, AuthOptions, Expires, ReplayToken}} ->
-                    Context1 = z_acl:logon(UserId, AuthOptions, Context),
+            case decode_session(AuthCookie, Context) of
+                {ok, {UserId, AuthOptions, Expires, ReplayToken}, Generation} ->
+                    Bound = bind_session(UserId, Generation, Context),
+                    Context1 = z_acl:logon(UserId, AuthOptions, Bound),
                     Context2 = z_context:set(auth_expires, Expires, Context1),
                     Context3 = z_context:set(auth_replay_token, ReplayToken, Context2),
                     z_auth:publish_user_session(Context3),
@@ -150,10 +151,10 @@ refresh_auth_cookie(RequestOptions, Context) ->
             set_auth_cookie(undefined, NewAuthOptions, z_replay_token:new_token(), Context);
         AuthCookie ->
             UserId = z_acl:user(Context),
-            case decode_auth_token(AuthCookie, Context) of
-                {ok, {UserId, AuthOptions, _Expires, ReplayToken}} ->
+            case decode_session(AuthCookie, Context) of
+                {ok, {UserId, AuthOptions, _Expires, ReplayToken}, Generation} ->
                     NewAuthOptions = merge_options(RequestOptions, AuthOptions, Context),
-                    set_auth_cookie(UserId, NewAuthOptions, ReplayToken, Context);
+                    set_auth_cookie(UserId, NewAuthOptions, ReplayToken, bind_session(UserId, Generation, Context));
                 {error, _} ->
                     reset_auth_cookie(Context),
                     z_acl:logoff(Context)
@@ -192,7 +193,11 @@ ensure_auth_cookie(Context) ->
     Context :: z:context(),
     AuthToken :: binary().
 encode_auth_token(UserId, Options, ReplayToken, Context) ->
-    Term = {auth, UserId, Options, user_secret(UserId, Context), ReplayToken},
+    Generation = case UserId of
+        undefined -> 0;
+        _ -> z_auth_generation:snapshot(Context)
+    end,
+    Term = {auth, UserId, Options, user_secret(UserId, Context), ReplayToken, Generation},
     ExpTerm = termit:expiring(Term, session_expires(Context)),
     Encoded = termit:encode_base64(ExpTerm, auth_secret(Context)),
     cache_auth_token(Encoded, UserId, ExpTerm, Context),
@@ -206,6 +211,15 @@ encode_auth_token(UserId, Options, ReplayToken, Context) ->
    ReplayToken :: binary(),
    Reason :: term().
 decode_auth_token(AuthCookie, Context) ->
+    case decode_session(AuthCookie, Context) of
+        {ok, Decoded, _} -> {ok, Decoded};
+        Error -> Error
+    end.
+
+bind_session(undefined, _, Context) -> Context;
+bind_session(_, Generation, Context) -> z_auth_generation:bind(Generation, Context).
+
+decode_session(AuthCookie, Context) ->
     case z_depcache:get({auth_token, AuthCookie}, Context) of
         {ok, ExpTerm} ->
             decode_auth_token_1(ExpTerm, Context);
@@ -213,9 +227,9 @@ decode_auth_token(AuthCookie, Context) ->
             case termit:decode_base64(AuthCookie, auth_secret(Context)) of
                 {ok, ExpTerm} ->
                     case decode_auth_token_1(ExpTerm, Context) of
-                        {ok, {UserId, _Options, _Expires, _ReplayToken} = Decoded} ->
+                        {ok, {UserId, _, _, _}, _} = Decoded ->
                             cache_auth_token(AuthCookie, UserId, ExpTerm, Context),
-                            {ok, Decoded};
+                            Decoded;
                         {error, _} = Error ->
                             Error
                     end;
@@ -226,23 +240,27 @@ decode_auth_token(AuthCookie, Context) ->
 
 decode_auth_token_1(ExpTerm, Context) ->
     case termit:check_expired(ExpTerm) of
-        {ok, {auth, UserId, Options, UserSecret, ReplayToken}} when is_binary(UserSecret) ->
-            case z_replay_token:is_spent_token(ReplayToken, Context) of
-                false ->
-                    case user_secret(UserId, Context) of
-                        UserSecret ->
-                            {ok, {UserId, Options, extract_expires(ExpTerm), ReplayToken}};
-                        _ ->
-                            {error, user_secret}
-                    end;
-                true ->
-                    {error, replay}
-            end;
+        {ok, {auth, UserId, Options, Secret, ReplayToken, Generation}} ->
+            check_session(UserId, Options, Secret, ReplayToken, Generation, ExpTerm, Context);
+        {ok, {auth, UserId, Options, Secret, ReplayToken}} ->
+            %% Existing cookies predate the first generation change.
+            check_session(UserId, Options, Secret, ReplayToken, 0, ExpTerm, Context);
         {ok, _} ->
             % Illegal or too old token - skip
             {error, token};
         {error, _} = Error ->
             Error
+    end.
+
+check_session(User, Options, Secret, Token, Generation, ExpTerm, Context) ->
+    case z_replay_token:is_spent_token(Token, Context) of
+        true -> {error, replay};
+        false ->
+            case is_binary(Secret) andalso Secret =:= user_secret(User, Context)
+                    andalso (User =:= undefined orelse z_auth_generation:valid_session(User, Options, Generation, Context)) of
+                true -> {ok, {User, Options, extract_expires(ExpTerm), Token}, Generation};
+                false -> {error, user_secret}
+            end
     end.
 
 cache_auth_token(Encoded, undefined, ExpTerm, Context) ->
@@ -302,9 +320,10 @@ req_autologon_cookie(Context) ->
         undefined ->
             Context;
         AutoLogonCookie ->
-            case decode_autologon_token(AutoLogonCookie, Context) of
+            Bound = z_auth_generation:capture(Context),
+            case decode_autologon_token(AutoLogonCookie, Bound) of
                 {ok, UserId} ->
-                    case z_auth:logon(UserId, Context) of
+                    case z_auth:logon(UserId, Bound) of
                         {ok, Context1} ->
                             ReplayToken = z_replay_token:new_token(),
                             Options = #{
@@ -346,7 +365,8 @@ reset_autologon_cookie(Context) ->
 
 -spec encode_autologon_token( m_rsc:resource_id(), z:context() ) -> binary().
 encode_autologon_token(UserId, Context) ->
-    Term = {autologon, UserId, user_secret(UserId, Context), user_autologon_secret(UserId, Context)},
+    Generation = z_auth_generation:snapshot(Context),
+    Term = {autologon, UserId, user_secret(UserId, Context), user_autologon_secret(UserId, Context), Generation},
     ExpTerm = termit:expiring(Term, autologon_expires(Context)),
     termit:encode_base64(ExpTerm, autologon_secret(Context)).
 
@@ -355,15 +375,11 @@ decode_autologon_token(AutoLogonCookie, Context) ->
     case termit:decode_base64(AutoLogonCookie, autologon_secret(Context)) of
         {ok, ExpTerm} ->
             case termit:check_expired(ExpTerm) of
-                {ok, {autologon, UserId, UserSecret, AutoLogonSecret}} ->
-                    US = user_secret(UserId, Context),
-                    AS = user_autologon_secret(UserId, Context),
-                    case {US, AS} of
-                        {UserSecret, AutoLogonSecret} when is_binary(UserSecret), is_binary(AutoLogonSecret) ->
-                            {ok, UserId};
-                        _ ->
-                            {error, user_secret}
-                    end;
+                {ok, {autologon, UserId, Secret, Auto, Generation}} ->
+                    check_secrets(UserId, Secret, Auto, Generation, Context);
+                {ok, {autologon, UserId, Secret, Auto}} ->
+                    check_secrets(UserId, Secret, Auto, 0, Context);
+                {ok, _} -> {error, token};
                 {error, _} = Error ->
                     Error
             end;
@@ -403,55 +419,35 @@ encode_onetime_token(_UserId, undefined, _Context) ->
 encode_onetime_token(_UserId, undefined, _AuthOptions, _Context) ->
     {error, no_session};
 encode_onetime_token(UserId, SId, AuthOptions, Context) ->
-    Term = {onetime, UserId, user_secret(UserId, Context), user_autologon_secret(UserId, Context), SId, AuthOptions},
+    Generation = z_auth_generation:snapshot(Context),
+    Nonce = z_replay_token:issue(?ONETIME_TOKEN_EXPIRE, Context),
+    Term = {onetime, UserId, user_secret(UserId, Context), user_autologon_secret(UserId, Context),
+            SId, AuthOptions, Generation, Nonce},
     ExpTerm = termit:expiring(Term, ?ONETIME_TOKEN_EXPIRE),
     {ok, termit:encode_base64(ExpTerm, autologon_secret(Context))}.
 
--spec decode_onetime_token(OnetimeToken, Context) -> {ok, {UserId, AuthOptions}} | {error, Reason} when
-    OnetimeToken :: binary(),
-    Context :: z:context(),
-    UserId :: m_rsc:resource_id(),
-    AuthOptions :: map(),
-    Reason :: term().
+-spec decode_onetime_token(binary(), z:context()) -> {ok, {pos_integer(), map()}} | {error, term()}.
 decode_onetime_token(OnetimeToken, Context) ->
-    case termit:decode_base64(OnetimeToken, autologon_secret(Context)) of
-        {ok, ExpTerm} ->
-            {ok, SId} = z_context:session_id(Context),
-            case termit:check_expired(ExpTerm) of
-                {ok, {onetime, UserId, UserSecret, AutoLogonSecret, SId, AuthOptions}} ->
-                    US = user_secret(UserId, Context),
-                    AS = user_autologon_secret(UserId, Context),
-                    case {US, AS} of
-                        {UserSecret, AutoLogonSecret} when is_binary(UserSecret), is_binary(AutoLogonSecret) ->
-                            {ok, {UserId, AuthOptions}};
-                        _ ->
-                            {error, user_secret}
-                    end;
-                {ok, _Unexpected} ->
-                    ?LOG_ERROR(#{
-                        text => <<"authentication: one-time token mismatch">>,
-                        in => zotonic_mod_authentication,
-                        result => error,
-                        reason => token_mismatch
-                    }),
-                    {error, mismatch};
-                {error, Reason} = Error ->
-                    ?LOG_ERROR(#{
-                        text => <<"authentication: token expired error">>,
-                        in => zotonic_mod_authentication,
-                        result => error,
-                        reason => Reason
-                    }),
-                    Error
-            end;
-        {error, Reason}  = Error ->
-            ?LOG_WARNING(#{
-                text => <<"authentication: token decode error">>,
-                in => zotonic_mod_authentication,
-                result => error,
-                reason => Reason
-            }),
-            Error
+    maybe
+        {ok, SId} ?= z_context:session_id(Context),
+        {ok, ExpTerm} ?= termit:decode_base64(OnetimeToken, autologon_secret(Context)),
+        {ok, {onetime, User, Secret, Auto, SId, Options, Generation, Nonce}} ?= termit:check_expired(ExpTerm),
+        {ok, User} ?= check_secrets(User, Secret, Auto, Generation, Context),
+        true ?= z_replay_token:consume(Nonce, Context),
+        {ok, {User, Options}}
+    else
+        false -> {error, replay};
+        {error, _} = Error -> Error;
+        _ -> {error, mismatch}
+    end.
+
+check_secrets(User, Secret, Auto, Generation, Context) ->
+    case is_binary(Secret) andalso is_binary(Auto)
+         andalso Secret =:= user_secret(User, Context)
+         andalso Auto =:= user_autologon_secret(User, Context)
+         andalso z_auth_generation:valid(User, Generation, Context) of
+        true -> {ok, User};
+        false -> {error, user_secret}
     end.
 
 

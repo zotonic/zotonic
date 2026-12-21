@@ -74,11 +74,13 @@ async function chromePage(chrome, origin) {
     await page("Network.enable");
     await page("Network.setBlockedURLs", {urls: ["*maskable_icon*", "*manifest.json*"]});
     await page("WebAuthn.enable", {enableUI: false});
-    await page("WebAuthn.addVirtualAuthenticator", {options: {
+    const addAuthenticator = () => page("WebAuthn.addVirtualAuthenticator", {options: {
         protocol: "ctap2", transport: "internal", hasResidentKey: true,
         hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true
     }});
-    const switchContext = async () => {
+    const {authenticatorId} = await addAuthenticator();
+    const switchContext = async (syncKey = false) => {
+        const key = syncKey && (await page("WebAuthn.getCredentials", {authenticatorId})).credentials[0];
         const ownerSession = sessionId;
         const {browserContextId} = await send("Target.createBrowserContext");
         const other = await send("Target.createTarget", {url: "about:blank", browserContextId});
@@ -86,6 +88,11 @@ async function chromePage(chrome, origin) {
         await page("Page.enable");
         await page("Network.enable");
         await page("Network.setBlockedURLs", {urls: ["*maskable_icon*", "*manifest.json*"]});
+        if (syncKey) {
+            await page("WebAuthn.enable", {enableUI: false});
+            const otherAuthenticator = await addAuthenticator();
+            await page("WebAuthn.addCredential", {...otherAuthenticator, credential: key});
+        }
         return async () => {
             sessionId = ownerSession;
             await send("Target.disposeBrowserContext", {browserContextId});
@@ -215,9 +222,27 @@ async function test(browser, profile, {origin, username, password, passcode, rec
             assert.equal(await evaluate(() => !!document.querySelector("#passkey-recovery")), false);
         }
         await visit("/robots.txt");
-        const restore = await switchContext();
+        const restore = await switchContext(!!reset);
         await visit("/robots.txt");
+        let resumeLogin;
         if (reset) {
+            // Sign a discoverable login in a separate anonymous session.
+            // Hold the response while a third session resets the password.
+            await visit("/logon");
+            await evaluate(async () => {
+                const post = async body => (await fetch("/zotonic-passkey", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json", "X-Zotonic-Passkey": "1"},
+                    body: JSON.stringify(body)
+                })).json();
+                const {challenge_id, publicKey} = await post({cmd: "login_begin"});
+                const key = await navigator.credentials.get({
+                    publicKey: PublicKeyCredential.parseRequestOptionsFromJSON(publicKey)
+                });
+                window.finishPendingLogin = () => post({cmd: "login_finish", challenge_id, credential: key.toJSON()});
+            });
+            resumeLogin = await switchContext();
+            await visit("/robots.txt");
             const submitReset = () => evaluate(async (username, password, secret) => {
                 const response = await fetch("/zotonic-auth", {
                     method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
@@ -247,6 +272,11 @@ async function test(browser, profile, {origin, username, password, passcode, rec
             assert.equal(await evaluate(() => document.querySelector("#recovery-done").hidden), false);
         }
         assert.equal((await auth("status"))[0], true);
+        if (resumeLogin) {
+            await resumeLogin();
+            assert.equal(await evaluate(async () => (await window.finishPendingLogin()).error), "invalid_challenge");
+            assert.equal((await auth("status"))[0], false, "Pending login survived password recovery");
+        }
         await restore();
         assert.equal((await auth("status"))[0], false, "Owner session survived recovery");
     };

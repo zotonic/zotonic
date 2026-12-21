@@ -455,7 +455,7 @@ send_password_reset_email(Email, Vars, Context) ->
 %% links always carry the identity that authorized delivery.
 -spec set_reminder_secret(m_rsc:resource_id(), z:context()) -> binary().
 set_reminder_secret(Id, Context) ->
-    set_reminder_secret(Id, expired_password, Context).
+    set_reminder_secret(Id, {expired_password, z_auth_generation:snapshot(Context)}, Context).
 
 set_reminder_secret(Id, Proof, Context) ->
     Code = binary:encode_hex(crypto:strong_rand_bytes(24), lowercase),
@@ -477,7 +477,11 @@ get_by_reminder_secret(Code, Context) ->
            and modified > clock_timestamp() - $2::integer * interval '1 second'
          for update", [Code, MaxAge], Context)
     of
-        {UserId, expired_password} -> {ok, UserId};
+        {UserId, {expired_password, Generation}} ->
+            case z_auth_generation:valid(UserId, Generation, Context) of
+                true -> {ok, UserId};
+                false -> undefined
+            end;
         {UserId, {email, Id, Address}} ->
             case z_db:q1(
                 "select true from identity where id=$1 and rsc_id=$2 and type='email'
@@ -492,21 +496,24 @@ get_by_reminder_secret(Code, Context) ->
 
 %% @doc If authentication was possible, then return auth tokens and cookie url.
 -spec auth_tokens( map(), z:context() ) -> {ok, map()} | {error, term()}.
-auth_tokens( #{ <<"username">> := Username, <<"password">> := Password } = QArgs, Context) ->
-    case m_identity:check_username_pw(Username, Password, QArgs, Context) of
-        {ok, UserId} ->
-            UserSecret = user_auth_key(UserId, Context),
-            {ok, #{
-                <<"auth">> => #{
-                    <<"token">> => auth_token(UserId, UserSecret, Context)
-                },
-                <<"cookie">> => #{
-                    <<"token">> => cookie_token(UserId, UserSecret, Context),
-                    <<"url">> => cookie_url(Context)
-                }
-            }};
-        {error, _} = Error ->
-            Error
+auth_tokens( #{ <<"username">> := Username, <<"password">> := Password } = QArgs, Context0) ->
+    Context = z_auth_generation:capture(Context0),
+    maybe
+        {ok, UserId} ?= m_identity:check_username_pw(Username, Password, QArgs, Context),
+        true ?= z_auth_generation:valid(UserId, z_auth_generation:snapshot(Context), Context),
+        UserSecret = user_auth_key(UserId, Context),
+        {ok, #{
+            <<"auth">> => #{
+                <<"token">> => auth_token(UserId, UserSecret, Context)
+            },
+            <<"cookie">> => #{
+                <<"token">> => cookie_token(UserId, UserSecret, Context),
+                <<"url">> => cookie_url(Context)
+            }
+        }}
+    else
+        false -> {error, password};
+        {error, _} = Error -> Error
     end.
 
 
@@ -544,11 +551,12 @@ site_auth_key(Context) ->
 decode_token(Token, Context) ->
     try
         <<1, Hash:32/binary, Payload/binary>> = base64:decode(Token),
-        {Type, UserId, Timestamp} = decode_payload(Payload),
+        {Type, UserId, Timestamp, Generation} = decode_payload(Payload),
         SiteSecret = site_auth_key(Context),
         UserSecret = user_auth_key(UserId, Context),
         HashCheck = z_crypto:auth_hash(SiteSecret, UserSecret, Payload),
         true = equal(Hash, HashCheck),
+        true = z_auth_generation:valid(UserId, Generation, Context),
         {ok, {Type, UserId, Timestamp}}
     catch
         error:_ ->
@@ -556,9 +564,13 @@ decode_token(Token, Context) ->
     end.
 
 decode_payload(<<"cookie", 1, UserId:32, Timestamp:64/big-unsigned-integer, _Nonce1:64>>) ->
-    {cookie, UserId, Timestamp};
+    {cookie, UserId, Timestamp, 0};
 decode_payload(<<"auth", 1, UserId:32, Timestamp:64/big-unsigned-integer, _Nonce1:64>>) ->
-    {auth, UserId, Timestamp}.
+    {auth, UserId, Timestamp, 0};
+decode_payload(<<"cookie", 2, UserId:32, Timestamp:64, _Nonce:64, Generation:64>>) ->
+    {cookie, UserId, Timestamp, Generation};
+decode_payload(<<"auth", 2, UserId:32, Timestamp:64, _Nonce:64, Generation:64>>) ->
+    {auth, UserId, Timestamp, Generation}.
 
 
 
@@ -600,7 +612,8 @@ cookie_token(UserId, Context) when is_integer(UserId) ->
 cookie_token(UserId, UserSecret, Context) when is_integer(UserId) ->
     Timestamp = z_datetime:timestamp(),
     Nonce1 = z_ids:number(),
-    Payload = <<"cookie", 1, UserId:32, Timestamp:64/big-unsigned-integer, Nonce1:64>>,
+    Generation = z_auth_generation:snapshot(Context),
+    Payload = <<"cookie", 2, UserId:32, Timestamp:64, Nonce1:64, Generation:64>>,
     encode_payload_v1(Payload, UserSecret, Context).
 
 %% @doc Return a token that can be used to logon a user. The token is only valid
@@ -613,7 +626,8 @@ auth_token(UserId, Context) when is_integer(UserId) ->
 auth_token(UserId, UserSecret, Context) when is_integer(UserId) ->
     Timestamp = z_datetime:timestamp(),
     Nonce1 = z_ids:number(),
-    Payload = <<"auth", 1, UserId:32, Timestamp:64/big-unsigned-integer, Nonce1:64>>,
+    Generation = z_auth_generation:snapshot(Context),
+    Payload = <<"auth", 2, UserId:32, Timestamp:64, Nonce1:64, Generation:64>>,
     encode_payload_v1(Payload, UserSecret, Context).
 
 %% @doc Encode the payload to base64 string that can be included in the returned value.

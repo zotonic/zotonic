@@ -467,13 +467,9 @@ delete_username(?ACL_ADMIN_USER_ID, Context) ->
 delete_username(RscId, Context) when is_integer(RscId) ->
     case is_allowed_set_username(RscId, Context)  of
         true ->
-            z_db:q(
-                "delete from identity where rsc_id = $1 and type in ('username_pw', 'auth_autologon_secret')",
-                [RscId],
-                Context
-            ),
-            notify(RscId, delete, <<"username_pw">>, undefined, undefined, Context),
-            ok;
+            ok = z_db:transaction(fun(Ctx) ->
+                delete_by_type(RscId, username_pw, Ctx)
+            end, Context);
         false ->
             {error, eacces}
     end;
@@ -753,7 +749,14 @@ set_username_pw_1(false, Id, Username, Password, Context) when is_integer(Id) ->
 
 set_username_pw_2(Id, Username, Password, Context) when is_integer(Id) ->
     Hash = hash(Password),
-    case z_db:transaction(fun(Ctx) -> set_username_pw_trans(Id, Username, Hash, Ctx) end, Context) of
+    case z_db:transaction(fun(Ctx) ->
+        case set_username_pw_trans(Id, Username, Hash, Ctx) of
+            {ok, _} = Result ->
+                ok = reset_auth_tokens(Id, Ctx),
+                Result;
+            Error -> Error
+        end
+    end, Context) of
         {ok, S} ->
             Action = case S of
                 new ->
@@ -787,7 +790,6 @@ set_username_pw_2(Id, Username, Password, Context) when is_integer(Id) ->
                         Context),
                     update
             end,
-            reset_auth_tokens(Id, Context),
             notify(Id, Action, <<"username_pw">>, Username, true, Context),
             ok;
         {rollback, {error, _} = Error} ->
@@ -890,7 +892,9 @@ notify(RscId, Action, Type, Key, IsVerified, Context) ->
     Type1 = z_convert:to_binary(Type),
     % Complete credential cleanup before the username can be reused.
     case {Action, Type1} of
-        {delete, <<"username_pw">>} -> z_notifier:notify_sync({auth_account_removed, RscId}, Context);
+        {delete, <<"username_pw">>} ->
+            ok = reset_auth_tokens(RscId, Context),
+            z_notifier:notify_sync({auth_account_removed, RscId}, Context);
         _ -> ok
     end,
     z_mqtt:publish(
@@ -1351,13 +1355,14 @@ check_email_pw1([Idn | Rest], Email, Password, Context) ->
 %%      This invalidates all authentication cookies.
 -spec reset_auth_tokens( m_rsc:resource_id(), z:context() )  -> ok.
 reset_auth_tokens(UserId, Context) ->
-    z_db:transaction(
-        fun(Ctx) ->
-            delete_by_type(UserId, auth_autologon_secret, Ctx),
-            delete_by_type(UserId, auth_secret, Ctx),
-            ok
-        end,
-        Context).
+    case z_notifier:first({auth_invalidate, UserId}, Context) of
+        undefined ->
+            %% Core can run without an authentication provider.
+            ok = delete_by_type(UserId, auth_autologon_secret, Context),
+            ok = delete_by_type(UserId, auth_secret, Context),
+            delete_by_type(UserId, logon_reminder_secret, Context);
+        ok -> ok
+    end.
 
 
 %% @doc Fetch a specific identity entry.
@@ -1942,6 +1947,9 @@ merge(WinnerId, LoserId, Context) ->
     case z_acl:rsc_editable(WinnerId, Context) andalso z_acl:rsc_editable(LoserId, Context) of
         true ->
             F = fun(Ctx) ->
+                %% Invalidate both sides before moving any login identities.
+                lists:foreach(fun(Id) -> ok = reset_auth_tokens(Id, Ctx) end,
+                              lists:usort([m_rsc:rid(WinnerId, Ctx), m_rsc:rid(LoserId, Ctx)])),
                 % Move all identities to the winner, except for duplicate type+key combinations
                 LoserIdns = z_db:q("select type, key, id from identity where rsc_id = $1",
                     [m_rsc:rid(LoserId, Context)], Ctx),
@@ -1967,12 +1975,13 @@ merge(WinnerId, LoserId, Context) ->
                 case proplists:is_defined(<<"username_pw">>, AddIdns) of
                     true ->
                         z_db:q("update rsc set creator_id = id where id = $1 and creator_id <> id",
-                            [m_rsc:rid(WinnerId, Context)], Context);
+                            [m_rsc:rid(WinnerId, Ctx)], Ctx),
+                        ok;
                     false ->
                         ok
                 end
             end,
-            z_db:transaction(F, Context),
+            ok = z_db:transaction(F, Context),
             z_depcache:flush({idn, LoserId}, Context),
             z_depcache:flush({idn, WinnerId}, Context),
             z_mqtt:publish(
@@ -2186,10 +2195,16 @@ check_hash(RscId, Username, Password, Hash, Context) ->
     },
     case z_notifier:first(PwMatch, Context) of
         {ok, rehash} ->
-            %% OK but module says it needs rehashing; do that using
-            %% the current hashing mechanism
-            ok = set_username_pw(RscId, Username, Password, z_acl:sudo(Context)),
-            {ok, RscId};
+            %% A transparent hash upgrade is not a password change. Never
+            %% overwrite a concurrent reset or invalidate our own login.
+            case z_db:q("update identity set propb=$4
+                         where rsc_id=$1 and type='username_pw' and key=$2 and propb=$3",
+                        [RscId, Username, ?DB_PROPS(Hash), ?DB_PROPS(hash(Password))], Context) of
+                1 ->
+                    flush_idn(RscId, Context),
+                    {ok, RscId};
+                0 -> {error, password}
+            end;
         ok ->
             {ok, RscId};
         {error, Reason} ->

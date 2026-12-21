@@ -21,6 +21,12 @@ passkey_test_() ->
             {parallel_factors, fun parallel_factors/3},
             {login_counter, fun login_counter/3},
             {notifications, fun notifications/3},
+            {handoff_replay, fun handoff_replay/3},
+            {generation_isolation, fun generation_isolation/3},
+            {login_recovery_race, fun login_recovery_race/3},
+            {password_revocation_race, fun password_revocation_race/3},
+            {registration_recovery_race, fun registration_recovery_race/3},
+            {factor_invalidation, fun factor_invalidation/3},
             {admin_recovery, fun admin_recovery/3},
             {verified_reminders, fun verified_reminders/3},
             {admin_totp, fun admin_totp/3},
@@ -115,9 +121,13 @@ configuration(A, _B, C) ->
         end, [<<"wrong">>, <<"0">>, <<"65">>])
     after
         z_notifier:detach(auth_passkey_is_public_suffix, C),
-        [ok = m_config:delete(mod_auth_passkey, K, Admin) || K <- [rp_id, rp_name, origins, max_credentials]],
+        %% Restore the valid limit before removing overrides. A concurrent
+        %% config cache fill during cleanup must not retain an invalid value.
+        Set(max_credentials, <<"10">>),
+        [ok = m_config:delete(mod_auth_passkey, K, Admin) || K <- [max_credentials, rp_id, rp_name, origins]],
         z_depcache:flush(config, C)
     end,
+    ?assertEqual({ok,10}, z_auth_passkey:max_credentials(C)),
     ?assertEqual({ok,H}, m_auth_passkey:user_handle(A)).
 
 acl(A, B, C) ->
@@ -352,7 +362,10 @@ expiry(_, _, C) ->
         m_config:delete(mod_auth_passkey, challenge_timeout, Admin)
     end.
 
-module_restart(_, _, C) ->
+module_restart(A, _, C) ->
+    User = z_acl:user(A),
+    Before = z_auth_generation:clock(C),
+    ok = z_auth_generation:invalidate(User, C),
     S = session(C),
     {ok, Id, _} = issue(login, S),
     {ok, Old} = z_module_manager:whereis(mod_auth_passkey, C),
@@ -362,6 +375,7 @@ module_restart(_, _, C) ->
     ok = z_module_manager:upgrade_await(C),
     {ok, New} = z_module_manager:whereis(mod_auth_passkey, C),
     ?assertNotEqual(Old, New),
+    ?assertNot(z_auth_generation:valid(User, Before, C)),
     ?assertEqual({error,invalid_challenge}, take(Id, login, S)),
     {ok, Fresh, _} = issue(login, S),
     ?assertMatch({ok,_}, take(Fresh, login, S)).
@@ -635,7 +649,7 @@ login(A, B, C) ->
     ?assertMatch({error, _}, Verify(Sign(1, 9))), % No UV
     ?assertEqual([{0, true}], z_db:q("select sign_count,last_used is null from auth_passkey where id=$1", [Row], C)),
     Request = (Sign(1, 13))#{<<"user_id">> => z_acl:user(B)},
-    ?assertEqual({ok, User}, Verify(Request)),
+    ?assertMatch({ok, User, _}, Verify(Request)),
     ?assertEqual({error, invalid_challenge}, Verify(Request)),
     Last = Sign(2, 13),
     ok = m_auth_passkey:revoke(Row, A),
@@ -663,7 +677,7 @@ login_policy(A, _, C) ->
     ok = m_auth2fa:totp_set(User, Secret, Admin),
     ?assertEqual({error, need_passcode}, Verify(Sign(1, 13))),
     ?assertEqual({error, passcode}, Verify((Sign(2, 13))#{<<"passcode">> => <<"bad">>})),
-    ?assertEqual({ok, User}, Verify((Sign(3, 13))#{<<"passcode">> => totp(Secret)})),
+    ?assertMatch({ok, User, _}, Verify((Sign(3, 13))#{<<"passcode">> => totp(Secret)})),
     Last = Sign(4, 13),
     {ok, User} = m_rsc:update(User, #{is_published => false}, Admin),
     ?assertMatch({error, _}, Verify(Last#{<<"passcode">> => totp(Secret)})).
@@ -687,13 +701,13 @@ parallel_sessions(A, B, C) ->
     Second = Start(S2, SignB, 0),
     Invalid = {error, invalid_challenge},
     ?assertEqual([Invalid, Invalid], race(Verify(S2, First), Verify(S1, Second))),
-    ?assertEqual(lists:sort([{ok, UserA}, {ok, UserB}]), race(Verify(S1, First), Verify(S2, Second))),
+    ?assertMatch([{ok, UserA, _}, {ok, UserB, _}], race(Verify(S1, First), Verify(S2, Second))),
     ?assertEqual([Invalid, Invalid], race(Verify(S1, First), Verify(S2, Second))),
     % Counterless synced keys can authenticate in two independent sessions.
-    ?assertEqual([{ok, UserA}, {ok, UserA}],
+    ?assertMatch([{ok, UserA, _}, {ok, UserA, _}],
                  race(Verify(S1, Start(S1, SignA, 0)), Verify(S2, Start(S2, SignA, 0)))),
     % Two signatures with the same positive counter may commit only once.
-    ?assertMatch([{error, _}, {ok, UserA}],
+    ?assertMatch([{error, _}, {ok, UserA, _}],
                  race(Verify(S1, Start(S1, SignA, 1)), Verify(S2, Start(S2, SignA, 1)))).
 
 parallel_factors(A, B, C) ->
@@ -715,17 +729,17 @@ parallel_factors(A, B, C) ->
     Invalid = {error, invalid_challenge},
     ?assertEqual([Invalid, Invalid], race(Verify(SA, RB), Verify(SB, RA))),
     ok = mod_auth_passkey:invalidate_user(UA, C),
-    ?assertEqual([Invalid, {ok, UB}], race(Verify(SA, RA), Verify(SB, RB))),
+    ?assertMatch([Invalid, {ok, UB, _}], race(Verify(SA, RA), Verify(SB, RB))),
     ?assertEqual(Invalid, (Verify(SB, RB))()).
 
 login_counter(A, _, C) ->
     {Row, Sign, Verify} = login_key(A, C),
     User = z_acl:user(A),
-    ?assertEqual({ok, User}, Verify(Sign(0, 13))),
-    ?assertEqual({ok, User}, Verify(Sign(0, 13))),
+    ?assertMatch({ok, User, _}, Verify(Sign(0, 13))),
+    ?assertMatch({ok, User, _}, Verify(Sign(0, 13))),
     First = Sign(5, 29),
     Second = Sign(5, 29),
-    ?assertMatch([{error, _}, {ok, User}], race(fun() -> Verify(First) end, fun() -> Verify(Second) end)),
+    ?assertMatch([{error, _}, {ok, User, _}], race(fun() -> Verify(First) end, fun() -> Verify(Second) end)),
     ?assertEqual({error, counter_anomaly}, Verify(Sign(4, 13))),
     ?assertEqual([{5, true, true}], z_db:q(
         "select sign_count,backup_state,last_used is not null from auth_passkey where id=$1", [Row], C)).
@@ -759,7 +773,7 @@ second_factor(A, B, C) ->
     #{<<"credential">> := #{<<"response">> := Response} = Key} = Request = Sign(Ref4, Challenge4, 1, 13),
     NoHandle = Request#{<<"credential">> := Key#{<<"response">> := maps:remove(<<"userHandle">>, Response)}},
     ?assertEqual({error, invalid_challenge}, z_auth_passkey_login:verify_second_factor(NoHandle, Origin, session(C))),
-    ?assertEqual([{error, invalid_challenge}, {ok, User}],
+    ?assertMatch([{error, invalid_challenge}, {ok, User, _}],
                  race(fun() -> Verify(NoHandle) end, fun() -> Verify(NoHandle) end)),
     ?assertEqual({error, invalid_challenge}, mod_auth_passkey:second_factor_options(Ref4, S)),
     {Ref5, Challenge5} = Begin(),
@@ -787,7 +801,7 @@ second_factor_policy(A, _, C) ->
     {ok, Ref} = z_notifier:first({auth_second_factor, User}, S),
     {ok, #{publicKey := #{<<"challenge">> := Challenge}}} = mod_auth_passkey:second_factor_options(Ref, S),
     {ok, #{origins := [Origin]}} = z_auth_passkey:rp(C),
-    ?assertEqual({ok, User}, z_auth_passkey_login:verify_second_factor(Sign(Ref, Challenge, 1, 13), Origin, S)),
+    ?assertMatch({ok, User, _}, z_auth_passkey_login:verify_second_factor(Sign(Ref, Challenge, 1, 13), Origin, S)),
     ?assertEqual({ok, User}, Check(Password, #{<<"passcode">> => totp(Secret)})),
     ?assertEqual({error, {passcode, User}}, Check(Password, #{<<"passcode">> => <<"invalid">>})),
     {ok, Pending} = z_notifier:first({auth_second_factor, User}, S),
@@ -864,8 +878,7 @@ required_methods(A, _, C) ->
     end, C),
     S = session(A),
     Tokens = session_tokens(S),
-    ok = m_auth2fa:totp_disable(User, Admin),
-    ok = z_notifier:notify_sync({auth_recovered, User, totp}, Admin),
+    ok = m_auth2fa:remove_totp(User, Admin),
     assert_signed_out(Tokens, S),
     ?assertMatch({ok, [_]}, m_auth_passkey:list(S)),
     ?assertEqual({ok, #{revoked => 1}}, z_auth_passkey_recovery:admin_revoke(User, Admin)).
@@ -1014,3 +1027,118 @@ admin_totp(A, _, C) ->
     after
         ok = m_auth2fa:totp_disable(1, Admin)
     end.
+
+%% Pause a real operation after the proof is obtained. Commit recovery
+%% in the other process before allowing the pending operation to finish.
+interleave(Prepare, Recover, Finish) ->
+    Parent = self(),
+    Pid = spawn_link(fun() ->
+        Proof = Prepare(),
+        Parent ! {self(), prepared},
+        receive resume -> Parent ! {self(), Finish(Proof)} after 15000 -> error(timeout) end
+    end),
+    receive {Pid, prepared} -> ok after 15000 -> error(timeout) end,
+    try Recover() after Pid ! resume end,
+    receive {Pid, Result} -> Result after 15000 -> error(timeout) end.
+
+handoff_replay(A, _, C) ->
+    User = z_acl:user(A),
+    S = session(C),
+    Issue = fun() -> z_authentication_tokens:encode_onetime_token(User, S) end,
+    {ok, Token} = Issue(),
+    {ok, Other} = Issue(),
+    ?assertNotEqual(Token, Other),
+    Decode = fun(T, Ctx) -> z_authentication_tokens:decode_onetime_token(T, Ctx) end,
+    ?assertEqual({error, no_session}, Decode(Token, z_context:set_session_id(undefined, C))),
+    ?assertEqual({error, mismatch}, Decode(Token, z_context:set_session_id(<<"other">>, S))),
+    ?assertEqual([{error, replay}, {ok, {User, #{}}}],
+                 race(fun() -> Decode(Token, S) end, fun() -> Decode(Token, S) end)),
+    ?assertEqual({error, replay}, Decode(Token, S)),
+    ?assertEqual({ok, {User, #{}}}, Decode(Other, S)).
+
+generation_isolation(A, B, C) ->
+    User = z_acl:user(A),
+    Bound = z_auth_generation:capture(session(A)),
+    Before = z_auth_generation:snapshot(Bound),
+    Tokens = session_tokens(Bound),
+    Api = m_authentication:auth_token(User, Bound),
+    Exchange = m_authentication:cookie_token(User, Bound),
+    ?assertMatch({ok, {auth, User, _}}, m_authentication:decode_token(Api, C)),
+    ?assertMatch({ok, {cookie, User, _}}, m_authentication:decode_token(Exchange, C)),
+    {Cookie, Auto, Once} = session_tokens(session(B)),
+    Switched = z_authentication_tokens:encode_auth_token(z_acl:user(B),
+        #{auth_service => <<"sudo">>, sudo_user_id => User}, z_replay_token:new_token(), B),
+    ?assertMatch({ok, _}, z_authentication_tokens:decode_auth_token(Switched, B)),
+    ?assertEqual({rollback, test}, z_db:transaction(fun(Ctx) ->
+        ok = z_auth_generation:invalidate(User, Ctx),
+        {rollback, test}
+    end, C)),
+    ?assert(z_auth_generation:valid(User, Before, C)),
+    ok = z_auth_generation:invalidate(User, C),
+    ?assertNot(z_auth_generation:valid(User, Before, C)),
+    assert_signed_out(Tokens, Bound),
+    ?assertMatch({error, _}, z_authentication_tokens:decode_auth_token(Switched, B)),
+    ?assertEqual({error, illegal}, m_authentication:decode_token(Api, C)),
+    ?assertEqual({error, illegal}, m_authentication:decode_token(Exchange, C)),
+    %% Signing with newly generated secrets cannot upgrade an old proof.
+    assert_signed_out(session_tokens(Bound), Bound),
+    ?assertMatch({ok, _}, z_authentication_tokens:decode_auth_token(Cookie, B)),
+    ?assertMatch({ok, _}, z_authentication_tokens:decode_autologon_token(Auto, B)),
+    ?assertMatch({ok, _}, z_authentication_tokens:decode_onetime_token(Once, session(B))).
+
+login_recovery_race(A, _, C) ->
+    User = z_acl:user(A),
+    {_, Sign, Verify} = login_key(A, C),
+    Pending = Sign(0, 13),
+    Result = interleave(
+        fun() -> Verify(Sign(0, 13)) end,
+        fun() -> ok = m_identity:reset_password(User, z_acl:logon(1, C)) end,
+        fun({ok, Id, Generation}) ->
+            controller_authentication:logon_verified(Id, <<"passkey">>, z_auth_generation:bind(Generation, C))
+        end),
+    ?assertMatch({#{status := error}, _}, Result),
+    ?assertEqual({error, invalid_challenge}, Verify(Pending)),
+    ?assertMatch({ok, User, _}, Verify(Sign(0, 13))).
+
+password_revocation_race(A, _, C) ->
+    User = z_acl:user(A),
+    Password = password(A, C),
+    {_, _} = assertion_key(A, C),
+    Payload = #{<<"username">> => m_identity:get_username(User, C), <<"password">> => Password},
+    Result = interleave(
+        fun() ->
+            Bound = z_auth_generation:capture(C),
+            {ok, User} = z_notifier:first(#logon_submit{payload = Payload}, Bound),
+            Bound
+        end,
+        fun() -> {ok, _} = z_auth_passkey_recovery:admin_revoke(User, z_acl:logon(1, C)) end,
+        fun(Bound) -> controller_authentication:logon_verified(User, <<"username_pw">>, true, Bound) end),
+    ?assertMatch({#{status := error}, _}, Result).
+
+registration_recovery_race(A, _, C) ->
+    S = session(A),
+    Fields = #{name => <<"owner">>, display_name => <<"Owner">>},
+    {ok, Ref, _} = mod_auth_passkey:issue_challenge(registration, Fields, S),
+    Result = interleave(
+        fun() -> mod_auth_passkey:take_bound(Ref, registration, S) end,
+        fun() -> ok = m_identity:reset_password(z_acl:user(A), z_acl:logon(1, C)) end,
+        fun({ok, #{user_handle := Handle}, Generation}) ->
+            m_auth_passkey:insert(credential(Handle, <<"late">>), <<"Late">>, z_auth_generation:bind(Generation, S))
+        end),
+    ?assertEqual({error, invalid_challenge}, Result),
+    ?assertEqual({ok, []}, m_auth_passkey:list(A)).
+
+factor_invalidation(A, _, C) ->
+    User = z_acl:user(A),
+    {_, Sign} = assertion_key(A, C),
+    ok = m_auth2fa:totp_set(User, crypto:strong_rand_bytes(20), z_acl:logon(1, C)),
+    {ok, #{origins := [Origin]}} = z_auth_passkey:rp(C),
+    S = z_auth_generation:capture(session(C)),
+    {ok, Pending} = z_notifier:first({auth_second_factor, User}, S),
+    ok = z_auth_generation:invalidate(User, C),
+    ?assertEqual({error, invalid_challenge}, mod_auth_passkey:second_factor_options(Pending, S)),
+    %% Simulate issuance after the invalidation message was already delivered.
+    {ok, Ref} = z_notifier:first({auth_second_factor, User}, S),
+    {ok, #{publicKey := #{<<"challenge">> := Challenge}}} = mod_auth_passkey:second_factor_options(Ref, S),
+    ?assertEqual({error, invalid_challenge},
+        z_auth_passkey_login:verify_second_factor(Sign(Ref, Challenge, 0, 13), Origin, S)).

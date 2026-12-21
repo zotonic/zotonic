@@ -125,7 +125,8 @@ handle_cmd(Cmd, _Payload, Context) ->
     }.
 
 -spec logon( map(), z:context() ) -> { map(), z:context() }.
-logon(Payload, Context) ->
+logon(Payload, Context0) ->
+    Context = z_auth_generation:capture(Context0),
     CheckContext = z_context:set(auth_password_login, true, Context),
     case z_notifier:first(#logon_submit{payload = Payload}, CheckContext) of
         {error, {Reason, UserId}} when Reason =:= need_passcode; Reason =:= passcode ->
@@ -142,6 +143,7 @@ second_factor(UserId, #{<<"password">> := Password} = Payload, #{options := Opti
         when is_binary(Password), is_integer(UserId), UserId > 1 ->
     case z_acl:user(Context) =:= undefined
         andalso z_utils:is_empty(maps:get(<<"authuser">>, Payload, undefined))
+        andalso z_auth_generation:valid(UserId, z_auth_generation:snapshot(Context), Context)
         andalso m_authentication:is_valid_password(Password, Context)
         andalso z_notifier:first({auth_second_factor, UserId}, Context)
     of
@@ -163,7 +165,22 @@ logon_verified(UserId, Service, Remember, Context) ->
     Ctx = z_context:set(auth_service, Service, Context),
     logon_1({ok, UserId}, #{<<"setautologon">> => Remember}, #{auth_service => Service}, Ctx).
 
-logon_1({ok, UserId}, Payload, AuthOptions, Context) when is_integer(UserId) ->
+%% The snapshot precedes credential verification. Keep it through signing
+%% even if another transaction invalidates the account during logon.
+logon_1({Status, UserId} = Checked, Payload, Options, Context)
+        when is_integer(UserId), (Status =:= ok orelse Status =:= expired) ->
+    case z_context:get(auth_generation, Context) of
+        Generation when is_integer(Generation) ->
+            case z_auth_generation:valid(UserId, Generation, Context) of
+                true -> logon_checked(Checked, Payload, Options, Context);
+                false -> {#{status => error, error => pw}, Context}
+            end;
+        undefined -> {#{status => error, error => pw}, Context}
+    end;
+logon_1(Checked, Payload, Options, Context) ->
+    logon_checked(Checked, Payload, Options, Context).
+
+logon_checked({ok, UserId}, Payload, AuthOptions, Context) when is_integer(UserId) ->
     case z_auth:logon(UserId, Context) of
         {ok, Context1} ->
             log_logon(UserId, Payload, Context),
@@ -202,7 +219,7 @@ logon_1({ok, UserId}, Payload, AuthOptions, Context) when is_integer(UserId) ->
         %     % Hide other error codes, map to generic 'pw' error
         %     { #{ status => error, error => pw }, Context }
     end;
-logon_1({expired, UserId}, _Payload, _AuthOptions, Context) when is_integer(UserId) ->
+logon_checked({expired, UserId}, _Payload, _AuthOptions, Context) when is_integer(UserId) ->
     % The password is expired and needs a reset - this is similar to password reset
     case m_identity:get_username(UserId, Context) of
         undefined ->
@@ -228,19 +245,19 @@ logon_1({expired, UserId}, _Payload, _AuthOptions, Context) when is_integer(User
             Code = m_authentication:set_reminder_secret(UserId, Context),
             { #{ status => error, error => password_expired, username => Username, secret => Code }, Context }
     end;
-logon_1({error, ratelimit}, _Payload, _AuthOptions, Context) ->
+logon_checked({error, ratelimit}, _Payload, _AuthOptions, Context) ->
     { #{ status => error, error => ratelimit }, Context };
-logon_1({error, need_passcode}, _Payload, _AuthOptions, Context) ->
+logon_checked({error, need_passcode}, _Payload, _AuthOptions, Context) ->
     { #{ status => error, error => need_passcode }, Context };
-logon_1({error, set_passcode}, _Payload, _AuthOptions, Context) ->
+logon_checked({error, set_passcode}, _Payload, _AuthOptions, Context) ->
     { #{ status => error, error => set_passcode }, Context };
-logon_1({error, set_passcode_error}, _Payload, _AuthOptions, Context) ->
+logon_checked({error, set_passcode_error}, _Payload, _AuthOptions, Context) ->
     { #{ status => error, error => set_passcode_error }, Context };
-logon_1({error, passcode}, _Payload, _AuthOptions, Context) ->
+logon_checked({error, passcode}, _Payload, _AuthOptions, Context) ->
     { #{ status => error, error => passcode }, Context };
-logon_1({error, user_external}, _Payload, _AuthOptions, Context) ->
+logon_checked({error, user_external}, _Payload, _AuthOptions, Context) ->
     { #{ status => error, error => user_external }, Context };
-logon_1({error, Reason}, Payload, _AuthOptions, Context) ->
+logon_checked({error, Reason}, Payload, _AuthOptions, Context) ->
     % Hide other error codes, map to generic 'pw' error
     ?LOG_INFO(#{
         text => <<"Logon attempt of user failed">>,
@@ -251,7 +268,7 @@ logon_1({error, Reason}, Payload, _AuthOptions, Context) ->
         username => maps:get(<<"username">>, Payload, undefined)
     }),
     { #{ status => error, error => pw }, Context };
-logon_1(undefined, _Payload, _AuthOptions, Context) ->
+logon_checked(undefined, _Payload, _AuthOptions, Context) ->
     { #{ status => error, error => pw }, Context }.
 
 
@@ -350,9 +367,10 @@ maybe_add_logon_options(#{ status := ok } = Result, _Payload, Context) ->
 
 -spec onetime_token( map(), z:context() ) -> { map(), z:context() }.
 onetime_token(#{ <<"token">> := Token } = Payload, Context) ->
-    case z_authentication_tokens:decode_onetime_token(Token, Context) of
+    Bound = z_auth_generation:capture(Context),
+    case z_authentication_tokens:decode_onetime_token(Token, Bound) of
         {ok, {UserId, AuthOptions}} ->
-            logon_1({ok, UserId}, Payload, AuthOptions, Context);
+            logon_1({ok, UserId}, Payload, AuthOptions, Bound);
         {error, _} ->
             { #{ status => error, error => token }, Context }
     end;
@@ -363,7 +381,13 @@ onetime_token(_Payload, Context) ->
 switch_user(#{ <<"user_id">> := UserId } = Payload, Context) when is_integer(UserId) ->
     AuthOptions = z_context:get(auth_options, Context, #{}),
     SudoUserId = maps:get(sudo_user_id, AuthOptions, z_acl:user(Context)),
-    case z_auth:logon_switch(UserId, SudoUserId, Context) of
+    %% A target created after the administrator logged on has a newer
+    %% generation. Check the original session before binding the switch.
+    Bound = z_auth_generation:capture(Context),
+    Actor = z_acl:user(Context),
+    case is_integer(Actor) andalso
+         z_auth_generation:valid_session(Actor, AuthOptions, z_auth_generation:snapshot(Context), Context)
+         andalso z_auth:logon_switch(UserId, SudoUserId, Bound) of
         {ok, Context1} ->
             ?LOG_WARNING(#{
                 in => zotonic_mod_authentication,
@@ -390,7 +414,7 @@ switch_user(#{ <<"user_id">> := UserId } = Payload, Context) when is_integer(Use
             },
             Context2 = z_authentication_tokens:set_auth_cookie(UserId, Options2, undefined, Context1),
             return_status(Payload, Context2);
-        {error, _Reason} ->
+        _ ->
             { #{ status => error, error => eacces }, Context }
     end;
 switch_user(_Payload, Context) ->
@@ -493,13 +517,13 @@ change_1(UserId, Username, Password, NewPassword, Passcode, Context) ->
         ok ->
             case z_notifier:first(#logon_submit{ payload = LogonPayload }, Context) of
                 {OK, UserId} when OK =:= ok; OK =:= expired ->
-                    case reset_1(UserId, Username, NewPassword, LogonPayload, Context) of
-                        ok ->
+                    case change_password(UserId, Username, NewPassword, LogonPayload, Context) of
+                        {ok, Generation} ->
                             Options = z_context:get(auth_options, Context, #{}),
                             Options1 = Options#{
                                 auth_service => <<"username_pw">>
                             },
-                            Context1 = z_acl:logon(UserId, Context),
+                            Context1 = z_acl:logon(UserId, z_auth_generation:bind(Generation, Context)),
                             Context2 = z_authentication_tokens:set_auth_cookie(UserId, Options1, Context1),
                             { #{ status => ok }, Context2 };
                         {error, Reason} ->
@@ -550,9 +574,9 @@ reset(#{
             case auth_precheck(Username, Context) of
                 ok ->
                     case recover(Secret, Username, NewPassword, Payload, Context) of
-                        {ok, UserId} ->
+                        {ok, UserId, Generation} ->
                             z_notifier:notify_sync({auth_recovered, UserId, password}, Context),
-                            logon_1({ok, UserId}, Payload, #{}, Context);
+                            logon_1({ok, UserId}, Payload, #{}, z_auth_generation:bind(Generation, Context));
                         {error, Reason} ->
                             { #{ status => error, error => Reason }, Context }
                     end;
@@ -585,7 +609,7 @@ recover(Secret, Username, Password, Payload, Context) ->
                 of
                     {Username, true} ->
                         case reset_1(UserId, Username, Password, Payload, Ctx) of
-                            ok -> {ok, UserId};
+                            ok -> {ok, UserId, z_auth_generation:clock(Ctx)};
                             {error, Reason} -> {rollback, {reset, Reason}}
                         end;
                     {Username, false} -> {error, user_not_enabled};
@@ -598,6 +622,22 @@ recover(Secret, Username, Password, Payload, Context) ->
         {rollback, {reset, Reason}} -> {error, Reason};
         {rollback, _} -> {error, error};
         Other -> Other
+    end.
+
+change_password(UserId, Username, Password, Payload, Context) ->
+    Generation = z_auth_generation:snapshot(Context),
+    case z_db:transaction(fun(Ctx) ->
+        maybe
+            ok ?= z_auth_generation:guard(UserId, Generation, Ctx),
+            ok ?= reset_1(UserId, Username, Password, Payload, Ctx),
+            {ok, z_auth_generation:clock(Ctx)}
+        else
+            {error, Reason} -> {rollback, {reset, Reason}}
+        end
+    end, Context) of
+        {rollback, {reset, Reason}} -> {error, Reason};
+        {rollback, _} -> {error, error};
+        Result -> Result
     end.
 
 reset_1(UserId, Username, Password, Payload, Context) ->
