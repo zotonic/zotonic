@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-21 11:14\n"
+"PO-Revision-Date: 2026-12-21 11:33\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
 "MIME-Version: 1.0\n"
@@ -1765,7 +1765,7 @@ msgstr "Přidat propojení na"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "Add dates"
-msgstr "Přidat data"
+msgstr "Přidat termíny"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:95
 msgid "Add media content"
@@ -2760,7 +2760,7 @@ msgstr "Chyba, duplicitní URI. Změňte prosím URI."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:5
 msgid "Event dates"
-msgstr "Termíny akcí"
+msgstr "Termíny akce"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:11
 msgid "Every page can have a date range. For example if the page is an event or description of someone’s life."
@@ -2996,7 +2996,7 @@ msgstr "Skryté"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:10
 msgid "Hidden from search"
-msgstr "Skryto před vyhledáváním"
+msgstr "Skryto ve výsledcích vyhledávání"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:73
 msgid "Hide page from searches (depends on the search query)"
@@ -3702,7 +3702,7 @@ msgstr "Otevřít panel"
 
 #: zotonic_mod_admin/priv/templates/_admin_features.category.tpl:20
 msgid "Open the date fields below the title and summary. When off, editors can still expand the dates."
-msgstr "Otevřete pole s daty pod nadpisem a shrnutím. I když je tato funkce vypnutá, redaktoři mohou data stále rozbalit."
+msgstr "Rozbalit pole termínů pod nadpisem a shrnutím. I po vypnutí této možnosti mohou redaktoři pole termínů rozbalit ručně."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media_metadata.tpl:15
 msgid "Orientation"
@@ -4418,7 +4418,7 @@ msgstr "Zobrazit jako"
 
 #: zotonic_mod_admin/priv/templates/_admin_features.category.tpl:18
 msgid "Show dates prominently in Content"
-msgstr "Zvýrazněte data v obsahu"
+msgstr "Zvýraznit termíny v části Obsah"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:15
 msgid "Show full note"
@@ -4427,7 +4427,7 @@ msgstr "Zobrazit celou poznámku"
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:12
 msgid "Show incoming and outgoing connections"
-msgstr "Zobrazit příchozí a odchozí připojení"
+msgstr "Zobrazit příchozí a odchozí vazby"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:55
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:56
@@ -4973,7 +4973,7 @@ msgstr "Tuto cestu ke stránce používá jiná stránka."
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_edit_source.tpl:3
 msgid "This page was imported from another website."
-msgstr "Tato stránka byla importována z jiné webové stránky."
+msgstr "Tato stránka byla importována z jiného webu."
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:16
 msgid "This query is no longer available."
@@ -5140,7 +5140,7 @@ msgstr "Neuložené změny"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "Until"
-msgstr "Dokud"
+msgstr "Do"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
@@ -6885,7 +6885,7 @@ msgstr "Když přidáte přihlašovací údaje k osobě, stane se z ní uživate
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:8
 msgid "You"
-msgstr "Ty"
+msgstr "Vy"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:126
 msgid "You are not allowed to create the person page."
@@ -9625,7 +9625,7 @@ msgstr "Zálohy pro správce"
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:46
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:74
 msgid "After"
-msgstr "Poté, co"
+msgstr "Po"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:88
 msgid "After the page has been restored, you will be redirected to the edit page."
@@ -9666,7 +9666,7 @@ msgstr "Zálohy"
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:45
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:73
 msgid "Before"
-msgstr "Předtím"
+msgstr "Před"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:53
 msgid "Block"
@@ -9707,7 +9707,7 @@ msgstr "Cloudové úložiště souborů je povoleno. Lokální soubory nebudou z
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:29
 msgid "Compare with"
-msgstr "Porovnejte s"
+msgstr "Porovnat s"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:7
 msgid "Compare with the current version"
@@ -9715,7 +9715,7 @@ msgstr "Porovnat se současnou verzí"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:67
 msgid "Connections to restore"
-msgstr "Spojení, která je třeba obnovit"
+msgstr "Vazby k obnovení"
 
 #: zotonic_mod_backup/src/actions/action_backup_backup_start.erl:65
 msgid "Could not start the backup because a backup is already in progress."
@@ -9811,7 +9811,7 @@ msgstr "Pokud se používá modul Cloud File Store, lze smazané soubory uchová
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:68
 msgid "Leave a direction unchecked to keep its current connections."
-msgstr "Nechte směr nezaškrtnutý, aby se zachovaly jeho stávající propojení."
+msgstr "Pokud chcete zachovat stávající vazby v daném směru, nechte jej nezaškrtnutý."
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:29
 msgid "List and restore an earlier version"
@@ -9900,7 +9900,7 @@ msgstr "Ujistěte se prosím, že heslo pro šifrování zálohy ukládáte na b
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:4
 msgid "Recent revisions"
-msgstr "Poslední změny"
+msgstr "Poslední revize"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:78
 msgid "Recover incoming connections from other pages"
@@ -9925,7 +9925,7 @@ msgstr "Odstraněno"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:13
 msgid "Restore an earlier revision"
-msgstr "Obnovit předchozí verzi"
+msgstr "Obnovit dřívější revizi"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:34
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:37
@@ -9960,7 +9960,7 @@ msgstr "Obnovením této verze může dojít k nahrazení médií, která jsou v
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:52
 msgid "Retention"
-msgstr "Udržení"
+msgstr "Doba uchovávání"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_content_publish.tpl:6
 msgid "Revert to an earlier revision of this page."
@@ -18364,7 +18364,7 @@ msgstr "Část URL odvozená z názvu stránky"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:9
 msgid "Page slug, search title and description"
-msgstr "Adresa stránky, název pro vyhledávání a popis"
+msgstr "Slug stránky, název pro vyhledávání a popis"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:37
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:39
