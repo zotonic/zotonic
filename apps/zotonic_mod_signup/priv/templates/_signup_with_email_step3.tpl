@@ -105,7 +105,6 @@
 
             {% if passkey_ref %}
                 {% include "_signup_passkey.tpl" %}
-                {% all include "_signup_credential_choice.tpl" %}
             {% else %}
             {% block signup_form_fields_password %}
                 <div class="form-group" id="signup_password">

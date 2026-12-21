@@ -341,7 +341,7 @@ async function test(browser, profile, {origin, username, password, totpKey, reco
             if (unsupported) {
                 if (create || alternative || form.querySelector("#signup-use-passkey")) throw new Error("Unexpected passkey choice");
             } else if (form.elements.password || !create || !alternative ||
-                       !(create.compareDocumentPosition(alternative) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+                       create.nextElementSibling !== alternative || !alternative.classList.contains("btn-default")) {
                 throw new Error("Expected passkey first with a password alternative");
             }
             for (const name of ["name_first", "surprefix", "name_surname"]) {
