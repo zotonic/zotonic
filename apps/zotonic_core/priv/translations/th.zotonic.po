@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-16 10:44\n"
+"PO-Revision-Date: 2026-12-21 11:32\n"
 "Last-Translator: \n"
 "Language-Team: Thai\n"
 "MIME-Version: 1.0\n"
@@ -143,6 +143,10 @@ msgstr[0] "ความยาวต้องไม่เกิน {n} ตัว�
 msgid "Could not fetch the remote resource URL."
 msgstr "ไม่สามารถดึง URL ทรัพยากรระยะไกล"
 
+#: zotonic_core/src/support/z_validation.erl:179
+msgid "Could not validate the form. Please check the files and try again."
+msgstr "ไม่สามารถตรวจสอบความถูกต้องของแบบฟอร์มได้ โปรดตรวจสอบไฟล์และลองอีกครั้ง"
+
 #: zotonic_core/src/support/z_validation.erl:74
 msgid "Does not match."
 msgstr "ไม่ตรงกัน"
@@ -203,6 +207,10 @@ msgstr "ไม่พบทรัพยากรที่ URL"
 msgid "The resource at the URL is gone."
 msgstr "ทรัพยากรที่ URL หายไป"
 
+#: zotonic_core/src/support/z_validation.erl:178
+msgid "The upload exceeds the size or file count limit."
+msgstr "การอัปโหลดเกินขีดจำกัดขนาดหรือจำนวนไฟล์"
+
 #: zotonic_core/src/support/z_fetch.erl:222
 msgid "Too many requests for the remote server, try again later."
 msgstr "มีคำขอสำหรับเซิร์ฟเวอร์ระยะไกลมากเกินไป โปรดลองอีกครั้งในภายหลัง"
@@ -212,8 +220,8 @@ msgid "Unauthorized to access the remote resource URL."
 msgstr "ไม่ได้รับอนุญาตในการเข้าถึง URL ทรัพยากรระยะไกล"
 
 #: zotonic_core/src/media/z_media_import.erl:392
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:42
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:43
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:44
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:45
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_website.tpl:6
 #: zotonic_mod_editor_tiptap/priv/templates/_editor_tiptap_media_props.tpl:42
 msgid "Website"
@@ -251,19 +259,19 @@ msgstr "{first}, {second}"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row_collab.tpl:17
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row_rsc.tpl:48
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:126
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:73
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:198
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:75
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:200
 msgid "(private)"
 msgstr "(ส่วนตัว)"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row_collab.tpl:15
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row_rsc.tpl:46
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:122
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:33
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:34
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:42
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:43
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:131
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:35
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:36
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:44
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:45
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:133
 msgid "(public)"
 msgstr "(สาธารณะ)"
 
@@ -274,6 +282,10 @@ msgstr "กฎ ACL"
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rules_import.tpl:9
 msgid "ACL rules file"
 msgstr "ไฟล์กฎ ACL"
+
+#: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:139
+msgid "ACL rules imported."
+msgstr "กฎ ACL ได้ถูกนำเข้าแล้ว"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:4
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:12
@@ -379,8 +391,8 @@ msgstr "กลุ่มที่ได้รับการกำหนดไว
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:182
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:78
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:39
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:76
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:209
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:78
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:211
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:9
 #: zotonic_mod_admin/priv/templates/_action_dialog_duplicate_rsc.tpl:7
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:84
@@ -393,7 +405,7 @@ msgstr "กลุ่มที่ได้รับการกำหนดไว
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:111
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:76
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:15
-#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:28
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:34
 #: zotonic_mod_admin/priv/templates/_dialog_rsc_import_options.tpl:35
 #: zotonic_mod_admin_category/priv/templates/_action_dialog_delete_rsc.category.tpl:38
 #: zotonic_mod_admin_category/priv/templates/_action_dialog_delete_rsc.category.tpl:52
@@ -418,8 +430,8 @@ msgstr "กลุ่มที่ได้รับการกำหนดไว
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:90
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:161
 #: zotonic_mod_authentication/priv/templates/logon_confirm_form.tpl:31
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:82
-#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:13
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:92
+#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:14
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:7
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:10
 #: zotonic_mod_content_groups/priv/templates/_action_dialog_delete_rsc.content_group.tpl:36
@@ -453,7 +465,7 @@ msgstr "กลุ่มที่ได้รับการกำหนดไว
 #: zotonic_mod_site_update/priv/templates/_dialog_site_reset.tpl:24
 #: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:228
 #: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:236
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:70
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:71
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:160
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person.tpl:100
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:88
@@ -467,7 +479,7 @@ msgstr "กลุ่มที่ได้รับการกำหนดไว
 #: zotonic_mod_traffic_guard/priv/templates/_dialog_traffic_guard_settings.tpl:41
 #: zotonic_mod_translation/priv/templates/_dialog_language_delete.tpl:6
 #: zotonic_mod_translation/priv/templates/_dialog_rsc_language.tpl:116
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:43
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:45
 #: zotonic_mod_translation/priv/templates/_dialog_translation_tree.tpl:69
 #: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:218
 msgid "Cancel"
@@ -487,10 +499,10 @@ msgstr "ยกเลิก"
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:22
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:45
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:11
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:34
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:44
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:28
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:12
-#: zotonic_mod_survey/src/mod_survey.erl:656
+#: zotonic_mod_survey/src/mod_survey.erl:660
 msgid "Category"
 msgstr "หมวดหมู่"
 
@@ -507,17 +519,18 @@ msgid "Change category and/or content group..."
 msgstr "เปลี่ยนหมวดหมู่และ / หรือกลุ่มเนื้อหา ..."
 
 #: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:544
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:152
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:160
 msgid "Changed configuration."
 msgstr "เปลี่ยนการกำหนดค่าแล้ว"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rules_try.tpl:22
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_select_predicate_find.tpl:27
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:76
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:209
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_select_predicate_find.tpl:23
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:78
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:211
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:5
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:46
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:87
+#: zotonic_mod_admin/priv/templates/_dialog_admin_edit_source.tpl:16
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:74
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:76
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_filter_predicates.tpl:20
@@ -563,7 +576,7 @@ msgstr "สมาชิกกลุ่มการทำงานร่วมก
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:22
 #: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:1027
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:158
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:160
 msgid "Collaboration groups"
 msgstr "กลุ่มการทำงานร่วมกัน"
 
@@ -581,6 +594,7 @@ msgstr "ถือว่าผู้เขียนทรัพยากรเป
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:19
 #: zotonic_mod_admin/priv/templates/_admin_edit_body.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:61
 #: zotonic_mod_admin/src/mod_admin.erl:622
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:70
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_panel.tpl:34
@@ -592,8 +606,7 @@ msgstr "เนื้อหา"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:16
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:2
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:58
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:52
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:45
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:55
 #: zotonic_mod_content_groups/priv/templates/_admin_overview_filter_panel.tpl:6
 #: zotonic_mod_content_groups/priv/templates/_dialog_admin_bulk_update.tpl:5
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:62
@@ -602,7 +615,7 @@ msgid "Content group"
 msgstr "กลุ่มเนื้อหา"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_collab_select.tpl:16
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:166
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:168
 #: zotonic_mod_content_groups/src/mod_content_groups.erl:231
 msgid "Content groups"
 msgstr "กลุ่มเนื้อหา"
@@ -610,6 +623,10 @@ msgstr "กลุ่มเนื้อหา"
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:76
 msgid "Content rules for collaboration group members and managers"
 msgstr "กฎเนื้อหาสำหรับสมาชิกและผู้จัดการกลุ่มการทำงานร่วมกัน"
+
+#: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:141
+msgid "Could not import the ACL rules. No changes were saved."
+msgstr "ไม่สามารถนำเข้ากฎ ACL ได้ ยังไม่ได้บันทึกการเปลี่ยนแปลงใด ๆ"
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:43
 msgid "Could not move to collaboration group."
@@ -621,15 +638,15 @@ msgstr "ไม่สามารถย้ายไปที่กลุ่มก
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:10
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:13
 #: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:51
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:49
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:40
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:48
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:57
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:112
 #: zotonic_mod_admin/priv/templates/_admin_status_task_queue.tpl:34
 #: zotonic_mod_admin/priv/templates/_admin_status_task_queue.tpl:43
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_delete.tpl:18
-#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:21
-#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:25
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:27
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:31
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:138
 #: zotonic_mod_admin_category/priv/templates/_action_dialog_delete_rsc.category.tpl:53
 #: zotonic_mod_admin_config/priv/templates/_action_dialog_config_delete.tpl:8
@@ -651,11 +668,11 @@ msgstr "ไม่สามารถย้ายไปที่กลุ่มก
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps_tokens.tpl:89
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers_tokens.tpl:61
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers_tokens.tpl:66
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:71
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:72
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:133
 #: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:17
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_thurstone.tpl:125
-#: zotonic_mod_survey/src/mod_survey.erl:427
+#: zotonic_mod_survey/src/mod_survey.erl:431
 #: zotonic_mod_traffic_guard/priv/templates/admin_traffic_guard.tpl:50
 #: zotonic_mod_translation/priv/templates/_dialog_rsc_language.tpl:25
 #: zotonic_mod_translation/priv/templates/_dialog_translation_tree.tpl:12
@@ -767,9 +784,9 @@ msgstr "นำเข้ากฎฉบับร่าง..."
 msgid "Import edit version of ACL rules"
 msgstr "นำเข้ากฎ ACL ฉบับร่าง"
 
-#: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:137
-msgid "Importing, the list of rules will refresh after importing."
-msgstr "การนำเข้ารายการกฎจะรีเฟรชหลังจากนำเข้า"
+#: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:144
+msgid "Invalid ACL export file."
+msgstr "ไฟล์ส่งออก ACL ไม่ถูกต้อง"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:40
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rules_import.tpl:17
@@ -928,7 +945,6 @@ msgid "Resource privacy and access rules determine who can read personal informa
 msgstr "กฎเกี่ยวกับความเป็นส่วนตัวของข้อมูลและสิทธิ์การเข้าถึงกำหนดว่าใครสามารถอ่านข้อมูลส่วนตัวได้"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:41
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:83
 msgid "Revert"
 msgstr "เปลี่ยนกลับ"
 
@@ -952,7 +968,7 @@ msgstr "ตรวจสอบกฎการควบคุมการเข้
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:85
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:2
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:77
-#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:29
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:35
 #: zotonic_mod_admin_config/priv/templates/_action_dialog_config_edit.tpl:33
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:162
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:141
@@ -973,7 +989,7 @@ msgstr "ตรวจสอบกฎการควบคุมการเข้
 #: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:198
 #: zotonic_mod_survey/priv/templates/_survey_result_view.tpl:95
 #: zotonic_mod_traffic_guard/priv/templates/_dialog_traffic_guard_entry.tpl:46
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:44
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:46
 msgid "Save"
 msgstr "บันทึก"
 
@@ -981,7 +997,7 @@ msgstr "บันทึก"
 msgid "Save Upload Permissions"
 msgstr "บันทึกสิทธิ์การอัปโหลด"
 
-#: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:144
+#: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:152
 msgid "Saved collaboration group settings"
 msgstr "บันทึกการตั้งค่ากลุ่มการทำงานร่วมกัน"
 
@@ -1249,7 +1265,7 @@ msgctxt "media management"
 msgid "Drag files anywhere into this panel to upload and attach them to this page."
 msgstr "ลากไฟล์มาวางที่ใดก็ได้ในแผงนี้เพื่ออัปโหลดและแนบไฟล์ไปยังหน้านี้"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_connection_list.tpl:10
+#: zotonic_mod_admin/priv/templates/_admin_edit_connection_list.tpl:11
 msgctxt "media management"
 msgid "Drag files or folders here to upload and add them to this collection."
 msgstr "ลากไฟล์หรือโฟลเดอร์มาที่นี่เพื่ออัปโหลดและเพิ่มเข้าไปในคอลเลกชันนี้"
@@ -1588,6 +1604,10 @@ msgstr "สำเนาในเครื่อง ยกเลิกการ�
 msgid "About categories"
 msgstr "เกี่ยวกับหมวดหมู่"
 
+#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:12
+msgid "About system content"
+msgstr "เกี่ยวกับเนื้อหาของระบบ"
+
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:24
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:220
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:140
@@ -1601,7 +1621,8 @@ msgid "Access Control"
 msgstr "ระบบควบคุมการเข้าถึง"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:18
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:62
+#: zotonic_mod_admin/priv/templates/_admin_edit_access_label.tpl:1
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:55
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:75
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:122
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_edit_basics.person.tpl:7
@@ -1628,7 +1649,7 @@ msgstr "ตัวกรองแบบแอคทีฟ"
 msgid "Add"
 msgstr "เพิ่ม"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:34
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:49
 msgid "Add a connection"
 msgstr "เพิ่มการเชื่อมต่อ"
 
@@ -1645,16 +1666,12 @@ msgstr "เพิ่มไฟล์สื่อใหม่"
 msgid "Add a new media item"
 msgstr "เพิ่มรายการสื่อใหม่"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:32
-msgid "Add a note about this page."
-msgstr "เพิ่มหมายเหตุเกี่ยวกับหน้านี้"
-
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:34
 msgid "Add an incoming connection"
 msgstr "เพิ่มการเชื่อมต่อเข้า"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:29
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:26
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:44
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:29
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:85
 msgid "Add connection"
 msgstr "เพิ่มการเชื่อมต่อ"
@@ -1671,16 +1688,21 @@ msgstr "เพิ่มการเชื่อมต่อจากหน้า
 msgid "Add connections to"
 msgstr "เพิ่มการเชื่อมต่อไปยัง"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
+msgid "Add dates"
+msgstr "เพิ่มวันที่"
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:95
 msgid "Add media content"
 msgstr "เพิ่มเนื้อหาสื่อ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_body.tpl:14
+#: zotonic_mod_admin/priv/templates/_admin_edit_body.tpl:15
 msgid "Add media to body"
 msgstr "เพิ่มสื่อในเนื้อหา"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:35
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:39
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:3
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:5
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:21
 msgid "Add note"
 msgstr "เพิ่มหมายเหตุ"
 
@@ -1699,6 +1721,8 @@ msgstr "เพิ่มไปยังแดชบอร์ด"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:5
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:57
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:87
 #: zotonic_mod_translation/priv/templates/_dialog_language_edit_detail_item.tpl:28
 msgid "Added"
 msgstr "เพิ่มแล้ว"
@@ -1711,7 +1735,7 @@ msgstr "เพิ่มการเชื่อมต่อไปยัง"
 msgid "Additional module tools"
 msgstr "เครื่องมือของโมดูลเพิ่มเติม"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:6
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:7
 msgid "Address"
 msgstr "ที่อยู่"
 
@@ -1723,7 +1747,11 @@ msgstr "กลุ่มที่อยู่"
 msgid "Admin"
 msgstr "ผู้ดูแลระบบ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:6
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:8
+msgid "Admin note"
+msgstr "หมายเหตุจากผู้ดูแลระบบ"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:7
 msgid "Advanced"
 msgstr "ขั้นสูง"
 
@@ -1740,7 +1768,8 @@ msgstr "หลังจากทำการคัดลอกแล้ว ค�
 msgid "All Content"
 msgstr "เนื้อหาทั้งหมด"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:44
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:54
+#: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "All day"
 msgstr "ทั้งวัน"
 
@@ -1772,8 +1801,8 @@ msgstr "ทุกเว็บไซต์ในโหนดนี้"
 msgid "Also subscribe to connected resources."
 msgstr "อย่าลืมสมัครรับข้อมูลจากแหล่งข้อมูลที่เกี่ยวข้องด้วย"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:28
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:29
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:30
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:31
 msgid "Alternative telephone"
 msgstr "โทรศัพท์ทางเลือก"
 
@@ -1793,7 +1822,7 @@ msgstr "และดูสื่อในเพจของตัวเองไ
 msgid "And {n} more."
 msgstr "และ {n} เพิ่มเติม"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:131
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:133
 #: zotonic_mod_admin_merge/priv/templates/_merge_find.tpl:14
 msgid "Any category"
 msgstr "หมวดหมู่ใดก็ได้"
@@ -1807,7 +1836,7 @@ msgstr "หน้าใดก็ได้"
 msgid "Any predicate"
 msgstr "เพรดิเคตใดก็ได้"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:155
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:157
 msgid "Anybody’s"
 msgstr "ของใครก็ได้"
 
@@ -1836,7 +1865,7 @@ msgstr "แน่ใจไหมว่าต้องการลบเพจ"
 msgid "Are you sure you want to delete these {n} pages?"
 msgstr "คุณแน่ใจหรือไม่ว่าต้องการลบ {n} เพจนี้"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:19
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:25
 msgid "Are you sure you want to delete this note?"
 msgstr "คุณแน่ใจหรือไม่ว่าต้องการลบบันทึกนี้"
 
@@ -1850,6 +1879,8 @@ msgid "Aside"
 msgstr "เนื้อหาด้านข้าง"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect.tpl:70
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:38
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:67
 msgid "Attached media"
 msgstr "สื่อที่แนบมา"
 
@@ -1888,10 +1919,10 @@ msgstr "ดาวน์โหลดการอัปเดตจากเว็
 msgid "Available"
 msgstr "มีอยู่"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:8
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:3
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:207
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:18
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:37
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:14
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:54
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_recording.tpl:27
 #: zotonic_mod_development/priv/templates/_overlay_template.tpl:3
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_count_back.tpl:2
@@ -1905,15 +1936,20 @@ msgstr "มีอยู่"
 msgid "Back"
 msgstr "ย้อนกลับ"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:17
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:18
+msgid "Back to Content"
+msgstr "กลับสู่เนื้อหา"
+
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:25
 msgid "Background work"
 msgstr "งานเบื้องหลัง"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_basics.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics.tpl:8
 msgid "Basic"
 msgstr "ขั้นพื้นฐาน"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:198
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:200
 msgid "Billing address"
 msgstr "ที่อยู่เรียกเก็บเงิน"
 
@@ -1949,18 +1985,22 @@ msgstr "ไม่สามารถค้นหาข้อมูลเกี่
 msgid "Category name:"
 msgstr "ชื่อหมวดหมู่:"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:44
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:60
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:15
 msgid "Category:"
 msgstr "หมวดหมู่:"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:43
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:9
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:10
 msgid "Change category"
 msgstr "เปลี่ยนหมวดหมู่"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:34
 msgid "Change the category of this page"
 msgstr "เปลี่ยนหมวดหมู่ของหน้านี้"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:43
+msgid "Change time zone"
+msgstr "เปลี่ยนเขตเวลา"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:25
 msgid "Changing the defaults for"
@@ -1988,12 +2028,12 @@ msgstr "กำลังตรวจสอบ…"
 msgid "Choose a media item from this page to insert in the body text."
 msgstr "เลือกรายการสื่อจากหน้านี้เพื่อแทรกในเนื้อหา"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:108
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:109
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:175
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:176
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:253
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:254
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:110
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:111
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:177
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:178
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:255
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:256
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:69
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:70
 msgid "City"
@@ -2008,10 +2048,6 @@ msgstr "ล้าง"
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:12
 msgid "Clear cached templates, dispatch rules and in-memory site data. The shared file index is also refreshed."
 msgstr "ล้างเทมเพลตที่เก็บไว้ในแคช กฎการกำหนดเส้นทาง และข้อมูลเว็บไซต์ในหน่วยความจำ ดัชนีไฟล์ที่ใช้ร่วมกันจะได้รับการรีเฟรชด้วย"
-
-#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:11
-msgid "Click here for more information"
-msgstr "คลิกที่นี่เพื่อดูข้อมูลเพิ่มเติม"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:287
 msgid "Click to preview."
@@ -2099,19 +2135,21 @@ msgstr "เชื่อมต่อเพจ"
 msgid "Connected"
 msgstr "เชื่อมต่อแล้ว"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:27
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:196
 msgid "Connected from"
 msgstr "เชื่อมต่อจาก"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:22
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:187
 msgid "Connected to"
 msgstr "เชื่อมต่อกับ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:73
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
+#: zotonic_mod_admin/priv/templates/_admin_edit_edge_counts.tpl:3
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:6
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:8
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:133
 #: zotonic_mod_admin/priv/templates/_dialog_rsc_import_options.tpl:7
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:82
 msgid "Connections"
 msgstr "การเชื่อมต่อ"
 
@@ -2205,10 +2243,10 @@ msgstr "ไม่สามารถบันทึกแดชบอร์ดข
 msgid "Count"
 msgstr "จำนวน"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:84
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:86
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:142
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:220
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:88
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:144
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:222
 #: zotonic_mod_admin/priv/templates/_admin_status_connections.tpl:16
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:110
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:45
@@ -2225,6 +2263,16 @@ msgstr "สร้าง"
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:8
 msgid "Create an unpublished admin query with the current filters and sort order. You can review it in the editor before publishing."
 msgstr "สร้างคำสั่งค้นหาสำหรับผู้ดูแลระบบที่ยังไม่เผยแพร่โดยใช้ตัวกรองและลำดับการจัดเรียงปัจจุบัน คุณสามารถตรวจสอบในตัวแก้ไขก่อนเผยแพร่"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:31
+#: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:14
+#: zotonic_mod_survey/src/models/m_survey.erl:1498
+msgid "Created"
+msgstr "สร้าง"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:25
+msgid "Created and modified"
+msgstr "สร้างและแก้ไข"
 
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:3
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:40
@@ -2246,10 +2294,6 @@ msgstr "ที่ฉันสร้างขึ้นหรือที่ฉั
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers_tokens.tpl:41
 msgid "Created on"
 msgstr "สร้างเมื่อ"
-
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:12
-msgid "Created:"
-msgstr "สร้าง:"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:295
 msgid "Creation date, newest first"
@@ -2305,6 +2349,10 @@ msgstr "ช่วงวันที่"
 msgid "Date start/end"
 msgstr "วันที่เริ่มต้น/สิ้นสุด"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:5
+msgid "Dates"
+msgstr "วันที่"
+
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:23
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:25
 msgid "Deduplicate media files"
@@ -2328,7 +2376,7 @@ msgid "Delete generated previews"
 msgstr "ลบภาพตัวอย่างที่สร้างขึ้น"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:55
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:23
+#: zotonic_mod_admin/priv/templates/_admin_edit_protection.tpl:1
 msgid "Delete if no other page is connected to this page."
 msgstr "ลบหากไม่มีเพจอื่นเชื่อมต่อกับเพจนี้"
 
@@ -2345,12 +2393,12 @@ msgstr "ลบการค้นหา"
 msgid "Delete selected pages"
 msgstr "ลบหน้าที่เลือก"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:51
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:75
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:42
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:41
 msgid "Delete this page."
 msgstr "ลบหน้านี้"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:76
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:42
 msgid "Delete this page..."
 msgstr "ลบหน้านี้..."
 
@@ -2372,13 +2420,26 @@ msgid "Deletion cannot be undone."
 msgstr "การลบไม่สามารถยกเลิกได้"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:57
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:25
+#: zotonic_mod_admin/priv/templates/_admin_edit_protection.tpl:5
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:245
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:249
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:63
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:67
 msgid "Dependent"
 msgstr "ขึ้นอยู่กับ"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:70
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:24
+#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:5
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:61
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:18
+#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:14
+#: zotonic_mod_mailinglist/priv/templates/_mailing_email_history.tpl:10
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:12
+#: zotonic_mod_site_update/priv/templates/_site_deploy_commit.tpl:9
+#: zotonic_mod_translation/priv/templates/_translation_language_status.tpl:43
+msgid "Details"
+msgstr "รายละเอียด"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media_metadata.tpl:9
 msgid "Dimensions"
@@ -2399,7 +2460,7 @@ msgstr "จะทิ้งการเปลี่ยนแปลงที่ย
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_li.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers_list.tpl:15
-#: zotonic_mod_admin/priv/templates/_rsc_edge.tpl:26
+#: zotonic_mod_admin/priv/templates/_rsc_edge.tpl:28
 #: zotonic_mod_admin/priv/templates/_rsc_edge_media.tpl:8
 #: zotonic_mod_facebook/priv/templates/_facebook_login_link.tpl:8
 #: zotonic_mod_linkedin/priv/templates/_linkedin_login_link.tpl:8
@@ -2426,7 +2487,7 @@ msgstr "ขนาดการแสดงผล"
 msgid "Do not import connections."
 msgstr "อย่านำเข้าการเชื่อมต่อ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:61
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:63
 msgid "Do not send mailings (opt out)"
 msgstr "ไม่ส่งอีเมล (เลือกไม่รับ)"
 
@@ -2452,8 +2513,8 @@ msgstr "ลากเพื่อเปลี่ยนตำแหน่ง"
 msgid "Drag to reorder"
 msgstr "ลากเพื่อจัดเรียงใหม่"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:33
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:38
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:24
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:29
 msgid "Duplicate"
 msgstr "ทำซ้ำ"
 
@@ -2462,12 +2523,12 @@ msgstr "ทำซ้ำ"
 msgid "Duplicate page"
 msgstr "ทำสำเนาหน้า"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:34
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:40
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:25
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:31
 msgid "Duplicate this page."
 msgstr "ทำซ้ำหน้านี้"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:67
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:33
 msgid "Duplicate this page..."
 msgstr "ทำซ้ำหน้านี้..."
 
@@ -2489,13 +2550,13 @@ msgstr "การค้นหาที่บันทึกไว้แต่ล
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers_list.tpl:10
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:34
 #: zotonic_mod_admin/priv/templates/_admin_system_info_config.tpl:7
-#: zotonic_mod_admin/priv/templates/_rsc_edge.tpl:19
+#: zotonic_mod_admin/priv/templates/_rsc_edge.tpl:20
 #: zotonic_mod_admin/priv/templates/admin_edit.tpl:3
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:79
 #: zotonic_mod_admin_config/src/actions/action_admin_config_dialog_config_edit.erl:70
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:3
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:28
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:21
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:23
 #: zotonic_mod_development/priv/templates/_development_template.tpl:17
 #: zotonic_mod_development/priv/templates/_development_template.tpl:22
 #: zotonic_mod_development/priv/templates/_development_template_matches.tpl:17
@@ -2507,7 +2568,7 @@ msgstr "การค้นหาที่บันทึกไว้แต่ล
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailinglist_overview.tpl:36
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.collection.tpl:40
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:23
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:131
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:134
 #: zotonic_mod_survey/priv/templates/_survey_start.tpl:117
 #: zotonic_mod_survey/priv/templates/_survey_start.tpl:119
 #: zotonic_mod_traffic_guard/priv/templates/admin_traffic_guard.tpl:49
@@ -2517,8 +2578,8 @@ msgstr "การค้นหาที่บันทึกไว้แต่ล
 msgid "Edit"
 msgstr "แก้ไข"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:12
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:16
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:3
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:21
 msgid "Edit note"
 msgstr "แก้ไขบันทึก"
 
@@ -2538,13 +2599,13 @@ msgstr "แก้ไขโดยฉัน"
 msgid "Editing language"
 msgstr "ภาษาการแก้ไข"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:209
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:211
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:213
 msgid "Email address for invoices"
 msgstr "ที่อยู่อีเมลสำหรับใบแจ้งหนี้"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:136
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:138
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:140
 msgid "Email address for public display"
 msgstr "ที่อยู่อีเมลสำหรับการแสดงสาธารณะ"
 
@@ -2570,10 +2631,14 @@ msgstr "เนื้อหาที่ฝัง"
 msgid "Embedded-page references"
 msgstr "การอ้างอิงหน้าฝัง"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:33
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:34
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:35
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:36
 msgid "Emergency telephone"
 msgstr "โทรศัพท์ฉุกเฉิน"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:11
+msgid "Enable mod_ratelimit to limit repeated login attempts, password resets and signup code requests."
+msgstr "เปิดใช้งาน mod_ratelimit เพื่อจำกัดจำนวนครั้งการพยายามเข้าสู่ระบบซ้ำๆ การตั้งรหัสผ่านใหม่ และการขอรหัสยืนยันการสมัคร"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:21
 msgid "Enter a URL or embed code. It will be analyzed and you can choose how to import the data."
@@ -2592,7 +2657,7 @@ msgid "Error checking the website."
 msgstr "เกิดข้อผิดพลาดในการตรวจสอบเว็บไซต์"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:224
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:137
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:145
 msgid "Error creating the page."
 msgstr "เกิดข้อผิดพลาดในการสร้างเพจ"
 
@@ -2602,7 +2667,7 @@ msgid "Error importing page from the remote server."
 msgstr "เกิดข้อผิดพลาดในการนำเข้าหน้าจากเซิร์ฟเวอร์ระยะไกล"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:280
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:357
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:338
 msgid "Error uploading the file."
 msgstr "เกิดข้อผิดพลาดในการอัปโหลดไฟล์"
 
@@ -2617,6 +2682,10 @@ msgstr "เกิดข้อผิดพลาด เส้นทางขอ�
 #: zotonic_mod_admin/src/controllers/controller_admin_edit.erl:180
 msgid "Error, duplicate uri. Please change the uri."
 msgstr "เกิดข้อผิดพลาด ซ้ำ uri กรุณาเปลี่ยน uri"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:5
+msgid "Event dates"
+msgstr "วันที่จัดงาน"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:11
 msgid "Every page can have a date range. For example if the page is an event or description of someone’s life."
@@ -2649,7 +2718,7 @@ msgstr "หน้าที่มีอยู่"
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:266
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:210
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:170
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:123
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:131
 msgid "Failed to download the file."
 msgstr "ดาวน์โหลดไฟล์ไม่สำเร็จ"
 
@@ -2657,7 +2726,8 @@ msgstr "ดาวน์โหลดไฟล์ไม่สำเร็จ"
 msgid "Failed video conversions"
 msgstr "การแปลงวิดีโอไม่สำเร็จ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:46
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:84
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:106
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:212
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:216
 msgid "Featured"
@@ -2668,7 +2738,7 @@ msgstr "แนะนำ"
 msgid "Features"
 msgstr "คุณสมบัติ"
 
-#: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:8
+#: zotonic_mod_admin/priv/templates/_dialog_admin_edit_source.tpl:18
 #: zotonic_mod_admin/priv/templates/_dialog_rsc_import_options.tpl:36
 #: zotonic_mod_admin/src/support/z_admin_rsc_import.erl:39
 msgid "Fetch new version"
@@ -2704,6 +2774,7 @@ msgstr "ไฟล์จะถูกจัดการในเบื้องห
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:35
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:24
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:35
 #: zotonic_mod_import_feed/priv/templates/admin_import_feed_log.tpl:18
 #: zotonic_mod_logging/priv/templates/admin_log.tpl:46
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:190
@@ -2779,6 +2850,11 @@ msgstr "ล้างแคช"
 msgid "Follow connections and import all (deep copy)."
 msgstr "ติดตามการเชื่อมต่อและนำเข้าทั้งหมด (สำเนาลึก)"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
+#: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
+msgid "From"
+msgstr "จาก"
+
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:84
 msgid "Full width"
 msgstr "ความกว้างเต็ม"
@@ -2795,12 +2871,13 @@ msgstr "นำงานล้างภาพตัวอย่างที่ส
 msgid "Generated previews"
 msgstr "ภาพตัวอย่างที่สร้างขึ้น"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:79
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:74
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:41
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:76
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:94
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:117
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:24
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:27
 msgid "Graph"
 msgstr "กราฟ"
 
@@ -2842,7 +2919,11 @@ msgstr "คุณสามารถแก้ไขอาร์กิวเมน
 msgid "Hidden"
 msgstr "ซ่อน"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:70
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:10
+msgid "Hidden from search"
+msgstr "ถูกซ่อนจากการค้นหา"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:73
 msgid "Hide page from searches (depends on the search query)"
 msgstr "ซ่อนหน้าจากการค้นหา (ขึ้นอยู่กับคำค้นหา)"
 
@@ -2876,11 +2957,11 @@ msgstr "ว่าง"
 msgid "If a page has a publication date range then it will only be visible between the two dates. Note that if you are allowed to edit the page then you can always see it."
 msgstr "หากหน้ามีช่วงวันที่เผยแพร่หน้านั้นจะมองเห็นได้ระหว่างวันที่สองวันเท่านั้น โปรดทราบว่าหากคุณได้รับอนุญาตให้แก้ไขเพจคุณจะสามารถดูได้ตลอดเวลา"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:38
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:41
 msgid "If none of the languages has a page path then the complete path will be:"
 msgstr "ถ้าไม่มีภาษาใดมีเส้นทางของหน้า เส้นทางทั้งหมดจะเป็นดังนี้:"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:61
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:64
 msgid "If not checked then a visitor is always redirected to the canonical URL of this page."
 msgstr "หากไม่ได้เลือกช่องนี้ ผู้เยี่ยมชมจะถูกเปลี่ยนเส้นทางไปยัง URL หลักของหน้านี้เสมอ"
 
@@ -2909,6 +2990,15 @@ msgstr "เครื่องมือนำเข้า"
 msgid "Imported content"
 msgstr "เนื้อหาที่นำเข้า"
 
+#: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:4
+msgid "Imported from {host}"
+msgstr "นำเข้ามาจาก {host}"
+
+#: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:10
+#: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:14
+msgid "Imported page"
+msgstr "หน้าที่นำเข้า"
+
 #: zotonic_mod_admin/priv/templates/_rsc_import_deleted_options.tpl:7
 #: zotonic_mod_admin/priv/templates/_rsc_import_deleted_options.tpl:9
 msgid "Importing deleted resources"
@@ -2919,6 +3009,13 @@ msgstr "การนำเข้าทรัพยากรที่ถูกล
 #: zotonic_mod_admin/src/mod_admin.erl:644
 msgid "Imports"
 msgstr "การนำเข้า"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_edge_counts.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:2
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:3
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:85
+msgid "Incoming"
+msgstr "ขาเข้า"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:78
 msgid "Indexed by search engines"
@@ -3077,7 +3174,7 @@ msgstr "ไดเรกทอรีบันทึก"
 msgid "MIME type"
 msgstr "ประเภท MIME"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:131
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:133
 msgid "Mailing address"
 msgstr "ที่อยู่ทางไปรษณีย์"
 
@@ -3085,6 +3182,10 @@ msgstr "ที่อยู่ทางไปรษณีย์"
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_edit_basics.person.tpl:5
 msgid "Main"
 msgstr "หลัก"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_body.tpl:5
+msgid "Main body text"
+msgstr "เนื้อหาหลัก"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:5
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:2
@@ -3098,7 +3199,7 @@ msgstr "การบำรุงรักษา"
 msgid "Make"
 msgstr "ทำ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:66
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:32
 msgid "Make a duplicate of this page."
 msgstr "สร้างสำเนาของหน้านี้"
 
@@ -3231,7 +3332,7 @@ msgstr "ไม่สามารถลบข้อมูลเมตาได้
 msgid "Middle name"
 msgstr "ชื่อกลาง"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:156
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:158
 msgid "Mine"
 msgstr "ของฉัน"
 
@@ -3251,8 +3352,8 @@ msgstr "สะท้อนในแนวนอน หมุน 90 องศา"
 msgid "Mirrored vertically"
 msgstr "สะท้อนในแนวตั้ง"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:21
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:22
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:23
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:24
 msgid "Mobile"
 msgstr "มือถือ"
 
@@ -3264,6 +3365,7 @@ msgstr "วันที่แก้ไข ใหม่ล่าสุดก่�
 msgid "Modification date, oldest first"
 msgstr "วันที่แก้ไข เก่าที่สุดก่อน"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:38
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:154
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:35
 msgid "Modified"
@@ -3286,16 +3388,16 @@ msgstr "แก้ไขโดย"
 msgid "Modified on"
 msgstr "แก้ไขเมื่อ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:17
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:10
 #: zotonic_mod_admin/priv/templates/_rsc_edge_item_detailed.tpl:18
 msgid "Modified:"
 msgstr "แก้ไข:"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:52
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:13
 msgid "More"
 msgstr "เพิ่มเติม"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:51
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:12
 msgid "More actions"
 msgstr "ดำเนินการเพิ่มเติม"
 
@@ -3321,8 +3423,8 @@ msgstr "ย้ายไฟล์ต้นฉบับและภาพตัว
 msgid "Move up"
 msgstr "ย้ายขึ้น"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:205
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:206
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:207
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:208
 msgid "Name for invoices"
 msgstr "ชื่อสำหรับใบแจ้งหนี้"
 
@@ -3377,10 +3479,6 @@ msgstr "ถัดไป &gt;"
 msgid "Next due"
 msgstr "วันครบกำหนดถัดไป"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:28
-msgid "Next in category:"
-msgstr "ถัดไปในหมวดหมู่:"
-
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:11
 msgid "No IP addresses have more than 250 open sockets."
 msgstr "ไม่มีที่อยู่ IP ใดที่มีจำนวนซ็อกเก็ตที่เปิดมากกว่า 250"
@@ -3393,6 +3491,10 @@ msgstr "ไม่พบไฟล์การตั้งค่าใดๆ"
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_depictions.tpl:21
 msgid "No connected images."
 msgstr "ไม่มีภาพที่เชื่อมต่อ"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
+msgid "No dates set"
+msgstr "ยังไม่มีวันที่กำหนด"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_meta_features.tpl:23
 msgid "No features are enabled for this meta-resource."
@@ -3428,7 +3530,7 @@ msgstr "ไม่มีสื่อ"
 msgid "No other pages found"
 msgstr "ไม่พบหน้าอื่น ๆ"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_loop.tpl:20
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_loop.tpl:23
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_results_loop.tpl:12
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:173
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:48
@@ -3503,6 +3605,7 @@ msgstr "มีเพียงคุณเท่านั้นที่สาม
 msgid "Open"
 msgstr "เปิด"
 
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:13
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:64
 msgid "Open Modules list"
 msgstr "เปิดรายชื่อโมดูล"
@@ -3521,6 +3624,10 @@ msgstr "เปิดเครื่องมือบำรุงรักษา
 #: zotonic_mod_admin/priv/templates/_admin_edit_preview_button.tpl:10
 msgid "Open panel"
 msgstr "เปิดแผง"
+
+#: zotonic_mod_admin/priv/templates/_admin_features.category.tpl:20
+msgid "Open the date fields below the title and summary. When off, editors can still expand the dates."
+msgstr "แสดงช่องวันที่ใต้ชื่อเรื่องและบทสรุป แม้จะปิดตัวเลือกนี้ บรรณาธิการก็ยังขยายส่วนวันที่ได้"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media_metadata.tpl:15
 msgid "Orientation"
@@ -3554,18 +3661,26 @@ msgstr "หน้าที่เชื่อมโยงกับ"
 msgid "Page connections"
 msgstr "การเชื่อมต่อเพจ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:26
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:47
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:1
+msgid "Page editor"
+msgstr "เครื่องมือแก้ไขหน้า"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:23
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:29
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:50
 msgid "Page path"
 msgstr "เส้นทางหน้า"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:9
+msgid "Page path, unique name and URI"
+msgstr "เส้นทางหน้า, ชื่อเฉพาะ และ URI"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:10
 msgid "Page referrers"
 msgstr "ผู้อ้างอิงเพจ"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:5
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:13
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:14
 msgid "Page settings"
 msgstr "การตั้งค่าหน้า"
 
@@ -3607,7 +3722,7 @@ msgstr "แผง"
 msgid "Panels follow changes to the query. Each person sees only the results they can access."
 msgstr "แผงข้อมูลจะอัปเดตตามการเปลี่ยนแปลงในคำสั่งค้นหา แต่ละคนจะเห็นเฉพาะผลลัพธ์ที่ตนมีสิทธิ์เข้าถึงเท่านั้น"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_parent_collections.tpl:5
+#: zotonic_mod_admin/priv/templates/_admin_edit_parent_collections.tpl:4
 msgid "Part of collection:"
 msgstr "ส่วนหนึ่งของคอลเลกชัน:"
 
@@ -3616,8 +3731,8 @@ msgstr "ส่วนหนึ่งของคอลเลกชัน:"
 msgid "Personal name"
 msgstr "ชื่อส่วนตัว"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:214
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:215
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:216
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:217
 msgid "Phone number for invoices"
 msgstr "เบอร์โทรศัพท์สำหรับออกใบแจ้งหนี้"
 
@@ -3643,12 +3758,12 @@ msgstr "จำนวนรายการในคิว Pivot:"
 msgid "Port"
 msgstr "พอร์ต"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:113
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:114
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:180
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:181
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:258
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:259
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:115
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:116
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:182
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:183
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:260
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:261
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:74
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:75
 msgid "Postcode"
@@ -3675,6 +3790,8 @@ msgid "Predicate"
 msgstr "เพรดิเคต"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_preview.tpl:28
+#: zotonic_mod_admin/priv/templates/_admin_edit_preview_button.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_preview_button.tpl:10
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:151
 msgid "Preview"
 msgstr "ดูตัวอย่าง"
@@ -3687,23 +3804,19 @@ msgstr "การล้างภาพตัวอย่าง"
 msgid "Preview results"
 msgstr "ดูตัวอย่างผลลัพธ์"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:24
-msgid "Previous in category:"
-msgstr "ก่อนหน้าในหมวดหมู่:"
-
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:11
 msgid "Problems"
 msgstr "ปัญหา"
 
-#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:2
-msgid "Proceed with care:"
-msgstr "ดำเนินการด้วยความระมัดระวัง:"
+#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:4
+msgid "Proceed with care"
+msgstr "ดำเนินการด้วยความระมัดระวัง"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:20
+#: zotonic_mod_admin/priv/templates/_admin_edit_protection.tpl:11
 msgid "Protect"
 msgstr "ป้องกัน"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:18
+#: zotonic_mod_admin/priv/templates/_admin_edit_protection.tpl:7
 msgid "Protect from deletion"
 msgstr "ป้องกันจากการลบ"
 
@@ -3714,10 +3827,14 @@ msgstr "ป้องกันจากการลบ"
 msgid "Protected"
 msgstr "มีการป้องกัน"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:39
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:52
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_flags.tpl:2
 msgid "Protected, not deletable"
 msgstr "ป้องกันไว้ ไม่สามารถลบได้"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_access_label.tpl:3
+msgid "Public"
+msgstr "สาธารณะ"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_pub_period.tpl:47
 msgid "Publication date of original article"
@@ -3728,6 +3845,7 @@ msgid "Publication date range"
 msgstr "ช่วงวันที่ตีพิมพ์"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_pub_period.tpl:6
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:82
 msgid "Publication period"
 msgstr "ระยะเวลาการเผยแพร่"
 
@@ -3735,13 +3853,10 @@ msgstr "ระยะเวลาการเผยแพร่"
 msgid "Publication schedule"
 msgstr "กำหนดการเผยแพร่"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:6
-msgid "Publish this page"
-msgstr "เผยแพร่หน้านี้"
-
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:50
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:248
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:41
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:84
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:102
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:102
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:48
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:52
@@ -3826,13 +3941,9 @@ msgstr "แก้ไขโดยฉันเมื่อเร็ว ๆ นี�
 msgid "Redirect to above website on page view"
 msgstr "เปลี่ยนเส้นทางไปยังเว็บไซต์ด้านบนในการดูหน้าเว็บ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:52
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:54
 msgid "Redirect to website on page view"
 msgstr "เปลี่ยนเส้นทางไปยังเว็บไซต์ในการดูหน้า"
-
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:76
-msgid "Referrers"
-msgstr "หน้าที่อ้างอิงถึง"
 
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:3
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:9
@@ -3873,6 +3984,7 @@ msgstr "การโหลดหน้าใหม่จะลบการเป
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:27
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:29
+#: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "Remarks"
 msgstr "หมายเหตุ"
 
@@ -3968,6 +4080,8 @@ msgid "Retrieving status..."
 msgstr "กำลังเรียกข้อมูลสถานะ ..."
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:17
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:6
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:10
 msgid "Revision"
 msgstr "การแก้ไข"
 
@@ -4015,7 +4129,7 @@ msgstr "SEO"
 msgid "SHA-256 checksum"
 msgstr "ค่าตรวจสอบ SHA-256"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:11
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:20
 msgid "SSL Application uses Erlang defaults, it is recommended to change this configuration in your <tt>erlang.config</tt>."
 msgstr "แอปพลิเคชัน SSL ใช้ค่าเริ่มต้นของ Erlang ขอแนะนำให้เปลี่ยนการตั้งค่านี้ในไฟล์ <tt>erlang.config</tt> ของคุณ"
 
@@ -4043,6 +4157,10 @@ msgstr "ระบบนี้ไม่สนับสนุนการแยก
 #: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
 msgid "Save &amp; view"
 msgstr "บันทึกและดู"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:28
+msgid "Save and duplicate…"
+msgstr "บันทึกและทำสำเนา…"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:97
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:99
@@ -4124,7 +4242,7 @@ msgstr "ค้นหาสื่ออื่น ๆ"
 msgid "Search query"
 msgstr "คิวรีค้นหา"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results.tpl:44
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results.tpl:34
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:77
 msgid "Search results"
 msgstr "ผลการค้นหา"
@@ -4141,7 +4259,7 @@ msgstr "กำลังค้นหา…"
 msgid "Security directory"
 msgstr "ไดเรกทอรีความปลอดภัย"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:13
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:22
 msgid "See also: <a href=\"https://zotonic.com/en/stable/ref/configuration/zotonic-configuration.html#the-erlang-config-file\">The erlang.config file</a>"
 msgstr "ดูเพิ่มเติม: <a href=\"https://zotonic.com/en/stable/ref/configuration/zotonic-configuration.html#the-erlang-config-file\">ไฟล์ erlang.config</a>"
 
@@ -4161,11 +4279,11 @@ msgstr "เลือกหน้า"
 msgid "Select a predicate"
 msgstr "เลือกเพรดิเคต"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_select_predicate_find.tpl:23
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_select_predicate_find.tpl:19
 msgid "Select a predicate to find pages that can refer to this page."
 msgstr "เลือกเพรดิเคตเพื่อค้นหาหน้าที่สามารถอ้างอิงถึงหน้านี้ได้"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_select_predicate_find.tpl:21
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_select_predicate_find.tpl:17
 msgid "Select a predicate to find pages this page can connect to."
 msgstr "เลือกเพรดิเคตเพื่อค้นหาหน้าที่หน้านี้สามารถเชื่อมต่อไปได้"
 
@@ -4206,12 +4324,8 @@ msgstr "บริการ"
 msgid "Services"
 msgstr "บริการ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:32
-msgid "Settings &amp; more"
-msgstr "การตั้งค่า &amp; เพิ่มเติม"
-
-#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:31
-#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:36
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:39
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:44
 msgid "Short title"
 msgstr "ชื่อสั้น ๆ"
 
@@ -4223,16 +4337,25 @@ msgstr "แสดงที่อยู่ในหน้าแก้ไข"
 msgid "Show all"
 msgstr "แสดงทั้งหมด"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:68
-msgid "Show all {title} pages"
-msgstr "แสดงหน้าทั้งหมดในหมวดหมู่ {title}"
-
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_show_as.tpl:3
 msgid "Show as"
 msgstr "แสดงเป็น"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:53
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:54
+#: zotonic_mod_admin/priv/templates/_admin_features.category.tpl:18
+msgid "Show dates prominently in Content"
+msgstr "แสดงวันที่ให้เด่นชัดในเนื้อหา"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:15
+msgid "Show full note"
+msgstr "แสดงหมายเหตุทั้งหมด"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:11
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:12
+msgid "Show incoming and outgoing connections"
+msgstr "แสดงการเชื่อมต่อขาเข้าและขาออก"
+
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:55
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:56
 msgid "Show keyword description"
 msgstr "แสดงคำอธิบายคำค้นหา"
 
@@ -4240,7 +4363,7 @@ msgstr "แสดงคำอธิบายคำค้นหา"
 msgid "Show or hide a live preview beside the editor."
 msgstr "แสดงหรือซ่อนตัวอย่างแบบเรียลไทม์ข้างตัวแก้ไข"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:59
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:62
 msgid "Show page on multiple paths"
 msgstr "แสดงเพจในหลายเส้นทาง"
 
@@ -4248,7 +4371,7 @@ msgstr "แสดงเพจในหลายเส้นทาง"
 msgid "Show query as JSON"
 msgstr "แสดงคิวรีเป็น JSON"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:37
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:40
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_pub_period.tpl:23
 msgid "Showing dates in"
 msgstr "แสดงวันที่ใน"
@@ -4294,7 +4417,7 @@ msgstr "ซอฟต์แวร์"
 msgid "Software versions and installation paths. Runtime and host information is shared by all sites on this node."
 msgstr "เวอร์ชันซอฟต์แวร์และเส้นทางติดตั้ง ข้อมูลเกี่ยวกับรันไทม์และโฮสต์ถูกใช้ร่วมกันโดยทุกไซต์บนโหนดนี้"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:21
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:29
 msgid "Some disks are almost full."
 msgstr "ดิสก์บางแผ่นใกล้เต็มแล้ว"
 
@@ -4368,7 +4491,7 @@ msgstr "มาตรฐาน"
 msgid "Standard page block types"
 msgstr "ประเภทบล็อกหน้ามาตรฐาน"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:59
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:69
 msgid "Start date"
 msgstr "วันที่เริ่ม"
 
@@ -4376,12 +4499,12 @@ msgstr "วันที่เริ่ม"
 msgid "Starts"
 msgstr "เริ่ม"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:120
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:121
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:187
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:188
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:265
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:266
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:122
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:123
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:189
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:190
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:267
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:268
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:81
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:82
 msgid "State or province"
@@ -4414,27 +4537,31 @@ msgstr "รัฐหรือจังหวัด"
 msgid "Status"
 msgstr "สถานะ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:97
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:98
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:164
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:165
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:242
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:243
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:99
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:100
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:166
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:167
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:244
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:245
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:58
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:59
 msgid "Street Line 1"
 msgstr "ที่อยู่ถนน บรรทัดที่ 1"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:102
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:103
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:169
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:170
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:247
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:248
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:104
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:105
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:171
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:172
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:249
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:250
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:63
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:64
 msgid "Street Line 2"
 msgstr "ที่อยู่ถนน บรรทัดที่ 2"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:9
+msgid "Street, city and contact details"
+msgstr "ชื่อถนน ชื่อเมือง และข้อมูลติดต่อ"
 
 #: zotonic_mod_admin/src/mod_admin.erl:652
 msgid "Structure"
@@ -4459,8 +4586,8 @@ msgstr "การสมัครรับข้อมูลจากทรัพ
 msgid "Succesfully imported page from the remote server."
 msgstr "นำเข้าเพจจากเซิร์ฟเวอร์ระยะไกลเรียบร้อยแล้ว"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:19
-#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:23
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:27
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:31
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:106
 msgid "Summary"
 msgstr "สรุป"
@@ -4522,8 +4649,8 @@ msgstr "รายละเอียดของงานสามารถดู
 msgid "Tasks with errors retry up to 10 times before being dropped."
 msgstr "งานที่มีข้อผิดพลาดจะได้รับการลองทำใหม่สูงสุด 10 ครั้ง ก่อนที่จะถูกยกเลิก"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:17
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:18
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:19
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:20
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:34
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:35
 msgid "Telephone"
@@ -4554,7 +4681,7 @@ msgstr "กำลังติดตั้งโมเดลข้อมูล Zo
 msgid "The addresses 0.0.0.0 and :: mean all local IPv4 and IPv6 interfaces respectively. Configured bindings are shown when a listener is absent."
 msgstr "ที่อยู่ 0.0.0.0 และ :: หมายถึงอินเทอร์เฟซ IPv4 และ IPv6 ท้องถิ่นทั้งหมด ตามลำดับ การผูกมัดที่ตั้งค่าไว้จะแสดงขึ้นเมื่อไม่มีผู้รับฟัง"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:201
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:203
 msgid "The billing address is only visible for people who can edit this page."
 msgstr "ที่อยู่สำหรับการเรียกเก็บเงินจะมองเห็นได้เฉพาะผู้ที่สามารถแก้ไขหน้านี้ได้"
 
@@ -4591,11 +4718,11 @@ msgstr "ไม่สามารถบันทึกหน้าได้ ก�
 msgid "The page will stay, but without the media item."
 msgstr "เพจจะยังคงอยู่ แต่ไม่มีรายการสื่อ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:33
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:36
 msgid "The path <em>after the language code</em> for the URL, if left empty then the path of one of the other languages is used."
 msgstr "เส้นทาง <em>หลังรหัสภาษา</em> สำหรับ URL ถ้าปล่อยทิ้งไว้ เส้นทางของภาษาอื่นจะถูกใช้"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:35
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:38
 msgid "The path <em>after the language code</em> for the URL, if left empty then the path of the default language is used."
 msgstr "เส้นทาง <em>หลังรหัสภาษา</em> สำหรับ URL ถ้าปล่อยทิ้งไว้ เส้นทางของภาษาเริ่มต้นจะถูกนำมาใช้"
 
@@ -4627,7 +4754,7 @@ msgstr "การกำหนดค่าไซต์ได้รับการ
 msgid "The site’s data is being reinstalled. Watch the console for messages"
 msgstr "กำลังติดตั้งข้อมูลของไซต์ใหม่ ดูคอนโซลสำหรับข้อความ"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:32
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:39
 msgid "The system has allocated more than the specified threshold of available memory, as reported by the underlying operating system."
 msgstr "ระบบได้จัดสรรหน่วยความจำที่มีอยู่เกินขีดจำกัดที่ระบุไว้ ตามที่ระบบปฏิบัติการพื้นฐานรายงานไว้"
 
@@ -4652,13 +4779,17 @@ msgid "There are no tasks in the task queue."
 msgstr "ไม่มีงานในคิวงาน"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:204
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:117
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:125
 msgid "There is already a page with this name."
 msgstr "มีเพจชื่อนี้อยู่แล้ว"
 
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:4
 msgid "There is an error in the query:"
 msgstr "มีข้อผิดพลาดในคำสั่งค้นหา:"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_contains.tpl:4
+msgid "These are the pages in this collection."
+msgstr "หน้าเหล่านี้อยู่ในคอลเลกชันนี้"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:23
 msgid "These defaults apply across the site. Group and personal settings take precedence."
@@ -4687,7 +4818,7 @@ msgstr "แดชบอร์ดนี้ไม่สามารถใช้ง
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:270
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:214
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:174
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:127
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:135
 msgid "This file contains links to other files or locations."
 msgstr "ไฟล์นี้มีลิงก์ไปยังไฟล์หรือตำแหน่งอื่น ๆ"
 
@@ -4706,14 +4837,14 @@ msgstr "ไฟล์นี้ไม่ได้รับการสแกนห
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:268
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:212
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:172
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:125
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:133
 msgid "This file is infected with a virus."
 msgstr "ไฟล์นี้ติดไวรัส"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:272
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:216
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:176
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:129
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:137
 msgid "This file is too large."
 msgstr "ไฟล์นี้มีขนาดใหญ่เกินไป"
 
@@ -4722,15 +4853,14 @@ msgid "This image cannot be uploaded because metadata stripping is required, but
 msgstr "ไม่สามารถอัปโหลดภาพนี้ได้ เนื่องจากจำเป็นต้องลบข้อมูลเมตา แต่ไม่มีโปรแกรมประมวลผลสื่อที่สามารถทำงานนี้ได้"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_flags.tpl:5
-#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:8
 msgid "This is system content."
 msgstr "นี่คือเนื้อหาของระบบ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:81
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:84
 msgid "This name is in use by another page."
 msgstr "ชื่อนี้ถูกใช้โดยเพจอื่น"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:13
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:19
 msgid "This note is only visible for people who can edit the page."
 msgstr "บันทึกนี้จะมองเห็นได้เฉพาะผู้ที่แก้ไขเพจได้"
 
@@ -4762,19 +4892,19 @@ msgstr "หน้านี้ได้เปลี่ยนแปลงแล้
 msgid "This page is able to connect to others. For example you can connect it to an actor or a brand."
 msgstr "เพจนี้สามารถเชื่อมต่อกับผู้อื่นได้ ตัวอย่างเช่นคุณสามารถเชื่อมต่อกับนักแสดงหรือแบรนด์"
 
-#: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:4
-msgid "This page is from another website. The original can be found at"
-msgstr "หน้านี้มาจากเว็บไซต์อื่น สามารถติดตามต้นฉบับได้ที่"
-
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:29
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:32
 msgid "This page path is in use by another page."
 msgstr "เส้นทางของหน้านี้ถูกใช้โดยหน้าอื่นแล้ว"
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_edit_source.tpl:3
+msgid "This page was imported from another website."
+msgstr "หน้านี้ถูกนำเข้ามาจากเว็บไซต์อื่น"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:16
 msgid "This query is no longer available."
 msgstr "คำสั่งค้นหานี้ไม่พร้อมใช้งานอีกต่อไป"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:89
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:92
 msgid "This resource was created by the module"
 msgstr "ทรัพยากรนี้สร้างขึ้นโดยโมดูล"
 
@@ -4799,7 +4929,7 @@ msgstr "เว็บไซต์นี้"
 msgid "Thumbnails"
 msgstr "ภาพขนาดย่อ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:65
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:75
 msgid "Till"
 msgstr "จนถึง"
 
@@ -4809,8 +4939,9 @@ msgstr "หมดเวลาขณะพยายามดึงข้อมู
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:28
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:30
-#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:6
-#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:12
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:5
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:13
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:19
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:36
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:20
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:122
@@ -4855,7 +4986,7 @@ msgstr "ทั้งหมด"
 msgid "Total connections counts currently tracked connections, not connections over time. The Ranch limit is the listener connection limit; SMTP also applies a separate session check."
 msgstr "จำนวนการเชื่อมต่อทั้งหมดหมายถึงการเชื่อมต่อที่ติดตามอยู่ในขณะนี้ ไม่ใช่จำนวนสะสมตามเวลา ขีดจำกัดของ Ranch คือขีดจำกัดการเชื่อมต่อของตัวรับการเชื่อมต่อ ส่วน SMTP จะตรวจสอบเซสชันแยกต่างหากด้วย"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:119
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:121
 #: zotonic_mod_admin_merge/priv/templates/_merge_find.tpl:9
 msgid "Type text to search"
 msgstr "พิมพ์ข้อความเพื่อค้นหา"
@@ -4878,9 +5009,9 @@ msgstr "ไม่มีให้บริการ"
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:43
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:225
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:227
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:79
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:80
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:82
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:83
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:86
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:281
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:29
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer_new.tpl:13
@@ -4889,9 +5020,9 @@ msgstr "ไม่มีให้บริการ"
 msgid "Unique name"
 msgstr "ชื่อเฉพาะ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:96
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:97
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:101
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:99
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:100
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:104
 msgid "Unique uri"
 msgstr "URI ที่ไม่ซ้ำกัน"
 
@@ -4910,6 +5041,7 @@ msgid "Unpin “{title}” from “{list}”?"
 msgstr "เลิกปักหมุด “{title}” จาก “{list}” หรือไม่?"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:11
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:84
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:53
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:22
 #: zotonic_mod_admin/priv/templates/_rsc_edge_item_detailed.tpl:17
@@ -4930,12 +5062,18 @@ msgstr "ไม่สามารถติดต่อได้"
 msgid "Unsaved changes"
 msgstr "การเปลี่ยนแปลงที่ยังไม่บันทึก"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
+#: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
+msgid "Until"
+msgstr "ถึง"
+
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:5
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_results.tpl:14
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:32
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:6
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_connection.tpl:19
 #: zotonic_mod_admin/priv/templates/_admin_pin_confirm.tpl:1
 #: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:10
@@ -4947,9 +5085,11 @@ msgstr "การเปลี่ยนแปลงที่ยังไม่บ
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:20
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:23
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:26
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:19
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:9
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:52
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:58
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:39
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:25
 #: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:16
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:15
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:31
@@ -5031,8 +5171,8 @@ msgid "Upload to drop folder"
 msgstr "อัปโหลดไปยังโฟลเดอร์ drop"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:155
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:297
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:332
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:293
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:322
 msgid "Uploaded"
 msgstr "อัปโหลดแล้ว"
 
@@ -5069,7 +5209,7 @@ msgstr "หน้าผู้ใช้"
 msgid "Uses the Connections setting. Connected resources keep their subscriptions when disconnected from this page."
 msgstr "ใช้การตั้งค่า \"การเชื่อมต่อ\" ทรัพยากรที่เชื่อมต่อจะยังคงการสมัครรับข้อมูลไว้เมื่อถูกตัดการเชื่อมต่อจากหน้านี้"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:129
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:131
 msgid "Valid for:"
 msgstr "ใช้ได้สำหรับ:"
 
@@ -5091,8 +5231,7 @@ msgstr "ใช้ได้สำหรับ:"
 msgid "View"
 msgstr "ดู"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:25
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:72
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:27
 #: zotonic_mod_admin/priv/templates/_rsc_edge_list.tpl:27
 msgid "View all connections"
 msgstr "ดูการเชื่อมต่อทั้งหมด"
@@ -5101,27 +5240,30 @@ msgstr "ดูการเชื่อมต่อทั้งหมด"
 msgid "View all pages from this category"
 msgstr "ดูหน้าทั้งหมดจากหมวดหมู่นี้"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:23
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:75
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:24
 msgid "View all referrers"
 msgstr "ดูผู้อ้างอิงทั้งหมด"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:78
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:73
 msgid "View connection graph"
 msgstr "ดูแผนภาพการเชื่อมต่อ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:83
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:49
 msgid "View format (opens in a new tab)"
 msgstr "ดูรูปแบบ (เปิดในแท็บใหม่)"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:58
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:19
 msgid "View page in new tab"
 msgstr "เปิดหน้านี้ในแท็บใหม่"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:23
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:34
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:41
 msgid "View status"
 msgstr "ดูสถานะ"
+
+#: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:5
+msgid "View the original page and import details"
+msgstr "ดูหน้าต้นฉบับและรายละเอียดการนำเข้า"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:7
@@ -5147,19 +5289,21 @@ msgstr "มองเห็นได้จาก"
 msgid "Visible till"
 msgstr "มองเห็นได้จนถึง"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_access_label.tpl:3
+msgid "Visible to anonymous visitors"
+msgstr "ผู้เยี่ยมชมที่ไม่ระบุตัวตนสามารถดูได้"
+
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:81
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_preview.tpl:38
 msgid "Visit full edit page"
 msgstr "ไปที่หน้าแก้ไขแบบเต็ม"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:73
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:75
 msgid "Visiting address"
 msgstr "ที่อยู่เยี่ยม"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:10
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:31
-#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:10
+#: zotonic_mod_admin/priv/templates/_admin_status_warning_icon.tpl:2
+#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:11
 msgid "Warning!"
 msgstr "คำเตือน!"
 
@@ -5179,7 +5323,6 @@ msgstr "โฟลเดอร์ทำงาน"
 
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:9
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:54
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:86
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:40
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:188
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:36
@@ -5194,13 +5337,13 @@ msgstr "Y-m-d H:i"
 msgid "You already have a search with this name."
 msgstr "คุณมีการค้นหาชื่อนี้อยู่แล้ว"
 
-#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:6
-msgid "You are editing a:"
-msgstr "คุณกำลังแก้ไข:"
+#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:8
+msgid "You are editing system content ({category})."
+msgstr "คุณกำลังแก้ไขเนื้อหาของระบบ ({category})"
 
-#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:4
-msgid "You are editing the <b>Site Administrator Account</b>."
-msgstr "คุณกำลังแก้ไข <b>บัญชีผู้ดูแลไซต์</b>"
+#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:6
+msgid "You are editing the Site Administrator account."
+msgstr "คุณกำลังแก้ไขบัญชีผู้ดูแลเว็บไซต์"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_duplicate_rsc.tpl:1
 msgid "You are going to duplicate the page"
@@ -5236,7 +5379,7 @@ msgid "You don't have permission to change this media item."
 msgstr "คุณไม่ได้รับอนุญาตให้เปลี่ยนรายการสื่อนี้"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:206
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:119
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:127
 msgid "You don't have permission to create this page."
 msgstr "คุณไม่มีสิทธิ์สร้างเพจนี้"
 
@@ -5248,7 +5391,7 @@ msgstr "คุณไม่ได้รับอนุญาตให้แก้
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:258
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:208
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:168
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:121
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:129
 msgid "You don't have the proper permissions to upload this type of file."
 msgstr "คุณไม่มีสิทธิ์ที่เหมาะสมในการอัปโหลดไฟล์ประเภทนี้"
 
@@ -5288,9 +5431,7 @@ msgstr "ไฟล์เริ่มต้นของ Zotonic"
 msgid "active filters"
 msgstr "ตัวกรองแบบแอคทีฟ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:7
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:14
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:19
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:11
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:63
 #: zotonic_mod_survey/priv/templates/_survey_answer_status_edit.tpl:68
 #: zotonic_mod_survey/priv/templates/_survey_answer_status_fields.tpl:54
@@ -5362,13 +5503,20 @@ msgstr "ไม่รวม"
 msgid "has been disconnected."
 msgstr "ถูกตัดการเชื่อมต่อ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:23
-msgid "id:"
-msgstr "รหัส:"
-
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:11
 msgid "in content group"
 msgstr "ในกลุ่มเนื้อหา"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:33
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:40
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:4
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:45
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:46
+#: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:8
+#: zotonic_mod_backup/priv/templates/_admin_revision_option.tpl:1
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:10
+msgid "j M Y, H:i"
+msgstr "j M Y, H:i"
 
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:84
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:11
@@ -5418,8 +5566,8 @@ msgstr "เนื้อหาระบบ"
 msgid "undo"
 msgstr "เลิกทำ"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:36
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:60
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:11
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:15
 #: zotonic_mod_admin/priv/templates/_choose_media.tpl:9
 #: zotonic_mod_admin/priv/templates/_rsc_edge_item.tpl:9
 #: zotonic_mod_admin/priv/templates/_rsc_edge_item_detailed.tpl:11
@@ -6482,9 +6630,9 @@ msgstr "ตั้งชื่อผู้ใช้ / รหัสผ่าน"
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:27
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:97
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:152
-#: zotonic_mod_survey/src/mod_survey.erl:1633
-#: zotonic_mod_survey/src/mod_survey.erl:1655
-#: zotonic_mod_survey/src/mod_survey.erl:1663
+#: zotonic_mod_survey/src/mod_survey.erl:1646
+#: zotonic_mod_survey/src/mod_survey.erl:1668
+#: zotonic_mod_survey/src/mod_survey.erl:1676
 msgid "Sorry"
 msgstr "ขออภัย"
 
@@ -6592,7 +6740,19 @@ msgstr "พิมพ์รหัสผ่านเพื่อเปลี่ย
 msgid "Use this password"
 msgstr "ใช้รหัสผ่านนี้"
 
+#: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:8
+#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:11
+#: zotonic_mod_logging/priv/templates/admin_log.tpl:24
+#: zotonic_mod_logging/priv/templates/admin_log_ui.tpl:25
+#: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:49
+#: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps_tokens.tpl:40
+#: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers_tokens.tpl:39
+#: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:191
+msgid "User"
+msgstr "ผู้ใช้"
+
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_edit_basics.person.tpl:6
+#: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:3
 msgid "User account"
 msgstr "บัญชีผู้ใช้"
 
@@ -6647,6 +6807,10 @@ msgstr "กำลังตรวจสอบ ..."
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity.tpl:13
 msgid "When you add credentials to a person then the person becomes a user. A person or machine can log on with those credentials and perform actions on your Zotonic system.<br/><br/>What a user can do depends on the groups the user is member of."
 msgstr "เมื่อคุณเพิ่มข้อมูลประจำตัวให้กับบุคคล บุคคลนั้นจะกลายเป็นผู้ใช้ บุคคลหรือเครื่องจักรสามารถเข้าสู่ระบบด้วยข้อมูลประจำตัวเหล่านั้นและดำเนินการกับระบบ Zotonic ของคุณได้<br/><br/>สิ่งที่ผู้ใช้สามารถทำได้ขึ้นอยู่กับกลุ่มที่ผู้ใช้เป็นสมาชิกอยู่"
+
+#: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:8
+msgid "You"
+msgstr "คุณ"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:126
 msgid "You are not allowed to create the person page."
@@ -6713,6 +6877,10 @@ msgstr "รายละเอียดการเข้าสู่ระบบ
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:115
 msgid "Your new password is too short or not strong enough. Use a: uppercase letter, lowercase letter, number, and symbol."
 msgstr "รหัสผ่านใหม่ของคุณสั้นเกินไปหรือไม่รัดกุมเพียงพอ โปรดใช้ตัวอักษรพิมพ์ใหญ่ ตัวอักษรพิมพ์เล็ก ตัวเลข และสัญลักษณ์"
+
+#: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:3
+msgid "Your user account"
+msgstr "บัญชีผู้ใช้ของคุณ"
 
 #: zotonic_mod_admin_identity/priv/templates/email_admin_new_user.tpl:20
 msgid "Your username is:"
@@ -7266,7 +7434,7 @@ msgstr "ลบถูกยกเลิกมีการเชื่อมต่
 msgid "Delete predicate and update connections"
 msgstr "ลบเพรดิเคตและอัปเดตการเชื่อมต่อ"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:51
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:68
 msgid "Dismiss"
 msgstr "ปิด"
 
@@ -7286,35 +7454,27 @@ msgstr "ป้อนชื่อของเพรดิเคตใหม่:"
 msgid "Filter on predicate"
 msgstr "กรองเพรดิเคต"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:150
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:167
 msgid "Filter page connections"
 msgstr "กรองการเชื่อมต่อหน้า"
-
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:28
-msgid "Filter..."
-msgstr "กรอง..."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:28
 msgid "From category"
 msgstr "จากหมวดหมู่"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:12
-msgid "Graph overview for:"
-msgstr "ภาพรวมกราฟสำหรับ:"
-
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:8
 msgid "Help about predicates"
 msgstr "ความช่วยเหลือเกี่ยวกับเพรดิเคต"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:28
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:34
 msgid "Hide or show connections."
 msgstr "ซ่อนหรือแสดงการเชื่อมต่อ"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:27
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:31
 msgid "Hide or show pages that are not on the path from the start page."
 msgstr "ซ่อนหรือแสดงหน้าที่ไม่อยู่ในเส้นทางจากหน้าเริ่มต้น"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:26
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:28
 msgid "Hide previously added pages and connections."
 msgstr "ซ่อนหน้าและเชื่อมต่อที่ได้เพิ่มไว้ก่อนหน้านี้"
 
@@ -7360,7 +7520,7 @@ msgid "No predicates found."
 msgstr "ไม่พบเพรดิเคต"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:62
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:35
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:52
 msgid "No such page or page not visible."
 msgstr "ไม่พบหน้าดังกล่าวหรือหน้าไม่ปรากฏ"
 
@@ -7382,7 +7542,7 @@ msgid "Or click <strong>Delete All Connections</strong> to delete all connection
 msgstr "หรือคลิก <strong>ลบการเชื่อมต่อทั้งหมด</strong> เพื่อลบการเชื่อมต่อทั้งหมดที่ใช้เพรดิเคตนี้"
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:3
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:47
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:64
 msgid "Page connections graph"
 msgstr "กราฟการเชื่อมต่อหน้า"
 
@@ -7391,7 +7551,7 @@ msgid "Page connections overview"
 msgstr "ภาพรวมการเชื่อมต่อเพจ"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:47
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:27
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:32
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:24
 #: zotonic_mod_development/priv/templates/_development_dispatch_trace.tpl:8
 msgid "Path"
@@ -7407,11 +7567,11 @@ msgstr "เพรดิเคต"
 msgid "Predicates without connections may still be used in templates or code."
 msgstr "ตัวกำหนดที่ไม่มีข้อเชื่อมโยงยังสามารถใช้ในเทมเพลตหรือโค้ดได้"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:38
 msgid "Re-layout"
 msgstr "จัดเรียงใหม่"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:37
 msgid "Rearrange the graph at the current zoom level."
 msgstr "จัดเรียงกราฟใหม่ที่ระดับการซูมปัจจุบัน"
 
@@ -7474,8 +7634,8 @@ msgstr "เพรดิเคตบางตัวส่วนใหญ่มี
 msgid "Sorry, you are not allowed to insert connections with this predicate."
 msgstr "ขออภัยคุณไม่ได้รับอนุญาตให้แทรกการเชื่อมต่อกับเพรดิเคตนี้"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:26
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:50
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:67
 msgid "Step back"
 msgstr "ถอยหลัง"
 
@@ -7512,7 +7672,7 @@ msgstr "ตัวกรองนี้มีผลเฉพาะกับเพ
 msgid "This is used to filter the predicates in the <i>Page connections</i> panel and the pages in the connect dialogs."
 msgstr "ใช้เพื่อกรองเพรดิเคตในพาเนล <i>การเชื่อมต่อเพจ</i> และเพจในไดอะล็อกการเชื่อมต่อ"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:49
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:66
 msgid "This page has too many connections to display all at once. Only the first 300 incoming or outgoing connections are shown."
 msgstr "หน้านี้มีการเชื่อมต่อมากเกินไปที่จะแสดงทั้งหมดในคราวเดียว จะแสดงเฉพาะการเชื่อมต่อขาเข้าหรือขาออก 300 รายการแรกเท่านั้น"
 
@@ -7552,11 +7712,11 @@ msgstr "คุณไม่ได้รับอนุญาตให้สร้
 msgid "You can define for which categories the predicate is shown on the edit page.  You can also define which categories of objects will be found when searching for a page to connect to. When you don’t check anything then all categories are valid."
 msgstr "คุณสามารถกำหนดหมวดหมู่ที่จะแสดงเพรดิเคตในหน้าแก้ไข และกำหนดหมวดหมู่ของหน้าปลายทางที่จะพบเมื่อค้นหาหน้าที่จะเชื่อมโยงได้ หากไม่เลือกตัวเลือกใดเลย จะอนุญาตทุกหมวดหมู่"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:30
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:44
 msgid "Zoom In"
 msgstr "ซูมเข้า"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:31
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:41
 msgid "Zoom Out"
 msgstr "ซูมออก"
 
@@ -7817,11 +7977,6 @@ msgstr "ไม่สามารถบันทึกได้ โปรดต�
 msgid "Country — two-letter code, e.g. NL"
 msgstr "ประเทศ — รหัสสองตัวอักษร เช่น NL"
 
-#: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:14
-#: zotonic_mod_survey/src/models/m_survey.erl:1498
-msgid "Created"
-msgstr "สร้าง"
-
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:27
 msgid "Data size"
 msgstr "ขนาดข้อมูล"
@@ -7853,15 +8008,6 @@ msgstr "อธิบายกิจกรรมที่ตัววัดวิ
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_status.tpl:55
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:27
 msgid "Detail"
-msgstr "รายละเอียด"
-
-#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:5
-#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:14
-#: zotonic_mod_mailinglist/priv/templates/_mailing_email_history.tpl:10
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:12
-#: zotonic_mod_site_update/priv/templates/_site_deploy_commit.tpl:9
-#: zotonic_mod_translation/priv/templates/_translation_language_status.tpl:43
-msgid "Details"
 msgstr "รายละเอียด"
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_dimension_options.tpl:4
@@ -8759,7 +8905,7 @@ msgstr "ปิดหน้าต่างนี้และเข้าสู่
 
 #: zotonic_mod_authentication/priv/templates/logon_confirm_form.tpl:28
 #: zotonic_mod_authentication/priv/templates/logon_service_error.tpl:8
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:72
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:73
 #: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:18
 #: zotonic_mod_wires/src/actions/action_wires_confirm.erl:82
 msgid "Confirm"
@@ -9400,17 +9546,18 @@ msgstr "user@example.com"
 msgid "Admin Backups"
 msgstr "การสำรองข้อมูลของผู้ดูแลระบบ"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:78
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:46
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:74
+msgid "After"
+msgstr "หลังแก้ไข"
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:88
 msgid "After the page has been restored, you will be redirected to the edit page."
 msgstr "หลังจากที่หน้าได้รับการคืนค่าแล้ว คุณจะถูกส่งต่อไปยังหน้าแก้ไข"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:12
-msgid "Are you sure you want to restore this deleted page using the selected version?"
-msgstr "คุณแน่ใจหรือไม่ว่าต้องการกู้คืนหน้านี้ที่ถูกลบไปแล้วโดยใช้เวอร์ชันที่เลือกไว้?"
-
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:10
-msgid "Are you sure you want to revert to this version?"
-msgstr "แน่ใจไหมว่าต้องการเปลี่ยนกลับเป็นเวอร์ชันนี้"
+#: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:13
+msgid "All revisions"
+msgstr "ทุกเวอร์ชัน"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_backup_now.tpl:4
 msgid "At any moment you can make a backup of your system."
@@ -9420,11 +9567,11 @@ msgstr "คุณสามารถสำรองข้อมูลระบบ
 msgid "Automatic daily backups of the database and uploaded files can be enabled. The backup is done at night and the last 7 backups are kept."
 msgstr "สามารถเปิดใช้งานการสำรองข้อมูลฐานข้อมูลและไฟล์ที่อัปโหลดโดยอัตโนมัติทุกวัน การสำรองข้อมูลจะดำเนินการในเวลากลางคืนและจะเก็บข้อมูลสำรอง 7 รายการล่าสุดไว้"
 
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:45
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:18
 msgid "Back to the edit page"
 msgstr "กลับไปที่หน้าแก้ไข"
 
-#: zotonic_mod_backup/src/mod_backup.erl:344
+#: zotonic_mod_backup/src/mod_backup.erl:354
 msgid "Backup"
 msgstr "การสำรองข้อมูล"
 
@@ -9440,6 +9587,19 @@ msgstr "ตัวเลือกการสำรองและกู้คื
 msgid "Backups"
 msgstr "การสำรองข้อมูล"
 
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:45
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:73
+msgid "Before"
+msgstr "ก่อนแก้ไข"
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:53
+msgid "Block"
+msgstr "บล็อก"
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:17
+msgid "Blocks"
+msgstr "บล็อก"
+
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_backup_config.tpl:71
 msgid "By default the backup of the database and files are not encrypted. It is\n"
 "        possible to encrypt the backups. This makes it safer to store them on an \n"
@@ -9448,13 +9608,13 @@ msgstr "โดยค่าเริ่มต้น การสำรองข�
 "        ซึ่งทำให้การจัดเก็บข้อมูลสำรองบนเซิร์ฟเวอร์ภายนอก \n"
 "        ปลอดภัยยิ่งขึ้น"
 
-#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:12
-msgid "Changes from <strong>{from}</strong> to <strong>{to}</strong>."
-msgstr "การเปลี่ยนแปลงตั้งแต่ <strong>{from}</strong> ถึง <strong>{to}</strong>"
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:26
+msgid "Changes"
+msgstr "การเปลี่ยนแปลง"
 
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:51
-msgid "Check and possibly restore an earlier version of your page."
-msgstr "ตรวจสอบและอาจกู้คืนเวอร์ชันก่อนหน้าของเพจของคุณ"
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:15
+msgid "Changes to the current page"
+msgstr "การเปลี่ยนแปลงบนหน้าปัจจุบัน"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:16
 msgid "Click on <b>List and restore an earlier version</b> to get an overview of earlier saved versions of this page.<br/>You can also save the complete contents of a page to a file. Later you can reload this file, replacing the current page contents. Note that the file does not contain your unsaved changes. Connections and media are not saved as well."
@@ -9469,9 +9629,28 @@ msgstr "เปิดใช้งานการจัดเก็บไฟล์
 msgid "Cloud file store is enabled. The local files will not be backed up. Ensure that your cloud file store system has a proper backup."
 msgstr "เปิดใช้งานที่เก็บไฟล์บนคลาวด์ ไฟล์ในเครื่องจะไม่ถูกสำรอง ตรวจสอบให้แน่ใจว่าระบบจัดเก็บไฟล์บนคลาวด์ของคุณมีการสำรองข้อมูลที่เหมาะสม"
 
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:29
+msgid "Compare with"
+msgstr "เปรียบเทียบกับ"
+
+#: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:7
+msgid "Compare with the current version"
+msgstr "เปรียบเทียบกับเวอร์ชันปัจจุบัน"
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:67
+msgid "Connections to restore"
+msgstr "การเชื่อมต่อที่จำเป็นต้องกู้คืน"
+
 #: zotonic_mod_backup/src/actions/action_backup_backup_start.erl:65
 msgid "Could not start the backup because a backup is already in progress."
 msgstr "ไม่สามารถเริ่มการสำรองข้อมูลได้ เนื่องจากการสำรองข้อมูลกำลังดำเนินการอยู่"
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:7
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:46
+#: zotonic_mod_backup/priv/templates/_admin_revision_option.tpl:1
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:47
+msgid "Current"
+msgstr "ปัจจุบัน"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:5
 #: zotonic_mod_base/priv/templates/directory_index.tpl:16
@@ -9487,6 +9666,7 @@ msgid "Date"
 msgstr "วันที่"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:60
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:22
 msgid "Deleted"
 msgstr "ลบแล้ว"
 
@@ -9500,7 +9680,8 @@ msgstr "ลบเมื่อ"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:3
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:9
-#: zotonic_mod_backup/src/mod_backup.erl:357
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:21
+#: zotonic_mod_backup/src/mod_backup.erl:367
 msgid "Deleted pages"
 msgstr "หน้าที่ถูกลบ"
 
@@ -9522,13 +9703,9 @@ msgstr "อย่าเข้ารหัสการสำรองข้อม
 msgid "Do not make a daily backup."
 msgstr "อย่าทำการสำรองข้อมูลรายวัน"
 
-#: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:35
+#: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:32
 msgid "Download backup file"
 msgstr "ดาวน์โหลดไฟล์สำรอง"
-
-#: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:49
-msgid "Enable <tt>mod_export</tt> to download backup files."
-msgstr "เปิดใช้งาน <tt>mod_export</tt> เพื่อดาวน์โหลดไฟล์สำรอง"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_backup_config.tpl:90
 msgid "Encrypt Backups"
@@ -9556,9 +9733,9 @@ msgstr "ความช่วยเหลือเกี่ยวกับกา
 msgid "If the Cloud File Store module is used, then deleted files can be retained indefinitely."
 msgstr "หากใช้โมดูล Cloud File Store คุณสามารถเก็บรักษาไฟล์ที่ถูกลบไว้ได้อย่างไม่มีกำหนดเวลา"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:58
-msgid "It could be that a connected dependent page was deleted because of the deletion of this page, such a deleted dependent page can also be recovered."
-msgstr "อาจเป็นไปได้ว่าเพจที่เชื่อมโยงและขึ้นอยู่กับเพจอื่นนั้นถูกลบไปเนื่องจากการลบเพจนี้ เพจที่เชื่อมโยงและขึ้นอยู่กับเพจอื่นที่ถูกลบไปนั้นก็สามารถกู้คืนได้เช่นกัน"
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:68
+msgid "Leave a direction unchecked to keep its current connections."
+msgstr "หากต้องการคงการเชื่อมต่อปัจจุบันในทิศทางใดไว้ ให้เว้นช่องของทิศทางนั้นว่างไว้"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:29
 msgid "List and restore an earlier version"
@@ -9576,6 +9753,14 @@ msgstr "ทำการสำรองฐานข้อมูลและไฟ
 msgid "Make a daily backup of the database."
 msgstr "ทำการสำรองข้อมูลรายวันของฐานข้อมูล"
 
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:67
+msgid "Markup"
+msgstr "มาร์กอัป"
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:4
+msgid "Maximum size"
+msgstr "ขนาดสูงสุด"
+
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:17
 msgid "Media file availability could not be confirmed. You can continue restoring the page, but its media or saved preview image might not be recovered."
 msgstr "ไม่สามารถยืนยันความพร้อมใช้งานของไฟล์สื่อได้ คุณสามารถดำเนินการกู้คืนหน้าต่อไปได้ แต่ไฟล์สื่อหรือภาพตัวอย่างที่บันทึกไว้ของหน้านั้นอาจไม่สามารถกู้คืนได้"
@@ -9584,13 +9769,25 @@ msgstr "ไม่สามารถยืนยันความพร้อม
 msgid "Media files are registered in the remote file store. Their availability has not been checked with the storage server."
 msgstr "ไฟล์สื่อได้ถูกบันทึกไว้ในพื้นที่เก็บข้อมูลระยะไกลแล้ว แต่ยังไม่ได้ตรวจสอบความพร้อมใช้งานของไฟล์เหล่านั้นกับเซิร์ฟเวอร์เก็บข้อมูล"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:77
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:87
 msgid "Media files can only be recovered if they are not yet deleted from the file storage. Zotonic will keep media for at least 5 weeks."
 msgstr "ไฟล์มีเดียสามารถกู้คืนได้เฉพาะในกรณีที่ยังไม่ได้ลบออกจากที่เก็บไฟล์ Zotonic จะเก็บไฟล์มีเดียไว้เป็นเวลาอย่างน้อย 5 สัปดาห์"
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:56
+msgid "Moved from {from} to {to}"
+msgstr "ย้ายจาก {from} ไปยัง {to}"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:66
 msgid "No backups present."
 msgstr "ไม่มีการสำรองข้อมูล"
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:93
+msgid "No differences found."
+msgstr "ไม่พบความแตกต่างใดๆ"
+
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:63
+msgid "No saved revisions are available."
+msgstr "ไม่มีเวอร์ชันที่บันทึกไว้"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:57
 msgid "Not uploaded to filestore"
@@ -9608,64 +9805,86 @@ msgstr "หมายเหตุ:"
 msgid "Only administrators can start a backup."
 msgstr "เฉพาะผู้ดูแลระบบเท่านั้นที่สามารถเริ่มการสำรองข้อมูลได้"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:35
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:46
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:45
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:56
 msgid "Original"
 msgstr "ฉบับต้น"
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:85
+msgid "Outgoing"
+msgstr "ขาออก"
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:60
+msgid "Page content"
+msgstr "เนื้อหาของหน้า"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_backup_config.tpl:100
 msgid "Please make sure you store the backup encryption password in a safe <u>external</u> location."
 msgstr "โปรดตรวจสอบให้แน่ใจว่าคุณเก็บรหัสผ่านการเข้ารหัสสำรองไว้ในตำแหน่ง <u>ภายนอก</u> ที่ปลอดภัย"
 
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:75
-msgid "Previous versions"
-msgstr "เวอร์ชันก่อนหน้า"
+#: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:4
+msgid "Recent revisions"
+msgstr "เวอร์ชันล่าสุด"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:68
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:78
 msgid "Recover incoming connections from other pages"
 msgstr "กู้คืนการเชื่อมต่อขาเข้าจากหน้าอื่น"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:64
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:74
 msgid "Recover outgoing connections to other pages"
 msgstr "กู้คืนการเชื่อมต่อขาออกไปยังเพจอื่น"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:16
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:25
 msgid "Recovering a deleted page requires permission to create pages in the selected category and content group."
 msgstr "การกู้คืนหน้าที่ถูกลบจำเป็นต้องมีสิทธิ์ในการสร้างหน้าในหมวดหมู่และกลุ่มเนื้อหาที่เลือกไว้"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:18
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
 msgid "Recovering a deleted page requires permission to create pages in the selected category."
 msgstr "การกู้คืนหน้าที่ถูกลบจำเป็นต้องมีสิทธิ์ในการสร้างหน้าในหมวดหมู่ที่เลือก"
 
-#: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:38
-#: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:41
-#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:14
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:58
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:88
+msgid "Removed"
+msgstr "ถูกลบแล้ว"
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:13
+msgid "Restore an earlier revision"
+msgstr "กู้คืนเวอร์ชันก่อนหน้า"
+
+#: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:34
+#: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:37
+#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:15
 msgid "Restore backup"
 msgstr "กู้คืนข้อมูลสำรอง"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:72
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:82
 msgid "Restore deleted <em>dependent</em> pages that were referred by this page"
 msgstr "กู้คืนหน้าที่ถูกลบ <em>ที่ขึ้นอยู่กับ</em> ที่ถูกอ้างอิงโดยหน้านี้"
 
-#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:47
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:18
 msgid "Restore deleted page"
 msgstr "กู้คืนหน้าที่ถูกลบ"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:83
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:93
 msgid "Restore page"
 msgstr "คืนหน้าเดิม"
 
-#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:44
-msgid "Restore this page..."
-msgstr "คืนหน้านี้..."
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:17
+msgid "Restore page…"
+msgstr "กู้คืนหน้า…"
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:12
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:93
+msgid "Restore revision"
+msgstr "กู้คืนเวอร์ชัน"
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:11
 msgid "Restoring this version can replace the media currently attached to the page."
 msgstr "การคืนค่าเวอร์ชันนี้อาจทำให้สื่อที่แนบอยู่กับหน้าปัจจุบันถูกแทนที่"
 
-#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:36
-msgid "Revert page to earlier version"
-msgstr "ย้อนกลับหน้าไปยังเวอร์ชันก่อนหน้า"
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:52
+msgid "Retention"
+msgstr "ระยะเวลาจัดเก็บ"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_content_publish.tpl:6
 msgid "Revert to an earlier revision of this page."
@@ -9675,47 +9894,52 @@ msgstr "กลับไปใช้เวอร์ชันก่อนหน้
 msgid "Revert to earlier version..."
 msgstr "กลับไปใช้เวอร์ชันก่อนหน้า..."
 
-#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:33
-msgid "Revert to this version..."
-msgstr "เปลี่ยนกลับเป็นเวอร์ชันนี้..."
-
-#: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:82
+#: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:83
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:33
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:41
 msgid "Revisions"
 msgstr "การแก้ไข"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:14
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:52
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:53
 msgid "Revisions are kept for {n} months."
 msgstr "การแก้ไขจะถูกเก็บไว้เป็นเวลา {n} เดือน"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:3
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:38
 msgid "Revisions for"
 msgstr "การแก้ไขสำหรับ"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:15
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:53
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:54
 msgid "Revisions of active users are kept for {n} days."
 msgstr "การแก้ไขของผู้ใช้ที่ใช้งานอยู่จะถูกเก็บไว้เป็นเวลา {n} วัน"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:16
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:54
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:55
 msgid "Revisions of deleted users are kept for {n} days."
 msgstr "การแก้ไขของผู้ใช้ที่ถูกลบจะถูกเก็บไว้เป็นเวลา {n} วัน"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:37
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:27
+msgid "Saved page"
+msgstr "หน้าที่บันทึกไว้"
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:4
+msgid "Select a JSON backup."
+msgstr "เลือกไฟล์สำรองข้อมูล JSON"
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:47
 msgid "Select a category"
 msgstr "เลือกหมวดหมู่"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:48
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:58
 msgid "Select a content group"
 msgstr "เลือกกลุ่มเนื้อหา"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:3
-msgid "Select the backup file you want to upload. The file must be a .bert file."
-msgstr "เลือกไฟล์สำรองที่คุณต้องการอัปโหลด ไฟล์นั้นต้องเป็นไฟล์ .bert"
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:34
+msgid "Select a revision"
+msgstr "เลือกเวอร์ชัน"
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
+#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:118
 msgid "Select valid replacements for the missing references before restoring this page."
 msgstr "โปรดเลือกข้อมูลอ้างอิงที่ถูกต้องมาแทนที่ข้อมูลอ้างอิงที่ขาดไป ก่อนที่จะกู้คืนหน้านี้"
 
@@ -9727,7 +9951,7 @@ msgstr "แสดงแผงนำเข้า/ส่งออกในหน�
 msgid "Some media files cannot be recovered."
 msgstr "ไม่สามารถกู้คืนไฟล์สื่อบางไฟล์ได้"
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:143
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:151
 msgid "Sorry, a global Zotonic configuration is set and cannot be changed."
 msgstr "ขออภัย มีการกำหนดค่าส่วนกลางของ Zotonic ไว้แล้วและไม่สามารถเปลี่ยนแปลงได้"
 
@@ -9735,28 +9959,23 @@ msgstr "ขออภัย มีการกำหนดค่าส่วน�
 msgid "Sorry, manual backups are disabled"
 msgstr "ขออภัย การสำรองข้อมูลด้วยตนเองถูกปิดใช้งาน"
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:103
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:92
 msgid "Sorry, there is no module that can import this."
 msgstr "ขออภัย ไม่มีโมดูลที่สามารถนำเข้าสิ่งนี้ได้"
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:110
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:125
+#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:122
 msgid "Sorry, there was an error replacing your page."
 msgstr "ขออภัยเกิดข้อผิดพลาดในการแทนที่เพจของคุณ"
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:123
+#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:120
 msgid "Sorry, this backup has been deleted."
 msgstr "ขออภัยข้อมูลสำรองนี้ถูกลบไปแล้ว"
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:105
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:94
 msgid "Sorry, this is not a backup file or it is corrupted."
 msgstr "ขออภัยนี่ไม่ใช่ไฟล์สำรองหรือไฟล์เสียหาย"
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:113
-msgid "Sorry, you don't have permission to change this page."
-msgstr "ขออภัยคุณไม่ได้รับอนุญาตให้เปลี่ยนหน้านี้"
-
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:154
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:162
 msgid "Sorry, you have no permission to change the configuration."
 msgstr "ขออภัยคุณไม่ได้รับอนุญาตให้เปลี่ยนการกำหนดค่า"
 
@@ -9798,11 +10017,11 @@ msgstr "โมดูลสำรองข้อมูลใช้การตั
 msgid "The encryption configuration is set to:"
 msgstr "การกำหนดค่าการเข้ารหัสถูกตั้งค่าเป็น:"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:29
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:39
 msgid "The original category no longer exists. Confirm the suggested replacement or select another one."
 msgstr "หมวดหมู่เดิมไม่มีอยู่อีกแล้ว โปรดยืนยันการแทนที่ที่เสนอไว้ หรือเลือกหมวดหมู่อื่น"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:37
 msgid "The original category or content group no longer exists. Confirm the suggested replacement or select another one."
 msgstr "หมวดหมู่หรือกลุ่มเนื้อหาเดิมไม่มีอยู่อีกแล้ว โปรดยืนยันตัวเลือกที่เสนอหรือเลือกตัวเลือกอื่น"
 
@@ -9810,20 +10029,30 @@ msgstr "หมวดหมู่หรือกลุ่มเนื้อหา
 msgid "The original file for this version is no longer available. The page can be restored, but its media may be empty."
 msgstr "ไฟล์ต้นฉบับของเวอร์ชันนี้ไม่มีอยู่อีกแล้ว สามารถกู้คืนหน้านี้ได้ แต่สื่อในหน้านั้นอาจว่างเปล่า"
 
+#: zotonic_mod_backup/priv/templates/_admin_backup_revision_panel.tpl:2
+msgid "The requested revision is unavailable. Select another revision."
+msgstr "เวอร์ชันที่ขอไม่สามารถใช้งานได้ โปรดเลือกเวอร์ชันอื่น"
+
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:8
 msgid "The saved preview image for this version is no longer available."
 msgstr "ภาพตัวอย่างที่บันทึกไว้สำหรับเวอร์ชันนี้ไม่สามารถเข้าถึงได้อีกต่อไปแล้ว"
 
-#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:5
-#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:19
-msgid "This version was saved on <strong>{date}</strong> by <strong>{author}</strong>."
-msgstr "เวอร์ชันนี้ถูกบันทึกไว้เมื่อวันที่ <strong>{date}</strong> โดย <strong>{author}</strong>."
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:41
+msgid "This is the only available revision."
+msgstr "นี่เป็นเวอร์ชันเดียวที่มีอยู่"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:10
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:12
+msgid "This replaces the current page with the selected revision. Earlier revisions remain in the history."
+msgstr "การดำเนินการนี้จะแทนที่หน้าปัจจุบันด้วยเวอร์ชันที่เลือก โดยเวอร์ชันก่อนหน้าจะยังอยู่ในประวัติ"
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:11
 msgid "This will overwrite your page with the contents of the backup file."
 msgstr "สิ่งนี้จะเขียนทับหน้าของคุณด้วยเนื้อหาของไฟล์สำรอง"
 
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:6
+#: zotonic_mod_backup/priv/templates/_admin_revision_option.tpl:1
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:65
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:46
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:35
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailing_run.tpl:34
 msgid "Unknown"
@@ -9847,17 +10076,15 @@ msgstr "ด้วยแผงการนำเข้า/ส่งออก ค�
 msgid "Y-m-d H:i – l"
 msgstr "Y-m-d H:i – l"
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:119
+#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:116
 msgid "You are not allowed to recover this page."
 msgstr "คุณไม่ได้รับอนุญาตให้กู้คืนหน้านี้"
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:76
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:79
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:110
+#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:107
 msgid "You are not allowed to see the revisions"
 msgstr "คุณไม่ได้รับอนุญาตให้ดูการแก้ไข"
 
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:32
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:13
 msgid "You are not allowed to see the revisions."
 msgstr "คุณไม่สามารถดูการแก้ไขได้"
 
@@ -9869,15 +10096,11 @@ msgstr "คุณสามารถหา<a href=\"{url}\">ได้ในส่
 msgid "You can have one backup per day of the week, older ones will be overwritten."
 msgstr "คุณสามารถสำรองข้อมูลได้หนึ่งรายการต่อวันในสัปดาห์ ข้อมูลสำรองที่เก่ากว่าจะถูกเขียนทับ"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:57
-msgid "You can recover incoming and outgoing connections to other pages."
-msgstr "คุณสามารถกู้คืนการเชื่อมต่อขาเข้าและขาออกไปยังเพจอื่นๆ ได้"
-
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:13
 msgid "You can select a revision to recover."
 msgstr "คุณสามารถเลือกเวอร์ชันที่ต้องการกู้คืนได้"
 
-#: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:92
+#: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:94
 msgid "You need access to the admin."
 msgstr "คุณต้องได้รับสิทธิ์เข้าถึงระบบผู้ดูแลระบบ"
 
@@ -9892,6 +10115,10 @@ msgstr "ดาวน์โหลดฐานข้อมูล"
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:28
 msgid "download files"
 msgstr "ดาวน์โหลดไฟล์"
+
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:43
+msgid "j M Y"
+msgstr "j M Y"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:15
 msgid "this backup is in progress"
@@ -10217,7 +10444,7 @@ msgstr "พฤศจิกายน"
 #: zotonic_mod_base/priv/templates/_action_dialog_alert.tpl:5
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:8
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:11
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:69
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:70
 #: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:15
 msgid "OK"
 msgstr "ตกลง"
@@ -10479,11 +10706,11 @@ msgstr "ไม่"
 msgid "yes"
 msgstr "ใช่"
 
-#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:5
+#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:6
 msgid "ClamAV could not be reached. Files cannot be uploaded until the virus scanner is available again."
 msgstr "ไม่สามารถติดต่อกับ ClamAV ได้ ไม่สามารถอัปโหลดไฟล์ได้จนกว่าโปรแกรมสแกนไวรัสจะกลับมาใช้งานได้อีกครั้ง"
 
-#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:6
+#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:7
 msgid "Please contact your system administrator."
 msgstr "โปรดติดต่อผู้ดูแลระบบของคุณ"
 
@@ -10491,11 +10718,11 @@ msgstr "โปรดติดต่อผู้ดูแลระบบของ
 msgid "Virus scanner"
 msgstr "โปรแกรมสแกนไวรัส"
 
-#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:9
+#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:10
 msgid "Virus scanner available."
 msgstr "มีโปรแกรมสแกนไวรัสให้ใช้"
 
-#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:4
+#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:5
 msgid "Virus scanner unavailable"
 msgstr "โปรแกรมสแกนไวรัสไม่สามารถใช้งานได้"
 
@@ -11613,7 +11840,7 @@ msgstr "เริ่มติดตามการรวมเทมเพลต
 
 #: zotonic_mod_development/priv/templates/admin_development_templates_trace.tpl:33
 #: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:180
-#: zotonic_mod_survey/src/mod_survey.erl:665
+#: zotonic_mod_survey/src/mod_survey.erl:669
 msgid "Stop"
 msgstr "เลิก"
 
@@ -12682,7 +12909,7 @@ msgstr "URL ฐาน"
 msgid "Before the settings are saved they will be checked by uploading (and removing) a small file."
 msgstr "ก่อนบันทึกการตั้งค่าระบบจะตรวจสอบโดยการอัปโหลด (และลบ) ไฟล์ขนาดเล็ก"
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:14
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:15
 msgid "Check the storage service and its access permissions. Failed reads are retried when requested, with a delay of up to ten minutes."
 msgstr "ตรวจสอบบริการจัดเก็บข้อมูลและสิทธิ์การเข้าถึงของบริการดังกล่าว การอ่านข้อมูลที่ล้มเหลวจะได้รับการลองใหม่เมื่อมีคำขอ โดยมีความล่าช้าสูงสุด 10 นาที"
 
@@ -12707,11 +12934,11 @@ msgstr "ไฟล์คลาวด์"
 msgid "Cloud file store"
 msgstr "พื้นที่จัดเก็บไฟล์บนคลาวด์"
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:15
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:16
 msgid "Cloud file store configuration"
 msgstr "การตั้งค่าพื้นที่เก็บไฟล์บนคลาวด์"
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:5
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:6
 msgid "Cloud file store needs attention"
 msgstr "ระบบจัดเก็บไฟล์บนคลาวด์ต้องการการดูแล"
 
@@ -12780,7 +13007,7 @@ msgstr "หน้ารายการข้อผิดพลาด"
 msgid "Extra deletion delay"
 msgstr "ความล่าช้าในการลบเพิ่มเติม"
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:8
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:9
 msgid "Failed reads in the last 15 minutes:"
 msgstr "การอ่านข้อมูลที่ล้มเหลวใน 15 นาทีที่ผ่านมา:"
 
@@ -12793,7 +13020,7 @@ msgstr "ล้มเหลวมาตั้งแต่"
 msgid "Files"
 msgstr "ไฟล์"
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:11
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:12
 msgid "Files with unresolved read errors older than 24 hours:"
 msgstr "ไฟล์ที่มีข้อผิดพลาดในการอ่านซึ่งยังไม่ได้รับการแก้ไขมาเกิน 24 ชั่วโมง:"
 
@@ -12876,7 +13103,7 @@ msgstr "ย้ายไฟล์ไปยังดิสก์เซิร์ฟ
 msgid "Never"
 msgstr "ไม่เลย"
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:18
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:19
 msgid "No cloud file store read errors detected."
 msgstr "ไม่พบข้อผิดพลาดในการอ่านจากพื้นที่จัดเก็บไฟล์บนคลาวด์"
 
@@ -12916,7 +13143,7 @@ msgstr "ก่อนหน้า"
 msgid "Read errors older than 24 hours"
 msgstr "ข้อผิดพลาดในการอ่านที่เกิดขึ้นเมื่อกว่า 24 ชั่วโมงแล้ว"
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:7
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:8
 msgid "Remote file reads are failing frequently."
 msgstr "การอ่านไฟล์จากระยะไกลเกิดข้อผิดพลาดบ่อยครั้ง"
 
@@ -13046,7 +13273,7 @@ msgstr "คิวการอัปโหลด"
 msgid "Upload new media files to the cloud file store"
 msgstr "อัปโหลดไฟล์สื่อใหม่ไปยังที่เก็บไฟล์บนคลาวด์"
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:12
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:13
 msgid "View errors"
 msgstr "ดูข้อผิดพลาด"
 
@@ -13413,8 +13640,8 @@ msgctxt "media management"
 msgid "{saved} of {total} files saved."
 msgstr "บันทึกแล้ว {saved} จากทั้งหมด {total} ไฟล์"
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:300
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:336
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:296
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:326
 msgid "Could not upload"
 msgstr "ไม่สามารถอัปโหลด"
 
@@ -13422,11 +13649,11 @@ msgstr "ไม่สามารถอัปโหลด"
 msgid "Please choose one file only."
 msgstr "โปรดเลือกไฟล์เพียงหนึ่งไฟล์เท่านั้น"
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:349
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:330
 msgid "The file upload is incomplete."
 msgstr "การอัปโหลดไฟล์ยังไม่เสร็จสิ้น"
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:329
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:319
 msgid "Uploaded, but could not connect"
 msgstr "อัปโหลดแล้ว แต่ไม่สามารถเชื่อมโยงได้"
 
@@ -14199,16 +14426,6 @@ msgstr "แสดงผู้ใช้สูงสุด 50 คน ค้นห�
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_preview.tpl:66
 msgid "Use Test / preview to fetch example entries."
 msgstr "ใช้ “ทดสอบ / ดูตัวอย่าง” เพื่อดึงข้อมูลตัวอย่าง"
-
-#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:11
-#: zotonic_mod_logging/priv/templates/admin_log.tpl:24
-#: zotonic_mod_logging/priv/templates/admin_log_ui.tpl:25
-#: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:49
-#: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps_tokens.tpl:40
-#: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers_tokens.tpl:39
-#: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:191
-msgid "User"
-msgstr "ผู้ใช้"
 
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:15
 msgid "User account for imports"
@@ -16932,35 +17149,35 @@ msgstr "สกัดข้อความจากเอกสาร"
 msgid "Extract text from all existing PDF, Office, text and JSON files for search indexing. Existing extracted text is refreshed. This runs in the background and can take a long time on large sites."
 msgstr "ดึงข้อความจากไฟล์ PDF, Office, ข้อความ และ JSON ที่มีอยู่ทั้งหมด เพื่อสร้างดัชนีการค้นหา ข้อความที่ดึงมาไว้แล้วจะได้รับการอัปเดตใหม่ กระบวนการนี้ทำงานในพื้นหลัง และอาจใช้เวลานานสำหรับเว็บไซต์ที่มีขนาดใหญ่"
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:9
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:10
 msgid "Local Xberg is available and local fallback is enabled."
 msgstr "Xberg ท้องถิ่นมีอยู่และตัวเลือกสำรองท้องถิ่นได้เปิดใช้งานแล้ว"
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:7
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:8
 msgid "No reachable media runner reports compatible Xberg support. Install Xberg on a media runner and check its connection."
 msgstr "ไม่มี Media Runner ใดที่สามารถติดต่อได้ ซึ่งรายงานว่าสนับสนุน Xberg ได้ ติดตั้ง Xberg บน Media Runner และตรวจสอบการเชื่อมต่อ"
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:12
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:13
 msgid "The media runner configuration is invalid. Check the media processing status."
 msgstr "การตั้งค่า Media Runner ไม่ถูกต้อง โปรดตรวจสอบสถานะการประมวลผลสื่อ"
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:16
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:17
 msgid "This affects PDF and Office documents. Text and JSON extraction do not require Xberg."
 msgstr "สิ่งนี้ส่งผลต่อเอกสาร PDF และ Office การสกัดข้อความและ JSON ไม่จำเป็นต้องใช้ Xberg"
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:14
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:15
 msgid "Xberg could not be found or started locally. Install Xberg on the Zotonic host and make it available on the service PATH."
 msgstr "ไม่สามารถค้นหาหรือเริ่มต้น Xberg ในระบบท้องถิ่นได้ โปรดติดตั้ง Xberg บนเซิร์ฟเวอร์ Zotonic และเพิ่มให้อยู่ใน PATH ของบริการ"
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:21
 msgid "Xberg is available locally."
 msgstr "Xberg พร้อมใช้งานในเครื่อง"
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:21
 msgid "Xberg is available on a media runner."
 msgstr "Xberg มีให้บริการบนระบบ Media Runner"
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:5
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:6
 msgid "Xberg unavailable"
 msgstr "Xberg ไม่สามารถใช้งานได้"
 
@@ -17927,11 +18144,11 @@ msgstr "เพิ่ม noindex องค์ประกอบ nofollow ใน�
 msgid "Add nofollow to new external links by default"
 msgstr "ตั้งค่าให้เพิ่ม nofollow ไปยังลิงก์ภายนอกใหม่โดยอัตโนมัติ"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:72
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:75
 msgid "Add your custom JSON-LD for structured metadata. This replaces the matching parts of the automatically generated JSON-LD."
 msgstr "เพิ่ม JSON-LD ที่กำหนดเองสำหรับข้อมูลเมตาที่มีโครงสร้าง ซึ่งจะแทนที่ส่วนที่ตรงกันของ JSON-LD ที่สร้างขึ้นโดยอัตโนมัติ"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:140
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:143
 msgid "All pages of this category"
 msgstr "หน้าทั้งหมดของหมวดหมู่นี้"
 
@@ -17939,11 +18156,11 @@ msgstr "หน้าทั้งหมดของหมวดหมู่นี
 msgid "Allowing this is a security risk."
 msgstr "การปล่อยให้เป็นเช่นนี้ถือว่าเสี่ยงต่อความปลอดภัย"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:153
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:156
 msgid "Ask Google to exclude all “{cat}” pages"
 msgstr "ขอให้ Google ยกเว้นหน้า “{cat}” ทั้งหมด"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:123
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:126
 msgid "Ask Google to not index this page"
 msgstr "ขอให้ Google ไม่จัดทำดัชนีหน้านี้"
 
@@ -17960,12 +18177,12 @@ msgstr "รหัสการตรวจสอบผู้ดูแลเว็
 msgid "Copy the value of the content attribute in the meta tag provided by Google."
 msgstr "คัดลอกค่าของแอตทริบิวต์ content ในแท็ก meta ที่ Google ให้มา"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:68
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:70
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:71
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "Custom JSON-LD"
 msgstr "JSON-LD ที่กำหนดเอง"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:101
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:104
 msgid "Customize page slug"
 msgstr "ปรับแต่งชื่อส่วนท้าย URL ของหน้า (slug)"
 
@@ -18039,7 +18256,7 @@ msgstr "คำหลักที่จะรวมไว้ในทุกหน
 msgid "Links in rich text"
 msgstr "ลิงก์ในข้อความแบบ rich text"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:76
 msgid "More information [Google]"
 msgstr "ข้อมูลเพิ่มเติม [Google]"
 
@@ -18049,35 +18266,43 @@ msgstr "ข้อมูลเพิ่มเติม [Google]"
 msgid "Multiple codes can be added at once, separated by commas."
 msgstr "สามารถเพิ่มรหัสหลายรายการพร้อมกันได้ โดยคั่นด้วยเครื่องหมายจุลภาค"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:57
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:59
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:10
+msgid "No indexing"
+msgstr "ไม่มีการจัดทำดัชนี"
+
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:60
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:62
 msgid "Page description"
 msgstr "คำอธิบายหน้า"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:46
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:48
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:49
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:51
 msgid "Page keywords"
 msgstr "คำหลักของหน้า"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:22
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:24
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:25
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:27
 msgid "Page slug"
 msgstr "ชื่อส่วนท้าย URL ของหน้า (slug)"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:34
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:36
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:9
+msgid "Page slug, search title and description"
+msgstr "ชื่อสั้นของหน้า, ชื่อสำหรับค้นหา และคำอธิบาย"
+
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:37
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:39
 msgid "Page title"
 msgstr "ชื่อหน้า"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:142
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:145
 msgid "Pages of this category can be excluded from search engines. This is useful if some categories should not be found on Google (et al). Common examples are categories and predicates."
 msgstr "หน้าของหมวดหมู่นี้สามารถแยกออกจากเครื่องมือค้นหาได้ สิ่งนี้มีประโยชน์หากไม่ควรพบบางหมวดหมู่ใน Google (et al) ตัวอย่างทั่วไปคือหมวดหมู่และภาคแสดง"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:6
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:7
 msgid "SEO Content"
 msgstr "เนื้อหา SEO"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:128
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:131
 msgid "SEO indexing of this page is disabled because it is in the “{cat}” category."
 msgstr "การจัดทำดัชนี SEO ของหน้านี้ถูกปิดใช้งานเนื่องจากอยู่ในหมวด “{cat}”"
 
@@ -18090,7 +18315,7 @@ msgstr "บันทึกการตั้งค่า SEO"
 msgid "Search Engine Optimization"
 msgstr "การปรับแต่งเว็บไซต์เพื่อเครื่องมือค้นหา"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:82
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:85
 msgid "Show current JSON-LD (updates after save)"
 msgstr "แสดง JSON-LD ปัจจุบัน (อัปเดตหลังจากบันทึก)"
 
@@ -18262,7 +18487,7 @@ msgstr "กำลังยืนยัน ..."
 msgid "Copy the password to the clipboard."
 msgstr "คัดลอกรหัสผ่านไปยังคลิปบอร์ด"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:112
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:114
 msgid "Could not send email to <strong>{email}</strong>. Please check the email address and try again."
 msgstr "ไม่สามารถส่งอีเมลไปยัง <strong>{email}</strong>. โปรดตรวจสอบที่อยู่อีเมลและลองอีกครั้ง"
 
@@ -18278,7 +18503,7 @@ msgstr "คุณไม่ได้เป็นผู้เริ่มการ
 msgid "Didn’t receive the email?"
 msgstr "ไม่ได้รับอีเมลใช่ไหม?"
 
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:671
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:679
 msgid "Email address mismatch"
 msgstr "อีเมลไม่ตรงกัน"
 
@@ -18361,7 +18586,7 @@ msgstr "สมัครสมาชิก"
 msgid "Sign up"
 msgstr "สมัครสมาชิก"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:118
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:120
 msgid "Something went wrong, please retry again later."
 msgstr "เกิดข้อผิดพลาดขึ้น กรุณาลองใหม่อีกครั้งในภายหลัง"
 
@@ -18382,14 +18607,14 @@ msgid "Thank you for signing up. Please confirm your email address to activate y
 msgstr "ขอบคุณที่สมัครแล้ว โปรดยืนยันที่อยู่อีเมลของคุณเพื่อเปิดใช้งานบัญชี"
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:47
-msgid "The code you entered is incorrect. Please try again."
-msgstr "รหัสที่คุณป้อนไม่ถูกต้อง กรุณาลองอีกครั้ง"
+msgid "The code is incorrect or expired. After five failed attempts, request a new code."
+msgstr "รหัสไม่ถูกต้องหรือหมดอายุแล้ว หลังจากพยายาม 5 ครั้งไม่สำเร็จ ให้ขอรหัสใหม่"
 
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:672
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:680
 msgid "The email address you entered does not match the email address you provided in the previous step. Please check your input and try again."
 msgstr "ที่อยู่อีเมลที่คุณป้อนไม่ตรงกับที่อยู่อีเมลที่คุณให้ไว้ในขั้นตอนก่อนหน้า กรุณาตรวจสอบข้อมูลของคุณและลองอีกครั้ง"
 
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:641
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:649
 msgid "The terms have changed. Please reload this page and review them before signing up."
 msgstr "เงื่อนไขได้เปลี่ยนแปลงแล้ว โปรดรีเฟรชหน้านี้และตรวจสอบเงื่อนไขก่อนที่จะสมัคร"
 
@@ -18413,6 +18638,11 @@ msgstr "เพื่อดำเนินการต่อ โปรดป้�
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:190
 msgid "To sign up you must agree with the Terms of Service and Privacy policies."
 msgstr "ในการลงทะเบียนคุณต้องยอมรับข้อกำหนดในการให้บริการและนโยบายความเป็นส่วนตัว"
+
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:111
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:727
+msgid "Too many code requests. Please try again later."
+msgstr "มีคำขอรหัสมากเกินไป โปรดลองอีกครั้งในภายหลัง"
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:51
 msgid "Too many tries, you can try to signup again in an hour."
@@ -18934,7 +19164,7 @@ msgstr "คำตอบทั้งหมดสำหรับผู้ตอบ
 msgid "Allow non-linear forms; answers are saved with “Back” button and a “Back to start” is added at the top of each page"
 msgstr "อนุญาตให้ใช้แบบฟอร์มที่ไม่ต้องกรอกตามลำดับ คำตอบจะถูกบันทึกเมื่อกดปุ่ม \"ย้อนกลับ\" และเพิ่มปุ่ม \"กลับไปที่เริ่มต้น\" ที่ด้านบนของแต่ละหน้า"
 
-#: zotonic_mod_survey/src/mod_survey.erl:1646
+#: zotonic_mod_survey/src/mod_survey.erl:1659
 msgid "Already submitted"
 msgstr "ส่งไปแล้ว"
 
@@ -18968,22 +19198,22 @@ msgstr "แอปเปิ้ล = สีแดง"
 msgid "Are you sure you want to delete this answer?"
 msgstr "คุณแน่ใจหรือไม่ว่าต้องการลบคำตอบนี้"
 
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:75
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:76
 #: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:21
 msgid "Are you sure you want to delete this page jump?"
 msgstr "แน่ใจไหมว่าต้องการลบการข้ามไปยังหน้านี้"
 
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:73
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:74
 #: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:19
 msgid "Are you sure you want to delete this page?<br/>This also deletes all questions on this page."
 msgstr "แน่ใจไหมว่าต้องการลบเพจนี้<br/>นอกจากนี้ยังลบคำถามทั้งหมดในหน้านี้"
 
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:74
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:75
 #: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:20
 msgid "Are you sure you want to delete this question?"
 msgstr "แน่ใจไหมว่าต้องการลบคำถามนี้"
 
-#: zotonic_mod_survey/src/mod_survey.erl:426
+#: zotonic_mod_survey/src/mod_survey.erl:430
 msgid "Are you sure you want to delete this result?"
 msgstr "แน่ใจไหมว่าต้องการลบผลลัพธ์นี้"
 
@@ -19000,7 +19230,7 @@ msgid "Because you can edit, you can proceed for testing."
 msgstr "เนื่องจากคุณสามารถแก้ไขได้ คุณจึงดำเนินการทดสอบต่อได้"
 
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:115
-#: zotonic_mod_survey/src/mod_survey.erl:662
+#: zotonic_mod_survey/src/mod_survey.erl:666
 msgid "Button"
 msgstr "ปุ่ม"
 
@@ -19103,7 +19333,7 @@ msgstr "ไม่สามารถเพิ่มผู้รับ"
 msgid "Could not create the mailinglist."
 msgstr "ไม่สามารถสร้างรายชื่อผู้รับอีเมล"
 
-#: zotonic_mod_survey/src/mod_survey.erl:661
+#: zotonic_mod_survey/src/mod_survey.erl:665
 msgid "Country select"
 msgstr "เลือกประเทศ"
 
@@ -19248,7 +19478,7 @@ msgstr "ข้อเสนอแนะหากถูกต้อง"
 msgid "Feedback if wrong"
 msgstr "ข้อเสนอแนะหากผิด"
 
-#: zotonic_mod_survey/src/mod_survey.erl:666
+#: zotonic_mod_survey/src/mod_survey.erl:670
 msgid "File upload"
 msgstr "อัปโหลดไฟล์"
 
@@ -19376,6 +19606,14 @@ msgstr "ถูกกรอกโดย:"
 msgid "It was filled in for:"
 msgstr "ได้กรอกข้อมูลแทน:"
 
+#: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_upload.tpl:27
+msgid "JPEG, PNG, GIF or WebP"
+msgstr "JPEG, PNG, GIF หรือ WebP"
+
+#: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_upload.tpl:28
+msgid "JPEG, PNG, GIF, WebP, PDF, plain text or CSV"
+msgstr "JPEG, PNG, GIF, WebP, PDF, ข้อความธรรมดา หรือ CSV"
+
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:65
 msgid "Jump to a question on a next page."
 msgstr "ข้ามไปที่คำถามในหน้าถัดไป"
@@ -19389,7 +19627,7 @@ msgstr "ข้ามไปที่ป้ายกำกับคำถามน
 msgid "Last status change"
 msgstr "การอัปเดตสถานะครั้งล่าสุด"
 
-#: zotonic_mod_survey/src/mod_survey.erl:654
+#: zotonic_mod_survey/src/mod_survey.erl:658
 msgid "Likert"
 msgstr "ลิเคิร์ท"
 
@@ -19400,7 +19638,7 @@ msgstr "ลิเคิร์ท"
 msgid "Link with person"
 msgstr "เชื่อมโยงกับบุคคล"
 
-#: zotonic_mod_survey/src/mod_survey.erl:660
+#: zotonic_mod_survey/src/mod_survey.erl:664
 msgid "Long answer"
 msgstr "คำตอบยาว"
 
@@ -19424,7 +19662,7 @@ msgstr "ที่อยู่อีเมลที่ตรงกัน"
 
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:85
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_matching.tpl:16
-#: zotonic_mod_survey/src/mod_survey.erl:657
+#: zotonic_mod_survey/src/mod_survey.erl:661
 msgid "Matching question"
 msgstr "คำถามจับคู่"
 
@@ -19467,7 +19705,7 @@ msgstr "เป็นไปได้หลายคำตอบ"
 msgid "Multiple answers possible: points are given for the correct answer <i>and</i> points are given for <i>not</i> choosing the wrong answer. Default: 1 point for a correct answer, 1 point for not choosing a wrong answer."
 msgstr "เลือกได้หลายคำตอบ: ได้คะแนนเมื่อเลือกคำตอบที่ถูกต้อง <i>และ</i> ได้คะแนนเมื่อ <i>ไม่</i> เลือกคำตอบที่ผิด ค่าเริ่มต้น: 1 คะแนนสำหรับคำตอบที่ถูกต้อง และ 1 คะแนนสำหรับการไม่เลือกคำตอบที่ผิด"
 
-#: zotonic_mod_survey/src/mod_survey.erl:667
+#: zotonic_mod_survey/src/mod_survey.erl:671
 msgid "Multiple choice"
 msgstr "ปรนัย"
 
@@ -19485,7 +19723,7 @@ msgid "Multiple times – each time with new results"
 msgstr "หลายครั้ง – แต่ละครั้งมีผลลัพธ์ใหม่"
 
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:96
-#: zotonic_mod_survey/src/mod_survey.erl:658
+#: zotonic_mod_survey/src/mod_survey.erl:662
 msgid "Narrative"
 msgstr "เรื่องเล่า"
 
@@ -19565,7 +19803,7 @@ msgstr "อีเมลยืนยันทางเลือกสำหรั
 msgid "Options from a page category"
 msgstr "ตัวเลือกจากหมวดหมู่หน้า"
 
-#: zotonic_mod_survey/src/mod_survey.erl:663
+#: zotonic_mod_survey/src/mod_survey.erl:667
 msgid "Page break"
 msgstr "ตัวแบ่งหน้า"
 
@@ -19573,7 +19811,7 @@ msgstr "ตัวแบ่งหน้า"
 msgid "Page jump condition"
 msgstr "เงื่อนไขการกระโดดของหน้า"
 
-#: zotonic_mod_survey/src/mod_survey.erl:664
+#: zotonic_mod_survey/src/mod_survey.erl:668
 msgid "Page options"
 msgstr "ตัวเลือกของหน้า"
 
@@ -19605,8 +19843,12 @@ msgstr "เปอร์เซ็นต์"
 msgid "Person"
 msgstr "บุคคล"
 
+#: zotonic_mod_survey/src/mod_survey.erl:1640
+msgid "Please check your uploads. Include all required files and use a supported file type and size."
+msgstr "โปรดตรวจสอบไฟล์ที่คุณอัปโหลด แนบไฟล์ที่จำเป็นให้ครบและใช้ประเภทและขนาดไฟล์ที่ระบบรองรับ"
+
 #: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:121
-#: zotonic_mod_survey/src/mod_survey.erl:562
+#: zotonic_mod_survey/src/mod_survey.erl:566
 msgid "Please fill in all the required fields."
 msgstr "กรุณากรอกข้อมูลในฟิลด์ที่จำเป็นทั้งหมด"
 
@@ -19670,7 +19912,7 @@ msgstr "คำถามพร้อมคำตอบสั้นๆ"
 #: zotonic_mod_survey/priv/templates/_admin_edit_blocks.survey.tpl:7
 #: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:5
 #: zotonic_mod_survey/priv/templates/_admin_frontend_edit.survey.tpl:8
-#: zotonic_mod_survey/src/mod_survey.erl:651
+#: zotonic_mod_survey/src/mod_survey.erl:655
 msgid "Questions"
 msgstr "คำถาม"
 
@@ -19708,7 +19950,7 @@ msgstr "จำเป็นต้องตอบคำถามนี้"
 msgid "Responses"
 msgstr "คำตอบ"
 
-#: zotonic_mod_survey/src/mod_survey.erl:486
+#: zotonic_mod_survey/src/mod_survey.erl:490
 msgid "Result deleted."
 msgstr "ลบผลลัพธ์แล้ว"
 
@@ -19783,7 +20025,7 @@ msgstr "แยกที่อยู่อีเมลหลายรายกา
 msgid "Set status"
 msgstr "กำหนดสถานะ"
 
-#: zotonic_mod_survey/src/mod_survey.erl:659
+#: zotonic_mod_survey/src/mod_survey.erl:663
 msgid "Short answer"
 msgstr "คำตอบสั้น ๆ"
 
@@ -19832,28 +20074,28 @@ msgstr "อะไรบางอย่างผิดปกติ"
 msgid "Sorry, could not insert the new person."
 msgstr "ขออภัย ไม่สามารถแทรกคนใหม่ได้"
 
-#: zotonic_mod_survey/src/mod_survey.erl:454
-#: zotonic_mod_survey/src/mod_survey.erl:569
-#: zotonic_mod_survey/src/mod_survey.erl:593
-#: zotonic_mod_survey/src/mod_survey.erl:640
+#: zotonic_mod_survey/src/mod_survey.erl:458
+#: zotonic_mod_survey/src/mod_survey.erl:573
+#: zotonic_mod_survey/src/mod_survey.erl:597
+#: zotonic_mod_survey/src/mod_survey.erl:644
 msgid "Sorry, that answer is unknown."
 msgstr "ขออภัย ไม่พบคำตอบนี้"
 
-#: zotonic_mod_survey/src/mod_survey.erl:1635
+#: zotonic_mod_survey/src/mod_survey.erl:1648
 msgid "Sorry, the maximum number of submissions has been reached. You can no longer submit this form."
 msgstr "ขออภัย จำนวนการส่งสูงสุดถึงแล้ว คุณไม่สามารถส่งแบบฟอร์มนี้ได้อีกต่อไป"
 
-#: zotonic_mod_survey/src/mod_survey.erl:458
-#: zotonic_mod_survey/src/mod_survey.erl:461
+#: zotonic_mod_survey/src/mod_survey.erl:462
+#: zotonic_mod_survey/src/mod_survey.erl:465
 msgid "Sorry, the status could not be saved."
 msgstr "ขออภัย ไม่สามารถบันทึกสถานะได้"
 
-#: zotonic_mod_survey/src/mod_survey.erl:475
-#: zotonic_mod_survey/src/mod_survey.erl:644
+#: zotonic_mod_survey/src/mod_survey.erl:479
+#: zotonic_mod_survey/src/mod_survey.erl:648
 msgid "Sorry, the survey result could not be saved."
 msgstr "ขออภัย ไม่สามารถบันทึกผลการสำรวจได้"
 
-#: zotonic_mod_survey/src/mod_survey.erl:1648
+#: zotonic_mod_survey/src/mod_survey.erl:1661
 msgid "Sorry, you already submitted your answers. Reload the page if you want to fill in the form again."
 msgstr "ขออภัย คุณได้ส่งคำตอบของคุณไปแล้ว โหลดหน้าใหม่อีกครั้งหากคุณต้องการกรอกแบบฟอร์มอีกครั้ง"
 
@@ -19879,7 +20121,7 @@ msgstr "รหัสผู้ใช้ที่เปลี่ยนสถาน
 msgid "Status note"
 msgstr "หมายเหตุเกี่ยวกับสถานะ"
 
-#: zotonic_mod_survey/src/mod_survey.erl:450
+#: zotonic_mod_survey/src/mod_survey.erl:454
 msgid "Status saved."
 msgstr "สถานะถูกบันทึกแล้ว"
 
@@ -19949,7 +20191,7 @@ msgstr "ตัวแก้ไขแบบสำรวจ"
 msgid "Survey result"
 msgstr "ผลการสำรวจ"
 
-#: zotonic_mod_survey/src/mod_survey.erl:636
+#: zotonic_mod_survey/src/mod_survey.erl:640
 msgid "Survey result saved."
 msgstr "ผลการสำรวจได้บันทึกแล้ว"
 
@@ -20078,17 +20320,17 @@ msgstr "ไม่สามารถหาคำตอบจากการสำ
 msgid "This text is shown after the form has been submitted."
 msgstr "ข้อความนี้จะแสดงหลังจากส่งแบบฟอร์มแล้ว"
 
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:13
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:14
 #: zotonic_mod_survey/priv/templates/_admin_frontend_edit.survey.tpl:16
 msgid "This text is shown as an introduction to the survey."
 msgstr "ข้อความนี้แสดงเป็นข้อมูลเบื้องต้นเกี่ยวกับแบบสำรวจ"
 
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:14
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:15
 #: zotonic_mod_survey/priv/templates/_admin_frontend_edit.survey.tpl:17
 msgid "This text is shown below the start button."
 msgstr "ข้อความนี้แสดงอยู่ใต้ปุ่มเริ่มต้น"
 
-#: zotonic_mod_survey/src/mod_survey.erl:655
+#: zotonic_mod_survey/src/mod_survey.erl:659
 msgid "Thurstone"
 msgstr "เธอร์สโตน"
 
@@ -20123,7 +20365,7 @@ msgstr "จริง"
 msgid "True or false question"
 msgstr "คำถามจริงหรือเท็จ"
 
-#: zotonic_mod_survey/src/mod_survey.erl:652
+#: zotonic_mod_survey/src/mod_survey.erl:656
 msgid "True/False"
 msgstr "ถูกผิด"
 
@@ -20143,7 +20385,7 @@ msgstr "ดูและแก้ไขผลลัพธ์"
 msgid "View answers"
 msgstr "ดูคำตอบ"
 
-#: zotonic_mod_survey/src/mod_survey.erl:1656
+#: zotonic_mod_survey/src/mod_survey.erl:1669
 msgid "We are experiencing an overload, please try again in 10 minutes."
 msgstr "ระบบกำลังทำงานเกินกำลัง โปรดลองอีกครั้งใน 10 นาที"
 
@@ -20165,7 +20407,7 @@ msgstr "ผิด"
 msgid "Yes or no question"
 msgstr "ใช่หรือไม่ใช่คำถาม"
 
-#: zotonic_mod_survey/src/mod_survey.erl:653
+#: zotonic_mod_survey/src/mod_survey.erl:657
 msgid "Yes/No"
 msgstr "ใช่ไม่ใช่"
 
@@ -20178,16 +20420,16 @@ msgid "You already filled this in."
 msgstr "คุณกรอกข้อมูลนี้แล้ว"
 
 #: zotonic_mod_survey/priv/templates/_survey_answer_status_edit.tpl:83
-#: zotonic_mod_survey/src/mod_survey.erl:456
+#: zotonic_mod_survey/src/mod_survey.erl:460
 msgid "You are not allowed to change the status."
 msgstr "คุณไม่สามารถเปลี่ยนสถานะได้"
 
-#: zotonic_mod_survey/src/mod_survey.erl:433
-#: zotonic_mod_survey/src/mod_survey.erl:490
-#: zotonic_mod_survey/src/mod_survey.erl:527
-#: zotonic_mod_survey/src/mod_survey.erl:595
-#: zotonic_mod_survey/src/mod_survey.erl:642
-#: zotonic_mod_survey/src/mod_survey.erl:1722
+#: zotonic_mod_survey/src/mod_survey.erl:437
+#: zotonic_mod_survey/src/mod_survey.erl:494
+#: zotonic_mod_survey/src/mod_survey.erl:531
+#: zotonic_mod_survey/src/mod_survey.erl:599
+#: zotonic_mod_survey/src/mod_survey.erl:646
+#: zotonic_mod_survey/src/mod_survey.erl:1750
 msgid "You are not allowed to change these results."
 msgstr "คุณไม่ได้รับอนุญาตให้เปลี่ยนแปลงผลลัพธ์เหล่านี้"
 
@@ -20224,7 +20466,7 @@ msgstr "คำตอบของคุณจะถูกบันทึกไว
 msgid "Your result"
 msgstr "ผลลัพธ์ของคุณ"
 
-#: zotonic_mod_survey/src/mod_survey.erl:1664
+#: zotonic_mod_survey/src/mod_survey.erl:1677
 msgid "Your session was expired, please restart and try again."
 msgstr "เซสชั่นของคุณหมดอายุแล้ว กรุณาเริ่มต้นใหม่และลองอีกครั้ง"
 
@@ -20740,7 +20982,7 @@ msgid "If a language is set to 'off' then edited texts will loose their translat
 msgstr "หากตั้งค่าภาษาเป็น 'ปิด' ข้อความที่แก้ไขจะทำให้คำแปลในภาษานั้นหายไป"
 
 #: zotonic_mod_translation/priv/templates/_dialog_rsc_language.tpl:110
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:34
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:36
 #: zotonic_mod_translation/priv/templates/_dialog_translation_tree.tpl:63
 msgid "If you automatically translate texts then your texts will be sent to a remote translation service."
 msgstr "หากคุณแปลข้อความโดยอัตโนมัติ ข้อความของคุณจะถูกส่งไปยังบริการแปลระยะไกล"
@@ -20876,7 +21118,7 @@ msgstr "การนำภาษาออกจะซ่อนภาษาไว
 msgid "Removing language"
 msgstr "การลบภาษา"
 
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:18
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:20
 msgid "Replace the edited text with an automatic translation?"
 msgstr "จะแทนที่ข้อความที่แก้ไขด้วยข้อความแปลอัตโนมัติหรือไม่?"
 
@@ -20917,6 +21159,7 @@ msgstr "แสดงข้อความที่แปลแล้วทั้
 msgid "Show the language in the URL"
 msgstr "แสดงภาษาใน URL"
 
+#: zotonic_mod_translation/priv/templates/_admin_translation_tabs_extra.tpl:41
 #: zotonic_mod_translation/priv/templates/_admin_translation_tabs_extra.tpl:42
 #: zotonic_mod_translation/priv/templates/_translation_status.tpl:12
 msgid "Show translations"
@@ -20955,7 +21198,7 @@ msgstr "ขออภัยคุณไม่มีสิทธิ์สแกน
 msgid "Sorry, you don't have permission to set the default language."
 msgstr "ขออภัยคุณไม่ได้รับอนุญาตให้ตั้งค่าภาษาเริ่มต้น"
 
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:23
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:25
 msgid "Source language"
 msgstr "ภาษาต้น"
 
@@ -20987,7 +21230,7 @@ msgstr "หลักสำคัญในการเลือกภาษาค
 msgid "The source language text was used for the missing translations."
 msgstr "ใช้ข้อความภาษาต้นฉบับสำหรับคำแปลที่ขาดหายไป"
 
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:21
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:23
 msgid "The text changed while translating. Please try again."
 msgstr "ข้อความได้เปลี่ยนแปลงระหว่างการแปล โปรดลองอีกครั้ง"
 
@@ -21012,7 +21255,7 @@ msgstr "การนี้จะลบภาษาที่เลือกไว
 msgid "This permanently removes the selected language from every selected page. Pages with only that language will be kept unchanged. This cannot be undone. Continue?"
 msgstr "การนี้จะลบภาษาที่เลือกไว้จากทุกหน้าที่เลือกไว้อย่างถาวร หน้าที่มีเพียงภาษาดังกล่าวจะยังคงไม่เปลี่ยนแปลง การนี้ไม่สามารถยกเลิกได้ ต้องการดำเนินการต่อหรือไม่?"
 
-#: zotonic_mod_translation/src/support/translation_edit.erl:183
+#: zotonic_mod_translation/src/support/translation_edit.erl:194
 msgid "This text cannot be edited, or you no longer have permission to edit it."
 msgstr "ข้อความนี้ไม่สามารถแก้ไขได้ หรือคุณไม่มีสิทธิ์ในการแก้ไขข้อความนี้แล้ว"
 
@@ -21029,10 +21272,9 @@ msgstr "หมดเวลา"
 msgid "To new language"
 msgstr "สู่ภาษาใหม่"
 
-#: zotonic_mod_translation/priv/templates/_admin_translation_tabs_extra.tpl:6
 #: zotonic_mod_translation/priv/templates/_admin_translation_tabs_extra.tpl:11
 #: zotonic_mod_translation/priv/templates/_admin_translation_tabs_extra.tpl:32
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:31
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:33
 msgid "Translate"
 msgstr "แปลภาษา"
 
@@ -21041,7 +21283,7 @@ msgstr "แปลภาษา"
 msgid "Translate all pages"
 msgstr "แปลทุกหน้า"
 
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:22
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:24
 msgid "Translate from"
 msgstr "แปลจาก"
 
@@ -21049,7 +21291,7 @@ msgstr "แปลจาก"
 msgid "Translated page texts for every editable language that has a translation in the resource."
 msgstr "ข้อความหน้าเว็บที่แปลแล้วสำหรับทุกภาษาที่สามารถแก้ไขได้ซึ่งมีการแปลในแหล่งข้อมูล"
 
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:19
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:21
 msgid "Translating..."
 msgstr "กำลังแปล..."
 
@@ -21062,7 +21304,7 @@ msgstr "การแปล"
 msgid "Translation could not be completed. Some pages may have been changed."
 msgstr "ไม่สามารถแปลเสร็จสิ้นได้ บางหน้าอาจมีการเปลี่ยนแปลง"
 
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:20
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:22
 msgid "Translation failed. Your text has not been changed."
 msgstr "การแปลไม่สำเร็จ ข้อความของคุณยังไม่ถูกเปลี่ยนแปลง"
 
