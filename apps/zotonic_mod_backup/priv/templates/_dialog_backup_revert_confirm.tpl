@@ -6,18 +6,28 @@
         delegate=`controller_admin_backup_revision`
 %}
 <form class="form" id="revertconfirm" action="postback">
+    <p><strong>{{ m.backup_revision.title[rsc_id]|escape_check|default:_"Untitled" }}</strong> · #{{ rsc_id }}</p>
+    <p>{_ Revision _} {{ restore.version }} · {{ restore.created|date:_"j M Y, H:i" }}</p>
     {% if rsc_id.exists %}
-        <p>{_ Are you sure you want to revert to this version? _}</p>
+        <p>{_ This replaces the current page with the selected revision. Earlier revisions remain in the history. _}</p>
+        {% with restore.changes as changes %}
+            {% if changes.content or changes.blocks or changes.details %}
+                <p><strong>{_ Changes to the current page _}</strong><br>
+                    {% if changes.content %}{{ changes.content|join:", "|escape }}<br>{% endif %}
+                    {% if changes.blocks %}{_ Blocks _} ({{ changes.blocks }})<br>{% endif %}
+                    {% if changes.details %}{_ Details _} ({{ changes.details }}){% endif %}
+                </p>
+            {% endif %}
+        {% endwith %}
     {% else %}
-        <p>{_ Are you sure you want to restore this deleted page using the selected version? _}</p>
+        <p class="help-block">
+            {% if restore.is_content_group_required %}
+                {_ Recovering a deleted page requires permission to create pages in the selected category and content group. _}
+            {% else %}
+                {_ Recovering a deleted page requires permission to create pages in the selected category. _}
+            {% endif %}
+        </p>
     {% endif %}
-    <p class="help-block">
-        {% if restore.is_content_group_required %}
-            {_ Recovering a deleted page requires permission to create pages in the selected category and content group. _}
-        {% else %}
-            {_ Recovering a deleted page requires permission to create pages in the selected category. _}
-        {% endif %}
-    </p>
 
     {% include "_backup_restore_media_check.tpl" media=restore.media page_exists=rsc_id.exists %}
 
@@ -54,8 +64,8 @@
     {% endif %}
 
     <p>
-        {_ You can recover incoming and outgoing connections to other pages. _}
-        {_ It could be that a connected dependent page was deleted because of the deletion of this page, such a deleted dependent page can also be recovered. _}
+        <strong>{_ Connections to restore _}</strong><br>
+        {% if rsc_id.exists %}{_ Leave a direction unchecked to keep its current connections. _}{% endif %}
     </p>
 
     <div class="form-group">
@@ -80,7 +90,7 @@
 
     <div class="modal-footer">
         {% button class="btn btn-default" action={dialog_close} text=_"Cancel" type="button" %}
-        <button class="btn btn-primary" type="submit">{% if rsc_id.exists %}{_ Revert _}{% else %}{_ Restore page _}{% endif %}</button>
+        <button class="btn btn-primary" type="submit">{% if rsc_id.exists %}{_ Restore revision _} {{ restore.version }}{% else %}{_ Restore page _}{% endif %}</button>
     </div>
 </form>
 

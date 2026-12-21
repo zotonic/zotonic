@@ -65,3 +65,23 @@ recent_edits_test() ->
         throw({rollback, checked})
     end, Admin),
     ?assertEqual({rollback, checked}, Result).
+
+recent_revisions_test() ->
+    ok = z_sites_manager:await_startup(zotonic_site_testsandbox),
+    Anon = z_context:new(zotonic_site_testsandbox),
+    ?assertEqual({ok, {[], []}}, m_backup_revision:m_get([<<"recent">>, 1], undefined, Anon)),
+    Admin = z_context:set_csp_nonce(z_acl:logon(1, Anon)),
+    Result = z_db:transaction(fun(C) ->
+        {ok, Id} = m_rsc:insert(#{<<"category_id">> => text}, C),
+        6 = z_db:q("insert into backup_revision (user_id, rsc_id, type, created, data_type, data)
+            select 1, $1, 'P', now(), 'erlang', $2 from generate_series(1, 6)",
+            [Id, term_to_binary(#{})], C),
+        {ok, {Latest, []}} = m_backup_revision:m_get([<<"recent">>, Id], undefined, C),
+        {ok, {All, []}} = m_backup_revision:m_get([<<"list">>, Id], undefined, C),
+        ?assert(length(All) >= 6),
+        ?assertEqual(lists:sublist(All, 5), Latest),
+        {Out, _} = z_template:render_to_iolist("_admin_edit_recent_revisions.tpl", [{id, Id}], C),
+        ?assertEqual(5, length(binary:matches(iolist_to_binary(Out), <<"revision=">>))),
+        throw({rollback, checked})
+    end, Admin),
+    ?assertEqual({rollback, checked}, Result).

@@ -3,8 +3,11 @@
 {# Widget for editing SEO preferences #}
 
 {% block widget_title %}
-{_ SEO Content _}
 <div class="widget-header-tools"></div>
+{_ SEO Content _}
+<span class="edit-widget-hint" data-summary-fields="seo_title|seo_desc|seo_keywords|title_slug"
+      data-empty="{_ Page slug, search title and description _}"
+      data-flag="seo_noindex" data-flag-label="{_ No indexing _}"></span>
 {% endblock %}
 
 {% block widget_show_minimized %}true{% endblock %}

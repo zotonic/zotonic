@@ -27,19 +27,9 @@
                 {% with m.rsc['-'].lookup.page_path[qs] as path %}
                     {% if rid.is_visible or path.id.is_visible %}
                         <h4>{_ Matching id, name, page path or redirection _}</h4>
-                        <div class="row">
-                            {% for id in [ rid ]
-                                        ++ (rid =/= path.id)|if:[path.id]:[]
-                            %}
-                                {% if id.is_visible %}
-                                    {% catinclude "_action_dialog_connect_tab_find_results_item.tpl" id
-                                        predicate=predicate
-                                        subject_id=subject_id
-                                        object_id=object_id
-                                    %}
-                                {% endif %}
-                            {% endfor %}
-                        </div>
+                        {% with [rid] ++ (rid =/= path.id)|if:[path.id]:[] as matches %}
+                            {% include "_action_dialog_connect_tab_find_results_loop.tpl" result=matches %}
+                        {% endwith %}
                         <hr>
                         <h4>{_ Search results _}</h4>
                     {% endif %}

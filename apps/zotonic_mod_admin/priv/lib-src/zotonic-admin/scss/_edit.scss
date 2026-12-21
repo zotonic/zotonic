@@ -1,17 +1,38 @@
-
 .system-content-warning {
-    background-color: $brand-warning;
-    color: #fff;
-    padding: $padding-base-vertical $baseMargin;
+    // Stay above the title as it scrolls behind the warning.
+    position: relative;
+    z-index: 1;
+    flex: none;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3px 10px;
+    padding: 10px $baseMargin 8px;
     margin: 0 -#{$baseMargin};
+    background: color-mix(in srgb, #{$brand-warning} 20%, var(--z-admin-surface));
+    color: var(--z-admin-text);
+    border-bottom: 1px solid color-mix(in srgb, #{$brand-warning} 45%, var(--z-admin-surface));
+
+    > .fa {
+        color: color-mix(in srgb, #{$brand-warning} 48%, currentColor);
+        font-size: 1.15em;
+    }
+
+    strong { margin-inline-end: .5em; }
 
     a {
-        &:hover {
-            color: $link-hover-color;
-        }
-
         color: inherit;
+        font-size: .9em;
         text-decoration: underline;
+        text-underline-offset: 3px;
+        .fa { margin-inline-start: 3px; }
+    }
+
+    @media (max-width: 720px) {
+        grid-template-columns: auto minmax(0, 1fr);
+        > .fa { align-self: start; margin-top: 2px; }
+        strong { display: block; }
+        a { grid-column: 2; justify-self: start; }
     }
 }
 
@@ -28,7 +49,7 @@ body {
     &.system-content {
 
         .system-content-warning {
-            display: block;
+            display: grid;
         }
 
         .navbar > div {

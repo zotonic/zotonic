@@ -19,12 +19,27 @@
 
 {% block widget_content %}
 
+{% with m.admin.connect_predicates.outgoing[id] as allowed_predicates %}
 {% if not hide_all_connections %}
     <div class="form-group">
-        <a class="btn btn-default btn-sm" href="{% url admin_edges qhassubject=id %}">
-            ○→ {_ View all connections _}
-        </a>
-        {% if m.acl.is_allowed.link[id] %}
+        {% if m.modules.active.mod_admin_predicate %}
+            <a class="btn btn-default btn-sm" href="{% url admin_edges qhassubject=id %}">
+                ○→ {_ View all connections _}
+            </a>
+        {% endif %}
+        {% if editor_shortcuts %}
+            {% if id.is_a.collection %}
+                <button type="button" class="btn btn-default btn-sm" hidden data-edit-jump="edit-contains">
+                    {{ m.rsc.haspart.title }}
+                    {% live element="span" template="_admin_edit_predicate_count.tpl" topic={object id=id predicate=`haspart`} id=id predicate=`haspart` %}
+                </button>
+            {% endif %}
+            <button type="button" class="btn btn-default btn-sm" hidden data-edit-jump="edit-depiction">
+                {_ Attached media _}
+                {% live element="span" template="_admin_edit_predicate_count.tpl" topic={object id=id predicate=`depiction`} id=id predicate=`depiction` %}
+            </button>
+        {% endif %}
+        {% if allowed_predicates %}
             <button id="{{ #connect_object }}" type="button" class="btn btn-default btn-sm">
                 + {_ Add connection _}
             </button>
@@ -43,18 +58,28 @@
 
 <div id="unlink-undo-message"></div>
 
-{% with predicate_ids|default:id.predicates_edit as pred_shown %}
-    {% for name, p in m.predicate %}
-        {% if p.id|member:pred_shown and not p.id.is_connections_hide and not (id.is_a.collection and name == "haspart") %}
-           {% ifnotequal name "depiction" %}
-               <h4>{{ p.title }}</h4>
-
+{# Existing edges stay visible even when the predicate no longer allows new edges. #}
+{% with id.op as present %}
+    {% if editor_shortcuts and (not predicate_ids or m.rsc.depiction.id|member:predicate_ids)
+        and (m.rsc.depiction.id|member:allowed_predicates or `depiction`|member:present)
+        and m.rsc.depiction.is_visible and not m.rsc.depiction.is_connections_hide %}
+        <div class="edit-relation">
+            <h4>{_ Attached media _}</h4>
+            {% include "_admin_edit_connection_list.tpl" predicate=`depiction` %}
+        </div>
+    {% endif %}
+    {% for name in m.predicate|make_list|element:1|sort:`title` %}
+        {% if name != "depiction" and not (id.is_a.collection and name == "haspart")
+            and (not predicate_ids or name.id|member:predicate_ids)
+            and (name.id|member:allowed_predicates or name|as_atom|member:present)
+            and not name.is_connections_hide %}
+            {% if editor_shortcuts %}<div class="edit-relation">{% endif %}
+                <h4>{{ name.title }}</h4>
                 {% include "_admin_edit_connection_list.tpl" predicate=name|as_atom %}
-
-                <hr>
-            {% endifnotequal %}
+            {% if editor_shortcuts %}</div>{% else %}<hr>{% endif %}
         {% endif %}
     {% endfor %}
+{% endwith %}
 {% endwith %}
 
 {% endblock %}

@@ -8,28 +8,45 @@
 
 {% block content_title %}
     {% if m.rsc[q.id].id as id %}
-        <h2>
-            <span class="text-muted">{_ Graph overview for: _}</span>
-            {{ id.title }}
-            <a class="btn btn-default btn-xs"
-               data-onclick-topic="model/location/post/redirect/back"
-               href="{% url admin %}"
-            >
-                &lt; {_ Back _}
-            </a>
-            <a class="btn btn-default btn-xs" href="{% url admin_edit_rsc id=id %}">
-                {_ Edit _}
-            </a>
-        </h2>
-
-        <div class="controls pull-right">
-            <button class="btn btn-default" id="step-back" title="{_ Hide previously added pages and connections. _}">↺ {_ Step back _}</button>
-            <button class="btn btn-default" id="toggle-path-only" title="{_ Hide or show pages that are not on the path from the start page. _}">⏿ {_ Path _}</button>
-            <button class="btn btn-default" id="filter-predicates" title="{_ Hide or show connections. _}"><i class="glyphicon glyphicon-filter"></i> {_ Filter... _}</button>
-            <button class="btn btn-default" id="re-layout" title="{_ Rearrange the graph at the current zoom level. _}">{_ Re-layout _}</button>
-            <button class="btn btn-default" id="zoom-in">+ {_ Zoom In _}</button>
-            <button class="btn btn-default" id="zoom-out">– {_ Zoom Out _}</button>
-        </div>
+        <header class="graph-header">
+            <div class="graph-heading">
+                <a class="graph-back" data-onclick-topic="model/location/post/redirect/back"
+                   href="{% url admin %}" aria-label="{_ Back _}" title="{_ Back _}">
+                    <span class="fa fa-arrow-left" aria-hidden="true"></span>
+                </a>
+                <span class="graph-category">{{ id.category_id.title }}</span>
+                <span class="graph-id">/ &nbsp;#{{ id }}</span>
+                {% with id.title|default:id.short_title|default:_"Untitled" as page_title %}
+                    <h2 title="{{ page_title|escape_check }}">{{ page_title }}</h2>
+                {% endwith %}
+                <a class="btn btn-default" href="{% url admin_edit_rsc id=id %}">
+                    <span class="fa fa-pencil" aria-hidden="true"></span> {_ Edit _}
+                </a>
+            </div>
+            <div class="graph-toolbar">
+                <span class="graph-current"><span class="fa fa-share-alt" aria-hidden="true"></span> {_ Graph _}</span>
+                <button type="button" id="step-back" title="{_ Hide previously added pages and connections. _}">
+                    <span class="fa fa-undo" aria-hidden="true"></span> <span class="graph-tool-label">{_ Step back _}</span>
+                </button>
+                <button type="button" id="toggle-path-only" aria-pressed="false" title="{_ Hide or show pages that are not on the path from the start page. _}">
+                    <span class="fa fa-long-arrow-right" aria-hidden="true"></span> <span class="graph-tool-label">{_ Path _}</span>
+                </button>
+                <button type="button" id="filter-predicates" title="{_ Hide or show connections. _}">
+                    <span class="fa fa-filter" aria-hidden="true"></span> <span class="graph-tool-label">{_ Filter _}</span>
+                </button>
+                <button type="button" id="re-layout" title="{_ Rearrange the graph at the current zoom level. _}">
+                    <span class="fa fa-random" aria-hidden="true"></span> <span class="graph-tool-label">{_ Re-layout _}</span>
+                </button>
+                <div class="graph-zoom">
+                    <button type="button" id="zoom-out" aria-label="{_ Zoom Out _}" title="{_ Zoom Out _}">
+                        <span class="fa fa-minus" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" id="zoom-in" aria-label="{_ Zoom In _}" title="{_ Zoom In _}">
+                        <span class="fa fa-plus" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
     {% else %}
         <p class="alert alert-warning">
             {_ No such page or page not visible. _}

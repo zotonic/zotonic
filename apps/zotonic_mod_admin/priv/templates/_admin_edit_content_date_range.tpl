@@ -32,16 +32,26 @@
 {% endblock %}
 
 {% block widget_content_nolang_before %}
-<p class="help-block" {% if not id.tz or id.tz == m.req.timezone %}style="display:none"{% endif %}>
-    <i class="fa fa-exclamation-triangle"></i>
-    {_ Showing dates in _}: <b class="rsc-timezone">{{ id.tz|escape }}</b>
-</p>
+{% with id.is_editable and m.modules.active.mod_l10n as can_set_timezone %}
+    <p class="help-block" {% if not can_set_timezone and (not id.tz or id.tz == m.req.timezone) %}style="display:none"{% endif %}>
+        {% if id.tz and id.tz /= m.req.timezone %}
+            <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+        {% endif %}
+        {_ Showing dates in _}:
+        {% if can_set_timezone %}
+            <button type="button" class="btn btn-link rsc-timezone" data-timezone-jump
+                    aria-controls="edit-period" title="{_ Change time zone _}">{{ id.tz|default:m.req.timezone|escape }}</button>
+        {% else %}
+            <b class="rsc-timezone">{{ id.tz|escape }}</b>
+        {% endif %}
+    </p>
+{% endwith %}
 
 <div class="date-range">
     <fieldset>
         <div class="checkbox">
             <label>
-                <input name="date_is_all_day" id="{{ #all_day }}" type="checkbox" {% if id.date_is_all_day %}checked{% endif %}> {_ All day _}
+                <input name="date_is_all_day" {% if not id.is_editable %}disabled{% endif %} id="{{ #all_day }}" type="checkbox" {% if id.date_is_all_day %}checked{% endif %}> {_ All day _}
             </label>
         </div>
 
@@ -49,9 +59,9 @@
             $("#{{ #all_day }}").on('change', function() {
                 const $times = $(this).closest('.date-range').find("input[type='time']");
                 if ($(this).is(":checked"))
-                    $times.fadeOut("fast").val('').attr('disabled', 'disabled');
+                    $times.hide().val('').attr('disabled', 'disabled');
                 else
-                    $times.fadeIn("fast").removeAttr('disabled');
+                    $times.show().removeAttr('disabled');
             });
         {% endjavascript %}
         <div class="row">

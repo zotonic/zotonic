@@ -678,6 +678,9 @@ update_translation_merge_props(Raw, Props, Language, Context) ->
         maps:keys(Props1)),
     MergedTop#{ <<"language">> => Languages }.
 
+%% URL approvals apply to the entire resource, including all translations.
+update_translation_merge_value([ <<"link_follow_url_list">> ], _, Incoming, _, _, _) ->
+    Incoming;
 update_translation_merge_value([ <<"blocks">> ], Existing, Incoming, Language, Languages, Context) when is_map(Incoming); is_list(Incoming) ->
     update_translation_merge_blocks(Existing, Incoming, Language, Languages, Context);
 update_translation_merge_value(Path, Existing, Incoming, Language, Languages, Context) when is_map(Incoming) ->

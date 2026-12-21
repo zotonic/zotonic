@@ -13,6 +13,26 @@ const scripts = await Promise.all([
     'zotonic_mod_base/priv/lib/js/z.editor-link-policy.js'
 ].map(path => readFile(new URL(path, root), 'utf8')));
 
+test('translation dialogs use fresh resource approvals without reloading the overview', () => {
+    const dom = new JSDOM('<form data-id="42"><textarea></textarea></form>', {
+        url: 'https://local.test', runScripts: 'outside-only'
+    });
+    const w = dom.window;
+    try {
+        w.eval(scripts.at(-1));
+        const url = 'https://example.test/?a=1&b=2';
+        const form = w.document.querySelector('form');
+        w.z_editor_link_policy.configure({ id: 42, urls: [], can_approve: true }, {});
+        form.dataset.linkPolicy = JSON.stringify({ id: 42, urls: [url], can_approve: true });
+        const policy = w.z_editor_link_policy.forField(form.querySelector('textarea'));
+        assert.equal(policy.follows(url), true);
+        policy.set(url, false);
+        assert.equal(form.elements.namedItem('link_follow_url_list').value, '');
+    } finally {
+        w.close();
+    }
+});
+
 test('TinyMCE link dialog approves a URL and undo restores nofollow', { timeout: 5000 }, async () => {
     const dom = new JSDOM('<!doctype html><html><body><form><textarea id="body"></textarea></form></body></html>', {
         url: 'https://local.test', runScripts: 'outside-only', pretendToBeVisual: true

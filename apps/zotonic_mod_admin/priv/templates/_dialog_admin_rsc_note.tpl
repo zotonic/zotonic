@@ -5,6 +5,12 @@
             delegate=`mod_admin`
     %}
     <form id="{{ #form }}" method="POST" action="postback" class="form">
+        {% if m.admin_note.rsc[id] as note %}
+            <p class="help-block">
+                {_ Modified: _} {{ note.modified|date:"Y-m-d H:i" }}
+                {% if note.modifier_id %}{_ by _} {% include "_name.tpl" id=note.modifier_id %}{% endif %}
+            </p>
+        {% endif %}
         <div class="form-group">
             <textarea autofocus rows="6" class="form-control" name="note">{{ m.admin_note.rsc[id].note|escape }}</textarea>
         </div>

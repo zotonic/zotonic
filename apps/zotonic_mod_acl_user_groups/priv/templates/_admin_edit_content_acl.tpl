@@ -1,7 +1,7 @@
 {% overrules %}
 
 {% block access_control %}
-<fieldset>
+<fieldset data-access-label="{{ id.content_group_id.title|default:id.content_group_id.short_title|escape }}">
     <div class="form-group">
         <p>
             {% trans "Category: <strong>{category}</strong>. Content group: <strong><a href='{url}'>{group}</a></strong>."

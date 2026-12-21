@@ -49,12 +49,17 @@ Available Model API Paths
 | `get` | `/rsc_dialog_is_published/...` | Return whether the admin new-resource dialog defaults `is_published` to true. |
 | `get` | `/rsc_dialog_is_dependent/...` | Return whether the admin new-resource dialog defaults `is_dependent` to true. |
 | `get` | `/rsc_dialog_hide_dependent/...` | Return whether the `is_dependent` option is hidden in the admin new-resource dialog. |
+| `get` | `/connect_predicates/+direction/+id` | Visible predicate ids allowed for new outgoing or incoming connections from the editor. |
+| `get` | `/can_connect/+subject/+predicate` | Check edge insert rights for a displayed predicate independently of category restrictions. |
+| `get` | `/can_disconnect/+subject/+predicate/+object` | Check delete permission for a specific edge. |
 | `get` | `/edge_list_max_length/...` | Return the configured maximum number of edges shown in admin edge lists (`undefined` when unset). |
 | `get` | `/connect_created_me/...` | Return whether newly created resources are auto-connected to the current user in admin flows. |
 | `get` | `/is_notrack_refers/...` | Return whether admin “refers” views should avoid tracking referer updates (`mod_admin.is_notrack_refers`). |
 
 `/+name` marks a variable path segment. A trailing `/...` means extra path segments are accepted for further lookups.
 ").
+
+-include_lib("zotonic_core/include/zotonic.hrl").
 
 -export([m_get/3, can_use_admin/1]).
 
@@ -64,6 +69,32 @@ can_use_admin(Context) ->
     is_integer(z_acl:user(Context)) andalso z_acl:is_allowed(use, mod_admin, Context).
 
 -spec m_get( list(), zotonic_model:opt_msg(), z:context() ) -> zotonic_model:return().
+m_get([<<"connect_predicates">>, Direction, Rsc | Rest], _Msg, Context)
+        when Direction =:= <<"outgoing">>; Direction =:= <<"incoming">> ->
+    Id = m_rsc:rid(Rsc, Context),
+    case is_integer(Id) andalso z_acl:rsc_visible(Id, Context) of
+        true -> {ok, {connect_predicates(Direction, Id, Context), Rest}};
+        false -> {error, eacces}
+    end;
+m_get([<<"can_connect">>, Subject, Predicate | Rest], _Msg, Context) ->
+    S = m_rsc:rid(Subject, Context),
+    P = m_rsc:rid(Predicate, Context),
+    Allowed = is_integer(S) andalso z_acl:rsc_visible(S, Context)
+        andalso can_connect(<<"outgoing">>, S, P, Context),
+    {ok, {Allowed, Rest}};
+m_get([<<"can_disconnect">>, Subject, Predicate, Object | Rest], _Msg, Context) ->
+    S = m_rsc:rid(Subject, Context),
+    P = m_rsc:rid(Predicate, Context),
+    O = m_rsc:rid(Object, Context),
+    Allowed = is_integer(S) andalso is_integer(P) andalso is_integer(O)
+        andalso z_acl:rsc_visible(P, Context)
+        andalso z_acl:rsc_visible(S, Context) andalso z_acl:rsc_visible(O, Context)
+        andalso case m_predicate:id_to_name(P, Context) of
+            {ok, Name} ->
+                z_acl:is_allowed(delete, #acl_edge{subject_id = S, predicate = Name, object_id = O}, Context);
+            _ -> false
+        end,
+    {ok, {Allowed, Rest}};
 m_get([ <<"pivot_queue_count">> | Rest ], _Msg, Context) ->
     case z_acl:is_allowed(use, mod_admin, Context) of
         true ->
@@ -93,3 +124,32 @@ m_get([ <<"is_notrack_refers">> | Rest ], _Msg, Context) ->
     {ok, {m_config:get_boolean(mod_admin, is_notrack_refers, Context), Rest}};
 m_get(_Vs, _Msg, _Context) ->
     {error, unknown_path}.
+
+%% Only the fixed endpoint is known here. Search results and edge writes
+%% check both endpoints. Never cache this selection across editors.
+connect_predicates(Direction, Id, Context) ->
+    Candidates = case Direction of
+        <<"outgoing">> ->
+            lists:usort(m_predicate:for_subject(Id, Context));
+        <<"incoming">> ->
+            [ P || #{<<"id">> := P} <- maps:values(m_predicate:all(Context)),
+                   valid_object(Id, P, Context) ]
+    end,
+    [ P || P <- Candidates, can_connect(Direction, Id, P, Context) ].
+
+can_connect(Direction, Id, P, Context) ->
+    is_integer(P) andalso z_acl:rsc_visible(P, Context)
+        andalso not z_convert:to_bool(m_rsc:p(P, is_connections_hide, Context))
+        andalso case m_predicate:id_to_name(P, Context) of
+            {ok, Name} -> z_acl:is_allowed(insert, partial_edge(Direction, Id, Name), Context);
+            _ -> false
+        end.
+
+valid_object(Id, P, Context) ->
+    case m_predicate:object_category(P, Context) of
+        [] -> true;
+        Cats -> lists:any(fun(Cat) -> m_rsc:is_a(Id, Cat, Context) end, Cats)
+    end.
+
+partial_edge(<<"outgoing">>, Id, Name) -> #acl_edge{subject_id = Id, predicate = Name};
+partial_edge(<<"incoming">>, Id, Name) -> #acl_edge{object_id = Id, predicate = Name}.

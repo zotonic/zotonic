@@ -56,6 +56,7 @@ Available Model API Paths
 | `get` | `/recent_edits` | Up to five visible pages by default (optional limit 1–20) and the current editor's latest retained edit time for each. |
 | `get` | `/can_view/+id/...` | Whether the caller may read this resource’s revisions. |
 | `get` | `/restore_options/+revision_id/...` | Authorized historical reference labels, followup suggestions, and a read-only media recovery pre-flight check. |
+| `get` | `/recent/+id/...` | Up to five latest revisions visible to the editor of this resource. |
 | `get` | `/list/+id/...` | Return revision history entries for resource `+id` as associative rows, newest-first where applicable. |
 | `get` | `/title/+id/...` | Return title for `+id`: current resource title when it exists, otherwise archived revision title (saved resource update permission). |
 | `get` | `/retention_months/...` | Return `mod_backup.revision_retention_months` (months to keep revision backups). |
@@ -90,6 +91,7 @@ Available Model API Paths
     list_revisions/2,
     list_revisions_assoc/2,
 
+    edge_revert_start/1,
     edge_insert/4,
     edge_delete/4,
 
@@ -147,9 +149,10 @@ m_get([ <<"can_view">>, Id | Rest ], _Msg, Context) ->
     {ok, {can_view(Id, Context), Rest}};
 m_get([ <<"restore_options">>, RevId | Rest ], _Msg, Context) ->
     {ok, {restore_options(RevId, Context), Rest}};
-m_get([ <<"list">>, Id | Rest ], _Msg, Context) ->
+m_get([ Path, Id | Rest ], _Msg, Context) when Path =:= <<"list">>; Path =:= <<"recent">> ->
     Id1 = m_rsc:rid(Id, Context),
     Revs = case can_view(Id1, Context) of
+        true when Path =:= <<"recent">> -> list_revisions_assoc(Id1, 5, Context);
         true -> list_revisions_assoc(Id1, Context);
         false -> []
     end,
@@ -280,10 +283,15 @@ revert_if_dependent(RscId, Options, Context) ->
             Error
     end.
 
+%% @doc First edge log timestamp included in both restore and comparison.
+-spec edge_revert_start(calendar:datetime()) -> calendar:datetime().
+edge_revert_start(Created) ->
+    z_datetime:prev_second(Created, ?DELTA_LOG_REVERT).
+
 %% @doc Replay all edges in reverse. This creates a view of all edges at a certain
 %% moment in time. If the resource was deleted, then we also recover all referring edges.
 revert_edges(RscId, Options, Created, Context) ->
-    CreatedEdge = z_datetime:prev_second(Created, ?DELTA_LOG_REVERT),
+    CreatedEdge = edge_revert_start(Created),
     Objects = z_db:q("
         select subject_id, predicate, object_id, is_insert
         from backup_edge_log
@@ -308,16 +316,16 @@ revert_edges(RscId, Options, Created, Context) ->
             []
     end,
     Edges = Objects ++ Subjects,
-    % Incoming edges are only recovered if the resource currently exists.
+    % Outgoing edges start at this page. Incoming edges end here.
     Recover = lists:foldl(
         fun
-            ({SubjectId, Predicate, ObjectId, false}, Acc) when RevertIn, RscId =:= SubjectId ->
+            ({SubjectId, Predicate, ObjectId, false}, Acc) when RevertOut, RscId =:= SubjectId ->
                 Acc#{ {SubjectId, Predicate, ObjectId} => insert };
-            ({SubjectId, Predicate, ObjectId, true}, Acc) when RevertIn, RscId =:= SubjectId ->
+            ({SubjectId, Predicate, ObjectId, true}, Acc) when RevertOut, RscId =:= SubjectId ->
                 Acc#{ {SubjectId, Predicate, ObjectId} => delete };
-            ({SubjectId, Predicate, ObjectId, false}, Acc) when RevertOut, RscId =:= ObjectId ->
+            ({SubjectId, Predicate, ObjectId, false}, Acc) when RevertIn, RscId =:= ObjectId ->
                 Acc#{ {SubjectId, Predicate, ObjectId} => insert };
-            ({SubjectId, Predicate, ObjectId, true}, Acc) when RevertOut, RscId =:= ObjectId ->
+            ({SubjectId, Predicate, ObjectId, true}, Acc) when RevertIn, RscId =:= ObjectId ->
                 Acc#{ {SubjectId, Predicate, ObjectId} => delete };
             (_E, Acc) ->
                 Acc
@@ -548,16 +556,19 @@ list_revisions(Id, Context) when is_integer(Id) ->
 list_revisions(Id, Context) ->
     list_revisions(m_rsc:rid(Id, Context), Context).
 
-list_revisions_assoc(undefined, _Context) ->
+list_revisions_assoc(Id, Context) ->
+    %% PostgreSQL LIMIT NULL returns the complete history.
+    list_revisions_assoc(m_rsc:rid(Id, Context), undefined, Context).
+
+list_revisions_assoc(undefined, _Limit, _Context) ->
     [];
-list_revisions_assoc(Id, Context) when is_integer(Id) ->
+list_revisions_assoc(Id, Limit, Context) when is_integer(Id) ->
     z_db:assoc("
         select id, type, created, version, user_id, user_name
         from backup_revision
         where rsc_id = $1
-        order by created desc", [Id], Context);
-list_revisions_assoc(Id, Context) ->
-    list_revisions_assoc(m_rsc:rid(Id, Context), Context).
+        order by created desc, id desc
+        limit $2", [Id, Limit], Context).
 
 
 %% @doc Add a new edge to the edge backup log. Separate insert/delete events
@@ -918,6 +929,9 @@ restore_options(RevId, Context) ->
                 {Key, reference_option(Key, Props, Saved, Context)}
                 || Key <- [<<"category_id">>, <<"content_group_id">>] ]),
             References#{
+                <<"created">> => Created,
+                <<"version">> => maps:get(<<"version">>, Props, undefined),
+                <<"changes">> => backup_revision_diff:restore_summary(RscId, Props, Context),
                 <<"is_content_group_required">> => is_content_group_required(Props, Context),
                 <<"media">> => media_preflight(RscId, Created, Context)
             };
@@ -1023,7 +1037,8 @@ restore_props_locked(Id, Props, Props1, IsNew, Ctx) ->
     case can_view(Id, Ctx) of
         false -> {rollback, {error, eacces}};
         true ->
-            UpdateOptions = [is_import, {is_acl_check, not IsNew}],
+            % A live restore also clears editable custom fields added after the snapshot.
+            UpdateOptions = [is_import, {is_acl_check, not IsNew}, {replace_custom_props, not IsNew}],
             ResourceProps = maps:remove(<<"backup_uri_aliases">>, Props1),
             case m_rsc_update:update(Id, ResourceProps, UpdateOptions, Ctx) of
                 {ok, _} = Ok ->

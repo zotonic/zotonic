@@ -91,6 +91,13 @@ runtests(Tests) ->
                 Tests),
             io:format("~nWaiting for zotonic_site_testsandbox to be started...~n"),
             ok = await_startup(zotonic_site_testsandbox),
+            % Keep certificate generation outside the first HTTPS handshake timeout.
+            case z_ssl_certs:ensure_self_signed("localhost") of
+                {ok, _} -> ok;
+                {error, Reason} ->
+                    io:format("Could not prepare localhost test certificate: ~p~n", [Reason]),
+                    erlang:halt(1)
+            end,
             io:format("~nGive system some time to stabilize...~n"),
             timer:sleep(5000),
             io:format("~nStarting eunit tests~n"),

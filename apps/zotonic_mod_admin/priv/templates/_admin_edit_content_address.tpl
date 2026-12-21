@@ -3,8 +3,10 @@
 {# Show the edit fields to edit the name of a person #}
 
 {% block widget_title %}
-{_ Address _}
 <div class="widget-header-tools"></div>
+{_ Address _}
+<span class="edit-widget-hint" data-summary-fields="address_street_1 address_city address_country|mail_street_1 mail_city mail_country|website|email|phone|phone_mobile"
+      data-empty="{_ Street, city and contact details _}"></span>
 {% endblock %}
 
 {% block widget_show_minimized %}true{% endblock %}

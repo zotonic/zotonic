@@ -3,8 +3,11 @@
 {# Widget to edit some advanced rsc props #}
 
 {% block widget_title %}
-{_ Advanced _}
 <div class="widget-header-tools"></div>
+{_ Advanced _}
+<span class="edit-widget-hint" data-summary-fields="page_path name|uri"
+      data-empty="{_ Page path, unique name and URI _}"
+      data-flag="is_unfindable" data-flag-label="{_ Hidden from search _}"></span>
 {% endblock %}
 
 {% block widget_show_minimized %}true{% endblock %}
