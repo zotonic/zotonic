@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-21 11:14\n"
+"PO-Revision-Date: 2026-12-21 11:32\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "MIME-Version: 1.0\n"
@@ -285,7 +285,7 @@ msgstr "ACL 规则文件"
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:139
 msgid "ACL rules imported."
-msgstr "已导入ACL规则。"
+msgstr "已导入 ACL 规则。"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:4
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:12
@@ -626,7 +626,7 @@ msgstr "适用于合作团队成员和管理员的内容规则"
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:141
 msgid "Could not import the ACL rules. No changes were saved."
-msgstr ""
+msgstr "无法导入 ACL 规则。未保存任何更改。"
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:43
 msgid "Could not move to collaboration group."
@@ -786,7 +786,7 @@ msgstr "导入 ACL 规则草稿"
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:144
 msgid "Invalid ACL export file."
-msgstr ""
+msgstr "ACL 导出文件无效。"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:40
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rules_import.tpl:17
@@ -1606,7 +1606,7 @@ msgstr "关于类别"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:12
 msgid "About system content"
-msgstr ""
+msgstr "关于系统内容"
 
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:24
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:220
@@ -1690,7 +1690,7 @@ msgstr "向以下位置添加连接："
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "Add dates"
-msgstr ""
+msgstr "添加日期"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:95
 msgid "Add media content"
@@ -1749,7 +1749,7 @@ msgstr "管理员"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:8
 msgid "Admin note"
-msgstr ""
+msgstr "管理员备注"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:7
 msgid "Advanced"
@@ -1939,7 +1939,7 @@ msgstr "返回"
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:17
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:18
 msgid "Back to Content"
-msgstr ""
+msgstr "返回内容"
 
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:25
 msgid "Background work"
@@ -2000,7 +2000,7 @@ msgstr "更改本页面的类别"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:43
 msgid "Change time zone"
-msgstr ""
+msgstr "更改时区"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:25
 msgid "Changing the defaults for"
@@ -2272,7 +2272,7 @@ msgstr "创建"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:25
 msgid "Created and modified"
-msgstr ""
+msgstr "创建和修改"
 
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:3
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:40
@@ -2351,7 +2351,7 @@ msgstr "开始/结束日期"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:5
 msgid "Dates"
-msgstr ""
+msgstr "日期"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:23
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:25
@@ -2638,7 +2638,7 @@ msgstr "紧急联系电话"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:11
 msgid "Enable mod_ratelimit to limit repeated login attempts, password resets and signup code requests."
-msgstr ""
+msgstr "启用 mod_ratelimit 以限制重复登录尝试、密码重置和注册码请求。"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:21
 msgid "Enter a URL or embed code. It will be analyzed and you can choose how to import the data."
@@ -2685,7 +2685,7 @@ msgstr "错误，重复的 uri。请更改uri。"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:5
 msgid "Event dates"
-msgstr ""
+msgstr "活动日期"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:11
 msgid "Every page can have a date range. For example if the page is an event or description of someone’s life."
@@ -2853,7 +2853,7 @@ msgstr "按照连接并导入所有（深拷贝）。"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "From"
-msgstr "来自"
+msgstr "从"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:84
 msgid "Full width"
@@ -2921,7 +2921,7 @@ msgstr "隐藏"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:10
 msgid "Hidden from search"
-msgstr ""
+msgstr "不在搜索结果中显示"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:73
 msgid "Hide page from searches (depends on the search query)"
@@ -2992,12 +2992,12 @@ msgstr "导入内容"
 
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:4
 msgid "Imported from {host}"
-msgstr ""
+msgstr "导入自 {host}"
 
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:10
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:14
 msgid "Imported page"
-msgstr ""
+msgstr "导入的页面"
 
 #: zotonic_mod_admin/priv/templates/_rsc_import_deleted_options.tpl:7
 #: zotonic_mod_admin/priv/templates/_rsc_import_deleted_options.tpl:9
@@ -3015,7 +3015,7 @@ msgstr "导入"
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:3
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:85
 msgid "Incoming"
-msgstr ""
+msgstr "传入"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:78
 msgid "Indexed by search engines"
@@ -3185,7 +3185,7 @@ msgstr "主要"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_body.tpl:5
 msgid "Main body text"
-msgstr ""
+msgstr "正文"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:5
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:2
@@ -3494,7 +3494,7 @@ msgstr "没有连接的图像。"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 msgid "No dates set"
-msgstr ""
+msgstr "未设置日期"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_meta_features.tpl:23
 msgid "No features are enabled for this meta-resource."
@@ -3627,7 +3627,7 @@ msgstr "展开面板"
 
 #: zotonic_mod_admin/priv/templates/_admin_features.category.tpl:20
 msgid "Open the date fields below the title and summary. When off, editors can still expand the dates."
-msgstr ""
+msgstr "打开标题和摘要下方的日期字段。即使该功能处于关闭状态，编辑者仍可展开日期。"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media_metadata.tpl:15
 msgid "Orientation"
@@ -3663,7 +3663,7 @@ msgstr "页面连接"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:1
 msgid "Page editor"
-msgstr ""
+msgstr "页面编辑器"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:29
@@ -3673,7 +3673,7 @@ msgstr "页面路径"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:9
 msgid "Page path, unique name and URI"
-msgstr ""
+msgstr "页面路径、唯一名称和 URI"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:10
 msgid "Page referrers"
@@ -3810,7 +3810,7 @@ msgstr "问题"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:4
 msgid "Proceed with care"
-msgstr ""
+msgstr "请谨慎操作"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_protection.tpl:11
 msgid "Protect"
@@ -3834,7 +3834,7 @@ msgstr "受保护，不可删除"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_access_label.tpl:3
 msgid "Public"
-msgstr ""
+msgstr "公开"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_pub_period.tpl:47
 msgid "Publication date of original article"
@@ -4160,7 +4160,7 @@ msgstr "保存并查看"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:28
 msgid "Save and duplicate…"
-msgstr ""
+msgstr "保存并复制…"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:97
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:99
@@ -4343,16 +4343,16 @@ msgstr "显示为"
 
 #: zotonic_mod_admin/priv/templates/_admin_features.category.tpl:18
 msgid "Show dates prominently in Content"
-msgstr ""
+msgstr "在“内容”中突出显示日期"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:15
 msgid "Show full note"
-msgstr ""
+msgstr "显示完整备注"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:12
 msgid "Show incoming and outgoing connections"
-msgstr ""
+msgstr "显示传入和传出的连接"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:55
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:56
@@ -4561,7 +4561,7 @@ msgstr "街道地址(续)"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:9
 msgid "Street, city and contact details"
-msgstr ""
+msgstr "街道、城市及联系方式"
 
 #: zotonic_mod_admin/src/mod_admin.erl:652
 msgid "Structure"
@@ -4789,7 +4789,7 @@ msgstr "查询有误："
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_contains.tpl:4
 msgid "These are the pages in this collection."
-msgstr ""
+msgstr "以下是本合集中的页面。"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:23
 msgid "These defaults apply across the site. Group and personal settings take precedence."
@@ -4898,7 +4898,7 @@ msgstr "此页面路径正被另一个页面使用。"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_edit_source.tpl:3
 msgid "This page was imported from another website."
-msgstr ""
+msgstr "此页面是从另一个网站导入的。"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:16
 msgid "This query is no longer available."
@@ -5065,7 +5065,7 @@ msgstr "未保存的更改"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "Until"
-msgstr ""
+msgstr "至"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
@@ -5263,7 +5263,7 @@ msgstr "查看状态"
 
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:5
 msgid "View the original page and import details"
-msgstr ""
+msgstr "查看原始页面及其导入详情"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:7
@@ -5291,7 +5291,7 @@ msgstr "可见结束时间"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_access_label.tpl:3
 msgid "Visible to anonymous visitors"
-msgstr ""
+msgstr "匿名访客可见"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:81
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_preview.tpl:38
@@ -5339,11 +5339,11 @@ msgstr "你已经有一个同名的搜索了。"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:8
 msgid "You are editing system content ({category})."
-msgstr ""
+msgstr "你正在编辑系统内容（{category}）。"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:6
 msgid "You are editing the Site Administrator account."
-msgstr ""
+msgstr "你正在编辑“网站管理员”账户。"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_duplicate_rsc.tpl:1
 msgid "You are going to duplicate the page"
@@ -5516,7 +5516,7 @@ msgstr "在内容组中"
 #: zotonic_mod_backup/priv/templates/_admin_revision_option.tpl:1
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:10
 msgid "j M Y, H:i"
-msgstr ""
+msgstr "j M Y, H:i"
 
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:84
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:11
@@ -6810,7 +6810,7 @@ msgstr "为人员添加凭据后，该人员即成为用户。个人或机器可
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:8
 msgid "You"
-msgstr ""
+msgstr "你"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:126
 msgid "You are not allowed to create the person page."
@@ -6880,7 +6880,7 @@ msgstr "你的新密码太短或强度不足。请使用大写字母、小写字
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:3
 msgid "Your user account"
-msgstr ""
+msgstr "你的用户账户"
 
 #: zotonic_mod_admin_identity/priv/templates/email_admin_new_user.tpl:20
 msgid "Your username is:"
@@ -9549,7 +9549,7 @@ msgstr "管理备份"
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:46
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:74
 msgid "After"
-msgstr ""
+msgstr "之后"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:88
 msgid "After the page has been restored, you will be redirected to the edit page."
@@ -9557,7 +9557,7 @@ msgstr "页面恢复后，你将被转到编辑页面。"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:13
 msgid "All revisions"
-msgstr ""
+msgstr "所有修订版本"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_backup_now.tpl:4
 msgid "At any moment you can make a backup of your system."
@@ -9590,15 +9590,15 @@ msgstr "备份"
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:45
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:73
 msgid "Before"
-msgstr ""
+msgstr "之前"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:53
 msgid "Block"
-msgstr "块"
+msgstr "内容块"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:17
 msgid "Blocks"
-msgstr ""
+msgstr "内容块"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_backup_config.tpl:71
 msgid "By default the backup of the database and files are not encrypted. It is\n"
@@ -9610,11 +9610,11 @@ msgstr "默认情况下，数据库和文件的备份未加密。\n"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:26
 msgid "Changes"
-msgstr ""
+msgstr "变更"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:15
 msgid "Changes to the current page"
-msgstr ""
+msgstr "当前页面的更改"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:16
 msgid "Click on <b>List and restore an earlier version</b> to get an overview of earlier saved versions of this page.<br/>You can also save the complete contents of a page to a file. Later you can reload this file, replacing the current page contents. Note that the file does not contain your unsaved changes. Connections and media are not saved as well."
@@ -9631,15 +9631,15 @@ msgstr "已启用云文件存储。本地文件不会备份。请确保你的云
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:29
 msgid "Compare with"
-msgstr ""
+msgstr "比较对象"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:7
 msgid "Compare with the current version"
-msgstr ""
+msgstr "与当前版本进行比较"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:67
 msgid "Connections to restore"
-msgstr ""
+msgstr "待恢复的连接"
 
 #: zotonic_mod_backup/src/actions/action_backup_backup_start.erl:65
 msgid "Could not start the backup because a backup is already in progress."
@@ -9650,7 +9650,7 @@ msgstr "无法启动备份，因为备份已在进行中。"
 #: zotonic_mod_backup/priv/templates/_admin_revision_option.tpl:1
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:47
 msgid "Current"
-msgstr ""
+msgstr "当前"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:5
 #: zotonic_mod_base/priv/templates/directory_index.tpl:16
@@ -9735,7 +9735,7 @@ msgstr "如果使用云文件存储模块，则可以无限期保留已删除的
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:68
 msgid "Leave a direction unchecked to keep its current connections."
-msgstr ""
+msgstr "若不勾选某个方向，则保留其当前的连接。"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:29
 msgid "List and restore an earlier version"
@@ -9755,11 +9755,11 @@ msgstr "每天对数据库进行备份。"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:67
 msgid "Markup"
-msgstr ""
+msgstr "标记"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:4
 msgid "Maximum size"
-msgstr ""
+msgstr "最大尺寸"
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:17
 msgid "Media file availability could not be confirmed. You can continue restoring the page, but its media or saved preview image might not be recovered."
@@ -9775,7 +9775,7 @@ msgstr "媒体文件必须尚未从文件存储中删除才能恢复。Zotonic �
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:56
 msgid "Moved from {from} to {to}"
-msgstr ""
+msgstr "已从 {from} 移动到 {to}"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:66
 msgid "No backups present."
@@ -9783,11 +9783,11 @@ msgstr "没有提供备份。"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:93
 msgid "No differences found."
-msgstr ""
+msgstr "未发现差异。"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:63
 msgid "No saved revisions are available."
-msgstr ""
+msgstr "没有已保存的修订版本。"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:57
 msgid "Not uploaded to filestore"
@@ -9812,11 +9812,11 @@ msgstr "原文"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:85
 msgid "Outgoing"
-msgstr ""
+msgstr "传出"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:60
 msgid "Page content"
-msgstr ""
+msgstr "页面内容"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_backup_config.tpl:100
 msgid "Please make sure you store the backup encryption password in a safe <u>external</u> location."
@@ -9824,7 +9824,7 @@ msgstr "请确保将备份加密密码存储在安全的 <u>外部</u> 位置。
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:4
 msgid "Recent revisions"
-msgstr ""
+msgstr "最近的修订版本"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:78
 msgid "Recover incoming connections from other pages"
@@ -9845,11 +9845,11 @@ msgstr "要恢复已删除的页面，需要具备在所选分类中创建页面
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:58
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:88
 msgid "Removed"
-msgstr ""
+msgstr "已删除"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:13
 msgid "Restore an earlier revision"
-msgstr ""
+msgstr "恢复早期修订版本"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:34
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:37
@@ -9871,12 +9871,12 @@ msgstr "恢复页面"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:17
 msgid "Restore page…"
-msgstr ""
+msgstr "恢复页面…"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:12
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:93
 msgid "Restore revision"
-msgstr ""
+msgstr "恢复修订版本"
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:11
 msgid "Restoring this version can replace the media currently attached to the page."
@@ -9884,7 +9884,7 @@ msgstr "还原此版本可能会替换当前附加到该页面上的媒体文件
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:52
 msgid "Retention"
-msgstr ""
+msgstr "保留期限"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_content_publish.tpl:6
 msgid "Revert to an earlier revision of this page."
@@ -9921,11 +9921,11 @@ msgstr "已删除用户的修订版本将保留 {n} 天。"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:27
 msgid "Saved page"
-msgstr ""
+msgstr "已保存的页面"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:4
 msgid "Select a JSON backup."
-msgstr ""
+msgstr "选择一个 JSON 备份。"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:47
 msgid "Select a category"
@@ -9937,7 +9937,7 @@ msgstr "选择一个内容组"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:34
 msgid "Select a revision"
-msgstr ""
+msgstr "选择一个修订版本"
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:118
 msgid "Select valid replacements for the missing references before restoring this page."
@@ -10031,7 +10031,7 @@ msgstr "此版本的原始文件已不可用。该页面可以恢复，但其中
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_revision_panel.tpl:2
 msgid "The requested revision is unavailable. Select another revision."
-msgstr ""
+msgstr "请求的修订版本不可用。请选择其他修订版本。"
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:8
 msgid "The saved preview image for this version is no longer available."
@@ -10039,11 +10039,11 @@ msgstr "此版本的已保存预览图已不可用。"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:41
 msgid "This is the only available revision."
-msgstr ""
+msgstr "这是唯一可用的修订版本。"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:12
 msgid "This replaces the current page with the selected revision. Earlier revisions remain in the history."
-msgstr ""
+msgstr "这将用所选的修订版本替换当前页面。较早的修订版本仍保留在修订历史中。"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:11
 msgid "This will overwrite your page with the contents of the backup file."
@@ -10118,7 +10118,7 @@ msgstr "下载文件"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:43
 msgid "j M Y"
-msgstr ""
+msgstr "j M Y"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:15
 msgid "this backup is in progress"
@@ -18268,7 +18268,7 @@ msgstr "可以同时添加多个代码，中间用逗号隔开。"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:10
 msgid "No indexing"
-msgstr ""
+msgstr "禁止索引"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:60
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:62
@@ -18287,7 +18287,7 @@ msgstr "页面 slug"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:9
 msgid "Page slug, search title and description"
-msgstr ""
+msgstr "页面别名、搜索标题和描述"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:37
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:39
@@ -18608,7 +18608,7 @@ msgstr "感谢注册。请确认电子邮箱地址以激活账户。"
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:47
 msgid "The code is incorrect or expired. After five failed attempts, request a new code."
-msgstr ""
+msgstr "该验证码不正确或已过期。连续输入错误五次后，请申请新的验证码。"
 
 #: zotonic_mod_signup/src/controllers/controller_signup.erl:680
 msgid "The email address you entered does not match the email address you provided in the previous step. Please check your input and try again."
@@ -18642,7 +18642,7 @@ msgstr "注册前，你必须同意服务条款和隐私政策。"
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:111
 #: zotonic_mod_signup/src/controllers/controller_signup.erl:727
 msgid "Too many code requests. Please try again later."
-msgstr ""
+msgstr "验证码请求过多。请稍后再试。"
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:51
 msgid "Too many tries, you can try to signup again in an hour."
@@ -19608,11 +19608,11 @@ msgstr "代填对象："
 
 #: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_upload.tpl:27
 msgid "JPEG, PNG, GIF or WebP"
-msgstr ""
+msgstr "JPEG、PNG、GIF 或 WebP"
 
 #: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_upload.tpl:28
 msgid "JPEG, PNG, GIF, WebP, PDF, plain text or CSV"
-msgstr ""
+msgstr "JPEG、PNG、GIF、WebP、PDF、纯文本或 CSV"
 
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:65
 msgid "Jump to a question on a next page."
@@ -19845,7 +19845,7 @@ msgstr "人"
 
 #: zotonic_mod_survey/src/mod_survey.erl:1640
 msgid "Please check your uploads. Include all required files and use a supported file type and size."
-msgstr ""
+msgstr "请检查上传的文件。请包含所有必需的文件，并确保文件类型和大小符合要求。"
 
 #: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:121
 #: zotonic_mod_survey/src/mod_survey.erl:566
