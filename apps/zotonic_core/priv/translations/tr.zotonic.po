@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-16 10:44\n"
+"PO-Revision-Date: 2026-12-21 11:14\n"
 "Last-Translator: \n"
 "Language-Team: Turkish\n"
 "MIME-Version: 1.0\n"
@@ -164,6 +164,10 @@ msgstr[1] "Uzunluğu {n} karakterden fazla olmamalıdır."
 msgid "Could not fetch the remote resource URL."
 msgstr "Uzak kaynak URL'si getirilemedi."
 
+#: zotonic_core/src/support/z_validation.erl:179
+msgid "Could not validate the form. Please check the files and try again."
+msgstr "Form doğrulanamadı. Lütfen dosyaları kontrol edip tekrar deneyin."
+
 #: zotonic_core/src/support/z_validation.erl:74
 msgid "Does not match."
 msgstr "Eşleşmiyor."
@@ -224,6 +228,10 @@ msgstr "URL'deki kaynak bulunamadı."
 msgid "The resource at the URL is gone."
 msgstr "URL'deki kaynak gitti."
 
+#: zotonic_core/src/support/z_validation.erl:178
+msgid "The upload exceeds the size or file count limit."
+msgstr "Yükleme, boyut veya dosya sayısı sınırını aşıyor."
+
 #: zotonic_core/src/support/z_fetch.erl:222
 msgid "Too many requests for the remote server, try again later."
 msgstr "Uzak sunucu için çok fazla istek var, daha sonra tekrar deneyin."
@@ -233,8 +241,8 @@ msgid "Unauthorized to access the remote resource URL."
 msgstr "Uzak kaynak URL'sine erişim yetkisi yok."
 
 #: zotonic_core/src/media/z_media_import.erl:392
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:42
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:43
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:44
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:45
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_website.tpl:6
 #: zotonic_mod_editor_tiptap/priv/templates/_editor_tiptap_media_props.tpl:42
 msgid "Website"
@@ -272,19 +280,19 @@ msgstr "{first}, {second}"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row_collab.tpl:17
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row_rsc.tpl:48
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:126
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:73
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:198
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:75
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:200
 msgid "(private)"
 msgstr "(özel)"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row_collab.tpl:15
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row_rsc.tpl:46
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:122
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:33
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:34
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:42
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:43
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:131
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:35
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:36
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:44
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:45
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:133
 msgid "(public)"
 msgstr "(halka açık)"
 
@@ -295,6 +303,10 @@ msgstr "ACL kuralları"
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rules_import.tpl:9
 msgid "ACL rules file"
 msgstr "ACL kuralları dosyası"
+
+#: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:139
+msgid "ACL rules imported."
+msgstr "ACL kuralları içe aktarıldı."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:4
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:12
@@ -400,8 +412,8 @@ msgstr "Atanan gruplar (varsayılan üyelikler dahil). Devralınan izinler liste
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:182
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:78
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:39
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:76
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:209
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:78
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:211
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:9
 #: zotonic_mod_admin/priv/templates/_action_dialog_duplicate_rsc.tpl:7
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:84
@@ -414,7 +426,7 @@ msgstr "Atanan gruplar (varsayılan üyelikler dahil). Devralınan izinler liste
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:111
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:76
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:15
-#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:28
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:34
 #: zotonic_mod_admin/priv/templates/_dialog_rsc_import_options.tpl:35
 #: zotonic_mod_admin_category/priv/templates/_action_dialog_delete_rsc.category.tpl:38
 #: zotonic_mod_admin_category/priv/templates/_action_dialog_delete_rsc.category.tpl:52
@@ -439,8 +451,8 @@ msgstr "Atanan gruplar (varsayılan üyelikler dahil). Devralınan izinler liste
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:90
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:161
 #: zotonic_mod_authentication/priv/templates/logon_confirm_form.tpl:31
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:82
-#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:13
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:92
+#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:14
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:7
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:10
 #: zotonic_mod_content_groups/priv/templates/_action_dialog_delete_rsc.content_group.tpl:36
@@ -474,7 +486,7 @@ msgstr "Atanan gruplar (varsayılan üyelikler dahil). Devralınan izinler liste
 #: zotonic_mod_site_update/priv/templates/_dialog_site_reset.tpl:24
 #: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:228
 #: zotonic_mod_ssl_letsencrypt/src/mod_ssl_letsencrypt.erl:236
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:70
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:71
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:160
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person.tpl:100
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:88
@@ -488,7 +500,7 @@ msgstr "Atanan gruplar (varsayılan üyelikler dahil). Devralınan izinler liste
 #: zotonic_mod_traffic_guard/priv/templates/_dialog_traffic_guard_settings.tpl:41
 #: zotonic_mod_translation/priv/templates/_dialog_language_delete.tpl:6
 #: zotonic_mod_translation/priv/templates/_dialog_rsc_language.tpl:116
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:43
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:45
 #: zotonic_mod_translation/priv/templates/_dialog_translation_tree.tpl:69
 #: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:218
 msgid "Cancel"
@@ -508,10 +520,10 @@ msgstr "İptal Et"
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:22
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:45
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:11
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:34
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:44
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:28
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:12
-#: zotonic_mod_survey/src/mod_survey.erl:656
+#: zotonic_mod_survey/src/mod_survey.erl:660
 msgid "Category"
 msgstr "Kategori"
 
@@ -528,17 +540,18 @@ msgid "Change category and/or content group..."
 msgstr "Kategoriyi ve/veya içerik grubunu değiştir..."
 
 #: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:544
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:152
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:160
 msgid "Changed configuration."
 msgstr "Yapılandırma değiştirildi."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rules_try.tpl:22
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_select_predicate_find.tpl:27
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:76
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:209
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_select_predicate_find.tpl:23
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:78
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:211
 #: zotonic_mod_admin/priv/templates/_admin_edit_version.tpl:5
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:46
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:87
+#: zotonic_mod_admin/priv/templates/_dialog_admin_edit_source.tpl:16
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:74
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:76
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_filter_predicates.tpl:20
@@ -584,7 +597,7 @@ msgstr "İşbirliği grubu üyeleri"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:22
 #: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:1027
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:158
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:160
 msgid "Collaboration groups"
 msgstr "İşbirliği grupları"
 
@@ -602,6 +615,7 @@ msgstr "Kaynak yazarlarını sahip olarak düşünün."
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:19
 #: zotonic_mod_admin/priv/templates/_admin_edit_body.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:61
 #: zotonic_mod_admin/src/mod_admin.erl:622
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:70
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_panel.tpl:34
@@ -613,8 +627,7 @@ msgstr "İçerik"
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:16
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:2
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:58
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:52
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:45
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:55
 #: zotonic_mod_content_groups/priv/templates/_admin_overview_filter_panel.tpl:6
 #: zotonic_mod_content_groups/priv/templates/_dialog_admin_bulk_update.tpl:5
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:62
@@ -623,7 +636,7 @@ msgid "Content group"
 msgstr "İçerik grubu"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_collab_select.tpl:16
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:166
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:168
 #: zotonic_mod_content_groups/src/mod_content_groups.erl:231
 msgid "Content groups"
 msgstr "İçerik grupları"
@@ -631,6 +644,10 @@ msgstr "İçerik grupları"
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:76
 msgid "Content rules for collaboration group members and managers"
 msgstr "İşbirliği grupları yöneticileri ve üyeleri için içerik kuralları"
+
+#: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:141
+msgid "Could not import the ACL rules. No changes were saved."
+msgstr ""
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:43
 msgid "Could not move to collaboration group."
@@ -642,15 +659,15 @@ msgstr "İşbirliği grubuna taşınamadı."
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:10
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:13
 #: zotonic_mod_admin/priv/templates/_admin_edit_blocks.tpl:51
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:49
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:40
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:48
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:57
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:112
 #: zotonic_mod_admin/priv/templates/_admin_status_task_queue.tpl:34
 #: zotonic_mod_admin/priv/templates/_admin_status_task_queue.tpl:43
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_delete.tpl:18
-#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:21
-#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:25
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:27
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:31
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:138
 #: zotonic_mod_admin_category/priv/templates/_action_dialog_delete_rsc.category.tpl:53
 #: zotonic_mod_admin_config/priv/templates/_action_dialog_config_delete.tpl:8
@@ -672,11 +689,11 @@ msgstr "İşbirliği grubuna taşınamadı."
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps_tokens.tpl:89
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers_tokens.tpl:61
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers_tokens.tpl:66
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:71
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:72
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:133
 #: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:17
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_thurstone.tpl:125
-#: zotonic_mod_survey/src/mod_survey.erl:427
+#: zotonic_mod_survey/src/mod_survey.erl:431
 #: zotonic_mod_traffic_guard/priv/templates/admin_traffic_guard.tpl:50
 #: zotonic_mod_translation/priv/templates/_dialog_rsc_language.tpl:25
 #: zotonic_mod_translation/priv/templates/_dialog_translation_tree.tpl:12
@@ -788,9 +805,9 @@ msgstr "Kuralların çalışma sürümünü içe aktar..."
 msgid "Import edit version of ACL rules"
 msgstr "ACL kurallarının düzenlenmiş sürümünü içe aktar"
 
-#: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:137
-msgid "Importing, the list of rules will refresh after importing."
-msgstr "İçe aktarılıyor, kural listesi aktarma sonrasında yenilenecektir."
+#: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:144
+msgid "Invalid ACL export file."
+msgstr ""
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:40
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rules_import.tpl:17
@@ -949,7 +966,6 @@ msgid "Resource privacy and access rules determine who can read personal informa
 msgstr "Kaynak gizliliği ve erişim kuralları, kişisel bilgileri kimlerin okuyabileceğini belirler."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:41
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:83
 msgid "Revert"
 msgstr "Geri al"
 
@@ -973,7 +989,7 @@ msgstr "Erişim kontrol kurallarını gözden geçirin"
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:85
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:2
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:77
-#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:29
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:35
 #: zotonic_mod_admin_config/priv/templates/_action_dialog_config_edit.tpl:33
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:162
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:141
@@ -994,7 +1010,7 @@ msgstr "Erişim kontrol kurallarını gözden geçirin"
 #: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:198
 #: zotonic_mod_survey/priv/templates/_survey_result_view.tpl:95
 #: zotonic_mod_traffic_guard/priv/templates/_dialog_traffic_guard_entry.tpl:46
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:44
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:46
 msgid "Save"
 msgstr "Kaydet"
 
@@ -1002,7 +1018,7 @@ msgstr "Kaydet"
 msgid "Save Upload Permissions"
 msgstr "Yükleme İzinlerini Kaydet"
 
-#: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:144
+#: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:152
 msgid "Saved collaboration group settings"
 msgstr "İşbirliği grubu ayarları kaydedildi"
 
@@ -1270,7 +1286,7 @@ msgctxt "media management"
 msgid "Drag files anywhere into this panel to upload and attach them to this page."
 msgstr "Dosyaları bu panele herhangi bir yere sürükleyerek yükleyebilir ve bu sayfaya ekleyebilirsiniz."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_connection_list.tpl:10
+#: zotonic_mod_admin/priv/templates/_admin_edit_connection_list.tpl:11
 msgctxt "media management"
 msgid "Drag files or folders here to upload and add them to this collection."
 msgstr "Dosyaları veya klasörleri buraya sürükleyerek yükleyin ve bu koleksiyona ekleyin."
@@ -1613,6 +1629,10 @@ msgstr "Uzak siteyle bağlantısı kesilmiş yerel bir kopya."
 msgid "About categories"
 msgstr "Kategoriler hakkında"
 
+#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:12
+msgid "About system content"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:24
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:220
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:140
@@ -1626,7 +1646,8 @@ msgid "Access Control"
 msgstr "Erişim Kontrolü"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:18
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:62
+#: zotonic_mod_admin/priv/templates/_admin_edit_access_label.tpl:1
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:55
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:75
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:122
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_edit_basics.person.tpl:7
@@ -1653,7 +1674,7 @@ msgstr "Aktif filtreler"
 msgid "Add"
 msgstr "Ekle"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:34
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:49
 msgid "Add a connection"
 msgstr "Bağlantı ekle"
 
@@ -1670,16 +1691,12 @@ msgstr "Yeni bir medya dosyası ekleyin"
 msgid "Add a new media item"
 msgstr "Yeni bir medya ögesi ekle"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:32
-msgid "Add a note about this page."
-msgstr "Bu sayfa hakkında bir not ekleyin."
-
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:34
 msgid "Add an incoming connection"
 msgstr "Gelen bağlantı ekle"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:29
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:26
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:44
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:29
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:85
 msgid "Add connection"
 msgstr "Bağlantı ekle"
@@ -1696,16 +1713,21 @@ msgstr "Başka bir sayfadan seçilen tüm sayfalara veya seçilen tüm sayfalard
 msgid "Add connections to"
 msgstr "Bağlantıları şuraya ekle:"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
+msgid "Add dates"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:95
 msgid "Add media content"
 msgstr "Medya içeriği ekle"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_body.tpl:14
+#: zotonic_mod_admin/priv/templates/_admin_edit_body.tpl:15
 msgid "Add media to body"
 msgstr "Gövdeye medya ekle"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:35
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:39
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:3
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:5
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:21
 msgid "Add note"
 msgstr "Not ekle"
 
@@ -1724,6 +1746,8 @@ msgstr "Kontrol paneline ekle"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:5
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:57
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:87
 #: zotonic_mod_translation/priv/templates/_dialog_language_edit_detail_item.tpl:28
 msgid "Added"
 msgstr "Eklendi"
@@ -1736,7 +1760,7 @@ msgstr "Bağlantı eklendi:"
 msgid "Additional module tools"
 msgstr "Ek modül araçları"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:6
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:7
 msgid "Address"
 msgstr "Adres"
 
@@ -1748,7 +1772,11 @@ msgstr "Adres ailesi"
 msgid "Admin"
 msgstr "Yönetici"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:6
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:8
+msgid "Admin note"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:7
 msgid "Advanced"
 msgstr "İleri seviye"
 
@@ -1765,7 +1793,8 @@ msgstr "Çoğaltma işleminden sonra yeni sayfayı düzenleyebilirsiniz. Yeni sa
 msgid "All Content"
 msgstr "Tüm İçerik"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:44
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:54
+#: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "All day"
 msgstr "Tüm gün"
 
@@ -1797,8 +1826,8 @@ msgstr "Bu düğümdeki tüm siteler"
 msgid "Also subscribe to connected resources."
 msgstr "Ayrıca ilgili kaynaklara da abone olun."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:28
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:29
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:30
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:31
 msgid "Alternative telephone"
 msgstr "Alternatif telefon"
 
@@ -1818,7 +1847,7 @@ msgstr "Medya öğeleri kendi sayfalarında da görüntülenebilir."
 msgid "And {n} more."
 msgstr "Ve {n} daha fazlası."
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:131
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:133
 #: zotonic_mod_admin_merge/priv/templates/_merge_find.tpl:14
 msgid "Any category"
 msgstr "Herhangi bir kategori"
@@ -1832,7 +1861,7 @@ msgstr "Herhangi bir sayfa"
 msgid "Any predicate"
 msgstr "Herhangi bir yüklem"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:155
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:157
 msgid "Anybody’s"
 msgstr "Herkesin"
 
@@ -1861,7 +1890,7 @@ msgstr "Sayfayı silmek istediğinizden emin misiniz"
 msgid "Are you sure you want to delete these {n} pages?"
 msgstr "Bu {n} sayfayı silmek istediğinizden emin misiniz?"
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:19
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:25
 msgid "Are you sure you want to delete this note?"
 msgstr "Bu notu silmek istediğinizden emin misiniz?"
 
@@ -1875,6 +1904,8 @@ msgid "Aside"
 msgstr "Yan içerik"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect.tpl:70
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:38
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:67
 msgid "Attached media"
 msgstr "Ekli medya"
 
@@ -1913,10 +1944,10 @@ msgstr "Güncellemeleri kaynak web sitesinden otomatik olarak alın."
 msgid "Available"
 msgstr "Mevcut"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:8
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:3
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:207
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:18
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:37
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:14
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:54
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_recording.tpl:27
 #: zotonic_mod_development/priv/templates/_overlay_template.tpl:3
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_count_back.tpl:2
@@ -1930,15 +1961,20 @@ msgstr "Mevcut"
 msgid "Back"
 msgstr "Geri"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:17
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:18
+msgid "Back to Content"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:25
 msgid "Background work"
 msgstr "Arka plan işleri"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_basics.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics.tpl:8
 msgid "Basic"
 msgstr "Temel"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:198
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:200
 msgid "Billing address"
 msgstr "Fatura adresi"
 
@@ -1974,18 +2010,22 @@ msgstr "Özellikler ve sürümler alınamadı."
 msgid "Category name:"
 msgstr "Kategori adı:"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:44
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:60
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:15
 msgid "Category:"
 msgstr "Kategori:"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:43
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:9
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:10
 msgid "Change category"
 msgstr "Kategori değiştir"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:34
 msgid "Change the category of this page"
 msgstr "Bu sayfanın kategorisini değiştirin"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:43
+msgid "Change time zone"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:25
 msgid "Changing the defaults for"
@@ -2013,12 +2053,12 @@ msgstr "Kontrol ediliyor…"
 msgid "Choose a media item from this page to insert in the body text."
 msgstr "Gövde metnine eklemek için bu sayfadan medya seçiniz."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:108
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:109
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:175
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:176
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:253
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:254
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:110
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:111
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:177
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:178
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:255
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:256
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:69
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:70
 msgid "City"
@@ -2033,10 +2073,6 @@ msgstr "Temizle"
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:12
 msgid "Clear cached templates, dispatch rules and in-memory site data. The shared file index is also refreshed."
 msgstr "Önbellekteki şablonları, yönlendirme kurallarını ve bellekteki site verilerini temizleyin. Paylaşılan dosya indeksi de yenilenir."
-
-#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:11
-msgid "Click here for more information"
-msgstr "Daha fazla bilgi için buraya tıklayın"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:287
 msgid "Click to preview."
@@ -2124,19 +2160,21 @@ msgstr "Bir sayfaya bağlan"
 msgid "Connected"
 msgstr "bağlı"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:27
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:196
 msgid "Connected from"
 msgstr "Şuradan bağlanıldı:"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:22
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:187
 msgid "Connected to"
 msgstr "Bağlı"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:73
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:64
+#: zotonic_mod_admin/priv/templates/_admin_edit_edge_counts.tpl:3
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:6
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:8
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:133
 #: zotonic_mod_admin/priv/templates/_dialog_rsc_import_options.tpl:7
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:82
 msgid "Connections"
 msgstr "Bağlantılar"
 
@@ -2230,10 +2268,10 @@ msgstr "Kontrol paneliniz kaydedilemedi."
 msgid "Count"
 msgstr "Sayı"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:84
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:86
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:142
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:220
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:88
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:144
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:222
 #: zotonic_mod_admin/priv/templates/_admin_status_connections.tpl:16
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:110
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:45
@@ -2250,6 +2288,16 @@ msgstr "Oluştur"
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard_search.tpl:8
 msgid "Create an unpublished admin query with the current filters and sort order. You can review it in the editor before publishing."
 msgstr "Mevcut filtreler ve sıralama düzeniyle yayınlanmamış bir yönetici sorgusu oluşturun. Yayınlamadan önce düzenleyicide gözden geçirebilirsiniz."
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:31
+#: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:14
+#: zotonic_mod_survey/src/models/m_survey.erl:1498
+msgid "Created"
+msgstr "Oluşturuldu"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:25
+msgid "Created and modified"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:3
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:40
@@ -2271,10 +2319,6 @@ msgstr "Benim tarafımdan oluşturulmuş veya benim tarafımdan yazılmış"
 #: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers_tokens.tpl:41
 msgid "Created on"
 msgstr "Oluşturulma tarihi"
-
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:12
-msgid "Created:"
-msgstr "Oluşturuldu:"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:295
 msgid "Creation date, newest first"
@@ -2330,6 +2374,10 @@ msgstr "Tarih aralıkları"
 msgid "Date start/end"
 msgstr "Tarih başlangıç/bitiş"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:5
+msgid "Dates"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:23
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:25
 msgid "Deduplicate media files"
@@ -2353,7 +2401,7 @@ msgid "Delete generated previews"
 msgstr "Oluşturulan önizlemeleri sil"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:55
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:23
+#: zotonic_mod_admin/priv/templates/_admin_edit_protection.tpl:1
 msgid "Delete if no other page is connected to this page."
 msgstr "Eğer başka bir sayfa bu sayfa ile bağlantılı değilse sil."
 
@@ -2370,12 +2418,12 @@ msgstr "Aramayı sil"
 msgid "Delete selected pages"
 msgstr "Seçili sayfaları sil"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:51
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:75
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:42
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:41
 msgid "Delete this page."
 msgstr "Bu sayfayı sil."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:76
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:42
 msgid "Delete this page..."
 msgstr "Bu sayfayı sil..."
 
@@ -2397,13 +2445,26 @@ msgid "Deletion cannot be undone."
 msgstr "Silme işlemi geri alınamaz."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:57
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:25
+#: zotonic_mod_admin/priv/templates/_admin_edit_protection.tpl:5
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:245
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:249
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:63
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:67
 msgid "Dependent"
 msgstr "Bağlı"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:70
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:24
+#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:5
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:61
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:18
+#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:14
+#: zotonic_mod_mailinglist/priv/templates/_mailing_email_history.tpl:10
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:12
+#: zotonic_mod_site_update/priv/templates/_site_deploy_commit.tpl:9
+#: zotonic_mod_translation/priv/templates/_translation_language_status.tpl:43
+msgid "Details"
+msgstr "Detaylar"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media_metadata.tpl:9
 msgid "Dimensions"
@@ -2424,7 +2485,7 @@ msgstr "Kaydedilmemiş değişikliklerinizi silip başka bir kontrol paneline ge
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_li.tpl:26
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers_list.tpl:15
-#: zotonic_mod_admin/priv/templates/_rsc_edge.tpl:26
+#: zotonic_mod_admin/priv/templates/_rsc_edge.tpl:28
 #: zotonic_mod_admin/priv/templates/_rsc_edge_media.tpl:8
 #: zotonic_mod_facebook/priv/templates/_facebook_login_link.tpl:8
 #: zotonic_mod_linkedin/priv/templates/_linkedin_login_link.tpl:8
@@ -2451,7 +2512,7 @@ msgstr "Görüntüleme boyutu"
 msgid "Do not import connections."
 msgstr "Bağlantıları içe aktarmayın."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:61
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:63
 msgid "Do not send mailings (opt out)"
 msgstr "E-posta gönderimlerini devre dışı bırak"
 
@@ -2477,8 +2538,8 @@ msgstr "Pozisyonu değiştirmek için sürükle"
 msgid "Drag to reorder"
 msgstr "Sırayı değiştirmek için sürükleyin"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:33
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:38
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:24
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:29
 msgid "Duplicate"
 msgstr "Çoğalt"
 
@@ -2487,12 +2548,12 @@ msgstr "Çoğalt"
 msgid "Duplicate page"
 msgstr "Sayfa çoğalt"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:34
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:40
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:25
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:31
 msgid "Duplicate this page."
 msgstr "Bu sayfayı çoğalt."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:67
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:33
 msgid "Duplicate this page..."
 msgstr "Bu sayfayı çoğaltın..."
 
@@ -2514,13 +2575,13 @@ msgstr "Kaydedilen her arama için farklı bir ad verilmelidir."
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers_list.tpl:10
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:34
 #: zotonic_mod_admin/priv/templates/_admin_system_info_config.tpl:7
-#: zotonic_mod_admin/priv/templates/_rsc_edge.tpl:19
+#: zotonic_mod_admin/priv/templates/_rsc_edge.tpl:20
 #: zotonic_mod_admin/priv/templates/admin_edit.tpl:3
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:79
 #: zotonic_mod_admin_config/src/actions/action_admin_config_dialog_config_edit.erl:70
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:3
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:28
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:21
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:23
 #: zotonic_mod_development/priv/templates/_development_template.tpl:17
 #: zotonic_mod_development/priv/templates/_development_template.tpl:22
 #: zotonic_mod_development/priv/templates/_development_template_matches.tpl:17
@@ -2532,7 +2593,7 @@ msgstr "Kaydedilen her arama için farklı bir ad verilmelidir."
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailinglist_overview.tpl:36
 #: zotonic_mod_menu/priv/templates/_admin_menu_menu_view.collection.tpl:40
 #: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:23
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:131
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:134
 #: zotonic_mod_survey/priv/templates/_survey_start.tpl:117
 #: zotonic_mod_survey/priv/templates/_survey_start.tpl:119
 #: zotonic_mod_traffic_guard/priv/templates/admin_traffic_guard.tpl:49
@@ -2542,8 +2603,8 @@ msgstr "Kaydedilen her arama için farklı bir ad verilmelidir."
 msgid "Edit"
 msgstr "Düzenle"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:12
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:16
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:3
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:21
 msgid "Edit note"
 msgstr "Notu düzenle"
 
@@ -2563,13 +2624,13 @@ msgstr "Benim tarafımdan düzenlendi"
 msgid "Editing language"
 msgstr "Düzenleme dili"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:209
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:211
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:213
 msgid "Email address for invoices"
 msgstr "Faturalar için e-posta adresi"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:136
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:138
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:140
 msgid "Email address for public display"
 msgstr "Herkese açık e-posta adresi"
 
@@ -2595,10 +2656,14 @@ msgstr "Gömülmüş İçerik"
 msgid "Embedded-page references"
 msgstr "Sayfa içine yerleştirilmiş referanslar"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:33
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:34
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:35
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:36
 msgid "Emergency telephone"
 msgstr "Acil telefonu"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:11
+msgid "Enable mod_ratelimit to limit repeated login attempts, password resets and signup code requests."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:21
 msgid "Enter a URL or embed code. It will be analyzed and you can choose how to import the data."
@@ -2617,7 +2682,7 @@ msgid "Error checking the website."
 msgstr "Web sitesini kontrol etme hatası."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:224
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:137
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:145
 msgid "Error creating the page."
 msgstr "Sayfa oluşturulurken hata meydana geldi."
 
@@ -2627,7 +2692,7 @@ msgid "Error importing page from the remote server."
 msgstr "Uzak sunucudan sayfa içe aktarılırken hata oluştu."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:280
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:357
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:338
 msgid "Error uploading the file."
 msgstr "Dosyayı yükleme hatası."
 
@@ -2642,6 +2707,10 @@ msgstr "Hata, yinelenen sayfa yolu. Lütfen uri'yi değiştirin."
 #: zotonic_mod_admin/src/controllers/controller_admin_edit.erl:180
 msgid "Error, duplicate uri. Please change the uri."
 msgstr "Hata, yinelenen uri. Lütfen uri'yi değiştirin."
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:5
+msgid "Event dates"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:11
 msgid "Every page can have a date range. For example if the page is an event or description of someone’s life."
@@ -2674,7 +2743,7 @@ msgstr "Mevcut sayfalar"
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:266
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:210
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:170
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:123
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:131
 msgid "Failed to download the file."
 msgstr "Dosyayı indirme hatası."
 
@@ -2682,7 +2751,8 @@ msgstr "Dosyayı indirme hatası."
 msgid "Failed video conversions"
 msgstr "Başarısız video dönüştürme işlemleri"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:46
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:84
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:106
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:212
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:216
 msgid "Featured"
@@ -2693,7 +2763,7 @@ msgstr "Öne çıkan"
 msgid "Features"
 msgstr "Özellikler"
 
-#: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:8
+#: zotonic_mod_admin/priv/templates/_dialog_admin_edit_source.tpl:18
 #: zotonic_mod_admin/priv/templates/_dialog_rsc_import_options.tpl:36
 #: zotonic_mod_admin/src/support/z_admin_rsc_import.erl:39
 msgid "Fetch new version"
@@ -2729,6 +2799,7 @@ msgstr "Dosyalar, mailinglist alıcı içe aktarma modülü ve “drop” klasö
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:35
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:24
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:35
 #: zotonic_mod_import_feed/priv/templates/admin_import_feed_log.tpl:18
 #: zotonic_mod_logging/priv/templates/admin_log.tpl:46
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:190
@@ -2804,6 +2875,11 @@ msgstr "Önbellekleri temizle"
 msgid "Follow connections and import all (deep copy)."
 msgstr "Bağlantıları takip edin ve tümünü içe aktarın (derin kopya)."
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
+#: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
+msgid "From"
+msgstr "Kİmden"
+
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:84
 msgid "Full width"
 msgstr "Tam genişlik"
@@ -2820,12 +2896,13 @@ msgstr "Oluşturulan önizlemelerin temizlenmesi kuyruğa alındı. Önizleme or
 msgid "Generated previews"
 msgstr "Oluşturulan önizlemeler"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:79
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:74
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:41
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:76
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:94
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:117
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:24
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:27
 msgid "Graph"
 msgstr "Grafik"
 
@@ -2867,7 +2944,11 @@ msgstr "Burada arama sorgusunun argümanlarını düzenleyebilirsiniz. Her argü
 msgid "Hidden"
 msgstr "Gizli"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:70
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:10
+msgid "Hidden from search"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:73
 msgid "Hide page from searches (depends on the search query)"
 msgstr "Sayfayı aramalardan gizle (arama sorgusuna bağlıdır)"
 
@@ -2901,11 +2982,11 @@ msgstr "Boşta"
 msgid "If a page has a publication date range then it will only be visible between the two dates. Note that if you are allowed to edit the page then you can always see it."
 msgstr "Bir sayfanın yayın tarih aralığı varsa, o zaman yalnızca iki tarih arasında görünür olacaktır. Sayfayı düzenleme izniniz varsa, her zaman görebileceğinizi unutmayın."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:38
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:41
 msgid "If none of the languages has a page path then the complete path will be:"
 msgstr "Eğer dillerden hiçbiri sayfa yoluna sahip değilse tam yol şu şekilde olacaktır:"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:61
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:64
 msgid "If not checked then a visitor is always redirected to the canonical URL of this page."
 msgstr "İşaretlenmediği takdirde ziyaretçi her zaman bu sayfanın kanonik URL'sine yönlendirilir."
 
@@ -2934,6 +3015,15 @@ msgstr "İçe aktarma araçları"
 msgid "Imported content"
 msgstr "İçe aktarılan içerik"
 
+#: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:4
+msgid "Imported from {host}"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:10
+#: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:14
+msgid "Imported page"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_rsc_import_deleted_options.tpl:7
 #: zotonic_mod_admin/priv/templates/_rsc_import_deleted_options.tpl:9
 msgid "Importing deleted resources"
@@ -2944,6 +3034,13 @@ msgstr "Silinmiş kaynakları içe aktarma"
 #: zotonic_mod_admin/src/mod_admin.erl:644
 msgid "Imports"
 msgstr "İçe aktarımlar"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_edge_counts.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:2
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:3
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:85
+msgid "Incoming"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:78
 msgid "Indexed by search engines"
@@ -3102,7 +3199,7 @@ msgstr "Günlük dizini"
 msgid "MIME type"
 msgstr "MIME türü"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:131
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:133
 msgid "Mailing address"
 msgstr "Posta adresi"
 
@@ -3110,6 +3207,10 @@ msgstr "Posta adresi"
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_edit_basics.person.tpl:5
 msgid "Main"
 msgstr "Ana"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_body.tpl:5
+msgid "Main body text"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:5
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:2
@@ -3123,7 +3224,7 @@ msgstr "Bakım"
 msgid "Make"
 msgstr "Oluştur"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:66
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:32
 msgid "Make a duplicate of this page."
 msgstr "Bu sayfanın bir kopyasını oluşturun."
 
@@ -3256,7 +3357,7 @@ msgstr "Meta verilerin silinmesi yapılamıyor"
 msgid "Middle name"
 msgstr "İkinci isim"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:156
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:158
 msgid "Mine"
 msgstr "Benim"
 
@@ -3276,8 +3377,8 @@ msgstr "Yatay olarak aynalanmış, 90 derece döndürülmüş"
 msgid "Mirrored vertically"
 msgstr "Dikey olarak yansıtılmış"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:21
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:22
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:23
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:24
 msgid "Mobile"
 msgstr "Mobil"
 
@@ -3289,6 +3390,7 @@ msgstr "Değişiklik tarihi, önce en yeni"
 msgid "Modification date, oldest first"
 msgstr "Değişiklik tarihi, önce en eski"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:38
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:154
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:35
 msgid "Modified"
@@ -3311,16 +3413,16 @@ msgstr "Değiştiren"
 msgid "Modified on"
 msgstr "Değiştirilme tarihi"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:17
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:10
 #: zotonic_mod_admin/priv/templates/_rsc_edge_item_detailed.tpl:18
 msgid "Modified:"
 msgstr "Değiştirildi:"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:52
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:13
 msgid "More"
 msgstr "Daha fazla"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:51
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:12
 msgid "More actions"
 msgstr "Diğer işlemler"
 
@@ -3346,8 +3448,8 @@ msgstr "Orijinalleri ve çıkarılan önizleme görüntülerini içerikle adresl
 msgid "Move up"
 msgstr "Yukarı taşı"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:205
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:206
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:207
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:208
 msgid "Name for invoices"
 msgstr "Faturalar için ad"
 
@@ -3402,10 +3504,6 @@ msgstr "Sıradaki &gt;"
 msgid "Next due"
 msgstr "Sonraki vade"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:28
-msgid "Next in category:"
-msgstr "Kategori içerisindeki sıradaki:"
-
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:11
 msgid "No IP addresses have more than 250 open sockets."
 msgstr "Hiçbir IP adresinde 250'den fazla açık soket bulunmamaktadır."
@@ -3418,6 +3516,10 @@ msgstr "Herhangi bir yapılandırma dosyası bulunamadı."
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_depictions.tpl:21
 msgid "No connected images."
 msgstr "Bağlantılı resim yok."
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
+msgid "No dates set"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_meta_features.tpl:23
 msgid "No features are enabled for this meta-resource."
@@ -3453,7 +3555,7 @@ msgstr "Medya yok"
 msgid "No other pages found"
 msgstr "Başka sayfa bulunamadı"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_loop.tpl:20
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_loop.tpl:23
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_results_loop.tpl:12
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:173
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:48
@@ -3528,6 +3630,7 @@ msgstr "Bu paneli yalnızca siz görebilirsiniz. Burada, mevcut filtrelerinize v
 msgid "Open"
 msgstr "Aç"
 
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:13
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:64
 msgid "Open Modules list"
 msgstr "Modüller listesini aç"
@@ -3546,6 +3649,10 @@ msgstr "Bakım araçlarını aç"
 #: zotonic_mod_admin/priv/templates/_admin_edit_preview_button.tpl:10
 msgid "Open panel"
 msgstr "Paneli aç"
+
+#: zotonic_mod_admin/priv/templates/_admin_features.category.tpl:20
+msgid "Open the date fields below the title and summary. When off, editors can still expand the dates."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media_metadata.tpl:15
 msgid "Orientation"
@@ -3579,18 +3686,26 @@ msgstr "Bağlantının yöneldiği sayfa"
 msgid "Page connections"
 msgstr "Sayfa bağlantıları"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:26
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:47
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:1
+msgid "Page editor"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:23
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:29
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:50
 msgid "Page path"
 msgstr "Sayfa yolu"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:9
+msgid "Page path, unique name and URI"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:10
 msgid "Page referrers"
 msgstr "Sayfa yönlendirenler"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:5
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:13
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:14
 msgid "Page settings"
 msgstr "Sayfa ayarları"
 
@@ -3632,7 +3747,7 @@ msgstr "Paneller"
 msgid "Panels follow changes to the query. Each person sees only the results they can access."
 msgstr "Paneller, sorgudaki değişiklikleri takip eder. Her kullanıcı yalnızca erişim yetkisi olan sonuçları görebilir."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_parent_collections.tpl:5
+#: zotonic_mod_admin/priv/templates/_admin_edit_parent_collections.tpl:4
 msgid "Part of collection:"
 msgstr "Koleksiyonun bir parçası:"
 
@@ -3641,8 +3756,8 @@ msgstr "Koleksiyonun bir parçası:"
 msgid "Personal name"
 msgstr "Kişinin adı"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:214
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:215
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:216
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:217
 msgid "Phone number for invoices"
 msgstr "Faturalar için telefon numarası"
 
@@ -3668,12 +3783,12 @@ msgstr "Pivot kuyruğundaki öğe sayısı:"
 msgid "Port"
 msgstr "Port"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:113
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:114
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:180
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:181
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:258
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:259
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:115
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:116
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:182
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:183
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:260
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:261
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:74
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:75
 msgid "Postcode"
@@ -3700,6 +3815,8 @@ msgid "Predicate"
 msgstr "İlişki türü"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_preview.tpl:28
+#: zotonic_mod_admin/priv/templates/_admin_edit_preview_button.tpl:4
+#: zotonic_mod_admin/priv/templates/_admin_edit_preview_button.tpl:10
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:151
 msgid "Preview"
 msgstr "Ön izleme"
@@ -3712,23 +3829,19 @@ msgstr "Önizleme temizliği"
 msgid "Preview results"
 msgstr "Sonuçları önizle"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:24
-msgid "Previous in category:"
-msgstr "Kategori içerisindeki önceki:"
-
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_attention.tpl:11
 msgid "Problems"
 msgstr "Sorunlar"
 
-#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:2
-msgid "Proceed with care:"
-msgstr "Dikkatli ilerleyin:"
+#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:4
+msgid "Proceed with care"
+msgstr ""
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:20
+#: zotonic_mod_admin/priv/templates/_admin_edit_protection.tpl:11
 msgid "Protect"
 msgstr "Koru"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:18
+#: zotonic_mod_admin/priv/templates/_admin_edit_protection.tpl:7
 msgid "Protect from deletion"
 msgstr "Silinmekten koru"
 
@@ -3739,10 +3852,14 @@ msgstr "Silinmekten koru"
 msgid "Protected"
 msgstr "Korumalı"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:39
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:52
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_flags.tpl:2
 msgid "Protected, not deletable"
 msgstr "Korunuyor, silinemez"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_access_label.tpl:3
+msgid "Public"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_pub_period.tpl:47
 msgid "Publication date of original article"
@@ -3753,6 +3870,7 @@ msgid "Publication date range"
 msgstr "Yayınlama tarih aralığı"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_pub_period.tpl:6
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:82
 msgid "Publication period"
 msgstr "Yayın periyodu"
 
@@ -3760,13 +3878,10 @@ msgstr "Yayın periyodu"
 msgid "Publication schedule"
 msgstr "Yayın takvimi"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:6
-msgid "Publish this page"
-msgstr "Sayfayı yayınla"
-
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:50
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:248
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:41
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:84
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:102
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:102
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:48
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:52
@@ -3851,13 +3966,9 @@ msgstr "Yakın zamanda düzenlediklerim"
 msgid "Redirect to above website on page view"
 msgstr "Sayfa görünümünde yukarıdaki web sitesine yönlendir"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:52
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:54
 msgid "Redirect to website on page view"
 msgstr "Sayfa görünümünde web sitesine yönlendir"
-
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:76
-msgid "Referrers"
-msgstr "Başvuran sayfalar"
 
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:3
 #: zotonic_mod_admin/priv/templates/admin_referrers.tpl:9
@@ -3898,6 +4009,7 @@ msgstr "Sayfayı yeniden yüklediğinizde, bu sayfada kaydedilmemiş tüm deği�
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:27
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:29
+#: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "Remarks"
 msgstr "Görüşler"
 
@@ -3993,6 +4105,8 @@ msgid "Retrieving status..."
 msgstr "Durum alınıyor..."
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:17
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:6
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:10
 msgid "Revision"
 msgstr "Revizyon"
 
@@ -4040,7 +4154,7 @@ msgstr "SEO"
 msgid "SHA-256 checksum"
 msgstr "SHA-256 sağlama toplamı"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:11
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:20
 msgid "SSL Application uses Erlang defaults, it is recommended to change this configuration in your <tt>erlang.config</tt>."
 msgstr "SSL uygulaması Erlang'ın varsayılan ayarlarını kullanır. Bu yapılandırmayı <tt>erlang.config</tt> dosyanızda değiştirmeniz önerilir."
 
@@ -4068,6 +4182,10 @@ msgstr "Bu sistemde korumalı alan yalıtımı desteklenmiyor. Yerel medya işle
 #: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:62
 msgid "Save &amp; view"
 msgstr "Kaydet &amp; görüntüle"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:28
+msgid "Save and duplicate…"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:97
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:99
@@ -4149,7 +4267,7 @@ msgstr "Başka medya ara"
 msgid "Search query"
 msgstr "Arama sorgusu"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results.tpl:44
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results.tpl:34
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:77
 msgid "Search results"
 msgstr "Arama Sonuçları"
@@ -4166,7 +4284,7 @@ msgstr "Aranıyor…"
 msgid "Security directory"
 msgstr "Güvenlik dizini"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:13
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:22
 msgid "See also: <a href=\"https://zotonic.com/en/stable/ref/configuration/zotonic-configuration.html#the-erlang-config-file\">The erlang.config file</a>"
 msgstr "Ayrıca bakınız: <a href=\"https://zotonic.com/en/stable/ref/configuration/zotonic-configuration.html#the-erlang-config-file\">erlang.config dosyası</a>"
 
@@ -4186,11 +4304,11 @@ msgstr "Bir sayfa seçin"
 msgid "Select a predicate"
 msgstr "Bir yüklem seçin"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_select_predicate_find.tpl:23
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_select_predicate_find.tpl:19
 msgid "Select a predicate to find pages that can refer to this page."
 msgstr "Bu sayfaya atıfta bulunabilecek sayfaları bulmak için bir yüklem seçin."
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_select_predicate_find.tpl:21
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_select_predicate_find.tpl:17
 msgid "Select a predicate to find pages this page can connect to."
 msgstr "Bu sayfanın bağlantı verebileceği sayfaları bulmak için bir yüklem seçin."
 
@@ -4231,12 +4349,8 @@ msgstr "Hizmet"
 msgid "Services"
 msgstr "Hizmetler"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:32
-msgid "Settings &amp; more"
-msgstr "Ayarlar ve daha fazlası"
-
-#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:31
-#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:36
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:39
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:44
 msgid "Short title"
 msgstr "Kısa başlık"
 
@@ -4248,16 +4362,25 @@ msgstr "Düzenleme sayfasında adresi göster"
 msgid "Show all"
 msgstr "Tümünü göster"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:68
-msgid "Show all {title} pages"
-msgstr "Tüm {title} sayfalarını göster"
-
 #: zotonic_mod_admin/priv/templates/_admin_edit_block_show_as.tpl:3
 msgid "Show as"
 msgstr "Görünüm biçimi"
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:53
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:54
+#: zotonic_mod_admin/priv/templates/_admin_features.category.tpl:18
+msgid "Show dates prominently in Content"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:15
+msgid "Show full note"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:11
+#: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:12
+msgid "Show incoming and outgoing connections"
+msgstr ""
+
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:55
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:56
 msgid "Show keyword description"
 msgstr "Anahtar kelimenin açıklamasını göster"
 
@@ -4265,7 +4388,7 @@ msgstr "Anahtar kelimenin açıklamasını göster"
 msgid "Show or hide a live preview beside the editor."
 msgstr "Düzenleyicinin yanındaki canlı önizlemeyi göster veya gizle."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:59
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:62
 msgid "Show page on multiple paths"
 msgstr "Sayfayı birden çok yol üzerinde göster"
 
@@ -4273,7 +4396,7 @@ msgstr "Sayfayı birden çok yol üzerinde göster"
 msgid "Show query as JSON"
 msgstr "Sorguyu JSON olarak göster"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:37
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:40
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_pub_period.tpl:23
 msgid "Showing dates in"
 msgstr "Tarihlerin gösterildiği saat dilimi"
@@ -4319,7 +4442,7 @@ msgstr "Yazılım"
 msgid "Software versions and installation paths. Runtime and host information is shared by all sites on this node."
 msgstr "Yazılım sürümleri ve kurulum yolları. Çalışma zamanı ve ana bilgisayar bilgileri, bu düğümdeki tüm siteler tarafından paylaşılır."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:21
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:29
 msgid "Some disks are almost full."
 msgstr "Bazı diskler neredeyse dolu."
 
@@ -4393,7 +4516,7 @@ msgstr "Standart"
 msgid "Standard page block types"
 msgstr "Standart sayfa bloğu türleri"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:59
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:69
 msgid "Start date"
 msgstr "Başlangıç tarihi"
 
@@ -4401,12 +4524,12 @@ msgstr "Başlangıç tarihi"
 msgid "Starts"
 msgstr "Başlar"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:120
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:121
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:187
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:188
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:265
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:266
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:122
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:123
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:189
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:190
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:267
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:268
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:81
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:82
 msgid "State or province"
@@ -4439,27 +4562,31 @@ msgstr "Eyalet veya il"
 msgid "Status"
 msgstr "Durum"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:97
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:98
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:164
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:165
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:242
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:243
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:99
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:100
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:166
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:167
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:244
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:245
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:58
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:59
 msgid "Street Line 1"
 msgstr "Adres satır 1"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:102
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:103
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:169
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:170
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:247
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:248
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:104
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:105
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:171
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:172
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:249
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:250
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:63
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:64
 msgid "Street Line 2"
 msgstr "Adres satır 2"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:9
+msgid "Street, city and contact details"
+msgstr ""
 
 #: zotonic_mod_admin/src/mod_admin.erl:652
 msgid "Structure"
@@ -4484,8 +4611,8 @@ msgstr "Bağlantılı kaynaklara abone olma"
 msgid "Succesfully imported page from the remote server."
 msgstr "Uzak sunucudan sayfa başarıyla içe aktarıldı."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:19
-#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:23
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:27
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:31
 #: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:106
 msgid "Summary"
 msgstr "Özet"
@@ -4547,8 +4674,8 @@ msgstr "Görev ayrıntıları, sistem yöneticileri tarafından görüntülenebi
 msgid "Tasks with errors retry up to 10 times before being dropped."
 msgstr "Hata içeren görevler, iptal edilmeden önce en fazla 10 kez yeniden denenir."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:17
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:18
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:19
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:20
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:34
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_new.tpl:35
 msgid "Telephone"
@@ -4579,7 +4706,7 @@ msgstr "Zotonic veri modeli yeniden kuruluyor. Mesajlar için konsolu izleyin"
 msgid "The addresses 0.0.0.0 and :: mean all local IPv4 and IPv6 interfaces respectively. Configured bindings are shown when a listener is absent."
 msgstr "0.0.0.0 ve :: adresleri, sırasıyla tüm yerel IPv4 ve IPv6 arabirimlerini ifade eder. Dinleyici bulunmadığında, yapılandırılmış bağlamalar gösterilir."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:201
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:203
 msgid "The billing address is only visible for people who can edit this page."
 msgstr "Fatura adresi, yalnızca bu sayfayı düzenleyebilen kişiler tarafından görülebilir."
 
@@ -4616,11 +4743,11 @@ msgstr "Sayfa kaydedilemedi. Değişiklikleriniz hâlâ formda yer almaktadır."
 msgid "The page will stay, but without the media item."
 msgstr "Sayfa kalacak, ancak medya öğesi olmadan."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:33
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:36
 msgid "The path <em>after the language code</em> for the URL, if left empty then the path of one of the other languages is used."
 msgstr "URL’de <em>dil kodundan sonra</em> gelen yol. Boş bırakılırsa diğer dillerden birinin yolu kullanılır."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:35
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:38
 msgid "The path <em>after the language code</em> for the URL, if left empty then the path of the default language is used."
 msgstr "URL’de <em>dil kodundan sonra</em> gelen yol. Boş bırakılırsa varsayılan dilin yolu kullanılır."
 
@@ -4652,7 +4779,7 @@ msgstr "Site yapılandırması yeniden yüklendi."
 msgid "The site’s data is being reinstalled. Watch the console for messages"
 msgstr "Sitenin verileri yeniden yükleniyor. Mesajlar için konsolu izleyin"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:32
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:39
 msgid "The system has allocated more than the specified threshold of available memory, as reported by the underlying operating system."
 msgstr "Sistem, altta yatan işletim sistemi tarafından bildirildiği gibi, belirtilen kullanılabilir bellek eşiğinden daha fazlasını tahsis etti."
 
@@ -4677,13 +4804,17 @@ msgid "There are no tasks in the task queue."
 msgstr "Görev kuyruğunda görev yok."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:204
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:117
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:125
 msgid "There is already a page with this name."
 msgstr "Zaten bu isimde bir sayfa var."
 
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:4
 msgid "There is an error in the query:"
 msgstr "Sorguda bir hata var:"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_contains.tpl:4
+msgid "These are the pages in this collection."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:23
 msgid "These defaults apply across the site. Group and personal settings take precedence."
@@ -4712,7 +4843,7 @@ msgstr "Bu kontrol paneli artık kullanılamamaktadır."
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:270
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:214
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:174
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:127
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:135
 msgid "This file contains links to other files or locations."
 msgstr "Bu dosya, diğer dosyalara veya konumlara bağlantılar içerir."
 
@@ -4731,14 +4862,14 @@ msgstr "Bu dosya virüslere karşı taranmadı."
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:268
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:212
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:172
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:125
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:133
 msgid "This file is infected with a virus."
 msgstr "Bu dosyaya bir virüs bulaşmış."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:272
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:216
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:176
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:129
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:137
 msgid "This file is too large."
 msgstr "Bu dosya çok büyük."
 
@@ -4747,15 +4878,14 @@ msgid "This image cannot be uploaded because metadata stripping is required, but
 msgstr "Bu resim, meta verilerin kaldırılması gerektiği halde bunu yapabilecek bir medya işlemcisi bulunmadığı için yüklenemiyor."
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list_flags.tpl:5
-#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:8
 msgid "This is system content."
 msgstr "Bu, sistem içeriğidir."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:81
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:84
 msgid "This name is in use by another page."
 msgstr "Bu isim başka bir sayfada kullanılıyor."
 
-#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:13
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:19
 msgid "This note is only visible for people who can edit the page."
 msgstr "Bu not yalnızca sayfayı düzenleyebilen kişiler tarafından görülebilir."
 
@@ -4787,19 +4917,19 @@ msgstr "Bu sayfa değiştirildi. Yaptığınız değişiklikler kaydedilmedi. Te
 msgid "This page is able to connect to others. For example you can connect it to an actor or a brand."
 msgstr "Bu sayfa diğerleri ile bağlanabilir. Örnek olarak bu sayfayı bir aktöre veya markaya bağlayabilirsiniz."
 
-#: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:4
-msgid "This page is from another website. The original can be found at"
-msgstr "Bu sayfa başka bir web sitesinden alınmıştır. Orijinali şurada bulunabilir:"
-
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:29
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:32
 msgid "This page path is in use by another page."
 msgstr "Bu sayfa yolu başka bir sayfa tarafından kullanılıyor."
+
+#: zotonic_mod_admin/priv/templates/_dialog_admin_edit_source.tpl:3
+msgid "This page was imported from another website."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:16
 msgid "This query is no longer available."
 msgstr "Bu sorgu artık kullanılamıyor."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:89
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:92
 msgid "This resource was created by the module"
 msgstr "Bu kaynağı oluşturan modül:"
 
@@ -4824,7 +4954,7 @@ msgstr "Bu site"
 msgid "Thumbnails"
 msgstr "Küçük resimler"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:65
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:75
 msgid "Till"
 msgstr "Kadar"
 
@@ -4834,8 +4964,9 @@ msgstr "Web sitesinden veri almaya çalışırken zaman aşımı oluştu."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:28
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:30
-#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:6
-#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:12
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:5
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:13
+#: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:19
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:36
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:20
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:122
@@ -4880,7 +5011,7 @@ msgstr "Toplam"
 msgid "Total connections counts currently tracked connections, not connections over time. The Ranch limit is the listener connection limit; SMTP also applies a separate session check."
 msgstr "Toplam bağlantı sayısı, zaman içindeki bağlantı sayısını değil, şu anda izlenen bağlantı sayısını gösterir. Ranch sınırı, dinleyici bağlantı sınırıdır; SMTP ayrıca ayrı bir oturum kontrolü uygular."
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:119
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:121
 #: zotonic_mod_admin_merge/priv/templates/_merge_find.tpl:9
 msgid "Type text to search"
 msgstr "Arayacağınız metni giriniz"
@@ -4903,9 +5034,9 @@ msgstr "Mevcut değil"
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:43
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:225
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:227
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:79
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:80
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:82
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:83
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:86
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:281
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:29
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_consumer_new.tpl:13
@@ -4914,9 +5045,9 @@ msgstr "Mevcut değil"
 msgid "Unique name"
 msgstr "Benzersiz isim"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:96
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:97
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:101
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:99
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:100
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:104
 msgid "Unique uri"
 msgstr "Benzersiz uri"
 
@@ -4935,6 +5066,7 @@ msgid "Unpin “{title}” from “{list}”?"
 msgstr "“{list}” listesindeki “{title}” sayfasının sabitlemesini kaldırmak istiyor musunuz?"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:11
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:84
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:53
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:22
 #: zotonic_mod_admin/priv/templates/_rsc_edge_item_detailed.tpl:17
@@ -4955,12 +5087,18 @@ msgstr "Ulaşılamıyor"
 msgid "Unsaved changes"
 msgstr "Kaydedilmemiş değişiklikler"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
+#: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
+msgid "Until"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:5
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_results.tpl:14
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_search_results.tpl:32
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:6
 #: zotonic_mod_admin/priv/templates/_admin_overview_filter_connection.tpl:19
 #: zotonic_mod_admin/priv/templates/_admin_pin_confirm.tpl:1
 #: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:10
@@ -4972,9 +5110,11 @@ msgstr "Kaydedilmemiş değişiklikler"
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:20
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:23
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:26
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:19
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:9
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:52
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:58
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:39
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:25
 #: zotonic_mod_mailinglist/priv/templates/_admin_dashboard_mailinglist_runs.tpl:16
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:15
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:31
@@ -5056,8 +5196,8 @@ msgid "Upload to drop folder"
 msgstr "Drop klasörüne yükle"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:155
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:297
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:332
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:293
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:322
 msgid "Uploaded"
 msgstr "Yüklendi"
 
@@ -5094,7 +5234,7 @@ msgstr "Kullanıcı sayfası"
 msgid "Uses the Connections setting. Connected resources keep their subscriptions when disconnected from this page."
 msgstr "“Bağlantılar” ayarını kullanır. Bağlı kaynaklar, bu sayfadan bağlantıları kesildiğinde aboneliklerini korur."
 
-#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:129
+#: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:131
 msgid "Valid for:"
 msgstr "Geçerli:"
 
@@ -5116,8 +5256,7 @@ msgstr "Geçerli:"
 msgid "View"
 msgstr "Görüntüle"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:25
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:72
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_connections.tpl:27
 #: zotonic_mod_admin/priv/templates/_rsc_edge_list.tpl:27
 msgid "View all connections"
 msgstr "Tüm bağlantıları görüntüleyin"
@@ -5126,27 +5265,30 @@ msgstr "Tüm bağlantıları görüntüleyin"
 msgid "View all pages from this category"
 msgstr "Bu kategorideki tüm sayfaları incele"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:23
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:75
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:24
 msgid "View all referrers"
 msgstr "Tüm referansları göster"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:78
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:73
 msgid "View connection graph"
 msgstr "Bağlantı grafiğini görüntüle"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:83
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:49
 msgid "View format (opens in a new tab)"
 msgstr "Görüntüleme biçimi (yeni bir sekmede açılır)"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:58
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:19
 msgid "View page in new tab"
 msgstr "Sayfayı yeni sekmede görüntüle"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:23
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:34
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:31
+#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:41
 msgid "View status"
 msgstr "Durumu göster"
+
+#: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:5
+msgid "View the original page and import details"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:7
@@ -5172,19 +5314,21 @@ msgstr "Görünürlük başlangıç"
 msgid "Visible till"
 msgstr "Görünürlük bitiş"
 
+#: zotonic_mod_admin/priv/templates/_admin_edit_access_label.tpl:3
+msgid "Visible to anonymous visitors"
+msgstr ""
+
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:81
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_preview.tpl:38
 msgid "Visit full edit page"
 msgstr "Tam düzenleme sayfasına git"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:73
+#: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:75
 msgid "Visiting address"
 msgstr "Gidilecek adres"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:10
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:20
-#: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:31
-#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:10
+#: zotonic_mod_admin/priv/templates/_admin_status_warning_icon.tpl:2
+#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:11
 msgid "Warning!"
 msgstr "Uyarı!"
 
@@ -5204,7 +5348,6 @@ msgstr "Çalışma dizini"
 
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:9
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:54
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:86
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:40
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:188
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:36
@@ -5219,13 +5362,13 @@ msgstr "Y-m-d H:i"
 msgid "You already have a search with this name."
 msgstr "Bu isimde zaten bir arama var."
 
-#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:6
-msgid "You are editing a:"
-msgstr "Düzenliyorsunuz:"
+#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:8
+msgid "You are editing system content ({category})."
+msgstr ""
 
-#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:4
-msgid "You are editing the <b>Site Administrator Account</b>."
-msgstr "<b>Site Yöneticisi Hesabını düzenliyorsunuz</b>."
+#: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:6
+msgid "You are editing the Site Administrator account."
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_duplicate_rsc.tpl:1
 msgid "You are going to duplicate the page"
@@ -5261,7 +5404,7 @@ msgid "You don't have permission to change this media item."
 msgstr "Bu medya öğesini değiştirme yetkiniz yok."
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:206
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:119
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:127
 msgid "You don't have permission to create this page."
 msgstr "Bu sayfayı oluşturma izniniz yok."
 
@@ -5273,7 +5416,7 @@ msgstr "Bu sayfayı düzenleme izniniz yok."
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:258
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:208
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:168
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:121
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:129
 msgid "You don't have the proper permissions to upload this type of file."
 msgstr "Bu dosya tipini yükleme yetkiniz yok."
 
@@ -5313,9 +5456,7 @@ msgstr "Zotonic başlangıç dosyaları"
 msgid "active filters"
 msgstr "aktif filtreler"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:7
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:14
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:19
+#: zotonic_mod_admin/priv/templates/_dialog_admin_rsc_note.tpl:11
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edges_list.tpl:63
 #: zotonic_mod_survey/priv/templates/_survey_answer_status_edit.tpl:68
 #: zotonic_mod_survey/priv/templates/_survey_answer_status_fields.tpl:54
@@ -5387,13 +5528,20 @@ msgstr "hariç"
 msgid "has been disconnected."
 msgstr "bağlantı kesildi."
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:23
-msgid "id:"
-msgstr "ID:"
-
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:11
 msgid "in content group"
 msgstr "içerik grubunda"
+
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:33
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:40
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:4
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:45
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:46
+#: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:8
+#: zotonic_mod_backup/priv/templates/_admin_revision_option.tpl:1
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:10
+msgid "j M Y, H:i"
+msgstr ""
 
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:84
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:11
@@ -5443,8 +5591,8 @@ msgstr "sistem içeriği"
 msgid "undo"
 msgstr "geri al"
 
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:36
-#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:60
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:11
+#: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:15
 #: zotonic_mod_admin/priv/templates/_choose_media.tpl:9
 #: zotonic_mod_admin/priv/templates/_rsc_edge_item.tpl:9
 #: zotonic_mod_admin/priv/templates/_rsc_edge_item_detailed.tpl:11
@@ -6507,9 +6655,9 @@ msgstr "Kullanıcı adı / şifre oluştur"
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:27
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:97
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:152
-#: zotonic_mod_survey/src/mod_survey.erl:1633
-#: zotonic_mod_survey/src/mod_survey.erl:1655
-#: zotonic_mod_survey/src/mod_survey.erl:1663
+#: zotonic_mod_survey/src/mod_survey.erl:1646
+#: zotonic_mod_survey/src/mod_survey.erl:1668
+#: zotonic_mod_survey/src/mod_survey.erl:1676
 msgid "Sorry"
 msgstr "Üzgünüz"
 
@@ -6617,7 +6765,19 @@ msgstr "Parolayı değiştirmek için parolayı yazın"
 msgid "Use this password"
 msgstr "Bu şifreyi kullanın"
 
+#: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:8
+#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:11
+#: zotonic_mod_logging/priv/templates/admin_log.tpl:24
+#: zotonic_mod_logging/priv/templates/admin_log_ui.tpl:25
+#: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:49
+#: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps_tokens.tpl:40
+#: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers_tokens.tpl:39
+#: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:191
+msgid "User"
+msgstr "Kullanıcı"
+
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_edit_basics.person.tpl:6
+#: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:3
 msgid "User account"
 msgstr "Kullanıcı hesabı"
 
@@ -6672,6 +6832,10 @@ msgstr "Doğrulanıyor..."
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity.tpl:13
 msgid "When you add credentials to a person then the person becomes a user. A person or machine can log on with those credentials and perform actions on your Zotonic system.<br/><br/>What a user can do depends on the groups the user is member of."
 msgstr "Bir kişiye kimlik bilgileri eklediğinizde, kişi bir kullanıcı olur. Bir kişi veya makine bu kimlik bilgileriyle oturum açabilir ve Zotonic sisteminizde eylemler gerçekleştirebilir.<br/><br/>Kullanıcının yapabilecekleri, üye olduğu gruplara bağlıdır."
+
+#: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:8
+msgid "You"
+msgstr ""
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:126
 msgid "You are not allowed to create the person page."
@@ -6738,6 +6902,10 @@ msgstr "Şunun için giriş detaylarınız"
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:115
 msgid "Your new password is too short or not strong enough. Use a: uppercase letter, lowercase letter, number, and symbol."
 msgstr "Yeni parolanız çok kısa veya yeterince güçlü değil. Büyük harf, küçük harf, rakam ve simge kullanın."
+
+#: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:3
+msgid "Your user account"
+msgstr ""
 
 #: zotonic_mod_admin_identity/priv/templates/email_admin_new_user.tpl:20
 msgid "Your username is:"
@@ -7290,7 +7458,7 @@ msgstr "Silme iptal edildi: bu ilişki türünü kullanan bağlantılar var."
 msgid "Delete predicate and update connections"
 msgstr "Yüklemi sil ve bağlantıları güncelle"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:51
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:68
 msgid "Dismiss"
 msgstr "Kapat"
 
@@ -7310,35 +7478,27 @@ msgstr "Yeni ilişki türünün başlığını girin:"
 msgid "Filter on predicate"
 msgstr "İlişki türüne göre filtrele"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:150
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:167
 msgid "Filter page connections"
 msgstr "Sayfa bağlantılarını filtrele"
-
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:28
-msgid "Filter..."
-msgstr "Filtre..."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:28
 msgid "From category"
 msgstr "Şu kategoriden"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:12
-msgid "Graph overview for:"
-msgstr "Grafik için genel bakış:"
-
 #: zotonic_mod_admin_predicate/priv/templates/_admin_edit_content.predicate.tpl:8
 msgid "Help about predicates"
 msgstr "İlişki türleri hakkında yardım"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:28
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:34
 msgid "Hide or show connections."
 msgstr "Bağlantıları gizleyin veya gösterin."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:27
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:31
 msgid "Hide or show pages that are not on the path from the start page."
 msgstr "Başlangıç sayfasından itibaren yol üzerinde olmayan sayfaları gizleyin veya gösterin."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:26
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:28
 msgid "Hide previously added pages and connections."
 msgstr "Önceden eklenen sayfaları ve bağlantıları gizleyin."
 
@@ -7384,7 +7544,7 @@ msgid "No predicates found."
 msgstr "İlişki türü bulunamadı."
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:62
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:35
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:52
 msgid "No such page or page not visible."
 msgstr "Böyle bir sayfa yok veya sayfa görünmüyor."
 
@@ -7406,7 +7566,7 @@ msgid "Or click <strong>Delete All Connections</strong> to delete all connection
 msgstr "Bu ilişki türünü kullanan tüm bağlantıları silmek için <strong>Tüm Bağlantıları Sil</strong> seçeneğine tıklayın."
 
 #: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:3
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:47
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:64
 msgid "Page connections graph"
 msgstr "Sayfa bağlantıları grafiği"
 
@@ -7415,7 +7575,7 @@ msgid "Page connections overview"
 msgstr "Sayfa bağlantılarına genel bakış"
 
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_resource.tpl:47
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:27
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:32
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:24
 #: zotonic_mod_development/priv/templates/_development_dispatch_trace.tpl:8
 msgid "Path"
@@ -7431,11 +7591,11 @@ msgstr "İlişki türleri"
 msgid "Predicates without connections may still be used in templates or code."
 msgstr "Bağlantısı olmayan yüklemler, şablonlarda veya kodda yine de kullanılabilir."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:38
 msgid "Re-layout"
 msgstr "Yeniden düzenle"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:37
 msgid "Rearrange the graph at the current zoom level."
 msgstr "Mevcut yakınlaştırma düzeyinde grafın düğümlerini yeniden düzenleyin."
 
@@ -7498,8 +7658,8 @@ msgstr "Bazı yüklemler çoğunlukla iç amaçlara yöneliktir. Bu yüklemin <e
 msgid "Sorry, you are not allowed to insert connections with this predicate."
 msgstr "Üzgünüz, bu ilişki türüyle bağlantı eklemenize izin verilmiyor."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:26
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:50
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:29
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:67
 msgid "Step back"
 msgstr "Bir adım geri git"
 
@@ -7536,7 +7696,7 @@ msgstr "Bu filtre yalnızca grafikte hangi yüklemlerin gösterileceğini etkile
 msgid "This is used to filter the predicates in the <i>Page connections</i> panel and the pages in the connect dialogs."
 msgstr "Bu, <i>Sayfa bağlantıları</i> panelindeki yüklemleri ve bağlantı iletişim kutularındaki sayfaları filtrelemek için kullanılır."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:49
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:66
 msgid "This page has too many connections to display all at once. Only the first 300 incoming or outgoing connections are shown."
 msgstr "Bu sayfada tek seferde görüntülenemeyecek kadar çok bağlantı var. Yalnızca ilk 300 gelen veya giden bağlantı gösterilir."
 
@@ -7576,11 +7736,11 @@ msgstr "Bu ilişki türünü oluşturma izniniz yok."
 msgid "You can define for which categories the predicate is shown on the edit page.  You can also define which categories of objects will be found when searching for a page to connect to. When you don’t check anything then all categories are valid."
 msgstr "Yüklemin düzenleme sayfasında hangi kategoriler için gösterileceğini tanımlayabilirsiniz. Bağlanılacak bir sayfa ararken hangi nesne kategorilerinin bulunacağını da tanımlayabilirsiniz. Hiçbir şeyi işaretlemezseniz tüm kategoriler geçerli olur."
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:30
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:44
 msgid "Zoom In"
 msgstr "Yakınlaştır"
 
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:31
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges_graph.tpl:41
 msgid "Zoom Out"
 msgstr "Uzaklaştır"
 
@@ -7841,11 +8001,6 @@ msgstr "Kaydedilemedi. Olay, ayrıntı ve filtre değerlerini kontrol edin."
 msgid "Country — two-letter code, e.g. NL"
 msgstr "Ülke — iki harfli kod, örn. NL"
 
-#: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:14
-#: zotonic_mod_survey/src/models/m_survey.erl:1498
-msgid "Created"
-msgstr "Oluşturuldu"
-
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:27
 msgid "Data size"
 msgstr "Veri boyutu"
@@ -7878,15 +8033,6 @@ msgstr "Bu analitik ölçümün izlediği etkinliği açıklayın"
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:27
 msgid "Detail"
 msgstr "Ayrıntı"
-
-#: zotonic_mod_analytics/priv/templates/_admin_dashboard_analytics.tpl:5
-#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:14
-#: zotonic_mod_mailinglist/priv/templates/_mailing_email_history.tpl:10
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:12
-#: zotonic_mod_site_update/priv/templates/_site_deploy_commit.tpl:9
-#: zotonic_mod_translation/priv/templates/_translation_language_status.tpl:43
-msgid "Details"
-msgstr "Detaylar"
 
 #: zotonic_mod_analytics/priv/templates/_admin_analytics_dimension_options.tpl:4
 msgid "Device — phone, tablet, desktop or unknown"
@@ -8783,7 +8929,7 @@ msgstr "Zaten {site} kullanıcısıysanız bu pencereyi kapatıp oturum açın."
 
 #: zotonic_mod_authentication/priv/templates/logon_confirm_form.tpl:28
 #: zotonic_mod_authentication/priv/templates/logon_service_error.tpl:8
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:72
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:73
 #: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:18
 #: zotonic_mod_wires/src/actions/action_wires_confirm.erl:82
 msgid "Confirm"
@@ -9424,17 +9570,18 @@ msgstr "kullanici@example.com"
 msgid "Admin Backups"
 msgstr "Yedekleme yönetimi"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:78
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:46
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:74
+msgid "After"
+msgstr ""
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:88
 msgid "After the page has been restored, you will be redirected to the edit page."
 msgstr "Sayfa geri yüklendikten sonra düzenleme sayfasına yönlendirileceksiniz."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:12
-msgid "Are you sure you want to restore this deleted page using the selected version?"
-msgstr "Bu silinmiş sayfayı seçilen sürümü kullanarak geri yüklemek istediğinizden emin misiniz?"
-
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:10
-msgid "Are you sure you want to revert to this version?"
-msgstr "Bu sürüme geri dönmek istediğinizden emin misiniz?"
+#: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:13
+msgid "All revisions"
+msgstr ""
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_backup_now.tpl:4
 msgid "At any moment you can make a backup of your system."
@@ -9444,11 +9591,11 @@ msgstr "Herhangi bir anda sisteminizin yedeğini oluşturabilirsiniz."
 msgid "Automatic daily backups of the database and uploaded files can be enabled. The backup is done at night and the last 7 backups are kept."
 msgstr "Veritabanının ve yüklenen dosyaların otomatik günlük yedeklemeleri etkinleştirilebilir. Yedekleme gece yapılır ve son 7 yedekleme saklanır."
 
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:45
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:18
 msgid "Back to the edit page"
 msgstr "Düzenleme sayfasına geri dön"
 
-#: zotonic_mod_backup/src/mod_backup.erl:344
+#: zotonic_mod_backup/src/mod_backup.erl:354
 msgid "Backup"
 msgstr "Yedekle"
 
@@ -9464,6 +9611,19 @@ msgstr "İçeriğiniz için yedekleme ve yeniden yükleme seçenekleri."
 msgid "Backups"
 msgstr "Yedekler"
 
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:45
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:73
+msgid "Before"
+msgstr ""
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:53
+msgid "Block"
+msgstr "Blok"
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:17
+msgid "Blocks"
+msgstr ""
+
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_backup_config.tpl:71
 msgid "By default the backup of the database and files are not encrypted. It is\n"
 "        possible to encrypt the backups. This makes it safer to store them on an \n"
@@ -9472,13 +9632,13 @@ msgstr "Varsayılan olarak veritabanının ve dosyaların yedeği şifrelenmez. 
 "        mümkündür. Bu, bunları \n"
 "        harici bir sunucuda saklamayı daha güvenli hale getirir."
 
-#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:12
-msgid "Changes from <strong>{from}</strong> to <strong>{to}</strong>."
-msgstr "<strong>{from}</strong> ile <strong>{to}</strong> arasındaki değişiklikler."
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:26
+msgid "Changes"
+msgstr ""
 
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:51
-msgid "Check and possibly restore an earlier version of your page."
-msgstr "Sayfanızın önceki bir sürümünü kontrol edin ve gerekirse geri yükleyin."
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:15
+msgid "Changes to the current page"
+msgstr ""
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:16
 msgid "Click on <b>List and restore an earlier version</b> to get an overview of earlier saved versions of this page.<br/>You can also save the complete contents of a page to a file. Later you can reload this file, replacing the current page contents. Note that the file does not contain your unsaved changes. Connections and media are not saved as well."
@@ -9493,9 +9653,28 @@ msgstr "Bulut dosya deposu etkinleştirildi. Veritabanının yedekleri bulut dos
 msgid "Cloud file store is enabled. The local files will not be backed up. Ensure that your cloud file store system has a proper backup."
 msgstr "Bulut dosya deposu etkinleştirildi. Yerel dosyalar yedeklenmeyecektir. Bulut dosya deposu sisteminizin uygun bir yedeğe sahip olduğundan emin olun."
 
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:29
+msgid "Compare with"
+msgstr ""
+
+#: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:7
+msgid "Compare with the current version"
+msgstr ""
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:67
+msgid "Connections to restore"
+msgstr ""
+
 #: zotonic_mod_backup/src/actions/action_backup_backup_start.erl:65
 msgid "Could not start the backup because a backup is already in progress."
 msgstr "Yedekleme işlemi devam ettiği için yedekleme başlatılamadı."
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:7
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:46
+#: zotonic_mod_backup/priv/templates/_admin_revision_option.tpl:1
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:47
+msgid "Current"
+msgstr ""
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:5
 #: zotonic_mod_base/priv/templates/directory_index.tpl:16
@@ -9511,6 +9690,7 @@ msgid "Date"
 msgstr "Tarih"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:60
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:22
 msgid "Deleted"
 msgstr "Silindi"
 
@@ -9524,7 +9704,8 @@ msgstr "Silinme tarihi"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:3
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:9
-#: zotonic_mod_backup/src/mod_backup.erl:357
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:21
+#: zotonic_mod_backup/src/mod_backup.erl:367
 msgid "Deleted pages"
 msgstr "Silinen sayfalar"
 
@@ -9546,13 +9727,9 @@ msgstr "Yedekleri şifrelemeyin."
 msgid "Do not make a daily backup."
 msgstr "Günlük yedekleme yapmayın."
 
-#: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:35
+#: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:32
 msgid "Download backup file"
 msgstr "Yedek dosyasını indir"
-
-#: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:49
-msgid "Enable <tt>mod_export</tt> to download backup files."
-msgstr "Yedekleme dosyalarını indirmek için <tt>mod_export</tt> etkinleştirin."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_backup_config.tpl:90
 msgid "Encrypt Backups"
@@ -9580,9 +9757,9 @@ msgstr "Yedekleme &amp; geri yükleme hakkında yardım"
 msgid "If the Cloud File Store module is used, then deleted files can be retained indefinitely."
 msgstr "Bulut Dosya Depolama modülü kullanıldığında silinen dosyalar süresiz olarak saklanabilir."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:58
-msgid "It could be that a connected dependent page was deleted because of the deletion of this page, such a deleted dependent page can also be recovered."
-msgstr "Bu sayfanın silinmesi nedeniyle bağlı bağımlı sayfa da silinmiş olabileceği gibi, silinmiş bağımlı sayfa da kurtarılabilir."
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:68
+msgid "Leave a direction unchecked to keep its current connections."
+msgstr ""
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:29
 msgid "List and restore an earlier version"
@@ -9600,6 +9777,14 @@ msgstr "Veritabanı ve yüklenen dosyalar için günlük yedekleme oluşturun."
 msgid "Make a daily backup of the database."
 msgstr "Veritabanının günlük yedeğini alın."
 
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:67
+msgid "Markup"
+msgstr ""
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:4
+msgid "Maximum size"
+msgstr ""
+
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:17
 msgid "Media file availability could not be confirmed. You can continue restoring the page, but its media or saved preview image might not be recovered."
 msgstr "Medya dosyasının mevcut olup olmadığı doğrulanamadı. Sayfayı geri yüklemeye devam edebilirsiniz, ancak sayfadaki medya dosyaları veya kaydedilmiş önizleme görüntüsü kurtarılamayabilir."
@@ -9608,13 +9793,25 @@ msgstr "Medya dosyasının mevcut olup olmadığı doğrulanamadı. Sayfayı ger
 msgid "Media files are registered in the remote file store. Their availability has not been checked with the storage server."
 msgstr "Medya dosyaları uzak dosya deposuna kaydedilmiştir. Bu dosyaların depolama sunucusunda mevcut olup olmadığı henüz kontrol edilmemiştir."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:77
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:87
 msgid "Media files can only be recovered if they are not yet deleted from the file storage. Zotonic will keep media for at least 5 weeks."
 msgstr "Medya dosyaları yalnızca dosya depolama alanından henüz silinmemişlerse kurtarılabilir. Zotonic medyayı en az 5 hafta saklayacaktır."
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:56
+msgid "Moved from {from} to {to}"
+msgstr ""
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:66
 msgid "No backups present."
 msgstr "Yedek mevcut değil."
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:93
+msgid "No differences found."
+msgstr ""
+
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:63
+msgid "No saved revisions are available."
+msgstr ""
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:57
 msgid "Not uploaded to filestore"
@@ -9632,64 +9829,86 @@ msgstr "Not:"
 msgid "Only administrators can start a backup."
 msgstr "Yedeklemeyi yalnızca yöneticiler başlatabilir."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:35
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:46
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:45
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:56
 msgid "Original"
 msgstr "Orijinal"
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:85
+msgid "Outgoing"
+msgstr ""
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:60
+msgid "Page content"
+msgstr ""
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_backup_config.tpl:100
 msgid "Please make sure you store the backup encryption password in a safe <u>external</u> location."
 msgstr "Yedekleme şifreleme parolasını güvenli bir <u>harici</u> konumda sakladığınızdan emin olun."
 
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:75
-msgid "Previous versions"
-msgstr "Önceki sürümler"
+#: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:4
+msgid "Recent revisions"
+msgstr ""
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:68
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:78
 msgid "Recover incoming connections from other pages"
 msgstr "Diğer sayfalardan gelen bağlantıları kurtarın"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:64
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:74
 msgid "Recover outgoing connections to other pages"
 msgstr "Diğer sayfalara giden bağlantıları kurtarın"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:16
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:25
 msgid "Recovering a deleted page requires permission to create pages in the selected category and content group."
 msgstr "Silinmiş bir sayfayı geri yüklemek için, seçilen kategoride ve içerik grubunda sayfa oluşturma izni gereklidir."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:18
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
 msgid "Recovering a deleted page requires permission to create pages in the selected category."
 msgstr "Silinmiş bir sayfayı geri yüklemek için, seçilen kategoride sayfa oluşturma izni gereklidir."
 
-#: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:38
-#: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:41
-#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:14
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:58
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:88
+msgid "Removed"
+msgstr ""
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:13
+msgid "Restore an earlier revision"
+msgstr ""
+
+#: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:34
+#: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:37
+#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:15
 msgid "Restore backup"
 msgstr "Yedeği geri yükle"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:72
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:82
 msgid "Restore deleted <em>dependent</em> pages that were referred by this page"
 msgstr "Bu sayfanın başvurduğu silinmiş <em>bağımlı</em> sayfaları geri yükle"
 
-#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:47
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:18
 msgid "Restore deleted page"
 msgstr "Silinen sayfayı geri yükle"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:83
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:93
 msgid "Restore page"
 msgstr "Sayfayı geri yükle"
 
-#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:44
-msgid "Restore this page..."
-msgstr "Bu sayfayı geri yükle..."
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:17
+msgid "Restore page…"
+msgstr ""
+
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:12
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:93
+msgid "Restore revision"
+msgstr ""
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:11
 msgid "Restoring this version can replace the media currently attached to the page."
 msgstr "Bu sürümü geri yüklemek, sayfaya şu anda eklenmiş olan medyayı değiştirebilir."
 
-#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:36
-msgid "Revert page to earlier version"
-msgstr "Sayfayı önceki sürüme geri döndür"
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:52
+msgid "Retention"
+msgstr ""
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_content_publish.tpl:6
 msgid "Revert to an earlier revision of this page."
@@ -9699,47 +9918,52 @@ msgstr "Bu sayfanın önceki bir revizyonuna geri dönün."
 msgid "Revert to earlier version..."
 msgstr "Önceki sürüme geri dönün..."
 
-#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:33
-msgid "Revert to this version..."
-msgstr "Bu sürüme geri dön..."
-
-#: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:82
+#: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:83
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:33
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:41
 msgid "Revisions"
 msgstr "Sürümler"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:14
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:52
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:53
 msgid "Revisions are kept for {n} months."
 msgstr "Sürümler {n} ay süreyle saklanır."
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:3
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:38
 msgid "Revisions for"
 msgstr "Şunun için düzeltmeler"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:15
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:53
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:54
 msgid "Revisions of active users are kept for {n} days."
 msgstr "Aktif kullanıcıların revizyonları {n} gün boyunca saklanır."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_export_panel.tpl:16
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:54
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:55
 msgid "Revisions of deleted users are kept for {n} days."
 msgstr "Silinen kullanıcıların sürümleri {n} gün boyunca saklanır."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:37
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:27
+msgid "Saved page"
+msgstr ""
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:4
+msgid "Select a JSON backup."
+msgstr ""
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:47
 msgid "Select a category"
 msgstr "Bir kategori seçin"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:48
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:58
 msgid "Select a content group"
 msgstr "Bir içerik grubu seçin"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:3
-msgid "Select the backup file you want to upload. The file must be a .bert file."
-msgstr "Yüklemek istediğiniz yedekleme dosyasını seçin. Dosya bir .bert dosyası olmalıdır."
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:34
+msgid "Select a revision"
+msgstr ""
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:121
+#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:118
 msgid "Select valid replacements for the missing references before restoring this page."
 msgstr "Bu sayfayı geri yüklemeden önce, eksik referanslar için geçerli alternatifler seçin."
 
@@ -9751,7 +9975,7 @@ msgstr "Yöneticideki düzenleme sayfalarında içe/dışa aktarma panelini gös
 msgid "Some media files cannot be recovered."
 msgstr "Bazı medya dosyaları kurtarılamaz."
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:143
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:151
 msgid "Sorry, a global Zotonic configuration is set and cannot be changed."
 msgstr "Üzgünüz, genel bir Zotonic yapılandırması ayarlandı ve değiştirilemez."
 
@@ -9759,28 +9983,23 @@ msgstr "Üzgünüz, genel bir Zotonic yapılandırması ayarlandı ve değiştir
 msgid "Sorry, manual backups are disabled"
 msgstr "Üzgünüz, manuel yedeklemeler devre dışı bırakıldı"
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:103
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:92
 msgid "Sorry, there is no module that can import this."
 msgstr "Üzgünüz, bunu içe aktarabilecek bir modül yok."
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:110
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:125
+#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:122
 msgid "Sorry, there was an error replacing your page."
 msgstr "Üzgünüz, sayfanızı değiştirirken bir hata oluştu."
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:123
+#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:120
 msgid "Sorry, this backup has been deleted."
 msgstr "Üzgünüz, bu yedek silinmiş."
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:105
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:94
 msgid "Sorry, this is not a backup file or it is corrupted."
 msgstr "Üzgünüz, bu bir yedek dosyası değil yada bozulmuş."
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:113
-msgid "Sorry, you don't have permission to change this page."
-msgstr "Üzgünüz, bu sayfayı değiştirmek için izne sahip değilsiniz."
-
-#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:154
+#: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:162
 msgid "Sorry, you have no permission to change the configuration."
 msgstr "Üzgünüz, bu yapılandırmayı değiştirmek için izne sahip değilsiniz."
 
@@ -9822,11 +10041,11 @@ msgstr "Yedekleme modülü global bir Zotonic yapılandırması kullanır. Yapı
 msgid "The encryption configuration is set to:"
 msgstr "Şifreleme yapılandırması şu şekilde ayarlandı:"
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:29
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:39
 msgid "The original category no longer exists. Confirm the suggested replacement or select another one."
 msgstr "Orijinal kategori artık mevcut değil. Önerilen alternatifi onaylayın veya başka bir alternatif seçin."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:27
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:37
 msgid "The original category or content group no longer exists. Confirm the suggested replacement or select another one."
 msgstr "Orijinal kategori veya içerik grubu artık mevcut değil. Önerilen alternatifi onaylayın veya başka bir seçenek seçin."
 
@@ -9834,20 +10053,30 @@ msgstr "Orijinal kategori veya içerik grubu artık mevcut değil. Önerilen alt
 msgid "The original file for this version is no longer available. The page can be restored, but its media may be empty."
 msgstr "Bu sürümün orijinal dosyası artık mevcut değildir. Sayfa geri yüklenebilir, ancak içindeki medya öğeleri boş olabilir."
 
+#: zotonic_mod_backup/priv/templates/_admin_backup_revision_panel.tpl:2
+msgid "The requested revision is unavailable. Select another revision."
+msgstr ""
+
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:8
 msgid "The saved preview image for this version is no longer available."
 msgstr "Bu sürüm için kaydedilmiş önizleme görüntüsü artık mevcut değildir."
 
-#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:5
-#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:19
-msgid "This version was saved on <strong>{date}</strong> by <strong>{author}</strong>."
-msgstr "Bu sürüm <strong>{date}</strong> tarihinde <strong>{author}</strong> tarafından kaydedildi."
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:41
+msgid "This is the only available revision."
+msgstr ""
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:10
+#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:12
+msgid "This replaces the current page with the selected revision. Earlier revisions remain in the history."
+msgstr ""
+
+#: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:11
 msgid "This will overwrite your page with the contents of the backup file."
 msgstr "Bu yedek dosyasındaki içeriği sayfanızın üstüne yazacaktır."
 
+#: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:6
+#: zotonic_mod_backup/priv/templates/_admin_revision_option.tpl:1
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:65
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:46
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:35
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailing_run.tpl:34
 msgid "Unknown"
@@ -9871,17 +10100,15 @@ msgstr "İçe/dışa aktarma paneliyle bir sayfayı dosya olarak indirebilir, sa
 msgid "Y-m-d H:i – l"
 msgstr "Y-m-d H:i – l"
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:119
+#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:116
 msgid "You are not allowed to recover this page."
 msgstr "Bu sayfayı kurtarmanıza izin verilmiyor."
 
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:76
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:79
-#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:110
+#: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:107
 msgid "You are not allowed to see the revisions"
 msgstr "Önceki sürümleri görme izniniz yok"
 
-#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:32
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:13
 msgid "You are not allowed to see the revisions."
 msgstr "Değişiklikleri göremezsiniz."
 
@@ -9893,15 +10120,11 @@ msgstr "Bunu <a href=\"{url}\">Sistem Yapılandırması</a> 'nda veya Zotonic ya
 msgid "You can have one backup per day of the week, older ones will be overwritten."
 msgstr "Haftanın her günü bir yedeğiniz olabilir, eskilerin üzerine yazılacaktır."
 
-#: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:57
-msgid "You can recover incoming and outgoing connections to other pages."
-msgstr "Diğer sayfalara gelen ve giden bağlantıları kurtarabilirsiniz."
-
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:13
 msgid "You can select a revision to recover."
 msgstr "Geri yüklemek istediğiniz bir revizyonu seçebilirsiniz."
 
-#: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:92
+#: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:94
 msgid "You need access to the admin."
 msgstr "Yönetici erişiminiz olması gerekiyor."
 
@@ -9916,6 +10139,10 @@ msgstr "veritabanını indir"
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:28
 msgid "download files"
 msgstr "dosyaları indir"
+
+#: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:43
+msgid "j M Y"
+msgstr ""
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:15
 msgid "this backup is in progress"
@@ -10241,7 +10468,7 @@ msgstr "Kasım"
 #: zotonic_mod_base/priv/templates/_action_dialog_alert.tpl:5
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:8
 #: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:11
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:69
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:70
 #: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:15
 msgid "OK"
 msgstr "TAMAM"
@@ -10503,11 +10730,11 @@ msgstr "hayır"
 msgid "yes"
 msgstr "evet"
 
-#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:5
+#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:6
 msgid "ClamAV could not be reached. Files cannot be uploaded until the virus scanner is available again."
 msgstr "ClamAV'ye erişilemedi. Virüs tarayıcısı yeniden kullanılabilir hale gelene kadar dosya yüklenemez."
 
-#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:6
+#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:7
 msgid "Please contact your system administrator."
 msgstr "Lütfen sistem yöneticinize başvurun."
 
@@ -10515,11 +10742,11 @@ msgstr "Lütfen sistem yöneticinize başvurun."
 msgid "Virus scanner"
 msgstr "Virüs tarayıcı"
 
-#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:9
+#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:10
 msgid "Virus scanner available."
 msgstr "Virüs tarayıcısı mevcuttur."
 
-#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:4
+#: zotonic_mod_clamav/priv/templates/_clamav_admin_status_alert.tpl:5
 msgid "Virus scanner unavailable"
 msgstr "Virüs tarayıcı kullanılamıyor"
 
@@ -11637,7 +11864,7 @@ msgstr "Oturumunuz için şablon dahil etmelerinin izlenmesi başlatıldı."
 
 #: zotonic_mod_development/priv/templates/admin_development_templates_trace.tpl:33
 #: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:180
-#: zotonic_mod_survey/src/mod_survey.erl:665
+#: zotonic_mod_survey/src/mod_survey.erl:669
 msgid "Stop"
 msgstr "Bitir"
 
@@ -12706,7 +12933,7 @@ msgstr "Temel URL"
 msgid "Before the settings are saved they will be checked by uploading (and removing) a small file."
 msgstr "Ayarlar kaydedilmeden önce küçük bir dosya yüklenerek (ve silinerek) kontrol edilecektir."
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:14
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:15
 msgid "Check the storage service and its access permissions. Failed reads are retried when requested, with a delay of up to ten minutes."
 msgstr "Depolama hizmetini ve erişim izinlerini kontrol edin. Okuma işlemlerinde hata meydana geldiğinde, talep edildiğinde en fazla on dakikalık bir gecikmeyle yeniden deneme yapılır."
 
@@ -12731,11 +12958,11 @@ msgstr "Bulut Dosyaları"
 msgid "Cloud file store"
 msgstr "Bulut dosya depolama alanı"
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:15
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:16
 msgid "Cloud file store configuration"
 msgstr "Bulut dosya deposu yapılandırması"
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:5
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:6
 msgid "Cloud file store needs attention"
 msgstr "Bulut dosya deposu müdahale gerektiriyor"
 
@@ -12804,7 +13031,7 @@ msgstr "Hata listesi sayfaları"
 msgid "Extra deletion delay"
 msgstr "Ek silme gecikmesi"
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:8
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:9
 msgid "Failed reads in the last 15 minutes:"
 msgstr "Son 15 dakika içinde gerçekleşen başarısız okuma işlemleri:"
 
@@ -12817,7 +13044,7 @@ msgstr "Şu tarihten beri başarısız"
 msgid "Files"
 msgstr "Dosyalar"
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:11
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:12
 msgid "Files with unresolved read errors older than 24 hours:"
 msgstr "24 saatten daha eski ve çözülmemiş okuma hatası içeren dosyalar:"
 
@@ -12900,7 +13127,7 @@ msgstr "Dosyaları sunucu diskine taşı"
 msgid "Never"
 msgstr "Asla"
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:18
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:19
 msgid "No cloud file store read errors detected."
 msgstr "Bulut dosya depolama alanında herhangi bir okuma hatası tespit edilmedi."
 
@@ -12940,7 +13167,7 @@ msgstr "Önceki"
 msgid "Read errors older than 24 hours"
 msgstr "24 saatten daha eski okuma hataları"
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:7
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:8
 msgid "Remote file reads are failing frequently."
 msgstr "Uzak dosya okuma işlemleri sık sık başarısız oluyor."
 
@@ -13070,7 +13297,7 @@ msgstr "Yükleme Sırası"
 msgid "Upload new media files to the cloud file store"
 msgstr "Yeni medya dosyalarını bulut dosya deposuna yükle"
 
-#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:12
+#: zotonic_mod_filestore/priv/templates/_filestore_health.tpl:13
 msgid "View errors"
 msgstr "Hataları görüntüle"
 
@@ -13437,8 +13664,8 @@ msgctxt "media management"
 msgid "{saved} of {total} files saved."
 msgstr "{total} dosyadan {saved} tanesi kaydedildi."
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:300
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:336
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:296
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:326
 msgid "Could not upload"
 msgstr "Yüklenemedi"
 
@@ -13446,11 +13673,11 @@ msgstr "Yüklenemedi"
 msgid "Please choose one file only."
 msgstr "Lütfen yalnızca bir dosya seçin."
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:349
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:330
 msgid "The file upload is incomplete."
 msgstr "Dosya yüklemesi tamamlanmadı."
 
-#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:329
+#: zotonic_mod_fileuploader/src/mod_fileuploader.erl:319
 msgid "Uploaded, but could not connect"
 msgstr "Yüklendi, ancak ilişkilendirilemedi"
 
@@ -14223,16 +14450,6 @@ msgstr "En fazla 50 kullanıcı gösterilmektedir. Sonuçları daraltmak için i
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_preview.tpl:66
 msgid "Use Test / preview to fetch example entries."
 msgstr "Örnek girişleri almak için “Test / önizleme” seçeneğini kullanın."
-
-#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_log.tpl:11
-#: zotonic_mod_logging/priv/templates/admin_log.tpl:24
-#: zotonic_mod_logging/priv/templates/admin_log_ui.tpl:25
-#: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:49
-#: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps_tokens.tpl:40
-#: zotonic_mod_oauth2/priv/templates/admin_oauth2_consumers_tokens.tpl:39
-#: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:191
-msgid "User"
-msgstr "Kullanıcı"
 
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_edit.tpl:15
 msgid "User account for imports"
@@ -16956,35 +17173,35 @@ msgstr "Belge metnini ayıklama"
 msgid "Extract text from all existing PDF, Office, text and JSON files for search indexing. Existing extracted text is refreshed. This runs in the background and can take a long time on large sites."
 msgstr "Arama indekslemesi için mevcut tüm PDF, Office, metin ve JSON dosyalarından metin çıkarılır. Daha önce çıkarılmış metinler güncellenir. Bu işlem arka planda çalışır ve büyük sitelerde uzun sürebilir."
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:9
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:10
 msgid "Local Xberg is available and local fallback is enabled."
 msgstr "Xberg yerel olarak kullanılabilir ve yerel yedek işleme seçeneği etkin."
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:7
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:8
 msgid "No reachable media runner reports compatible Xberg support. Install Xberg on a media runner and check its connection."
 msgstr "Ulaşılabilir hiçbir medya sunucusu, Xberg ile uyumlu olduğunu bildirmiyor. Bir medya sunucusuna Xberg’i kurun ve bağlantısını kontrol edin."
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:12
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:13
 msgid "The media runner configuration is invalid. Check the media processing status."
 msgstr "Medya işleme sunucusunun yapılandırması geçersiz. Medya işleme durumunu kontrol edin."
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:16
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:17
 msgid "This affects PDF and Office documents. Text and JSON extraction do not require Xberg."
 msgstr "Bu durum PDF ve Office belgelerini etkiler. Metin ve JSON çıkarma işlemleri için Xberg gerekmez."
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:14
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:15
 msgid "Xberg could not be found or started locally. Install Xberg on the Zotonic host and make it available on the service PATH."
 msgstr "Xberg yerel olarak bulunamadı veya başlatılamadı. Xberg’i Zotonic ana bilgisayarına yükleyin ve hizmet PATH’inde kullanılabilir hale getirin."
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:21
 msgid "Xberg is available locally."
 msgstr "Xberg yerel olarak kullanılabilir."
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:20
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:21
 msgid "Xberg is available on a media runner."
 msgstr "Xberg bir medya işleme sunucusunda kullanılabilir."
 
-#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:5
+#: zotonic_mod_media_text/priv/templates/_media_text_admin_status_alert.tpl:6
 msgid "Xberg unavailable"
 msgstr "Xberg kullanılamıyor"
 
@@ -17951,11 +18168,11 @@ msgstr "Tüm sayfalara noindex, nofollow elemanları ekle."
 msgid "Add nofollow to new external links by default"
 msgstr "Yeni harici bağlantılara varsayılan olarak “nofollow” ekle"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:72
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:75
 msgid "Add your custom JSON-LD for structured metadata. This replaces the matching parts of the automatically generated JSON-LD."
 msgstr "Yapılandırılmış meta veriler için özel JSON-LD'nizi ekleyin. Bu, otomatik olarak oluşturulan JSON-LD'nin eşleşen parçalarını değiştirir."
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:140
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:143
 msgid "All pages of this category"
 msgstr "Bu kategorinin tüm sayfaları"
 
@@ -17963,11 +18180,11 @@ msgstr "Bu kategorinin tüm sayfaları"
 msgid "Allowing this is a security risk."
 msgstr "Buna izin vermek bir güvenlik riskidir."
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:153
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:156
 msgid "Ask Google to exclude all “{cat}” pages"
 msgstr "Google'dan tüm “{cat}” sayfalarını hariç tutmasını isteyin"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:123
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:126
 msgid "Ask Google to not index this page"
 msgstr "Google'dan bu sayfayı dizine eklememesini isteyin"
 
@@ -17984,12 +18201,12 @@ msgstr "Bing Web Yöneticisi doğrulama kimliği"
 msgid "Copy the value of the content attribute in the meta tag provided by Google."
 msgstr "Google'ın sağladığı meta etiketindeki content niteliğinin değerini kopyalayın."
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:68
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:70
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:71
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
 msgid "Custom JSON-LD"
 msgstr "Özel JSON-LD"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:101
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:104
 msgid "Customize page slug"
 msgstr "Sayfa slug'ını özelleştir"
 
@@ -18063,7 +18280,7 @@ msgstr "Her sayfaya eklenecek anahtar kelimeler. Anahtar kelimeleri \",\" ile ay
 msgid "Links in rich text"
 msgstr "Zengin metin içindeki bağlantılar"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:73
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:76
 msgid "More information [Google]"
 msgstr "Daha fazla bilgi [Google]"
 
@@ -18073,35 +18290,43 @@ msgstr "Daha fazla bilgi [Google]"
 msgid "Multiple codes can be added at once, separated by commas."
 msgstr "Virgülle ayrılarak aynı anda birden fazla kod eklenebilir."
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:57
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:59
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:10
+msgid "No indexing"
+msgstr ""
+
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:60
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:62
 msgid "Page description"
 msgstr "Sayfa açıklaması"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:46
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:48
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:49
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:51
 msgid "Page keywords"
 msgstr "Sayfa anahtar kelimeleri"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:22
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:24
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:25
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:27
 msgid "Page slug"
 msgstr "Sayfa slug'ı"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:34
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:36
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:9
+msgid "Page slug, search title and description"
+msgstr ""
+
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:37
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:39
 msgid "Page title"
 msgstr "Sayfa başlığı"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:142
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:145
 msgid "Pages of this category can be excluded from search engines. This is useful if some categories should not be found on Google (et al). Common examples are categories and predicates."
 msgstr "Bu kategorideki sayfalar arama motorlarından hariç tutulabilir. Bazı kategorilerin Google ve diğer arama motorlarında bulunmaması gerektiğinde bu yararlıdır. Kategoriler ve ilişki türleri yaygın örneklerdir."
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:6
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:7
 msgid "SEO Content"
 msgstr "SEO içeriği"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:128
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:131
 msgid "SEO indexing of this page is disabled because it is in the “{cat}” category."
 msgstr "Bu sayfanın SEO indekslemesi “{cat}” kategorisinde olduğu için devre dışı bırakıldı."
 
@@ -18114,7 +18339,7 @@ msgstr "SEO ayarlarını kaydet"
 msgid "Search Engine Optimization"
 msgstr "Arama Motoru Optimizasyonu"
 
-#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:82
+#: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:85
 msgid "Show current JSON-LD (updates after save)"
 msgstr "Mevcut JSON-LD’yi göster (kaydedildikten sonra güncellenir)"
 
@@ -18286,7 +18511,7 @@ msgstr "Onaylanıyor ..."
 msgid "Copy the password to the clipboard."
 msgstr "Şifreyi panoya kopyalayın."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:112
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:114
 msgid "Could not send email to <strong>{email}</strong>. Please check the email address and try again."
 msgstr "Şu adrese e-posta gönderilemedi <strong>{email}</strong>. Lütfen e-posta adresini kontrol edin ve tekrar deneyin."
 
@@ -18302,7 +18527,7 @@ msgstr "Bu kayıt işlemini siz başlatmadınız mı?"
 msgid "Didn’t receive the email?"
 msgstr "E-postayı almadınız mı?"
 
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:671
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:679
 msgid "Email address mismatch"
 msgstr "E-posta adresi uyuşmuyor"
 
@@ -18385,7 +18610,7 @@ msgstr "Kaydol"
 msgid "Sign up"
 msgstr "Kaydol"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:118
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:120
 msgid "Something went wrong, please retry again later."
 msgstr "Bir hata oluştu, lütfen daha sonra tekrar deneyin."
 
@@ -18406,14 +18631,14 @@ msgid "Thank you for signing up. Please confirm your email address to activate y
 msgstr "Kaydolduğunuz için teşekkür ederiz. Hesabınızı etkinleştirmek için lütfen e-posta adresinizi onaylayın."
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:47
-msgid "The code you entered is incorrect. Please try again."
-msgstr "Girdiğiniz kod yanlış. Lütfen tekrar deneyin."
+msgid "The code is incorrect or expired. After five failed attempts, request a new code."
+msgstr ""
 
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:672
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:680
 msgid "The email address you entered does not match the email address you provided in the previous step. Please check your input and try again."
 msgstr "Girdiğiniz e-posta adresi, önceki adımda verdiğiniz e-posta adresiyle uyuşmuyor. Lütfen girdilerinizi kontrol edip tekrar deneyin."
 
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:641
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:649
 msgid "The terms have changed. Please reload this page and review them before signing up."
 msgstr "Şartlar değişmiştir. Lütfen bu sayfayı yeniden yükleyin ve kayıt olmadan önce şartları gözden geçirin."
 
@@ -18437,6 +18662,11 @@ msgstr "Devam etmek için, kayıt sayfasına şu kodu girin:"
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:190
 msgid "To sign up you must agree with the Terms of Service and Privacy policies."
 msgstr "Kaydolmak için Hizmet Şartları ve Gizlilik politikalarını kabul etmelisiniz."
+
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:111
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:727
+msgid "Too many code requests. Please try again later."
+msgstr ""
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:51
 msgid "Too many tries, you can try to signup again in an hour."
@@ -18958,7 +19188,7 @@ msgstr "Anonim ve oturum açmış katılımcılar için tüm yanıtlar"
 msgid "Allow non-linear forms; answers are saved with “Back” button and a “Back to start” is added at the top of each page"
 msgstr "Doğrusal olmayan formlara izin verin; cevaplar \"Geri\" düğmesi ile kaydedilir ve her sayfanın üstüne bir \"Başlangıca geri dön\" eklenir"
 
-#: zotonic_mod_survey/src/mod_survey.erl:1646
+#: zotonic_mod_survey/src/mod_survey.erl:1659
 msgid "Already submitted"
 msgstr "Zaten gönderildi"
 
@@ -18992,22 +19222,22 @@ msgstr "Elma = Kırmızı"
 msgid "Are you sure you want to delete this answer?"
 msgstr "Bu yanıtı silmek istediğinizden emin misiniz?"
 
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:75
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:76
 #: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:21
 msgid "Are you sure you want to delete this page jump?"
 msgstr "Bu sayfa atlamayı silmek istediğinize emin misiniz?"
 
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:73
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:74
 #: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:19
 msgid "Are you sure you want to delete this page?<br/>This also deletes all questions on this page."
 msgstr "Bu sayfayı silmek istediğinizden emin misiniz?<br/>Bu işlem, sayfadaki tüm soruları da siler."
 
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:74
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:75
 #: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:20
 msgid "Are you sure you want to delete this question?"
 msgstr "Bu soruyu silmek istediğinize emin misiniz?"
 
-#: zotonic_mod_survey/src/mod_survey.erl:426
+#: zotonic_mod_survey/src/mod_survey.erl:430
 msgid "Are you sure you want to delete this result?"
 msgstr "Bu sonucu silmek istediğinize emin misiniz?"
 
@@ -19024,7 +19254,7 @@ msgid "Because you can edit, you can proceed for testing."
 msgstr "Düzenleyebildiğiniz için test için ilerleyebilirsiniz."
 
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:115
-#: zotonic_mod_survey/src/mod_survey.erl:662
+#: zotonic_mod_survey/src/mod_survey.erl:666
 msgid "Button"
 msgstr "Buton"
 
@@ -19127,7 +19357,7 @@ msgstr "Alıcılar eklenemedi."
 msgid "Could not create the mailinglist."
 msgstr "E-posta listesi oluşturulamadı."
 
-#: zotonic_mod_survey/src/mod_survey.erl:661
+#: zotonic_mod_survey/src/mod_survey.erl:665
 msgid "Country select"
 msgstr "Ülke seçin"
 
@@ -19272,7 +19502,7 @@ msgstr "Doğru yanıt için geri bildirim"
 msgid "Feedback if wrong"
 msgstr "Yanlış yanıt için geri bildirim"
 
-#: zotonic_mod_survey/src/mod_survey.erl:666
+#: zotonic_mod_survey/src/mod_survey.erl:670
 msgid "File upload"
 msgstr "Dosya yükleme"
 
@@ -19400,6 +19630,14 @@ msgstr "Şu kişi tarafından dolduruldu:"
 msgid "It was filled in for:"
 msgstr "Şu kişi için dolduruldu:"
 
+#: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_upload.tpl:27
+msgid "JPEG, PNG, GIF or WebP"
+msgstr ""
+
+#: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_upload.tpl:28
+msgid "JPEG, PNG, GIF, WebP, PDF, plain text or CSV"
+msgstr ""
+
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:65
 msgid "Jump to a question on a next page."
 msgstr "Sonraki sayfadaki soruya atlayın."
@@ -19413,7 +19651,7 @@ msgstr "Bu soru etiketine atla (aşağıda başka bir sayfada olmalıdır)"
 msgid "Last status change"
 msgstr "Son durum değişikliği"
 
-#: zotonic_mod_survey/src/mod_survey.erl:654
+#: zotonic_mod_survey/src/mod_survey.erl:658
 msgid "Likert"
 msgstr "Likert"
 
@@ -19424,7 +19662,7 @@ msgstr "Likert"
 msgid "Link with person"
 msgstr "Kişiyle bağla"
 
-#: zotonic_mod_survey/src/mod_survey.erl:660
+#: zotonic_mod_survey/src/mod_survey.erl:664
 msgid "Long answer"
 msgstr "Uzun cevap"
 
@@ -19448,7 +19686,7 @@ msgstr "Eşleşen e-posta adresi"
 
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:85
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_matching.tpl:16
-#: zotonic_mod_survey/src/mod_survey.erl:657
+#: zotonic_mod_survey/src/mod_survey.erl:661
 msgid "Matching question"
 msgstr "Eşleştirme sorusu"
 
@@ -19491,7 +19729,7 @@ msgstr "Birden fazla cevap mümkündür"
 msgid "Multiple answers possible: points are given for the correct answer <i>and</i> points are given for <i>not</i> choosing the wrong answer. Default: 1 point for a correct answer, 1 point for not choosing a wrong answer."
 msgstr "Birden fazla yanıt seçilebilir: doğru yanıta <i>ve</i> yanlış yanıtı <i>seçmemeye</i> puan verilir. Varsayılan: doğru yanıt için 1 puan, yanlış yanıtı seçmemek için 1 puan."
 
-#: zotonic_mod_survey/src/mod_survey.erl:667
+#: zotonic_mod_survey/src/mod_survey.erl:671
 msgid "Multiple choice"
 msgstr "Çoktan seçmeli"
 
@@ -19509,7 +19747,7 @@ msgid "Multiple times – each time with new results"
 msgstr "Birden çok kez - her seferinde yeni sonuçlarla"
 
 #: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:96
-#: zotonic_mod_survey/src/mod_survey.erl:658
+#: zotonic_mod_survey/src/mod_survey.erl:662
 msgid "Narrative"
 msgstr "Öykü"
 
@@ -19589,7 +19827,7 @@ msgstr "Katılımcı için isteğe bağlı onay e-postası"
 msgid "Options from a page category"
 msgstr "Sayfa kategorisinden seçenekler"
 
-#: zotonic_mod_survey/src/mod_survey.erl:663
+#: zotonic_mod_survey/src/mod_survey.erl:667
 msgid "Page break"
 msgstr "Sayfa sonu"
 
@@ -19597,7 +19835,7 @@ msgstr "Sayfa sonu"
 msgid "Page jump condition"
 msgstr "Sayfa atlama koşulu"
 
-#: zotonic_mod_survey/src/mod_survey.erl:664
+#: zotonic_mod_survey/src/mod_survey.erl:668
 msgid "Page options"
 msgstr "Sayfa seçenekleri"
 
@@ -19629,8 +19867,12 @@ msgstr "Yüzde"
 msgid "Person"
 msgstr "Kişi"
 
+#: zotonic_mod_survey/src/mod_survey.erl:1640
+msgid "Please check your uploads. Include all required files and use a supported file type and size."
+msgstr ""
+
 #: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:121
-#: zotonic_mod_survey/src/mod_survey.erl:562
+#: zotonic_mod_survey/src/mod_survey.erl:566
 msgid "Please fill in all the required fields."
 msgstr "Lütfen tüm gerekli alanları doldurun."
 
@@ -19694,7 +19936,7 @@ msgstr "Kısa cevaplı soru"
 #: zotonic_mod_survey/priv/templates/_admin_edit_blocks.survey.tpl:7
 #: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:5
 #: zotonic_mod_survey/priv/templates/_admin_frontend_edit.survey.tpl:8
-#: zotonic_mod_survey/src/mod_survey.erl:651
+#: zotonic_mod_survey/src/mod_survey.erl:655
 msgid "Questions"
 msgstr "Sorular"
 
@@ -19732,7 +19974,7 @@ msgstr "Gerekli, bu soruya cevap verilmeli."
 msgid "Responses"
 msgstr "Yanıtlar"
 
-#: zotonic_mod_survey/src/mod_survey.erl:486
+#: zotonic_mod_survey/src/mod_survey.erl:490
 msgid "Result deleted."
 msgstr "Sonuç silindi."
 
@@ -19807,7 +20049,7 @@ msgstr "Birden fazla e-posta adresini virgülle ayırın."
 msgid "Set status"
 msgstr "Durumu ayarla"
 
-#: zotonic_mod_survey/src/mod_survey.erl:659
+#: zotonic_mod_survey/src/mod_survey.erl:663
 msgid "Short answer"
 msgstr "Kısa cevap"
 
@@ -19856,28 +20098,28 @@ msgstr "Bir şey yanlış gitti"
 msgid "Sorry, could not insert the new person."
 msgstr "Maalesef yeni kişi eklenemedi."
 
-#: zotonic_mod_survey/src/mod_survey.erl:454
-#: zotonic_mod_survey/src/mod_survey.erl:569
-#: zotonic_mod_survey/src/mod_survey.erl:593
-#: zotonic_mod_survey/src/mod_survey.erl:640
+#: zotonic_mod_survey/src/mod_survey.erl:458
+#: zotonic_mod_survey/src/mod_survey.erl:573
+#: zotonic_mod_survey/src/mod_survey.erl:597
+#: zotonic_mod_survey/src/mod_survey.erl:644
 msgid "Sorry, that answer is unknown."
 msgstr "Üzgünüz, bu yanıt bilinmiyor."
 
-#: zotonic_mod_survey/src/mod_survey.erl:1635
+#: zotonic_mod_survey/src/mod_survey.erl:1648
 msgid "Sorry, the maximum number of submissions has been reached. You can no longer submit this form."
 msgstr "Üzgünüz, maksimum gönderim sayısına ulaşıldı. Artık bu formu gönderemezsiniz."
 
-#: zotonic_mod_survey/src/mod_survey.erl:458
-#: zotonic_mod_survey/src/mod_survey.erl:461
+#: zotonic_mod_survey/src/mod_survey.erl:462
+#: zotonic_mod_survey/src/mod_survey.erl:465
 msgid "Sorry, the status could not be saved."
 msgstr "Üzgünüz, durum kaydedilemedi."
 
-#: zotonic_mod_survey/src/mod_survey.erl:475
-#: zotonic_mod_survey/src/mod_survey.erl:644
+#: zotonic_mod_survey/src/mod_survey.erl:479
+#: zotonic_mod_survey/src/mod_survey.erl:648
 msgid "Sorry, the survey result could not be saved."
 msgstr "Üzgünüz, anket sonucu kaydedilemedi."
 
-#: zotonic_mod_survey/src/mod_survey.erl:1648
+#: zotonic_mod_survey/src/mod_survey.erl:1661
 msgid "Sorry, you already submitted your answers. Reload the page if you want to fill in the form again."
 msgstr "Üzgünüz, cevaplarınızı zaten gönderdiniz. Formu tekrar doldurmak istiyorsanız sayfayı yeniden yükleyin."
 
@@ -19903,7 +20145,7 @@ msgstr "Durumu değiştiren kişinin kimliği"
 msgid "Status note"
 msgstr "Durum notu"
 
-#: zotonic_mod_survey/src/mod_survey.erl:450
+#: zotonic_mod_survey/src/mod_survey.erl:454
 msgid "Status saved."
 msgstr "Durum kaydedildi."
 
@@ -19973,7 +20215,7 @@ msgstr "Anket editörü"
 msgid "Survey result"
 msgstr "Anket sonucu"
 
-#: zotonic_mod_survey/src/mod_survey.erl:636
+#: zotonic_mod_survey/src/mod_survey.erl:640
 msgid "Survey result saved."
 msgstr "Anket sonucu kaydedildi."
 
@@ -20102,17 +20344,17 @@ msgstr "Bu anket yanıtı bulunamadı."
 msgid "This text is shown after the form has been submitted."
 msgstr "Bu metin, form gönderildikten sonra gösterilir."
 
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:13
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:14
 #: zotonic_mod_survey/priv/templates/_admin_frontend_edit.survey.tpl:16
 msgid "This text is shown as an introduction to the survey."
 msgstr "Bu metin ankete giriş olarak gösterilmiştir."
 
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:14
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:15
 #: zotonic_mod_survey/priv/templates/_admin_frontend_edit.survey.tpl:17
 msgid "This text is shown below the start button."
 msgstr "Bu metin, başlat düğmesinin altında gösterilir."
 
-#: zotonic_mod_survey/src/mod_survey.erl:655
+#: zotonic_mod_survey/src/mod_survey.erl:659
 msgid "Thurstone"
 msgstr "Thurstone"
 
@@ -20147,7 +20389,7 @@ msgstr "Doğru"
 msgid "True or false question"
 msgstr "Doğru veya yanlış soru"
 
-#: zotonic_mod_survey/src/mod_survey.erl:652
+#: zotonic_mod_survey/src/mod_survey.erl:656
 msgid "True/False"
 msgstr "Doğru/Yanlış"
 
@@ -20167,7 +20409,7 @@ msgstr "Sonuçları görüntüleyin ve düzenleyin."
 msgid "View answers"
 msgstr "Cevapları görüntüle"
 
-#: zotonic_mod_survey/src/mod_survey.erl:1656
+#: zotonic_mod_survey/src/mod_survey.erl:1669
 msgid "We are experiencing an overload, please try again in 10 minutes."
 msgstr "Aşırı yüklenme yaşıyoruz, lütfen 10 dakika sonra tekrar deneyin."
 
@@ -20189,7 +20431,7 @@ msgstr "Yanlış"
 msgid "Yes or no question"
 msgstr "Evet veya hayır sorusu"
 
-#: zotonic_mod_survey/src/mod_survey.erl:653
+#: zotonic_mod_survey/src/mod_survey.erl:657
 msgid "Yes/No"
 msgstr "Evet/Hayır"
 
@@ -20202,16 +20444,16 @@ msgid "You already filled this in."
 msgstr "Bunu zaten doldurdunuz."
 
 #: zotonic_mod_survey/priv/templates/_survey_answer_status_edit.tpl:83
-#: zotonic_mod_survey/src/mod_survey.erl:456
+#: zotonic_mod_survey/src/mod_survey.erl:460
 msgid "You are not allowed to change the status."
 msgstr "Bu durumu değiştiremezsiniz."
 
-#: zotonic_mod_survey/src/mod_survey.erl:433
-#: zotonic_mod_survey/src/mod_survey.erl:490
-#: zotonic_mod_survey/src/mod_survey.erl:527
-#: zotonic_mod_survey/src/mod_survey.erl:595
-#: zotonic_mod_survey/src/mod_survey.erl:642
-#: zotonic_mod_survey/src/mod_survey.erl:1722
+#: zotonic_mod_survey/src/mod_survey.erl:437
+#: zotonic_mod_survey/src/mod_survey.erl:494
+#: zotonic_mod_survey/src/mod_survey.erl:531
+#: zotonic_mod_survey/src/mod_survey.erl:599
+#: zotonic_mod_survey/src/mod_survey.erl:646
+#: zotonic_mod_survey/src/mod_survey.erl:1750
 msgid "You are not allowed to change these results."
 msgstr "Bu sonuçları değiştirmeye izin verilmiyor."
 
@@ -20248,7 +20490,7 @@ msgstr "Yanıtlarınız kaydedilecek, böylece daha sonra geri dönüp yanıtlar
 msgid "Your result"
 msgstr "Sonucunuz"
 
-#: zotonic_mod_survey/src/mod_survey.erl:1664
+#: zotonic_mod_survey/src/mod_survey.erl:1677
 msgid "Your session was expired, please restart and try again."
 msgstr "Oturumunuz sona erdi, lütfen yeniden başlatıp tekrar deneyin."
 
@@ -20764,7 +21006,7 @@ msgid "If a language is set to 'off' then edited texts will loose their translat
 msgstr "Bir dil 'kapalı' olarak ayarlanırsa, düzenlenen metinler o dildeki çevirilerini kaybeder."
 
 #: zotonic_mod_translation/priv/templates/_dialog_rsc_language.tpl:110
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:34
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:36
 #: zotonic_mod_translation/priv/templates/_dialog_translation_tree.tpl:63
 msgid "If you automatically translate texts then your texts will be sent to a remote translation service."
 msgstr "Metinleri otomatik olarak çevirirseniz metinleriniz uzak bir çeviri hizmetine gönderilir."
@@ -20900,7 +21142,7 @@ msgstr "Bir dili kaldırmak, onu düzenleme formunda gizleyecektir. Sayfa kayded
 msgid "Removing language"
 msgstr "Dilin kaldırılması"
 
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:18
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:20
 msgid "Replace the edited text with an automatic translation?"
 msgstr "Düzenlenen metni otomatik çeviriyle değiştirmek ister misiniz?"
 
@@ -20941,6 +21183,7 @@ msgstr "Çevrilen tüm metinleri yeni bir sekmede gösterin."
 msgid "Show the language in the URL"
 msgstr "URL içindeki dili göster"
 
+#: zotonic_mod_translation/priv/templates/_admin_translation_tabs_extra.tpl:41
 #: zotonic_mod_translation/priv/templates/_admin_translation_tabs_extra.tpl:42
 #: zotonic_mod_translation/priv/templates/_translation_status.tpl:12
 msgid "Show translations"
@@ -20979,7 +21222,7 @@ msgstr "Maalesef çeviriler için tarama izniniz yok."
 msgid "Sorry, you don't have permission to set the default language."
 msgstr "Üzgünüz, varsayılan dili belirlemek gibi bir izniniz yok."
 
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:23
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:25
 msgid "Source language"
 msgstr "Kaynak dil"
 
@@ -21011,7 +21254,7 @@ msgstr "Dil seçerken temel kural sadeliktir. Mümkünse ana dili kullanın; bö
 msgid "The source language text was used for the missing translations."
 msgstr "Eksik çeviriler için kaynak dildeki metin kullanıldı."
 
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:21
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:23
 msgid "The text changed while translating. Please try again."
 msgstr "Çeviri sırasında metin değişti. Lütfen tekrar deneyin."
 
@@ -21036,7 +21279,7 @@ msgstr "Bu işlem, seçilen dili bu ağacın içindeki tüm sayfalardan kalıcı
 msgid "This permanently removes the selected language from every selected page. Pages with only that language will be kept unchanged. This cannot be undone. Continue?"
 msgstr "Bu işlem, seçilen dili seçilen tüm sayfalardan kalıcı olarak kaldırır. Yalnızca o dilde olan sayfalar değişmeden kalacaktır. Bu işlem geri alınamaz. Devam etmek istiyor musunuz?"
 
-#: zotonic_mod_translation/src/support/translation_edit.erl:183
+#: zotonic_mod_translation/src/support/translation_edit.erl:194
 msgid "This text cannot be edited, or you no longer have permission to edit it."
 msgstr "Bu metin düzenlenemez ya da artık onu düzenleme izniniz yok."
 
@@ -21053,10 +21296,9 @@ msgstr "Zaman aşımı"
 msgid "To new language"
 msgstr "Yeni dile"
 
-#: zotonic_mod_translation/priv/templates/_admin_translation_tabs_extra.tpl:6
 #: zotonic_mod_translation/priv/templates/_admin_translation_tabs_extra.tpl:11
 #: zotonic_mod_translation/priv/templates/_admin_translation_tabs_extra.tpl:32
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:31
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:33
 msgid "Translate"
 msgstr "Çevir"
 
@@ -21065,7 +21307,7 @@ msgstr "Çevir"
 msgid "Translate all pages"
 msgstr "Tüm sayfaları çevir"
 
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:22
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:24
 msgid "Translate from"
 msgstr "Şuradan çevir:"
 
@@ -21073,7 +21315,7 @@ msgstr "Şuradan çevir:"
 msgid "Translated page texts for every editable language that has a translation in the resource."
 msgstr "Kaynakta çevirisi bulunan her düzenlenebilir dil için çevrilmiş sayfa metinleri."
 
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:19
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:21
 msgid "Translating..."
 msgstr "Çeviriliyor..."
 
@@ -21086,7 +21328,7 @@ msgstr "Çeviri"
 msgid "Translation could not be completed. Some pages may have been changed."
 msgstr "Çeviri tamamlanamadı. Bazı sayfalarda değişiklik yapılmış olabilir."
 
-#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:20
+#: zotonic_mod_translation/priv/templates/_dialog_translation_edit.tpl:22
 msgid "Translation failed. Your text has not been changed."
 msgstr "Çeviri başarısız oldu. Metninizde herhangi bir değişiklik yapılmadı."
 
