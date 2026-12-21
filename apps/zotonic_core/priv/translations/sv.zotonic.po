@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-21 11:14\n"
+"PO-Revision-Date: 2026-12-21 11:32\n"
 "Last-Translator: \n"
 "Language-Team: Swedish\n"
 "MIME-Version: 1.0\n"
@@ -647,7 +647,7 @@ msgstr "Innehållsregler för medlemmar och ansvariga i samarbetsgrupper"
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:141
 msgid "Could not import the ACL rules. No changes were saved."
-msgstr ""
+msgstr "Det gick inte att importera ACL-reglerna. Inga ändringar sparades."
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:43
 msgid "Could not move to collaboration group."
@@ -807,7 +807,7 @@ msgstr "Importera arbetsversionen av ACL-reglerna"
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:144
 msgid "Invalid ACL export file."
-msgstr ""
+msgstr "Ogiltig ACL-exportfil."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:40
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rules_import.tpl:17
@@ -1631,7 +1631,7 @@ msgstr "Om kategorier"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:12
 msgid "About system content"
-msgstr ""
+msgstr "Om systemets innehåll"
 
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:24
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:220
@@ -1715,7 +1715,7 @@ msgstr "Lägg till kopplingar till"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "Add dates"
-msgstr ""
+msgstr "Lägg till datum"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:95
 msgid "Add media content"
@@ -1774,7 +1774,7 @@ msgstr "Admin"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:8
 msgid "Admin note"
-msgstr ""
+msgstr "Administratörsanteckning"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:7
 msgid "Advanced"
@@ -1964,7 +1964,7 @@ msgstr "Tillbaka"
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:17
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:18
 msgid "Back to Content"
-msgstr ""
+msgstr "Tillbaka till innehållet"
 
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:25
 msgid "Background work"
@@ -2025,7 +2025,7 @@ msgstr "Ändra kategori på denna sida"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:43
 msgid "Change time zone"
-msgstr ""
+msgstr "Ändra tidszon"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:25
 msgid "Changing the defaults for"
@@ -2297,7 +2297,7 @@ msgstr "Skapad"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:25
 msgid "Created and modified"
-msgstr ""
+msgstr "Skapad och ändrad"
 
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:3
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:40
@@ -2376,7 +2376,7 @@ msgstr "Datum start/slut"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:5
 msgid "Dates"
-msgstr ""
+msgstr "Datum"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:23
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:25
@@ -2663,7 +2663,7 @@ msgstr "Nödtelefonnummer"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:11
 msgid "Enable mod_ratelimit to limit repeated login attempts, password resets and signup code requests."
-msgstr ""
+msgstr "Aktivera mod_ratelimit för att begränsa upprepade inloggningsförsök, återställningar av lösenord och begäranden om registreringskoder."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:21
 msgid "Enter a URL or embed code. It will be analyzed and you can choose how to import the data."
@@ -2710,7 +2710,7 @@ msgstr "Fel: URI:n används redan. Ändra den."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:5
 msgid "Event dates"
-msgstr ""
+msgstr "Datum för evenemang"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:11
 msgid "Every page can have a date range. For example if the page is an event or description of someone’s life."
@@ -2878,7 +2878,7 @@ msgstr "Följ anslutningar och importera alla (djup kopia)."
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "From"
-msgstr ""
+msgstr "Från"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:84
 msgid "Full width"
@@ -2946,7 +2946,7 @@ msgstr "Dold"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:10
 msgid "Hidden from search"
-msgstr ""
+msgstr "Dold från sökresultaten"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:73
 msgid "Hide page from searches (depends on the search query)"
@@ -3017,12 +3017,12 @@ msgstr "Importerat innehåll"
 
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:4
 msgid "Imported from {host}"
-msgstr ""
+msgstr "Importerat från {host}"
 
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:10
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:14
 msgid "Imported page"
-msgstr ""
+msgstr "Importerad sida"
 
 #: zotonic_mod_admin/priv/templates/_rsc_import_deleted_options.tpl:7
 #: zotonic_mod_admin/priv/templates/_rsc_import_deleted_options.tpl:9
@@ -3040,7 +3040,7 @@ msgstr "Import"
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:3
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:85
 msgid "Incoming"
-msgstr ""
+msgstr "Inkommande"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:78
 msgid "Indexed by search engines"
@@ -3210,7 +3210,7 @@ msgstr "Grunduppgifter"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_body.tpl:5
 msgid "Main body text"
-msgstr ""
+msgstr "Huvudtext"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:5
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:2
@@ -3519,7 +3519,7 @@ msgstr "Inga anslutna bilder."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 msgid "No dates set"
-msgstr ""
+msgstr "Inga datum har fastställts"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_meta_features.tpl:23
 msgid "No features are enabled for this meta-resource."
@@ -3652,7 +3652,7 @@ msgstr "Öppna panelen"
 
 #: zotonic_mod_admin/priv/templates/_admin_features.category.tpl:20
 msgid "Open the date fields below the title and summary. When off, editors can still expand the dates."
-msgstr ""
+msgstr "Visa datumfälten under rubriken och sammanfattningen. När alternativet är avstängt kan redaktörer fortfarande fälla ut datumfälten."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media_metadata.tpl:15
 msgid "Orientation"
@@ -3688,7 +3688,7 @@ msgstr "Sidanslutningar"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:1
 msgid "Page editor"
-msgstr ""
+msgstr "Sidredigerare"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:29
@@ -3698,7 +3698,7 @@ msgstr "Sidans sökväg"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:9
 msgid "Page path, unique name and URI"
-msgstr ""
+msgstr "Sidväg, unikt namn och URI"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:10
 msgid "Page referrers"
@@ -3835,7 +3835,7 @@ msgstr "Problem"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:4
 msgid "Proceed with care"
-msgstr ""
+msgstr "Var försiktig"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_protection.tpl:11
 msgid "Protect"
@@ -3859,7 +3859,7 @@ msgstr "Skyddad, inte borttagbar"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_access_label.tpl:3
 msgid "Public"
-msgstr ""
+msgstr "Offentlig"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_pub_period.tpl:47
 msgid "Publication date of original article"
@@ -4185,7 +4185,7 @@ msgstr "Spara &amp; visa"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:28
 msgid "Save and duplicate…"
-msgstr ""
+msgstr "Spara och duplicera…"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:97
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:99
@@ -4368,16 +4368,16 @@ msgstr "Visa som"
 
 #: zotonic_mod_admin/priv/templates/_admin_features.category.tpl:18
 msgid "Show dates prominently in Content"
-msgstr ""
+msgstr "Visa datum tydligt i innehållet"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:15
 msgid "Show full note"
-msgstr ""
+msgstr "Visa hela anteckningen"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:12
 msgid "Show incoming and outgoing connections"
-msgstr ""
+msgstr "Visa inkommande och utgående kopplingar"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:55
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:56
@@ -4586,7 +4586,7 @@ msgstr "Adressrad 2"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:9
 msgid "Street, city and contact details"
-msgstr ""
+msgstr "Gatuadress, ort och kontaktuppgifter"
 
 #: zotonic_mod_admin/src/mod_admin.erl:652
 msgid "Structure"
@@ -4814,7 +4814,7 @@ msgstr "Det finns ett fel i frågan:"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_contains.tpl:4
 msgid "These are the pages in this collection."
-msgstr ""
+msgstr "Här är sidorna i denna samling."
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:23
 msgid "These defaults apply across the site. Group and personal settings take precedence."
@@ -4923,7 +4923,7 @@ msgstr "Den här sidsökvägen används av en annan sida."
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_edit_source.tpl:3
 msgid "This page was imported from another website."
-msgstr ""
+msgstr "Denna sida har importerats från en annan webbplats."
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:16
 msgid "This query is no longer available."
@@ -5090,7 +5090,7 @@ msgstr "Osparade ändringar"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "Until"
-msgstr ""
+msgstr "Till"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
@@ -5288,7 +5288,7 @@ msgstr "Visa status"
 
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:5
 msgid "View the original page and import details"
-msgstr ""
+msgstr "Visa originalsidan och importuppgifterna"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:7
@@ -5316,7 +5316,7 @@ msgstr "Synlig till"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_access_label.tpl:3
 msgid "Visible to anonymous visitors"
-msgstr ""
+msgstr "Synligt för anonyma besökare"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:81
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_preview.tpl:38
@@ -5364,11 +5364,11 @@ msgstr "Det finns redan en sökning med det namnet."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:8
 msgid "You are editing system content ({category})."
-msgstr ""
+msgstr "Du redigerar systeminnehåll ({category})."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:6
 msgid "You are editing the Site Administrator account."
-msgstr ""
+msgstr "Du redigerar webbplatsadministratörskontot."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_duplicate_rsc.tpl:1
 msgid "You are going to duplicate the page"
@@ -5541,7 +5541,7 @@ msgstr "i innehållsgruppen"
 #: zotonic_mod_backup/priv/templates/_admin_revision_option.tpl:1
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:10
 msgid "j M Y, H:i"
-msgstr ""
+msgstr "j M Y, H:i"
 
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:84
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:11
@@ -6835,7 +6835,7 @@ msgstr "När du lägger till autentiseringsuppgifter till en person blir persone
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:8
 msgid "You"
-msgstr ""
+msgstr "Du"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:126
 msgid "You are not allowed to create the person page."
@@ -6905,7 +6905,7 @@ msgstr "Ditt nya lösenord är för kort eller inte tillräckligt starkt. Använ
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:3
 msgid "Your user account"
-msgstr ""
+msgstr "Ditt användarkonto"
 
 #: zotonic_mod_admin_identity/priv/templates/email_admin_new_user.tpl:20
 msgid "Your username is:"
@@ -9573,7 +9573,7 @@ msgstr "Admin-säkerhetskopior"
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:46
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:74
 msgid "After"
-msgstr ""
+msgstr "Efter"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:88
 msgid "After the page has been restored, you will be redirected to the edit page."
@@ -9581,7 +9581,7 @@ msgstr "Efter att sidan har återställts omdirigeras du till redigeringssidan."
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:13
 msgid "All revisions"
-msgstr ""
+msgstr "Alla versioner"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_backup_now.tpl:4
 msgid "At any moment you can make a backup of your system."
@@ -9614,15 +9614,15 @@ msgstr "Säkerhetskopior"
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:45
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:73
 msgid "Before"
-msgstr ""
+msgstr "Före"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:53
 msgid "Block"
-msgstr ""
+msgstr "Block"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:17
 msgid "Blocks"
-msgstr ""
+msgstr "Block"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_backup_config.tpl:71
 msgid "By default the backup of the database and files are not encrypted. It is\n"
@@ -9634,11 +9634,11 @@ msgstr "Som standard är säkerhetskopian av databasen och filerna inte kryptera
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:26
 msgid "Changes"
-msgstr ""
+msgstr "Ändringar"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:15
 msgid "Changes to the current page"
-msgstr ""
+msgstr "Ändringar på den aktuella sidan"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:16
 msgid "Click on <b>List and restore an earlier version</b> to get an overview of earlier saved versions of this page.<br/>You can also save the complete contents of a page to a file. Later you can reload this file, replacing the current page contents. Note that the file does not contain your unsaved changes. Connections and media are not saved as well."
@@ -9655,15 +9655,15 @@ msgstr "Molnlagring av filer är aktiverad. Lokala filer säkerhetskopieras inte
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:29
 msgid "Compare with"
-msgstr ""
+msgstr "Jämför med"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:7
 msgid "Compare with the current version"
-msgstr ""
+msgstr "Jämför med den aktuella versionen"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:67
 msgid "Connections to restore"
-msgstr ""
+msgstr "Kopplingar att återställa"
 
 #: zotonic_mod_backup/src/actions/action_backup_backup_start.erl:65
 msgid "Could not start the backup because a backup is already in progress."
@@ -9674,7 +9674,7 @@ msgstr "Det gick inte att starta säkerhetskopieringen eftersom en säkerhetskop
 #: zotonic_mod_backup/priv/templates/_admin_revision_option.tpl:1
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:47
 msgid "Current"
-msgstr ""
+msgstr "Aktuell"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:5
 #: zotonic_mod_base/priv/templates/directory_index.tpl:16
@@ -9759,7 +9759,7 @@ msgstr "Om Cloud File Store-modulen används kan raderade filer sparas på obest
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:68
 msgid "Leave a direction unchecked to keep its current connections."
-msgstr ""
+msgstr "Lämna en riktning omarkerad för att behålla nuvarande kopplingar i den riktningen."
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:29
 msgid "List and restore an earlier version"
@@ -9779,11 +9779,11 @@ msgstr "Gör en daglig säkerhetskopia av databasen."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:67
 msgid "Markup"
-msgstr ""
+msgstr "Märkning"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:4
 msgid "Maximum size"
-msgstr ""
+msgstr "Maximal storlek"
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:17
 msgid "Media file availability could not be confirmed. You can continue restoring the page, but its media or saved preview image might not be recovered."
@@ -9799,7 +9799,7 @@ msgstr "Mediefiler kan bara återställas om de ännu inte har raderats från fi
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:56
 msgid "Moved from {from} to {to}"
-msgstr ""
+msgstr "Flyttad från {from} till {to}"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:66
 msgid "No backups present."
@@ -9807,11 +9807,11 @@ msgstr "Inga säkerhetskopior finns."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:93
 msgid "No differences found."
-msgstr ""
+msgstr "Inga skillnader konstaterades."
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:63
 msgid "No saved revisions are available."
-msgstr ""
+msgstr "Det finns inga sparade versioner."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:57
 msgid "Not uploaded to filestore"
@@ -9836,11 +9836,11 @@ msgstr "Original"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:85
 msgid "Outgoing"
-msgstr ""
+msgstr "Utgående"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:60
 msgid "Page content"
-msgstr ""
+msgstr "Sidans innehåll"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_backup_config.tpl:100
 msgid "Please make sure you store the backup encryption password in a safe <u>external</u> location."
@@ -9848,7 +9848,7 @@ msgstr "Se till att du lagrar säkerhetskopieringskrypteringslösenordet på en 
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:4
 msgid "Recent revisions"
-msgstr ""
+msgstr "Senaste versioner"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:78
 msgid "Recover incoming connections from other pages"
@@ -9869,11 +9869,11 @@ msgstr "För att återställa en raderad sida krävs behörighet att skapa sidor
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:58
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:88
 msgid "Removed"
-msgstr ""
+msgstr "Borttagen"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:13
 msgid "Restore an earlier revision"
-msgstr ""
+msgstr "Återställ en tidigare version"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:34
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:37
@@ -9895,12 +9895,12 @@ msgstr "Återställ sidan"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:17
 msgid "Restore page…"
-msgstr ""
+msgstr "Återställ sidan…"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:12
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:93
 msgid "Restore revision"
-msgstr ""
+msgstr "Återställ version"
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:11
 msgid "Restoring this version can replace the media currently attached to the page."
@@ -9908,7 +9908,7 @@ msgstr "Om du återställer den här versionen kan det leda till att det media s
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:52
 msgid "Retention"
-msgstr ""
+msgstr "Lagringstid"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_content_publish.tpl:6
 msgid "Revert to an earlier revision of this page."
@@ -9945,11 +9945,11 @@ msgstr "Revisioner av raderade användare sparas i {n} dagar."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:27
 msgid "Saved page"
-msgstr ""
+msgstr "Sparad sida"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:4
 msgid "Select a JSON backup."
-msgstr ""
+msgstr "Välj en JSON-säkerhetskopia."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:47
 msgid "Select a category"
@@ -9961,7 +9961,7 @@ msgstr "Välj en innehållsgrupp"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:34
 msgid "Select a revision"
-msgstr ""
+msgstr "Välj en version"
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:118
 msgid "Select valid replacements for the missing references before restoring this page."
@@ -10055,7 +10055,7 @@ msgstr "Originalfilen för den här versionen är inte längre tillgänglig. Sid
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_revision_panel.tpl:2
 msgid "The requested revision is unavailable. Select another revision."
-msgstr ""
+msgstr "Den begärda versionen är inte tillgänglig. Välj en annan version."
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:8
 msgid "The saved preview image for this version is no longer available."
@@ -10063,11 +10063,11 @@ msgstr "Den sparade förhandsgranskningsbilden för den här versionen är inte 
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:41
 msgid "This is the only available revision."
-msgstr ""
+msgstr "Detta är den enda tillgängliga versionen."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:12
 msgid "This replaces the current page with the selected revision. Earlier revisions remain in the history."
-msgstr ""
+msgstr "Detta ersätter den aktuella sidan med den valda versionen. Tidigare versioner finns kvar i historiken."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:11
 msgid "This will overwrite your page with the contents of the backup file."
@@ -10142,7 +10142,7 @@ msgstr "ladda ner filer"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:43
 msgid "j M Y"
-msgstr ""
+msgstr "j M Y"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:15
 msgid "this backup is in progress"
@@ -18293,7 +18293,7 @@ msgstr "Flera koder kan läggas till samtidigt, åtskilda med kommatecken."
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:10
 msgid "No indexing"
-msgstr ""
+msgstr "Ingen indexering"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:60
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:62
@@ -18312,7 +18312,7 @@ msgstr "Sidans slug"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:9
 msgid "Page slug, search title and description"
-msgstr ""
+msgstr "Sidans slug, söktitel och beskrivning"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:37
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:39
@@ -18633,7 +18633,7 @@ msgstr "Tack för att du registrerade dig. Bekräfta din e-postadress för att a
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:47
 msgid "The code is incorrect or expired. After five failed attempts, request a new code."
-msgstr ""
+msgstr "Koden är felaktig eller har gått ut. Begär en ny kod efter fem misslyckade försök."
 
 #: zotonic_mod_signup/src/controllers/controller_signup.erl:680
 msgid "The email address you entered does not match the email address you provided in the previous step. Please check your input and try again."
@@ -18667,7 +18667,7 @@ msgstr "För att registrera dig måste du godkänna användarvillkoren och sekre
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:111
 #: zotonic_mod_signup/src/controllers/controller_signup.erl:727
 msgid "Too many code requests. Please try again later."
-msgstr ""
+msgstr "Alltför många kodförfrågningar. Försök igen senare."
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:51
 msgid "Too many tries, you can try to signup again in an hour."
@@ -19633,11 +19633,11 @@ msgstr "Det fylldes i för:"
 
 #: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_upload.tpl:27
 msgid "JPEG, PNG, GIF or WebP"
-msgstr ""
+msgstr "JPEG, PNG, GIF eller WebP"
 
 #: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_upload.tpl:28
 msgid "JPEG, PNG, GIF, WebP, PDF, plain text or CSV"
-msgstr ""
+msgstr "JPEG, PNG, GIF, WebP, PDF, ren text eller CSV"
 
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:65
 msgid "Jump to a question on a next page."
@@ -19870,7 +19870,7 @@ msgstr "Person"
 
 #: zotonic_mod_survey/src/mod_survey.erl:1640
 msgid "Please check your uploads. Include all required files and use a supported file type and size."
-msgstr ""
+msgstr "Kontrollera dina uppladdningar. Se till att alla nödvändiga filer finns med och att filtypen och filstorleken uppfyller kraven."
 
 #: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:121
 #: zotonic_mod_survey/src/mod_survey.erl:566
