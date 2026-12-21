@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-21 11:15\n"
+"PO-Revision-Date: 2026-12-21 11:33\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "MIME-Version: 1.0\n"
@@ -145,7 +145,7 @@ msgstr "원격 리소스 URL을 가져올 수 없습니다."
 
 #: zotonic_core/src/support/z_validation.erl:179
 msgid "Could not validate the form. Please check the files and try again."
-msgstr "양식 검증이 실패했습니다. 파일을 확인한 후 다시 시도해 주세요."
+msgstr "양식을 검증하지 못했습니다. 파일을 확인한 후 다시 시도해 주세요."
 
 #: zotonic_core/src/support/z_validation.erl:74
 msgid "Does not match."
@@ -285,7 +285,7 @@ msgstr "ACL 규칙 파일"
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:139
 msgid "ACL rules imported."
-msgstr "ACL 규칙이 가져왔습니다."
+msgstr "ACL 규칙을 가져왔습니다."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:4
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:12
@@ -1939,7 +1939,7 @@ msgstr "뒤로"
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:17
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:18
 msgid "Back to Content"
-msgstr "본문으로 돌아가기"
+msgstr "콘텐츠로 돌아가기"
 
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:25
 msgid "Background work"
@@ -2853,7 +2853,7 @@ msgstr "연결을 따라가서 모두 가져오기(심층 복사)."
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "From"
-msgstr "출처:"
+msgstr "시작"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:84
 msgid "Full width"
@@ -3015,7 +3015,7 @@ msgstr "가져오기"
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:3
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:85
 msgid "Incoming"
-msgstr "수신"
+msgstr "들어오는 연결"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:78
 msgid "Indexed by search engines"
@@ -3494,7 +3494,7 @@ msgstr "연결된 이미지가 없습니다."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 msgid "No dates set"
-msgstr "일정이 정해지지 않았습니다"
+msgstr "설정된 날짜 없음"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_meta_features.tpl:23
 msgid "No features are enabled for this meta-resource."
@@ -4160,7 +4160,7 @@ msgstr "저장 &amp; 보기"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:28
 msgid "Save and duplicate…"
-msgstr "… 저장 및 복제"
+msgstr "저장 후 복제…"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:97
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:99
@@ -4352,7 +4352,7 @@ msgstr "메모 전체 보기"
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:12
 msgid "Show incoming and outgoing connections"
-msgstr "수신 및 발신 연결 표시"
+msgstr "들어오는 연결과 나가는 연결 표시"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:55
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:56
@@ -5065,7 +5065,7 @@ msgstr "저장되지 않은 변경 사항"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "Until"
-msgstr "~까지"
+msgstr "종료"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
@@ -5263,7 +5263,7 @@ msgstr "상태 보기"
 
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:5
 msgid "View the original page and import details"
-msgstr "원본 페이지 보기 및 세부 정보 가져오기"
+msgstr "원본 페이지 및 가져오기 세부 정보 보기"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:7
@@ -5339,7 +5339,7 @@ msgstr "같은 이름으로 저장한 검색이 이미 있습니다."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:8
 msgid "You are editing system content ({category})."
-msgstr "현재 시스템 콘텐츠({category} )를 편집하고 있습니다."
+msgstr "현재 시스템 콘텐츠({category})를 편집하고 있습니다."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:6
 msgid "You are editing the Site Administrator account."
@@ -6810,7 +6810,7 @@ msgstr "사람에게 자격 증명을 추가하면 사용자가 됩니다. 사�
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:8
 msgid "You"
-msgstr "당신"
+msgstr "본인"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:126
 msgid "You are not allowed to create the person page."
@@ -6880,7 +6880,7 @@ msgstr "새 비밀번호가 너무 짧거나 충분히 강력하지 않습니다
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:3
 msgid "Your user account"
-msgstr "사용자 계정"
+msgstr "내 사용자 계정"
 
 #: zotonic_mod_admin_identity/priv/templates/email_admin_new_user.tpl:20
 msgid "Your username is:"
@@ -9549,7 +9549,7 @@ msgstr "관리자 백업"
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:46
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:74
 msgid "After"
-msgstr "~ 이후"
+msgstr "변경 후"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:88
 msgid "After the page has been restored, you will be redirected to the edit page."
@@ -9590,11 +9590,11 @@ msgstr "백업"
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:45
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:73
 msgid "Before"
-msgstr "그 전에는"
+msgstr "변경 전"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:53
 msgid "Block"
-msgstr "차단"
+msgstr "블록"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:17
 msgid "Blocks"
@@ -9631,7 +9631,7 @@ msgstr "클라우드 파일 저장소가 활성화되었습니다. 로컬 파일
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:29
 msgid "Compare with"
-msgstr "다음과 비교해 보세요"
+msgstr "비교 대상"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:7
 msgid "Compare with the current version"
@@ -9774,7 +9774,7 @@ msgstr "미디어 파일은 파일 저장소에서 삭제되지 않은 경우에
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:56
 msgid "Moved from {from} to {to}"
-msgstr "{from} 에서 다음 위치로 이동됨: {to}"
+msgstr "{from}에서 {to}(으)로 이동됨"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:66
 msgid "No backups present."
@@ -9811,7 +9811,7 @@ msgstr "원본"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:85
 msgid "Outgoing"
-msgstr "발신"
+msgstr "나가는 연결"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:60
 msgid "Page content"
@@ -9848,7 +9848,7 @@ msgstr "삭제됨"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:13
 msgid "Restore an earlier revision"
-msgstr "이전 버전을 복원하기"
+msgstr "이전 버전 복원"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:34
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:37
@@ -9870,12 +9870,12 @@ msgstr "페이지 복원"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:17
 msgid "Restore page…"
-msgstr "… 페이지 복원"
+msgstr "페이지 복원…"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:12
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:93
 msgid "Restore revision"
-msgstr "리비전 복원"
+msgstr "버전 복원"
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:11
 msgid "Restoring this version can replace the media currently attached to the page."
@@ -9883,7 +9883,7 @@ msgstr "이 버전을 복원하면 현재 해당 페이지에 연결된 미디�
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:52
 msgid "Retention"
-msgstr "유지율"
+msgstr "보관 기간"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_content_publish.tpl:6
 msgid "Revert to an earlier revision of this page."
@@ -9936,7 +9936,7 @@ msgstr "콘텐츠 그룹 선택"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:34
 msgid "Select a revision"
-msgstr "수정 내역 선택"
+msgstr "버전 선택"
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:118
 msgid "Select valid replacements for the missing references before restoring this page."
@@ -10030,7 +10030,7 @@ msgstr "이 버전의 원본 파일은 더 이상 사용할 수 없습니다. �
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_revision_panel.tpl:2
 msgid "The requested revision is unavailable. Select another revision."
-msgstr "요청하신 개정판은 사용할 수 없습니다. 다른 개정판을 선택해 주세요."
+msgstr "요청한 버전을 사용할 수 없습니다. 다른 버전을 선택해 주세요."
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:8
 msgid "The saved preview image for this version is no longer available."
@@ -10038,11 +10038,11 @@ msgstr "이 버전에 대해 저장된 미리보기 이미지는 더 이상 확�
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:41
 msgid "This is the only available revision."
-msgstr "이것이 유일하게 이용 가능한 개정판입니다."
+msgstr "사용 가능한 버전은 이 버전뿐입니다."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:12
 msgid "This replaces the current page with the selected revision. Earlier revisions remain in the history."
-msgstr "이 기능은 현재 페이지를 선택한 수정 버전으로 대체합니다. 이전 수정 버전들은 기록에 그대로 남아 있습니다."
+msgstr "현재 페이지가 선택한 버전으로 대체됩니다. 이전 버전은 기록에 남습니다."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:11
 msgid "This will overwrite your page with the contents of the backup file."
