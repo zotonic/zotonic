@@ -13,6 +13,7 @@ passkey_test_() ->
             {registration, fun registration/3},
             {signup_challenges, fun signup_challenges/3},
             {management, fun management/3},
+            {identity_widget, fun identity_widget/3},
             {login, fun login/3},
             {login_policy, fun login_policy/3},
             {second_factor, fun second_factor/3},
@@ -27,6 +28,7 @@ passkey_test_() ->
             {password_revocation_race, fun password_revocation_race/3},
             {registration_recovery_race, fun registration_recovery_race/3},
             {factor_invalidation, fun factor_invalidation/3},
+            {recovery_sessions, fun recovery_sessions/3},
             {admin_recovery, fun admin_recovery/3},
             {verified_reminders, fun verified_reminders/3},
             {totp_replay, fun totp_replay/3},
@@ -158,6 +160,28 @@ acl(A, B, C) ->
     ?assertEqual({error,unknown_path}, m_auth_passkey:m_get([<<"lookup">>], undefined, A)),
     ok = m_identity:delete_username(z_acl:user(A), z_acl:logon(1, C)),
     ?assertEqual({error,eacces}, m_auth_passkey:list(A)).
+
+identity_widget(A, B, C) ->
+    User = z_acl:user(A),
+    Admin = session(z_acl:logon(1, C)),
+    Render = fun(Ctx) ->
+        {Html, _} = z_template:render_to_iolist("_admin_edit_sidebar_identity_live.tpl", [{id, User}], Ctx),
+        iolist_to_binary(Html)
+    end,
+    Links = fun(Ctx) -> binary:matches(Render(Ctx), <<"/logon/passkeys">>) end,
+    ?assertEqual([], Links(Admin)),
+    {ok, Handle} = m_auth_passkey:user_handle(A),
+    {ok, Row} = m_auth_passkey:insert(credential(Handle, <<"widget">>), <<"Phone">>, A),
+    ?assertMatch([_], Links(A)),
+    ?assertEqual(nomatch, binary:match(Render(A), <<"/logon/passkeys/revoke/">>)),
+    ?assertEqual([], Links(B)),
+    ?assertEqual([], Links(z_acl:set_read_only(true, A))),
+    ?assertEqual([], Links(z_acl:set_read_only(true, Admin))),
+    ?assertMatch([_], Links(Admin)),
+    Revoke = <<"/logon/passkeys/revoke/", (integer_to_binary(User))/binary>>,
+    ?assertNotEqual(nomatch, binary:match(Render(Admin), Revoke)),
+    ok = m_auth_passkey:revoke(Row, A),
+    ?assertEqual([], Links(Admin)).
 
 disabled(A, _B, C) ->
     {ok, H} = m_auth_passkey:user_handle(A),
@@ -940,6 +964,26 @@ assert_signed_out({Cookie, Auto, Once}, S) ->
     ?assertMatch({error, _}, z_authentication_tokens:decode_autologon_token(Auto, S)),
     ?assertMatch({error, _}, z_authentication_tokens:decode_onetime_token(Once, S)).
 
+recovery_sessions(A, B, C) ->
+    User = z_acl:user(A),
+    Admin = session(z_acl:logon(1, C)),
+    Options = fun(Opts) -> z_context:set(auth_options, Opts, Admin) end,
+    Allowed = [Options(#{auth_service => Service}) ||
+               Service <- [<<"username_pw">>, <<"passkey">>, <<"autologon_cookie">>]]
+        ++ [Options(#{auth_service => <<"sudo">>, sudo_user_id => 1})],
+    Denied = [B, C, z_acl:sudo(Admin), z_acl:set_read_only(true, Admin),
+              Options(#{auth_service => <<"sudo">>}),
+              Options(#{auth_service => <<"sudo">>, sudo_user_id => z_acl:user(B)}),
+              Options(#{auth_service => <<"passkey">>, sudo_user_id => z_acl:user(B)})],
+    Check = fun(Actor, Expected) ->
+        ?assertEqual(Expected, m_auth_passkey:can_revoke(User, Actor)),
+        ?assertEqual(Expected, m_auth2fa:is_allowed_reset(User, Actor))
+    end,
+    [Check(Actor, true) || Actor <- Allowed],
+    [Check(Actor, false) || Actor <- Denied],
+    ?assertNot(m_authentication:can_admin_recover(User, A)),
+    ?assertNot(m_authentication:can_admin_recover(1, Admin)).
+
 admin_recovery(A, B, C) ->
     User = z_acl:user(A),
     Admin = session(z_acl:logon(1, C)),
@@ -956,9 +1000,14 @@ admin_recovery(A, B, C) ->
     [ ?assertEqual({error, eacces}, Send(Request, Denied)) || Denied <- [
         session(C), session(B), S, z_acl:sudo(B), z_acl:logon(1, C), z_acl:set_read_only(true, Admin),
         z_context:set(auth_options, #{sudo_user_id => User}, Admin),
-        z_context:set(auth_options, #{auth_service => <<"autologon_cookie">>}, Admin)
+        z_context:set(auth_options, #{auth_service => <<"sudo">>}, Admin)
     ] ],
+    Remembered = z_context:set(peer_ip, {127,0,0,1},
+        z_context:set(auth_options, #{auth_service => <<"autologon_cookie">>}, Admin)),
     ?assertEqual({error, reauthenticate}, Send(Request, Admin)),
+    ?assertEqual({error, reauthenticate}, Send(Request, Remembered)),
+    ?assertMatch({error, _}, Send(Request#{<<"password">> => <<"admin">>, <<"confirm">> => false}, Remembered)),
+    ?assertEqual({error, reauthenticate}, Send(Request#{<<"password">> => <<"incorrect">>}, Remembered)),
     ?assertEqual({error, eacces}, Send(Request#{<<"user_id">> => 1}, Admin)),
     ?assertMatch({ok, [_, _]}, m_auth_passkey:list(S)),
     Email = <<"passkey-recovery@example.test">>,
@@ -967,7 +1016,8 @@ admin_recovery(A, B, C) ->
     ok = meck:new(z_email, [passthrough, no_link]),
     try
         ok = meck:expect(z_email, sendq_render, fun(_, _, _, _) -> {ok, <<"mock">>} end),
-        ?assertEqual({ok, #{revoked => 2}}, z_auth_passkey_recovery:admin_revoke(User, Admin)),
+        ?assertEqual({ok, #{revoked => 2}}, Send(Request#{<<"password">> => <<"admin">>}, Remembered)),
+        ?assertEqual({error, reauthenticate}, Send(Request, Remembered)),
         ?assertEqual({error, enoent}, z_auth_passkey_recovery:admin_revoke(User, Admin)),
         ?assert(meck:called(z_email, sendq_render,
              [Email, "email_passkey_changed.tpl", [{passkey_action, admin_revoked}], '_'])),
@@ -1198,17 +1248,29 @@ admin_totp(A, _, C) ->
         end,
         ?assertNot(m_auth2fa:is_allowed_reset(User, z_acl:set_read_only(true, Admin))),
         ?assertNot(m_auth2fa:is_allowed_reset(User, z_context:set(auth_options, #{sudo_user_id => 2}, Admin))),
-        ?assert(Submit(#{}, Admin)),
-        ?assert(Submit(#{<<"password">> => <<"admin">>}, Admin)),
-        ?assert(Submit(#{<<"password">> => <<"incorrect">>, <<"passcode">> => totp(Secret)}, Admin)),
+        Returned = z_context:set(auth_options, #{auth_service => <<"sudo">>, sudo_user_id => 1}, Admin),
+        Confirm = #{<<"confirm_removal">> => <<"1">>},
+        ?assert(Submit(#{<<"password">> => <<"admin">>, <<"passcode">> => totp(Secret)}, Returned)),
+        ?assert(Submit(Confirm, Returned)),
+        ?assert(Submit(Confirm#{<<"password">> => <<"admin">>}, Returned)),
+        ?assert(Submit(Confirm#{<<"password">> => <<"incorrect">>, <<"passcode">> => totp(Secret)}, Returned)),
         {_, _} = assertion_key(A, C),
+        Revoke = fun(Proof) ->
+            Request = Proof#{<<"cmd">> => <<"admin_revoke">>, <<"user_id">> => User, <<"confirm">> => true},
+            z_auth_passkey_manage:handle(Request, <<"https://localhost">>, Returned)
+        end,
+        ?assertEqual({error, reauthenticate}, Revoke(#{<<"password">> => <<"admin">>})),
         Email = <<"totp-reset@example.test">>,
         {ok, User} = m_rsc:update(User, #{email => Email}, Admin),
         ok = m_identity:set_verified(User, email, Email, Admin),
         ok = meck:new(z_email, [passthrough, no_link]),
         try
             ok = meck:expect(z_email, sendq_render, fun(_, _, _, _) -> {ok, <<"mock">>} end),
-            ?assertNot(Submit(#{<<"password">> => <<"admin">>, <<"passcode">> => totp(Secret)}, Admin)),
+            Proof = #{<<"password">> => <<"admin">>, <<"passcode">> => totp(Secret)},
+            ?assertNot(Submit(maps:merge(Confirm, Proof), Returned)),
+            %% The same proof cannot authorize revocation after a TOTP reset.
+            ?assertEqual({error, reauthenticate}, Revoke(Proof)),
+            ?assertMatch({ok, [_]}, m_auth_passkey:list(A)),
             ?assert(meck:called(z_email, sendq_render,
                 [Email, "email_passkey_changed.tpl", [{passkey_action, totp_reset}], '_']))
         after

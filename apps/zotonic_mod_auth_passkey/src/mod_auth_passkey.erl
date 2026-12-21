@@ -32,7 +32,8 @@ the verified primary email address.
 Enable `mod_authentication` and **Passkeys** (`mod_auth_passkey`) in the site
 module manager. Use a single canonical HTTPS hostname. Behind a reverse proxy,
 check the external scheme, hostname, port and client IP seen by Zotonic.
-Visit **Sessions → Manage passkeys** from a regular signed-in session. Register
+Open **Manage passkeys** from Sessions or your own **Username / password**
+widget. The dialog keeps the current page open. Register
 a key, sign out and test it in a fresh browser session before wider rollout.
 Keep an independent recovery route. The built-in admin account is excluded.
 
@@ -112,12 +113,17 @@ primary addresses.
 
 For a lost device, verify the owner through your site's recovery procedure.
 If they can still sign in, they can remove a specific key in Manage passkeys.
-For suspected compromise, open the person's edit sidebar, choose **Revoke all
-passkeys**, confirm the account, and enter your own password and any required
-TOTP code. Check the authentication audit log and the verified notification
-address. Revocation on the site does not delete copies on a device.
-Enrollment, renaming and listing remain owner-only. A switched user, read-only
-session or remember-me login cannot authorize changes.
+For suspected compromise, open **Username / password** in the person's edit
+sidebar. Choose **Revoke all passkeys**, confirm the account, and enter your
+own password and any required TOTP code. Check the authentication audit log
+and the verified notification address. Revocation on the site does not delete
+copies on a device.
+Enrollment, renaming and listing remain owner-only. A remembered session
+cannot manage its own passkeys. For administrative recovery, a remembered
+administrator or one who has switched back to their own account can confirm
+each action with their password and any required TOTP. This leaves their
+session unchanged. Impersonated, read-only and elevated contexts cannot
+perform administrative recovery.
 
 ### Recovery settings and monitoring
 

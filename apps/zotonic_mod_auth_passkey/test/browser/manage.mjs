@@ -99,7 +99,8 @@ async function chromePage(chrome, origin) {
             await send("Target.disposeBrowserContext", {browserContextId});
         };
     };
-    return {evaluate, visit, switchContext};
+    const expireSession = () => page("Network.deleteCookies", {name: "z.auth", url: origin + "/"});
+    return {evaluate, visit, switchContext, expireSession};
 }
 
 function totp(key, step) {
@@ -126,7 +127,7 @@ async function test(browser, profile, {origin, username, password, totpKey, reco
         return totp(Buffer.from(totpKey, "base64"), step);
     };
     assert.match(origin, /^https:\/\/localhost(:\d+)?$/);
-    const {evaluate, visit, switchContext} = firefox
+    const {evaluate, visit, switchContext, expireSession} = firefox
         ? await firefoxPage(profile, origin)
         : await chromePage(browser, origin);
     await visit("/robots.txt");
@@ -229,14 +230,25 @@ async function test(browser, profile, {origin, username, password, totpKey, reco
         assert.ok(owner > 1);
         return owner;
     };
-    const adminLogin = async () => {
-        assert.equal(await evaluate(async () => {
+    const adminLogin = async (remember = false) => {
+        assert.equal(await evaluate(async remember => {
             const response = await fetch("/zotonic-auth", {
                 method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
-                body: JSON.stringify({cmd: "logon", username: "admin", password: "admin"})
+                body: JSON.stringify({cmd: "logon", username: "admin", password: "admin", setautologon: remember})
             });
             return (await response.json()).user_id;
-        }), 1);
+        }, remember), 1);
+        if (remember) {
+            await expireSession();
+            assert.equal((await auth("status"))[2], "autologon_cookie");
+        }
+    };
+    const waitFor = async selector => {
+        for (let i = 0; i < 120; i++) {
+            if (await evaluate(s => !!document.querySelector(s), selector).catch(() => false)) return;
+            await delay(100);
+        }
+        throw new Error("Missing " + selector);
     };
     const recovery = async recover => {
         const path = "/logon/passkeys/revoke/" + recover;
@@ -279,20 +291,27 @@ async function test(browser, profile, {origin, username, password, totpKey, reco
             assert.ok(attempts.includes("unknown_code"));
             assert.equal(await submitReset(), "unknown_code");
         } else {
-            await adminLogin();
-            await visit(path);
-            await evaluate(() => {
+            await adminLogin(!signup);
+            await visit("/admin/edit/" + recover);
+            const before = await evaluate(() => performance.timeOrigin);
+            const revoke = 'a[href$="' + path + '"]';
+            await waitFor(revoke);
+            await evaluate(selector => document.querySelector(selector).click(), revoke);
+            await waitFor("#passkey-recovery[data-dialog]");
+            const revokeWith = password => evaluate(password => {
                 const form = document.querySelector("#passkey-recovery");
-                document.querySelector("#recovery-password").value = "admin";
+                document.querySelector("#recovery-password").value = password;
                 if (form.checkValidity()) throw new Error("Missing required confirmation");
                 document.querySelector("#recovery-confirm").click();
                 form.requestSubmit();
-            });
-            for (let i = 0; i < 100; i++) {
-                await delay(100);
-                if (await evaluate(() => !document.querySelector("#recovery-done").hidden)) break;
-            }
-            assert.equal(await evaluate(() => document.querySelector("#recovery-done").hidden), false);
+            }, password);
+            await revokeWith("incorrect");
+            await waitFor("#recovery-error:not(:empty)");
+            assert.ok(await evaluate(selector => !!document.querySelector(selector), revoke));
+            await revokeWith("admin");
+            await waitFor("body:not(:has(#passkey-recovery)):not(:has(" + revoke + "))");
+            assert.equal(await evaluate(() => performance.timeOrigin), before);
+            assert.equal((await auth("status"))[2], signup ? "username_pw" : "autologon_cookie");
         }
         assert.equal((await auth("status"))[0], true);
         if (resumeLogin) {
@@ -353,28 +372,33 @@ async function test(browser, profile, {origin, username, password, totpKey, reco
                 field.value = name === "surprefix" ? "de" : "Tester";
             }
         }, unsupported);
-        if (!unsupported && (fallback || !firefox && !mandatory)) {
+        const roundTrip = !fallback && !firefox && !mandatory;
+        if (!unsupported && (fallback || roundTrip)) {
             await evaluate(() => document.querySelector("#signup-use-password").click());
             await wait("#signup_form_step3 #password");
             if (!fallback) {
-                await evaluate(() => document.querySelector("#signup-use-passkey").click());
+                await evaluate(() => {
+                    const form = document.querySelector("#signup_form_step3");
+                    if (form.elements.name_first.value !== "Tester") throw new Error("Lost first name on password form");
+                    form.elements.name_first.value = "Edited";
+                    form.querySelector("#signup-use-passkey").click();
+                });
                 await wait("#signup-create-passkey");
             }
         }
-        await evaluate(password => {
+        await evaluate((password, firstName) => {
             const form = document.querySelector("#signup_form_step3");
             if (password && !form.elements.password.required) throw new Error("Password must be required");
             if (password) form.elements.password.value = password;
             else if (form.elements.password) throw new Error("Unexpected password input");
-            for (const name of ["name_first", "surprefix", "name_surname"]) {
-                if (form.elements[name] && form.elements[name].value !== (name === "surprefix" ? "de" : "Tester")) {
-                    throw new Error("Lost " + name + " when switching methods");
-                }
+            const expected = {name_first: firstName, surprefix: "de", name_surname: "Tester"};
+            for (const [name, value] of Object.entries(expected)) {
+                if (form.elements[name]?.value !== value) throw new Error("Lost " + name + " when switching methods");
             }
             if (!form.elements.signup_tos_agree.required) throw new Error("Missing terms");
             form.elements.signup_tos_agree.click();
             if (!password) document.querySelector("#signup-create-passkey").click();
-        }, fallback ? password : null);
+        }, fallback ? password : null, roundTrip ? "Edited" : "Tester");
         if (!fallback) await wait("#signup-passkey-ready:not([hidden])");
         await evaluate(() => document.querySelector("#signup_form_step3").requestSubmit());
         if (mandatory) {
@@ -448,15 +472,31 @@ async function test(browser, profile, {origin, username, password, totpKey, reco
     });
     await change("add", "Browser key");
     assert.equal(await evaluate(() => sessionStorage.getItem("replay")), "invalid_challenge");
-    await change("rename", "Key <test> & laptop");
+    assert.ok(await evaluate(() => {
+        const list = document.querySelector("#passkey-manager .list-group");
+        return document.querySelector("#passkey-add").getBoundingClientRect().top > list.getBoundingClientRect().bottom;
+    }), "Missing spacing above Add a passkey");
+    if (!totpKey && !recover && !reset) {
+        await visit("/logon/sessions");
+        const before = await evaluate(() => {
+            document.querySelector('a[href*="/logon/passkeys"]').click();
+            return performance.timeOrigin;
+        });
+        await waitFor("#passkey-dialog #passkey-add:enabled");
+        await evaluate(password => {
+            document.querySelector('#passkey-dialog [data-action="rename"]').click();
+            document.querySelector("#passkey-name").value = "Key <test> & laptop";
+            document.querySelector("#passkey-password").value = password;
+            document.querySelector("#passkey-manager").dataset.old = "true";
+            document.querySelector("#passkey-form").requestSubmit();
+        }, password);
+        await waitFor("#passkey-dialog #passkey-manager:not([data-old]) #passkey-add:enabled");
+        assert.equal(await evaluate(() => performance.timeOrigin), before);
+        assert.equal(await evaluate(() => document.querySelector("#passkey-dialog h3").textContent), "Key <test> & laptop");
+    } else {
+        await change("rename", "Key <test> & laptop");
+    }
     if (totpKey) {
-        const waitFor = async selector => {
-            for (let i = 0; i < 120; i++) {
-                if (await evaluate(s => !!document.querySelector(s), selector).catch(() => false)) return;
-                await delay(100);
-            }
-            throw new Error("Missing " + selector);
-        };
         await openLogin();
         await waitFor("#logon_form #username");
         const twoSteps = await evaluate(username => {
@@ -496,6 +536,16 @@ async function test(browser, profile, {origin, username, password, totpKey, reco
         const restore = await switchContext();
         await visit("/robots.txt");
         await adminLogin();
+        const switchTo = id => evaluate(async id => {
+            const response = await fetch("/zotonic-auth", {
+                method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
+                body: JSON.stringify({cmd: "switch_user", user_id: id})
+            });
+            const status = await response.json();
+            return [status.user_id, status.options?.sudo_user_id, status.options?.auth_service];
+        }, id);
+        assert.deepEqual(await switchTo(owner), [owner, 1, "sudo"]);
+        assert.deepEqual(await switchTo(1), [1, 1, "sudo"]);
         await visit("/admin/edit/" + owner);
         await waitFor("#auth2fa button");
         await evaluate(() => document.querySelector("#auth2fa button").click());
@@ -503,13 +553,16 @@ async function test(browser, profile, {origin, username, password, totpKey, reco
         const submit = password => evaluate(password => {
             const form = document.querySelector("[data-auth2fa-remove]");
             form.elements.password.value = password;
+            if (!form.elements.confirm_removal.required) throw new Error("Missing removal confirmation");
+            form.elements.confirm_removal.checked = true;
             form.requestSubmit();
         }, password);
         await submit("incorrect");
         await waitFor("[data-auth2fa-remove] .text-danger:not([style*='none'])");
         await submit("admin");
         await waitFor("body:not(:has([data-auth2fa-remove]))");
-        assert.equal((await auth("status"))[0], true);
+        await waitFor("#auth2fa:not(:has(button))");
+        assert.equal((await auth("status"))[2], "sudo");
         await restore();
         assert.equal((await auth("status"))[0], false, "Owner session survived TOTP reset");
         return;

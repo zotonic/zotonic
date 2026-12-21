@@ -1,5 +1,5 @@
 <div class="form-group">
-    <p>{_ Use your device’s screen lock or security key to sign up. Keep access to your verified email for account recovery. _}</p>
+    <p class="help-block">{_ Use your device’s screen lock or security key to sign up. Keep access to your verified email for account recovery. _}</p>
     <input type="hidden" name="signup_credential" id="signup-credential">
     <button class="btn btn-primary" type="button" id="signup-create-passkey"
             data-options="{{ passkey_options|escape }}">{_ Create passkey _}</button>

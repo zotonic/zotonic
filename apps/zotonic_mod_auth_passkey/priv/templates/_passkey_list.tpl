@@ -1,7 +1,7 @@
 <section id="passkey-manager" class="row" data-api="{% url passkey_api %}">
-    <div class="col-md-7">
+    <div class="{% if in_dialog %}col-12 col-xs-12{% else %}col-md-7{% endif %}">
         <p>{_ A passkey lets you use your device’s screen lock or a security key to verify your identity. _}</p>
-        <div class="list-group">
+        <div class="list-group mb-3">
             {% for key in m.auth_passkey.list %}
                 <div class="list-group-item" data-id="{{ key.id }}">
                     <h3 class="list-group-item-heading">{{ key.name|escape }}</h3>
@@ -15,11 +15,11 @@
                 <p class="text-muted">{_ You have no passkeys yet. _}</p>
             {% endfor %}
         </div>
-        <button id="passkey-add" type="button" class="btn btn-primary" data-action="add" disabled>{_ Add a passkey _}</button>
+        <button id="passkey-add" type="button" class="btn btn-primary mb-3" data-action="add" disabled>{_ Add a passkey _}</button>
         <p id="passkey-unsupported" class="help-block">{_ Adding passkeys requires a compatible browser and a secure connection. _}</p>
         <noscript>{_ Enable JavaScript to manage passkeys. _}</noscript>
     </div>
-    <div class="col-md-5">
+    <div class="{% if in_dialog %}col-12 col-xs-12{% else %}col-md-5{% endif %}">
         <form id="passkey-form" class="well" hidden method="post" action="{% url passkey_api %}">
             <h2 class="h4" id="passkey-title"></h2>
             <p id="passkey-warning" hidden>{_ Removing this passkey prevents its use here. You may also need to delete it from your device or password manager. _}</p>

@@ -26,6 +26,12 @@
 -moduledoc("
 Two-factor authentication module adding TOTP setup, verification flows, and related auth checks.
 
+An identity administrator with edit permission can remove another user's
+TOTP after confirming the target and entering their own password and any
+required passcode. This closes the target's sessions. Remembered sessions
+and administrators who have switched back to their own account can use
+this dialog. Each removal requires a new confirmation.
+
 
 Accepted Events
 ---------------
@@ -188,13 +194,11 @@ observe_admin_menu(#admin_menu{}, Acc, Context) ->
 confirm_removal(Id, Id, Context) ->
     Code = z_convert:to_binary(z_context:get_q(<<"passcode">>, Context)),
     m_auth2fa:is_valid_totp(Id, Code, Context);
-confirm_removal(_, _, Context) ->
+confirm_removal(Target, _, Context) ->
     Request = #{<<"password">> => z_context:get_q(<<"password">>, Context),
                 <<"passcode">> => z_context:get_q(<<"passcode">>, Context, <<>>)},
-    case m_authentication:reauthenticate(Request, Context) of
-        {ok, _} -> true;
-        _ -> false
-    end.
+    z_context:get_q(<<"confirm_removal">>, Context) =:= <<"1">>
+        andalso m_authentication:confirm_admin_recovery(Target, Request, Context) =:= ok.
 
 %% @doc Check the 2FA code, called after password check passed.
 observe_auth_postcheck(#auth_postcheck{service = username_pw, service_props = #{second_factor := passkey}}, _) ->

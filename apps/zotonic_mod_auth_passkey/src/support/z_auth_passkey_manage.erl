@@ -9,10 +9,10 @@
 -spec handle(map(), binary(), z:context()) -> {ok, map()} | {error, term()}.
 handle(#{<<"cmd">> := <<"admin_revoke">>, <<"user_id">> := User,
          <<"confirm">> := true} = Request, _, Context) ->
-    case mod_auth_passkey:has_session(Context) andalso m_auth_passkey:can_revoke(User, Context) of
+    case mod_auth_passkey:has_session(Context) of
         true ->
             maybe
-                {ok, _} ?= m_authentication:reauthenticate(Request, Context),
+                ok ?= m_authentication:confirm_admin_recovery(User, Request, Context),
                 z_auth_passkey_recovery:admin_revoke(User, Context)
             end;
         false -> {error, eacces}

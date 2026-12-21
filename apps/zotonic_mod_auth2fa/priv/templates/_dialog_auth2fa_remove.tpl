@@ -4,7 +4,7 @@
             postback={auth2fa_remove
                 id=id
                 onerror=[
-                    {script script="$('#passcode').select();"},
+                    {script script="$('[data-auth2fa-remove] input[type=password], [data-auth2fa-remove] input[name=passcode]').val('');"},
                     {show target=#error}
                 ]
             }
@@ -12,7 +12,8 @@
     %}
     <form data-auth2fa-remove method="post" action="postback" id="{{ #rmcode }}">
         {% if id != m.acl.user %}
-            <p>{_ Confirm your own credentials to remove two-factor authentication from this account. _}</p>
+            <p>{_ Account _} <strong>{{ m.rsc[id].title|escape }}</strong> (#{{ id }})</p>
+            <p>{_ Enter your own credentials. Removing two-factor authentication signs this user out on all devices and cancels outstanding password reset links. _}</p>
             <div class="form-group">
                 <label for="{{ #password }}">{_ Your administrator password _}</label>
                 <input class="form-control" type="password" id="{{ #password }}" name="password"
@@ -24,6 +25,11 @@
                 <label for="passcode">{_ Your two-factor authentication code _}</label>
                 <input class="form-control" type="text" id="passcode" name="passcode"
                        required autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]+">
+            </div>
+        {% endif %}
+        {% if id != m.acl.user %}
+            <div class="checkbox">
+                <label><input type="checkbox" name="confirm_removal" value="1" required> {_ Remove two-factor authentication and sign this user out _}</label>
             </div>
         {% endif %}
         <p class="text-danger" id="{{ #error }}" style="display: none">

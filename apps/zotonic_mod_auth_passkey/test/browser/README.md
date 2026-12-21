@@ -28,8 +28,9 @@ post-login redirect, removal and rejection of the revoked credential. The
 second scenario enables TOTP, registers a passkey and submits the actual
 password form. It checks that the session stays anonymous until a passkey
 from the account's allow list completes the second factor. An administrator
-then tries to clear TOTP with an incorrect password, retries with the correct
-one and checks that the owner session closes. The Erlang tests
+switches to the owner and back, tries to clear TOTP with an incorrect
+password, retries with the correct one and checks that only the owner
+session closes. The Erlang tests
 check the resulting database records. No physical key is needed.
 
 Chrome recovery scenarios use separate browser contexts for the old
@@ -43,9 +44,11 @@ back in with the retained passkey. The test temporarily disables the
 sandbox's external password leak check and restores its previous value.
 
 The administrative test uses the testsandbox's default local administrator
-account. It verifies the owner cannot open the administrative form, requires
-explicit confirmation, then checks that the owner's session and passkey
-stop working while the administrator stays signed in.
+account. It drops the session cookie to exercise remember-me authentication,
+opens the revocation dialog on the edit page and checks explicit confirmation
+and an incorrect password before a successful retry. The owner's session and
+passkey stop working while the administrator keeps the same session type.
+The signup test also exercises this dialog after a direct administrator login.
 
 For Firefox, set `ZOTONIC_PASSKEY_FIREFOX=1` and optionally `FIREFOX_BIN`.
 Use both environment variables to run Chrome and Firefox together. Firefox

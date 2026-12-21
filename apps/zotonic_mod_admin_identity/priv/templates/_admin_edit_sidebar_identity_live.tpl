@@ -6,6 +6,7 @@
                           action={dialog_set_username_password id=id}
                           text=_"Set username / password"
                 %}
+                {% all include "_admin_edit_sidebar_identity_actions.tpl" %}
                 {% if m.acl.is_admin and m.identity[id].is_user and id != m.acl.user %}
                     {% button class="btn btn-default"
                               action={confirm
@@ -17,6 +18,8 @@
             </div>
         </div>
     {% endif %}
+{% else %}
+    {% all include "_admin_edit_sidebar_identity_actions.tpl" %}
 {% endif %}
 
 {% if m.modules.active.mod_translation %}

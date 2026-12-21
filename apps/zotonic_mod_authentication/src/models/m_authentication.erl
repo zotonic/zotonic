@@ -60,6 +60,7 @@ Available Model API Paths
     set_reminder_secret/2,
     get_by_reminder_secret/2,
     can_admin_recover/2,
+    confirm_admin_recovery/3,
     reauthenticate/2,
 
     auth_token/2,
@@ -335,8 +336,9 @@ auth_checked(Username, IsAccepted, Context) when is_binary(Username) ->
     z_notifier:first(#auth_checked{ username = Username, is_accepted = IsAccepted }, Context).
 
 
-%% Recovery of another account requires an enabled identity administrator
-%% in a direct writable session. Callers must also verify fresh credentials.
+%% Eligibility to initiate recovery is separate from authentication.
+%% A remembered session and an administrator who switched back to their
+%% own identity must still supply fresh credentials for each operation.
 -spec can_admin_recover(term(), z:context()) -> boolean().
 can_admin_recover(User, Context) when is_integer(User), User > 1, User =< 2147483647 ->
     Actor = z_acl:user(Context),
@@ -344,12 +346,32 @@ can_admin_recover(User, Context) when is_integer(User), User > 1, User =< 214748
     is_integer(Actor) andalso Actor =/= User
         andalso not z_acl:is_sudo(Context)
         andalso not z_acl:is_read_only(Context)
-        andalso not maps:is_key(sudo_user_id, Options)
-        andalso not lists:member(maps:get(auth_service, Options, undefined), [<<"sudo">>, <<"autologon_cookie">>])
+        andalso is_original_actor(Actor, Options)
         andalso z_auth:is_enabled(Actor, Context)
         andalso z_acl:is_allowed(use, mod_admin_identity, Context)
         andalso z_acl:rsc_editable(User, Context);
 can_admin_recover(_, _) -> false.
+
+is_original_actor(Actor, #{sudo_user_id := Original}) -> Original =:= Actor;
+is_original_actor(_, #{auth_service := <<"sudo">>}) -> false;
+is_original_actor(_, _) -> true.
+
+%% Verify the actor in the request that performs the target operation.
+%% No new cookie, elevated context or reusable proof is issued.
+-spec confirm_admin_recovery(term(), map(), z:context()) -> ok | {error, atom()}.
+confirm_admin_recovery(User, Request, Context) ->
+    case can_admin_recover(User, Context) of
+        true ->
+            Generation = z_auth_generation:snapshot(Context),
+            maybe
+                {ok, _} ?= reauthenticate(Request, Context),
+                case z_auth_generation:valid(z_acl:user(Context), Generation, Context) of
+                    true -> ok;
+                    false -> {error, eacces}
+                end
+            end;
+        false -> {error, eacces}
+    end.
 
 %% Reuse the normal password, rate-limit and TOTP checks. Never forward
 %% client-supplied usernames, account IDs, or TOTP enrollment parameters.
