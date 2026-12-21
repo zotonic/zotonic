@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-21 11:15\n"
+"PO-Revision-Date: 2026-12-21 11:33\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "MIME-Version: 1.0\n"
@@ -626,7 +626,7 @@ msgstr "Quy tắc nội dung dành cho thành viên và người quản lý nhó
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:141
 msgid "Could not import the ACL rules. No changes were saved."
-msgstr ""
+msgstr "Không thể nhập các quy tắc ACL. Không có thay đổi nào được lưu lại."
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:43
 msgid "Could not move to collaboration group."
@@ -786,7 +786,7 @@ msgstr "Nhập phiên bản chỉnh sửa của quy tắc ACL"
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:144
 msgid "Invalid ACL export file."
-msgstr ""
+msgstr "Tệp xuất ACL không hợp lệ."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_publish_buttons.tpl:40
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rules_import.tpl:17
@@ -1606,7 +1606,7 @@ msgstr "Giới thiệu về danh mục"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:12
 msgid "About system content"
-msgstr ""
+msgstr "Giới thiệu về nội dung hệ thống"
 
 #: zotonic_mod_admin/priv/templates/_admin_query_preview.tpl:24
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:220
@@ -1690,7 +1690,7 @@ msgstr "Thêm kết nối đến"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "Add dates"
-msgstr ""
+msgstr "Thêm ngày"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:95
 msgid "Add media content"
@@ -1749,7 +1749,7 @@ msgstr "Quản trị"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:8
 msgid "Admin note"
-msgstr ""
+msgstr "Ghi chú của quản trị viên"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:7
 msgid "Advanced"
@@ -1939,7 +1939,7 @@ msgstr "Quay lại"
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:17
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:18
 msgid "Back to Content"
-msgstr ""
+msgstr "Quay lại nội dung"
 
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:25
 msgid "Background work"
@@ -2000,7 +2000,7 @@ msgstr "Đổi danh mục của trang này"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:43
 msgid "Change time zone"
-msgstr ""
+msgstr "Thay đổi múi giờ"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:25
 msgid "Changing the defaults for"
@@ -2272,7 +2272,7 @@ msgstr "Đã tạo"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:25
 msgid "Created and modified"
-msgstr ""
+msgstr "Được tạo và sửa đổi"
 
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:3
 #: zotonic_mod_backup/priv/templates/admin_backup_deleted.tpl:40
@@ -2351,7 +2351,7 @@ msgstr "Ngày bắt đầu/kết thúc"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:5
 msgid "Dates"
-msgstr ""
+msgstr "Ngày tháng"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:23
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:25
@@ -2638,7 +2638,7 @@ msgstr "Số điện thoại khẩn cấp"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:11
 msgid "Enable mod_ratelimit to limit repeated login attempts, password resets and signup code requests."
-msgstr ""
+msgstr "Kích hoạt mod_ratelimit để giới hạn số lần đăng nhập lặp lại, số lần đặt lại mật khẩu và số lần yêu cầu mã xác nhận đăng ký."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_media_upload_tab_url.tpl:21
 msgid "Enter a URL or embed code. It will be analyzed and you can choose how to import the data."
@@ -2685,7 +2685,7 @@ msgstr "Lỗi, URI bị trùng. Hãy đổi URI."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:5
 msgid "Event dates"
-msgstr ""
+msgstr "Ngày diễn ra sự kiện"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_date_range.tpl:11
 msgid "Every page can have a date range. For example if the page is an event or description of someone’s life."
@@ -2853,7 +2853,7 @@ msgstr "Theo các kết nối và nhập tất cả (sao chép sâu)."
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "From"
-msgstr ""
+msgstr "Từ"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:84
 msgid "Full width"
@@ -2921,7 +2921,7 @@ msgstr "Ẩn"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:10
 msgid "Hidden from search"
-msgstr ""
+msgstr "Ẩn khỏi kết quả tìm kiếm"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:73
 msgid "Hide page from searches (depends on the search query)"
@@ -2992,12 +2992,12 @@ msgstr "Nội dung đã nhập"
 
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:4
 msgid "Imported from {host}"
-msgstr ""
+msgstr "Đã nhập từ {host}"
 
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:10
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:14
 msgid "Imported page"
-msgstr ""
+msgstr "Trang được nhập từ bên ngoài"
 
 #: zotonic_mod_admin/priv/templates/_rsc_import_deleted_options.tpl:7
 #: zotonic_mod_admin/priv/templates/_rsc_import_deleted_options.tpl:9
@@ -3015,7 +3015,7 @@ msgstr "Nhập dữ liệu"
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:3
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:85
 msgid "Incoming"
-msgstr ""
+msgstr "Kết nối đến"
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_bulk_update.tpl:78
 msgid "Indexed by search engines"
@@ -3185,7 +3185,7 @@ msgstr "Chính"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_body.tpl:5
 msgid "Main body text"
-msgstr ""
+msgstr "Nội dung chính"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:5
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:2
@@ -3494,7 +3494,7 @@ msgstr "Không có ảnh được kết nối."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 msgid "No dates set"
-msgstr ""
+msgstr "Chưa có ngày cụ thể"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_meta_features.tpl:23
 msgid "No features are enabled for this meta-resource."
@@ -3627,7 +3627,7 @@ msgstr "Mở bảng"
 
 #: zotonic_mod_admin/priv/templates/_admin_features.category.tpl:20
 msgid "Open the date fields below the title and summary. When off, editors can still expand the dates."
-msgstr ""
+msgstr "Mở các trường ngày tháng bên dưới tiêu đề và phần tóm tắt. Ngay cả khi tính năng này bị tắt, các biên tập viên vẫn có thể mở rộng các trường ngày tháng."
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media_metadata.tpl:15
 msgid "Orientation"
@@ -3663,7 +3663,7 @@ msgstr "Kết nối của trang"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:1
 msgid "Page editor"
-msgstr ""
+msgstr "Trình chỉnh sửa trang"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:29
@@ -3673,7 +3673,7 @@ msgstr "Đường dẫn trang"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_advanced.tpl:9
 msgid "Page path, unique name and URI"
-msgstr ""
+msgstr "Đường dẫn trang, tên duy nhất và URI"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers.tpl:10
 msgid "Page referrers"
@@ -3810,7 +3810,7 @@ msgstr "Các vấn đề"
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:4
 msgid "Proceed with care"
-msgstr ""
+msgstr "Hãy tiến hành một cách cẩn thận"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_protection.tpl:11
 msgid "Protect"
@@ -3834,7 +3834,7 @@ msgstr "Được bảo vệ, không thể xóa"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_access_label.tpl:3
 msgid "Public"
-msgstr ""
+msgstr "Công khai"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_pub_period.tpl:47
 msgid "Publication date of original article"
@@ -4160,7 +4160,7 @@ msgstr "Lưu &amp; xem"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:28
 msgid "Save and duplicate…"
-msgstr ""
+msgstr "Lưu và nhân bản…"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:97
 #: zotonic_mod_admin/priv/templates/_admin_overview_list.tpl:99
@@ -4343,16 +4343,16 @@ msgstr "Hiển thị dưới dạng"
 
 #: zotonic_mod_admin/priv/templates/_admin_features.category.tpl:18
 msgid "Show dates prominently in Content"
-msgstr ""
+msgstr "Làm nổi bật ngày tháng trong phần Nội dung"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_note_inner.tpl:15
 msgid "Show full note"
-msgstr ""
+msgstr "Hiển thị toàn bộ ghi chú"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_edit_sidebar_parts.tpl:12
 msgid "Show incoming and outgoing connections"
-msgstr ""
+msgstr "Hiển thị các kết nối đến và đi"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:55
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:56
@@ -4561,7 +4561,7 @@ msgstr "Địa chỉ dòng 2"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:9
 msgid "Street, city and contact details"
-msgstr ""
+msgstr "Địa chỉ đường phố, thành phố và thông tin liên hệ"
 
 #: zotonic_mod_admin/src/mod_admin.erl:652
 msgid "Structure"
@@ -4789,7 +4789,7 @@ msgstr "Có lỗi trong truy vấn:"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_contains.tpl:4
 msgid "These are the pages in this collection."
-msgstr ""
+msgstr "Đây là các trang trong bộ sưu tập này."
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_dashboard.tpl:23
 msgid "These defaults apply across the site. Group and personal settings take precedence."
@@ -4898,7 +4898,7 @@ msgstr "Đường dẫn này đang được trang khác sử dụng."
 
 #: zotonic_mod_admin/priv/templates/_dialog_admin_edit_source.tpl:3
 msgid "This page was imported from another website."
-msgstr ""
+msgstr "Trang này được nhập từ một trang web khác."
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_preview.tpl:16
 msgid "This query is no longer available."
@@ -5065,7 +5065,7 @@ msgstr "Các thay đổi chưa được lưu"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_publish.tpl:87
 #: zotonic_mod_admin/priv/templates/_admin_edit_dates.tpl:6
 msgid "Until"
-msgstr ""
+msgstr "Đến"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find_results_item.tpl:29
 #: zotonic_mod_admin/priv/templates/_action_dialog_delete_rsc.tpl:2
@@ -5263,7 +5263,7 @@ msgstr "Xem trạng thái"
 
 #: zotonic_mod_admin/priv/templates/_admin_authoritative_info.tpl:5
 msgid "View the original page and import details"
-msgstr ""
+msgstr "Xem trang gốc và chi tiết về lần nhập dữ liệu"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:4
 #: zotonic_mod_admin/priv/templates/_admin_edit_save_buttons.tpl:7
@@ -5291,7 +5291,7 @@ msgstr "Hiển thị đến"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_access_label.tpl:3
 msgid "Visible to anonymous visitors"
-msgstr ""
+msgstr "Có thể xem được đối với khách truy cập ẩn danh"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_edit_basics.tpl:81
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab_preview.tpl:38
@@ -5339,11 +5339,11 @@ msgstr "Bạn đã có một tìm kiếm với tên này rồi."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:8
 msgid "You are editing system content ({category})."
-msgstr ""
+msgstr "Bạn đang chỉnh sửa nội dung hệ thống ({category})."
 
 #: zotonic_mod_admin/priv/templates/_admin_system_content_warning.tpl:6
 msgid "You are editing the Site Administrator account."
-msgstr ""
+msgstr "Bạn đang chỉnh sửa tài khoản Quản trị viên trang web."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_duplicate_rsc.tpl:1
 msgid "You are going to duplicate the page"
@@ -5516,7 +5516,7 @@ msgstr "trong nhóm nội dung"
 #: zotonic_mod_backup/priv/templates/_admin_revision_option.tpl:1
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:10
 msgid "j M Y, H:i"
-msgstr ""
+msgstr "j M Y, H:i"
 
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:84
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:11
@@ -6810,7 +6810,7 @@ msgstr "Khi thêm thông tin đăng nhập cho một người, người đó tr�
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:8
 msgid "You"
-msgstr ""
+msgstr "Bạn"
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:126
 msgid "You are not allowed to create the person page."
@@ -6880,7 +6880,7 @@ msgstr "Mật khẩu mới quá ngắn hoặc chưa đủ mạnh. Hãy dùng ch�
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:3
 msgid "Your user account"
-msgstr ""
+msgstr "Tài khoản người dùng của bạn"
 
 #: zotonic_mod_admin_identity/priv/templates/email_admin_new_user.tpl:20
 msgid "Your username is:"
@@ -9547,7 +9547,7 @@ msgstr "Sao lưu quản trị"
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:46
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:74
 msgid "After"
-msgstr ""
+msgstr "Sau"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:88
 msgid "After the page has been restored, you will be redirected to the edit page."
@@ -9555,7 +9555,7 @@ msgstr "Sau khi khôi phục trang, bạn sẽ được chuyển đến trang ch
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:13
 msgid "All revisions"
-msgstr ""
+msgstr "Tất cả các bản sửa đổi"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_backup_now.tpl:4
 msgid "At any moment you can make a backup of your system."
@@ -9588,15 +9588,15 @@ msgstr "Bản sao lưu"
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:45
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:73
 msgid "Before"
-msgstr ""
+msgstr "Trước"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:53
 msgid "Block"
-msgstr ""
+msgstr "Khối"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:17
 msgid "Blocks"
-msgstr ""
+msgstr "Khối"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_backup_config.tpl:71
 msgid "By default the backup of the database and files are not encrypted. It is\n"
@@ -9606,11 +9606,11 @@ msgstr "Mặc định, bản sao lưu cơ sở dữ liệu và tệp không đư
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:26
 msgid "Changes"
-msgstr ""
+msgstr "Những thay đổi"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:15
 msgid "Changes to the current page"
-msgstr ""
+msgstr "Các thay đổi trên trang hiện tại"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:16
 msgid "Click on <b>List and restore an earlier version</b> to get an overview of earlier saved versions of this page.<br/>You can also save the complete contents of a page to a file. Later you can reload this file, replacing the current page contents. Note that the file does not contain your unsaved changes. Connections and media are not saved as well."
@@ -9627,15 +9627,15 @@ msgstr "Kho tệp đám mây đã được bật. Tệp cục bộ sẽ không �
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:29
 msgid "Compare with"
-msgstr ""
+msgstr "So sánh với"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:7
 msgid "Compare with the current version"
-msgstr ""
+msgstr "So sánh với phiên bản hiện tại"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:67
 msgid "Connections to restore"
-msgstr ""
+msgstr "Các kết nối cần khôi phục"
 
 #: zotonic_mod_backup/src/actions/action_backup_backup_start.erl:65
 msgid "Could not start the backup because a backup is already in progress."
@@ -9646,7 +9646,7 @@ msgstr "Không thể bắt đầu sao lưu vì đang có một bản sao lưu đ
 #: zotonic_mod_backup/priv/templates/_admin_revision_option.tpl:1
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:47
 msgid "Current"
-msgstr ""
+msgstr "Hiện tại"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:5
 #: zotonic_mod_base/priv/templates/directory_index.tpl:16
@@ -9730,7 +9730,7 @@ msgstr "Nếu dùng mô-đun Kho tệp đám mây, tệp đã xóa có thể đ�
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:68
 msgid "Leave a direction unchecked to keep its current connections."
-msgstr ""
+msgstr "Để trống ô chọn của một hướng để giữ nguyên các kết nối hiện tại của hướng đó."
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:29
 msgid "List and restore an earlier version"
@@ -9750,11 +9750,11 @@ msgstr "Sao lưu cơ sở dữ liệu hằng ngày."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:67
 msgid "Markup"
-msgstr ""
+msgstr "Đánh dấu"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:4
 msgid "Maximum size"
-msgstr ""
+msgstr "Kích thước tối đa"
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:17
 msgid "Media file availability could not be confirmed. You can continue restoring the page, but its media or saved preview image might not be recovered."
@@ -9770,7 +9770,7 @@ msgstr "Chỉ có thể khôi phục tệp đa phương tiện nếu chúng chư
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:56
 msgid "Moved from {from} to {to}"
-msgstr ""
+msgstr "Đã chuyển từ {from} sang {to}"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:66
 msgid "No backups present."
@@ -9778,11 +9778,11 @@ msgstr "Chưa có bản sao lưu."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:93
 msgid "No differences found."
-msgstr ""
+msgstr "Không phát hiện thấy sự khác biệt nào."
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:63
 msgid "No saved revisions are available."
-msgstr ""
+msgstr "Không có bản sửa đổi nào đã được lưu."
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:57
 msgid "Not uploaded to filestore"
@@ -9807,11 +9807,11 @@ msgstr "Bản gốc"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:85
 msgid "Outgoing"
-msgstr ""
+msgstr "Kết nối đi"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:60
 msgid "Page content"
-msgstr ""
+msgstr "Nội dung trang"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_widget_config_backup_config.tpl:100
 msgid "Please make sure you store the backup encryption password in a safe <u>external</u> location."
@@ -9819,7 +9819,7 @@ msgstr "Hãy lưu mật khẩu mã hóa bản sao lưu ở một nơi an toàn <
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_recent_revisions.tpl:4
 msgid "Recent revisions"
-msgstr ""
+msgstr "Các bản sửa đổi gần đây"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:78
 msgid "Recover incoming connections from other pages"
@@ -9840,11 +9840,11 @@ msgstr "Để khôi phục một trang đã bị xóa, bạn cần có quyền t
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:58
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:88
 msgid "Removed"
-msgstr ""
+msgstr "Đã xóa"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:13
 msgid "Restore an earlier revision"
-msgstr ""
+msgstr "Khôi phục bản sửa đổi trước đó"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:34
 #: zotonic_mod_backup/priv/templates/_admin_edit_sidebar.tpl:37
@@ -9866,12 +9866,12 @@ msgstr "Khôi phục trang"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:17
 msgid "Restore page…"
-msgstr ""
+msgstr "Khôi phục trang…"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:12
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:93
 msgid "Restore revision"
-msgstr ""
+msgstr "Khôi phục bản sửa đổi"
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:11
 msgid "Restoring this version can replace the media currently attached to the page."
@@ -9879,7 +9879,7 @@ msgstr "Việc khôi phục phiên bản này có thể thay thế nội dung đ
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:52
 msgid "Retention"
-msgstr ""
+msgstr "Thời gian lưu giữ"
 
 #: zotonic_mod_backup/priv/templates/_admin_edit_content_publish.tpl:6
 msgid "Revert to an earlier revision of this page."
@@ -9916,11 +9916,11 @@ msgstr "Phiên bản của người dùng đã xóa được giữ trong {n} ng�
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:27
 msgid "Saved page"
-msgstr ""
+msgstr "Trang đã lưu"
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:4
 msgid "Select a JSON backup."
-msgstr ""
+msgstr "Chọn một bản sao lưu JSON."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:47
 msgid "Select a category"
@@ -9932,7 +9932,7 @@ msgstr "Chọn nhóm nội dung"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:34
 msgid "Select a revision"
-msgstr ""
+msgstr "Chọn bản sửa đổi"
 
 #: zotonic_mod_backup/src/controllers/controller_admin_backup_revision.erl:118
 msgid "Select valid replacements for the missing references before restoring this page."
@@ -10025,7 +10025,7 @@ msgstr "Tệp gốc của phiên bản này hiện không còn nữa. Trang này
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_revision_panel.tpl:2
 msgid "The requested revision is unavailable. Select another revision."
-msgstr ""
+msgstr "Bản sửa đổi được yêu cầu không khả dụng. Vui lòng chọn bản sửa đổi khác."
 
 #: zotonic_mod_backup/priv/templates/_backup_restore_media_check.tpl:8
 msgid "The saved preview image for this version is no longer available."
@@ -10033,11 +10033,11 @@ msgstr "Hình ảnh xem trước đã lưu cho phiên bản này hiện không c
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:41
 msgid "This is the only available revision."
-msgstr ""
+msgstr "Đây là bản sửa đổi duy nhất hiện có."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_revert_confirm.tpl:12
 msgid "This replaces the current page with the selected revision. Earlier revisions remain in the history."
-msgstr ""
+msgstr "Thao tác này sẽ thay thế trang hiện tại bằng phiên bản đã chọn. Các phiên bản trước đó vẫn được lưu giữ trong lịch sử."
 
 #: zotonic_mod_backup/priv/templates/_dialog_backup_upload.tpl:11
 msgid "This will overwrite your page with the contents of the backup file."
@@ -10112,7 +10112,7 @@ msgstr "tải tệp về"
 
 #: zotonic_mod_backup/priv/templates/admin_backup_revision.tpl:43
 msgid "j M Y"
-msgstr ""
+msgstr "j M Y"
 
 #: zotonic_mod_backup/priv/templates/_admin_backup_list.tpl:15
 msgid "this backup is in progress"
@@ -18253,7 +18253,7 @@ msgstr "Có thể thêm nhiều mã cùng lúc, phân cách bằng dấu phẩy.
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:10
 msgid "No indexing"
-msgstr ""
+msgstr "Không lập chỉ mục"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:60
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:62
@@ -18272,7 +18272,7 @@ msgstr "Tên slug của trang"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:9
 msgid "Page slug, search title and description"
-msgstr ""
+msgstr "Slug trang, tiêu đề tìm kiếm và mô tả"
 
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:37
 #: zotonic_mod_seo/priv/templates/_admin_edit_content_seo.tpl:39
@@ -18593,7 +18593,7 @@ msgstr "Cảm ơn bạn đã đăng ký. Hãy xác nhận địa chỉ email đ�
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:47
 msgid "The code is incorrect or expired. After five failed attempts, request a new code."
-msgstr ""
+msgstr "Mã này không chính xác hoặc đã hết hạn. Sau năm lần nhập sai, hãy yêu cầu mã mới."
 
 #: zotonic_mod_signup/src/controllers/controller_signup.erl:680
 msgid "The email address you entered does not match the email address you provided in the previous step. Please check your input and try again."
@@ -18627,7 +18627,7 @@ msgstr "Để đăng ký, bạn phải đồng ý với Điều khoản dịch v
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:111
 #: zotonic_mod_signup/src/controllers/controller_signup.erl:727
 msgid "Too many code requests. Please try again later."
-msgstr ""
+msgstr "Có quá nhiều yêu cầu mã. Vui lòng thử lại sau."
 
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:51
 msgid "Too many tries, you can try to signup again in an hour."
@@ -19593,11 +19593,11 @@ msgstr "Được điền cho:"
 
 #: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_upload.tpl:27
 msgid "JPEG, PNG, GIF or WebP"
-msgstr ""
+msgstr "JPEG, PNG, GIF hoặc WebP"
 
 #: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_upload.tpl:28
 msgid "JPEG, PNG, GIF, WebP, PDF, plain text or CSV"
-msgstr ""
+msgstr "JPEG, PNG, GIF, WebP, PDF, văn bản thuần túy hoặc CSV"
 
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:65
 msgid "Jump to a question on a next page."
@@ -19830,7 +19830,7 @@ msgstr "Người"
 
 #: zotonic_mod_survey/src/mod_survey.erl:1640
 msgid "Please check your uploads. Include all required files and use a supported file type and size."
-msgstr ""
+msgstr "Vui lòng kiểm tra các tệp bạn đã tải lên. Hãy đảm bảo bao gồm tất cả các tệp bắt buộc và sử dụng định dạng cũng như kích thước tệp được hỗ trợ."
 
 #: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:121
 #: zotonic_mod_survey/src/mod_survey.erl:566
