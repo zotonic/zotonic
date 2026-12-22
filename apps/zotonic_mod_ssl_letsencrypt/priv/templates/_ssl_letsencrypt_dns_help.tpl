@@ -10,7 +10,6 @@
             <li><a href="https://my.eurodns.com/apiusers" target="_blank" rel="noopener noreferrer">{_ Open EuroDNS API Users _} ↗</a> {_ Create an API user for Zotonic with permission to read, check and save the DNS zone. _}</li>
             <li>{_ Leave MCP access disabled. Zotonic uses the REST API directly. _}</li>
             <li>{_ Copy the application ID (X-APP-ID) and API key (X-API-KEY) into the fields above. _}</li>
-            {% include "_ssl_letsencrypt_dns_help_link.tpl" url="https://docapi.eurodns.com/" %}
         {% elseif provider == "openprovider" %}
             <li>{_ In the Openprovider Reseller Control Panel, open Account → Account Overview. Select the username and click Edit. _}</li>
             <li>{_ Enable API access and click Update contact. Allow this user to update the DNS zone and check that any IP restrictions allow this server. _}</li>
@@ -57,5 +56,10 @@
             {% include "_ssl_letsencrypt_dns_help_link.tpl" url="https://developer.godaddy.com/en/docs/api-users/auth/how-to" %}
         {% endif %}
     </ol>
-    <p>{_ Save the zone, then use Test DNS to check access without requesting a certificate. Replace expiring credentials before renewal. _}</p>
+    <p>
+        {_ Save the zone, then use Test DNS to check access without requesting a certificate. Replace expiring credentials before renewal. _}
+        {% if provider == "eurodns" %}
+            <a href="https://docapi.eurodns.com/" target="_blank" rel="noopener noreferrer">{_ See the EuroDNS API documentation. _} ↗</a>
+        {% endif %}
+    </p>
 </details>
