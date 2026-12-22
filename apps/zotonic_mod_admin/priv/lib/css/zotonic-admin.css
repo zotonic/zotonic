@@ -743,7 +743,7 @@ code {
 .btn.disabled {
   pointer-events: none;
   background: transparent;
-  color: #b7b7b7;
+  color: rgb(71.6666666667%, 71.6666666667%, 71.6666666667%);
   opacity: 1;
 }
 .btn.disabled .glyphicon {
@@ -760,7 +760,7 @@ code {
 }
 .btn.btn-primary:hover {
   background-color: #0c91cb;
-  border-color: #0b80b3;
+  border-color: rgb(4.1477428181%, 50.1185590515%, 70.1659826721%);
 }
 
 .btn-primary.disabled, .btn-primary[disabled], fieldset[disabled] .btn-primary,
@@ -2067,6 +2067,11 @@ div + .admin-edit-no-features {
   border: 0;
   background: transparent;
   color: #895609;
+}
+[data-bs-theme=dark] .admin-resource-editor .edit-article-context .edit-source {
+  color: #ffd588;
+}
+.admin-resource-editor .edit-article-context .edit-source {
   font-size: 12px;
   font-weight: 500;
   line-height: 24px;
@@ -2075,9 +2080,6 @@ div + .admin-edit-no-features {
   text-overflow: ellipsis;
   white-space: nowrap;
   vertical-align: middle;
-}
-[data-bs-theme=dark] .admin-resource-editor .edit-article-context .edit-source {
-  color: #ffd588;
 }
 .admin-resource-editor .edit-article-context .edit-source .fa {
   margin-inline-end: 3px;
@@ -2201,7 +2203,7 @@ div + .admin-edit-no-features {
   gap: 6px;
 }
 .admin-resource-editor .edit-actions #save_stay {
-  order: 2;
+  order: 1;
 }
 .admin-resource-editor .edit-actions #save_duplicate {
   width: 100%;
@@ -2214,7 +2216,10 @@ div + .admin-edit-no-features {
   background: var(--z-admin-surface-muted);
 }
 .admin-resource-editor .edit-actions .btn-group {
-  order: 1;
+  order: 2;
+}
+.admin-resource-editor .edit-actions .admin-edit-preview-open {
+  order: 3;
 }
 .admin-resource-editor .edit-publishing {
   gap: 4px 12px;
@@ -3333,32 +3338,32 @@ span.icon_status:after {
   z-index: 1;
 }
 span.icon_status.icon_status_running:before, span.icon_status.icon_status_ok:before {
-  background-color: #3ca43c;
-  background-image: linear-gradient(to bottom, #3ca43c 0%, #80e880 100%);
+  background-color: rgb(23.3333333333%, 64.3137254902%, 23.3333333333%);
+  background-image: linear-gradient(to bottom, rgb(23.3333333333%, 64.3137254902%, 23.3333333333%) 0%, rgb(50%, 90.9803921569%, 50%) 100%);
 }
 span.icon_status.icon_status_running:after, span.icon_status.icon_status_ok:after {
   background: #00D100;
   box-shadow: inset 0 -7px 7px rgba(100, 100, 100, 0.1), inset 0 7px 7px rgba(255, 255, 255, 0.3);
 }
 span.icon_status.icon_status_error:before {
-  background-color: #b2613c;
-  background-image: linear-gradient(to bottom, #b2613c 0%, #f6a580 100%);
+  background-color: rgb(69.8039215686%, 37.8431372549%, 23.3333333333%);
+  background-image: linear-gradient(to bottom, rgb(69.8039215686%, 37.8431372549%, 23.3333333333%) 0%, rgb(96.4705882353%, 64.5098039216%, 50%) 100%);
 }
 span.icon_status.icon_status_error:after {
   background: #ED4A00;
   box-shadow: inset 0 -7px 7px rgba(100, 100, 100, 0.1), inset 0 7px 7px rgba(255, 255, 255, 0.3);
 }
 span.icon_status.icon_status_warning:before, span.icon_status.icon_status_retrying:before {
-  background-color: #bb9a3c;
-  background-image: linear-gradient(to bottom, #bb9a3c 0%, #ffde80 100%);
+  background-color: rgb(73.3333333333%, 60.3921568627%, 23.3333333333%);
+  background-image: linear-gradient(to bottom, rgb(73.3333333333%, 60.3921568627%, 23.3333333333%) 0%, rgb(100%, 87.0588235294%, 50%) 100%);
 }
 span.icon_status.icon_status_warning:after, span.icon_status.icon_status_retrying:after {
   background: #FFBD00;
   box-shadow: inset 0 -7px 7px rgba(100, 100, 100, 0.1), inset 0 7px 7px rgba(255, 255, 255, 0.3);
 }
 span.icon_status.icon_status_starting:before {
-  background-color: #adb83c;
-  background-image: linear-gradient(to bottom, #adb83c 0%, #f1fc80 100%);
+  background-color: rgb(67.6470588235%, 71.9607843137%, 23.3333333333%);
+  background-image: linear-gradient(to bottom, rgb(67.6470588235%, 71.9607843137%, 23.3333333333%) 0%, rgb(94.3137254902%, 98.6274509804%, 50%) 100%);
 }
 span.icon_status.icon_status_starting:after {
   background: #E2F800;
@@ -3842,10 +3847,10 @@ div.widget-content .mce-reset {
 }
 .mce-container .mce-statusbar {
   border-bottom: 0;
-  border-top: 1px solid #eeeeee;
+  border-top: 1px solid rgb(93.5%, 93.5%, 93.5%);
 }
 .mce-container .mce-statusbar .mce-path-item {
-  background: #eeeeee;
+  background: rgb(93.5%, 93.5%, 93.5%);
   border-radius: 5px;
   padding: 2px 6px;
 }
@@ -4330,11 +4335,11 @@ li h3.widget-header {
   background-color: #2e6d32;
 }
 .environment-development.zotonic-admin .navbar.navbar-branded .nav > li > a:hover, .environment-development.zotonic-admin .navbar.navbar-branded .nav > li > a:focus {
-  background-color: #1f4922;
+  background-color: rgb(12.1037318153%, 28.6805819102%, 13.156230234%);
 }
 .environment-development.zotonic-admin .navbar.navbar-branded .navbar-nav > .open > a,
 .environment-development.zotonic-admin .navbar.navbar-branded .navbar-nav > .active > a {
-  background-color: #1f4922;
+  background-color: rgb(12.1037318153%, 28.6805819102%, 13.156230234%);
 }
 @media (max-width: 768px) {
   .environment-development.zotonic-admin .navbar.navbar-branded .dropdown-menu > li > a {
@@ -4344,7 +4349,7 @@ li h3.widget-header {
 .environment-development.zotonic-admin .navbar.navbar-branded .dropdown-menu > li.active > a,
 .environment-development.zotonic-admin .navbar.navbar-branded .dropdown-menu > li.active > a:hover,
 .environment-development.zotonic-admin .navbar.navbar-branded .dropdown-menu > li > a:hover {
-  background-color: #1f4922;
+  background-color: rgb(12.1037318153%, 28.6805819102%, 13.156230234%);
 }
 
 @media (min-width: 480px) {
@@ -4361,11 +4366,11 @@ li h3.widget-header {
   background-color: #4527a0;
 }
 .environment-test.zotonic-admin .navbar.navbar-branded .nav > li > a:hover, .environment-test.zotonic-admin .navbar.navbar-branded .nav > li > a:focus {
-  background-color: #331d77;
+  background-color: rgb(20.1241501626%, 11.3745196571%, 46.6646960292%);
 }
 .environment-test.zotonic-admin .navbar.navbar-branded .navbar-nav > .open > a,
 .environment-test.zotonic-admin .navbar.navbar-branded .navbar-nav > .active > a {
-  background-color: #331d77;
+  background-color: rgb(20.1241501626%, 11.3745196571%, 46.6646960292%);
 }
 @media (max-width: 768px) {
   .environment-test.zotonic-admin .navbar.navbar-branded .dropdown-menu > li > a {
@@ -4375,7 +4380,7 @@ li h3.widget-header {
 .environment-test.zotonic-admin .navbar.navbar-branded .dropdown-menu > li.active > a,
 .environment-test.zotonic-admin .navbar.navbar-branded .dropdown-menu > li.active > a:hover,
 .environment-test.zotonic-admin .navbar.navbar-branded .dropdown-menu > li > a:hover {
-  background-color: #331d77;
+  background-color: rgb(20.1241501626%, 11.3745196571%, 46.6646960292%);
 }
 
 @media (min-width: 480px) {
@@ -4392,11 +4397,11 @@ li h3.widget-header {
   background-color: #e65100;
 }
 .environment-acceptance.zotonic-admin .navbar.navbar-branded .nav > li > a:hover, .environment-acceptance.zotonic-admin .navbar.navbar-branded .nav > li > a:focus {
-  background-color: #b33f00;
+  background-color: rgb(70.1960784314%, 24.7212276215%, 0%);
 }
 .environment-acceptance.zotonic-admin .navbar.navbar-branded .navbar-nav > .open > a,
 .environment-acceptance.zotonic-admin .navbar.navbar-branded .navbar-nav > .active > a {
-  background-color: #b33f00;
+  background-color: rgb(70.1960784314%, 24.7212276215%, 0%);
 }
 @media (max-width: 768px) {
   .environment-acceptance.zotonic-admin .navbar.navbar-branded .dropdown-menu > li > a {
@@ -4406,7 +4411,7 @@ li h3.widget-header {
 .environment-acceptance.zotonic-admin .navbar.navbar-branded .dropdown-menu > li.active > a,
 .environment-acceptance.zotonic-admin .navbar.navbar-branded .dropdown-menu > li.active > a:hover,
 .environment-acceptance.zotonic-admin .navbar.navbar-branded .dropdown-menu > li > a:hover {
-  background-color: #b33f00;
+  background-color: rgb(70.1960784314%, 24.7212276215%, 0%);
 }
 
 @media (min-width: 480px) {
@@ -4423,11 +4428,11 @@ li h3.widget-header {
   background-color: #006064;
 }
 .environment-education.zotonic-admin .navbar.navbar-branded .nav > li > a:hover, .environment-education.zotonic-admin .navbar.navbar-branded .nav > li > a:focus {
-  background-color: #002f31;
+  background-color: rgb(0%, 18.4470588235%, 19.2156862745%);
 }
 .environment-education.zotonic-admin .navbar.navbar-branded .navbar-nav > .open > a,
 .environment-education.zotonic-admin .navbar.navbar-branded .navbar-nav > .active > a {
-  background-color: #002f31;
+  background-color: rgb(0%, 18.4470588235%, 19.2156862745%);
 }
 @media (max-width: 768px) {
   .environment-education.zotonic-admin .navbar.navbar-branded .dropdown-menu > li > a {
@@ -4437,7 +4442,7 @@ li h3.widget-header {
 .environment-education.zotonic-admin .navbar.navbar-branded .dropdown-menu > li.active > a,
 .environment-education.zotonic-admin .navbar.navbar-branded .dropdown-menu > li.active > a:hover,
 .environment-education.zotonic-admin .navbar.navbar-branded .dropdown-menu > li > a:hover {
-  background-color: #002f31;
+  background-color: rgb(0%, 18.4470588235%, 19.2156862745%);
 }
 
 @media (min-width: 480px) {
@@ -4454,11 +4459,11 @@ li h3.widget-header {
   background-color: #37474f;
 }
 .environment-backup.zotonic-admin .navbar.navbar-branded .nav > li > a:hover, .environment-backup.zotonic-admin .navbar.navbar-branded .nav > li > a:focus {
-  background-color: #222c31;
+  background-color: rgb(13.3596722271%, 17.2461223295%, 19.1893473807%);
 }
 .environment-backup.zotonic-admin .navbar.navbar-branded .navbar-nav > .open > a,
 .environment-backup.zotonic-admin .navbar.navbar-branded .navbar-nav > .active > a {
-  background-color: #222c31;
+  background-color: rgb(13.3596722271%, 17.2461223295%, 19.1893473807%);
 }
 @media (max-width: 768px) {
   .environment-backup.zotonic-admin .navbar.navbar-branded .dropdown-menu > li > a {
@@ -4468,7 +4473,7 @@ li h3.widget-header {
 .environment-backup.zotonic-admin .navbar.navbar-branded .dropdown-menu > li.active > a,
 .environment-backup.zotonic-admin .navbar.navbar-branded .dropdown-menu > li.active > a:hover,
 .environment-backup.zotonic-admin .navbar.navbar-branded .dropdown-menu > li > a:hover {
-  background-color: #222c31;
+  background-color: rgb(13.3596722271%, 17.2461223295%, 19.1893473807%);
 }
 
 .admin-edit-preview[hidden] {

@@ -887,3 +887,65 @@ test('deletion treats unchecked conditions as possible references, never as proo
     assert.deepEqual(deletionConditions([expression], node, ['country'],
         new Map([[expression.value, {status: 'ok', variables: ['country']}]])), [expression]);
 });
+
+test('a quiz question without a correct answer gets a warning', () => {
+    const vm = require('node:vm');
+    const fs = require('node:fs');
+    const context = {window: {}, document: {}};
+    vm.runInNewContext(fs.readFileSync(require.resolve('../priv/lib/js/admin_survey_editor_tools.js'), 'utf8'), context);
+    const warning = (type, {quiz = true, correct = false, matching = [], disabled = false} = {}) =>
+        context.window.ZSurveyEditorTools.prototype.quizWarning.call(
+            {text: {quizNoCorrect: 'no correct', quizNoPairs: 'no pairs', quizNoWords: 'no words'}},
+            {disabled, node: {
+                querySelector: selector => selector === 'input.block-type' ? {value: type}
+                    : selector.includes('is_test') ? (quiz ? {} : null)
+                    : selector.includes('is_correct') ? (correct ? {} : null) : null,
+                querySelectorAll: () => matching.map(value => ({value}))
+            }});
+    assert.equal(warning('survey_thurstone'), 'no correct');
+    assert.equal(warning('survey_thurstone', {correct: true}), '');
+    assert.equal(warning('survey_thurstone', {quiz: false}), '');
+    assert.equal(warning('survey_thurstone', {disabled: true}), '');
+    assert.equal(warning('survey_country'), '');
+    assert.equal(warning('survey_short_answer', {matching: ['', ' , ']}), 'no words');
+    assert.equal(warning('survey_long_answer', {matching: ['', 'sun']}), '');
+    for (const text of ['', 'Banana', 'Banana =', '= yellow', 'Banana =\nyellow']) {
+        assert.equal(warning('survey_matching', {matching: [text]}), 'no pairs', JSON.stringify(text));
+    }
+    assert.equal(warning('survey_matching', {matching: ['', 'Kiwi\nBanana = yellow']}), '');
+});
+
+test('the outline keeps the clicked question until the user scrolls away', () => {
+    const vm = require('node:vm');
+    const fs = require('node:fs');
+    const context = {window: {}, Node: {DOCUMENT_POSITION_FOLLOWING: 4}};
+    vm.createContext(context);
+    vm.runInContext(fs.readFileSync(require.resolve('../priv/lib/js/admin_survey_editor_tools.js'), 'utf8'), context);
+    const prototype = context.window.ZSurveyEditorTools.prototype;
+    const question = top => ({isConnected: true, getBoundingClientRect: () => ({top, bottom: top + 200})});
+    const [first, second] = [question(50), question(260)];
+    let selected;
+    const editor = {
+        viewable: {top: 0, bottom: 600}, entries: [{node: first}, {node: second}], pages: {children: []},
+        scrollContainer: {scrollTop: 100}, questionViewportTop: () => 40,
+        selectOutline(node) { selected = node; }, revealOutlineQuestion() {}, markCurrent() {},
+        scrollPosition: prototype.scrollPosition
+    };
+    const track = () => { prototype.trackCurrentQuestion.call(editor); return selected; };
+    assert.equal(track(), first);
+    prototype.pickQuestion.call(editor, second);
+    assert.equal(track(), second);
+    editor.scrollContainer.scrollTop = 120;
+    assert.equal(track(), second);
+    editor.scrollContainer.scrollTop = 200;
+    assert.equal(track(), first);
+    // Scrolling to the picked question itself does not lose it.
+    prototype.pickQuestion.call(editor, second);
+    editor.stopLanding = () => {};
+    editor.scrollContainer.scrollTop = 500;
+    assert.equal(track(), second);
+    editor.stopLanding = undefined;
+    assert.equal(track(), second);
+    second.isConnected = false;
+    assert.equal(track(), first);
+});

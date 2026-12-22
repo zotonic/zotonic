@@ -728,6 +728,46 @@ dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
         &:hover, &:focus-visible { background: rgba(0, 0, 0, 0.08); }
     }
     .survey-rail-open { font-size: 18px; }
+    // A phone has no outline, so no buttons that open it.
+    @media (max-width: 767.98px) {
+        .survey-rail-open, .survey-rail-open + hr, .survey-rail-problems { display: none; }
+    }
+    .survey-rail-search[aria-expanded="true"] { display: none; }
+    // Search through the questions, in the place of its button.
+    .survey-question-search {
+        display: flex;
+        flex: 0 1 24rem;
+        align-items: center;
+        min-width: 15rem;
+        padding: 0 2px 0 0.9rem;
+        border-radius: 17px;
+        background: var(--z-admin-surface-muted, #f1f1f1);
+        &[hidden] { display: none; }
+        &:focus-within { box-shadow: 0 0 0 2px var(--bs-primary); }
+        input.form-control {
+            flex: 1 1 0;
+            min-width: 0;
+            height: 34px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            font-size: 14px;
+            &:focus { outline: 0; }
+            &::-webkit-search-cancel-button { display: none; }
+        }
+        button { flex: none; width: 28px; height: 28px;
+            &:disabled { opacity: 0.35; background: transparent; } }
+        .survey-question-search-close { font-size: 20px; line-height: 1; }
+    }
+    .survey-question-search-count { padding: 0 0.4rem; color: var(--z-admin-text-light, #777); font-size: 12px; white-space: nowrap; }
+    // On a phone the search has its own line in the bar.
+    @media (max-width: 767.98px) {
+        .survey-question-search { order: 1; flex: 1 0 100%; }
+        // The other buttons fit on one line: Options only shows its icon.
+        .survey-rail-options > span:not(.fa) { display: none; }
+    }
     // The same blue plus as next to Flow.
     .survey-rail-add { background: var(--bs-primary, #0fa2db); color: #fff; font-size: 24px; font-weight: 300; line-height: 1;
         &:hover, &:focus-visible { background: var(--bs-primary, #0fa2db); filter: brightness(0.92); } }

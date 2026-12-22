@@ -7,11 +7,12 @@
 {% with m.rsc[q.id].id|default:id as id %}
 {% if id.is_editable %}
     {% with m.survey.result_columns[id].html as columns %}
-    {% with m.survey.list_results[id] as rs %}
+    {% with m.survey.list_results_page[id][page|default:q.page|default:1] as rs_page %}
+    {% with rs_page.result as rs %}
     {% with rs|filter_by:"score" as scored_results %}
     {% if rs %}
         {% with m.survey.has_score_revision[id] as can_undo %}
-            {% if scored_results or can_undo or id|survey_test_max_points or rs|filter_by:"points":"gt":0 %}
+            {% if scored_results or can_undo or id|survey_test_max_points or m.survey.has_points[id] %}
                 <p>
                     {% button class="btn btn-default" text=_"Recalculate scores…"
                               postback={preview_scores id=id} delegate="survey_admin" %}
@@ -43,7 +44,7 @@
             {% with r.id as r_id %}
             {% with r.props.answers as answers %}
                 <tr class="do_clickable" id="survey-result-{{ r_id }}">
-                    <td style="text-align:right"><span class="muted">{{ forloop.counter }}.</span></td>
+                    <td style="text-align:right"><span class="muted">{{ r.nr }}.</span></td>
                     <td>
                         {{ r.created|date:_"Y-m-d H:i" }}
                     </td>
@@ -155,9 +156,11 @@
             {% endwith %}
             {% endfor %}
         </table>
+        {% pager result=rs_page dispatch=`admin_survey_editor` id=id qargs hide_single_page %}
     {% else %}
         <p>{_ No results yet. _}</p>
     {% endif %}
+    {% endwith %}
     {% endwith %}
     {% endwith %}
     {% endwith %}

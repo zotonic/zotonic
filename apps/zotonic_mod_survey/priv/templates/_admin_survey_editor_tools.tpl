@@ -49,6 +49,8 @@
        data-incoming-jump-help="{_ Go to the source jump. Conditional jumps are included. _}"
        data-moved="{_ Item moved. _}"
        data-undone="{_ Move undone. _}"
+       data-question-added="{_ Question added. _}"
+       data-add-undone="{_ The new question is removed. _}"
        data-question-deleted="{_ Question deleted. _}"
        data-delete-referenced-title="{_ Delete referenced question? _}"
        data-delete-question="{_ Delete question _}"
@@ -114,6 +116,9 @@
        data-ambiguous="{_ More than one question matches this destination. _}"
        data-reserved-title="{_ Reserved question name _}"
        data-reserved="{_ The names “stop” and “submit” are reserved for survey actions. Please choose another question name. _}"
+       data-quiz-no-correct="{_ No answer is checked as correct, so nobody can answer this question right. _}"
+       data-quiz-no-words="{_ There are no correct words yet, so this question gives no points. _}"
+       data-quiz-no-pairs="{_ There are no complete pairs yet, so this question gives no points. _}"
        data-syntax="{_ Invalid condition _}"
        data-unknown-filter="{_ Unknown filter _}"
        data-filter-arguments="{_ Filter does not accept these arguments _}"
@@ -138,7 +143,7 @@
         <button type="button" class="survey-outline-problems" title="{_ Problems _}" aria-label="{_ Problems _}" hidden><span class="fa fa-exclamation-triangle" aria-hidden="true"></span><span class="survey-outline-problem-count"></span></button>
         <button type="button" class="btn btn-default btn-xs survey-outline-options" title="{_ Show or hide the question options _}" aria-pressed="true"><span class="fa fa-sliders" aria-hidden="true"></span> {_ Options _}</button>
         <button type="button" class="survey-outline-collapse" title="{_ Collapse outline _}" aria-label="{_ Collapse outline _}"
-                aria-controls="survey-outline-rail"><span class="fa fa-angle-double-left" aria-hidden="true"></span></button>
+                aria-controls="survey-outline-rail"><span class="fa fa-angle-double-right" aria-hidden="true"></span></button>
     </div>
     <header class="survey-column-header">
         <h3>{_ Survey outline _}</h3>

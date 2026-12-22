@@ -1,4 +1,4 @@
-{% lib "js/admin_survey_editor_tools.js" %}
+{% lib "js/admin_survey_date_limit.js" "js/admin_survey_editor_tools.js" "js/admin_survey_languages.js" "js/admin_survey_question_languages.js" %}
 <div id="tinyinit" style="padding: 10px 10px 0 30px;">
 	<div style="display: inline-block">
 		{% lazy action={script script="z_editor_init();"} action={remove target="tinyinit"} %}
@@ -6,8 +6,10 @@
 	{_ Initializing... _}
 </div>
 
+{# Only make fields for the languages in use, admin_survey_languages.js adds the others. #}
+{% with id|survey_editor_languages as widget_languages %}
 {% with id.blocks|survey_as_pages as pages %}
-	<div id="admin-survey-questions" data-survey-id="{{ id }}">
+	<div id="admin-survey-questions" data-languages-label="{_ Language _}" data-survey-id="{{ id }}">
         {# A drawer on the left with the question types: drag one into the survey outline, or click it
            to add it under the selected question. The list is filled from the question types dialog
            (#modal-question) by ZSurveyEditor.prototype.drawer. #}
@@ -35,13 +37,21 @@
             {# With the survey outline folded away, its icons take the place of the title: open the
                outline, Add questions, the flow overview, expand, collapse, search, problems. #}
             <nav class="survey-outline-rail" id="survey-outline-rail" aria-label="{_ Survey outline _}" hidden>
-                <button type="button" class="survey-rail-open" title="{_ Open outline _}" aria-label="{_ Open outline _}"><span class="fa fa-angle-double-right" aria-hidden="true"></span></button>
+                <button type="button" class="survey-rail-open" title="{_ Open outline _}" aria-label="{_ Open outline _}"><span class="fa fa-angle-double-left" aria-hidden="true"></span></button>
                 <hr>
                 <button type="button" class="survey-rail-add" title="{_ Add questions _}" aria-label="{_ Add questions _}"><span aria-hidden="true">+</span></button>
                 <button type="button" class="survey-rail-flow" title="{_ Flow overview _}" aria-label="{_ Flow overview _}"><span class="fa fa-sitemap" aria-hidden="true"></span></button>
                 <button type="button" class="survey-rail-expand" title="{_ Expand all _}" aria-label="{_ Expand all _}"><span class="fa fa-angle-double-down" aria-hidden="true"></span> <span aria-hidden="true">{_ Expand _}</span></button>
                 <button type="button" class="survey-rail-collapse" title="{_ Collapse all _}" aria-label="{_ Collapse all _}"><span class="fa fa-angle-double-up" aria-hidden="true"></span> <span aria-hidden="true">{_ Collapse _}</span></button>
-                <button type="button" class="survey-rail-search" title="{_ Search _}" aria-label="{_ Search _}"><span class="fa fa-search" aria-hidden="true"></span></button>
+                <button type="button" class="survey-rail-search" title="{_ Search questions _}" aria-label="{_ Search questions _}" aria-expanded="false" aria-controls="survey-question-search"><span class="fa fa-search" aria-hidden="true"></span></button>
+                {# Searches the questions below, not the outline. Escape or the X closes it. #}
+                <div class="survey-question-search" id="survey-question-search" role="search" hidden>
+                    <input type="search" class="form-control nosubmit" placeholder="{_ Search questions _}" aria-label="{_ Search questions _}" autocomplete="off">
+                    <span class="survey-question-search-count" role="status"></span>
+                    <button type="button" class="survey-question-search-step" data-step="-1" title="{_ Previous result _}" aria-label="{_ Previous result _}" disabled><span class="fa fa-angle-up" aria-hidden="true"></span></button>
+                    <button type="button" class="survey-question-search-step" data-step="1" title="{_ Next result _}" aria-label="{_ Next result _}" disabled><span class="fa fa-angle-down" aria-hidden="true"></span></button>
+                    <button type="button" class="survey-question-search-close" title="{_ Close search _}" aria-label="{_ Close search _}"><span aria-hidden="true">&times;</span></button>
+                </div>
                 <button type="button" class="survey-rail-problems" title="{_ Problems _}" aria-label="{_ Problems _}"><span class="fa fa-exclamation-triangle" aria-hidden="true"></span><span class="survey-rail-count" hidden></span></button>
                 {# Shows or hides the grey options column of the questions. #}
                 <button type="button" class="survey-rail-options" title="{_ Show or hide the question options _}" aria-pressed="true"><span class="fa fa-sliders" aria-hidden="true"></span> <span>{_ Options _}</span></button>
@@ -60,6 +70,7 @@
 		</ul>
         </section>
 	</div>
+{% endwith %}
 {% endwith %}
 
 <!-- Block select dialog -->
@@ -182,16 +193,41 @@
 
 {% javascript %}
     window.z_survey_editor_tools = new ZSurveyEditorTools(document.getElementById('admin-survey-questions'));
+    ZSurveyLanguages(document.getElementById('admin-survey-questions'));
+    ZSurveyQuestionLanguages(document.getElementById('admin-survey-questions'));
     // The side panel: after a save it starts the survey again. Then it turns on skipping the
-    // required questions and goes through the pages to the question that was edited, or else to
-    // the question that was in view.
+    // required questions and opens the page with the selected question. Without one
+    // it goes to the question that was edited, or else to the question that was in view.
     (function() {
         const frame = document.querySelector('#admin-edit-preview iframe');
         const questions = document.getElementById('admin-survey-questions');
         if (!frame || !questions) return;
         const skipKey = 'survey-skip-required-{{ id }}';
         const nameOf = li => li?.querySelector('input.block-name')?.value || null;
-        let edited = null, viewed = null, pending = null, pendingAt = 0;
+        let edited = null, viewed = null, selected = null, pending = null, pendingAt = 0, loadCount = 0;
+        // The question with the cursor. Save and the rest of the toolbar don't count as leaving it.
+        const select = function(element) {
+            if (element?.closest('#rscform .tab-content')) selected = element.closest('#admin-survey-questions li.block');
+        };
+        document.addEventListener('focusin', event => select(event.target));
+        // A click in a text editor moves the focus into its iframe, without a focusin here.
+        window.addEventListener('blur', () => setTimeout(function() {
+            if (document.activeElement?.tagName === 'IFRAME') select(document.activeElement);
+        }, 0));
+        // A disabled question is not in the survey: use the nearest question on its page.
+        const selectedName = function() {
+            // The question with the blue line, also after a click beside its fields.
+            const current = questions.offsetParent && questions.querySelector('li.block.survey-current');
+            const chosen = current || selected;
+            if (!chosen?.isConnected) return null;
+            const enabled = li => !li.querySelector('input[name="blocks[].is_disabled"]:checked');
+            for (const step of ['nextElementSibling', 'previousElementSibling']) {
+                for (let li = chosen; li; li = li[step]) {
+                    if (li.matches('.block') && enabled(li) && nameOf(li)) return nameOf(li);
+                }
+            }
+            return null;
+        };
         ['input', 'change'].forEach(function(type) {
             questions.addEventListener(type, function(event) {
                 const name = nameOf(event.target.closest('li.block'));
@@ -200,9 +236,14 @@
         });
         document.addEventListener('submit', function(event) {
             if (event.target.getAttribute('id') !== 'rscform' || document.getElementById('admin-edit-preview').hidden) return;
-            pending = edited || viewed;
+            pending = selectedName() || edited || viewed;
             pendingAt = Date.now();
             edited = null;
+            // Without changes nothing is stored and the panel does not load again: go to the
+            // question right away. With changes, only do so if the panel did not load.
+            const loads = loadCount;
+            const isChanged = event.target.hasAttribute('data-formdirty');
+            setTimeout(function() { if (loads === loadCount) goToPending(); }, isChanged ? 4000 : 0);
         }, true);
         const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
         const waitFor = async function(test, ms) {
@@ -213,36 +254,53 @@
             }
             return null;
         };
+        // A page that just loaded can miss a click, so click again until it worked.
+        const clickUntil = async function(button, test) {
+            for (let i = 0; i < 6; i++) {
+                button()?.click();
+                const found = await waitFor(test, 2000);
+                if (found) return found;
+            }
+            return null;
+        };
         const goTo = async function(win, doc, name) {
             try { win.sessionStorage.setItem(skipKey, '1'); } catch (e) { }
             const pen = () => [...doc.querySelectorAll('.survey-edit-block')].find(p => p.dataset.blockName === name);
             const form = () => doc.querySelector('form.form-survey');
             if (!form()) {
-                const start = await waitFor(() => doc.querySelector('.survey-start .btn-primary, .survey-start button[type="submit"]'));
-                if (!start) return;
-                start.click();
-                if (!await waitFor(form)) return;
+                const start = () => doc.querySelector('.survey-start .btn-primary, .survey-start button[type="submit"]');
+                if (!await waitFor(() => start() || form())) return;
+                if (!form() && !await clickUntil(start, form)) return;
             }
-            for (let page = 0; page < 60 && !pen(); page++) {
-                const skip = doc.querySelector('.survey-editor-skip-required');
-                if (skip && !skip.checked) {
-                    skip.checked = true;
-                    skip.dispatchEvent(new Event('change', {bubbles: true}));
-                }
-                const current = form();
-                const next = current?.querySelector('button.survey-next');
-                if (!next) break;
-                next.click();
-                if (!await waitFor(() => form() && form() !== current)) break;
-                await sleep(150);
-            }
-            const found = pen();
+            const found = pen() || await clickUntil(function() {
+                const button = form()?.querySelector('button[name="z_survey_goto"]');
+                if (button) button.value = name;
+                return button;
+            }, pen);
             if (!found) return;
+            const skip = doc.querySelector('.survey-editor-skip-required');
+            if (skip && !skip.checked) {
+                skip.checked = true;
+                skip.dispatchEvent(new Event('change', {bubbles: true}));
+            }
             const cell = found.closest('.survey-block-cell') || found;
             cell.scrollIntoView({block: 'center', behavior: 'instant'});
             cell.classList.remove('survey-block-return');
             void cell.offsetWidth;
             cell.classList.add('survey-block-return');
+        };
+        // Go to the question in the page that is in the panel now. After the last page of the survey
+        // there are no questions: load it again, which then goes to the question.
+        const goToPending = function() {
+            if (!pending || document.getElementById('admin-edit-preview').hidden) return;
+            let win, doc;
+            try { win = frame.contentWindow; doc = frame.contentDocument; } catch (e) { return; }
+            if (!doc?.body || !/^https?:$/.test(win.location.protocol)) return;
+            if (doc.querySelector('form.form-survey, .survey-start .btn-primary, .survey-start button[type="submit"]')) {
+                goTo(win, doc, pending);
+            } else {
+                win.location.reload();
+            }
         };
         // "Go to question in panel" under the three dots: show the question in the panel. When it is
         // not on the panel's current page, the panel starts the survey again and goes to it.
@@ -265,6 +323,7 @@
             let win, doc;
             try { win = frame.contentWindow; doc = frame.contentDocument; } catch (e) { return; }
             if (!doc?.body || !/^https?:$/.test(win.location.protocol)) return;
+            loadCount++;
             // Remember the question at the top of the panel.
             let ticking = false;
             win.addEventListener('scroll', function() {
@@ -277,10 +336,12 @@
                     if (top) viewed = top.dataset.blockName;
                 });
             }, {passive: true});
+            // One save can load the panel more than once, so the question is kept for a moment.
             if (pending && Date.now() - pendingAt < 60000) {
                 const name = pending;
-                pending = null;
-                goTo(win, doc, name);
+                setTimeout(function() { if (pending === name) pending = null; }, 5000);
+                // The panel itself goes back to its last scroll position when it loads: jump after that.
+                setTimeout(function() { goTo(win, doc, name); }, 0);
             }
         });
     })();

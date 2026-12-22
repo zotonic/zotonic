@@ -55,7 +55,7 @@
 			{# Blocks with a width (25% to 75%) sit next to each other. #}
 			<div class="survey-blocks">
 			{% if is_feedback_view %}
-				{% for blk in questions %}
+				{% for blk in questions %}{% if blk.type /= "survey_hidden" %}
 					{% with (blk.type == "text")|if:blk.style:blk.width as block_width %}<div class="survey-block-cell{% if block_width|match:"^w(25|33|50|66|75)$" %} survey-block-{{ block_width }}{% endif %}{% if blk.is_answers_beside|last|to_boolean %} survey-answers-beside-cell{% endif %}{% if blk.type /= "text" and blk.background_color|match:"^#([0-9a-fA-F]{3}){1,2}$" %} survey-block-bg" style="--survey-block-bg: {{ blk.background_color }}{% endif %}">{% include "_survey_block_edit_pen.tpl" %}
 					{% optional include ["blocks/_block_view_",blk.type,".tpl"]|join
 								id=id
@@ -67,7 +67,7 @@
 								is_survey_answer_view
 					%}
 					</div>{% endwith %}
-				{% endfor %}
+				{% endif %}{% endfor %}
 			{% else %}
 				{% with answers ++ answers_novalidate as answers_prefill %}
 					{% for blk in questions %}
@@ -216,20 +216,30 @@
 
 			{% endwith %}
 		{% endif %}
+		{% if id.is_editable and not editing %}
+			{# Used by the editor's side panel to open the page with a question. Keep this the last button. #}
+			<button type="submit" name="z_survey_goto" value="" formnovalidate hidden></button>
+		{% endif %}
 		</div>
 	</form>
 	{% if id.is_editable %}
 	{% javascript %}
 		// The pen next to a question: inside the editor's side panel it shows the question in the
-		// editor beside it, instead of opening a new page.
+		// editor beside it, instead of opening a new page. A click anywhere else in a question
+		// lets the editor follow.
 		document.getElementById('{{ #q }}')?.addEventListener('click', function(event) {
 			const pen = event.target.closest('.survey-edit-block');
-			if (!pen) return;
+			const name = (pen || event.target.closest('.survey-block-cell')?.querySelector('.survey-edit-block'))?.dataset.blockName;
+			if (!name) return;
 			let tools = null;
 			try { tools = window.parent !== window && window.parent.z_survey_editor_tools; } catch (e) { tools = null; }
 			if (!tools || !tools.goToBlockName) return;
-			event.preventDefault();
-			tools.goToBlockName(pen.dataset.blockName);
+			if (pen) {
+				event.preventDefault();
+				tools.goToBlockName(name);
+			} else {
+				tools.followBlockName?.(name);
+			}
 		});
 	{% endjavascript %}
 	{% endif %}

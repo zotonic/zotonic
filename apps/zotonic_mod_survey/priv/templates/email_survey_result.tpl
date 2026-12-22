@@ -106,7 +106,7 @@
 		</tr>
 		{% if result %}
 			{% for blk in id.blocks %}
-			    {% if blk.is_hide_result %}
+			    {% if blk.is_hide_result or (blk.type == 'survey_hidden' and not is_result_email) %}
 			        {# Nothing #}
 			    {% elseif blk.type == 'header' %}
 					<tr>
@@ -154,7 +154,7 @@
 			{% for blk in id.blocks %}
 				{% with blk.name as name %}
 				{% with answers[name] as ans %}
-				    {% if blk.is_hide_result %}
+				    {% if blk.is_hide_result or (blk.type == 'survey_hidden' and not is_result_email) %}
 				        {# Nothing #}
 				    {% elseif blk.type == 'header' %}
 						<tr>

@@ -443,6 +443,16 @@ form.z_form_invalid .alert.z_invalid {
 .survey-answers-beside > :not(.control-label):not(.help-block), .survey-answers-beside-cell > .form-group > :not(.control-label):not(.help-block) { order: 2; flex: 1 1 0; min-width: 0; margin-left: 0; }
 .survey-answers-beside select.form-control, .survey-answers-beside-cell > .form-group select.form-control { width: 100%; }
 .survey-answers-beside > .help-block, .survey-answers-beside-cell > .form-group > .help-block { order: 3; flex-basis: 100%; }
+/* Matching next to the question: every pair on its own row, the drop-down menus in line with each other.
+   With too little room for the pairs, they go under the question. */
+.survey-answers-beside-cell > .survey-matching { row-gap: 6px; }
+.survey-answers-beside-cell > .survey-matching > .control-label { flex-grow: 1; }
+.survey-answers-beside-cell > .form-group.survey-matching > .controls { flex-basis: max(16rem, calc(50% - 8px)); }
+.survey-answers-beside-cell > .survey-matching > .controls { display: grid; grid-template-columns: fit-content(50%) minmax(0, 1fr); gap: 6px 12px; align-items: baseline; }
+.survey-answers-beside-cell > .survey-matching > .controls > div { display: contents; }
+.survey-answers-beside-cell > .survey-matching > .controls label { grid-column: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.survey-answers-beside-cell > .survey-matching > .controls select { justify-self: start; max-width: 100%; }
+.survey-answers-beside-cell > .survey-matching > .controls .z_validation { grid-column: 2; margin: 0; }
 
 /* For editors: a small pen to the right of each question, to edit it. */
 .survey-block-cell { position: relative; }
@@ -458,3 +468,16 @@ form.z_form_invalid .alert.z_invalid {
 /* The pen at the right of the survey title, for editors: the title wraps to the left of it, the pen stays on the first line. */
 .survey-edit-title { float: right; display: flex; margin: 0.35em 0 0 10px; padding: 2px; color: #d4d4d4; line-height: 0; }
 .survey-edit-title:hover, .survey-edit-title:focus-visible { color: #888; }
+
+/* The date of a short answer: shown as "15 May 1965" over the date input of the browser. */
+.short-answer-date { position: relative; display: inline-block; max-width: 100%; }
+.short-answer-date.is-formatted { width: 12em; }
+.short-answer-date-text { display: none; }
+.short-answer-date.is-formatted > input { box-sizing: border-box; width: 100%; cursor: pointer; }
+.short-answer-date.is-formatted:not(.is-typing) > input { color: transparent; }
+.short-answer-date.is-formatted:not(.is-typing) > input::-webkit-datetime-edit { opacity: 0; }
+.short-answer-date.is-formatted:not(.is-typing) > .short-answer-date-text { position: absolute; inset-block: 0; inset-inline: 0.4em 1.8em; display: flex; align-items: center; overflow: hidden; white-space: nowrap; pointer-events: none; }
+.short-answer-date.is-empty > .short-answer-date-text { opacity: 0.7; }
+
+/* Yes/No and True/False: the space is after each answer, so they line up at the left when they wrap. */
+.form-group.survey-yesno .radio-inline, .form-group.survey-truefalse .radio-inline { margin-inline: 0 1em; }

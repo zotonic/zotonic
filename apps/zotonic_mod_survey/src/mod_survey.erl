@@ -54,19 +54,33 @@ Survey question types
 Tests and quizzes
 -----------------
 
-Thurstone and matching questions can be marked as test questions with
+Thurstone, matching, short answer and long answer questions can be marked as test questions with
 `is_test`. This selects their test rendering and makes the configured correct
 answers available to the feedback templates. `is_test_direct` shows feedback
 while filling in the question.
 
-Scoring is currently implemented for thurstone questions. Each choice can have
+Scoring is implemented for these questions. In a thurstone
+question each choice can have
 an `is_correct` flag and `points_int`; the default is one point. A single-choice
 question awards the selected correct answer. A multiple-choice question can
 award correct selections and correctly omitted wrong selections. With
 `is_test_neg`, wrong selections and omitted correct answers subtract their
 configured points. The score for an individual question never goes below zero.
-Matching test questions support direct correctness feedback but currently add
-no points to the stored total.
+
+A matching question is correct if at least `test_matches_needed` items have
+their own option. Without this number all matches are needed. The question
+awards one point if it is correct. With `test_points_mode` set to `match` it
+awards one point for each correct match, and the number of matches needed only
+selects the feedback. The `survey_matching_result` filter returns the checked
+matches for use in templates.
+
+A short or long answer question has `test_answers`, each with `words` and
+`points_int`; the default is one point. The words are translated, and separated
+by commas. A field matches if the answer contains one of its words or phrases,
+in any language. Case is ignored and only whole words match. The points of all
+matching fields are added. The answer is correct if at least
+`test_matches_needed` fields match: a number, or `all`. The default is one field.
+The `survey_words_result` filter returns the checked answer for use in templates.
 
 `survey_test_results` stores the calculated total in the answer's `points`
 field and annotates the stored answers with their points. Set the survey
@@ -271,6 +285,8 @@ This module handles the following notifier callbacks:
 
 * `observe_acl_is_allowed/2` checks view, update, delete, and MQTT access for
   survey answers.
+* `observe_acl_is_allowed_prop/2` keeps the questions and email addresses out of the
+  API and exports for people who cannot edit the survey.
 * `observe_admin_edit_blocks/3` adds the survey question blocks to the editor.
 * `observe_admin_rscform/3` normalizes page jumps into page-break blocks.
 * `observe_export_resource_filename/2`, `observe_export_resource_header/2`, and
@@ -325,6 +341,7 @@ postbacks, and the `survey_next`, `survey_answer_status`, and
     observe_export_resource_data/2,
 
     observe_acl_is_allowed/2,
+    observe_acl_is_allowed_prop/2,
 
     observe_tick_24h/2,
 
@@ -404,6 +421,9 @@ event(#submit{message={survey_next, Args}}, Context) ->
             render_update(
                 render_next_page(SurveyId, 1, exact, Answers, [], Editing, Args, Context),
                 Args, Context);
+        SubmitButton =:= <<"z_survey_goto">> ->
+            % The side panel of the editor opens the page with the question being edited.
+            goto_question(SurveyId, Answers, History, Editing, Args, Context);
         SubmitButton =:= <<"z_survey_save">> ->
             % Save intermediate results, show confirm to stop.
             if
@@ -836,6 +856,21 @@ observe_acl_is_allowed(#acl_is_allowed{
 observe_acl_is_allowed(#acl_is_allowed{}, _Context) ->
     undefined.
 
+%% @doc The questions contain the correct answers, the feedback and the editor-only questions,
+%% and the email addresses are internal. Pages can use them, but only editors can fetch them as
+%% raw data with the API or an export.
+observe_acl_is_allowed_prop(#acl_is_allowed_prop{
+        action = export,
+        object = Id,
+        prop = Prop
+    }, Context) when is_integer(Id), (Prop =:= <<"blocks">> orelse Prop =:= <<"survey_email">>) ->
+    case m_rsc:is_a(Id, survey, Context) andalso not z_acl:rsc_editable(Id, Context) of
+        true -> false;
+        false -> undefined
+    end;
+observe_acl_is_allowed_prop(#acl_is_allowed_prop{}, _Context) ->
+    undefined.
+
 %% @doc Every day prune old saved intermediate survey results.
 observe_tick_24h(tick_24h, Context) ->
     m_survey_saved:prune_saved(Context).
@@ -880,7 +915,7 @@ survey_start(Args, Context) ->
             MaybePrevArgs = case m_survey:is_save_intermediate(SurveyId, Context) of
                 true when Editing =:= undefined ->
                     m_survey_saved:get_saved(SurveyId, Context);
-                false ->
+                _ ->
                     {error, enoent}
             end,
             case MaybePrevArgs of
@@ -949,6 +984,27 @@ unregister_nonce(SessionNonce) when is_binary(SessionNonce) ->
 %% support functions
 %%====================================================================
 
+
+%% @doc Show the page with the question named in the "z_survey_goto" argument. Only for editors
+%% testing the survey, as this passes the page jumps and the validation of the current page.
+goto_question(SurveyId, Answers, History, undefined, Args, Context) ->
+    Name = z_convert:to_binary(z_context:get_q(<<"z_survey_goto">>, Context)),
+    Blocks = m_rsc:p(SurveyId, <<"blocks">>, Context),
+    case z_acl:rsc_editable(SurveyId, Context) andalso is_list(Blocks) of
+        true ->
+            case fetch_question_name(Blocks, Name, 1, in_q) of
+                {[_|_], PageNr} ->
+                    render_update(
+                        render_next_page(SurveyId, PageNr, exact, Answers, History, undefined, Args, Context),
+                        Args, Context);
+                _NotFound ->
+                    Context
+            end;
+        false ->
+            Context
+    end;
+goto_question(_SurveyId, _Answers, _History, _Editing, _Args, Context) ->
+    Context.
 
 %% @doc Check if the given page is configured to allow to go back to that page
 %% from a later page.
@@ -1322,13 +1378,14 @@ render_result_page(SurveyId, undefined, false, History, Viewer, _Args, _Context)
             {viewer, Viewer}
         ]
     };
-render_result_page(SurveyId, {editing, _AnswerId, []}, _IsShowResults, _History, Viewer, _Args, Context) ->
+render_result_page(SurveyId, {editing, AnswerId, []}, _IsShowResults, _History, Viewer, _Args, Context) ->
     Context1 = z_render:update(
             "survey-results",
             #render{
                 template="_admin_survey_editor_results.tpl",
                 vars=[
                     {id, SurveyId},
+                    {page, m_survey:result_page_nr(SurveyId, AnswerId, Context)},
                     {viewer, Viewer}
                 ]
             },
@@ -1734,6 +1791,9 @@ do_submit(SurveyId, Questions, Answers, Editing, SubmitArgs, Context) ->
                     {ok, z_render:growl_error(?__(
                         "Please check your uploads. Include all required files and use a supported file type and size.",
                         Context), Context)};
+                {error, missing_required} ->
+                    unregister_nonce(SurveySessionNonce),
+                    {ok, z_render:growl_error(?__("Please fill in all the required fields.", Context), Context)};
                 {error, full} ->
                     unregister_nonce(SurveySessionNonce),
                     Context1 = z_render:wire(
@@ -1783,10 +1843,41 @@ submit_checked(SurveyId, Questions, Answers, Editing, SubmitArgs, Context) ->
             takepage(Start);
         _ -> Questions
     end,
-    case prepare_uploads(SurveyId, Page, Context) of
-        {ok, Ctx} -> do_submit_1(SurveyId, Questions, Answers, Editing, SubmitArgs, Ctx);
-        Error -> Error
+    case is_required_missing(SurveyId, Questions, Answers, Editing, SubmitArgs, Context) of
+        true ->
+            {error, missing_required};
+        false ->
+            case prepare_uploads(SurveyId, Page, Context) of
+                {ok, Ctx} -> do_submit_1(SurveyId, Questions, Answers, Editing, SubmitArgs, Ctx);
+                Error -> Error
+            end
     end.
+
+%% @private The browser checks the required questions before a page is submitted. Check this
+%% again for the pages that the respondent passed: pages skipped by a jump are not in the history.
+%% People who can edit the survey may pass required questions when they try it.
+is_required_missing(SurveyId, Questions, Answers, undefined, SubmitArgs, Context) ->
+    case proplists:get_value(history, SubmitArgs) of
+        [_|_] = History ->
+            case z_acl:rsc_editable(SurveyId, Context) of
+                true ->
+                    false;
+                false ->
+                    Visited = lists:flatmap(
+                        fun(Nr) ->
+                            {Start, _} = drop_till_page(Nr, Questions),
+                            takepage(Start)
+                        end,
+                        lists:usort([ Nr || Nr <- History, is_integer(Nr), Nr > 0 ])),
+                    Enabled = enabled_questions(Visited, undefined),
+                    {_Found, Missing} = collect_answers(SurveyId, Enabled, Answers, Context),
+                    Missing =/= []
+            end;
+        _ ->
+            false
+    end;
+is_required_missing(_SurveyId, _Questions, _Answers, _Editing, _SubmitArgs, _Context) ->
+    false.
 
 do_submit_1(SurveyId, Questions, Answers0, undefined, SubmitArgs, Context) ->
     Answers = filter_disabled_answers(Questions, Answers0, Context),
@@ -2093,9 +2184,9 @@ collect_answers(SurveyId, Qs, Answers, Context) ->
 collect_answers(_SurveyId, [], _Answers, FoundAnswers, Missing, _Context) ->
     {FoundAnswers, Missing};
 collect_answers(SurveyId, [Q|Qs], Answers, FoundAnswers, Missing, Context) ->
-    case maps:get(<<"type">>, Q, undefined) of
-        <<"survey_", _/binary>> = Type ->
-            Module = module_name(Type),
+    Type = maps:get(<<"type">>, Q, undefined),
+    case module_name(Type) of
+        Module when Module =/= undefined ->
             QName = maps:get(<<"name">>, Q, undefined),
             case Module:answer(SurveyId, Q, Answers, Context) of
                 {ok, none} ->
@@ -2112,7 +2203,7 @@ collect_answers(SurveyId, [Q|Qs], Answers, FoundAnswers, Missing, Context) ->
                             collect_answers(SurveyId, Qs, Answers, FoundAnswers, Missing, Context)
                     end
             end;
-        _ ->
+        undefined ->
             collect_answers(SurveyId, Qs, Answers, FoundAnswers, Missing, Context)
     end.
 
@@ -2132,10 +2223,41 @@ survey_answers_to_storage(AnsPerBlock) ->
             AnsPerBlock)).
 
 
+%% @doc The Erlang module handling a question type, undefined if there is none. The type
+%% is stored data, so never make an atom before we know that the module exists.
+-spec module_name(Type) -> Module | undefined when
+    Type :: binary() | atom(),
+    Module :: module().
+module_name(undefined) ->
+    undefined;
 module_name(A) when is_atom(A) ->
     module_name(atom_to_binary(A, utf8));
 module_name(<<"survey_", Type/binary>>) ->
-    %% @todo first check if module exists before making atom
-    list_to_atom("survey_q_"++z_convert:to_list(Type));
+    Name = <<"survey_q_", Type/binary>>,
+    try binary_to_existing_atom(Name, utf8) of
+        Module -> loaded_module(Module)
+    catch
+        error:_ -> find_module(Name)
+    end;
 module_name(_) ->
+    undefined.
+
+loaded_module(Module) ->
+    case code:ensure_loaded(Module) of
+        {module, Module} -> Module;
+        {error, _} -> undefined
+    end.
+
+%% The atom doesn't exist if the module has not been loaded yet.
+find_module(Name) when byte_size(Name) =< 100 ->
+    case re:run(Name, "^[a-z0-9_]+$", [{capture, none}]) of
+        match ->
+            case code:where_is_file(binary_to_list(Name) ++ ".beam") of
+                non_existing -> undefined;
+                _ -> loaded_module(binary_to_atom(Name, utf8))
+            end;
+        nomatch ->
+            undefined
+    end;
+find_module(_Name) ->
     undefined.

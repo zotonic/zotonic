@@ -22,7 +22,8 @@
         <input type="text" class="form-control" value="{{ ans.value|default:n }}" name="blocks[].answers[].value" placeholder="{{ n }}">
     </td>
     <td>
-        {% for code,_lang in m.translation.language_list_editable %}
+        {% for code,lang in widget_languages|default:m.translation.language_list_editable %}
+            {% if lang.is_template %}<template class="edit-language-template" data-language="{{ code }}">{% endif %}
             <div class="widget-content-lang-{{ code }}" {% if code != edit_language %}style="display:none"{% endif %}>
                 <textarea
                     rows="2"
@@ -39,6 +40,7 @@
                     >{{ ans.feedback[code] }}</textarea>
                 </div>
             </div>
+            {% if lang.is_template %}</template>{% endif %}
         {% endfor %}
     </td>
 </tr>

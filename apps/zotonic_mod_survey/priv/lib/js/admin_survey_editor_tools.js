@@ -255,7 +255,7 @@
         for (let element = root; element; element = element.parentElement) {
             this.resizeObserver.observe(element);
         }
-        document.querySelectorAll('.navbar-fixed-top, #translation-tabs').forEach(header => {
+        document.querySelectorAll('.navbar-fixed-top, .edit-masthead, .edit-toolbar, #translation-tabs').forEach(header => {
             this.resizeObserver.observe(header);
         });
         jQuery(document).on('shown.bs.tab.surveyColumns', layout);
@@ -288,7 +288,8 @@
             layout();
         });
         // The page options and jumps at the bottom of a page belong to that page.
-        pages.addEventListener('focusin', event => this.selectOutline(event.target.closest('.block, .page-jump, .page > .jumps')));
+        ['focusin', 'click'].forEach(type => pages.addEventListener(type, event =>
+            this.pickQuestion(event.target.closest('.block, .page-jump, .page > .jumps'))));
         layout();
 
         this.outlineSearch.addEventListener('input', () => this.renderOutline());
@@ -319,7 +320,8 @@
             }
         });
         tools.querySelector('.survey-show-flow').addEventListener('click', () => this.openFlow());
-        this.setupOutlineRail(setSearchOpen);
+        this.setupOutlineRail();
+        this.setupQuestionSearch();
         // The pages in the main frame, opened or closed all at once. Closing keeps the current
         // page in view.
         this.expandQuestionPages = () => {
@@ -371,8 +373,8 @@
         // Observe structure only, ignoring TinyMCE and our own diagnostic elements.
         this.observer = new MutationObserver(records => {
             const structural = node => node.nodeType === 1 && (
-                node.matches('.page, .block, .page-jump, .block-name')
-                || node.querySelector('.page, .block, .page-jump, .block-name'));
+                node.matches('.page, .block, .page-jump, .block-name, .survey-answer-option')
+                || node.querySelector('.page, .block, .page-jump, .block-name, .survey-answer-option'));
             if (records.some(record => [...record.addedNodes, ...record.removedNodes].some(structural))) {
                 this.schedule();
             }
@@ -404,8 +406,8 @@
                 break;
             }
         }
-        // Account for the admin bar and wrapped sticky language tabs.
-        document.querySelectorAll('.navbar-fixed-top, #translation-tabs').forEach(header => {
+        // Account for the admin bar, on a phone the page's own header, and wrapped sticky language tabs.
+        document.querySelectorAll('.navbar-fixed-top, .edit-masthead, .edit-toolbar, #translation-tabs').forEach(header => {
             if (!header.getClientRects().length) return;
             const style = getComputedStyle(header);
             if (style.position === 'fixed' || style.position === 'sticky') {
@@ -416,11 +418,19 @@
             }
         });
         // The measured header stack already includes the full sticky offset.
-        this.viewable = {top, bottom};
-        const height = Math.max(0, Math.floor(bottom - Math.max(this.viewable.top, this.root.getBoundingClientRect().top) - 16));
+        // With the outline folded, the Questions bar sticks there too, with the page bars below it.
+        const bar = this.questionBar?.getClientRects().length ? this.questionBar : null;
+        const barSpace = bar ? bar.getBoundingClientRect().height + (parseFloat(getComputedStyle(bar).marginBottom) || 0) : 0;
+        this.viewable = {top: top + barSpace, bottom};
+        const height = Math.max(0, Math.floor(bottom - Math.max(top, this.root.getBoundingClientRect().top) - 16));
         // Sticky insets use scrollport coordinates; navigation uses viewport coordinates.
         // Frontend editor panels already start below their toolbar.
-        const values = {'--survey-outline-top': Math.max(0, top - scrollportTop) + 'px', '--survey-outline-height': height + 'px'};
+        const stickyTop = Math.max(0, top - scrollportTop);
+        const values = {
+            '--survey-outline-top': stickyTop + 'px',
+            '--survey-page-bar-top': stickyTop + barSpace + 'px',
+            '--survey-outline-height': height + 'px'
+        };
         Object.entries(values).forEach(([name, value]) => {
             if (this.root.style.getPropertyValue(name) !== value) this.root.style.setProperty(name, value);
         });
@@ -428,35 +438,90 @@
     };
 
     // The outline can fold away; its icons then show in the Questions bar (remembered in this browser).
-    ZSurveyEditorTools.prototype.setupOutlineRail = function (setSearchOpen) {
+    ZSurveyEditorTools.prototype.setupOutlineRail = function () {
         const rail = this.root.querySelector('.survey-outline-rail');
         const collapse = this.tools.querySelector('.survey-outline-collapse');
         if (!rail || !collapse) return;
-        const setCollapsed = (collapsed, focus) => {
+        this.questionBar = rail.closest('.survey-column-header');
+        this.resizeObserver.observe(this.questionBar);
+        // A phone has no outline: the questions take the whole screen, and the + opens the question types dialog.
+        const phone = window.matchMedia('(max-width: 767.98px)');
+        const setLayout = collapsed => {
             this.root.classList.toggle('survey-outline-collapsed', collapsed);
             rail.hidden = !collapsed;
+        };
+        const applyCollapsed = (collapsed, focus) => {
+            setLayout(collapsed);
             collapse.setAttribute('aria-expanded', String(!collapsed));
             try { localStorage.setItem('survey-outline-collapsed', collapsed ? '1' : ''); } catch (_) { /* private mode */ }
-            if (!collapsed) {
-                cancelAnimationFrame(this.layoutFrame);
-                this.layoutFrame = requestAnimationFrame(() => this.resizeColumns());
-            }
+            // The page bars stick below the Questions bar, which only shows with the outline folded.
+            this.resizeColumns();
             (collapsed ? rail.querySelector('.survey-rail-open') : collapse)?.focus?.({preventScroll: true});
             if (focus) focus();
+        };
+        const setCollapsed = (collapsed, focus) => {
+            if (phone.matches && !collapsed) return;
+            this.endOutlineAnimation?.();
+            const header = rail.closest('.survey-column-header');
+            const scroll = this.root.querySelector('.survey-question-scroll');
+            if (collapsed === this.root.classList.contains('survey-outline-collapsed') || !header || !scroll
+                || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                applyCollapsed(collapsed, focus);
+                return;
+            }
+            // Positions relative to the editor, so they stay valid after scrolling.
+            const measure = () => {
+                const root = this.root.getBoundingClientRect();
+                const position = element => {
+                    const rect = element.getBoundingClientRect();
+                    return {left: rect.left - root.left, top: rect.top - root.top, width: rect.width, height: rect.height};
+                };
+                // The header's own place, not where it sticks after scrolling.
+                const headerTop = position(header.parentElement).top;
+                return {width: root.width, tools: position(this.tools), header: {...position(header), top: headerTop}, scroll: position(scroll)};
+            };
+            const before = measure();
+            if (!collapsed) {
+                this.foldedOutline = before;
+                let open;
+                this.keepQuestionsInPlace(() => {
+                    applyCollapsed(false, focus);
+                    open = measure();
+                    return this.outlineStacked(open) ? undefined : open.scroll.top - before.scroll.top;
+                });
+                this.animateOutline(open, before, false);
+                return;
+            }
+            // The page stays in the open layout until the outline has moved away. Measuring the
+            // folded layout is slow in a long survey, so use the last one if the width is the same.
+            if (this.foldedOutline?.width !== before.width) {
+                const nav = this.tools.querySelector('.survey-outline');
+                const navTop = nav.scrollTop;
+                setLayout(true);
+                this.foldedOutline = measure();
+                setLayout(false);
+                nav.scrollTop = navTop;
+            }
+            this.animateOutline(before, this.foldedOutline, true, () => applyCollapsed(true, focus));
         };
         collapse.addEventListener('click', () => setCollapsed(true));
         rail.querySelector('.survey-rail-open').addEventListener('click', () => setCollapsed(false));
         // The plus opens Add questions, or closes it when it is already open.
         const toggleDrawer = () => {
-            const panel = document.getElementById('survey-drawer-panel');
-            document.getElementById(panel && !panel.hidden ? 'survey-drawer-close' : 'survey-drawer-tab')?.click();
+            if (phone.matches) {
+                window.z_survey_editor?.question_pick();
+                return;
+            }
+            const tab = document.getElementById('survey-drawer-tab');
+            // Not the panel itself: that still shows while it closes.
+            const open = tab?.getAttribute('aria-expanded') === 'true';
+            document.getElementById(open ? 'survey-drawer-close' : 'survey-drawer-tab')?.click();
         };
         rail.querySelector('.survey-rail-add').addEventListener('click', toggleDrawer);
         this.tools.querySelector('.survey-add-questions')?.addEventListener('click', toggleDrawer);
         rail.querySelector('.survey-rail-expand').addEventListener('click', () => this.tools.querySelector('.survey-expand-all').click());
         rail.querySelector('.survey-rail-collapse').addEventListener('click', () => this.tools.querySelector('.survey-collapse-all').click());
         rail.querySelector('.survey-rail-flow').addEventListener('click', () => this.openFlow());
-        rail.querySelector('.survey-rail-search').addEventListener('click', () => setCollapsed(false, () => setSearchOpen(true)));
         // Opening the problems gives them a short yellow highlight; the alert on the outline's top
         // line closes them again when they are open.
         const openProblems = () => {
@@ -497,13 +562,164 @@
         }));
         try { if (localStorage.getItem('survey-options-hidden') === '1') setOptionsHidden(true); } catch (_) { /* private mode */ }
         // The outline starts folded away, unless it was opened last time in this browser.
-        let stored = true;
-        try { stored = localStorage.getItem('survey-outline-collapsed') !== ''; } catch (_) { /* private mode */ }
-        if (stored) {
-            this.root.classList.add('survey-outline-collapsed');
-            rail.hidden = false;
-            collapse.setAttribute('aria-expanded', 'false');
+        const restoreLayout = () => {
+            let collapsed = true;
+            try { collapsed = localStorage.getItem('survey-outline-collapsed') !== ''; } catch (_) { /* private mode */ }
+            collapsed = collapsed || phone.matches;
+            this.endOutlineAnimation?.();
+            setLayout(collapsed);
+            collapse.setAttribute('aria-expanded', String(!collapsed));
+        };
+        restoreLayout();
+        // Turning a tablet or changing the window size: the stored choice stays.
+        phone.addEventListener('change', () => {
+            restoreLayout();
+            this.resizeColumns();
+        });
+    };
+
+    // With the outline folded, search goes through the questions themselves: it jumps to the first
+    // match, and the arrows or Enter go to the other ones.
+    ZSurveyEditorTools.prototype.setupQuestionSearch = function () {
+        const toggle = this.root.querySelector('.survey-rail-search');
+        const box = this.root.querySelector('.survey-question-search');
+        if (!toggle || !box) return;
+        const input = box.querySelector('input');
+        const count = box.querySelector('.survey-question-search-count');
+        const steps = [...box.querySelectorAll('.survey-question-search-step')];
+        let current;
+        let timer;
+        // The search text of an entry starts with its page number, which is not in the question.
+        const found = () => input.value.trim() ? this.entries.filter(entry => matches(
+            {search: entry.search.slice(String(entry.page).length)}, input.value)) : [];
+        const show = (entries, index) => {
+            current = entries[index]?.node;
+            count.textContent = input.value.trim() ? `${index + 1} / ${entries.length}` : '';
+            steps.forEach(step => { step.disabled = entries.length < 2; });
+            if (current) this.go(current);
+            else this.pages.querySelector('.survey-current')?.classList.remove('survey-current');
+        };
+        const search = () => {
+            clearTimeout(timer);
+            timer = undefined;
+            const entries = found();
+            show(entries, entries.length ? 0 : -1);
+        };
+        const move = by => {
+            if (timer) return search();
+            const entries = found();
+            if (!entries.length) return show(entries, -1);
+            const index = entries.findIndex(entry => entry.node === current);
+            show(entries, index < 0 ? 0 : (index + by + entries.length) % entries.length);
+        };
+        const setOpen = open => {
+            clearTimeout(timer);
+            timer = undefined;
+            box.hidden = !open;
+            toggle.setAttribute('aria-expanded', String(open));
+            this.resizeColumns();
+            if (open) {
+                input.focus({preventScroll: true});
+                return;
+            }
+            input.value = '';
+            count.textContent = '';
+            steps.forEach(step => { step.disabled = true; });
+            toggle.focus({preventScroll: true});
+        };
+        toggle.addEventListener('click', () => setOpen(box.hidden));
+        box.querySelector('.survey-question-search-close').addEventListener('click', () => setOpen(false));
+        steps.forEach(step => step.addEventListener('click', () => move(Number(step.dataset.step))));
+        input.addEventListener('input', () => {
+            clearTimeout(timer);
+            timer = setTimeout(search, 250);
+        });
+        // Search is not survey content, and Enter must not submit the resource form.
+        ['input', 'change'].forEach(type => box.addEventListener(type, event => event.stopPropagation()));
+        input.addEventListener('keydown', event => {
+            if (event.key !== 'Enter' && event.key !== 'Escape') return;
+            event.preventDefault();
+            event.stopPropagation();
+            if (event.key === 'Enter') move(event.shiftKey ? -1 : 1);
+            else setOpen(false);
+        });
+    };
+
+    // On a narrow screen the open outline is above the questions instead of next to them.
+    ZSurveyEditorTools.prototype.outlineStacked = function (open) {
+        return open.scroll.top >= open.tools.top + open.tools.height - 1;
+    };
+
+    // Change the layout around the questions. The change returns how far the questions in view may
+    // move down; the page scrolls to correct any other shift. Without a number nothing scrolls.
+    ZSurveyEditorTools.prototype.keepQuestionsInPlace = function (change) {
+        const container = this.scrollContainer === window ? document.documentElement : this.scrollContainer;
+        const viewTop = this.viewable?.top || 0;
+        const anchor = [...this.pages.querySelectorAll('.survey-page-header, .block, .page-jump')].find(node => {
+            const rect = node.getBoundingClientRect();
+            return rect.height && rect.bottom > viewTop && !node.matches('.survey-page-header');
+        });
+        const top = anchor?.getBoundingClientRect().top;
+        container.style.overflowAnchor = 'none';
+        const shift = change();
+        if (anchor && shift !== undefined) {
+            container.scrollBy({top: anchor.getBoundingClientRect().top - top - shift, behavior: 'instant'});
         }
+        requestAnimationFrame(() => { container.style.overflowAnchor = ''; });
+    };
+
+    // Opening: the Questions bar slides to the left while the questions make room, then the outline
+    // expands from it. Closing is the same in reverse: first the outline folds up, with the
+    // questions standing still, then the bar slides to the right. The open and folded arguments
+    // hold the positions in both layouts; the page has the open layout while it moves.
+    ZSurveyEditorTools.prototype.animateOutline = function (open, folded, closing, done) {
+        const column = this.root.querySelector('.survey-question-column');
+        const stacked = this.outlineStacked(open);
+        // The bar sticks at the top. Only an outline above the questions can be scrolled out of
+        // view, then it fades instead of turning into the bar.
+        const barVisible = !stacked || this.root.getBoundingClientRect().top + folded.header.top >= (this.viewable?.top || 0) - 1;
+        const dx = folded.scroll.left - open.scroll.left;
+        // Above the questions (a narrow screen) the outline's own height already moves them.
+        const dy = barVisible && !stacked ? folded.scroll.top - open.scroll.top : 0;
+        const size = (width, height, opacity) => ({
+            width: width + 'px', maxWidth: width + 'px', height: height + 'px', opacity
+        });
+        const barWidth = barVisible ? folded.header.width : open.tools.width;
+        const middle = stacked ? 0 : 0.5;
+        const options = {duration: 500, fill: 'both', direction: closing ? 'reverse' : 'normal'};
+        const easing = 'ease-in-out';
+        const animations = [
+            this.tools.animate([
+                {...size(barWidth, folded.header.height, barVisible ? 1 : 0), easing},
+                {...size(open.tools.width, folded.header.height, 1), offset: middle, easing},
+                size(open.tools.width, open.tools.height, 1)
+            ], options),
+            column.animate([
+                {transform: `translate(${dx}px, ${dy}px)`, easing},
+                {transform: 'translate(0, 0)', offset: middle},
+                {transform: 'translate(0, 0)'}
+            ], options)
+        ];
+        // Over the questions and their page bars. A class on the editor would restyle all questions.
+        this.tools.style.zIndex = '6';
+        const end = () => {
+            if (this.endOutlineAnimation !== end) return;
+            clearTimeout(timer);
+            this.endOutlineAnimation = undefined;
+            animations.forEach(animation => animation.cancel());
+            this.tools.style.zIndex = '';
+            if (!done) return;
+            // The questions end where the animation left them, also when scrolled down.
+            this.keepQuestionsInPlace(() => {
+                done();
+                return stacked ? (barVisible ? undefined : 0) : dy;
+            });
+        };
+        this.endOutlineAnimation = end;
+        // Wait for the animation itself, as it can start late in a long survey. The timer is for a
+        // background tab, where animations stand still.
+        const timer = setTimeout(end, options.duration + 1500);
+        Promise.all(animations.map(animation => animation.finished)).then(end, () => {});
     };
 
     ZSurveyEditorTools.prototype.selectOutline = function (node) {
@@ -526,6 +742,31 @@
         return this.viewable.top + (header?.getBoundingClientRect().height || 0);
     };
 
+    ZSurveyEditorTools.prototype.scrollPosition = function () {
+        return this.scrollContainer === window ? window.scrollY : this.scrollContainer?.scrollTop || 0;
+    };
+
+    // The outline follows the question the user clicks or types in, also when another question is
+    // higher in view. Scrolling away from it lets the outline follow the scroll position again.
+    ZSurveyEditorTools.prototype.pickQuestion = function (node) {
+        if (!node?.isConnected) return;
+        this.pickedNode = node;
+        this.pickedPosition = this.scrollPosition();
+        this.markCurrent(node);
+        this.selectOutline(node);
+        if (node !== this.revealedPick) this.revealOutlineQuestion(node);
+        this.revealedPick = node;
+    };
+
+    // The blue line around the question, jump or page options being edited.
+    ZSurveyEditorTools.prototype.markCurrent = function (node) {
+        const current = this.pages.querySelector('.survey-current');
+        // A click in the options of a page keeps the line around the part that was opened there.
+        if (current === node || (current && node.matches('.jumps') && node.contains(current))) return;
+        current?.classList.remove('survey-current');
+        if (!node.matches('.page, .jumps')) node.classList.add('survey-current');
+    };
+
     ZSurveyEditorTools.prototype.trackCurrentQuestion = function () {
         const viewport = this.viewable;
         if (!viewport) return;
@@ -533,6 +774,16 @@
             const rect = node.getBoundingClientRect();
             return rect.bottom > this.questionViewportTop(node) + 24 && rect.top < viewport.bottom;
         };
+        if (this.pickedNode) {
+            // While the page still scrolls to the picked question, that scrolling is not the user's.
+            if (this.stopLanding) this.pickedPosition = this.scrollPosition();
+            if (this.pickedNode.isConnected && (this.stopLanding || visible(this.pickedNode))
+                && Math.abs(this.scrollPosition() - this.pickedPosition) <= 40) {
+                this.selectOutline(this.pickedNode);
+                return;
+            }
+            this.pickedNode = this.revealedPick = undefined;
+        }
         const entry = this.entries.find(({node}) => visible(node));
         // When a page's options and jumps are the first thing in view (its questions scrolled away),
         // that page stays current; the next page only takes over once its own questions show.
@@ -592,6 +843,7 @@
             top: anchor.getBoundingClientRect().top - top,
             behavior: 'instant'
         });
+        this.pickedNode = this.revealedPick = undefined;
         this.selectOutline(anchor);
         header.querySelector('.dropdown-toggle')?.focus({preventScroll: true});
     };
@@ -1099,19 +1351,53 @@
         return `${this.pageLabel(entry.page)} · ${entry.name || this.text.unnamed}${entry.title ? ' · ' + entry.title : ''}`;
     };
 
-    ZSurveyEditorTools.prototype.go = function (node) {
+    // Text editors above can load while the page scrolls to a question, and push it away. Once the
+    // page stands still, put the question in its place, unless the user does something first.
+    ZSurveyEditorTools.prototype.landOn = function (block, distance) {
+        this.stopLanding?.();
+        const container = this.scrollContainer === window ? document.documentElement : this.scrollContainer;
+        const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+        let last;
+        let still = 0;
+        let checks = 0;
+        const timer = setInterval(() => {
+            if (!block.isConnected || ++checks > 40) return stop();
+            const position = container.scrollTop;
+            still = position === last ? still + 1 : 0;
+            last = position;
+            if (still < 2) return;
+            const off = distance();
+            const atEnd = off > 0 && container.scrollTop + container.clientHeight >= container.scrollHeight - 2;
+            if (Math.abs(off) > 2 && !atEnd) this.scrollContainer.scrollBy({top: off, behavior: 'instant'});
+            else if (still > 8) stop();
+        }, 100);
+        const stop = () => {
+            clearInterval(timer);
+            events.forEach(type => window.removeEventListener(type, stop, true));
+            this.stopLanding = undefined;
+        };
+        events.forEach(type => window.addEventListener(type, stop, {capture: true, passive: true}));
+        this.stopLanding = stop;
+    };
+
+    ZSurveyEditorTools.prototype.go = function (node, takeFocus = true) {
         if (!node?.isConnected) return;
-        this.pages.querySelector('.survey-current')?.classList.remove('survey-current');
         const block = node.closest('.block, .page-jump') || node;
-        if (!block.matches('.page')) block.classList.add('survey-current');
+        this.markCurrent(block);
         this.setQuestionPageExpanded(block.closest('.page'), true);
         this.resizeColumns();
+        const distance = () => block.getBoundingClientRect().top
+            - (block.matches('.page') ? this.viewable.top : this.questionViewportTop(block)) - 16;
         this.scrollContainer.scrollBy({
-            top: block.getBoundingClientRect().top
-                - (block.matches('.page') ? this.viewable.top : this.questionViewportTop(block)) - 16,
+            top: distance(),
             behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
         });
-        this.selectOutline(block);
+        this.landOn?.(block, distance);
+        if (block.matches('.block, .page-jump')) this.pickQuestion(block);
+        else {
+            this.pickedNode = this.revealedPick = undefined;
+            this.selectOutline(block);
+        }
         // Jumping to a page's options area gives it a short yellow highlight.
         const area = block.matches('.survey-page-options') && (block.closest('.jumps') || block);
         if (area) {
@@ -1125,6 +1411,7 @@
             };
             area.addEventListener('animationend', done);
         }
+        if (!takeFocus) return;
         const focus = node.matches('input, textarea, button') ? node : node.querySelector('input.block-name, input');
         focus?.focus({preventScroll: true});
     };
@@ -1150,6 +1437,15 @@
             block.addEventListener('animationend', done);
         }, tab ? 50 : 0);
         return true;
+    };
+
+    // A click on a question in the side panel: show it in the outline and the editor. The focus stays
+    // in the side panel, and another tab than Questions stays open.
+    ZSurveyEditorTools.prototype.followBlockName = function (name) {
+        const block = [...this.pages.querySelectorAll('li.block')]
+            .find(li => li.querySelector('input.block-name')?.value === name);
+        if (!block || block === this.currentNode || !this.root.offsetParent) return;
+        this.go(block, false);
     };
 
     // A small popover next to the jump's arrow, for jumps to Stop or Submit that have no place to go.
@@ -1678,6 +1974,23 @@
             undone: move.deleted ? this.text.restored : this.text.undone,
             undo: () => this.undoMove(move),
             discard: () => { if (move.deleted) jQuery(move.node).remove(); }
+        });
+    };
+
+    ZSurveyEditorTools.prototype.offerAddUndo = function (node) {
+        if (!this.pages.contains(node)) return;
+        window.zAdminUndo.show({
+            message: this.text.questionAdded,
+            undone: this.text.addUndone,
+            undo: () => {
+                if (!this.pages.contains(node)) return false;
+                const content = jQuery(node);
+                z_editor_remove(content);
+                content.remove();
+                jQuery(this.root.closest('form')).trigger('z:editorChange');
+                this.schedule();
+                return true;
+            }
         });
     };
 
@@ -2258,6 +2571,46 @@
         input.setAttribute('aria-invalid', error ? 'true' : 'false');
     };
 
+    // A quiz question without a correct answer can't give points: the warning, or an empty string.
+    ZSurveyEditorTools.prototype.quizWarning = function (entry) {
+        const type = entry.node.querySelector('input.block-type')?.value;
+        if (!['survey_thurstone', 'survey_matching', 'survey_short_answer', 'survey_long_answer'].includes(type) || entry.disabled
+            || !entry.node.querySelector('input[name="blocks[].is_test"]:checked')) return '';
+        if (type === 'survey_thurstone') {
+            return entry.node.querySelector('input[name="blocks[].answers[].is_correct"]:checked')
+                ? '' : this.text.quizNoCorrect;
+        }
+        if (type !== 'survey_matching') {
+            return [...entry.node.querySelectorAll('input[name^="blocks[].test_answers[].words"]')]
+                .some(field => /[^\s,]/.test(field.value)) ? '' : this.text.quizNoWords;
+        }
+        const hasPair = [...entry.node.querySelectorAll('textarea[name^="blocks[].matching"]')]
+            .some(field => /^[^=\n]*\S[^=\n]*=.*\S/m.test(field.value));
+        return hasPair ? '' : this.text.quizNoPairs;
+    };
+
+    // Show the warning in the question: under the line about correct answers, or for a matching
+    // question under the pairs (of every language).
+    ZSurveyEditorTools.prototype.showQuizWarning = function (entry, message) {
+        const shown = [...entry.node.querySelectorAll('.survey-quiz-warning')];
+        if (!message) {
+            shown.forEach(element => element.remove());
+            return;
+        }
+        if (shown.length) return;
+        const create = () => {
+            const element = document.createElement('p');
+            element.className = 'help-block text-danger survey-quiz-warning';
+            const icon = document.createElement('span');
+            icon.className = 'fa fa-exclamation-triangle';
+            icon.setAttribute('aria-hidden', 'true');
+            element.append(icon, ' ', message);
+            return element;
+        };
+        entry.node.querySelector('.survey-answers-help.test-controls')?.after(create());
+        entry.node.querySelectorAll('.survey-quiz-area').forEach(area => area.prepend(create()));
+    };
+
     ZSurveyEditorTools.prototype.renderConditionQuestions = function (input, entries) {
         this.conditionQuestionRows ||= new WeakMap();
         const rows = entries.map(({node, name, title, page}) => ({node, name, title, page}));
@@ -2328,6 +2681,9 @@
             }
             if (duplicate) { add(input || entry.node, duplicate); warn(entry, duplicate); }
             if (['stop', 'submit'].includes(entry.name)) { add(entry.node, this.text.reserved); warn(entry, this.text.reserved); }
+            const quiz = this.quizWarning(entry);
+            this.showQuizWarning(entry, quiz);
+            if (quiz) { add(entry.node, quiz); warn(entry, quiz); }
         });
         this.questionWarnings = questionWarnings;
         this.updateOutlineWarnings();

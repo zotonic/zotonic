@@ -236,6 +236,7 @@ Available Model API Paths
     get/2,
     get_with_completeness/2,
     get_export/2,
+    filter_export/3,
     get_raw/2,
     get_raw_lock/2,
     get_acl_props/2,
@@ -401,10 +402,18 @@ m_get([ Id, <<"is_a">>, Cat | Rest ], _Msg, Context) ->
 m_get([ Id, <<"is_a">> ], _Msg, Context) ->
     IsA = m_rsc:is_a(Id, Context),
     {ok, {IsA, []}};
+m_get([ Id, Key | Rest ], Msg, Context) when is_map(Msg) ->
+    %% Requests by clients. Templates call this function without a message.
+    case z_acl:is_allowed_prop(export, rid(Id, Context), Key, Context) of
+        true -> {ok, {p(Id, Key, Context), Rest}};
+        false -> {ok, {undefined, []}}
+    end;
 m_get([ Id, Key | Rest ], _Msg, Context) ->
     {ok, {p(Id, Key, Context), Rest}};
-m_get([ Id ], _Msg, Context) ->
+m_get([ Id ], Msg, Context) ->
     case get_export(Id, Context) of
+        {ok, Rsc} when is_map(Msg) ->
+            {ok, {filter_export(rid(Id, Context), Rsc, Context), []}};
         {ok, Rsc} ->
             {ok, {Rsc, []}};
         {error, _} = Error ->
@@ -609,6 +618,21 @@ add_export_props(Id, Rsc, Context) ->
         <<"alternate_page_url">> => #trans{ tr = PageUrls },
         <<"alternate_page_url_abs">> => #trans{ tr = PageUrlsAbs }
     }.
+
+%% @doc Remove the properties that may be used for rendering a page but may not
+%% be handed over as raw data, for example the correct answers of a quiz. Modules
+%% deny these with the action "export" in #acl_is_allowed_prop{}.
+-spec filter_export(Id, Props, Context) -> Props1 when
+    Id :: m_rsc:resource_id(),
+    Props :: m_rsc:props(),
+    Context :: z:context(),
+    Props1 :: m_rsc:props().
+filter_export(Id, Props, Context) ->
+    maps:filter(
+        fun(Property, _Val) ->
+            z_acl:is_allowed_prop(export, Id, Property, Context)
+        end,
+        Props).
 
 %% @doc Read a whole resource. Return 'undefined' if the resource was
 %%      not found, crash on database errors. The properties are filtered

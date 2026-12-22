@@ -161,7 +161,7 @@ full(Id, Context) when is_integer(Id) ->
         Rsc0 ->
             ContextNoLang = z_context:set_language('x-default', Context),
 
-            Rsc = replace_map_ids_with_uris(Rsc0, ContextNoLang),
+            Rsc = replace_map_ids_with_uris(m_rsc:filter_export(Id, Rsc0, Context), ContextNoLang),
             Medium = m_media:get(Id, ContextNoLang),
             DepictionUrl = depiction_url(m_media:depiction(Id, ContextNoLang), ContextNoLang),
             PreviewUrl = preview_url(Medium, ContextNoLang),

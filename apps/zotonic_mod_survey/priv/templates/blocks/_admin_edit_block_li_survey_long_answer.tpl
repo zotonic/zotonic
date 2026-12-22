@@ -25,8 +25,17 @@
 {% endblock %}
 
 {% block widget_content_nolang %}
+    {% include "_admin_block_words_quiz.tpl" %}
+
     <section class="survey-question-options-section">
         <h4 class="survey-question-section-title">{_ Question options _}</h4>
+        <div class="checkbox">
+            <label>
+                <input type="checkbox" value="1" name="blocks[].is_test" id="{{ #is_test }}" {% if blk.is_test %}checked{% endif %}>
+                {_ Quiz or test question _}
+            </label>
+            {% include "_admin_block_test_toggle.tpl" check_id=#is_test %}
+        </div>
 
     <div class="form-group view-expanded question-options">
         {% include "blocks/_admin_survey_question_options.tpl" is_answers_beside_option %}

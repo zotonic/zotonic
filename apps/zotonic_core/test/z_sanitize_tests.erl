@@ -153,3 +153,22 @@ svg_imagetragick_test() ->
 ">>),
     ?assertMatch({_,_}, binary:match(C, <<"#foobar">>)),
     ok.
+
+flags_starting_with_is_a_test() ->
+    Flags = fun(V) -> #{ <<"blocks">> => [ #{ <<"is_answers_beside">> => V } ] } end,
+    lists:foreach(
+        fun({V, Expected}) ->
+            ?assertEqual(Flags(Expected), z_sanitize:escape_props(Flags(V))),
+            ?assertEqual(Flags(Expected), z_sanitize:escape_props_check(Flags(V)))
+        end,
+        [
+            {<<>>, false},
+            {<<"1">>, true},
+            {[<<>>], false},
+            {[<<"1">>], true},
+            {false, false},
+            {undefined, undefined}
+        ]),
+    IsA = #{ <<"is_a">> => [ <<"text">>, <<"article">> ] },
+    ?assertEqual(IsA, z_sanitize:escape_props(IsA)),
+    ?assertEqual(IsA, z_sanitize:escape_props_check(IsA)).

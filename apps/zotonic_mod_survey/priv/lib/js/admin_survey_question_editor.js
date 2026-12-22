@@ -11,7 +11,9 @@ function ZSurveyEditor() {
 
 	$('#modal-question [data-block-type]').on('click', function() {
 		$('#modal-question').modal('hide');
-		self.question_add_select($(this).attr('data-block-type'));
+		const type = $(this).attr('data-block-type');
+		if (self._pick_here) self.question_add_here(type);
+		else self.question_add_select(type);
 	});
 
 	this._unique_id = 1;
@@ -60,14 +62,130 @@ ZSurveyEditor.prototype.drawer = function() {
 		list.append(group);
 	});
 
-	function setOpen(open) {
-		panel.hidden = !open;
-		tab.hidden = open;
-		tab.setAttribute('aria-expanded', open ? 'true' : 'false');
-		try { localStorage.setItem('survey-drawer-open', open ? '1' : ''); } catch (e) {}
+	var page = drawer.closest('.admin-container');
+	var isOpen = false;
+	var moving = null;     // The running animations.
+	var movingTimer;
+
+	// The + in the outline, or in the bar of the folded outline.
+	function plusButtons() {
+		return Array.from(document.querySelectorAll('#admin-survey-questions .survey-add-questions, #admin-survey-questions .survey-rail-add'));
 	}
-	tab.addEventListener('click', function() { setOpen(true); });
-	document.getElementById('survey-drawer-close').addEventListener('click', function() { setOpen(false); tab.focus(); });
+	function visiblePlus() {
+		return plusButtons().find(function(b) { return b.getClientRects().length > 0; });
+	}
+	function plusRect() {
+		var plus = visiblePlus();
+		return plus ? plus.getBoundingClientRect() : null;
+	}
+	// While it moves the panel is a popover: above the page, so it doesn't slide along with it.
+	function lift(up) {
+		if (!panel.showPopover) return;
+		if (up) {
+			panel.popover = 'manual';
+			panel.showPopover();
+		} else {
+			panel.removeAttribute('popover');
+		}
+	}
+	function finish() {
+		clearTimeout(movingTimer);
+		if (!moving) return;
+		var done = moving;
+		moving = null;
+		panel.hidden = !isOpen;
+		done.forEach(function(a) { a.cancel(); });
+		lift(false);
+	}
+	// The timer is for a background tab, where animations stand still.
+	function finishLater() {
+		clearTimeout(movingTimer);
+		movingTimer = setTimeout(finish, 1500);
+	}
+	// The blue + grows into the blue title bar while the page moves aside. Then the title bar moves
+	// up and the question types open below it. Closing is the reverse.
+	function move() {
+		if (moving) {
+			moving.forEach(function(a) { a.reverse(); });
+			finishLater();
+			return;
+		}
+		// While it moves the page has the layout of the open panel, with room for it on the left.
+		// Laying out a long survey for every frame is too slow, so the page only slides.
+		var narrow = window.innerWidth <= 900;
+		if (!isOpen && narrow) panel.hidden = true;
+		// Where the + is with the panel closed. On a narrow screen the header wraps differently then.
+		var plus = isOpen || narrow ? plusRect() : null;
+		panel.hidden = false;
+		var pageStyle = page ? getComputedStyle(page) : null;
+		var shift = page ? (parseFloat(pageStyle.marginLeft) || 0) - (parseFloat(pageStyle.marginRight) || 0) : 0;
+		var box = panel.getBoundingClientRect();
+		var button = visiblePlus();
+		if (!isOpen && !narrow && button) {
+			var rect = button.getBoundingClientRect();
+			plus = new DOMRect(rect.left - shift, rect.top, rect.width, rect.height);
+		}
+		var head = panel.querySelector('.survey-drawer-head');
+		var headHeight = head.offsetHeight;
+		// Without a + in view, the title bar comes from the left edge at the top.
+		var barTop = 0;
+		var from = 'inset(0px ' + box.width + 'px ' + (box.height - headHeight) + 'px 0px round 0px)';
+		if (plus && plus.top >= box.top && plus.bottom <= box.bottom) {
+			var left = plus.left - box.left;
+			barTop = Math.max(0, plus.top + plus.height / 2 - box.top - headHeight / 2);
+			from = 'inset(' + (plus.top - box.top) + 'px ' + (box.width - left - plus.width) + 'px '
+				+ (box.bottom - plus.bottom) + 'px ' + left + 'px round ' + plus.height / 2 + 'px)';
+		}
+		var bar = 'inset(' + barTop + 'px 0px ' + (box.height - barTop - headHeight) + 'px 0px round 0px)';
+		var options = {duration: 550, fill: 'both', direction: isOpen ? 'normal' : 'reverse'};
+		var easing = 'ease-in-out';
+		var middle = 0.45;
+		moving = [panel.animate([
+			{clipPath: from, easing: easing},
+			{clipPath: bar, offset: middle, easing: easing},
+			// Outside the right edge is the shadow.
+			{clipPath: 'inset(0px -12px 0px 0px round 0px)'}
+		], options)];
+		Array.from(panel.children).forEach(function(child) {
+			moving.push(child.animate([
+				{transform: 'translateY(' + barTop + 'px)'},
+				{transform: 'translateY(' + barTop + 'px)', offset: middle, easing: easing},
+				{transform: 'none'}
+			], options));
+		});
+		// The title and the X appear when the bar has room for them.
+		Array.from(head.children).forEach(function(child) {
+			moving.push(child.animate([{opacity: 0}, {opacity: 0, offset: 0.25}, {opacity: 1, offset: middle}, {opacity: 1}], options));
+		});
+		if (shift) {
+			moving.push(page.animate([
+				{transform: 'translateX(' + -shift + 'px)', easing: easing},
+				{transform: 'none', offset: middle},
+				{transform: 'none'}
+			], options));
+		}
+		lift(true);
+		moving[0].onfinish = finish;
+		finishLater();
+	}
+	function setOpen(open, animate) {
+		if (open === isOpen) return;
+		isOpen = open;
+		tab.hidden = open;
+		[tab].concat(plusButtons()).forEach(function(b) { b.setAttribute('aria-expanded', String(open)); });
+		try { localStorage.setItem('survey-drawer-open', open ? '1' : ''); } catch (e) {}
+		if (animate && panel.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			move();
+		} else {
+			finish();
+			panel.hidden = !open;
+		}
+	}
+	tab.addEventListener('click', function() { setOpen(true, true); });
+	document.getElementById('survey-drawer-close').addEventListener('click', function() {
+		setOpen(false, true);
+		visiblePlus()?.focus({preventScroll: true});
+	});
 	try { if (localStorage.getItem('survey-drawer-open') === '1') setOpen(true); } catch (e) {}
 
 	// The question touched last: clicked or focused in the questions, or picked in the outline.
@@ -147,6 +265,8 @@ ZSurveyEditor.prototype.drawer = function() {
 			if (lists.length) add(type, 'append', lists[lists.length - 1], from);
 		}
 	}
+
+	this.question_add_here = addHere;
 
 	function outline() { return document.querySelector('#admin-survey-questions .survey-outline'); }
 	// Where a drop goes, from the pointer position over the outline.
@@ -397,8 +517,15 @@ ZSurveyEditor.prototype.question_new = function(e, where) {
     window.z_survey_editor_tools?.setQuestionPageExpanded($(e.target).closest('.page')[0], true);
 	this._event_target = e.target;
 	this._event_where = where;
+	this._pick_here = false;
 	$('#modal-question').modal();
 	e.preventDefault();
+};
+
+// The + on a phone: the chosen type goes below the selected question, as with the panel.
+ZSurveyEditor.prototype.question_pick = function() {
+	this._pick_here = true;
+	$('#modal-question').modal();
 };
 
 ZSurveyEditor.prototype.question_add_select = function(block) {
@@ -407,6 +534,7 @@ ZSurveyEditor.prototype.question_add_select = function(block) {
 				.clone()
 				.attr('id', id);
 	$(".nosubmit", q).removeClass('nosubmit');
+	q.addClass('survey-type-' + block);
 	$("label.block-type", q).text(block.split("_").pop());
 	$("input.block-type", q).val(block);
 	switch (this._event_where) {
@@ -441,6 +569,7 @@ ZSurveyEditor.prototype.question_add_select = function(block) {
 			language: langs,
             edit_language: $('.language-tabs .active').attr('lang')
 	});
+	window.z_survey_editor_tools?.offerAddUndo(q[0]);
 };
 
 // Copy a question: the server renders the copy from the question's current form
@@ -473,7 +602,8 @@ ZSurveyEditor.prototype.question_copy = function($block) {
 	var id = this.unique_id();
 	var q = $('#question-template > ul > li')
 				.clone()
-				.attr('id', id);
+				.attr('id', id)
+				.addClass('survey-type-' + block);
 	$(".nosubmit", q).removeClass('nosubmit');
 	$("input.block-type", q).val(block);
 	q.insertAfter($block);

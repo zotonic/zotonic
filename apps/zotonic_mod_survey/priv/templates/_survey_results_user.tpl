@@ -31,7 +31,7 @@
 
                 {% if (is_passed or id.survey_show_results /= 3) %}
                     {% for blk in id.blocks %}
-                        {% if blk.is_hide_result %}
+                        {% if blk.is_hide_result or blk.type == 'survey_hidden' %}
                             {# nothing #}
                         {% elseif blk.name != 'survey_feedback' %}
                             {% optional include "blocks/_block_view_"++blk.type++".tpl" blk=blk is_survey_answer_view result=result %}
@@ -42,7 +42,7 @@
         {% endwith %}
     {% else %}
         {% for blk in id.blocks %}
-            {% if blk.is_hide_result %}
+            {% if blk.is_hide_result or blk.type == 'survey_hidden' %}
                 {# nothing #}
             {% elseif blk.name != 'survey_feedback' %}
                 {% optional include "blocks/_block_view_"++blk.type++".tpl" blk=blk is_survey_answer_view result=result %}

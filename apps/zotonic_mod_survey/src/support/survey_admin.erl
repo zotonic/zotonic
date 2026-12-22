@@ -73,23 +73,10 @@ event(#postback{message={confirm_scores, Args}}, Context) ->
 event(#postback{message={insert_block, Args}}, Context) ->
     {id, QId} = proplists:lookup(id, Args),
     Id = m_rsc:rid(QId, Context),
-    Block = z_string:to_name( z_context:get_q(<<"block">>, Context) ),
-    Element = z_context:get_q(<<"element">>, Context),
-    {Blk, IsCopy} = copied_block(Block, z_context:get_q(<<"fields">>, Context)),
-    Vars = [
-        {element_id, Element},
-        {id, Id},
-        {is_editable, z_acl:rsc_editable(Id, Context)},
-        {edit_language, edit_language(Context)},
-        {r_language, r_language(Context)},
-        {blk, Blk},
-        {is_copy, IsCopy},
-        is_new
-    ],
-    z_render:update(
-        <<" #", Element/binary>>,
-        #render{template="_admin_survey_question_q.tpl", vars=Vars},
-        Context);
+    case z_acl:rsc_editable(Id, Context) of
+        true -> insert_block(Id, Context);
+        false -> z_render:growl_error(?__("Sorry, you are not allowed to do this.", Context), Context)
+    end;
 event(#submit{ message={link_person, Args} }, Context) ->
     {survey_id, SurveyId} = proplists:lookup(survey_id, Args),
     {answer_id, AnswerId} = proplists:lookup(answer_id, Args),
@@ -507,6 +494,27 @@ r_language(Context) ->
             [ binary_to_atom(L, 'utf8') || L <- lists:filter(fun z_language:is_valid/1, Ls1) ]
     end.
 
+
+%% @doc Show a new or copied question in the survey editor.
+insert_block(Id, Context) ->
+    Block = z_string:to_name( z_context:get_q(<<"block">>, Context) ),
+    Element = z_context:get_q(<<"element">>, Context),
+    {Blk, IsCopy} = copied_block(Block, z_context:get_q(<<"fields">>, Context)),
+    Vars = [
+        {element_id, Element},
+        {id, Id},
+        {is_editable, true},
+        {edit_language, edit_language(Context)},
+        {r_language, r_language(Context)},
+        {widget_languages, filter_survey_editor_languages:survey_editor_languages(Id, Blk, Context)},
+        {blk, Blk},
+        {is_copy, IsCopy},
+        is_new
+    ],
+    z_render:update(
+        <<" #", Element/binary>>,
+        #render{template="_admin_survey_question_q.tpl", vars=Vars},
+        Context).
 
 %% @doc Preprocess a posted form before it is given to the rsc update routines.
 %% This fixes the page break, page options and stop questions.

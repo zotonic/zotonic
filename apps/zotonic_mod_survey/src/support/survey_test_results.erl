@@ -78,7 +78,7 @@ percentage(Value) ->
     Answers :: list(),
     Context :: z:context().
 submission(#{blocks := Blocks, max_points := Max, pass_percentage := Pass}, Answers, Context) ->
-    {Points, Scored} = count_points(Answers, Blocks, 0, [], Context),
+    {Points, Scored} = count_points(Answers, Blocks, Context),
     #{
         <<"answers">> => Scored,
         <<"points">> => Points,
@@ -115,26 +115,59 @@ score(_, _, _) ->
 -spec calc_test_results(m_rsc:resource_id(), list(), z:context()) -> {integer(), list()}.
 calc_test_results(SurveyId, Answers, Context) ->
     Blocks = enabled_blocks(m_rsc:p_no_acl(SurveyId, blocks, Context)),
-    count_points(Answers, Blocks, 0, [], Context).
+    count_points(Answers, Blocks, Context).
 
-count_points([], _Blocks, PtAcc, AsAcc, _Context) ->
+count_points(Answers, Blocks, Context) ->
+    Matching = matching_points(Answers, Blocks, Context),
+    count_points(Answers, Blocks, Matching, 0, [], Context).
+
+%% @doc The items of a matching question are stored as separate answers, but are
+%% scored together.
+matching_points(Answers, Blocks, Context) ->
+    lists:foldl(
+        fun
+            (#{ <<"type">> := <<"survey_matching">>, <<"name">> := BlockName } = Block, Acc) ->
+                case z_convert:to_bool(maps:get(<<"is_test">>, Block, false)) of
+                    true ->
+                        Given = [
+                            {Name, proplists:get_value(answer, A)}
+                            || {Name, A} <- Answers,
+                               proplists:get_value(block, A) =:= BlockName
+                        ],
+                        maps:merge(Acc, survey_q_matching:test_points(Block, Given, Context));
+                    false ->
+                        Acc
+                end;
+            (_Block, Acc) ->
+                Acc
+        end,
+        #{},
+        Blocks).
+
+count_points([], _Blocks, _Matching, PtAcc, AsAcc, _Context) ->
     {PtAcc, lists:reverse(AsAcc)};
-count_points([{Name,A0}|As], Blocks, PtAcc, AsAcc, Context) ->
+count_points([{Name,A0}|As], Blocks, Matching, PtAcc, AsAcc, Context) ->
     %% Carried-forward answers may still contain annotations from an earlier score.
     A = proplists:delete(points, proplists:delete(answer_points, A0)),
     Block = find_block(proplists:get_value(block, A), Blocks),
     case proplists:get_value(fixed_points, A) of
         N when is_integer(N), map_size(Block) > 0 ->
-            count_points(As, Blocks, PtAcc+N, [{Name,A}|AsAcc], Context);
+            count_points(As, Blocks, Matching, PtAcc+N, [{Name,A}|AsAcc], Context);
         _ ->
             case z_convert:to_bool(maps:get(<<"is_test">>, Block, false)) of
                 true ->
                     % Check if given answer is correct
                     Type = maps:get(<<"type">>, Block),
-                    {PtQ, AP} = question_points(Type, A, Block, Context),
-                    count_points(As, Blocks, PtAcc+PtQ, [{Name,AP}|AsAcc], Context);
+                    {PtQ, AP} = case Type of
+                        <<"survey_matching">> ->
+                            Points = maps:get(Name, Matching, 0),
+                            {Points, [ {points, Points} | A ]};
+                        _ ->
+                            question_points(Type, A, Block, Context)
+                    end,
+                    count_points(As, Blocks, Matching, PtAcc+PtQ, [{Name,AP}|AsAcc], Context);
                 false ->
-                    count_points(As, Blocks, PtAcc, [{Name,A}|AsAcc], Context)
+                    count_points(As, Blocks, Matching, PtAcc, [{Name,A}|AsAcc], Context)
             end
     end.
 
@@ -153,8 +186,10 @@ question_points(<<"survey_thurstone">>, A, #{ <<"is_test">> := true } = Block, C
         | A
     ],
     {SummedPoints, A1};
-question_points(<<"survey_matching">>, A, _Block, _Context) ->
-    {0, A};
+question_points(Type, A, Block, _Context)
+    when Type =:= <<"survey_short_answer">>; Type =:= <<"survey_long_answer">> ->
+    #{ <<"points">> := Points } = survey_test_words:test_result(Block, proplists:get_value(answer, A)),
+    {Points, [ {points, Points} | A ]};
 question_points(_Type, A, _Block, _Context) ->
     {0, A}.
 

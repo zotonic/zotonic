@@ -6,7 +6,7 @@
                 {# The menu and the color circle on one line. #}
                 <div class="survey-show-as-row">
                 <select class="form-control" id="block-{{ name }}-{{ field }}" name="blocks[].{{ field }}" aria-label="{_ Show as _}">
-                    <option value="{% if is_text %}inline{% endif %}">{_ Full width block _}</option>
+                    <option value="{% if is_text %}inline{% endif %}">{_ 100% width block _}</option>
                     <option value="w75" {% if value == "w75" %}selected{% endif %}>{_ 75% width block _}</option>
                     <option value="w66" {% if value == "w66" %}selected{% endif %}>{_ 66% width block _}</option>
                     <option value="w50" {% if value == "w50" %}selected{% endif %}>{_ 50% width block _}</option>
@@ -85,16 +85,12 @@
                         box.querySelectorAll('.survey-block-swatch').forEach(swatch => {
                             swatch.setAttribute('aria-pressed', String(swatch.dataset.color.toLowerCase() === value.toLowerCase()));
                         });
-                        // A text block shows the color in its editor; a question on its card.
+                        // The card and the editor of a text block show the color.
                         const block = box.closest('li.block');
-                        if (block && !block.querySelector('.z-tiptap, .tox-tinymce')) {
+                        if (block) {
                             block.style.setProperty('--survey-block-bg', valid(value) ? value : '');
                             block.classList.toggle('survey-question-has-bg', valid(value));
                         }
-                        block?.querySelectorAll('.z-tiptap, .tox-tinymce').forEach(editor => {
-                            editor.style.setProperty('--survey-block-bg', valid(value) ? value : '');
-                            editor.classList.toggle('survey-block-has-bg', valid(value));
-                        });
                     };
                     box.addEventListener('click', event => {
                         const swatch = event.target.closest('.survey-block-swatch');
@@ -107,9 +103,6 @@
                     });
                     input.addEventListener('input', show);
                     show();
-                    // The editor may start after this script.
-                    setTimeout(show, 500);
-                    setTimeout(show, 2000);
                 })();
             {% endjavascript %}
         </div>

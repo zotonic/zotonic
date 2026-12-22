@@ -26,39 +26,75 @@ Each translated input line is split at `=` into an item and its matching
 option. Optional `value#label` markers provide stable submitted values. The
 result contains separate `items` and randomized `options` lists, together with
 the question's test settings.
+
+Options with identical texts are listed once in `menu_options`, for the drop-down
+menus. `options` keeps all of them, as stored answers can refer to any option.
+`correct_options` has for every item the value of its own option in the menu.
 ").
 
 -export([
     survey_prepare_matching/2,
+    pairs/2,
     split_markers/1
 ]).
 
 -spec survey_prepare_matching( map(), z:context() ) -> map().
 survey_prepare_matching(Blk, Context) ->
-    Matching = z_trans:lookup_fallback(
-                    maps:get(<<"matching">>, Blk, <<>>),
-                    Context),
+    TextPairs = pairs(maps:get(<<"matching">>, Blk, <<>>), Context),
     Pairs = maybe_randomize(
                 z_convert:to_bool(maps:get(<<"is_random">>, Blk, false)),
-                [ split_option(Line) || Line <- split_lines(Matching) ]),
-    {Qs,As} = lists:unzip(Pairs),
-    Qs1 = split_markers(Qs),
-    As1 = split_markers(As),
+                TextPairs),
+    {Qs1,As1} = lists:unzip(Pairs),
+    Unique = unique_options([ Option || {_, Option} <- TextPairs ]),
+    Correct = [ {ItemValue, element(1, lists:keyfind(Text, 2, Unique))} || {{ItemValue, _}, {_, Text}} <- Pairs ],
+    Props = #{
+        <<"items">> => Qs1,
+        <<"options">> => z_utils:randomize(As1),
+        <<"menu_options">> => z_utils:randomize(Unique),
+        <<"correct_options">> => Correct
+    },
     case z_convert:to_bool(maps:get(<<"is_test">>, Blk, false)) of
         true ->
-            #{
+            Props#{
                 <<"is_test">> => true,
-                <<"is_test_direct">> => z_convert:to_bool(maps:get(<<"is_test_direct">>, Blk, false)),
-                <<"items">> => Qs1,
-                <<"options">> => z_utils:randomize(As1)
+                <<"is_test_direct">> => z_convert:to_bool(maps:get(<<"is_test_direct">>, Blk, false))
             };
         false ->
-            #{
-                <<"is_test">> => false,
-                <<"items">> => Qs1,
-                <<"options">> => z_utils:randomize(As1)
+            Props#{
+                <<"is_test">> => false
             }
     end.
+
+%% @doc Keep the first of the options with the same text, in the order of the text.
+-spec unique_options([ {Value, Text} ]) -> [ {Value, Text} ] when
+    Value :: binary(),
+    Text :: binary().
+unique_options(Options) ->
+    lists:reverse(
+        lists:foldl(
+            fun({_, Text} = Option, Acc) ->
+                case lists:keymember(Text, 2, Acc) of
+                    true -> Acc;
+                    false -> [ Option | Acc ]
+                end
+            end,
+            [],
+            Options)).
+
+%% @doc Split the text into items with their own option, in the order of the text.
+%% The values are numbered here, before any randomizing, so that a stored value
+%% always refers to the same line.
+-spec pairs(Matching, Context) -> [ {Item, Option} ] when
+    Matching :: binary() | z:trans() | undefined,
+    Context :: z:context(),
+    Item :: {Value, Text},
+    Option :: {Value, Text},
+    Value :: binary(),
+    Text :: binary().
+pairs(Matching, Context) ->
+    Text = z_convert:to_binary(z_trans:lookup_fallback(Matching, Context)),
+    {Qs, As} = lists:unzip([ split_option(Line) || Line <- split_lines(Text) ]),
+    lists:zip(split_markers(Qs), split_markers(As)).
 
 maybe_randomize(false, List) -> List;
 maybe_randomize(true, List) -> z_utils:randomize(List).

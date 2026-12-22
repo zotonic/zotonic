@@ -1,7 +1,7 @@
 {% with is_new|if:element_id:#s as element_id %}
 
 {% if not is_new %}
-	<li class="block" id="{{ #s }}">
+	<li class="block survey-type-{{ blk.type|default:block_type }}" id="{{ #s }}">
 {% endif %}
 
 

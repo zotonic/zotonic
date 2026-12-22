@@ -10,14 +10,9 @@
 <div class="tab-content">
      <div class="tab-pane active" id="survey-basics">
         {% catinclude "_admin_edit_basics.tpl" id %}
-        {% include "_admin_edit_dates.tpl" %}
-        {% catinclude "_admin_edit_body.tpl" id property="body" explanation=_"This text is shown as an introduction to the survey." %}
+        {% catinclude "_admin_edit_body.tpl" id property="body" explanation=_"Introduction" %}
         {% catinclude "_admin_edit_body.tpl" id property="body_extra" explanation=_"This text is shown below the start button." %}
         {% include "_admin_survey_edit_feedback.tpl" %}
-
-        {% if id.category_id.is_feature_show_address|if_undefined:true %}
-            {% catinclude "_admin_edit_content_address.tpl" id %}
-        {% endif %}
 
         {% if id.category_id.is_feature_show_geodata
                  |if_undefined:(id.category_id.is_feature_show_address)
@@ -63,6 +58,10 @@
 %}
 
 {% javascript %}
+    // The language tabs are the top edge of the Description card, below the Description, Settings,
+    // ... tabs. On the Questions tab every question has its own (admin_survey_question_languages.js).
+    document.querySelector('.survey-edit-tabs').after(...document.querySelectorAll('#poststuff > #translation-tabs'));
+
     window.z_survey_editor = new ZSurveyEditor();
 
     window.z_translations = window.z_translations || {};

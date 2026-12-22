@@ -50,7 +50,8 @@
             .filter(({rect}) => rect.bottom > top && rect.top < window.innerHeight)
             .sort((a, b) => Math.max(0, a.rect.top - top) - Math.max(0, b.rect.top - top)
                 || a.rect.height - b.rect.height);
-        const anchor = candidates[0]?.element;
+        // Language tabs inside the form keep their own place: they mark it with data-language-anchor.
+        const anchor = form.querySelector('[data-language-anchor]') || candidates[0]?.element;
         if (!anchor) return;
         let target = anchor;
         const pane = anchor.closest('.tab-pane');

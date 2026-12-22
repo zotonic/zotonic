@@ -90,11 +90,15 @@
             </span>
         </p>
 
-        {% for lang_code,_lang in m.translation.language_list_editable %}
+        <div>
+        {% for lang_code,lang in widget_languages|default:m.translation.language_list_editable %}
+            {% if lang.is_template %}<template class="edit-language-template" data-language="{{ lang_code }}">{% endif %}
             <div class="widget-content-lang-{{ lang_code }}" {% if lang_code != edit_language %}style="display:none"{% endif %}>
                 {% include "_admin_block_test_feedback.tpl" %}
             </div>
+            {% if lang.is_template %}</template>{% endif %}
         {% endfor %}
+        </div>
 
     {% endwith %}
     {% endwith %}
@@ -145,9 +149,7 @@
                         <input type="checkbox" value="1" name="blocks[].is_test" id="{{ #is_test }}" {% if blk.is_test %}checked{% endif %} />
                         {_ Quiz or test question _}
                     </label>
-                    {% wire id=#is_test
-                            action={script script="$(this).closest('.block').find('.test-controls').slideToggle();"}
-                    %}
+                    {% include "_admin_block_test_toggle.tpl" check_id=#is_test %}
                 </div>
             </div>
         </div>
