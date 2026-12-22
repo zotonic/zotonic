@@ -1,0 +1,96 @@
+%% Publish all challenges before checking propagation. Apex and wildcard
+%% authorizations can require two simultaneous values at the same owner.
+-module(z_letsencrypt_dns).
+
+-include_lib("zotonic_core/include/zotonic.hrl").
+-include_lib("zotonic_mod_ssl_letsencrypt/include/mod_ssl_letsencrypt.hrl").
+
+-export([record/4, with_records/3, test_record/2, run_test/3]).
+
+-spec record(binary(), {binary(), binary()}, map(), binary()) -> #ssl_letsencrypt_dns{}.
+record(Domain, {Zone, Provider}, AccountKey, Token) ->
+    KeyAuth = z_letsencrypt_jws:keyauth(AccountKey, Token),
+    #ssl_letsencrypt_dns{
+        action = present,
+        provider = Provider,
+        zone = Zone,
+        name = <<"_acme-challenge.", Domain/binary>>,
+        value = z_letsencrypt_utils:b64encode(crypto:hash(sha256, KeyAuth))
+    }.
+
+%% A unique owner avoids cached answers and leaves active ACME TXT sets alone.
+-spec test_record(binary(), binary()) -> #ssl_letsencrypt_dns{}.
+test_record(Zone, Provider) ->
+    Id = z_ids:random_id(az09, 16),
+    #ssl_letsencrypt_dns{
+        action = present, provider = Provider, zone = Zone,
+        name = <<"_zotonic-test-", Id/binary, ".", Zone/binary>>,
+        value = z_ids:id(32)
+    }.
+
+%% Serialize with certificate requests, which can also modify whole zones.
+%% Never queue a test behind a long-running order.
+-spec run_test(pid(), #ssl_letsencrypt_dns{}, z:context()) -> ok.
+run_test(Parent, Record, Context) ->
+    Result = global:trans({z_letsencrypt_job, self()}, fun() ->
+        check_record(Record, Context)
+    end, [node() | nodes()], 0),
+    Parent ! {dns_test_result, self(), Result},
+    ok.
+
+check_record(Record, Context) ->
+    case z_letsencrypt_dns_provider:present(Record, Context) of
+        {ok, Cleanup} ->
+            Check = try wait([Record], erlang:monotonic_time(second) + 180) of
+                ok -> visible;
+                {error, dns_propagation_timeout} -> timeout
+            catch _:_ -> lookup_failed end,
+            case Cleanup() of
+                ok -> #{check => Check, cleanup => ok};
+                {error, _} -> #{check => Check, cleanup => failed}
+            end;
+        {error, cleanup_failed} -> #{check => publish_failed, cleanup => failed};
+        {error, _} -> #{check => publish_failed}
+    end.
+
+-spec with_records(list(), z:context() | undefined, fun(() -> term())) -> term().
+with_records(Records, Context, Validate) ->
+    publish(Records, Context, fun() ->
+        Deadline = erlang:monotonic_time(second) + 900,
+        case wait(Records, Deadline) of
+            ok -> Validate();
+            Error -> Error
+        end
+    end).
+
+publish([], _, Fun) -> Fun();
+publish([#ssl_letsencrypt_dns{name = Name, provider = Provider} = Record | Rest], Context, Fun) ->
+    case z_letsencrypt_dns_provider:present(Record, Context) of
+        {ok, Cleanup} ->
+            try publish(Rest, Context, Fun)
+            after
+                case Cleanup() of
+                    ok -> ok;
+                    {error, Reason} ->
+                        ?LOG_ERROR(#{in => zotonic_mod_ssl_letsencrypt, result => error,
+                            text => <<"Failed to remove ACME TXT record">>,
+                            provider => Provider, hostname => Name, reason => Reason})
+                end
+            end;
+        {error, Reason} ->
+            {error, {dns_publish, Provider, Name, Reason}}
+    end.
+
+wait(Records, Deadline) ->
+    case lists:all(fun visible/1, Records) of
+        true -> ok;
+        false ->
+            case erlang:monotonic_time(second) >= Deadline of
+                true -> {error, dns_propagation_timeout};
+                false -> timer:sleep(5000), wait(Records, Deadline)
+            end
+    end.
+
+visible(#ssl_letsencrypt_dns{name = Name, value = Value}) ->
+    Answers = inet_res:lookup(binary_to_list(Name) ++ ".", in, txt, [], 5000),
+    lists:any(fun(Parts) -> iolist_to_binary(Parts) =:= Value end, Answers).

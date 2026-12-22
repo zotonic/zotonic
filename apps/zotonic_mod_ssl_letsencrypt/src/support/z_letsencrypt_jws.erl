@@ -29,7 +29,7 @@ init(#{b64 := {N,E}}) ->
     #{
         alg => 'RS256',
         jwk =>  #{
-            kty     => 'RSA',
+            <<"kty">> => <<"RSA">>,
             <<"n">> => N,
             <<"e">> => E
         },
@@ -45,7 +45,7 @@ init(#{b64 := {N,E}}) ->
 %   JwsBody
 %
 -spec encode(z_letsencrypt:ssl_privatekey(), z_letsencrypt:jws(), map()|empty) -> binary().
-encode(#{raw := RSAKey}, Jws, Content) ->
+encode(Key, Jws, Content) ->
     Protected = z_letsencrypt_utils:b64encode(z_json:encode(Jws)),
     Payload = case Content of
         % for POST-as-GET queries, payload is just an empty string
@@ -53,7 +53,7 @@ encode(#{raw := RSAKey}, Jws, Content) ->
         _     -> z_letsencrypt_utils:b64encode(z_json:encode(Content))
     end,
 
-    Sign  = crypto:sign(rsa, sha256, <<Protected/binary, $., Payload/binary>>, RSAKey),
+    Sign  = z_letsencrypt_ssl:sign(Key, <<Protected/binary, $., Payload/binary>>),
     Sign2 = z_letsencrypt_utils:b64encode(Sign),
 
     z_json:encode(#{

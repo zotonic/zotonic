@@ -22,13 +22,11 @@
 -export([make_cert/2, make_cert_bg/2, get_challenge/0]).
 -export([start/1, stop/0, init/1, terminate/3, code_change/4]).
 -export([idle/3, pending/3, valid/3, invalid/3, revoked/3, finalize/3]).
--export([callback_mode/0]).
+-export([callback_mode/0, format_status/1]).
 
 -import(z_letsencrypt_utils, [bin/1, str/1]).
 
-% uri format compatible with shotgun library
-% NOTE: currently only support 'http-01' challenge.
--type challenge_type() :: 'http-01'.
+-type challenge_type() :: 'http-01' | 'dns-01'.
 -type nonce()          :: binary().
 -type jws()            :: #{
                                 alg => 'RS256',
@@ -38,12 +36,9 @@
                                 url => string() | binary()
                             }.
 
--type key_integer() :: integer() | binary().
--type rsa_private() :: [key_integer()].
 -type ssl_privatekey() :: #{
-                                raw => rsa_private(),
                                 b64 => {binary(), binary()},
-                                file => string()
+                                file => file:filename_all()
                             }.
 -type domain()         :: binary() | string().
 -type ssl_csr()        :: binary().
@@ -71,7 +66,7 @@
     % state datas
     nonce = undefined               :: undefined | nonce(),
     domain = undefined              :: undefined | binary(),
-    sans  = []                      :: list(string()),
+    sans  = []                      :: [binary()],
     key   = undefined               :: undefined | ssl_privatekey(),
     jws   = undefined               :: undefined | jws(),
 
@@ -80,10 +75,7 @@
     challenges = #{}                :: map() | nil,
 
     % certificate/csr key file
-    cert_key_file = undefined,
-
-    % api options
-    opts = #{} :: map()
+    cert_key_file = undefined
 
 }).
 
@@ -167,7 +159,7 @@ init(Args) ->
 %   - {error, Err} if something goes bad 😈
 %
 -spec make_cert(string()|binary(), map()) -> {'ok', #{cert => binary(), key => binary()}}|
-                                             {'error','invalid'}|
+                                             {error, term()}|
                                              async.
 make_cert(Domain, Opts=#{async := false}) ->
     make_cert_bg(Domain, Opts);
@@ -176,7 +168,7 @@ make_cert(Domain, Opts) ->
     _Pid = proc_lib:spawn(?MODULE, make_cert_bg, [Domain, Opts#{async => true}]),
     async.
 
--spec make_cert_bg(string()|binary(), map()) -> {'ok', map()}|{'error', 'invalid'}.
+-spec make_cert_bg(string()|binary(), map()) -> {'ok', map()}|{error, term()}.
 make_cert_bg(Domain, Opts=#{async := Async}) ->
     Ret = case gen_statem:call({global, ?MODULE}, {create, bin(Domain), Opts}, ?TIMEOUT) of
         {error, Err} ->
@@ -188,8 +180,15 @@ make_cert_bg(Domain, Opts=#{async := Async}) ->
                 domain => Domain
             }),
             {error, Err};
-        ok ->
-            case wait_valid(20) of
+        {ok, Records} ->
+            % Keep the state machine available for HTTP-01 while DNS propagates.
+            Validate = fun() ->
+                case gen_statem:call({global, ?MODULE}, activate, ?TIMEOUT) of
+                    ok -> wait_valid(20);
+                    {error, _} = ActivationError -> ActivationError
+                end
+            end,
+            case z_letsencrypt_dns:with_records(Records, maps:get(context, Opts, undefined), Validate) of
                 ok ->
                     Status = gen_statem:call({global, ?MODULE}, finalize, ?TIMEOUT),
                     case wait_finalized(Status, 20) of
@@ -232,7 +231,8 @@ get_challenge() ->
             error;
 
         % challenge #{token => ..., thumbprint => ...}
-        C -> C
+        C when is_map(C) -> C;
+        _ -> #{}
     end.
 
 
@@ -263,16 +263,14 @@ idle({call, From}, get_challenge, State) ->
 %  - 'pending' waiting for challenges to be completes
 %
 idle({call, From}, {create, Domain, CertOpts}, State=#state{directory=Dir, key=Key, jws=Jws,
-                                              nonce=Nonce, opts=Opts}) ->
-    % 'http-01' or 'tls-sni-01'
-    % TODO: validate type
-    ChallengeType = maps:get(challenge, Opts, 'http-01'),
+                                              nonce=Nonce}) ->
+    Routes = maps:get(dns_routes, CertOpts, []),
     SANs  = lists:map(
         fun(D) -> bin(D) end,
         maps:get(san, CertOpts, [])),
 
-    {ok, Accnt, Location, Nonce2} = z_letsencrypt_api:account(Dir, Key, Jws#{nonce => Nonce}),
-    AccntKey = maps:get(<<"key">>, Accnt),
+    {ok, _Accnt, Location, Nonce2} = z_letsencrypt_api:account(Dir, Key, Jws#{nonce => Nonce}),
+    AccntKey = maps:get(jwk, Jws),
 
     Jws2 = #{
         alg   => maps:get(alg, Jws),
@@ -280,7 +278,7 @@ idle({call, From}, {create, Domain, CertOpts}, State=#state{directory=Dir, key=K
         kid   => Location
     },
     %TODO: checks order is ok
-    Domains = [ bin(Domain) | SANs ],
+    Domains = z_letsencrypt_utils:identifiers(Domain, SANs),
     {ok, Order, OrderLocation, Nonce3} = z_letsencrypt_api:new_order(Dir, Domains, Key, Jws2),
 
     % we need to keep trace of order location
@@ -302,15 +300,17 @@ idle({call, From}, {create, Domain, CertOpts}, State=#state{directory=Dir, key=K
                 domain => Domain,
                 type => Type
             }),
-            {next_state, invalid, StateAuth, [ {reply, From, ok} ]};
+            {next_state, invalid, StateAuth, [{reply, From, {error, invalid}}]};
         #{ <<"authorizations">> := AuthUris } ->
-            {ok, Challenges, Nonce4} = authz(ChallengeType, AuthUris, StateAuth),
-            StateReply = StateAuth#state{
-                order = Order2,
-                nonce = Nonce4,
-                challenges = Challenges
-            },
-            {next_state, pending, StateReply, [ {reply, From, ok} ]}
+            case authz(AuthUris, Routes, StateAuth, #{}, []) of
+                {ok, Challenges, Records, Nonce4} ->
+                    StateReply = StateAuth#state{
+                        order = Order2, nonce = Nonce4, challenges = Challenges
+                    },
+                    {next_state, pending, StateReply, [{reply, From, {ok, Records}}]};
+                {error, _} = Error ->
+                    {keep_state, StateAuth, [{reply, From, Error}]}
+            end
     end;
 
 idle({call, From}, Msg, State) ->
@@ -328,16 +328,10 @@ idle(cast, Msg, State) ->
 % Returns list of challenges currently on-the-go with pre-computed thumbprints.
 %
 pending({call, From}, get_challenge, State=#state{account_key=AccntKey, challenges=Challenges}) ->
-    % #{Domain => #{
-    %     Token => Thumbprint,
-    %     ...
-    % }}
-    %
-    Thumbprints = maps:from_list(lists:map(
-        fun(#{<<"token">> := Token}) ->
-            {Token, z_letsencrypt_jws:keyauth(AccntKey, Token)}
-        end, maps:values(Challenges)
-    )),
+    Thumbprints = maps:from_list([
+        {Token, z_letsencrypt_jws:keyauth(AccntKey, Token)}
+        || #{<<"type">> := <<"http-01">>, <<"token">> := Token} <- maps:values(Challenges)
+    ]),
     {keep_state, State, [ {reply, From, Thumbprints} ]};
 
 % pending(check).
@@ -352,7 +346,16 @@ pending({call, From}, get_challenge, State=#state{account_key=AccntKey, challeng
 %TODO: handle other states explicitely (allowed values are 'invalid', 'deactivated',
 %      'expired' and 'revoked'
 %
-pending({call, From}, _Action, State=#state{order=#{<<"authorizations">> := Authzs}, nonce=Nonce, key=Key, jws=Jws}) ->
+pending({call, From}, activate, #state{challenges = Challenges} = State) ->
+    try activate(Challenges, State) of
+        {ok, Nonce} ->
+            {keep_state, State#state{nonce = Nonce}, [{reply, From, ok}]}
+    catch
+        % The ACME client raises on transport and malformed response errors.
+        % Return a safe reason and let the caller clean up DNS and reset.
+        _:_ -> {keep_state, State, [{reply, From, {error, activation_failed}}]}
+    end;
+pending({call, From}, check, State=#state{order=#{<<"authorizations">> := Authzs}, nonce=Nonce, key=Key, jws=Jws}) ->
     % checking status for each authorization
     {StateName, Nonce2} = lists:foldl(fun(AuthzUri, {Status, InNonce}) ->
         {ok, Authz, _, OutNonce} = z_letsencrypt_api:authorization(AuthzUri, Key, Jws#{nonce => InNonce}),
@@ -389,7 +392,7 @@ pending(cast, Msg, State) ->
 %
 % transition:
 %   state 'finalize'
-valid({call, From}, _, State=#state{domain=Domain, sans=SANs, cert_path=CertPath,
+valid({call, From}, finalize, State=#state{domain=Domain, sans=SANs, cert_path=CertPath,
                          order=Order, key=Key, jws=Jws, nonce=Nonce}) ->
 
     %NOTE: keyfile is required for csr generation
@@ -490,7 +493,7 @@ finalize({call, From}, processing, State=#state{order=Order, key=Key, jws=Jws, n
         maps:get(<<"location">>, Order, nil),
         Key, Jws#{nonce => Nonce}),
     State1 = State#state{
-        order = Order2,
+        order = Order2#{<<"location">> => maps:get(<<"location">>, Order)},
         nonce = Nonce2
     },
     Status = z_letsencrypt_api:status(maps:get(<<"status">>, Order2, nil)),
@@ -518,6 +521,8 @@ finalize({call, From}, valid, State=#state{order=Order, domain=Domain, cert_key_
     Reply = {ok, #{key => bin(KeyFile), cert => bin(CertFile)}},
     {next_state, idle, State1, [ {reply, From, Reply} ]};
 
+finalize({call, From}, get_challenge, State) ->
+    handle_call(get_challenge, From, State);
 finalize({call, From}, stop, State) ->
     handle_call(stop, From, State);
 finalize(cast, Msg, State) ->
@@ -546,8 +551,19 @@ handle_cast(reset, State) ->
     %io:format("reset from ~p state~n", [StateName]),
     {next_state, idle, State}.
 
+handle_call(get_challenge, From, State) ->
+    {keep_state, State, [{reply, From, #{}}]};
 handle_call(stop, From, State) ->
     {stop_and_reply, normal, {reply, From, ok}, State}.
+
+%% Keep account metadata, challenge values and queued events out of reports.
+format_status(Status) ->
+    maps:map(fun
+        (state, Name) -> Name;
+        (data, _) -> redacted;
+        (reason, _) -> redacted;
+        (_, _) -> []
+    end, Status).
 
 terminate(_,_,_) ->
     ok.
@@ -668,56 +684,109 @@ wait_finalized(Status, Cnt, Max) ->
             Any
     end.
 
-% authz(ChallenteType, AuthzUris, State).
-%
-% Perform acme authorization and selected challenge initialization.
-%
-% returns:
-%   {ok, Challenges, Nonce}
-%   {error, Error, Nonce}
-%
--spec authz(challenge_type(), list(binary()), state()) -> {ok, map(), nonce()}.
-authz(ChallengeType, AuthzUris, State) ->
-    {ok, Challenges, Nonce2} = authz_step1(AuthzUris, ChallengeType, State, #{}),
-    {ok, Nonce3} = authz_step2(maps:to_list(Challenges), State#state{nonce=Nonce2}),
-    {ok, Challenges, Nonce3}.
+%% ACME returns the base name for a wildcard authorization, with a separate
+%% wildcard flag. Never publish records for names outside the requested order.
+authz([], _, #state{nonce = Nonce}, Challenges, Records) ->
+    {ok, Challenges, Records, Nonce};
+authz([Uri | Rest], Routes, #state{nonce = Nonce, key = Key, jws = Jws} = State, Challenges, Records) ->
+    {ok, Auth, _, Next} = z_letsencrypt_api:authorization(Uri, Key, Jws#{nonce => Nonce}),
+    State1 = State#state{nonce = Next},
+    case select_challenge(Auth, Routes, State) of
+        valid -> authz(Rest, Routes, State1, Challenges, Records);
+        {ok, Challenge, New} ->
+            authz(Rest, Routes, State1, Challenges#{Uri => Challenge}, New ++ Records);
+        {error, _} = Error -> Error
+    end.
 
-% authz_step1(AuthzUris, ChallengeType, State).
-%
-% Request authorizations.
-%
-% returns:
-%   {ok, Challenges, Nonce}
-%       - Challenges is map of Uri -> Challenge, where Challenge is of ChallengeType type
-%       - Nonce is a new valid replay-nonce
-%
--spec authz_step1(list(binary()), challenge_type(), state(), map()) -> {ok, map(), nonce()}.
-authz_step1([], _, #state{nonce=Nonce}, Challenges) ->
-    {ok, Challenges, Nonce};
-authz_step1([Uri|T], ChallengeType, State=#state{nonce=Nonce, key=Key, jws=Jws}, Challenges) ->
-    {ok, Authz, _, Nonce2} = z_letsencrypt_api:authorization(Uri, Key, Jws#{nonce => Nonce}),
-    % get challenge
-    % map(
-    %   type,
-    %   url,
-    %   token
-    % )
-    [Challenge] = lists:filter(fun(C) ->
-            maps:get(<<"type">>, C, error) =:= bin(ChallengeType)
-        end,
-        maps:get(<<"challenges">>, Authz)
-    ),
-    authz_step1(T, ChallengeType, State#state{nonce=Nonce2}, Challenges#{Uri => Challenge}).
+select_challenge(#{<<"status">> := <<"valid">>}, _, _) ->
+    valid;
+select_challenge(#{<<"status">> := <<"pending">>, <<"challenges">> := Choices,
+        <<"identifier">> := #{<<"type">> := <<"dns">>, <<"value">> := Name}} = Auth,
+        Routes, #state{domain = Primary, sans = SANs, account_key = Key}) ->
+    Wildcard = maps:get(<<"wildcard">>, Auth, false),
+    Domain = case Wildcard of true -> <<"*.", Name/binary>>; false -> Name end,
+    Route = z_letsencrypt_dns_config:route(Name, Routes),
+    Type = case Route of undefined -> <<"http-01">>; _ -> <<"dns-01">> end,
+    case lists:member(Domain, z_letsencrypt_utils:identifiers(Primary, SANs))
+        andalso (not Wildcard orelse Route =/= undefined)
+    of
+        false -> {error, invalid_identifier};
+        true ->
+            case [C || #{<<"type">> := T} = C <- Choices, T =:= Type] of
+                [C] when Route =:= undefined -> {ok, C, []};
+                [#{<<"token">> := Token} = C] ->
+                    {ok, C, [z_letsencrypt_dns:record(Name, Route, Key, Token)]};
+                _ -> {error, challenge_unavailable}
+            end
+    end;
+select_challenge(_, _, _) ->
+    {error, invalid_authorization}.
+
+activate(Challenges, State) ->
+    % DNS propagation can outlast the replay nonce returned with the order.
+    Ready = case lists:any(fun(C) -> maps:get(<<"type">>, C) =:= <<"dns-01">> end, maps:values(Challenges)) of
+        true ->
+            {ok, FreshNonce} = z_letsencrypt_api:nonce(State#state.directory),
+            State#state{nonce = FreshNonce};
+        false -> State
+    end,
+    authz_step2(maps:to_list(Challenges), Ready).
 
 % authz_step2(Challenges, State).
 %
 % 2d part Authorization, executed after challenge initialization.
 % Notify acme server we're good to proceed to challenges.
 %
--spec authz_step2(list(binary()), state()) -> {ok, nonce()}.
+-spec authz_step2([{binary(), map()}], state()) -> {ok, nonce()}.
 authz_step2([], #state{nonce=Nonce}) ->
     {ok, Nonce};
 authz_step2([{_Uri, Challenge}|T], State=#state{nonce=Nonce, key=Key, jws=Jws}) ->
     {ok, _, _, Nonce2 } = z_letsencrypt_api:challenge(Challenge, Key, Jws#{nonce => Nonce}),
     authz_step2(T, State#state{nonce=Nonce2}).
 
+
+-ifdef(TEST).
+-include_lib("eunit/include/eunit.hrl").
+
+redact_status_test() ->
+    Key = #{raw => [1, 2, 3]},
+    Status = #{state => pending, data => #state{key = Key}, reason => {badmatch, Key},
+        log => [Key], queue => [Key]},
+    ?assertEqual(#{state => pending, data => redacted, reason => redacted,
+        log => [], queue => []}, format_status(Status)).
+
+activation_timeout_test() ->
+    meck:new(z_letsencrypt_api),
+    try
+        meck:expect(z_letsencrypt_api, nonce, fun(_) -> error({badmatch, {error, timeout}}) end),
+        State = #state{challenges = #{<<"uri">> => #{<<"type">> => <<"dns-01">>}}},
+        From = {self(), make_ref()},
+        ?assertEqual({keep_state, State, [{reply, From, {error, activation_failed}}]},
+            pending({call, From}, activate, State)),
+        ?assertEqual(1, meck:num_calls(z_letsencrypt_api, nonce, 1))
+    after
+        meck:unload(z_letsencrypt_api)
+    end.
+
+challenge_selection_test() ->
+    Name = <<"example.org">>,
+    Http = #{<<"type">> => <<"http-01">>, <<"token">> => <<"http">>},
+    Dns = #{<<"type">> => <<"dns-01">>, <<"token">> => <<"dns">>},
+    Auth = #{<<"status">> => <<"pending">>, <<"challenges">> => [Http, Dns],
+        <<"identifier">> => #{<<"type">> => <<"dns">>, <<"value">> => Name}},
+    Wild = Auth#{<<"wildcard">> => true},
+    Jws = z_letsencrypt_jws:init(#{b64 => {<<"abc">>, <<"AQAB">>}}),
+    State = #state{domain = Name, sans = [<<"*.example.org">>], account_key = maps:get(jwk, Jws)},
+    Routes = [{Name, <<"test">>}],
+    ?assertEqual({ok, Http, []}, select_challenge(Auth, [], State)),
+    ?assertMatch({error, _}, select_challenge(Wild, [], State)),
+    ?assertMatch({ok, Dns, [_]}, select_challenge(Auth, Routes, State)),
+    ?assertMatch({ok, Dns, [_]}, select_challenge(Wild, Routes, State)),
+    ?assertMatch({error, _}, select_challenge(Wild, Routes, State#state{sans = []})),
+    ?assertEqual(valid, select_challenge(#{<<"status">> => <<"valid">>}, Routes, State)),
+    ?assertMatch({error, _}, select_challenge(Auth#{<<"challenges">> => [Http]}, Routes, State)),
+    Ref = {self(), make_ref()},
+    Pending = State#state{challenges = #{<<"a">> => Http, <<"b">> => Dns}},
+    {keep_state, _, [{reply, Ref, Tokens}]} = pending({call, Ref}, get_challenge, Pending),
+    ?assertEqual([<<"http">>], maps:keys(Tokens)).
+-endif.

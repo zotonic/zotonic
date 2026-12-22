@@ -24,7 +24,8 @@
 -moduledoc("
 Test if a hostname can be used for a Let’s Encrypt certificate.
 
-Criteria are:
+Configured DNS-01 zones accept hostnames and wildcard aliases without an HTTP probe.
+For HTTP-01 the criteria are:
 
 1.   Does resolve using DNS
 2.   The resolved address is not a LAN address
@@ -55,14 +56,14 @@ is_letsencrypt_valid_hostname(<<>>, _Context) ->
 is_letsencrypt_valid_hostname([], _Context) ->
     false;
 is_letsencrypt_valid_hostname(Hostname, Context) ->
-    is_valid_hostname(Hostname)
-    andalso is_public(Hostname)
-    andalso is_this_site(Hostname, Context).
-
-is_valid_hostname(Hostname) ->
-    case re:run(Hostname, "^([a-z0-9\\-]+\\.)+[a-z][a-z]+$") of
-        {match, _} -> true;
-        nomatch -> false
+    Name = z_letsencrypt_utils:sanitize_host(z_convert:to_binary(Hostname)),
+    case z_letsencrypt_dns_config:route(Name, z_letsencrypt_dns_config:routes(Context)) of
+        undefined ->
+            z_letsencrypt_utils:check_host(Name)
+                andalso z_config:get(port) =:= 80 andalso z_config:get(ssl_port) =:= 443
+                andalso is_public(Name) andalso is_this_site(Name, Context);
+        _ ->
+            z_letsencrypt_utils:check_san(Name)
     end.
 
 is_public(Hostname) ->
