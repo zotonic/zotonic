@@ -20,39 +20,56 @@ names_test() ->
         z_letsencrypt_dns_config:route(<<"*.sub.example.org">>, Routes)),
     ?assertEqual(undefined, z_letsencrypt_dns_config:route(<<"badexample.org">>, Routes)).
 
-hetzner_poll_failure_test_() ->
-    {timeout, 15, fun() ->
-        meck:new([z_letsencrypt_dns_config, httpc]),
-        try
-            meck:expect(z_letsencrypt_dns_config, credentials, fun(_, _, _) ->
-                #{<<"hetzner_token">> => <<"token">>}
-            end),
-            Reply = fun(Status) ->
-                Body = z_json:encode(#{action => #{status => Status, id => 42}}),
-                {ok, {{"HTTP/1.1", 200, "OK"}, [], Body}}
-            end,
-            meck:expect(httpc, request, fun
-                (post, {Url, _, _, Body}, _, _) ->
-                    #{<<"records">> := Records} = z_json:decode(Body),
-                    case filename:basename(Url) of
-                        "add_records" -> put(added, Records), Reply(<<"running">>);
-                        "remove_records" -> put(removed, Records), Reply(<<"success">>)
-                    end;
-                (get, {"https://api.hetzner.cloud/v1/actions/42", _}, _, _) ->
-                    case put(polled, true) of
-                        undefined -> {error, timeout};
-                        true -> Reply(<<"success">>)
-                    end
-            end),
-            ?assertEqual({error, action_failed},
-                z_letsencrypt_dns_provider:present(record(<<"hetzner">>), #context{})),
-            ?assertMatch([_], get(added)),
-            ?assertEqual(erase(added), erase(removed)),
-            ?assertEqual(true, erase(polled))
-        after
-            meck:unload([z_letsencrypt_dns_config, httpc])
-        end
-    end}.
+%% Meck replaces modules VM-wide. The full suite has live sites that use
+%% z_context, z_notifier, HTTP and DNS while these tests run.
+mocked_dns_test_() ->
+    {setup,
+        fun() ->
+            {ok, Peer, _} = peer:start_link(#{connection => standard_io, args => ["-pa" | code:get_path()]}),
+            Peer
+        end,
+        fun peer:stop/1,
+        fun(Peer) ->
+            [{atom_to_list(Name), {timeout, 30, fun() ->
+                peer:call(Peer, erlang, apply, [Test, []], 25000)
+            end}} || Test <- [
+                fun hetzner_poll_failure/0, fun provider_modules/0, fun settings/0,
+                fun cleanup/0, fun providers/0, fun validation/0, fun dns_probe/0,
+                fun dns_test_admin/0, fun route53/0
+            ], {name, Name} <- [erlang:fun_info(Test, name)]]
+        end}.
+
+hetzner_poll_failure() ->
+    meck:new([z_letsencrypt_dns_config, httpc]),
+    try
+        meck:expect(z_letsencrypt_dns_config, credentials, fun(_, _, _) ->
+            #{<<"hetzner_token">> => <<"token">>}
+        end),
+        Reply = fun(Status) ->
+            Body = z_json:encode(#{action => #{status => Status, id => 42}}),
+            {ok, {{"HTTP/1.1", 200, "OK"}, [], Body}}
+        end,
+        meck:expect(httpc, request, fun
+            (post, {Url, _, _, Body}, _, _) ->
+                #{<<"records">> := Records} = z_json:decode(Body),
+                case filename:basename(Url) of
+                    "add_records" -> put(added, Records), Reply(<<"running">>);
+                    "remove_records" -> put(removed, Records), Reply(<<"success">>)
+                end;
+            (get, {"https://api.hetzner.cloud/v1/actions/42", _}, _, _) ->
+                case put(polled, true) of
+                    undefined -> {error, timeout};
+                    true -> Reply(<<"success">>)
+                end
+        end),
+        ?assertEqual({error, action_failed},
+            z_letsencrypt_dns_provider:present(record(<<"hetzner">>), #context{})),
+        ?assertMatch([_], get(added)),
+        ?assertEqual(erase(added), erase(removed)),
+        ?assertEqual(true, erase(polled))
+    after
+        meck:unload([z_letsencrypt_dns_config, httpc])
+    end.
 
 record_test() ->
     ?assertMatch(#ssl_letsencrypt_dns{
@@ -81,7 +98,7 @@ account_key_test() ->
         file:delete(File)
     end.
 
-provider_modules_test() ->
+provider_modules() ->
     Dir = filename:join("/tmp", "zotonic-dns-" ++ binary_to_list(z_ids:id(16))),
     Context = #context{user_id = 1},
     Provider = <<"mod_dns_example">>,
@@ -111,7 +128,7 @@ provider_modules_test() ->
         file:del_dir_r(Dir)
     end.
 
-settings_test() ->
+settings() ->
     Dir = filename:join("/tmp", "zotonic-dns-" ++ binary_to_list(z_ids:id(16))),
     Context = #context{user_id = 1},
     File = filename:join([Dir, "letsencrypt", "dns.json"]),
@@ -173,24 +190,20 @@ settings_test() ->
         file:del_dir_r(Dir)
     end.
 
-cleanup_test() ->
+cleanup() ->
     meck:new(z_notifier),
     try
         meck:expect(z_notifier, first, fun
             (#ssl_letsencrypt_dns{provider = <<"missing">>}, _) -> undefined;
-            (#ssl_letsencrypt_dns{action = Action}, _) -> self() ! Action, ok
+            (#ssl_letsencrypt_dns{action = Action}, _) -> track(cleanup_actions, Action), ok
         end),
         Result = z_letsencrypt_dns:with_records([record(<<"test">>), record(<<"missing">>)],
             #context{}, fun() -> error(unexpected_validation) end),
         ?assertMatch({error, {dns_publish, _, _, no_observer}}, Result),
-        ?assertEqual(present, receive A -> A after 100 -> timeout end),
-        ?assertEqual(cleanup, receive B -> B after 100 -> timeout end)
+        ?assertEqual([cleanup, present], erase(cleanup_actions))
     after
         meck:unload(z_notifier)
     end.
-
-providers_test_() ->
-    {timeout, 30, fun providers/0}.
 
 providers() ->
     application:ensure_all_started(tls_certificate_check),
@@ -345,7 +358,7 @@ overlap_test() ->
 
 %% Both authorizations use one owner. Validation sees both records and even
 %% an exception must unwind both publications in reverse order.
-validation_test() ->
+validation() ->
     A = record(<<"custom_dns">>),
     B = A#ssl_letsencrypt_dns{value = <<"second">>},
     meck:new(z_notifier),
@@ -383,7 +396,7 @@ verify_ovh(Verb, Url, Hs, Body) ->
     Expected = "$1$" ++ binary_to_list(binary:encode_hex(crypto:hash(sha, Input), lowercase)),
     ?assertEqual(Expected, proplists:get_value("X-Ovh-Signature", Hs)).
 
-dns_probe_test() ->
+dns_probe() ->
     R = z_letsencrypt_dns:test_record(?ZONE, <<"custom_dns">>),
     #ssl_letsencrypt_dns{name = Name, value = Value} = R,
     ?assertMatch(<<"_zotonic-test-", _/binary>>, Name),
@@ -421,9 +434,6 @@ run_probe(R) ->
     ok = z_letsencrypt_dns:run_test(Self, R, #context{}),
     receive {dns_test_result, Self, Result} -> Result after 100 -> error(no_result) end.
 
-dns_test_admin_test_() ->
-    {timeout, 20, fun dns_test_admin/0}.
-
 dns_test_admin() ->
     Mods = [z_letsencrypt_dns_config, z_sidejob, z_mqtt, z_context, z_trans, z_render],
     meck:new(Mods),
@@ -460,7 +470,7 @@ dns_test_admin() ->
         meck:unload(Mods)
     end.
 
-route53_test() ->
+route53() ->
     application:ensure_all_started(tls_certificate_check),
     Config = #{<<"hosted_zone_id">> => <<"Z123">>, <<"access_key_id">> => <<"test">>,
         <<"secret_access_key">> => <<"secret">>},
