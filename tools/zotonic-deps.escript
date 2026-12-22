@@ -70,27 +70,29 @@ request({Name, _Version, Source}, File, State) when is_tuple(Source) ->
     request({Name, Source}, File, State);
 request({Name, {git, Url}}, File, State) ->
     request({Name, {git, Url, default}}, File, State);
-request({Name, {git_subdir, Url, Ref, _Subdir}}, File, State) ->
-    %% Umbrella repositories are discovered via apps_user/*/apps/*.
-    request({Name, {git, Url, Ref}}, File, State);
-request({Name, {git, Url, Ref}}, File, {Known, Pending} = State) when is_atom(Name) ->
-    Spec = {Url, revision(Ref)},
+request({Name, {git_subdir, Url, Ref, Subdir}}, File, State) when is_atom(Name) ->
+    register_request(Name, {Url, revision(Ref), Subdir}, File, State);
+request({Name, {git, Url, Ref}}, File, State) when is_atom(Name) ->
+    register_request(Name, {Url, revision(Ref), undefined}, File, State);
+request(_, _, State) ->
+    State.
+
+register_request(Name, {Url, Ref, Subdir} = Spec, File, {Known, Pending} = State) ->
     case Known of
         #{Name := local} -> State;
         #{Name := {Spec, _}} -> State;
-        #{Name := {{OtherUrl, OtherRev}, Other}} ->
+        #{Name := {{OtherUrl, OtherRev, OtherDir}, Other}} ->
             %% URLs can contain credentials. Identify the conflicting files instead.
-            Reason = case Url =:= OtherUrl of
-                true -> io_lib:format("~p vs ~p", [OtherRev, Ref]);
-                false -> "different repositories"
+            Reason = if
+                Url =/= OtherUrl -> "different repositories";
+                Subdir =/= OtherDir -> "different subdirectories";
+                true -> io_lib:format("~p vs ~p", [OtherRev, Ref])
             end,
             fail("Conflicting Git dependencies for ~p in ~ts and ~ts (~ts)",
                 [Name, Other, File, Reason]);
         #{} ->
             {Known#{Name => {Spec, File}}, [Name | Pending]}
-    end;
-request(_, _, State) ->
-    State.
+    end.
 
 revision({ref, [$- | _] = Ref}) -> fail("Invalid Git ref ~p", [Ref]);
 revision({ref, Ref}) -> {ref, Ref};
@@ -101,10 +103,11 @@ revision("") -> default;
 revision(Ref) when is_list(Ref) -> revision({ref, Ref});
 revision(Ref) -> fail("Unsupported Git revision ~p", [Ref]).
 
+%% Scan each new checkout once. The graph is complete when no requests remain.
 resolve([], _, _, Clones) ->
     Clones;
 resolve([Name | Rest], Known, Stage, Clones) ->
-    {{Url, Rev} = Spec, File} = maps:get(Name, Known),
+    {{_, Rev, _} = Spec, File} = maps:get(Name, Known),
     Base = atom_to_list(Name),
     case re:run(Base, "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$", [{capture, none}]) of
         match -> ok;
@@ -114,9 +117,7 @@ resolve([Name | Rest], Known, Stage, Clones) ->
     check_destination(Dest),
     Dir = filename:join(Stage, Base),
     io:format("Cloning ~p (~p) required by ~ts~n", [Name, Rev, File]),
-    clone(Dir, Url, Rev),
-    SubDirs = [filename:join(Dir, D) || D <- filelib:wildcard("apps/*", Dir)],
-    Apps = applications([Dir | SubDirs]),
+    Apps = clone_apps(Dir, Base, Spec),
     case lists:keymember(Name, 1, Apps) of
         false -> fail("Repository requested by ~ts does not provide ~p", [File, Name]);
         true -> ok
@@ -132,6 +133,27 @@ resolve([Name | Rest], Known, Stage, Clones) ->
     {Known2, More} = requests(Apps, Known1),
     Remaining = [N || N <- Rest, not lists:keymember(N, 1, Apps)],
     resolve(More ++ Remaining, Known2, Stage, [{Dir, Dest} | Clones]).
+
+clone_apps(Dir, _, {Url, Rev, undefined}) ->
+    clone(Dir, Url, Rev),
+    SubDirs = [filename:join(Dir, D) || D <- filelib:wildcard("apps/*", Dir)],
+    applications([Dir | SubDirs]);
+clone_apps(Dir, Base, {Url, Rev, Subdir}) ->
+    %% Expose only the declared application via apps_user/*/apps/*. Keep the
+    %% repository intact and the link relative so the staged tree can be moved.
+    Repo = filename:join(Dir, "repo"),
+    Link = filename:join([Dir, "apps", Base]),
+    ok = filelib:ensure_dir(Link),
+    clone(Repo, Url, Rev),
+    case filelib:safe_relative_path(Subdir, Repo) of
+        unsafe -> fail("Unsafe Git subdirectory ~p for ~ts", [Subdir, Base]);
+        Path ->
+            Target = filename:join(["..", "repo", Path]),
+            case file:make_symlink(Target, Link) of
+                ok -> applications([Link]);
+                {error, Reason} -> fail("Cannot link ~ts: ~ts", [Link, file:format_error(Reason)])
+            end
+    end.
 
 check_destination(Dest) ->
     case file:read_link_info(Dest) of

@@ -41,6 +41,39 @@ mkdir apps/zotonic_core/include
 echo '-define(VALUE, ok).' > apps/zotonic_core/include/zotonic.hrl
 app apps_user/sites/apps/site site ,zotonic_core
 site=apps_user/sites/apps/site/rebar.config
+# git_subdir can point outside the conventional apps/* layout.
+app repos/helper helper
+repo repos/helper
+app repos/components/components/addon addon ,zotonic_core
+app repos/components/apps/unrelated unrelated
+echo '{deps,[{unused,{git,"missing"}}]}.' > repos/components/apps/unrelated/rebar.config
+echo "{deps,[{helper,{git,\"file://$tmp/repos/helper\"}}]}." > repos/components/components/addon/rebar.config
+cat > repos/components/components/addon/src/addon.erl <<'ERL'
+-module(addon).
+-include_lib("zotonic_core/include/zotonic.hrl").
+-export([run/0]).
+run() -> ?VALUE.
+ERL
+repo repos/components
+mkdir subdir
+cp -R apps apps_user tools rebar.config rebar.config.script subdir/
+(
+    cd subdir
+    source="{git_subdir,\"file://$tmp/repos/components\",{branch,\"main\"}"
+    echo "{deps,[{addon,$source,\"../outside\"}}]}." > "$site"
+    expect_failure 'Unsafe Git subdirectory' "$deps"
+    echo "{deps,[{addon,$source,\"components/addon\"}},{addon,$source,\"alternate\"}}]}." > "$site"
+    expect_failure 'different subdirectories' "$deps"
+    echo "{deps,[{addon,$source,\"components/addon\"}}]}." > "$site"
+    "$rebar" compile
+    test -f _build/default/lib/addon/ebin/addon.beam
+    test -d apps_user/helper/.git
+    if grep -q addon rebar.lock; then exit 1; fi
+    mv ../repos/components ../repos/unavailable
+    mv ../repos/helper ../repos/unavailable-helper
+    "$rebar" clean
+    "$rebar" compile
+)
 app repos/addon addon ,zotonic_core
 app repos/shared shared ,zotonic_core
 cat > repos/shared/src/shared.erl <<'ERL'
@@ -95,12 +128,18 @@ echo "{deps,[$shared,{zotonic_core,{git,\"missing\"}},{hex_dep,\"1.0.0\"}]}." > 
 "$deps"
 test ! -e apps_user/shared
 
-# A cyclic graph with a shared dependency, a pinned commit and an umbrella.
+# Follow site -> bundle -> leaf -> middle -> last -> bundle in one pass.
 app repos/bundle/apps/left left
 app repos/bundle/apps/right right
 app repos/leaf leaf
 left="{left,{git,\"file://$tmp/repos/bundle\"}}"
-echo "{deps,[$left]}." > repos/leaf/rebar.config
+app repos/last last
+echo "{deps,[$left]}." > repos/last/rebar.config
+repo repos/last
+app repos/middle middle
+echo "{deps,[{last,{git,\"file://$tmp/repos/last\"}}]}." > repos/middle/rebar.config
+repo repos/middle
+echo "{deps,[{middle,{git,\"file://$tmp/repos/middle\"}}]}." > repos/leaf/rebar.config
 repo repos/leaf
 sha=$(git -C repos/leaf rev-parse HEAD)
 git -C repos/leaf -c user.name=test -c user.email=test@example.org commit -qm later --allow-empty
@@ -112,6 +151,11 @@ echo "{deps,[$left]}." > "$site"
 "$deps"
 test -f apps_user/left/apps/right/src/right.app.src
 test "$(git -C apps_user/leaf rev-parse HEAD)" = "$sha"
+test -d apps_user/middle/.git
+test -d apps_user/last/.git
+# Once stable, resolving the same graph must not invoke Git at all.
+GIT_TRACE="$tmp/git.trace" "$deps"
+test ! -s "$tmp/git.trace"
 
 # Fail before publishing anything, including a parent of a conflicting dep.
 app repos/parent parent
