@@ -7,8 +7,9 @@
             <li>{_ Enter your account login and copy the entire unencrypted RSA private key, including the BEGIN and END lines. TransIP shows it only once. _}</li>
             {% include "_ssl_letsencrypt_dns_help_link.tpl" url="https://www.transip.nl/knowledgebase/77-de-transip-rest-api-gebruiken/" %}
         {% elseif provider == "eurodns" %}
-            <li>{_ In your EuroDNS account, open API access and create an API user for Zotonic. _}</li>
-            <li>{_ Allow the user to read, check and save the DNS zone. Copy the application ID and API key into the fields above. _}</li>
+            <li><a href="https://my.eurodns.com/apiusers" target="_blank" rel="noopener noreferrer">{_ Open EuroDNS API Users _} ↗</a> {_ Create an API user for Zotonic with permission to read, check and save the DNS zone. _}</li>
+            <li>{_ Leave MCP access disabled. Zotonic uses the REST API directly. _}</li>
+            <li>{_ Copy the application ID (X-APP-ID) and API key (X-API-KEY) into the fields above. _}</li>
             {% include "_ssl_letsencrypt_dns_help_link.tpl" url="https://docapi.eurodns.com/" %}
         {% elseif provider == "openprovider" %}
             <li>{_ In the Openprovider Reseller Control Panel, open Account → Account Overview. Select the username and click Edit. _}</li>
