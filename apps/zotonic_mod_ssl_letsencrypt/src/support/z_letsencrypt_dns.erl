@@ -1,5 +1,24 @@
-%% Publish all challenges before checking propagation. Apex and wildcard
-%% authorizations can require two simultaneous values at the same owner.
+%% @author Marc Worrell <marc@worrell.nl>
+%% @copyright 2026 Marc Worrell
+%% @doc Publish and remove DNS-01 challenges and test records. Publish all
+%% values before checking propagation because apex and wildcard authorizations
+%% can require two simultaneous TXT values at the same name.
+%% @end
+
+%% Copyright 2026 Marc Worrell
+%%
+%% Licensed under the Apache License, Version 2.0 (the "License");
+%% you may not use this file except in compliance with the License.
+%% You may obtain a copy of the License at
+%%
+%%     http://www.apache.org/licenses/LICENSE-2.0
+%%
+%% Unless required by applicable law or agreed to in writing, software
+%% distributed under the License is distributed on an "AS IS" BASIS,
+%% WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%% See the License for the specific language governing permissions and
+%% limitations under the License.
+
 -module(z_letsencrypt_dns).
 
 -include_lib("zotonic_core/include/zotonic.hrl").

@@ -1,6 +1,6 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2020-2026 Marc Worrell, Maas-Maarten Zeeman
-%% @doc Interface to erlang-letsencrypt
+%% @doc Serialize certificate requests and DNS tests and report issuance failures.
 %% @end
 
 %% Copyright 2020-2026 Marc Worrell, Maas-Maarten Zeeman
@@ -28,7 +28,7 @@
 -include_lib("kernel/include/logger.hrl").
 
 
-%% @doc Start a letsencrypt server for requesting this hostname
+%% @doc Request a certificate for the primary hostname and selected aliases.
 -spec request( pid(), binary(), list( binary() ), list(), z:context()) -> {ok, pid()} | {error, overload}.
 request(ModulePid, Hostname, SANs, LetsOpts, Context) ->
     true = z_letsencrypt_utils:check_host(Hostname),

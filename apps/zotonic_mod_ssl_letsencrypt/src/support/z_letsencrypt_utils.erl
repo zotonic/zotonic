@@ -1,3 +1,8 @@
+%% @author Guillaume Bour <guillaume@bour.cc>
+%% @copyright 2015-2026 Guillaume Bour, Marc Worrell
+%% @doc Validate certificate names, select ACME identifiers and encode protocol values.
+%% @end
+
 %% Copyright 2015-2026 Guillaume Bour, Marc Worrell
 %% 
 %% Licensed under the Apache License, Version 2.0 (the "License");

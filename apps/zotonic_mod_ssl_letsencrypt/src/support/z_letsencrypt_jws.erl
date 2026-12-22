@@ -1,3 +1,8 @@
+%% @author Guillaume Bour <guillaume@bour.cc>
+%% @copyright 2015-2020 Guillaume Bour
+%% @doc Build signed ACME requests and compute key authorizations for challenges.
+%% @end
+
 %% Copyright 2015-2020 Guillaume Bour
 %% 
 %% Licensed under the Apache License, Version 2.0 (the "License");

@@ -1,6 +1,6 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2016-2024 Marc Worrell
-%% @doc Check if a hostname can be used for a letsencrypt certificate.
+%% @doc Check whether a hostname is eligible for the Let's Encrypt request form.
 %% @end
 
 %% Copyright 2016-2024 Marc Worrell
@@ -19,28 +19,30 @@
 
 -module(filter_is_letsencrypt_valid_hostname).
 -moduledoc(#{
-    zotonic_keywords => ["reference", "frontend_developer", "template_filter", "tls_and_certificates", "validate"]
+    zotonic_keywords => [
+        "reference", "frontend_developer", "template_filter",
+        "tls_and_certificates", "http", "validate"
+    ]
 }).
 -moduledoc("
-Test if a hostname can be used for a Let’s Encrypt certificate.
+Check whether the certificate request form can offer a hostname or alias.
+The filter lowercases the name and removes any port before checking it.
 
-Configured DNS-01 zones accept hostnames and wildcard aliases without an HTTP probe.
-For HTTP-01 the criteria are:
+* **DNS-01** checks the syntax of names covered by a configured DNS zone,
+  including wildcard aliases such as `*.example.org`. Use **Test DNS** in the
+  admin panel to verify the credentials and TXT record permissions.
+* **HTTP-01** requires a concrete hostname, `port` set to 80 and `ssl_port`
+  set to 443. The hostname must resolve to public addresses and an HTTP
+  request to `/.zotonic/letsencrypt-self-ping` must return this site's token.
 
-1.   Does resolve using DNS
-2.   The resolved address is not a LAN address
-3.   The address is reachable
-4.   And the current site is listening for the hostname on that address
-
-The site must listen on port 80 for connections.
-
-For example, check if the current site is reachable as *example.com*:
-
+For example, check the aliases configured for the current site.
 
 ```django
-{% if \"example.com\"|is_letsencrypt_valid_hostname %}
-    Wow, this site is example.com!?!
-{% endif %}
+{% for alias in m.site.hostalias %}
+    {% if alias|is_letsencrypt_valid_hostname %}
+        <p>{{ alias|escape }}</p>
+    {% endif %}
+{% endfor %}
 ```
 ").
 

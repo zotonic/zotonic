@@ -1,3 +1,8 @@
+%% @author Guillaume Bour <guillaume@bour.cc>
+%% @copyright 2015-2020 Guillaume Bour, 2020-2021 Marc Worrell
+%% @doc Manage ACME orders, HTTP-01 and DNS-01 authorizations, and certificate issuance.
+%% @end
+
 %% Copyright 2015-2020 Guillaume Bour
 %% Copyright 2020-2021 Marc Worrell
 %% 

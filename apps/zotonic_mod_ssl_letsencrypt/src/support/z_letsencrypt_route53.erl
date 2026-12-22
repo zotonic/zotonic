@@ -1,5 +1,24 @@
-%% Route 53 changes complete record sets. Compare against the exact old set
-%% with DELETE and add its replacement with CREATE in one atomic change batch.
+%% @author Marc Worrell <marc@worrell.nl>
+%% @copyright 2026 Marc Worrell
+%% @doc Manage DNS-01 TXT values in Amazon Route 53. Replace the exact old
+%% record set with a DELETE and CREATE in one atomic change batch to preserve
+%% unrelated values and detect concurrent changes.
+%% @end
+
+%% Copyright 2026 Marc Worrell
+%%
+%% Licensed under the Apache License, Version 2.0 (the "License");
+%% you may not use this file except in compliance with the License.
+%% You may obtain a copy of the License at
+%%
+%%     http://www.apache.org/licenses/LICENSE-2.0
+%%
+%% Unless required by applicable law or agreed to in writing, software
+%% distributed under the License is distributed on an "AS IS" BASIS,
+%% WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%% See the License for the specific language governing permissions and
+%% limitations under the License.
+
 -module(z_letsencrypt_route53).
 
 -export([present/4]).

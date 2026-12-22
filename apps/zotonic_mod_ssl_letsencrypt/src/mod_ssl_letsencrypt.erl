@@ -1,6 +1,6 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2016-2026 Marc Worrell, Maas-Maarten Zeeman
-%% @doc Certificate handling for Let's Encrypt
+%% @doc Request, install and renew Let's Encrypt certificates using HTTP-01 and DNS-01.
 %% @end
 
 %% Copyright 2016-2026 Marc Worrell, Maas-Maarten Zeeman
@@ -19,7 +19,10 @@
 
 -module(mod_ssl_letsencrypt).
 -moduledoc(#{
-    zotonic_keywords => ["reference", "operator", "module", "tls_and_certificates", "configure"]
+    zotonic_keywords => [
+        "reference", "operator", "backend_developer", "module",
+        "tls_and_certificates", "security", "configure", "notification"
+    ]
 }).
 -moduledoc("
 `mod_ssl_letsencrypt` requests and renews [Let’s Encrypt](https://letsencrypt.org/)
@@ -61,7 +64,8 @@ keeps the requested hostname for **all** aliases on this site.
 
 1. Under **DNS validation**, select the provider hosting the authoritative DNS
    zone. Enter `example.org` as the **DNS zone**, without `*.`, a URL scheme or a
-   trailing dot. Enter the credentials listed below and click **Save**.
+   trailing dot. Expand **How to set up DNS access** below the credential fields
+   for provider-specific instructions. Enter the credentials and click **Save**.
 2. Click **Test DNS** next to the saved zone. Confirm that Zotonic can publish,
    resolve and remove a temporary TXT record. This test makes no certificate request.
 3. In the certificate form, leave `*.example.org` checked alongside the primary
@@ -106,7 +110,7 @@ displayed name at the provider and remove any leftover test record.
 | [AWS Route 53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/specifying-conditions-route53.html) | Public hosted zone ID starting with `Z`, AWS access key ID and secret access key | Allow `route53:ListResourceRecordSets` and `route53:ChangeResourceRecordSets` on `arn:aws:route53:::hostedzone/ZONE_ID`. Allow both `CREATE` and `DELETE` for TXT records. See below. |
 | [Cloudflare](https://developers.cloudflare.com/api/dns/records/methods/create/) | 32-character zone ID and API token | Grant **Zone > DNS > Edit** (DNS Write) for the selected zone. The zone ID is distinct from the account ID. |
 | [DigitalOcean](https://docs.digitalocean.com/products/networking/dns/reference/api/domain-records/) | Personal access token | Grant `domain:create` and `domain:delete` to add and remove domain records. |
-| [EuroDNS](https://docapi.eurodns.com/#/dnsprovider/getdnszone) | Application ID and API key | Allow reading the zone, validating changes and saving the zone. The API uses `GET` and `PUT` on `/dns-zones/{zone}` and `POST` on `/dns-zones/{zone}/check`. Avoid concurrent edits because EuroDNS saves the entire zone. |
+| [EuroDNS](https://docapi.eurodns.com/#/dnsprovider/getdnszone) | [API user](https://my.eurodns.com/apiusers) application ID and API key | Zotonic uses the REST API directly. MCP access is optional and can stay disabled. Allow reading the zone, validating changes and saving the zone. The API uses `GET` and `PUT` on `/dns-zones/{zone}` and `POST` on `/dns-zones/{zone}/check`. Avoid concurrent edits because EuroDNS saves the entire zone. |
 | [GoDaddy](https://developer.godaddy.com/en/docs/api-users/domains/manage/dns) | v3 personal access token | Grant `domains.dns:update` to create and delete individual records. The adapter uses bearer authentication. |
 | [Hetzner](https://docs.hetzner.com/cloud/api/getting-started/generating-api-token/) | Hetzner Cloud API token for the project containing the zone | Select **Read & Write** to add and remove TXT values and check action status. Legacy DNS Console keys are unsupported. |
 | [INWX](https://www.inwx.de/en/offer/api) | DomRobot API username and password | Allow `account.login`, `nameserver.createRecord`, `nameserver.deleteRecord` and `account.logout`. The login must work without an interactive second factor. |
@@ -184,11 +188,12 @@ Enable the DNS provider module on the site and select its button under
 **DNS validation**. Each active observer module appears once. Its full module
 name (for example `mod_dns_example`) is the binary provider ID for new zones.
 Existing zones keep their saved IDs. Manage credentials in the provider module.
-Include
-`zotonic_mod_ssl_letsencrypt/include/mod_ssl_letsencrypt.hrl` and implement
+Include `zotonic_mod_ssl_letsencrypt/include/mod_ssl_letsencrypt.hrl` in the
+provider module and implement
 `observe_ssl_letsencrypt_dns/2` for the `#ssl_letsencrypt_dns{}` first notification.
 
-Match the binary `provider` and handle `present` and `cleanup` for the supplied
+For example, match `provider = <<\"mod_dns_example\">>` in the observer for
+`mod_dns_example`. Handle `present` and `cleanup` for the supplied
 `zone`, absolute `name` without a trailing dot and TXT `value`. Preserve all other
 values. Handle the temporary test names as well as ACME challenge names.
 Return `ok` or `{error, Reason}` for your provider and `undefined` for others.

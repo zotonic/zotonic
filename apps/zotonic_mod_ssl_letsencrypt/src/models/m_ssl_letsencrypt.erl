@@ -1,6 +1,6 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2016-2026 Marc Worrell, Maas-Maarten Zeeman
-%% @doc Fetch information about the SSL certificates
+%% @doc Expose certificate status and active DNS provider modules to administrators.
 %% @end
 
 %% Copyright 2016-2026 Marc Worrell, Maas-Maarten Zeeman
@@ -19,20 +19,36 @@
 
 -module(m_ssl_letsencrypt).
 -moduledoc(#{
-    zotonic_keywords => ["reference", "operator", "model", "tls_and_certificates", "configure"]
+    zotonic_keywords => [
+        "reference", "operator", "backend_developer", "model",
+        "tls_and_certificates", "monitor"
+    ]
 }).
 -moduledoc("
-Model for Let's Encrypt status information, available to administrators.
+Read certificate and DNS validation status for the current site. Both model
+paths require administrator access and return `{error, eacces}` otherwise.
 
-Available Model API Paths
--------------------------
+| Model path | Result |
+| --- | --- |
+| `/status` | Certificate details, request status, configured DNS routes and the latest DNS test result. |
+| `/dns_providers` | Sorted list of distinct module names registered for `ssl_letsencrypt_dns`, as binaries. Built-in providers are listed separately in the admin panel. |
 
-| Method | Path pattern | Description |
-| --- | --- | --- |
-| `get` | `/dns_providers` | Return active DNS provider module names for administrators. |
-| `get` | `/status/...` | Return admin-only Let's Encrypt status from `mod_ssl_letsencrypt:status/1` (certificate/renewal state for this site). |
+For example, list the configured zones without exposing credentials.
 
-`/+name` marks a variable path segment. A trailing `/...` means extra path segments are accepted for further lookups.
+```django
+{% for route in m.ssl_letsencrypt.status.dns_routes %}
+    <p>{{ route.zone|escape }} ({{ route.provider|escape }})</p>
+{% endfor %}
+```
+
+Check `request_status` for `none`, `requesting`, `ok` or `error`. After a renewal
+request, `omitted_san` lists previously certified aliases excluded from the
+request. Check `cert_valid_till` for expiry. A configured route alone does not
+verify DNS access.
+
+In Erlang, `m_ssl_letsencrypt:status(Context)` calls the site process directly
+and returns `{ok, Props}` with a property list. This function bypasses the
+model ACL check. Check permissions before exposing the result.
 ").
 
 -author("Marc Worrell <marc@worrell.nl").
