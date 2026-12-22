@@ -1727,17 +1727,8 @@ is_rsc_uri(B) ->
 -spec is_cat(resource(), atom(), z:context()) -> boolean().
 is_cat(Id, Cat, Context) ->
     case m_category:name_to_id(Cat, Context) of
-        {ok, CatId} ->
-            RscCatId = p(Id, <<"category_id">>, Context),
-            case RscCatId of
-                CatId ->
-                    true;
-                _ ->
-                    Path = m_category:get_path(RscCatId, Context),
-                    lists:any(fun(X) -> X == CatId end, Path)
-            end;
-        _ ->
-            false
+        {ok, CatId} -> CatId =:= p(Id, <<"category_id">>, Context);
+        _ -> false
     end.
 
 %% @doc Return the categories and the inherited categories of the resource. Returns a list with category atoms.
@@ -1745,7 +1736,7 @@ is_cat(Id, Cat, Context) ->
 %% [text, article, news, local_news]
 -spec is_a(resource(), z:context()) -> list(atom()).
 is_a(Id, Context) ->
-    RscCatId = p(Id, category_id, Context),
+    RscCatId = p(Id, <<"category_id">>, Context),
     m_category:is_a(RscCatId, Context).
 
 %% @doc Return the categories and the inherited categories of the resource. Returns a list with
