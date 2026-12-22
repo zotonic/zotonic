@@ -44,7 +44,21 @@ CONFIG1 = case os:getenv("ZOTONIC_APPS") of
         C2
 end,
 
-% Version = os:cmd("git describe --tags"),
-% file:write_file("VERSION", Version),
+%% Compile hooks run after dependency compilation. Make Git dependencies
+%% available as umbrella apps before Rebar3 discovers the project instead.
+case {os:getenv("ZOTONIC_APPS"), os:getenv("ZOTONIC_SKIP_GIT_DEPS")} of
+    {"none", _} -> ok;
+    {_, "1"} -> ok;
+    _ ->
+        Script = filename:join(filename:dirname(SCRIPT), "tools/zotonic-deps.escript"),
+        Dirs = proplists:get_value(project_app_dirs, CONFIG1),
+        Port = open_port({spawn_executable, os:find_executable("escript")}, [
+            {args, [Script | Dirs]}, nouse_stdio, exit_status
+        ]),
+        receive
+            {Port, {exit_status, 0}} -> ok;
+            {Port, {exit_status, Status}} -> error({zotonic_deps_failed, Status})
+        end
+end,
 
 CONFIG1.
