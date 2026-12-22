@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-22 17:53\n"
+"PO-Revision-Date: 2026-12-22 19:20\n"
 "Last-Translator: \n"
 "Language-Team: Hebrew\n"
 "MIME-Version: 1.0\n"
@@ -376,7 +376,7 @@ msgstr "הוסף לקבוצת שיתוף פעולה"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:80
 msgid "Add to a collaboration group…"
-msgstr "הוסף לקבוצת שיתוף הפעולה…"
+msgstr "הוסף לקבוצת שיתוף פעולה…"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:91
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:141
@@ -789,7 +789,7 @@ msgstr "חסום"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:20
 msgid "Direct"
-msgstr "ישיר"
+msgstr "ישירה"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:43
 msgid "Edit &amp; link rights on the collaboration groups"
@@ -882,7 +882,7 @@ msgstr "ייבוא טיוטה של כללי ACL"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:27
 msgid "Inherited"
-msgstr "תורשתי"
+msgstr "בירושה"
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:144
 msgid "Invalid ACL export file."
@@ -895,11 +895,11 @@ msgstr "לִשְׁמוֹר"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:60
 msgid "Make manager"
-msgstr "להפוך למנהל"
+msgstr "הגדר כמנהל"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:64
 msgid "Make member"
-msgstr "הפוך לחבר"
+msgstr "הגדר כחבר"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:159
 msgid "Manage own"
@@ -1024,7 +1024,7 @@ msgstr "אין קבוצות תואמות."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:30
 msgid "No visible groups."
-msgstr "אין קבוצות נראות לעין."
+msgstr "אין קבוצות גלויות."
 
 #: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:615
 msgid "Not all user groups could be deleted."
@@ -1828,7 +1828,7 @@ msgstr "עותק מקומי, מנותק מהאתר המרוחק."
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:160
 msgid "A preview check or repair is already in progress."
-msgstr "כבר מתבצעת בדיקה מקדימה או תיקון."
+msgstr "כבר מתבצעת בדיקה או פעולת תיקון של התצוגות המקדימות."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:10
 msgid "About categories"
@@ -2245,11 +2245,11 @@ msgstr "לבדוק את כל התצוגות המקדימות השמורות ול
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:30
 msgid "Check previews (dry run)"
-msgstr "בדוק תצוגה מקדימה (סימולציה)"
+msgstr "בדיקת תצוגות מקדימות (הדמיה)"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:28
 msgid "Check stored preview images for missing or damaged files. A dry run reports problems without changing previews. Repair can fetch new thumbnails from video providers and extract frames from MP4 files. Generated image sizes are excluded."
-msgstr "בדוק את תמונות התצוגה המקדימה השמורות כדי לאתר קבצים חסרים או פגומים. ביצוע \"ריצה יבשה\" מדווח על בעיות מבלי לשנות את התצוגה המקדימה. פונקציית התיקון יכולה להוריד תמונות ממוזערות חדשות מספקי הווידאו ולחלץ פריימים מקבצי MP4. גדלי התמונות שנוצרו אינם נכללים."
+msgstr "בדוק את תמונות התצוגה המקדימה השמורות כדי לאתר קבצים חסרים או פגומים. ההדמיה מדווחת על בעיות מבלי לשנות את התצוגה המקדימה. פונקציית התיקון יכולה להוריד תמונות ממוזערות חדשות מספקי הווידאו ולחלץ פריימים מקבצי MP4. גדלי התמונות שנוצרו אינם נכללים."
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:41
 msgid "Check the pages you want to delete."
@@ -2261,7 +2261,7 @@ msgstr "סמן את הדפים שברצונך לעדכן."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:20
 msgid "Checked"
-msgstr "מסומן"
+msgstr "נבדקו"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_check.tpl:5
 msgid "Checking…"
@@ -2768,7 +2768,7 @@ msgstr "גרור כדי לשנות את הסדר"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:15
 msgid "Dry run"
-msgstr "תרגול יבש"
+msgstr "הדמיה"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:24
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:29
@@ -3329,7 +3329,7 @@ msgstr "שילובים"
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:23
 #: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:28
 msgid "Invalid"
-msgstr "לא חוקי"
+msgstr "לא תקינות"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:85
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:74
@@ -3630,7 +3630,7 @@ msgstr "משוקף אנכית"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:22
 msgid "Missing"
-msgstr "חסר"
+msgstr "חסרות"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:24
@@ -4041,7 +4041,7 @@ msgstr "מספר הפריטים בתור Pivot:"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:24
 msgid "Placeholders"
-msgstr "מילוי מקום"
+msgstr "תמונות מציינות מיקום"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:10
 #: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:169
@@ -4096,7 +4096,7 @@ msgstr "ניקוי תצוגה מקדימה"
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:158
 msgid "Preview repair queued."
-msgstr "תצוגה מקדימה של התיקון הוכנסה לתור."
+msgstr "תיקון התצוגות המקדימות נוסף לתור."
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:15
 msgid "Preview results"
@@ -4316,7 +4316,7 @@ msgstr "תיקון"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:31
 msgid "Repair previews"
-msgstr "תצוגה מקדימה של תיקונים"
+msgstr "תיקון תצוגות מקדימות"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:32
 msgid "Repair stored previews"
@@ -4324,7 +4324,7 @@ msgstr "תיקון תצוגות מקדימות שמורות"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:26
 msgid "Repaired"
-msgstr "תוקן"
+msgstr "תוקנו"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:67
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:95
@@ -5539,7 +5539,7 @@ msgstr "משתמש בהגדרת 'חיבורים'. משאבים מחוברים ש
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:21
 msgid "Valid"
-msgstr "תקף"
+msgstr "תקינות"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:131
 msgid "Valid for:"
@@ -6763,12 +6763,12 @@ msgstr "לא ניתן היה לאתר את כתובת הדוא\"ל הזו."
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:330
 msgid "Could not save preferences."
-msgstr "לא ניתן לשמור את ההגדרות."
+msgstr "לא ניתן לשמור את ההעדפות."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:10
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:114
 msgid "Create account…"
-msgstr "הירשם…"
+msgstr "יצירת חשבון…"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:48
 msgid "Default order"
@@ -6800,19 +6800,19 @@ msgstr "חשבון המשתמש נמחק."
 #: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:33
 #: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:37
 msgid "Delete…"
-msgstr "מחק את…"
+msgstr "מחיקה…"
 
 #: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:29
 msgid "Delivery paused"
-msgstr "המשלוח הושעה"
+msgstr "שליחת הדואר הושהתה"
 
 #: zotonic_mod_admin_identity/priv/templates/_account_disconnect.tpl:2
 msgid "Disconnect this identity and sign the user out?"
-msgstr "להנתק את הזהות הזו ולבטל את התחברות המשתמש?"
+msgstr "לנתק את הזהות הזו ולהוציא את המשתמש מהמערכת?"
 
 #: zotonic_mod_admin_identity/priv/templates/_account_disconnect.tpl:1
 msgid "Disconnect…"
-msgstr "נתק את…"
+msgstr "ניתוק…"
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:9
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:76
@@ -6894,7 +6894,7 @@ msgstr "ניתן להפוך כל עמוד / אדם למשתמש בעמוד הע�
 #: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:8
 #: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:24
 msgid "Expires"
-msgstr "תוקף"
+msgstr "תאריך תפוגה"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:9
 msgid "Give the name and the e-mail address of the new user. A <em>person</em> page will be created for this user."
@@ -6966,7 +6966,7 @@ msgstr "צור משתמש חדש"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:12
 msgid "Make primary"
-msgstr "הגדר כראשי"
+msgstr "הגדר ככתובת ראשית"
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:5
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:109
@@ -7131,7 +7131,7 @@ msgstr "הסרת שם המשתמש מבטלת גם את מפתחות הגישה 
 
 #: zotonic_mod_admin_identity/priv/templates/_account_overview.tpl:21
 msgid "Save preferences"
-msgstr "שמור את ההגדרות"
+msgstr "שמירת העדפות"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:33
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:7
@@ -7162,7 +7162,7 @@ msgstr "נשלח דואר אלקטרוני לאימות."
 
 #: zotonic_mod_admin_identity/priv/templates/_account_tabs.tpl:10
 msgid "Sessions"
-msgstr "מפגשים"
+msgstr "הפעלות"
 
 #: zotonic_mod_admin_identity/priv/templates/_account_username.tpl:10
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_basics_user.tpl:9
@@ -9352,7 +9352,7 @@ msgstr "אימות דו-שלבי אינו מופעל עבור חשבון זה."
 
 #: zotonic_mod_auth2fa/priv/templates/_auth2fa_user_actions.tpl:12
 msgid "Two-factor authentication is required for this account. Contact an administrator if you need to reset it."
-msgstr "נדרשת אימות דו-שלבי עבור חשבון זה. פנה למנהל המערכת אם אתה צריך לאפס אותו."
+msgstr "נדרש אימות דו-שלבי לחשבון זה. אם יש צורך לאפס אותו, יש לפנות למנהל המערכת."
 
 #: zotonic_mod_auth2fa/priv/templates/_logon_login_set_passcode.tpl:30
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:9
@@ -9407,7 +9407,7 @@ msgstr "מפתח גישה מאפשר לך להשתמש בנעילת המסך ש�
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:7
 msgid "A passkey was added to your account."
-msgstr "נוספה סיסמת גישה לחשבונך."
+msgstr "מפתח גישה נוסף לחשבונך."
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:19
 msgid "A passkey was removed from your account."
@@ -9415,11 +9415,11 @@ msgstr "מפתח הגישה הוסר מחשבונך."
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:18
 msgid "Add a passkey"
-msgstr "הוסף סיסמת גישה"
+msgstr "הוספת מפתח גישה"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:19
 msgid "Adding passkeys requires a compatible browser and a secure connection."
-msgstr "כדי להוסיף מפתחות גישה נדרש דפדפן תואם וחיבור מאובטח."
+msgstr "כדי להוסיף מפתחות גישה נדרשים דפדפן תואם וחיבור מאובטח."
 
 #: zotonic_mod_auth_passkey/priv/templates/_admin_edit_sidebar_identity_actions.tpl:8
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:29
@@ -9432,7 +9432,7 @@ msgstr "מנהל המערכת איפס את האימות הדו-שלבי שלך 
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:9
 msgid "An administrator revoked all your passkeys and signed you out on all devices."
-msgstr "מנהל המערכת ביטל את כל סיסמאות הגישה שלך וניתק אותך מכל המכשירים."
+msgstr "מנהל המערכת ביטל את כל מפתחות הגישה שלך וניתק אותך מכל המכשירים."
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:17
 msgid "Check the code and try again. If setup has expired, reload this page."
@@ -9457,7 +9457,7 @@ msgstr "אישור"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:31
 msgid "Confirm this change with an existing passkey."
-msgstr "אשר שינוי זה באמצעות סיסמה קיימת."
+msgstr "אשר את השינוי באמצעות מפתח גישה קיים."
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:33
 msgid "Confirm this change with your current password."
@@ -9469,7 +9469,7 @@ msgstr "לא ניתן להתחבר באמצעות מפתח הגישה הזה. נ
 
 #: zotonic_mod_auth_passkey/priv/templates/_signup_passkey.tpl:9
 msgid "Could not register this passkey. Switch to password and back to try again."
-msgstr "לא ניתן היה לרשום את מפתח הגישה הזה. עבר לשימוש בסיסמה וחזור לכאן כדי לנסות שוב."
+msgstr "לא ניתן לרשום את מפתח הגישה הזה. יש לעבור לאפשרות הסיסמה ואז לחזור למפתח הגישה כדי לנסות שוב."
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:23
 msgid "Could not revoke passkeys. Check your permissions and try again."
@@ -9502,11 +9502,11 @@ msgstr "הזן שם באורך של עד 128 בתים ב-UTF-8."
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:16
 msgid "Enter the code from your authenticator app and use your passkey again to finish setup."
-msgstr "הזן את הקוד מאפליקציית האימות שלך והשתמש שוב במפתח הגישה שלך כדי להשלים את ההתקנה."
+msgstr "הזן את הקוד מאפליקציית האימות שלך והשתמש שוב במפתח הגישה שלך כדי להשלים את ההגדרה."
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:15
 msgid "Enter your two-factor passcode and use your passkey again."
-msgstr "הזן את קוד הגישה הדו-שלבי שלך והשתמש שוב במפתח הגישה שלך."
+msgstr "הזן את קוד האימות הדו-שלבי שלך והשתמש שוב במפתח הגישה שלך."
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:21
 msgid "If you did not make this change, contact the site administrator immediately."
@@ -9522,7 +9522,7 @@ msgstr "התחבר באמצעות מפתח גישה"
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:11
 msgid "Login access was removed from your account. All passkeys and sessions were invalidated."
-msgstr "גישת הכניסה הוסרה מחשבונך. כל מפתחות הגישה וההפעלות בוטלו."
+msgstr "אפשרות הכניסה לחשבונך הוסרה. כל מפתחות הגישה וההפעלות בוטלו."
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_manage_link.tpl:1
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_manage_link.tpl:2
@@ -9536,11 +9536,11 @@ msgstr "אין מפתחות גישה שניתן לבטל."
 
 #: zotonic_mod_auth_passkey/priv/templates/_signup_passkey.tpl:7
 msgid "Passkey created. Complete signup to save it to your account."
-msgstr "נוצר קוד גישה. השלם את תהליך ההרשמה כדי לשמור אותו בחשבונך."
+msgstr "נוצר מפתח גישה. יש להשלים את ההרשמה כדי לשמור אותו בחשבונך."
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:19
 msgid "Passkey login was cancelled or timed out."
-msgstr "הכניסה באמצעות Passkey בוטלה או פקעה."
+msgstr "הכניסה באמצעות מפתח גישה בוטלה או שזמן ההמתנה הסתיים."
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:27
 msgid "Passkey name"
@@ -9581,7 +9581,7 @@ msgstr "שחזר סיסמה תקינה לפני שתסיר את מפתח הגי�
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:22
 msgid "Review your passkeys"
-msgstr "בדקו את מפתחות הגישה שלכם"
+msgstr "בדוק את מפתחות הגישה שלך"
 
 #: zotonic_mod_auth_passkey/priv/templates/_admin_edit_sidebar_identity_actions.tpl:7
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:27
@@ -9627,7 +9627,7 @@ msgstr "פעולה זו מבטלת לצמיתות את כל מפתחות הגי�
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:49
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:22
 msgid "Too many attempts. Please try again later."
-msgstr "מספר ניסיונות יתר על המידה. אנא נסה שוב מאוחר יותר."
+msgstr "בוצעו יותר מדי ניסיונות. יש לנסות שוב מאוחר יותר."
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:5
 msgid "Two-factor authentication QR code"
@@ -9663,7 +9663,7 @@ msgstr "החשבון שלך נוצר באמצעות מפתח גישה. לא הו
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:13
 msgid "Your account was involved in an account merge. Sessions were closed and passkeys from the removed account were discarded."
-msgstr "חשבונך היה מעורב במיזוג חשבונות. הפעילויות נסגרו ומפתחות הגישה מהחשבון שהוסר נמחקו."
+msgstr "חשבונך היה מעורב במיזוג חשבונות. ההפעלות הסתיימו ומפתחות הגישה מהחשבון שהוסר נמחקו."
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:2
 msgid "Your passkeys have changed"
@@ -9675,7 +9675,7 @@ msgstr "הסיסמה שלך אופסה וההפעלות הקודמות שלך נ
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:13
 msgid "Your two-factor passcode"
-msgstr "קוד הגישה הדו-שלבי שלך"
+msgstr "קוד האימות הדו-שלבי שלך"
 
 #: zotonic_mod_authentication/src/actions/action_authentication_auth_disconnect.erl:63
 #: zotonic_mod_authentication/src/actions/action_authentication_auth_disconnect.erl:71
