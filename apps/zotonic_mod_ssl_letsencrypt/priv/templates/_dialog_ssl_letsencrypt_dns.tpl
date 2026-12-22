@@ -1,5 +1,6 @@
 {% if m.acl.is_admin %}
     {% wire id=#form type="submit" postback={dns_save} delegate=`mod_ssl_letsencrypt` %}
+    {% with provider|member:["transip", "eurodns", "openprovider", "inwx", "ovhcloud", "cloudflare", "route53", "digitalocean", "hetzner", "godaddy"] as is_builtin %}
     <form id="{{ #form }}" method="post" action="postback" autocomplete="off">
         <div class="modal-body">
             <div class="form-group">
@@ -7,11 +8,8 @@
                 <input class="form-control" id="{{ #zone }}" name="zone" value="{{ zone|escape }}"
                        placeholder="example.com" required {% if zone %}readonly{% endif %}>
             </div>
-            {% if provider|member:["transip", "eurodns", "openprovider", "inwx", "ovhcloud", "cloudflare", "route53", "digitalocean", "hetzner", "godaddy"] %}
-                {% include "_ssl_letsencrypt_dns_help.tpl" provider=provider %}
-                {% if zone %}
-                    <p class="help-block">{_ Leave keys blank to keep the saved credentials. _}</p>
-                {% endif %}
+            {% if zone and is_builtin %}
+                <p class="help-block">{_ Leave keys blank to keep the saved credentials. _}</p>
             {% endif %}
             {% if provider == "transip" %}
                 <input type="hidden" name="provider" value="transip">
@@ -99,10 +97,14 @@
                 <p>{_ DNS provider _} <strong>{{ provider|escape }}</strong></p>
                 <p class="help-block">{_ Configure access keys in the module handling this provider. _}</p>
             {% endif %}
+            {% if is_builtin %}
+                {% include "_ssl_letsencrypt_dns_help.tpl" provider=provider %}
+            {% endif %}
         </div>
         <div class="modal-footer">
             {% button class="btn btn-default" text=_"Cancel" action={dialog_close} %}
             <button type="submit" class="btn btn-primary">{_ Save _}</button>
         </div>
     </form>
+    {% endwith %}
 {% endif %}

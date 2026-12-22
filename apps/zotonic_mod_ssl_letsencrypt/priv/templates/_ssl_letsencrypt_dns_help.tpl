@@ -1,4 +1,4 @@
-<details class="form-group">
+<details style="margin-top: 1em">
     <summary class="clickable">{_ How to set up DNS access _}</summary>
     <ol>
         {% if provider == "transip" %}
@@ -8,7 +8,7 @@
             {% include "_ssl_letsencrypt_dns_help_link.tpl" url="https://www.transip.nl/knowledgebase/77-de-transip-rest-api-gebruiken/" %}
         {% elseif provider == "eurodns" %}
             <li>{_ In your EuroDNS account, open API access and create an API user for Zotonic. _}</li>
-            <li>{_ Allow the user to read, check and save the DNS zone. Copy the application ID and API key into the fields below. _}</li>
+            <li>{_ Allow the user to read, check and save the DNS zone. Copy the application ID and API key into the fields above. _}</li>
             {% include "_ssl_letsencrypt_dns_help_link.tpl" url="https://docapi.eurodns.com/" %}
         {% elseif provider == "openprovider" %}
             <li>{_ In the Openprovider Reseller Control Panel, open Account → Account Overview. Select the username and click Edit. _}</li>
@@ -28,12 +28,12 @@
                     <li><code>POST /domain/zone/example.org/refresh</code></li>
                 </ul>
             </li>
-            <li>{_ Create the token. Select the same region below and copy the application key, application secret and consumer key. _}</li>
+            <li>{_ Create the token. Select the same region above and copy the application key, application secret and consumer key. _}</li>
             {% include "_ssl_letsencrypt_dns_help_link.tpl" url="https://docs.ovhcloud.com/en/guides/manage-and-operate/api/first-steps" %}
         {% elseif provider == "cloudflare" %}
             <li>{_ In the Cloudflare dashboard, select the domain and copy its Zone ID from Overview. The Account ID is different. _}</li>
             <li>{_ Open My Profile → API Tokens → Create Token. Choose the Edit zone DNS template. _}</li>
-            <li>{_ Grant Zone → DNS → Edit for this specific zone. Review the summary, create the token and copy it below. _}</li>
+            <li>{_ Grant Zone → DNS → Edit for this specific zone. Review the summary, create the token and copy it into the API token field. _}</li>
             {% include "_ssl_letsencrypt_dns_help_link.tpl" url="https://developers.cloudflare.com/fundamentals/api/get-started/create-token/" %}
         {% elseif provider == "route53" %}
             <li>{_ In Route 53 → Hosted zones, select the public zone and copy its hosted zone ID. _}</li>
