@@ -1,6 +1,6 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2014-2023 Marc Worrell
-%% @doc Video support for Zotonic. Converts all video files to mp4 and extracts a previes image.
+%% @doc Process uploaded videos, convert them to MP4 when needed and extract poster frames.
 %% @end
 
 %% Copyright 2014-2023 Marc Worrell
@@ -85,7 +85,8 @@ Accepted Events
 
 This module handles the following notifier callbacks:
 
-- `observe_media_stillimage`: Return the filename of a still image to be used for image tags using `supervisor:start_link`.
+- `observe_media_preview_recreate`: Extract a new poster frame from the stored MP4 using FFmpeg.
+- `observe_media_stillimage`: Return the stored poster or the default video image.
 - `observe_media_upload_preprocess`: If a video file is uploaded, queue it for conversion to video/mp4 using `z_video_info:info`.
 - `observe_media_upload_props`: After a video file is processed, generate a preview image using `z_media_archive:abspath`.
 - `observe_media_viewer`: Return the media viewer for the mp4 video using `z_template:render`.
@@ -118,6 +119,7 @@ This module handles the following notifier callbacks:
          observe_media_upload_preprocess/2,
          observe_media_upload_props/3,
          observe_media_viewer/2,
+         observe_media_preview_recreate/2,
          observe_media_stillimage/2,
 
          post_insert_fun/5,
@@ -264,6 +266,35 @@ observe_media_viewer(#media_viewer{props=Props, options=Options}, Context) ->
             undefined
     end.
 
+
+-spec observe_media_preview_recreate(#media_preview_recreate{}, z:context()) ->
+    z_media_preview_source:result() | undefined.
+observe_media_preview_recreate(#media_preview_recreate{props=#{<<"mime">> := <<"video/mp4">>} = Props}, Context) ->
+    case maps:get(<<"filename">>, Props, undefined) of
+        Name when is_binary(Name), Name =/= <<>> ->
+            %% Allocate the output in the caller, outside the CAFS reader process.
+            Poster = z_tempfile:new(".jpg"),
+            case z_media_preview_source:with_file(Name, fun(File) ->
+                extract_poster(File, Poster, Context)
+            end, Context) of
+                ok -> z_media_preview_source:prepare(Poster, Context);
+                Error ->
+                    file:delete(Poster),
+                    Error
+            end;
+        _ -> {error, enoent}
+    end;
+observe_media_preview_recreate(#media_preview_recreate{}, _) ->
+    undefined.
+
+extract_poster(File, Poster, Context) ->
+    Info = z_video_info:info(File, Context),
+    case z_video_preview:preview(File, Info, Context) of
+        {ok, Frame} ->
+            try z_media_preview:convert(Frame, Poster, [{quality, 70}], Context)
+            after file:delete(Frame) end;
+        Error -> Error
+    end.
 
 %% @doc Return the filename of a still image to be used for image tags.
 -spec observe_media_stillimage(#media_stillimage{}, z:context()) -> undefined | {ok, file:filename_all()}.

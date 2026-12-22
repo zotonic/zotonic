@@ -25,6 +25,7 @@
     identify/2,
     identify/3,
     identify/4,
+    identify_preview/2,
     identify_file/2,
     identify_file/3,
     identify_file_direct/2,
@@ -345,6 +346,45 @@ identify_file_mime(Output, File, OriginalFilename) ->
     end.
 
 
+%% @doc Decode the first frame, including pixel data. A header-only probe can
+%% accept a truncated JPEG. Keep tool and runner failures distinct from bad bytes.
+-spec identify_preview(File, Context) -> {ok, media_info()} | {error, term()}
+    when File :: file:filename_all(), Context :: z:context().
+identify_preview(File, Context) ->
+    case identify_file_os(os_family(), File, File, Context) of
+        {ok, #{<<"mime">> := <<"image/", _/binary>> = Mime}} ->
+            case identify_file_imagemagick_1(z_media_imagemagick:selected(), preview, File, Mime, Context) of
+                {ok, #{<<"mime">> := <<"image/", _/binary>>, <<"width">> := W, <<"height">> := H}} = Ok
+                        when is_integer(W), W > 0, is_integer(H), H > 0 ->
+                    case check_acceptable(File, Ok) of
+                        Ok -> Ok;
+                        _ -> {error, invalid_image}
+                    end;
+                {error, {sandbox_command, _, #{stderr := Err}}} when is_binary(Err) ->
+                    preview_decode_error(Err);
+                {error, {sandbox_command, _, _}} -> {error, decoder_unavailable};
+                {error, {exit_status, _}} -> {error, decoder_unavailable};
+                {error, identify} -> {error, decoder_unavailable};
+                {error, _} = Error -> Error;
+                _ -> {error, invalid_image}
+            end;
+        {ok, _} -> {error, invalid_image};
+        Error -> Error
+    end.
+
+%% Nonzero exits also cover policy, resource and installation failures.
+%% Require a diagnostic from a decoder before treating the bytes as damaged.
+preview_decode_error(Err) ->
+    case binary:match(string:lowercase(unicode:characters_to_binary(Err, latin1)), [
+        <<"corrupt jpeg data">>, <<"premature end of jpeg">>, <<"not a jpeg file">>,
+        <<"insufficient image data">>, <<"improper image header">>,
+        <<"unexpected end-of-file">>, <<"unexpected end of file">>,
+        <<"truncated file">>, <<"corrupt image">>, <<"invalid jpeg">>
+    ]) of
+        nomatch -> {error, decoder_unavailable};
+        _ -> {error, invalid_image}
+    end.
+
 %% @doc Try to identify the file using image magick
 -spec identify_file_imagemagick(os_family(), file:filename_all(), undefined | mime_type(), z:context() | undefined) -> {ok, media_info()} | {error, term()}.
 identify_file_imagemagick(OsFamily, ImageFile, MimeFile, Context) ->
@@ -358,14 +398,18 @@ identify_file_imagemagick_1(#{identify := false}, _OsFamily, _ImageFile, _MimeFi
         reason => imagemagick_missing
     }),
     {error, imagemagick_missing};
-identify_file_imagemagick_1(#{identify := Cmd} = Installation, _OsFamily, ImageFile, MimeTypeFromFile, Context) ->
+identify_file_imagemagick_1(#{identify := Cmd} = Installation, Mode, ImageFile, MimeTypeFromFile, Context) ->
     CleanedImageFile = z_filelib:os_filename(unicode:characters_to_list(ImageFile) ++ "[0]"),
     Profile = case MimeTypeFromFile of
         <<"application/pdf">> -> imagemagick_pdf;
         <<"application/postscript">> -> imagemagick_pdf;
         _ -> imagemagick
     end,
-    Command = [Cmd, " -quiet ", CleanedImageFile],
+    Options = case Mode of
+        preview -> " -regard-warnings +ping ";
+        _ -> " -quiet "
+    end,
+    Command = [Cmd, Options, CleanedImageFile],
     case z_exec:run(Profile, Command, #{read => [ImageFile],
         media_runner_imagemagick => maps:with([major, tool], Installation)}, Context) of
         {ok, Output} ->

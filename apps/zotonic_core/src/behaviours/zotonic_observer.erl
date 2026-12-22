@@ -36,7 +36,7 @@ Type: [first](/id/doc_developerguide_notifications#notification-first).
 
 `#filestore{}` properties:
 
-* `action`: `lookup`, `exists`, `upload`, `delete`, `delete_status`, `cancel_delete`, `purge_previews`, `cafs_adopt`, or `cafs_retire`.
+* `action`: `lookup`, `exists`, `upload`, `delete`, `delete_status`, `cancel_delete`, `purge_previews`, `cafs_invalidate`, `cafs_adopt`, or `cafs_retire`.
 * `path`: path relative to the site's files directory, such as `archive/example.jpg`.
   Deletion and deletion-status requests also accept `{prefix, Prefix}`.
 * `local_path`: optional local filename used by `lookup` to prefer a retained local copy.
@@ -58,6 +58,8 @@ Return values depend on the action:
   transfer file bytes. Queue insertion must participate in the caller's transaction.
 * `delete`: `ok` after marking matching entries for delayed deletion, or an error.
   This does not confirm remote absence. Repeated requests must preserve retention.
+* `cafs_invalidate`: evict a damaged cached copy for a fresh read. Return `ok`
+  or `{error, Reason}`. Leave the registry and remote object intact.
 * `cafs_adopt`: register an existing remote original at `target_path` without
   downloading it. Return `ok` or `{error, Reason}`. The caller holds the CAFS
   object lock and the handler must use the caller's transaction. The standard
@@ -4705,6 +4707,29 @@ Return:
     HTML :: iodata().
 
 -optional_callbacks([ observe_media_viewer/2, pid_observe_media_viewer/3 ]).
+
+-doc(#{
+    zotonic_keywords => ["reference", "backend_developer", "notification", "image_management", "media_resource"]
+}).
+-doc("
+Prepare a replacement stored preview for `m_media:ensure_preview/2`. The
+`#media_preview_recreate{}` record contains the resource `id` and the current
+medium map in `props`. The caller has checked edit permission.
+
+Type: [first](/id/doc_developerguide_notifications#notification-first)
+
+Return `undefined` for an unhandled medium. For a supported medium, return
+`{ok, TemporaryFile, ImageInfo}` or `{error, Reason}` using
+`z_media_preview_source:download/2` or `z_media_preview_source:prepare/2`.
+On success, `m_media` takes ownership of the temporary file and attaches it
+only if the medium is unchanged. Observers should leave the resource and
+medium untouched.
+").
+-callback observe_media_preview_recreate(#media_preview_recreate{}, z:context()) ->
+    z_media_preview_source:result() | undefined.
+-callback pid_observe_media_preview_recreate(pid(), #media_preview_recreate{}, z:context()) ->
+    z_media_preview_source:result() | undefined.
+-optional_callbacks([observe_media_preview_recreate/2, pid_observe_media_preview_recreate/3]).
 
 %% See if there is a 'still' image preview of a media item. (eg posterframe of a movie)
 %% Type: first

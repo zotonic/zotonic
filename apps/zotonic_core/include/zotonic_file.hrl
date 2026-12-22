@@ -31,6 +31,7 @@
 %% preserve retention deadlines. Backends persist site.filestore_used on install.
 %% purge_previews removes queued legacy resizer uploads and schedules remote
 %% preview/ deletion up to older_than; returns ok, pending, or {error, Reason}.
+%% cafs_invalidate evicts cached bytes without deleting the remote object.
 %% cafs_adopt retargets path to target_path without downloading; attach the CAFS
 %% filename in the same transaction. cafs_retire schedules redundant legacy
 %% deletion once the canonical remote copy is safe.
@@ -41,7 +42,7 @@
 %% deletion is safely cancelled or the path is absent; false means it may be in
 %% flight. An undefined response does not confirm cancellation.
 -record(filestore, {
-        action = upload :: lookup | exists | upload | delete | cancel_delete | delete_status | purge_previews | cafs_adopt | cafs_retire,
+        action = upload :: lookup | exists | upload | delete | cancel_delete | delete_status | purge_previews | cafs_invalidate | cafs_adopt | cafs_retire,
         path :: file:filename_all() | {prefix, file:filename_all()},
         local_path :: file:filename_all() | undefined,
         filename :: file:filename_all() | undefined,

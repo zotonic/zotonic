@@ -1,4 +1,22 @@
-%% @doc Read-only rendering checks for the system administration pages.
+%% @author Marc Worrell <marc@worrell.nl>
+%% @copyright 2026 Marc Worrell
+%% @doc Test rendering, permissions and maintenance status on admin system pages.
+%% @end
+
+%% Copyright 2026 Marc Worrell
+%%
+%% Licensed under the Apache License, Version 2.0 (the "License");
+%% you may not use this file except in compliance with the License.
+%% You may obtain a copy of the License at
+%%
+%%     http://www.apache.org/licenses/LICENSE-2.0
+%%
+%% Unless required by applicable law or agreed to in writing, software
+%% distributed under the License is distributed on an "AS IS" BASIS,
+%% WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%% See the License for the specific language governing permissions and
+%% limitations under the License.
+
 -module(admin_system_pages_tests).
 -include_lib("eunit/include/eunit.hrl").
 -include_lib("zotonic_core/include/zotonic.hrl").
@@ -19,6 +37,9 @@ check(Site) ->
     Maintenance = render("admin_maintenance.tpl", Context),
     ?assertNotEqual(nomatch, binary:match(Maintenance, <<"Rebuild search indices">>)),
     ?assertNotEqual(nomatch, binary:match(Maintenance, <<"Advanced repair">>)),
+    ?assertNotEqual(nomatch, binary:match(Maintenance, <<"Check previews (dry run)">>)),
+    ?assertNotEqual(nomatch, binary:match(Maintenance, <<"Repair previews">>)),
+    ?assertEqual(nomatch, binary:match(render("admin_maintenance.tpl", Anonymous), <<"Repair previews">>)),
     ?assertNotEqual(nomatch, binary:match(Maintenance, <<"Delete generated previews">>)),
     ?assertNotEqual(nomatch, binary:match(Maintenance, <<"Deduplicate media files">>)),
     ?assertEqual(nomatch, binary:match(render("admin_maintenance.tpl", Anonymous), <<"Deduplicate media files">>)),
@@ -49,18 +70,26 @@ maintenance_status_test() ->
     try
         Result = z_db:transaction(fun(Ctx) ->
             z_db:q("delete from pivot_task_queue where module in
-                ('z_media_cafs_migrate','z_media_preview_purge')", Ctx),
+                ('z_media_cafs_migrate','z_media_preview_purge','z_media_preview_check')", Ctx),
             {ok, {Idle, []}} = m_admin_status:m_get([<<"media_maintenance">>], undefined, Ctx),
             ?assertEqual(#{pending => 0, running => false}, maps:get(migration, Idle)),
             {ok, Id} = z_db:insert(pivot_task_queue, #{module => z_media_cafs_migrate,
                 function => cleanup, key => <<"status-test">>}, Ctx),
             {ok, _} = z_db:insert(pivot_task_queue, #{module => z_media_preview_purge,
                 function => run, key => <<"status-test">>, due => {{2099,1,1},{0,0,0}}}, Ctx),
+            {ok, _} = z_db:insert(pivot_task_queue, #{module => z_media_preview_check,
+                function => run, key => <<"medium">>, due => {{2099,1,1},{0,0,0}}}, Ctx),
             meck:expect(z_pivot_rsc, status, fun(_) -> {ok, #{task_id => Id}} end),
             {ok, {Active, []}} = m_admin_status:m_get([<<"media_maintenance">>], undefined, Ctx),
             ?assertEqual(#{pending => 1, running => true}, maps:get(migration, Active)),
             ?assertEqual(#{pending => 1, running => false}, maps:get(previews, Active)),
+            ?assertEqual(#{pending => 1, running => false}, maps:get(preview_check, Active)),
+            ok = z_depcache:set(z_media_preview_check, #{mode => dry_run, state => running,
+                updated => calendar:universal_time(), checked => 17}, Ctx),
             Html = render("_admin_status_media_maintenance.tpl", Ctx),
+            ?assertNotEqual(nomatch, binary:match(Html, <<"Dry run">>)),
+            ?assertNotEqual(nomatch, binary:match(Html, <<"Checked 17">>)),
+            ?assertEqual(nomatch, binary:match(Html, <<"Repaired">>)),
             ?assertNotEqual(nomatch, binary:match(Html, <<"Running">>)),
             ?assertNotEqual(nomatch, binary:match(Html, <<"Queued / waiting">>)),
             z_db:delete(pivot_task_queue, Id, Ctx),
@@ -70,6 +99,7 @@ maintenance_status_test() ->
         end, C),
         ?assertEqual({rollback, checked}, Result)
     after
+        z_depcache:flush(z_media_preview_check, C),
         meck:unload(z_pivot_rsc)
     end.
 

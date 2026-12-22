@@ -1257,6 +1257,13 @@
     options = [] :: list()
 }).
 
+%% @doc Recreate a separately stored preview. The caller owns the returned temporary file.
+%% Type: first
+-record(media_preview_recreate, {
+    id :: m_rsc:resource_id(),
+    props :: z_media_identify:media_info()
+}).
+
 %% @doc See if there is a 'still' image preview of a media item. (eg posterframe of a movie)
 %% Type: first
 %% Return:: ``{ok, ResourceId}`` or ``undefined``

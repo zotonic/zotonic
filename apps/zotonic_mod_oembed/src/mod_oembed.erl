@@ -98,7 +98,8 @@ This module handles the following notifier callbacks:
 
 - `observe_media_import`: Expand supported oEmbed URLs into embeddable media metadata and resources.
 - `observe_media_import_medium`: Import a embedded medium for a rsc_import using `m_media:get`.
-- `observe_media_stillimage`: Return the filename of a still image to be used for image tags using `oembed_admin:count_missing`.
+- `observe_media_preview_recreate`: Try the stored thumbnail URL and repeat discovery if it fails.
+- `observe_media_stillimage`: Return the stored preview or the default embed image.
 - `observe_media_viewer`: Return the media viewer for the embedded video.
 - `observe_rsc_update`: Check if the update contains video embed information using `z_acl:is_allowed`.
 
@@ -137,6 +138,7 @@ Delegate callbacks:
 -export([
     observe_rsc_update/3,
     observe_media_viewer/2,
+    observe_media_preview_recreate/2,
     observe_media_stillimage/2,
     observe_media_import/2,
     observe_media_import_medium/2,
@@ -441,6 +443,37 @@ as_int(undefined) -> undefined;
 as_int(N) -> z_convert:to_integer(N).
 
 
+-spec observe_media_preview_recreate(#media_preview_recreate{}, z:context()) ->
+    z_media_preview_source:result() | undefined.
+observe_media_preview_recreate(#media_preview_recreate{props=#{<<"mime">> := ?OEMBED_MIME} = Props}, Context) ->
+    Stored = maps:get(<<"oembed">>, Props, undefined),
+    case download_thumbnail(Stored, Context) of
+        {ok, _, _} = Ok -> Ok;
+        {error, _} = Error ->
+            %% Bypass the discovery cache once for expired thumbnail URLs.
+            case maps:get(<<"oembed_url">>, Props, undefined) of
+                Url when is_binary(Url), Url =/= <<>> ->
+                    case oembed_client:discover(z_sanitize:uri(Url), Context) of
+                        {ok, Json} when is_map(Json) -> download_thumbnail(sanitize_json(Json, Context), Context);
+                        {error, _} = DiscoveryError -> DiscoveryError
+                    end;
+                _ -> Error
+            end
+    end;
+observe_media_preview_recreate(#media_preview_recreate{}, _) ->
+    undefined.
+
+download_thumbnail(Props, Context) when is_list(Props) ->
+    {ok, Json} = z_props:from_list(Props),
+    download_thumbnail(Json, Context);
+download_thumbnail(Json, Context) when is_map(Json) ->
+    case preview_url_from_json(maps:get(<<"type">>, Json, undefined), Json) of
+        Url when is_binary(Url), Url =/= <<>> -> z_media_preview_source:download(z_html:unescape(Url), Context);
+        _ -> {error, no_thumbnail}
+    end;
+download_thumbnail(_, _) ->
+    {error, no_thumbnail}.
+
 %% @doc Return the filename of a still image to be used for image tags.
 -spec observe_media_stillimage(term(), z:context()) -> undefined | {ok, file:filename_all()}.
 observe_media_stillimage(#media_stillimage{ props = #{ <<"mime">> := ?OEMBED_MIME } = Props}, _Context) ->
@@ -545,16 +578,15 @@ preview_create_from_json(MediaId, Json, Context) ->
         undefined ->
             nop;
         ThumbUrl ->
-            case thumbnail_request(ThumbUrl, Context) of
-                {ok, {CT, ImageData}} ->
-                    {ok, _} = m_media:save_preview(MediaId, ImageData, CT, Context),
+            case z_acl:rsc_editable(MediaId, Context) andalso
+                 m_media:save_preview_url(MediaId, z_html:unescape(ThumbUrl), Context) of
+                {ok, _} ->
                     %% move to correct category if rsc is a 'media'
                     case m_rsc:is_a(MediaId, media, Context) of
                         true -> m_rsc:update(MediaId, [{category, type_to_category(Type)}], Context);
                         false -> m_rsc:touch(MediaId, Context)
                     end;
-                {error, _} ->
-                    nop
+                _ -> nop
             end
     end.
 
@@ -608,36 +640,6 @@ sanitize_json1(K, V, _Context) when is_boolean(V); is_integer(V) ->
     {K, V};
 sanitize_json1(_K, _V, _Context) ->
     false.
-
-%% @doc Given a thumbnail URL, download it and return the content type plus image data pair.
-thumbnail_request(ThumbUrl, _Context) ->
-    case httpc:request(get, {unicode:characters_to_list(ThumbUrl), []}, [], []) of
-        {ok, {{_, 200, _}, Headers, ImageData}} ->
-            CT = case proplists:lookup("content-type", Headers) of
-                     {"content-type", C} -> z_convert:to_binary(C);
-                     _ -> <<"image/jpeg">>
-                 end,
-            {ok, {CT, ImageData}};
-        {ok, {{_, 404, _}, _Headers, _ImageData}} ->
-            ?LOG_INFO(#{
-                text => <<"mod_oembed: 404 on thumbnail url">>,
-                in => zotonic_mod_oembed,
-                result => error,
-                reason => enoent,
-                url => ThumbUrl
-            }),
-            {error, enoent};
-        Other ->
-            ?LOG_WARNING(#{
-                text => <<"mod_oembed: unexpected result for thumbnail url">>,
-                in => zotonic_mod_oembed,
-                result => error,
-                reason => Other,
-                url => ThumbUrl
-            }),
-            {error, httpc}
-    end.
-
 
 %% @doc Get the preview URL from JSON structure. Either the thumbnail
 %% URL for non-photo elements, or the full URL for photo elements.

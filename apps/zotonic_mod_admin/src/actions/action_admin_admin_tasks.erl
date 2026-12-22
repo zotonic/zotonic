@@ -1,9 +1,22 @@
 %% @author Arjan Scherpenisse <arjan@scherpenisse.net>
 %% @copyright 2010-2025 Arjan Scherpenisse
-%% @doc Functions for admin tasks in the /admin/status panel. Flushing caches, reindexing,
-%% reloading configs and more.
-%% Example usage for in a wire: ```action={admin_tasks task="flush"}'''
+%% @doc Handle maintenance and status actions in the admin.
+%% Example wire action: `action={admin_tasks task="flush"}'.
 %% @end
+
+%% Copyright 2010-2025 Arjan Scherpenisse
+%%
+%% Licensed under the Apache License, Version 2.0 (the "License");
+%% you may not use this file except in compliance with the License.
+%% You may obtain a copy of the License at
+%%
+%%     http://www.apache.org/licenses/LICENSE-2.0
+%%
+%% Unless required by applicable law or agreed to in writing, software
+%% distributed under the License is distributed on an "AS IS" BASIS,
+%% WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%% See the License for the specific language governing permissions and
+%% limitations under the License.
 
 -module(action_admin_admin_tasks).
 -moduledoc(#{
@@ -12,9 +25,10 @@
     ]
 }).
 -moduledoc("
-Action module which provides postback handlers for the “status” view of the admin:
+The Maintenance and Status pages use these postback handlers for tasks including the following.
 
 *   Rebuild search index
+*   Check or repair stored previews
 *   Delete generated previews (preserving medium preview originals)
 *   Flush cache
 *   Renumber categories
@@ -57,6 +71,11 @@ event(#postback{message={admin_tasks, [{task, <<"migrate_to_cafs">>}]}}, Context
         {error, _} ->
             z_render:growl_error(?__(<<"Could not queue media deduplication. Check the logs.">>, Context), Context)
     end;
+
+event(#postback{message={admin_tasks, [{task, <<"check_previews">>}]}}, Context) ->
+    check_previews(dry_run, Context);
+event(#postback{message={admin_tasks, [{task, <<"repair_previews">>}]}}, Context) ->
+    check_previews(repair, Context);
 
 %% @doc Queue removal of resized previews, including remote variants.
 event(#postback{message={admin_tasks, [{task, <<"delete_generated_previews">>}]}}, Context) ->
@@ -129,4 +148,18 @@ do(Fun, OkMsg, Context) ->
             z_render:growl(OkMsg, Context);
         false ->
             z_render:growl_error(?__(<<"You don’t have permission to perform this action."/utf8>>, Context), Context)
+    end.
+
+check_previews(Mode, Context) ->
+    case m_media:check_previews(Mode, Context) of
+        ok when Mode =:= dry_run ->
+            z_render:growl(?__("Preview check queued. No previews will be changed.", Context), Context);
+        ok ->
+            z_render:growl(?__("Preview repair queued.", Context), Context);
+        {error, already_running} ->
+            z_render:growl_error(?__("A preview check or repair is already in progress.", Context), Context);
+        {error, eacces} ->
+            z_render:growl_error(?__(<<"You don’t have permission to perform this action."/utf8>>, Context), Context);
+        {error, _} ->
+            z_render:growl_error(?__("Could not queue the preview check. Check the logs.", Context), Context)
     end.

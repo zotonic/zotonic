@@ -1,6 +1,6 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2009-2026 Marc Worrell
-%% @doc Model for medium database
+%% @doc Manage resource media, uploaded files, embedded media and stored previews.
 %% @end
 
 %% Copyright 2009-2026 Marc Worrell
@@ -22,46 +22,166 @@
     zotonic_keywords => ["reference", "backend_developer", "model", "media_management", "media_resource", "file_storage", "query"]
 }).
 -moduledoc("
-Access to data about uploaded files and other media.
+A resource can have one medium, such as an uploaded image, document, audio
+file, video or external embed. Its row in the `medium` table shares the
+resource ID. Deleting the medium leaves the resource in place.
 
-The `medium` (singular form of media) table stores all information of uploaded files or other media. Every resource can
-contain a single medium. A resource with a medium is most often of the category image, audio, video or document.
+In templates, `m.media[id]` checks whether the resource is visible. This
+example displays the MIME type of a visible medium.
 
-In template the `m_media` model is used to fetch the medium record by the resource id: `m.media[id]`. This is the same
-function as with `m.rsc[id].medium` except, that the m_rsc model does access control checks and the m_media does not.
+```django
+{% with m.media[id] as medium %}
+    {% if medium %}{{ medium.mime|escape }}{% endif %}
+{% endwith %}
+```
 
-The `m_media` model implements all functions to handle media files and is used by other Erlang modules.
+The Erlang function `m_media:get(Id, Context)` returns a map with binary keys
+or `undefined`. Direct reads bypass the model path's visibility check. Check
+`z_acl:rsc_visible/2` before exposing medium data to a user.
+
+
+Files and storage
+-----------------
 
 Owned uploaded files and explicit previews use `m_cafs` for content-addressable
 storage. `filename` and `preview_filename` remain logical filenames used by image
-and media URLs; they need not exist as individual files in the archive directory.
+and media URLs. They need not exist as individual files in the archive directory.
 Resolve files through Zotonic's file APIs instead of constructing local paths.
 Identical bytes can share storage without sharing resource permissions.
 
 The optional `digest` property is the lowercase hexadecimal SHA-256 digest of the
-original bytes. Legacy media can lack a digest or CAFS mapping; existing files are
+original bytes. Legacy media can lack a digest or CAFS mapping. Existing files are
 promoted on demand when their bytes are available. Reading a medium does not fetch
 remote bytes to calculate a digest. See `model#m_cafs` for the storage lifecycle,
 preview retention, and internal Erlang APIs.
 
 
-Copy a medium to another resource
---------------------------------
+Working with media in Erlang
+----------------------------
+
+| Operation | Functions |
+| --- | --- |
+| Look up a medium | `get/2` accepts a resource reference. `get_by_filename/2` looks up the original logical filename. `exists/2` checks for a medium row by numeric ID. |
+| Read stored metadata | `identify/2` returns `{ok, Info}` or `{error, Reason}` for an ID or original filename. It does not inspect the file contents. |
+| Follow depictions | `depiction/2` follows depiction edges before falling back to the resource's own medium. `depicts/2` lists the resources that use the given resource as a depiction. |
+| Create a resource with a medium | `insert_file/2,3,4` accepts a local path or an upload record. `insert_url/2,3,4` downloads the file first. |
+| Replace an existing resource's medium | `replace_file/3,4,5,6` and `replace_url/4,5` accept resource properties to update alongside the medium. |
+| Import medium properties | `insert_medium/4` and `replace_medium/5` accept a medium map and an optional `{preview_url, Url}` option. Supply `mime` in the medium map and a resource `category` or `category_id` for inserts. A successful import does not guarantee that the thumbnail download succeeded. |
+| Replace just the medium record | `replace(Id, MediaProps, Context)` resets omitted attributes. Useful for embeds. Returns `ok` or `{error, Reason}`. |
+| Reprocess or remove a medium | `reupload/2` runs the stored file through upload processing again. `delete/2` removes the medium and queues file cleanup. Both require edit permission. |
+
+File and URL inserts and replacements return `{ok, Id}` or `{error, Reason}`.
+They check permission to insert media of the given MIME type and size, and
+to create the resource or edit the destination. `mime_to_category/1` returns
+the default media category for a MIME type.
+
+```erlang
+{ok, Id} = m_media:insert_file(Path, Context),
+{ok, Id} = m_media:replace_url(Url, Id, #{}, Context).
+```
+
+For a download without creating a medium, `download_file/2,3` returns
+`{ok, TemporaryFile, Filename}` or `{error, Reason}`. The caller should delete
+the temporary file after use. The default limits are 500 MiB and 60 seconds.
+Set `max_length` in bytes and `timeout` in milliseconds in the options list.
+
+
+Checking stored previews
+------------------------
+
+A stored preview is a separate image named by `preview_filename`, such as
+a video poster. Images and PDFs normally use the original file to generate
+requested sizes. The following Erlang functions leave those generated sizes
+alone. They have no model routes.
+
+`m_media:check_preview(Id, Context)` reads the stored preview, which may
+require a filestore download. It verifies the hash when a CAFS mapping
+exists, decodes the first frame and checks for positive dimensions.
+It never requests a thumbnail from the video provider.
+
+| Result | Meaning |
+| --- | --- |
+| `ok` | The stored preview is usable. |
+| `{ok, not_applicable}` | The medium has no separate preview and none is expected. |
+| `{ok, processing}` | MP4 conversion is still in progress. |
+| `{error, no_preview}` | An MP4, video embed or oEmbed medium has no preview filename. |
+| `{error, enoent}` | The medium or the referenced preview file is missing. |
+| `{error, invalid_image}` | The file is empty, fails the hash check or cannot be decoded as a usable image. |
+| `{error, filestore_unavailable}` | The backend could not confirm that the file is absent. |
+| `{error, decoder_unavailable}` | The image decoder failed without establishing corruption. |
+| `{error, placeholder}` | The preview matches the bundled YouTube or Vimeo fallback image. |
+| `{error, video_broken}` | Video conversion failed. Preview repair cannot fix the video. |
+| `{error, Reason}` | Another error occurred while reading or inspecting the preview. |
+
+`m_media:ensure_preview(Id, Context)` checks the preview synchronously.
+Valid, inapplicable and processing cases return `{ok, unchanged}`. A missing
+or damaged preview or a recognized fallback triggers `#media_preview_recreate{}`
+if the caller can edit the resource. The first responding module supplies
+the replacement image.
+
+* `mod_video_embed` fetches a YouTube or Vimeo thumbnail.
+* `mod_oembed` tries the stored URL and repeats discovery if needed.
+* `mod_video` extracts a poster from the original MP4 using FFmpeg.
+
+A verified repair returns `{ok, repaired}`. If a filestore object still fails
+its checksum after cache eviction, repair returns `{error, corrupt_filestore}`
+and keeps the current preview reference. Errors include `{error, eacces}`,
+`{error, unsupported}` when no handler can repair the medium and
+`{error, stale_medium}` if the medium changed during repair.
+
+To supply a preview directly, use `save_preview(Id, Data, Mime, Context)`
+or `save_preview_url(Id, Url, Context)`. Both return `{ok, PreviewFilename}`
+or `{error, Reason}`. The data form checks edit permission. Callers of the URL
+form must authorize the operation themselves. The URL download limit is 10 MiB.
+`make_preview_unique/3` builds a new logical name and `is_unique_file/2`
+checks it against the filename history and CAFS mappings.
+
+
+Site-wide maintenance
+---------------------
+
+Under **Maintenance → Media**, choose **Check previews (dry run)** or
+**Repair previews**. You can also queue either operation from Erlang.
+
+```erlang
+m_media:check_previews(Context).          % Same as check_previews(dry_run, Context)
+m_media:check_previews(repair, Context).
+```
+
+Each call queues one background scan and returns `ok` or `{error, Reason}`.
+A second request returns `{error, already_running}` while a scan is pending.
+The caller needs `use mod_admin_config` and a writable context. Each batch
+rechecks the initiating user's permission. Repairs also require edit access
+to the individual resource.
+
+The scan processes up to ten records per batch in ID order, up to the highest
+medium ID at queue time. It includes every medium with a preview filename and
+all MP4, video embed and oEmbed records. A dry run reports problems without
+changing previews. Repair mode attempts to fix them and continues after
+individual failures.
+
+The queue retains the cursor and counters between batches. Maintenance and
+Status show progress and the latest report, cached for up to one day.
+Missing, invalid and placeholder counts describe what the scan found before
+repair. The logs include affected resource IDs and final totals.
 
 `m_media:migrate_to_cafs(Context)` queues a resumable scan of all current medium
 records. It requires `use mod_admin_config`. Owned originals and extracted preview
-images are deduplicated into CAFS; logical filenames remain unchanged. Local bytes
+images are deduplicated into CAFS. Logical filenames remain unchanged. Local bytes
 are hashed, while remote-only originals with a valid SHA-256 digest reuse their
 existing remote location. Remote-only files without a digest are logged and skipped,
 never downloaded for hashing. Retry tasks handle unavailable backends separately
 from the scan. Legacy remote copies are retired only after a healthy canonical
-remote copy exists; deletion follows filestore retention. Rerunning is safe.
+remote copy exists. Deletion follows filestore retention. Rerunning is safe.
 
 `m_media:delete_generated_previews(Context)` queues background deletion of resized
 variants and requires `use` permission on `mod_admin_config`. Original files and
 `preview_filename` images are preserved, including CAFS bytes shared with them.
 The maintenance page exposes this operation. Remote deletion follows filestore
-retention; requests may regenerate previews during or after cleanup.
+retention. Requests may regenerate previews during or after cleanup.
+
+Copy a medium to another resource
+--------------------------------
 
 Use `m_media:copy(Source, Destination, Context)` to replace an existing resource's
 medium with a copy of another resource's medium. Both arguments accept resource
@@ -73,49 +193,51 @@ m_media:copy(SourceId, DestinationId, Context).
 
 The caller must be allowed to view the source, edit the destination, and insert
 media of the source's MIME type and size. Permission failures return
-`{error, eacces}`; missing resources or a source without a medium return
+`{error, eacces}`. Missing resources or a source without a medium return
 `{error, enoent}`. Copying a resource onto itself is a no-op after these checks.
 A missing source medium never clears the destination.
 
 The source is preserved. Destination resource properties, including category,
 title, and image-edit settings, are unchanged. Medium properties are copied with
 the destination id and a new creation timestamp. Owned originals and explicit
-previews receive independent logical filenames sharing CAFS bytes; mapped remote
+previews receive independent logical filenames sharing CAFS bytes. Mapped remote
 objects need no download. Legacy owned files are promoted on demand. Non-owned
 files, including library assets, are snapshotted into CAFS under new owned filenames
 without changing the source reference. Failure to prepare either owned file leaves the
 destination medium untouched and releases newly created aliases.
 
 Replacement uses the normal medium notifications, cache invalidation, MQTT update,
-and recovery retention for the destination's previous files. This is an Erlang API;
-no HTTP or MQTT copy endpoint is provided. `duplicate/3` remains the internal
-insertion-only helper used when duplicating a whole resource.
-
+and recovery retention for the destination's previous files. Copying is available only through
+the Erlang API. `duplicate/3` remains the internal
+insertion-only helper used when duplicating a whole resource. During a merge,
+`merge(WinnerId, LoserId, Context)` moves the losing resource's medium only
+if the winner has none. The internal `recover_medium/2` helper restores a
+saved medium record with a new creation timestamp.
 
 
 Properties of a medium record
 -----------------------------
 
-A medium record has minimally the following properties, other properties can be added by modules.
+The available properties depend on the medium type. Modules can add further properties.
 
 | Property                 | Description                                                                      | Example value                          |
 | ------------------------ | -------------------------------------------------------------------------------- | -------------------------------------- |
 | id | Id of the medium record, equal to the page id. | `512` |
 | filename | Logical filename of the uploaded file. For legacy storage, this is relative to the archive directory. | `<<\"2009/10/20/zotonic-datamodel.jpg\">>` |
 | rootname | Root name of the filename. | `<<\"zotonic-datamodel\">>` |
-| original_filename | Filename as suggested by the user agent when uploading the file. Directory paths are removed and unsafe characters replaced with underscores. The root name is limited to 80 Unicode characters; the extension is preserved. | `<<\"Zotonic-datamodel.jpg\">>` |
-| mime | Mime type of the medium. | `<<\"image/jpeg\">>` |
+| original_filename | Filename as suggested by the user agent when uploading the file. Directory paths are removed and unsafe characters replaced with underscores. The root name is limited to 80 Unicode characters. The extension is preserved. | `<<\"Zotonic-datamodel.jpg\">>` |
+| mime | MIME type of the medium. | `<<\"image/jpeg\">>` |
 | width | Width in pixels. | `536` |
 | height | Height in pixels. | `737` |
-| orientation | Exif oritentation of the image. | `1` |
-| sha1                     | Optional sha1 checksum of uploaded file. Undefined when not present.             |                                        |
+| orientation | EXIF orientation of the image. | `1` |
+| frame_count | Number of frames, when known. | `1` |
 | digest | Optional SHA-256 digest of the original bytes as 64 lowercase hexadecimal characters. Legacy media can lack this value. | |
 | size | Size in bytes of the uploaded file. | `71585` |
-| preview_filename       | Optional filename for a generated file preview.                                  |                                        |
-| preview_width          | Optional. Width of the generated preview.                                        |                                        |
-| preview_height         | Optional. Height of the generated preview.                                       |                                        |
-| is_deletable_file | If the file should be deleted when the medium record is deleted. A boolean. | `true` |
-| is_deletable_preview | If the optionally generated preview file should be deleted when the medium record is deleted. A boolean. | `false` |
+| preview_filename | Logical filename of a separately stored preview, when present. | |
+| preview_width | Width of the stored preview in pixels. | `640` |
+| preview_height | Height of the stored preview in pixels. | `360` |
+| is_deletable_file | Whether Zotonic manages cleanup of the original file. | `true` |
+| is_deletable_preview | Whether Zotonic manages cleanup of the stored preview. | `false` |
 | created | Timestamp when the medium record is created. | `{{2009,10,20},{13,47,27}}` |
 
 Available Model API Paths
@@ -123,11 +245,15 @@ Available Model API Paths
 
 | Method | Path pattern | Description |
 | --- | --- | --- |
-| `get` | `/+id/...` | Return medium record for resource `+id` when the resource is visible; returns `enoent` for unknown resource and `eacces` when not visible. |
+| `get` | `/+id/...` | Return the medium map or `undefined` for a visible resource without a medium. An unresolved ID returns `enoent`. A hidden resource returns `eacces`. |
 | `post` | `/upload_check` | Check payload `digest` (SHA-256), `size`, and `filename` for a visible current CAFS original. Returns `needed: true` on a miss, or `needed: false` plus `media_upload_token`. |
-| `post` | `/+id` | Replace medium of existing resource `+id` from payload `url` or uploaded `file` (`#upload`); optional payload `rsc` map updates resource props. No further lookups. |
-| `post` | `/` | Create a new resource+medium from payload `url` or uploaded `file` (`#upload`), with optional payload `rsc` properties for the new resource. No further lookups. |
-| `delete` | `/+id` | Delete medium linked to resource `+id` (queues file cleanup, emits media events); requires editable resource access. No further lookups. |
+| `post` | `/+id` | Replace the medium of resource `+id` using `url` or `file`. The optional `rsc` map updates resource properties. Requires edit permission. |
+| `post` | `/` | Create a resource and its medium using `url` or `file`. The optional `rsc` map supplies resource properties. |
+| `delete` | `/+id` | Remove the medium of resource `+id` and queue file cleanup. Requires edit permission. |
+
+Both upload paths accept a monitored `#upload{}` record or a token map in
+`file`. They return `{ok, Id}` on success. A payload without a usable `file`
+or `url` returns `{error, unacceptable}`.
 
 Upload clients can first call `/upload_check`. Unknown, inaccessible and unavailable
 files return the same miss response. A successful token is signed, user-bound,
@@ -180,6 +306,10 @@ conversion require a normal upload.
     replace_url/5,
     reupload/2,
     recover_medium/2,
+    check_previews/1,
+    check_previews/2,
+    check_preview/2,
+    ensure_preview/2,
     save_preview_url/3,
     save_preview/4,
     make_preview_unique/3,
@@ -192,7 +322,6 @@ conversion require a normal upload.
 -include_lib("zotonic.hrl").
 -include_lib("zotonic_file.hrl").
 
--define(MEDIA_MAX_LENGTH_PREVIEW, 10 * 1024 * 1024).
 -define(MEDIA_MAX_LENGTH_DOWNLOAD, 500 * 1024 * 1024).
 -define(MEDIA_TIMEOUT_DOWNLOAD, 60 * 1000).
 -define(MEDIA_MAX_ROOTNAME_LENGTH, 80).
@@ -227,6 +356,40 @@ migrate_to_cafs(Context) ->
                         {error, _} = Error -> Error
                     end
             end
+    end.
+
+%% @doc Queue a dry run unless repair was explicitly requested.
+-spec check_previews(Context) -> ok | {error, term()} when Context :: z:context().
+check_previews(Context) ->
+    check_previews(dry_run, Context).
+
+-spec check_previews(Mode, Context) -> ok | {error, term()}
+    when Mode :: dry_run | repair, Context :: z:context().
+check_previews(Mode, Context) when Mode =:= dry_run; Mode =:= repair ->
+    case z_acl:is_allowed(use, mod_admin_config, Context)
+         andalso not z_acl:is_read_only(Context) of
+        false -> {error, eacces};
+        true ->
+            case m_cafs:is_enabled(Context) of
+                false -> {error, nodb};
+                true -> queue_preview_check(Mode, Context)
+            end
+    end.
+
+queue_preview_check(Mode, Context) ->
+    Last = z_db:q1("select coalesce(max(id), 0) from medium", Context),
+    UserId = z_acl:user(Context),
+    %% The pivot server serializes inserts. Preserve an existing scan's cursor
+    %% and mode, even when the second request asks for a different mode.
+    Args = fun
+        (_, undefined, Due, _) -> {ok, {Due, [UserId, Mode, 0, Last, #{}]}};
+        (_, _, _, _) -> {error, already_running}
+    end,
+    case z_pivot_rsc:insert_task_after(0, z_media_preview_check, run, <<"medium">>, Args, Context) of
+        {ok, _} ->
+            z_depcache:flush(z_media_preview_check, Context),
+            ok;
+        Error -> Error
     end.
 
 %% @doc Queue deletion of resized variants, preserving originals and extracted
@@ -1645,139 +1808,146 @@ add_medium_info(File, OriginalFilename, MediaProps, Context) ->
     PropsMime.
 
 
-%% @doc Save a new file from a preview_url as the preview of a medium
-save_preview_url(RscId, Url, Context) ->
-    DownloadOptions = [
-        {fetch_options, [ {max_length, ?MEDIA_MAX_LENGTH_PREVIEW} ]}
-    ],
-    case download_file(Url, DownloadOptions, Context) of
-        {ok, TmpFile, Filename} ->
-            case z_media_identify:identify_file(TmpFile, Filename, Context) of
-                {ok, #{ <<"mime">> := <<"image/", _/binary>> } = MediaInfo} ->
-                    try
-                        Mime = maps:get(<<"mime">>, MediaInfo),
-                        Width = maps:get(<<"width">>, MediaInfo),
-                        Height = maps:get(<<"height">>, MediaInfo),
+%% @doc Inspect only the separately stored preview. Originals and generated
+%% sizes are outside this check. No provider is contacted.
+-spec check_preview(Id, Context) -> ok | {ok, not_applicable | processing} | {error, term()}
+    when Id :: m_rsc:resource(), Context :: z:context().
+check_preview(Id, Context) ->
+    case get(Id, Context) of
+        undefined -> {error, enoent};
+        Medium -> z_media_preview_source:check(Medium, Context)
+    end.
 
-                        FileUnique = make_preview_unique(RscId, z_media_identify:extension(Mime), Context),
-                        FileUniqueAbs = z_media_archive:abspath(FileUnique, Context),
-                        ok = z_filelib:ensure_dir(FileUniqueAbs),
-                        case file:rename(TmpFile, FileUniqueAbs) of
-                            %% cross-fs rename is not supported by erlang, so copy and delete the file
-                            {error, exdev} ->
-                                {ok, _BytesCopied} = file:copy(TmpFile, FileUniqueAbs),
-                                ok = file:delete(TmpFile);
-                            ok ->
-                                ok
-                        end,
-                        UpdateProps = #{
-                            <<"preview_filename">> => FileUnique,
-                            <<"preview_width">> => Width,
-                            <<"preview_height">> => Height,
-                            <<"is_deletable_preview">> => true
-                        },
-                        PreProps = m_media:get(RscId, Context),
-                        PostProps = maps:merge(PreProps, UpdateProps),
-                        {ok, PreviewStage} = m_cafs:stage_file(FileUniqueAbs, Context),
-                        {ok, 1} = z_db:transaction(fun(Ctx) ->
-                            ok = m_cafs:attach(FileUnique, PreviewStage, Ctx),
-                            z_db:update(medium, RscId, UpdateProps, Ctx)
-                        end, Context),
-                        file:delete(FileUniqueAbs),
-                        z_depcache:flush({medium, RscId}, Context),
-                        IsA = m_rsc:is_a(RscId, Context),
-                        z_notifier:notify(
-                            #media_update_done{
-                                action = update,
-                                id = RscId,
-                                pre_is_a = IsA,
-                                post_is_a = IsA,
-                                pre_props = PreProps,
-                                post_props= PostProps
-                            }, Context),
-                        {ok, FileUnique}
-                    catch
-                        Type:Error ->
-                            ?LOG_WARNING(#{
-                                text => <<"Error importing preview">>,
-                                in => zotonic_core,
-                                result => Type,
-                                reason => Error,
-                                rsc_id => RscId,
-                                url => Url,
-                                mediainfo => MediaInfo
-                            }),
-                            file:delete(TmpFile),
-                            {error, Error}
-                    end;
-                {ok, MediaInfo} ->
-                    Mime = maps:get(<<"mime">>, MediaInfo, undefined),
-                    ?LOG_WARNING(#{
-                        text => <<"Error importing preview">>,
-                        in => zotonic_core,
-                        result => error,
-                        reason => no_image,
-                        rsc_id => RscId,
-                        url => Url,
-                        mime => Mime
-                    }),
-                    {error, no_image};
-                {error, _} = Error ->
-                    Error
+%% @doc Synchronously replace a missing or damaged preview. Never trigger a
+%% provider fetch on a storage or decoder infrastructure error.
+-spec ensure_preview(Id, Context) -> {ok, unchanged | repaired} | {error, term()}
+    when Id :: m_rsc:resource(), Context :: z:context().
+ensure_preview(Id, Context) ->
+    case get(Id, Context) of
+        undefined -> {error, enoent};
+        Medium ->
+            case z_media_preview_source:check(Medium, Context) of
+                ok -> {ok, unchanged};
+                {ok, _} -> {ok, unchanged};
+                {error, Reason} when Reason =:= no_preview; Reason =:= enoent;
+                                     Reason =:= invalid_image; Reason =:= placeholder ->
+                    recreate_preview(Medium, Context);
+                Error -> Error
+            end
+    end.
+
+recreate_preview(#{<<"id">> := Id} = Medium, Context) ->
+    case z_acl:rsc_editable(Id, Context) of
+        false -> {error, eacces};
+        true ->
+            Msg = #media_preview_recreate{id=Id, props=Medium},
+            case z_notifier:first(Msg, Context) of
+                undefined -> {error, unsupported};
+                {ok, File, Info} -> save_repaired_preview(Medium, File, Info, Context);
+                {error, _} = Error -> Error
+            end
+    end.
+
+save_repaired_preview(#{<<"id">> := Id} = Medium, File, Info, Context) ->
+    case save_preview_tmp(Medium, File, Info, repair, Context) of
+        {ok, _} ->
+            case check_preview(Id, Context) of
+                ok -> {ok, repaired};
+                {ok, _} -> {error, stale_medium};
+                Error -> Error
             end;
-        {error, _} = Error ->
+        Error -> Error
+    end.
+
+%% @doc Save a new file from a preview_url as the preview of a medium.
+save_preview_url(Id, Url, Context) ->
+    case get(Id, Context) of
+        undefined -> {error, enoent};
+        Medium ->
+            case z_media_preview_source:download(Url, Context) of
+                {ok, File, Info} -> save_preview_tmp(Medium, File, Info, save, Context);
+                Error -> Error
+            end
+    end.
+
+%% @doc Save a preview for a medium record.
+-spec save_preview(m_rsc:resource_id(), iodata(), binary() | string(), z:context()) ->
+    {ok, file:filename_all()} | {error, term()}.
+save_preview(Id, Data, Mime, Context) ->
+    case z_acl:rsc_editable(Id, Context) of
+        false -> {error, eacces};
+        true ->
+            case get(Id, Context) of
+                undefined -> {error, enoent};
+                Medium ->
+                    File = z_tempfile:new(z_media_identify:extension(Mime)),
+                    save_preview_data(Medium, File, Data, Context)
+            end
+    end.
+
+save_preview_data(Medium, File, Data, Context) ->
+    case file:write_file(File, Data) of
+        ok ->
+            case z_media_preview_source:prepare(File, Context) of
+                {ok, File, Info} -> save_preview_tmp(Medium, File, Info, save, Context);
+                Error -> Error
+            end;
+        Error ->
+            file:delete(File),
             Error
     end.
 
-%% @doc Save a preview for a medium record. The data is saved to a file in the archive directory.
--spec save_preview( m_rsc:resource_id(), iodata(), binary()|string(), z:context() ) ->
-    {ok, file:filename_all()} | {error, eacces | term()}.
-save_preview(RscId, Data, Mime, Context) ->
-    case z_acl:rsc_editable(RscId, Context) of
-        true ->
-            FileUnique = make_preview_unique(RscId, z_media_identify:extension(Mime), Context),
-            FileUniqueAbs = z_media_archive:abspath(FileUnique, Context),
-            ok = z_filelib:ensure_dir(FileUniqueAbs),
-            ok = file:write_file(FileUniqueAbs, Data),
+save_preview_tmp(#{<<"id">> := Id} = Medium, File, Info, Mode, Context) ->
+    try
+        Name = make_preview_unique(Id, z_media_identify:extension(maps:get(<<"mime">>, Info)), Context),
+        Props = #{
+            <<"preview_filename">> => Name,
+            <<"preview_width">> => maps:get(<<"width">>, Info),
+            <<"preview_height">> => maps:get(<<"height">>, Info),
+            <<"is_deletable_preview">> => true
+        },
+        Staged = case Mode of
+            repair ->
+                case z_media_preview_source:check_placeholder(Medium, File, Context) of
+                    ok -> m_cafs:stage_repair(File, Context);
+                    Placeholder -> Placeholder
+                end;
+            save -> m_cafs:stage_file(File, Context)
+        end,
+        case Staged of
+            {ok, Stage} ->
+                try attach_preview(Medium, Props, Name, Stage, Context)
+                after m_cafs:release([{Name, Stage}], Context) end;
+            Error -> Error
+        end
+    after
+        file:delete(File)
+    end.
 
-            try
-                {ok, MediaInfo} = z_media_identify:identify(FileUniqueAbs, Context),
-                Width = maps:get(<<"width">>, MediaInfo),
-                Height = maps:get(<<"height">>, MediaInfo),
-
-                UpdateProps = #{
-                    <<"preview_filename">> => FileUnique,
-                    <<"preview_width">> => Width,
-                    <<"preview_height">> => Height,
-                    <<"is_deletable_preview">> => true
-                },
-                PreProps = m_media:get(RscId, Context),
-                PostProps = maps:merge(PreProps, UpdateProps),
-                {ok, PreviewStage} = m_cafs:stage_file(FileUniqueAbs, Context),
-                {ok, 1} = z_db:transaction(fun(Ctx) ->
-                    ok = m_cafs:attach(FileUnique, PreviewStage, Ctx),
-                    z_db:update(medium, RscId, UpdateProps, Ctx)
-                end, Context),
-                file:delete(FileUniqueAbs),
-                z_depcache:flush({medium, RscId}, Context),
-                IsA = m_rsc:is_a(RscId, Context),
-                z_notifier:notify(
-                    #media_update_done{
-                        action = update,
-                        id = RscId,
-                        pre_is_a = IsA,
-                        post_is_a = IsA,
-                        pre_props = PreProps,
-                        post_props= PostProps
-                    }, Context),
-                {ok, FileUnique}
-            catch
-                throw:{error, _} = Error ->
-                    file:delete(FileUniqueAbs),
-                    Error
-            end;
-        false ->
-            {error, eacces}
+attach_preview(#{<<"id">> := Id} = Medium, Props, Name, Stage, Context) ->
+    Result = z_db:transaction(fun(Ctx) ->
+        %% A slow download or frame extraction must not replace a newer poster.
+        case z_db:qmap_props_row("select * from medium where id=$1 for update", [Id], Ctx) of
+            {ok, Medium} ->
+                ok = m_cafs:attach(Name, Stage, Ctx),
+                {ok, 1} = z_db:update(medium, Id, Props, Ctx),
+                ok;
+            _ -> {error, stale_medium}
+        end
+    end, Context),
+    case Result of
+        ok ->
+            z_depcache:flush({medium, Id}, Context),
+            z_depcache:flush(Id, Context),
+            lists:foreach(fun(RscId) -> z_depcache:flush(RscId, Context) end, depicts(Id, Context)),
+            IsA = m_rsc:is_a(Id, Context),
+            z_notifier:notify(#media_update_done{
+                action = update, id = Id, pre_is_a = IsA, post_is_a = IsA,
+                pre_props = Medium, post_props = maps:merge(Medium, Props)
+            }, Context),
+            {ok, Name};
+        {rollback, Reason} -> {error, Reason};
+        Error -> Error
     end.
 
 -spec make_preview_unique(RscId, Extension, Context) -> PreviewFilename when

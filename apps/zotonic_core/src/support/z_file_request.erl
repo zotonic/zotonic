@@ -21,6 +21,7 @@
 -module(z_file_request).
 
 -export([
+    remote_exists/2,
     delete_remote/2,
     purge_previews/2,
     lookup_lib/2,
@@ -47,6 +48,20 @@
 
 % Path: request path including optional url resize filters (binary)
 % Filters: optional filters to be applied to the original file
+
+%% @doc Check the backend registry without a download. A disabled backend
+%% cannot confirm absence on a site that has used remote storage.
+-spec remote_exists(binary(), z:context()) -> boolean() | {error, filestore_unavailable}.
+remote_exists(Path, Context) ->
+    case z_notifier:first(#filestore{action=exists, path=Path}, Context) of
+        undefined ->
+            case m_config:get_boolean(site, filestore_used, Context) of
+                true -> {error, filestore_unavailable};
+                false -> false
+            end;
+        Exists when is_boolean(Exists) -> Exists;
+        {error, _} -> {error, filestore_unavailable}
+    end.
 
 %% @doc Request remote deletion and report whether all backend work is finished.
 %% A missing handler is safe only for sites that have never used a backend.

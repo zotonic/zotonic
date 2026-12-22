@@ -1,8 +1,7 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2009-2026 Marc Worrell
-%% @doc Enables embedding video's as media pages.  Handles the embed information for showing video's.
-%% The embed information is stored in the medium table associated with the page. You cannot have embed
-%% information and a medium file. Either one or the other.
+%% @doc Store and render embedded videos and fetch provider thumbnails.
+%% The resource's medium holds embed information in place of an uploaded video.
 %% @end
 
 %% Copyright 2009-2026 Marc Worrell
@@ -43,7 +42,8 @@ This module handles the following notifier callbacks:
 
 - `observe_media_import`: Recognize youtube and vimeo URLs, generate the correct embed code using `z_url_metadata:p`.
 - `observe_media_import_medium`: Import a embedded medium for a rsc_import using `z_sanitize:html`.
-- `observe_media_stillimage`: Return the still image filename used for embedded-media previews.
+- `observe_media_preview_recreate`: Fetch a new thumbnail from YouTube or Vimeo.
+- `observe_media_stillimage`: Return the stored preview or a service-specific fallback image.
 - `observe_media_viewer`: Return the media viewer for the embedded video (that is, when it is an embedded media) using `z_template:render_to_iolist`.
 - `observe_rsc_update`: Check if the update contains video embed information using `z_acl:is_allowed`.
 
@@ -63,6 +63,7 @@ Delegate callbacks:
 -export([
     observe_rsc_update/3,
     observe_media_viewer/2,
+    observe_media_preview_recreate/2,
     observe_media_stillimage/2,
     observe_media_import/2,
     observe_media_import_medium/2,
@@ -207,6 +208,24 @@ observe_media_viewer(#media_viewer{}, _Context) ->
     undefined.
 
 
+-spec observe_media_preview_recreate(#media_preview_recreate{}, z:context()) ->
+    z_media_preview_source:result() | undefined.
+observe_media_preview_recreate(#media_preview_recreate{props=#{<<"mime">> := ?EMBED_MIME} = Props}, Context) ->
+    Service = z_convert:to_binary(maps:get(<<"video_embed_service">>, Props, undefined)),
+    EmbedId = z_convert:to_binary(maps:get(<<"video_embed_id">>, Props, undefined)),
+    case {Service, EmbedId} of
+        {_, <<>>} -> {error, no_embed_id};
+        {S, _} when S =:= <<"youtube">>; S =:= <<"vimeo">> ->
+            case fetch_video_metadata(Service, EmbedId, Context) of
+                {ok, #{<<"thumbnail_url">> := Url}} -> z_media_preview_source:download(Url, Context);
+                {ok, _} -> {error, no_thumbnail};
+                {error, _} = Error -> Error
+            end;
+        _ -> {error, unsupported}
+    end;
+observe_media_preview_recreate(#media_preview_recreate{}, _) ->
+    undefined.
+
 %% @doc Return the filename of a still image to be used for image tags.
 -spec observe_media_stillimage(#media_stillimage{}, z:context()) -> undefined | {ok, file:filename_all()}.
 observe_media_stillimage(#media_stillimage{id=_Id, props= #{ <<"mime">> := ?EMBED_MIME } = Props}, _Context) ->
@@ -292,7 +311,7 @@ media_import_1(Service, Descr, MD, MI, Context) ->
     case is_integer(H) andalso is_integer(W) andalso VideoId =/= <<>> of
         true ->
             VideoIdBin = z_convert:to_binary(VideoId),
-            VideoMetadata = videoid_metadata(Service, VideoIdBin, MD),
+            VideoMetadata = videoid_metadata(Service, VideoIdBin, Context),
             PreviewUrl = maps:get(<<"thumbnail_url">>, VideoMetadata, undefined),
             [
                 media_import_props_video(Service, Descr, MD, MI, H, W, VideoId, PreviewUrl, VideoMetadata, Context),
@@ -699,7 +718,7 @@ preview_youtube(MediaId, InsertProps, Context) ->
         <<>> ->
             static_preview(MediaId, <<"images/youtube.jpg">>, Context);
         EmbedId ->
-            Url = "https://img.youtube.com/vi/"++z_convert:to_list(EmbedId)++"/0.jpg",
+            Url = videoid_to_image(<<"youtube">>, EmbedId),
             m_media:save_preview_url(MediaId, Url, Context)
     end.
 
@@ -725,35 +744,31 @@ videoid_to_image(<<"vimeo">>, EmbedId) ->
 videoid_to_image(_, _) ->
     undefined.
 
-videoid_metadata(<<"youtube">>, EmbedId, _MD) ->
-    filter_metadata(#{
-        <<"thumbnail_url">> => videoid_to_image(<<"youtube">>, EmbedId)
-    });
-videoid_metadata(<<"vimeo">>, EmbedId, _MD) ->
-    JsonUrl = "https://vimeo.com/api/v2/video/" ++ z_convert:to_list(EmbedId) ++ ".json",
-    case httpc:request(get, {JsonUrl, []}, [], [ {body_format, binary} ]) of
-        {ok, {{_Http, 200, _Ok}, _Header, Data}} ->
-            [ JSON | _ ] = z_json:decode(Data),
-            filter_metadata(#{
+videoid_metadata(Service, EmbedId, Context) ->
+    case fetch_video_metadata(Service, EmbedId, Context) of
+        {ok, Metadata} -> Metadata;
+        {error, _} -> #{}
+    end.
+
+fetch_video_metadata(<<"youtube">>, EmbedId, _Context) ->
+    {ok, #{<<"thumbnail_url">> => videoid_to_image(<<"youtube">>, EmbedId)}};
+fetch_video_metadata(<<"vimeo">>, EmbedId, Context) ->
+    Url = <<"https://vimeo.com/api/v2/video/", (z_url:url_encode(EmbedId))/binary, ".json">>,
+    try z_fetch:fetch_json(Url, [{timeout, 20000}, {max_length, 1048576}], Context) of
+        {ok, [JSON | _]} when is_map(JSON) ->
+            {ok, filter_metadata(#{
                 <<"thumbnail_url">> => vimeo_thumbnail_url(JSON),
                 <<"duration">> => maps:get(<<"duration">>, JSON, undefined)
-            });
-        {ok, {StatusCode, _Header, Data}} ->
-            ?LOG_WARNING(#{
-                text => <<"Vimeo metadata fetch returned error">>,
-                in => zotonic_mod_video_embed,
-                reason => error,
-                result => StatusCode,
-                date => Data
-            }),
-            #{};
-        _ ->
-            #{}
+            })};
+        {ok, _} -> {error, no_thumbnail};
+        {error, _} = Error -> Error
+    catch
+        error:_ -> {error, invalid_json}
     end;
-videoid_metadata(_Service, _EmbedId, _MD) ->
-    #{}.
+fetch_video_metadata(_, _, _) ->
+    {error, unsupported}.
 
-vimeo_thumbnail_url(#{ <<"thumbnail_large">> := Thumbnail }) ->
+vimeo_thumbnail_url(#{ <<"thumbnail_large">> := Thumbnail }) when is_binary(Thumbnail) ->
     iolist_to_binary(re:replace(Thumbnail, <<"_[0-9]+(x[0-9]+)?$">>, <<"_1280">>));
 vimeo_thumbnail_url(_) ->
     undefined.
