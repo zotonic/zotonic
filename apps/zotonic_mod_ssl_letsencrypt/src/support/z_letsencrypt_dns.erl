@@ -47,7 +47,7 @@ test_record(Zone, Provider) ->
         value = z_ids:id(32)
     }.
 
-%% Serialize with certificate requests, which can also modify whole zones.
+%% Serialize with certificate requests that may update the same DNS zone.
 %% Never queue a test behind a long-running order.
 -spec run_test(pid(), #ssl_letsencrypt_dns{}, z:context()) -> ok.
 run_test(Parent, Record, Context) ->

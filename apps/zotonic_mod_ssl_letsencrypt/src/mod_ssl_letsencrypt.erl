@@ -52,7 +52,10 @@ Keep a concrete primary `hostname`. Put wildcards in `hostalias`. By default,
 Zotonic redirects aliases to the primary hostname. Setting `redirect` to `false`
 keeps the requested hostname for **all** aliases on this site.
 
-* An exact hostname takes precedence over a wildcard alias.
+* An exact hostname takes precedence over a wildcard alias. While a site is
+  stopped or being removed, its configured exact names stay reserved and
+  requests return HTTP 503. Once the name is removed from the configuration,
+  a matching wildcard can serve it.
 * `*.example.org` matches one label, such as `shop.example.org`. It excludes
   both `example.org` (the apex) and `a.shop.example.org`. Add `*.shop.example.org`
   if you also need that deeper level.
@@ -102,6 +105,9 @@ A successful test verifies access at the test name. Check permissions for the
 actual challenge name too. After validation, Zotonic attempts to remove only
 the values it published. If the test reports a cleanup failure, look up the
 displayed name at the provider and remove any leftover test record.
+For EuroDNS, Zotonic reports a cleanup failure if the response does not
+identify a unique record ID or confirm removal. Check the TXT values at
+that name before deleting anything, especially for concurrent challenges.
 
 ### Built-in providers
 
@@ -110,11 +116,11 @@ displayed name at the provider and remove any leftover test record.
 | [AWS Route 53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/specifying-conditions-route53.html) | Public hosted zone ID starting with `Z`, AWS access key ID and secret access key | Allow `route53:ListResourceRecordSets` and `route53:ChangeResourceRecordSets` on `arn:aws:route53:::hostedzone/ZONE_ID`. Allow both `CREATE` and `DELETE` for TXT records. See below. |
 | [Cloudflare](https://developers.cloudflare.com/api/dns/records/methods/create/) | 32-character zone ID and API token | Grant **Zone > DNS > Edit** (DNS Write) for the selected zone. The zone ID is distinct from the account ID. |
 | [DigitalOcean](https://docs.digitalocean.com/products/networking/dns/reference/api/domain-records/) | Personal access token | Grant `domain:create` and `domain:delete` to add and remove domain records. |
-| [EuroDNS](https://docapi.eurodns.com/#/dnsprovider/getdnszone) | [API user](https://my.eurodns.com/apiusers) application ID and API key | Zotonic uses the REST API directly. MCP access is optional and can stay disabled. Allow reading the zone, validating changes and saving the zone. The API uses `GET` and `PUT` on `/dns-zones/{zone}` and `POST` on `/dns-zones/{zone}/check`. Avoid concurrent edits because EuroDNS saves the entire zone. |
+| [EuroDNS](https://docapi.eurodns.com/) | [API user](https://my.eurodns.com/apiusers) application ID and API key | Zotonic uses the REST API directly. MCP access is optional and can stay disabled. Allow `POST /dns-zones/{zone}/dns-records` and `DELETE /dns-zones/{zone}/dns-records/{record-id}`. Zotonic adds a single TXT record and removes it by ID. |
 | [GoDaddy](https://developer.godaddy.com/en/docs/api-users/domains/manage/dns) | v3 personal access token | Grant `domains.dns:update` to create and delete individual records. The adapter uses bearer authentication. |
 | [Hetzner](https://docs.hetzner.com/cloud/api/getting-started/generating-api-token/) | Hetzner Cloud API token for the project containing the zone | Select **Read & Write** to add and remove TXT values and check action status. Legacy DNS Console keys are unsupported. |
 | [INWX](https://www.inwx.de/en/offer/api) | DomRobot API username and password | Allow `account.login`, `nameserver.createRecord`, `nameserver.deleteRecord` and `account.logout`. The login must work without an interactive second factor. |
-| [OpenProvider](https://docs.openprovider.com/doc/all) | API username and password | Enable API login and zone updates for the standard DNS zone. Allow `POST /v1beta/auth/login` and `PUT /v1beta/dns/zones/{zone}` with the `add` and `remove` record modifiers. |
+| [OpenProvider](https://docs.openprovider.com/doc/all) | API username and password | Enable API login and zone updates for the standard DNS zone. Allow `POST /v1beta/auth/login` and `PUT /v1beta/dns/zones/{zone}` with the `add` and `remove` record modifiers. Zotonic uses a TTL of 900 seconds. |
 | [OVHcloud](https://docs.ovhcloud.com/en/guides/manage-and-operate/api/first-steps) | API region (Europe, Canada or United States), application key, application secret and consumer key | Grant the consumer key the three zone operations listed below. |
 | [TransIP](https://api.transip.nl/rest/docs.html) | Account login and unencrypted RSA private key in PEM format | Enable API access, allow the server's outbound IP and permit adding and deleting DNS entries on the domain. Zotonic signs in to obtain a short-lived, IP-restricted write token. |
 

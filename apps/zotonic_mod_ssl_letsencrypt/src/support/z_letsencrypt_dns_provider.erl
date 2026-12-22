@@ -142,39 +142,49 @@ await_action(#{<<"action">> := #{<<"status">> := <<"running">>, <<"id">> := Id}}
 await_action(_, _, _) -> throw({dns, action_failed}).
 
 eurodns(Zone, Host, Value, #{<<"app_id">> := App, <<"api_key">> := Key}) ->
-    Url = ["https://rest-api.eurodns.com/dns-zones/", Zone],
+    Url = ["https://rest-api.eurodns.com/dns-zones/", Zone, "/dns-records"],
     Headers = [{"X-APP-ID", binary_to_list(App)}, {"X-API-KEY", binary_to_list(Key)}],
-    Record = #{<<"type">> => <<"TXT">>, <<"host">> => Host, <<"ttl">> => 600, <<"rdata">> => Value},
-    eurodns_update(Url, Headers, fun(Rs) -> [Record | Rs] end),
-    fun() ->
-        eurodns_update(Url, Headers, fun(Rs) ->
-            [R || R <- Rs, not is_txt(R, Host, Value)]
-        end)
-    end.
-
-is_txt(#{<<"type">> := <<"TXT">>, <<"host">> := Host, <<"rdata">> := Value}, Host, Value) -> true;
-is_txt(_, _, _) -> false.
-
-%% EuroDNS saves whole zones. Re-read on cleanup, preserve forwards and
-%% unrelated records, and refuse a stale write if validation raced an edit.
-eurodns_update(Url, Headers, Update) ->
-    #{<<"records">> := Records} = Zone = request(get, Url, Headers, undefined),
-    Data = maps:remove(<<"report">>, Zone#{<<"records">> => Update(Records)}),
-    case request(post, [Url, "/check"], Headers, Data) of
-        #{<<"report">> := #{<<"isValid">> := true}} -> ok;
-        _ -> throw({dns, invalid_zone})
+    Quoted = <<$", Value/binary, $">>,
+    Record = #{type => <<"TXT">>, host => Host, ttl => 600, rdata => Quoted},
+    % The add endpoint takes an array and returns the zone. Match only our
+    % value, even if the provider normalizes TXT quotes or the owner name.
+    Added = request(post, Url, Headers, encode([Record])),
+    Owner = <<Host/binary, ".", Zone/binary>>,
+    Matches = fun
+        (#{<<"type">> := <<"TXT">>, <<"host">> := H, <<"rdata">> := V}) ->
+            (H =:= Host orelse H =:= Owner orelse H =:= <<Owner/binary, ".">>)
+                andalso (V =:= Value orelse V =:= Quoted);
+        (_) -> false
     end,
-    case request(get, Url, Headers, undefined) of
-        Zone -> request(put, Url, Headers, Data), ok;
-        _ -> throw({dns, zone_changed})
+    case eurodns_records(Added, Matches) of
+        [#{<<"id">> := Id}] when is_integer(Id), Id > 0 ->
+            fun() ->
+                Deleted = request(delete, [Url, "/", integer_to_list(Id)], Headers, undefined),
+                StillPresent = fun
+                    (#{<<"id">> := RecordId}) when RecordId =:= Id -> true;
+                    (R) -> Matches(R)
+                end,
+                case eurodns_records(Deleted, StillPresent) of
+                    [] -> ok;
+                    _ -> throw({dns, cleanup_failed})
+                end
+            end;
+        _ ->
+            % Publication may have succeeded. Never guess which ID to delete.
+            throw({dns, cleanup_failed})
     end.
+
+eurodns_records(#{<<"records">> := Records}, Matches) when is_list(Records) ->
+    lists:filter(Matches, Records);
+eurodns_records(_, _) ->
+    throw({dns, cleanup_failed}).
 
 %% Openprovider's add/remove modifiers operate on individual records.
 openprovider(Zone, Host, Value, #{<<"username">> := User, <<"password">> := Password}) ->
     Base = "https://api.openprovider.eu/v1beta/",
     #{<<"code">> := 0, <<"data">> := #{<<"token">> := Token}} =
         request(post, [Base, "auth/login"], [], #{username => User, password => Password}),
-    Record = #{name => Host, type => <<"TXT">>, value => Value, ttl => 600, prio => 0},
+    Record = #{name => Host, type => <<"TXT">>, value => Value, ttl => 900, prio => 0},
     Change = fun(Action) ->
         Body = #{name => Zone, records => #{Action => [Record]}},
         #{<<"code">> := 0, <<"data">> := #{<<"success">> := true}} =

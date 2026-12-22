@@ -39,7 +39,6 @@
                 </div>
                 <label for="{{ #key }}">{_ EuroDNS API key _}</label>
                 <input class="form-control" type="password" autocomplete="new-password" id="{{ #key }}" name="api_key" {% if not zone %}required{% endif %}>
-                <p class="help-block">{_ EuroDNS updates the whole zone. Avoid simultaneous DNS edits during validation. _}</p>
             {% elseif provider == "openprovider" or provider == "inwx" %}
                 <input type="hidden" name="provider" value="{{ provider|escape }}">
                 <div class="form-group">

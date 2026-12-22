@@ -6,7 +6,7 @@
             <li>{_ Allow this server’s outgoing IP address. Create a key pair for Zotonic with permission to add and remove DNS records. _}</li>
             <li>{_ Enter your account login and copy the entire unencrypted RSA private key, including the BEGIN and END lines. TransIP shows it only once. _}</li>
         {% elseif provider == "eurodns" %}
-            <li><a href="https://my.eurodns.com/apiusers" target="_blank" rel="noopener noreferrer">{_ Open EuroDNS API Users _} ↗</a> {_ Create an API user for Zotonic with permission to read, check and save the DNS zone. _}</li>
+            <li><a href="https://my.eurodns.com/apiusers" target="_blank" rel="noopener noreferrer">{_ Open EuroDNS API Users _} ↗</a> {_ Create an API user for Zotonic with permission to add and delete individual DNS records in this zone. _}</li>
             <li>{_ Leave MCP access disabled. Zotonic uses the REST API directly. _}</li>
             <li>{_ Copy the application ID (X-APP-ID) and API key (X-API-KEY) into the fields above. _}</li>
         {% elseif provider == "openprovider" %}

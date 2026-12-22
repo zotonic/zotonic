@@ -45,7 +45,9 @@ names_test() ->
 mocked_dns_test_() ->
     {setup,
         fun() ->
-            {ok, Peer, _} = peer:start_link(#{connection => standard_io, args => ["-pa" | code:get_path()]}),
+            % -pa prepends each path. Preserve the parent VM's build precedence.
+            Args = ["-pa" | lists:reverse(code:get_path())],
+            {ok, Peer, _} = peer:start_link(#{connection => standard_io, args => Args}),
             Peer
         end,
         fun peer:stop/1,
@@ -255,6 +257,8 @@ providers() ->
             ?assertEqual(ok, Clean())
         end, [<<"hetzner">>, <<"godaddy">>, <<"eurodns">>, <<"transip">>,
               <<"openprovider">>, <<"ovhcloud">>, <<"inwx">>, <<"cloudflare">>, <<"digitalocean">>]),
+        ?assertEqual([delete, create], erase(eurodns)),
+        eurodns_cleanup_checks(),
         ?assertEqual([delete, create], erase(cloudflare)),
         ?assertEqual([delete, create], erase(digitalocean)),
         ?assertEqual([refresh, delete, refresh, create], erase(ovh)),
@@ -291,7 +295,8 @@ api(post, {"https://api.openprovider.eu/v1beta/auth/login", _, _, Body}) ->
     #{code => 0, data => #{token => <<"access">>}};
 api(put, {"https://api.openprovider.eu/v1beta/dns/zones/example.org", [{"Authorization", "Bearer access"}], _, Body}) ->
     #{<<"records">> := Records} = z_json:decode(Body),
-    [{Action, [#{<<"name">> := <<"_acme-challenge">>, <<"value">> := Value}]}] = maps:to_list(Records),
+    [{Action, [#{<<"name">> := <<"_acme-challenge">>, <<"value">> := Value,
+        <<"ttl">> := 900}]}] = maps:to_list(Records),
     check_value(Action, Value),
     track(openprovider, Action),
     #{code => 0, data => #{success => true}};
@@ -345,25 +350,53 @@ api(post, {"https://api.hetzner.cloud/v1/zones/example.org/rrsets/_acme-challeng
     #{<<"records">> := [#{<<"value">> := V}]} = z_json:decode(Body),
     check_value(case Action of "add_records" -> post; "remove_records" -> delete end, z_json:decode(V)),
     #{action => #{status => <<"success">>}};
-api(get, {"https://rest-api.eurodns.com/dns-zones/example.org", _}) ->
-    #{records => get_records(), mailForwards => [], urlForwards => []};
-api(post, {"https://rest-api.eurodns.com/dns-zones/example.org/check", _, _, _}) ->
-    #{report => #{isValid => true}};
-api(put, {"https://rest-api.eurodns.com/dns-zones/example.org", _, _, Body}) ->
-    #{<<"records">> := Records} = z_json:decode(Body),
-    [Other] = initial_records(),
-    case Records of
-        [#{<<"rdata">> := V}, Other] -> check_value(post, V);
-        [Other] -> ?assertEqual(2, length(get_records()))
+api(post, {"https://rest-api.eurodns.com/dns-zones/example.org/dns-records",
+        [{"X-APP-ID", "app"}, {"X-API-KEY", "key"}], "application/json", Body}) ->
+    [#{<<"type">> := <<"TXT">>, <<"host">> := <<"_acme-challenge">>,
+        <<"ttl">> := 600, <<"rdata">> := Quoted}] = z_json:decode(Body),
+    Value = z_json:decode(Quoted),
+    check_value(post, Value),
+    track(eurodns, create),
+    New = #{type => <<"TXT">>, host => <<"_acme-challenge">>, rdata => Quoted, id => 42},
+    Other = New#{id => 41, rdata => <<"keep">>},
+    SameValue = New#{id => 43, host => <<"elsewhere">>},
+    Records = case get(eurodns_response) of
+        ambiguous -> [New, New#{id => 44}];
+        missing_id -> [maps:remove(id, New)];
+        normalized -> [New#{rdata => Value, host => <<"_acme-challenge.example.org.">>}];
+        _ -> [Other, New, SameValue]
     end,
-    put(records, Records),
-    #{}.
+    put(eurodns_records, Records),
+    #{records => Records};
+api(delete, {"https://rest-api.eurodns.com/dns-zones/example.org/dns-records/42",
+        [{"X-APP-ID", "app"}, {"X-API-KEY", "key"}]}) ->
+    track(eurodns, delete),
+    Records = erase(eurodns_records),
+    case get(eurodns_response) of
+        still_present -> #{records => Records};
+        same_id -> #{records => [#{id => 42}]};
+        _ -> #{records => [R || #{id := Id} = R <- Records, Id =/= 42]}
+    end.
 
-initial_records() ->
-    [#{<<"host">> => <<"_acme-challenge">>, <<"type">> => <<"TXT">>, <<"rdata">> => <<"keep">>}].
-
-get_records() ->
-    case get(records) of undefined -> initial_records(); Rs -> Rs end.
+eurodns_cleanup_checks() ->
+    Present = fun() -> z_letsencrypt_dns_provider:present(record(<<"eurodns">>), #context{}) end,
+    put(eurodns_response, normalized),
+    {ok, Clean} = Present(),
+    ?assertEqual(ok, Clean()),
+    ?assertEqual([delete, create], erase(eurodns)),
+    lists:foreach(fun(Response) ->
+        put(eurodns_response, Response),
+        {ok, Failed} = Present(),
+        ?assertEqual({error, cleanup_failed}, Failed()),
+        ?assertEqual([delete, create], erase(eurodns))
+    end, [still_present, same_id]),
+    lists:foreach(fun(Response) ->
+        put(eurodns_response, Response),
+        ?assertEqual({error, cleanup_failed}, Present()),
+        ?assertEqual([create], erase(eurodns))
+    end, [ambiguous, missing_id]),
+    erase(eurodns_response),
+    erase(eurodns_records).
 
 check_value(_, Value) ->
     ?assertEqual((record(<<"test">>))#ssl_letsencrypt_dns.value, Value),
