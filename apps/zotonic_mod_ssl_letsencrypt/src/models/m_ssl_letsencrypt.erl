@@ -29,6 +29,7 @@ Available Model API Paths
 
 | Method | Path pattern | Description |
 | --- | --- | --- |
+| `get` | `/dns_providers` | Return active DNS provider module names for administrators. |
 | `get` | `/status/...` | Return admin-only Let's Encrypt status from `mod_ssl_letsencrypt:status/1` (certificate/renewal state for this site). |
 
 `/+name` marks a variable path segment. A trailing `/...` means extra path segments are accepted for further lookups.
@@ -47,6 +48,11 @@ Available Model API Paths
 
 %% @doc Fetch the value for the key from a model source
 -spec m_get( list(), zotonic_model:opt_msg(), z:context() ) -> zotonic_model:return().
+m_get([ <<"dns_providers">> | Rest ], _Msg, Context) ->
+    case z_acl:is_admin(Context) of
+        true -> {ok, {z_letsencrypt_dns_config:provider_modules(Context), Rest}};
+        false -> {error, eacces}
+    end;
 m_get([ <<"status">> | Rest ], _Msg, Context) ->
     case z_acl:is_admin(Context) of
         true ->

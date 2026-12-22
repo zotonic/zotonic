@@ -180,9 +180,11 @@ directory.
 Custom DNS providers
 --------------------
 
-Choose **Custom** and enter a unique provider name of up to 63 characters.
-Start with a lowercase letter and use lowercase letters, digits, underscores
-or hyphens. Manage credentials in the provider module. Include
+Enable the DNS provider module on the site and select its button under
+**DNS validation**. Each active observer module appears once. Its full module
+name (for example `mod_dns_example`) is the binary provider ID for new zones.
+Existing zones keep their saved IDs. Manage credentials in the provider module.
+Include
 `zotonic_mod_ssl_letsencrypt/include/mod_ssl_letsencrypt.hrl` and implement
 `observe_ssl_letsencrypt_dns/2` for the `#ssl_letsencrypt_dns{}` first notification.
 

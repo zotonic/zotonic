@@ -3,7 +3,26 @@
 -module(z_letsencrypt_dns_config).
 -include_lib("public_key/include/public_key.hrl").
 
--export([routes/1, credentials/3, load_routes/1, save/2, remove/2, route/2]).
+-export([provider_modules/1, routes/1, credentials/3, load_routes/1, save/2, remove/2, route/2]).
+
+%% The module manager registers both ordinary and process-bound observers.
+-spec provider_modules(z:context()) -> [binary()].
+provider_modules(Context) ->
+    Observers = z_notifier:get_observers(ssl_letsencrypt_dns, Context),
+    lists:usort(lists:filtermap(fun
+        ({_, {Module, _}, _}) -> module_name(Module);
+        ({_, {Module, _, _}, _}) -> module_name(Module);
+        (_) -> false
+    end, Observers)).
+
+module_name(Module) when is_atom(Module) ->
+    Name = atom_to_binary(Module, utf8),
+    case keys(Name) of
+        undefined -> {true, Name};
+        _ -> false
+    end;
+module_name(_) ->
+    false.
 
 -spec routes(z:context()) -> [{binary(), binary()}].
 routes(Context) ->
@@ -54,7 +73,7 @@ save(Fields, Context) ->
     Provider = field(<<"provider">>, Fields),
     update(fun(Zones) ->
         Previous = maps:get(Zone, Zones, #{}),
-        case settings(Provider, Fields, Previous) of
+        case settings(Provider, Fields, Previous, Context) of
             {ok, Config} ->
                 case z_letsencrypt_utils:check_host(Zone) of
                     true -> {ok, Zones#{Zone => Config}};
@@ -77,17 +96,17 @@ field(Key, Fields) ->
         _ -> <<>>
     end.
 
-settings(<<"custom">>, Fields, _) ->
-    Name = field(<<"custom">>, Fields),
-    case re:run(Name, <<"^[a-z][a-z0-9_-]{0,62}$">>, [{capture, none}]) =:= match
-        andalso keys(Name) =:= undefined andalso Name =/= <<"custom">>
-    of
-        true -> {ok, #{<<"provider">> => Name}};
-        false -> {error, invalid_provider}
-    end;
-settings(Provider, Fields, Previous) ->
+settings(Provider, Fields, Previous, Context) ->
     case keys(Provider) of
-        undefined -> {error, invalid_provider};
+        undefined ->
+            % Keep existing manually named providers editable. Only active
+            % observer modules can be selected for new routes.
+            case maps:get(<<"provider">>, Previous, undefined) =:= Provider
+                orelse lists:member(Provider, provider_modules(Context))
+            of
+                true -> {ok, #{<<"provider">> => Provider}};
+                false -> {error, invalid_provider}
+            end;
         Keys ->
             Old = case Previous of
                 #{<<"provider">> := Provider} -> Previous;

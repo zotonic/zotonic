@@ -49,14 +49,20 @@
             </div>
         {% endif %}
     {% endfor %}
-    <div class="form-group">
+    <div class="form-group" style="display: flex; flex-wrap: wrap; gap: 6px 4px;">
         {% button class="btn btn-default btn-sm" text="AWS Route 53"
             action={dialog_open title=_"DNS validation" template="_dialog_ssl_letsencrypt_dns.tpl" provider="route53"}
         %}
-        {% for provider in ["TransIP", "EuroDNS", "Hetzner", "GoDaddy", "OpenProvider", "OVHcloud", "INWX", "Cloudflare", "DigitalOcean", "Custom"] %}
+        {% for provider in ["TransIP", "EuroDNS", "Hetzner", "GoDaddy", "OpenProvider", "OVHcloud", "INWX", "Cloudflare", "DigitalOcean"] %}
             {% button class="btn btn-default btn-sm" text=provider
                 action={dialog_open title=_"DNS validation" template="_dialog_ssl_letsencrypt_dns.tpl"
                     provider=provider|lower}
+            %}
+        {% endfor %}
+        {% for module_name in m.ssl_letsencrypt.dns_providers %}
+            {% button class="btn btn-default btn-sm" text=module_name|escape
+                action={dialog_open title=_"DNS validation" template="_dialog_ssl_letsencrypt_dns.tpl"
+                    provider=module_name}
             %}
         {% endfor %}
     </div>

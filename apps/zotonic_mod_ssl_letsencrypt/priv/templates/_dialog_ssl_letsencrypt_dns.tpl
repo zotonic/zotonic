@@ -92,9 +92,8 @@
                 <label for="{{ #token }}">{% if provider == "hetzner" %}{_ Hetzner Cloud API token _}{% else %}{_ GoDaddy personal access token _}{% endif %}</label>
                 <input class="form-control" type="password" autocomplete="new-password" id="{{ #token }}" name="{{ provider|escape }}_token" {% if not zone %}required{% endif %}>
             {% else %}
-                <input type="hidden" name="provider" value="custom">
-                <label for="{{ #custom }}">{_ Provider name _}</label>
-                <input class="form-control" id="{{ #custom }}" name="custom" value="{% if zone %}{{ provider|escape }}{% endif %}" required>
+                <input type="hidden" name="provider" value="{{ provider|escape }}">
+                <p>{_ DNS provider _} <strong>{{ provider|escape }}</strong></p>
                 <p class="help-block">{_ Configure access keys in the module handling this provider. _}</p>
             {% endif %}
         </div>

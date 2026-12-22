@@ -81,6 +81,36 @@ account_key_test() ->
         file:delete(File)
     end.
 
+provider_modules_test() ->
+    Dir = filename:join("/tmp", "zotonic-dns-" ++ binary_to_list(z_ids:id(16))),
+    Context = #context{user_id = 1},
+    Provider = <<"mod_dns_example">>,
+    Input = #{<<"zone">> => ?ZONE, <<"provider">> => Provider},
+    Path = [<<"dns_providers">>],
+    meck:new([z_sites_config, z_notifier]),
+    try
+        meck:expect(z_sites_config, security_dir, fun(default) -> {ok, Dir} end),
+        meck:expect(z_notifier, get_observers, fun(ssl_letsencrypt_dns, #context{}) ->
+            [{100, {mod_dns_other, pid_observe_ssl_letsencrypt_dns, [self()]}, self()},
+             {200, {mod_dns_example, observe_ssl_letsencrypt_dns}, self()},
+             {300, {mod_dns_example, observe_ssl_letsencrypt_dns}, self()},
+             {400, self(), self()}]
+        end),
+        ?assertEqual({error, eacces}, m_ssl_letsencrypt:m_get(Path, undefined, #context{})),
+        ?assertEqual({ok, {[Provider, <<"mod_dns_other">>], []}},
+            m_ssl_letsencrypt:m_get(Path, undefined, Context)),
+        ?assertEqual(ok, z_letsencrypt_dns_config:save(Input, Context)),
+        ?assertEqual([{?ZONE, Provider}], z_letsencrypt_dns_config:routes(Context)),
+        meck:expect(z_notifier, get_observers, fun(_, _) -> [] end),
+        ?assertEqual({ok, {[], []}}, m_ssl_letsencrypt:m_get(Path, undefined, Context)),
+        ?assertEqual(ok, z_letsencrypt_dns_config:save(Input, Context)),
+        ?assertEqual({error, invalid_provider},
+            z_letsencrypt_dns_config:save(Input#{<<"zone">> => <<"other.org">>}, Context))
+    after
+        meck:unload([z_sites_config, z_notifier]),
+        file:del_dir_r(Dir)
+    end.
+
 settings_test() ->
     Dir = filename:join("/tmp", "zotonic-dns-" ++ binary_to_list(z_ids:id(16))),
     Context = #context{user_id = 1},
