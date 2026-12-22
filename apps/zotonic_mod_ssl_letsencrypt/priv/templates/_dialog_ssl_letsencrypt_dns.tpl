@@ -1,6 +1,17 @@
 {% if m.acl.is_admin %}
     {% wire id=#form type="submit" postback={dns_save} delegate=`mod_ssl_letsencrypt` %}
-    {% with provider|member:["transip", "eurodns", "openprovider", "inwx", "ovhcloud", "cloudflare", "route53", "digitalocean", "hetzner", "godaddy"] as is_builtin %}
+    {% with %{
+        transip: "https://www.transip.nl/knowledgebase/77-de-transip-rest-api-gebruiken/",
+        eurodns: "https://docapi.eurodns.com/",
+        openprovider: "https://support.openprovider.eu/hc/en-us/articles/360015453220-How-to-enable-API-access",
+        inwx: "https://www.inwx.de/en/offer/api",
+        ovhcloud: "https://docs.ovhcloud.com/en/guides/manage-and-operate/api/first-steps",
+        cloudflare: "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/",
+        route53: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html",
+        digitalocean: "https://docs.digitalocean.com/reference/api/create-personal-access-token/",
+        hetzner: "https://docs.hetzner.com/cloud/api/getting-started/generating-api-token/",
+        godaddy: "https://developer.godaddy.com/en/docs/api-users/auth/how-to"
+    } as documentation %}
     <form id="{{ #form }}" method="post" action="postback" autocomplete="off">
         <div class="modal-body">
             <div class="form-group">
@@ -8,7 +19,7 @@
                 <input class="form-control" id="{{ #zone }}" name="zone" value="{{ zone|escape }}"
                        placeholder="example.com" required {% if zone %}readonly{% endif %}>
             </div>
-            {% if zone and is_builtin %}
+            {% if zone and documentation[provider] %}
                 <p class="help-block">{_ Leave keys blank to keep the saved credentials. _}</p>
             {% endif %}
             {% if provider == "transip" %}
@@ -97,8 +108,8 @@
                 <p>{_ DNS provider _} <strong>{{ provider|escape }}</strong></p>
                 <p class="help-block">{_ Configure access keys in the module handling this provider. _}</p>
             {% endif %}
-            {% if is_builtin %}
-                {% include "_ssl_letsencrypt_dns_help.tpl" provider=provider %}
+            {% if documentation[provider] %}
+                {% include "_ssl_letsencrypt_dns_help.tpl" provider=provider documentation_url=documentation[provider] %}
             {% endif %}
         </div>
         <div class="modal-footer">
