@@ -7,8 +7,11 @@
                 <input class="form-control" id="{{ #zone }}" name="zone" value="{{ zone|escape }}"
                        placeholder="example.com" required {% if zone %}readonly{% endif %}>
             </div>
-            {% if zone %}
-                <p class="help-block">{_ Leave keys blank to keep the saved credentials. _}</p>
+            {% if provider|member:["transip", "eurodns", "openprovider", "inwx", "ovhcloud", "cloudflare", "route53", "digitalocean", "hetzner", "godaddy"] %}
+                {% include "_ssl_letsencrypt_dns_help.tpl" provider=provider %}
+                {% if zone %}
+                    <p class="help-block">{_ Leave keys blank to keep the saved credentials. _}</p>
+                {% endif %}
             {% endif %}
             {% if provider == "transip" %}
                 <input type="hidden" name="provider" value="transip">
