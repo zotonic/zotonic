@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-22 17:54\n"
+"PO-Revision-Date: 2026-12-22 19:20\n"
 "Last-Translator: \n"
 "Language-Team: Turkish\n"
 "MIME-Version: 1.0\n"
@@ -9451,7 +9451,7 @@ msgstr "Geçiş anahtarları iptal edilemedi. İzinlerinizi kontrol edin ve tekr
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:55
 msgid "Could not update your passkeys. Please try signing in again."
-msgstr "Geçiş anahtarınız güncellenemedi. Lütfen tekrar oturum açmayı deneyin."
+msgstr "Geçiş anahtarlarınız güncellenemedi. Lütfen tekrar oturum açmayı deneyin."
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_second_factor.tpl:8
 msgid "Could not verify this passkey. Enter your passcode or start login again."
@@ -9555,7 +9555,7 @@ msgstr "Son geçiş anahtarınızı kaldırmadan önce çalışan bir şifre bel
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:22
 msgid "Review your passkeys"
-msgstr "Geçiş anahtarınızı gözden geçirin"
+msgstr "Geçiş anahtarlarınızı gözden geçirin"
 
 #: zotonic_mod_auth_passkey/priv/templates/_admin_edit_sidebar_identity_actions.tpl:7
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:27
