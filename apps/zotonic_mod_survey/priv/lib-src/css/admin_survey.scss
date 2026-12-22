@@ -1643,6 +1643,11 @@ button.survey-behavior-note {
     > [class*="col-"] { float: none; width: auto; padding: 0; }
     > :first-child, > :last-child { flex: 1 1 0; min-width: 0; }
     > :nth-child(2) { flex: none; }
+    // Phone: the range on its own line, above the two labels.
+    @media (max-width: 575.98px) {
+        flex-wrap: wrap;
+        > :nth-child(2) { order: -1; flex: 0 0 100%; }
+    }
 }
 // Likert: the range (1 … highest point) is a button; it opens a small menu for the number of points.
 .survey-likert-scale {
@@ -1679,11 +1684,12 @@ button.survey-behavior-note {
 }
 // The pen after the range: the button can be clicked to change the number of points.
 .survey-likert-pen { flex: none; margin-left: 2px; color: var(--bs-primary, #0fa2db); }
-// Between the 1 and the highest number: three open circles of the same size.
+// Between the 1 and the highest number: an open circle for every point.
 .survey-likert-dots {
     display: inline-flex;
     align-items: center;
     gap: 4px;
+    &:empty { display: none; }
     i {
         display: block;
         box-sizing: border-box;

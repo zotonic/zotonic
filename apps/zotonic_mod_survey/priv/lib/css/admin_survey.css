@@ -4022,6 +4022,15 @@ button.survey-behavior-note[hidden] {
 .form-group > .row.survey-likert-row > :nth-child(2) {
   flex: none;
 }
+@media (max-width: 575.98px) {
+  .form-group > .row.survey-likert-row {
+    flex-wrap: wrap;
+  }
+  .form-group > .row.survey-likert-row > :nth-child(2) {
+    order: -1;
+    flex: 0 0 100%;
+  }
+}
 
 .survey-likert-scale {
   position: relative;
@@ -4074,6 +4083,9 @@ button.survey-behavior-note[hidden] {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+}
+.survey-likert-dots:empty {
+  display: none;
 }
 .survey-likert-dots i {
   display: block;

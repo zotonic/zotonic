@@ -34,12 +34,12 @@
                       placeholder="{_ Strongly Disagree _}">
             </div>
             <div class="col-md-4">
-                {# The range: 1 … highest point. Click it to change the number of points. #}
+                {# All points, with the first and the highest number. Click it to change the number of points. #}
                 <div class="survey-likert-scale">
                     <button type="button" class="survey-likert-range" aria-haspopup="true" aria-expanded="false"
                             title="{_ Change the number of points _}">
                         <span class="survey-likert-point">1</span>
-                        <span class="survey-likert-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="survey-likert-dots" aria-hidden="true">{% for a in 3|range:(blk.scale|to_integer|default:5) %}<i></i>{% endfor %}</span>
                         <span class="survey-likert-point survey-likert-max">{{ blk.scale|to_integer|default:5 }}</span>
                         {# A pen, so it is clear the range can be changed. #}
                         <svg class="survey-likert-pen" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
@@ -69,55 +69,101 @@
 {% endblock %}
 
 {% block widget_content_nolang %}
-    {# The number of points, the same for all languages. #}
-    <input type="hidden" id="block-{{ name }}-scale" name="blocks[].scale" value="{{ blk.scale|to_integer|default:5 }}">
+    {# The number of points, the same for all languages. If there are results then a change must be confirmed. #}
+    <input type="hidden" id="block-{{ name }}-scale" name="blocks[].scale" value="{{ blk.scale|to_integer|default:5 }}"
+           {% if blk.name and id.blocks|filter_by:"name":"eq":blk.name and m.survey.results_count[id] %}
+           data-confirm-title="{_ Change the number of points? _}"
+           data-confirm-text="{% trans "This survey already has results. Changing the number of points from {from} to {to} changes the meaning of those results: the answers given so far stay the same, but are then read on a different scale." from="{from}" to="{to}" %}"
+           data-confirm-lower="{% trans "Answers higher than {to} are no longer shown in the charts." to="{to}" %}"
+           data-confirm-ok="{_ Change _}"
+           {% endif %}>
     {% javascript %}
         (function() {
             const value = document.getElementById('block-{{ name }}-scale');
             const block = value?.closest('li.block') || value?.closest('.widget');
             if (!block) return;
-            const close = menu => {
-                menu.hidden = true;
-                menu.parentElement.querySelector('.survey-likert-range')?.setAttribute('aria-expanded', 'false');
+            const texts = value.dataset;
+            const isConfirm = !!texts.confirmText;
+            const inputOf = menu => menu.querySelector('.survey-likert-input');
+            const read = input => {
+                const n = parseInt(input.value, 10);
+                return Number.isFinite(n) ? Math.min(10, Math.max(2, n)) : null;
             };
-            const apply = input => {
-                let n = parseInt(input.value, 10);
-                if (!Number.isFinite(n)) return;
-                n = Math.min(10, Math.max(2, n));
+            const show = n => {
+                block.querySelectorAll('.survey-likert-max').forEach(el => { el.textContent = n; });
+                block.querySelectorAll('.survey-likert-dots').forEach(el => {
+                    el.replaceChildren(...Array.from({length: n - 2}, () => document.createElement('i')));
+                });
+            };
+            const set = (n, input) => {
                 if (String(n) !== value.value) {
                     value.value = String(n);
                     value.dispatchEvent(new Event('change', {bubbles: true}));
                 }
-                block.querySelectorAll('.survey-likert-max').forEach(el => { el.textContent = n; });
+                show(n);
                 block.querySelectorAll('.survey-likert-input').forEach(el => { if (el !== input) el.value = n; });
             };
+            const confirmSet = (from, to) => {
+                const fill = text => text.replaceAll('{from}', from).replaceAll('{to}', to);
+                const escape = text => jQuery('<span>').text(text).html();
+                window.z_dialog_confirm({
+                    title: escape(texts.confirmTitle),
+                    text: `<p>${escape(fill(texts.confirmText))}</p>`
+                        + (to < from ? `<p>${escape(fill(texts.confirmLower))}</p>` : ''),
+                    ok: escape(texts.confirmOk),
+                    on_confirm: () => { if (value.isConnected) set(to); }
+                });
+            };
+            // Close the menu. With results, the new number is only used after it is confirmed.
+            const finish = (menu, isCancel) => {
+                if (menu.hidden) return;
+                const from = Number(value.value);
+                const to = isCancel ? null : read(inputOf(menu));
+                menu.hidden = true;
+                menu.parentElement.querySelector('.survey-likert-range')?.setAttribute('aria-expanded', 'false');
+                inputOf(menu).value = from;
+                show(from);
+                if (isConfirm && to !== null && to !== from) confirmSet(from, to);
+            };
+            const finishAll = () => block.querySelectorAll('.survey-likert-menu').forEach(menu => finish(menu));
             block.addEventListener('click', event => {
                 const range = event.target.closest('.survey-likert-range');
                 if (!range || !block.contains(range)) return;
                 const menu = range.parentElement.querySelector('.survey-likert-menu');
                 const open = menu.hidden;
-                block.querySelectorAll('.survey-likert-menu').forEach(close);
+                finishAll();
                 if (open) {
                     menu.hidden = false;
                     range.setAttribute('aria-expanded', 'true');
-                    const input = menu.querySelector('.survey-likert-input');
+                    const input = inputOf(menu);
                     input.value = value.value;
                     input.focus();
                     input.select();
                 }
             });
             block.addEventListener('input', event => {
-                if (event.target.matches('.survey-likert-input')) apply(event.target);
+                if (!event.target.matches('.survey-likert-input')) return;
+                const n = read(event.target);
+                if (n === null) return;
+                if (isConfirm) show(n);
+                else set(n, event.target);
             });
             block.addEventListener('keydown', event => {
                 if (!event.target.matches('.survey-likert-input')) return;
                 if (event.key === 'Enter' || event.key === 'Escape') {
                     event.preventDefault();
-                    apply(event.target);
                     const menu = event.target.closest('.survey-likert-menu');
-                    close(menu);
-                    menu.parentElement.querySelector('.survey-likert-range')?.focus();
+                    // Hide first, so that moving the focus does not finish it a second time.
+                    finish(menu, event.key === 'Escape');
+                    if (!document.querySelector('.modal.in')) {
+                        menu.parentElement.querySelector('.survey-likert-range')?.focus();
+                    }
                 }
+            });
+            // Leaving the menu with the Tab key.
+            block.addEventListener('focusout', event => {
+                const menu = event.target.closest('.survey-likert-menu');
+                if (menu && event.relatedTarget && !menu.parentElement.contains(event.relatedTarget)) finish(menu);
             });
             // A click next to the open menu only closes it.
             document.addEventListener('pointerdown', event => {
@@ -126,11 +172,7 @@
                 event.preventDefault();
                 event.stopPropagation();
                 document.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); }, {capture: true, once: true});
-                open.forEach(menu => {
-                    const input = menu.querySelector('.survey-likert-input');
-                    input.value = value.value;
-                    close(menu);
-                });
+                finishAll();
             }, true);
         })();
     {% endjavascript %}

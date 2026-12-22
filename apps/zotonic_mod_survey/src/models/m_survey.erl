@@ -37,6 +37,7 @@ Available Model API Paths
 | `get` | `/get_result/+surveyid/+answerid/...` | Return one submission (`+answerid`) for survey `+surveyid`; requires `view_result` ACL when a row exists. The result includes `answers_edit` for form prefilling and `answered_blocks` for compact result views. Status metadata is included only when the survey is editable. |
 | `get` | `/captions/+surveyid/...` | Return survey result/export captions for `+surveyid` from question block metadata. |
 | `get` | `/totals/+surveyid/...` | Return editable-only aggregate totals/statistics for survey `+surveyid`. |
+| `get` | `/results_count/+surveyid/...` | Return editable-only number of submissions for survey `+surveyid`. |
 | `get` | `/did_survey/+surveyid/...` | Return whether the current user (or anonymous session id) already has a submission for survey `+surveyid`. |
 | `get` | `/did_survey_answers/+surveyid/...` | Return current user/session submitted answers for survey `+surveyid` as `{question_name, answer}` pairs, or empty list when none. |
 | `get` | `/did_survey_results/+surveyid/...` | Return full stored submission row for current user/session on survey `+surveyid` (or none). |
@@ -193,6 +194,18 @@ m_get([ <<"totals">>, SurveyId | Rest ], _Msg, Context) ->
             case z_acl:rsc_editable(RId, Context) of
                 true ->
                     {ok, {survey_totals(RId, Context), Rest}};
+                false ->
+                    {error, eacces}
+            end
+    end;
+m_get([ <<"results_count">>, SurveyId | Rest ], _Msg, Context) ->
+    case m_rsc:rid(SurveyId, Context) of
+        undefined ->
+            {error, enoent};
+        RId ->
+            case z_acl:rsc_editable(RId, Context) of
+                true ->
+                    {ok, {survey_results_count(RId, Context), Rest}};
                 false ->
                     {error, eacces}
             end
