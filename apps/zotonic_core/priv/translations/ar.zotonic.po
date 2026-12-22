@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-22 17:53\n"
+"PO-Revision-Date: 2026-12-22 19:20\n"
 "Last-Translator: \n"
 "Language-Team: Arabic\n"
 "MIME-Version: 1.0\n"
@@ -852,7 +852,7 @@ msgstr "رفض"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:20
 msgid "Direct"
-msgstr "مباشر"
+msgstr "مباشرة"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:43
 msgid "Edit &amp; link rights on the collaboration groups"
@@ -945,7 +945,7 @@ msgstr "استيراد مسودة قواعد ACL"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:27
 msgid "Inherited"
-msgstr "موروث"
+msgstr "موروثة"
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:144
 msgid "Invalid ACL export file."
@@ -958,11 +958,11 @@ msgstr "احتفظ"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:60
 msgid "Make manager"
-msgstr "تعيين مدير"
+msgstr "تعيينه مديرًا"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:64
 msgid "Make member"
-msgstr "تسجيل عضو"
+msgstr "تعيينه عضوًا"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:159
 msgid "Manage own"
@@ -1903,7 +1903,7 @@ msgstr "نسخة محلية غير متصلة بالموقع البعيد."
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:160
 msgid "A preview check or repair is already in progress."
-msgstr "يجري حالياً إجراء فحص أولي أو إصلاح."
+msgstr "يجري بالفعل فحص المعاينات أو إصلاحها."
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:10
 msgid "About categories"
@@ -2320,11 +2320,11 @@ msgstr "التحقق من جميع معاينات الصور المخزنة وا
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:30
 msgid "Check previews (dry run)"
-msgstr "التحقق من المعاينات (تجربة تجريبية)"
+msgstr "فحص المعاينات (تشغيل تجريبي)"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:28
 msgid "Check stored preview images for missing or damaged files. A dry run reports problems without changing previews. Repair can fetch new thumbnails from video providers and extract frames from MP4 files. Generated image sizes are excluded."
-msgstr "تحقق من صور المعاينة المخزنة بحثًا عن الملفات المفقودة أو التالفة. تُظهر «التجربة التجريبية» المشكلات دون تغيير صور المعاينة. يمكن لـ «الإصلاح» جلب صور مصغرة جديدة من مزودي الفيديو واستخراج إطارات من ملفات MP4. تُستثنى أحجام الصور التي تم إنشاؤها."
+msgstr "افحص صور المعاينة المخزنة بحثًا عن الملفات المفقودة أو التالفة. يعرض التشغيل التجريبي المشكلات دون تغيير المعاينات. يمكن لعملية الإصلاح جلب صور مصغرة جديدة من مزوّدي الفيديو واستخراج إطارات من ملفات MP4. تُستثنى مقاسات الصور المُنشأة تلقائيًا."
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:41
 msgid "Check the pages you want to delete."
@@ -2336,7 +2336,7 @@ msgstr "حدد الصفحات التي تريد تحديثها."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:20
 msgid "Checked"
-msgstr "تم التحقق منه"
+msgstr "تم فحصها"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_check.tpl:5
 msgid "Checking…"
@@ -2551,7 +2551,7 @@ msgstr "تعذر إدراج عملية إزالة التكرار للوسائط 
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:164
 msgid "Could not queue the preview check. Check the logs."
-msgstr "تعذر إدراج فحص المعاينة في قائمة الانتظار. يرجى مراجعة السجلات."
+msgstr "تعذر إدراج فحص المعاينات في قائمة الانتظار. يرجى مراجعة السجلات."
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:138
 msgid "Could not reload the site configuration, check the logs."
@@ -2843,7 +2843,7 @@ msgstr "اسحب لإعادة ترتيب العناصر"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:15
 msgid "Dry run"
-msgstr "تجربة تجريبية"
+msgstr "تشغيل تجريبي"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:24
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:29
@@ -3404,7 +3404,7 @@ msgstr "عمليات الدمج"
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:23
 #: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:28
 msgid "Invalid"
-msgstr "غير صالح"
+msgstr "غير صالحة"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:85
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:74
@@ -3705,7 +3705,7 @@ msgstr "معكوس عموديًا"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:22
 msgid "Missing"
-msgstr "مفقود"
+msgstr "مفقودة"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:24
@@ -4116,7 +4116,7 @@ msgstr "عدد العناصر في طابور Pivot:"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:24
 msgid "Placeholders"
-msgstr "الرموز المؤقتة"
+msgstr "صور بديلة"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:10
 #: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:169
@@ -4163,7 +4163,7 @@ msgstr "معاينة"
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:156
 msgid "Preview check queued. No previews will be changed."
-msgstr "تم وضع عملية فحص المعاينة في قائمة الانتظار. لن يتم تغيير أي معاينات."
+msgstr "تم وضع عملية فحص المعاينات في قائمة الانتظار. لن يتم تغيير أي معاينات."
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:32
 msgid "Preview cleanup"
@@ -4171,7 +4171,7 @@ msgstr "تنظيف المعاينة"
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:158
 msgid "Preview repair queued."
-msgstr "تم وضع \"معاينة الإصلاح\" في قائمة الانتظار."
+msgstr "أُضيف إصلاح المعاينات إلى قائمة الانتظار."
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:15
 msgid "Preview results"
@@ -4391,7 +4391,7 @@ msgstr "الإصلاح"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:31
 msgid "Repair previews"
-msgstr "معاينة الإصلاحات"
+msgstr "إصلاح المعاينات"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:32
 msgid "Repair stored previews"
@@ -4399,7 +4399,7 @@ msgstr "إصلاح المعاينات المخزنة"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:26
 msgid "Repaired"
-msgstr "تم إصلاحه"
+msgstr "تم إصلاحها"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:67
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:95
@@ -5614,7 +5614,7 @@ msgstr "يستخدم إعداد «روابط». تحتفظ الموارد الم
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:21
 msgid "Valid"
-msgstr "صالح"
+msgstr "صالحة"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:131
 msgid "Valid for:"
@@ -6838,7 +6838,7 @@ msgstr "تعذر العثور على عنوان البريد الإلكترون�
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:330
 msgid "Could not save preferences."
-msgstr "تعذر حفظ الإعدادات."
+msgstr "تعذر حفظ التفضيلات."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:10
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:114
@@ -6887,7 +6887,7 @@ msgstr "هل تريد فصل هذه الهوية وتسجيل خروج المس�
 
 #: zotonic_mod_admin_identity/priv/templates/_account_disconnect.tpl:1
 msgid "Disconnect…"
-msgstr "قطع الاتصال بـ…"
+msgstr "قطع الاتصال…"
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:9
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:76
@@ -7041,7 +7041,7 @@ msgstr "أنشئ مستخدمًا جديدًا"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:12
 msgid "Make primary"
-msgstr "جعلها أساسية"
+msgstr "تعيينه عنوانًا أساسيًا"
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:5
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:109
@@ -7206,7 +7206,7 @@ msgstr "تؤدي إزالة اسم المستخدم أيضًا إلى إلغاء
 
 #: zotonic_mod_admin_identity/priv/templates/_account_overview.tpl:21
 msgid "Save preferences"
-msgstr "حفظ الإعدادات"
+msgstr "حفظ التفضيلات"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:33
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:7
@@ -7434,7 +7434,7 @@ msgstr "تحقق من العنوان |"
 
 #: zotonic_mod_admin_identity/priv/templates/_account_security.tpl:16
 msgid "Verify an address before selecting it as your primary address."
-msgstr "تأكد من صحة العنوان قبل اختياره كعنوانك الرئيسي."
+msgstr "تحقق من عنوان البريد الإلكتروني قبل اختياره عنوانًا أساسيًا."
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:10
 msgid "Verifying..."
@@ -9236,7 +9236,7 @@ msgstr "اسأل في كل صفحة"
 
 #: zotonic_mod_auth2fa/priv/templates/_account_summary_extra.tpl:1
 msgid "Authenticator app enabled"
-msgstr "تم تمكين تطبيق Authenticator"
+msgstr "تطبيق المصادقة مفعّل"
 
 #: zotonic_mod_auth2fa/src/mod_auth2fa.erl:83
 msgid "Changed the 2FA setting."
@@ -9480,7 +9480,7 @@ msgstr "رمز المصادقة الثنائية الخاص بك"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:3
 msgid "A passkey lets you use your device’s screen lock or a security key to verify your identity."
-msgstr "تتيح لك كلمة المرور استخدام قفل شاشة جهازك أو مفتاح الأمان للتحقق من هويتك."
+msgstr "يتيح لك مفتاح المرور استخدام قفل شاشة جهازك أو مفتاح أمان للتحقق من هويتك."
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:7
 msgid "A passkey was added to your account."
@@ -9509,7 +9509,7 @@ msgstr "قام أحد المسؤولين بإعادة تعيين إعدادات 
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:9
 msgid "An administrator revoked all your passkeys and signed you out on all devices."
-msgstr "قام أحد المسؤولين بإلغاء جميع مفاتيح الدخول الخاصة بك وإلغاء تسجيل دخولك من جميع الأجهزة."
+msgstr "ألغى أحد المسؤولين جميع مفاتيح المرور الخاصة بك وسجّل خروجك من جميع الأجهزة."
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:17
 msgid "Check the code and try again. If setup has expired, reload this page."
@@ -9517,11 +9517,11 @@ msgstr "تحقق من الرمز وحاول مرة أخرى. إذا انتهت �
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:21
 msgid "Check your administrator password and two-factor passcode."
-msgstr "يرجى التحقق من كلمة مرور المسؤول ورمز المرور ثنائي العوامل."
+msgstr "يرجى التحقق من كلمة مرور المسؤول ورمز المصادقة الثنائية."
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:47
 msgid "Check your password and two-factor passcode."
-msgstr "تحقق من كلمة مرورك ورمز المصادقة الثنائي."
+msgstr "تحقق من كلمة مرورك ورمز المصادقة الثنائية."
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:56
 #: zotonic_mod_authentication/priv/templates/logon_confirm_form.tpl:28
@@ -9583,7 +9583,7 @@ msgstr "أدخل الرمز الموجود في تطبيق المصادقة ال
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:15
 msgid "Enter your two-factor passcode and use your passkey again."
-msgstr "أدخل رمز المرور ثنائي العوامل واستخدم مفتاح المرور الخاص بك مرة أخرى."
+msgstr "أدخل رمز المصادقة الثنائية واستخدم مفتاح المرور الخاص بك مرة أخرى."
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:21
 msgid "If you did not make this change, contact the site administrator immediately."
@@ -9613,11 +9613,11 @@ msgstr "لا توجد أي مفاتيح مرور متاحة لتقوم بإلغ�
 
 #: zotonic_mod_auth_passkey/priv/templates/_signup_passkey.tpl:7
 msgid "Passkey created. Complete signup to save it to your account."
-msgstr "تم إنشاء كلمة المرور. أكمل عملية التسجيل لحفظها في حسابك."
+msgstr "تم إنشاء مفتاح المرور. أكمل التسجيل لحفظه في حسابك."
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:19
 msgid "Passkey login was cancelled or timed out."
-msgstr "تم إلغاء تسجيل الدخول باستخدام مفتاح المرور أو انتهت مدة صلاحيته."
+msgstr "أُلغي تسجيل الدخول باستخدام مفتاح المرور أو انتهت المهلة."
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:27
 msgid "Passkey name"
@@ -9625,7 +9625,7 @@ msgstr "اسم مفتاح المرور"
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_second_factor.tpl:7
 msgid "Passkey verification was cancelled or timed out."
-msgstr "تم إلغاء عملية التحقق من مفتاح المرور أو انتهت مدة صلاحيتها."
+msgstr "أُلغي التحقق من مفتاح المرور أو انتهت المهلة."
 
 #: zotonic_mod_auth_passkey/priv/templates/_account_summary_extra.tpl:2
 #: zotonic_mod_auth_passkey/priv/templates/auth_passkeys.tpl:7
@@ -9646,7 +9646,7 @@ msgstr "تم إلغاء التسجيل أو انتهت مدة الانتظار."
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:25
 msgid "Removing this passkey prevents its use here. You may also need to delete it from your device or password manager."
-msgstr "إزالة مفتاح المرور هذا سيؤدي إلى منع استخدامه هنا. وقد تحتاج أيضًا إلى حذفه من جهازك أو من برنامج إدارة كلمات المرور."
+msgstr "ستمنع إزالة مفتاح المرور هذا استخدامه هنا. وقد تحتاج أيضًا إلى حذفه من جهازك أو من مدير كلمات المرور."
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:11
 msgid "Rename"
@@ -9694,7 +9694,7 @@ msgstr "هذا المتصفح لا يدعم مفاتيح المرور. أدخل 
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:51
 msgid "This passkey is already registered."
-msgstr "هذه كلمة المرور مسجلة بالفعل."
+msgstr "مفتاح المرور هذا مسجل بالفعل."
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:5
 msgid "This permanently revokes all passkeys for this account, signs the user out on every device and cancels outstanding password reset links. This can lock the user out if they have no working password. Their password and two-factor settings remain unchanged."
@@ -9732,7 +9732,7 @@ msgstr "ليس لديك أي مفاتيح مرور حتى الآن."
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:50
 msgid "You have reached the passkey limit."
-msgstr "لقد وصلت إلى الحد الأقصى لعدد كلمات المرور."
+msgstr "لقد وصلت إلى الحد الأقصى لعدد مفاتيح المرور."
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:5
 msgid "Your account was created with a passkey. No password was set."
@@ -9744,7 +9744,7 @@ msgstr "تم دمج حسابك مع حساب آخر. وقد تم إغلاق ال
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:2
 msgid "Your passkeys have changed"
-msgstr "لقد تم تغيير كلمات مرورك"
+msgstr "تغيّرت مفاتيح المرور الخاصة بك"
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:17
 msgid "Your password was reset and your previous sessions were closed. Please review your passkeys."
@@ -9752,7 +9752,7 @@ msgstr "تمت إعادة تعيين كلمة مرورك وإغلاق جلسات
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:13
 msgid "Your two-factor passcode"
-msgstr "رمز المرور ثنائي العوامل الخاص بك"
+msgstr "رمز المصادقة الثنائية الخاص بك"
 
 #: zotonic_mod_authentication/src/actions/action_authentication_auth_disconnect.erl:63
 #: zotonic_mod_authentication/src/actions/action_authentication_auth_disconnect.erl:71
@@ -22898,5 +22898,5 @@ msgstr "قف"
 
 #: zotonic_site_testsandbox/priv/templates/_account_tab.tpl:2
 msgid "Sandbox"
-msgstr "صندوق الرمل"
+msgstr "بيئة الاختبار"
 
