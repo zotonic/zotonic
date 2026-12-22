@@ -2,7 +2,7 @@
     {% wire id=#rmcode
             type="submit"
             postback={auth2fa_remove
-                id=id
+                id=id refresh=refresh
                 onerror=[
                     {script script="$('[data-auth2fa-remove] input[type=password], [data-auth2fa-remove] input[name=passcode]').val('');"},
                     {show target=#error}

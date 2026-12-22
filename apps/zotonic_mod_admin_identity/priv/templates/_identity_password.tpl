@@ -23,7 +23,7 @@
     {% else %}
         <div class="form-group label-floating">
             <input class="form-control" type="password" id="new_password" name="new_password"
-                   value="" autocomplete="new-password" placeholder="{_ Type new password to change password _}" placeholder="{_ New password _}">
+                   value="" autocomplete="new-password" placeholder="{_ Type new password to change password _}">
             <label class="control-label" for="new_password">{_ New password _}</label>
             <p class="help-block">
                 {_ Random secure password: _} <tt>{{ password }}</tt>

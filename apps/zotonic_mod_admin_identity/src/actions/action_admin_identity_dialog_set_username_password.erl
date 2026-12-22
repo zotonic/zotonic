@@ -80,14 +80,18 @@ render_action(TriggerId, TargetId, Args, Context) ->
 %% @doc Fill the dialog with the new page form. The form will be posted back to this module.
 -spec event(term(), z:context()) -> z:context().
 event(#postback{message={set_username_password, Id, OnDelete}}, Context) ->
-    Username = m_identity:get_username(Id, Context),
-    Vars = [
-        {delegate, atom_to_binary(?MODULE, 'utf8')},
-        {id, Id},
-        {username, Username},
-        {on_delete, OnDelete}
-    ],
-    z_render:dialog(?__("Set username / password", Context), "_action_dialog_set_username_password.tpl", Vars, Context);
+    case can_edit(Id, Context) of
+        true ->
+            Vars = [
+                {delegate, atom_to_binary(?MODULE, 'utf8')},
+                {id, Id},
+                {username, m_identity:get_username(Id, Context)},
+                {on_delete, OnDelete}
+            ],
+            z_render:dialog(?__("Set username / password", Context), "_action_dialog_set_username_password.tpl", Vars, Context);
+        false ->
+            z_render:growl_error(?__("You are not allowed to edit identities.", Context), Context)
+    end;
 
 event(#postback{message={delete_username, Args}}, Context) ->
     Id = m_rsc:rid(proplists:get_value(id, Args), Context),
@@ -120,15 +124,11 @@ event(#postback{message={send_welcome, Args}}, Context) ->
         {error, _} -> z_render:growl_error(?__("The welcome email could not be queued. Please try again later.", Context), Context)
     end;
 
-event(#submit{message=set_username_password}, Context) ->
-    Id = z_convert:to_integer(z_context:get_q(<<"id">>, Context)),
+event(#submit{message={set_username_password, [{id, Id}]}}, Context) when is_integer(Id) ->
+    % Bind the target to the signed dialog postback, including on account pages.
     Username = z_context:get_q_validated(<<"new_username">>, Context),
     Password = z_context:get_q_validated(<<"new_password">>, Context),
-    case not z_acl:is_read_only(Context)
-        andalso (
-            z_acl:is_allowed(use, mod_admin_identity, Context)
-            orelse z_acl:user(Context) == Id)
-    of
+    case can_edit(Id, Context) of
         true ->
             case Password of
                 <<>> ->
@@ -140,7 +140,9 @@ event(#submit{message=set_username_password}, Context) ->
                                 {growl, [{text, ?__("Changed the username.", Context)}]}
                                 ], Context);
                         {error, eexist} ->
-                            z_render:wire({growl, [{text, ?__("The username is already in use, please try another.", Context)},{type, "error"}]}, Context)
+                            z_render:wire({growl, [{text, ?__("The username is already in use, please try another.", Context)},{type, "error"}]}, Context);
+                        {error, _} ->
+                            z_render:growl_error(?__("Could not change the username.", Context), Context)
                     end;
                 _Password ->
                     case m_identity:set_username_pw(Id, Username, Password, Context) of
@@ -165,3 +167,9 @@ event(#submit{message=set_username_password}, Context) ->
         false ->
             z_render:growl_error(?__("Only an administrator or the user him/herself can set a password.", Context), Context)
     end.
+
+can_edit(Id, Context) ->
+    is_integer(Id) andalso Id > 1
+        andalso not z_acl:is_read_only(Context)
+        andalso z_acl:rsc_editable(Id, Context)
+        andalso (z_acl:is_allowed(use, mod_admin_identity, Context) orelse z_acl:user(Context) =:= Id).

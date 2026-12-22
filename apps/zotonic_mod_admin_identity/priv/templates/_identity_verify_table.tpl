@@ -5,12 +5,14 @@
 	{% with idn.id as idn_id %}
 		<tr>
 			<td>
-                <div class="radio">
-                    <label>
-                        <input type="radio" name="{{ #verified}}" {% if email_raw == idn.key %}checked{% endif %} class="nosubmit" value="{{ idn.key|escape }}" />
-                    {{ idn.key|escape }}
-                    </label>
-                </div>
+                {{ idn.key|escape }}
+                {% if email_raw == idn.key %}
+                    <span class="label label-default">{_ Primary _}</span>
+                {% elseif idn.is_verified and id.is_editable and not m.acl.is_read_only %}
+                    {% button class="btn btn-default btn-xs account-primary" text=_"Make primary"
+                        postback={identity_verify_preferred id=id idn_id=idn_id}
+                        delegate=`mod_admin_identity` %}
+                {% endif %}
 			</td>
 			{% if m.modules.active.mod_email_status %}
 				{% with m.email_status[idn.key] as status %}
@@ -67,17 +69,3 @@
 {% else %}
 	<p class="help-block">{_ No verified e-mail addresses. _}</p>
 {% endif %}
-
-{% wire name="verify-preferred-email"
-		postback={identity_verify_preferred type='email' id=id}
-		delegate=`mod_admin_identity`
-%}
-{% javascript %}
-	$('#{{ #listemail }}').on('click', 'input.radio', function() {
-		z_event('verify-preferred-email', {key: $(this).val()});
-	});
-
-	if (!$('#{{ #listemail }} input.radio:checked').length) {
-		$('#{{ #listemail }} input.radio:first').click();
-	}
-{% endjavascript %}

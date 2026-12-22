@@ -1,12 +1,11 @@
 {% if session_user_id and (m.acl.is_admin or session_user_id == m.acl.user) %}
+{% with m.authentication.hide_session_ip_addresses as hide_ip %}
 <div class="row">
-    <div class="col-md-12 col-lg-12 col-sm-12">
-        <div class="panel panel-info">
-            <div class="panel-heading">
-                <h3 class="panel-title">{_ Active sessions in the last hour _}</h3>
-            </div>
-            <div class="panel-body">
-                <p>
+    <div class="col-md-12">
+        <section class="widget">
+            <h3 class="widget-header">{_ Active sessions in the last hour _}</h3>
+            <div class="widget-content">
+                <p class="help-block">
                     {_ Sessions that have been used by a browser in the last hour. _}<br>
                     {_ Note: sessions will appear here only when actively used by a browser tab, it’s recommended to keep this page open for a while. _}
                 </p>
@@ -16,7 +15,7 @@
                         <tr>
                             <th scope="col"></th>
                             <th scope="col">{_ Last seen _}</th>
-                            <th scope="col">{_ IP Address_}</th>
+                            {% if not hide_ip %}<th scope="col">{_ IP Address _}</th>{% endif %}
                             <th scope="col">{_ Browser info _}</th>
                         </tr>
                     </thead>
@@ -27,32 +26,26 @@
 
                 {% if is_self_service and session_user_id == m.acl.user %}
                     <p>
-                        {% button class="btn btn-danger" text=_"Interrupt all active sessions"
+                        {% button class="btn btn-danger" text=_"Log out on all devices"
                             action={
                                 dialog_open
-                                title=_"Are you sure?"
+                                title=_"Log out on all devices?"
                                 template="_dialog_session_close.tpl"
                             }
                         %}
                     </p>
 
                     <p class="help-block">
-                       <span class="glyphicon glyphicon-info-sign"></span> {_ Interrupted sessions might still be visible in the sessions overview, but will not be updated anymore. _}
+                        {_ This logs you out of this site in every browser, including this one. _}
+                        {_ Old sessions may still appear in the list for a while, but they no longer give access to your account. _}
                     </p>
                 {% endif %}
             </div>
-        </div>
-    </div>
-</div>
+        </section>
 
-<div class="row">
-    <div class="col-md-12 col-lg-12 col-sm-12">
-        <div class="panel panel-info">
-            <div class="panel-heading">
-                <h3 class="panel-title">{_ Last known logins _}</h3>
-            </div>
-            <div class="panel-body">
-
+        <section class="widget">
+            <h3 class="widget-header">{_ Last known logins _}</h3>
+            <div class="widget-content">
                 <p class="help-block">
                     {% if is_self_service %}
                         {_ Below are the last known logins to your account. _}<br>
@@ -65,7 +58,7 @@
                         <tr>
                             <th scope="col">#</th>
                             <th scope="col">{_ Logon time _}</th>
-                            <th scope="col">{_ IP Address _}</th>
+                            {% if not hide_ip %}<th scope="col">{_ IP Address _}</th>{% endif %}
                             <th scope="col" width="60%">{_ Browser info _}</th>
                         </tr>
                     </thead>
@@ -78,13 +71,13 @@
                                     {{ logon_time|date:_"Y-m-d" }}
                                     <span class="text-muted">{{ logon_time|date:_"H:i:s" }}</span>
                                 </td>
-                                <td>{{ ip_address|escape }}</td>
+                                {% if not hide_ip %}<td>{{ ip_address|escape }}</td>{% endif %}
                                 <td class="text-muted">{{ user_agent|escape }}</td>
                             </tr>
                         {% empty %}
                             <tr>
                                 <td scope="row">{_ No recent known logons _}</td>
-                                <td>-</td>
+                                {% if not hide_ip %}<td>-</td>{% endif %}
                                 <td>-</td>
                                 <td>-</td>
                             </tr>
@@ -92,11 +85,33 @@
                     </tbody>
                 </table>
             </div>
-        </div>
+        </section>
     </div>
 </div>
 
 {% javascript %}
+const sessionRows = document.getElementById("active_sessions_rows");
+const relativeTime = new Intl.RelativeTimeFormat(document.documentElement.lang || undefined, { numeric: "auto" });
+
+function updateLastSeen(time) {
+    const seconds = Math.max(0, Math.floor((Date.now() - Date.parse(time.dateTime)) / 1000));
+    if (seconds < 60) {
+        time.textContent = relativeTime.format(seconds < 10 ? 0 : -seconds, "second");
+    } else if (seconds < 3600) {
+        time.textContent = relativeTime.format(-Math.floor(seconds / 60), "minute");
+    } else {
+        time.textContent = relativeTime.format(-Math.floor(seconds / 3600), "hour");
+    }
+}
+
+const sessionTimer = setInterval(() => {
+    if (!sessionRows.isConnected) {
+        clearInterval(sessionTimer);
+        return;
+    }
+    sessionRows.querySelectorAll("time").forEach(updateLastSeen);
+}, 10000);
+
 cotonic.broker.subscribe("bridge/origin/user/{{ session_user_id|escapejs }}/sessions/+sessionId", function(msg, bindings) {
     cotonic.broker.call("model/sessionId/get").then((sessionMsg) => {
             const reported_session_id = bindings.sessionId;
@@ -124,22 +139,30 @@ cotonic.broker.subscribe("bridge/origin/user/{{ session_user_id|escapejs }}/sess
             tr.append(td);
 
             td = document.createElement("td");
-            td.textContent = date.toLocaleTimeString();
+            if (Number.isFinite(date.getTime())) {
+                const time = document.createElement("time");
+                time.dateTime = date.toISOString();
+                time.title = date.toLocaleString();
+                updateLastSeen(time);
+                td.append(time);
+            }
             tr.append(td);
 
-            td = document.createElement("td");
-            td.textContent = msg.payload.ip_address ?? '';
-            tr.append(td);
+            {% if not hide_ip %}
+                td = document.createElement("td");
+                td.textContent = msg.payload.ip_address ?? '';
+                tr.append(td);
+            {% endif %}
 
             td = document.createElement("td");
             td.className = 'text-muted';
             td.textContent = msg.payload.user_agent ?? '';
             tr.append(td);
 
-            document.getElementById("active_sessions_rows").prepend(tr);
+            sessionRows.prepend(tr);
 
             // Sort table
-            let rows = document.querySelectorAll("#active_sessions_rows tr");
+            let rows = sessionRows.querySelectorAll("tr");
             let rowsArray = Array.from(rows);
             let sorted = rowsArray.sort(sorter);
             function sorter(a,b) {
@@ -153,4 +176,5 @@ cotonic.broker.subscribe("bridge/origin/user/{{ session_user_id|escapejs }}/sess
 setTimeout(() => cotonic.broker.publish("model/auth/post/check"), 500);
 {% endif %}
 {% endjavascript %}
+{% endwith %}
 {% endif %}

@@ -31,6 +31,7 @@ Available Model API Paths
 | --- | --- | --- |
 | `get` | `/authenticate/password/...` | Validate username/password and return auth payload with short-lived `auth.token` and `cookie.token` plus cookie exchange URL. |
 | `get` | `/password_min_length/...` | Return configured minimum password length (`mod_authentication.password_min_length`, default `8`). |
+| `get` | `/hide_session_ip_addresses/...` | Return whether session lists hide IP addresses for all viewers. |
 | `get` | `/is_one_step_logon/...` | Return site setting `mod_authentication.is_one_step_logon`. |
 | `get` | `/is_supported/rememberme/...` | Return whether remember-me authentication is supported (requires active database connection). |
 | `get` | `/status/...` | Return authentication status map with `is_authenticated`, `user_id`, `username`, language/timezone preferences, and auth options. |
@@ -94,6 +95,8 @@ m_get([ <<"password_min_length">> | Rest ], _Msg, Context) ->
         N -> z_convert:to_integer(N)
     end,
     {ok, {Len, Rest}};
+m_get([ <<"hide_session_ip_addresses">> | Rest ], _Msg, Context) ->
+    {ok, {z_auth:hide_session_ip_addresses(Context), Rest}};
 m_get([ <<"is_one_step_logon">> | Rest ], _Msg, Context) ->
     IsOneStep = m_config:get_boolean(mod_authentication, is_one_step_logon, Context),
     {ok, {IsOneStep, Rest}};

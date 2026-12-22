@@ -2,11 +2,8 @@
 [
  {admin_user, ["admin", "users"], controller_admin, [{template, <<"admin_users.tpl">>}, {selected, <<"users">>}, seo_noindex]},
 
- {admin_user_sessions, ["admin", "users", id, "sessions"], controller_admin, [
-     {template, <<"admin_user_sessions.tpl">>},
-     {selected, <<"users">>},
-     {acl_module, mod_admin_config},
-     seo_noindex
+ {admin_user_account, ["admin", "users", id, "account"], controller_admin, [
+     {template, <<"admin_user_account.tpl">>}, {selected, <<"users">>}, seo_noindex
  ]},
 
  {identity_verify, ["identity", "verify", idn_id, verify_key], controller_template, [{template, <<"identity_verify.tpl">>}, seo_noindex]}

@@ -34,6 +34,7 @@
     logoff/1,
 
     switch_user/2,
+    hide_session_ip_addresses/1,
     publish_user_session/1,
     unpublish_user_session/1,
 
@@ -179,7 +180,12 @@ logoff(Context) ->
     z_acl:logoff(Context1).
 
 
-%% @doc Publish the current IP address and session-id to the sessions topic
+%% @doc Apply the same site privacy setting to live and historical sessions.
+-spec hide_session_ip_addresses(z:context()) -> boolean().
+hide_session_ip_addresses(Context) ->
+    m_config:get_boolean(mod_authentication, hide_session_ip_addresses, Context).
+
+%% @doc Publish the session-id and optional IP address to the sessions topic
 %% of the user. This enables tracking where users are active. This _must_ be
 %% a session initiated from a remote IP address. If no remote IP address is
 %% known then the user session is not logged.
@@ -195,13 +201,15 @@ publish_user_session(Context) ->
                         undefined ->
                             {error, no_peer_ip};
                         PeerIP ->
-                            Peer = z_convert:to_binary(inet:ntoa(PeerIP)),
-                            Payload = #{
+                            Session = #{
                                 <<"session_id">> => SessionId,
                                 <<"user_agent">> => m_req:get(user_agent, Context),
-                                <<"ip_address">> => Peer,
                                 <<"timestamp">> => calendar:universal_time()
                             },
+                            Payload = case hide_session_ip_addresses(Context) of
+                                true -> Session;
+                                false -> Session#{ <<"ip_address">> => z_convert:to_binary(inet:ntoa(PeerIP)) }
+                            end,
                             z_mqtt:publish(
                                 [ <<"~user">>, <<"sessions">>, SessionId ],
                                 Payload,

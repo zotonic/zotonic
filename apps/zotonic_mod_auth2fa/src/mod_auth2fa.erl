@@ -94,7 +94,7 @@ event(#postback{ message={auth2fa_remove_confirm, Args} }, Context) ->
             z_render:dialog(
                 ?__("Remove two-factor authentication", Context),
                 "_dialog_auth2fa_remove.tpl",
-                [ {id, Id} ],
+                [ {id, Id}, {refresh, proplists:get_value(refresh, Args)} ],
                 Context);
         false ->
             z_render:growl(?__("Sorry, you are not allowed to remove the 2FA.", Context), Context)
@@ -107,7 +107,17 @@ event(#submit{ message={auth2fa_remove, Args} }, Context) ->
             case confirm_removal(Id, UserId, Context) of
                 true ->
                     ok = m_auth2fa:remove_totp(Id, Context),
-                    z_render:dialog_close(Context);
+                    % Refresh the initiating live control even if the MQTT
+                    % notification arrived before the transaction committed.
+                    Closed = z_render:dialog_close(Context),
+                    case proplists:get_value(refresh, Args) of
+                        undefined -> Closed;
+                        Target ->
+                            z_render:update(Target, #render{
+                                template = "_auth2fa_user_actions.tpl",
+                                vars = [{id, Id}, {target, Target}]
+                            }, Closed)
+                    end;
                 false ->
                     z_render:wire(proplists:get_all_values(onerror, Args), Context)
             end;

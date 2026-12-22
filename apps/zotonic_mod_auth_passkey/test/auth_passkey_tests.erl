@@ -13,7 +13,7 @@ passkey_test_() ->
             {registration, fun registration/3},
             {signup_challenges, fun signup_challenges/3},
             {management, fun management/3},
-            {identity_widget, fun identity_widget/3},
+            {account_security, fun account_security/3},
             {login, fun login/3},
             {login_policy, fun login_policy/3},
             {second_factor, fun second_factor/3},
@@ -161,14 +161,14 @@ acl(A, B, C) ->
     ok = m_identity:delete_username(z_acl:user(A), z_acl:logon(1, C)),
     ?assertEqual({error,eacces}, m_auth_passkey:list(A)).
 
-identity_widget(A, B, C) ->
+account_security(A, B, C) ->
     ok = auth_passkey_test_support:await_template(<<"_admin_edit_sidebar_identity_actions.tpl">>, C),
     ok = z_dispatcher:update(C),
     User = z_acl:user(A),
     Admin = session(z_acl:logon(1, C)),
     Render = fun(Ctx) ->
         {Html, _} = z_template:render_to_iolist(
-            "_admin_edit_sidebar_identity_live.tpl", [{id, User}], z_context:set_csp_nonce(Ctx)),
+            "_account_security.tpl", [{id, User}], z_context:set_csp_nonce(Ctx)),
         iolist_to_binary(Html)
     end,
     Links = fun(Ctx) -> binary:matches(Render(Ctx), <<"/logon/passkeys">>) end,
@@ -504,6 +504,10 @@ browser_tests(C) ->
         _ -> []
     end.
 
+browser(firefox, C) ->
+    with_config(mod_authentication, hide_session_ip_addresses, <<"1">>, fun() ->
+        browser_run(firefox, C)
+    end, C);
 browser(reset, C) ->
     % Keep the sandbox offline when testing password acceptance.
     with_config(mod_authentication, password_disable_leak_check, <<"1">>, fun() ->
@@ -530,7 +534,15 @@ browser_run(Scenario, C) ->
     _ = z_authentication_tokens:encode_auth_token(undefined, #{}, z_replay_token:new_token(), C),
     Admin = z_acl:logon(1, C),
     User = account(Admin),
+    Team = case Scenario of
+        S1 when S1 =:= manage; S1 =:= firefox ->
+            {ok, Id} = m_rsc:insert(#{category_id => acl_collaboration_group,
+                is_published => true, title => <<"Browser team">>}, Admin),
+            Id;
+        _ -> undefined
+    end,
     try
+        ok = await_team_search(Team, Admin, 30),
         Password = z_ids:password(),
         Username = m_identity:get_username(User, C),
         ok = m_identity:set_username_pw(User, Username, Password, Admin),
@@ -538,7 +550,15 @@ browser_run(Scenario, C) ->
         Script = filename:absname("apps/zotonic_mod_auth_passkey/test/browser/manage.mjs"),
         Port = open_port({spawn_executable, os:find_executable("node")},
                          [binary, exit_status, use_stdio, stderr_to_stdout, {args, [Script]}]),
-        Input = #{origin => Origin, username => Username, password => z_convert:to_binary(Password)},
+        Input = #{team => Team, editors => m_rsc:rid(acl_user_group_editors, C),
+                  members => m_rsc:rid(acl_user_group_members, C), origin => Origin, username => Username, password => z_convert:to_binary(Password)},
+        Email = <<Username/binary, "@example.org">>,
+        case Scenario of
+            S when S =:= manage; S =:= firefox ->
+                {ok, _} = m_identity:insert(User, test_secret, <<"private-test-value">>, Admin),
+                {ok, _} = m_identity:insert(User, email, Email, [{is_verified, true}], Admin);
+            _ -> ok
+        end,
         Params = case Scenario of
             second ->
                 Secret = crypto:strong_rand_bytes(20),
@@ -548,15 +568,56 @@ browser_run(Scenario, C) ->
                              replacement => z_convert:to_binary(z_ids:password())};
             recovery -> Input#{recover => User};
             firefox -> Input#{firefox => true};
-            manage -> Input
+            manage ->
+                {ok, _} = m_identity:insert(User, mod_oauth2, <<"example:account">>, Admin),
+                Input
         end,
-        true = port_command(Port, [json:encode(Params), $\n]),
-        wait_browser(Port),
+        Run = fun() ->
+            true = port_command(Port, [json:encode(Params), $\n]),
+            wait_browser(Port)
+        end,
+        case Scenario of
+            B when B =:= manage; B =:= firefox ->
+                {ok, AdminIdentity} = m_identity:insert(1, test_secret, z_ids:id(), Admin),
+                try Run() after m_identity:delete(AdminIdentity, Admin) end;
+            _ -> Run()
+        end,
+        case Scenario of
+            T when T =:= manage; T =:= firefox ->
+                ?assertEqual([], m_identity:get_rsc_by_type(User, test_secret, Admin)),
+                ?assertEqual(en, m_rsc:p(User, pref_language, Admin)),
+                ?assertEqual(<<"Europe/Amsterdam">>, m_rsc:p(User, pref_tz, Admin)),
+                ?assertEqual(undefined, m_edge:get_id(Team, hascollabmanager, User, C)),
+                ?assertEqual(undefined, m_edge:get_id(Team, hascollabmember, User, C)),
+                ?assertEqual([], m_edge:objects(User, hasusergroup, C)),
+                ?assertEqual(Email, m_rsc:p(User, email_raw, Admin)),
+                ?assertEqual(<<Username/binary, "-edited">>, m_identity:get_username(User, C));
+            _ -> ok
+        end,
+        ?assertEqual([], m_identity:get_rsc_by_type(User, mod_oauth2, Admin)),
         ?assertNot(m_auth2fa:is_totp_enabled(User, C)),
         ?assertEqual([{<<"Key <test> & laptop">>, lists:member(Scenario, [manage, firefox, recovery]), true, true}],
             z_db:q("select name, revoked is not null, uv_initialized, last_used is not null from auth_passkey where rsc_id=$1", [User], C))
     after
+        case Team of
+            undefined -> ok;
+            _ -> m_rsc:delete(Team, Admin)
+        end,
         m_rsc:delete(User, Admin)
+    end.
+
+%% The pivot server can defer immediate requests while the test site starts.
+await_team_search(undefined, _, _) -> ok;
+await_team_search(Team, _, 0) -> error({team_not_indexed, Team});
+await_team_search(Team, Context, Attempts) ->
+    #search_result{result=Ids} = z_search:search(
+        {query, [{cat, acl_collaboration_group}, {text, <<"Browser">>}]}, {1,20}, Context),
+    case lists:member(Team, Ids) of
+        true -> ok;
+        false ->
+            ok = z_pivot_rsc:pivot(Team, Context),
+            timer:sleep(1000),
+            await_team_search(Team, Context, Attempts - 1)
     end.
 
 wait_browser(Port) ->

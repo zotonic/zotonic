@@ -54,6 +54,21 @@ To add or remove user groups, go to *Auth > User groups* in the admin.
 
 
 
+### Account access
+
+Open *Access & groups* on the account page to see direct memberships,
+automatic groups supplied at logon and inherited groups from the published
+hierarchy. These groups contribute rules. Deny rules and resource-specific
+checks still apply. Removing the last direct assignment restores the default
+Members group.
+
+Identity managers with edit access to the account can change direct assignments
+if the ACL permits the corresponding group connections. Use *Set user groups*
+to change multiple direct assignments together. Collaboration managers
+and members can be switched between roles. Self-service and the built-in
+administrator account are read-only here. Use *Access control rules* to review
+the site-wide rules.
+
 ### Collaboration groups
 
 Collaboration groups are a special type of user groups. They are most useful when you have groups of users that together
@@ -496,6 +511,27 @@ is_acl_admin(Context) ->
     andalso z_acl:is_allowed(insert, acl_user_group, Context).
 
 
+event(#postback{message={account_membership, Args}}, Context) ->
+    User = proplists:get_value(id, Args),
+    Group = proplists:get_value(group, Args),
+    From = proplists:get_value(from, Args),
+    To = proplists:get_value(to, Args),
+    membership_result(m_acl_account:change(User, Group, From, To, Context), Context);
+event(#submit{message={account_collab_search, Args}}, Context) ->
+    z_render:update(proplists:get_value(results, Args), #render{
+        template="_account_collab_results.tpl",
+        vars=[{search_text, z_context:get_q(<<"group_search">>, Context)} | Args]
+    }, Context);
+event(#submit{message={account_groups, Args}}, Context) ->
+    User = proplists:get_value(id, Args),
+    Original = proplists:get_value(original, Args),
+    Available = proplists:get_value(available, Args),
+    try [binary_to_integer(V) || V <- z_context:get_q_all(<<"group_id">>, Context), V =/= <<>>] of
+        Selected ->
+            membership_result(m_acl_account:set_groups(User, Original, Available, Selected, Context), Context)
+    catch
+        error:badarg -> membership_result({error, badarg}, Context)
+    end;
 event(#submit{message={delete_move, Args}}, Context) ->
     ToUGId = z_convert:to_integer(z_context:get_q_validated(<<"acl_user_group_id">>, Context)),
     {id, Id} = proplists:lookup(id, Args),
@@ -550,6 +586,15 @@ event(#postback{message={set_config, [{key, Key}]}}, Context) when is_atom(Key) 
                     {text, ?__("Not allowed to change ACL options.", Context)}
                 ]},
                 Context)
+    end.
+
+membership_result(Result, Context) ->
+    case Result of
+        ok -> z_render:wire({reload, [{tab, <<"access">>}]}, Context);
+        {error, stale} ->
+            z_render:growl_error(?__("Membership has changed. Reload the page and try again.", Context), Context);
+        {error, _} ->
+            z_render:growl_error(?__("Could not change this membership.", Context), Context)
     end.
 
 %% @todo let the client subscribe to the resources to reflect the deletions

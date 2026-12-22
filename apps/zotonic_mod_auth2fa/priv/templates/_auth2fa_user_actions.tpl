@@ -5,7 +5,7 @@
       {% if m.auth2fa[id].is_allowed_reset %}
           {% button class="btn btn-default"
                     text=_"Remove two-factor..."
-                    postback={auth2fa_remove_confirm id=id}
+                    postback={auth2fa_remove_confirm id=id refresh=target}
                     delegate=`mod_auth2fa`
           %}
       {% elseif id == m.acl.user %}

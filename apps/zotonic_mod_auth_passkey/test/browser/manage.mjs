@@ -115,7 +115,7 @@ function decodeSetupKey(text) {
     return Buffer.from(bits.join("").match(/.{8}/g).map(b => parseInt(b, 2)));
 }
 
-async function test(browser, profile, {origin, username, password, totpKey, recover, reset, replacement, firefox, signup, fallback, unsupported, mandatory, signupUrl, signupSid}) {
+async function test(browser, profile, {team, editors, members, origin, username, password, totpKey, recover, reset, replacement, firefox, signup, fallback, unsupported, mandatory, signupUrl, signupSid}) {
     // Login, add and rename each require their own step.
     let lastStep = -1;
     const nextCode = async () => {
@@ -243,12 +243,46 @@ async function test(browser, profile, {origin, username, password, totpKey, reco
             assert.equal((await auth("status"))[2], "autologon_cookie");
         }
     };
-    const waitFor = async selector => {
+    const waitFor = async (selector, wired = false) => {
         for (let i = 0; i < 120; i++) {
-            if (await evaluate(s => !!document.querySelector(s), selector).catch(() => false)) return;
+            // A reload can expose the new button before Zotonic binds its postback.
+            if (await evaluate((s, wired) => {
+                const element = document.querySelector(s);
+                return !!element && (!wired || (document.readyState === "complete"
+                    && !!window.jQuery?._data(element, "events")?.click?.length));
+            }, selector, wired).catch(() => false)) return;
             await delay(100);
         }
         throw new Error("Missing " + selector);
+    };
+    const followAccountLink = async selector => {
+        await waitFor(selector);
+        await visit(await evaluate(s => {
+            const link = document.querySelector(s);
+            return link.pathname + link.search;
+        }, selector));
+    };
+    const selectAccountTab = async (name, content) => {
+        const link = '[data-account-tab="' + name + '"]';
+        await waitFor(link);
+        const pageState = () => evaluate(() => [performance.timeOrigin, location.href, history.length]);
+        const initial = await pageState();
+        await evaluate(s => document.querySelector(s).click(), link);
+        await waitFor(".tab-pane.active " + content);
+        assert.deepEqual(await pageState(), initial);
+    };
+    const accountSecurity = async user => {
+        await visit("/admin/edit/" + user);
+        await followAccountLink("[data-account-link]");
+        await waitFor("#account-overview");
+        await selectAccountTab("sessions", "#active_sessions_rows");
+        await waitFor("#known_logons");
+        const columns = firefox ? 3 : 4;
+        assert.equal(await evaluate(count =>
+            [...document.querySelectorAll("#active_sessions tr, #known_logons tr")]
+                .every(row => row.cells.length === count), columns), true);
+        await selectAccountTab("identities", "#account-identities");
+        await selectAccountTab("security", "#account-security");
     };
     const recovery = async recover => {
         const path = "/logon/passkeys/revoke/" + recover;
@@ -292,7 +326,7 @@ async function test(browser, profile, {origin, username, password, totpKey, reco
             assert.equal(await submitReset(), "unknown_code");
         } else {
             await adminLogin(!signup);
-            await visit("/admin/edit/" + recover);
+            await accountSecurity(recover);
             const before = await evaluate(() => performance.timeOrigin);
             const revoke = 'a[href$="' + path + '"]';
             await waitFor(revoke);
@@ -546,7 +580,7 @@ async function test(browser, profile, {origin, username, password, totpKey, reco
         }, id);
         assert.deepEqual(await switchTo(owner), [owner, 1, "sudo"]);
         assert.deepEqual(await switchTo(1), [1, 1, "sudo"]);
-        await visit("/admin/edit/" + owner);
+        await accountSecurity(owner);
         await waitFor("#auth2fa button");
         await evaluate(() => document.querySelector("#auth2fa button").click());
         await waitFor("[data-auth2fa-remove] input[name=password]:required");
@@ -568,12 +602,138 @@ async function test(browser, profile, {origin, username, password, totpKey, reco
         return;
     }
     await passkeyLogin(true);
+    const managedUser = await ownerId();
     if (recover || reset) {
         await recovery(recover);
     } else {
+        assert.equal(await evaluate(async user => {
+            const response = await fetch("/admin/users/" + user + "/account?tab=identities");
+            return (await response.text()).includes('id="account-identities"');
+        }, managedUser), false);
         await change("remove", null);
     }
     await passkeyLogin(!!reset);
+    if (!recover && !reset) {
+        await visit("/robots.txt");
+        await adminLogin();
+        await accountSecurity(managedUser);
+        await waitFor("#account-email .account-primary");
+        await evaluate(() => document.querySelector(".account-primary").click());
+        await waitFor("#account-email .label-default");
+        await waitFor("#account-credentials #auth2fa h4");
+        const credentialGap = await evaluate(() => {
+            const password = document.querySelector("#account-credentials .account-password");
+            const heading = document.querySelector("#account-credentials #auth2fa h4");
+            return heading.getBoundingClientRect().top - password.getBoundingClientRect().bottom;
+        });
+        assert.ok(credentialGap >= 15, "Gap above two-factor heading: " + credentialGap);
+        await evaluate(() => document.querySelector(".account-password").click());
+        await waitFor("#new_username");
+        await evaluate(name => {
+            const field = document.querySelector("#new_username");
+            field.value = name + "-edited";
+            field.dispatchEvent(new Event("change", {bubbles: true}));
+            field.form.requestSubmit();
+        }, username);
+        await waitFor("body:not(:has(#new_username))");
+        if (!firefox) {
+            await waitFor("#account-services .account-disconnect");
+            await evaluate(() => document.querySelector(".account-disconnect").click());
+            await waitFor(".confirm + .modal-footer .btn-danger");
+            await evaluate(() => document.querySelector(".confirm + .modal-footer .btn-danger").click());
+            await waitFor("body:not(:has(.account-disconnect))");
+        }
+        await followAccountLink('[data-account-tab="overview"]');
+        await waitFor("#account-preferences #pref_tz");
+        await waitFor('#account-email-overview a[href$="#account-email"]');
+        assert.equal(await evaluate(() => {
+            const link = document.querySelector('#account-email-overview a[href*="/admin/log/email"]');
+            return new URL(link.href).searchParams.get("to");
+        }), username + "@example.org");
+        await evaluate(() => {
+            const form = document.querySelector("#account-preferences");
+            form.elements.pref_language.value = "en";
+            form.elements.pref_tz.value = "Europe/Amsterdam";
+            form.requestSubmit();
+        });
+        await waitFor(".notice-item-wrapper");
+        await followAccountLink('[data-account-tab="identities"]');
+        await waitFor('[data-identity-type="test_secret"] .text-muted');
+        await waitFor('[data-identity-type="test_secret"] .account-delete-identity', true);
+        assert.equal(await evaluate(() => document.body.innerText.includes("private-test-value")), false);
+        await evaluate(() => document.querySelector('[data-identity-type="test_secret"] .account-delete-identity').click());
+        await waitFor(".confirm + .modal-footer .btn-danger");
+        await evaluate(() => document.querySelector(".confirm + .modal-footer .btn-danger").click());
+        await waitFor('#account-identities:has(table):not(:has([data-identity-type="test_secret"]))');
+        assert.equal(await evaluate(() => !!document.querySelector("#account-access")), false);
+        await selectAccountTab("sandbox", "#account-sandbox");
+        assert.equal(await evaluate(() => document.querySelector("#account-sandbox").dataset.user), String(managedUser));
+        assert.equal(await evaluate(() => !!document.querySelector("#account-access")), false);
+        await selectAccountTab("access", "#account-access");
+        await evaluate(() => document.querySelector("#account-access").dataset.loaded = "once");
+        await selectAccountTab("sandbox", "#account-sandbox");
+        await selectAccountTab("access", "#account-access");
+        assert.equal(await evaluate(() => document.querySelector("#account-access").dataset.loaded), "once");
+        assert.equal(await evaluate(() => !!document.querySelector('[name="group_search"]')), false);
+        assert.equal(await evaluate(() => {
+            const buttons = [".account-set-groups", ".account-add-collab"].map(s => document.querySelector(s));
+            return buttons.every(button => {
+                const previous = button.previousElementSibling.getBoundingClientRect();
+                return button.getBoundingClientRect().top - previous.bottom >= 15;
+            });
+        }), true);
+        const clickMembership = async selector => {
+            await waitFor(selector, true);
+            await evaluate(s => document.querySelector(s).click(), selector);
+        };
+        const searchGroups = async query => {
+            await waitFor(".account-collab-search");
+            await evaluate(text => {
+                const form = document.querySelector(".account-collab-search");
+                form.elements.group_search.value = text;
+                form.requestSubmit();
+            }, query);
+        };
+        const groupsForm = ".account-groups-form";
+        const setGroups = async (before, after) => {
+            await clickMembership(".account-set-groups");
+            await waitFor(groupsForm + " input[type=checkbox]");
+            const checked = await evaluate(selector => Array.from(
+                document.querySelectorAll(selector + " input:checked"), input => Number(input.value)
+            ), groupsForm);
+            assert.deepEqual(checked.sort(), before.sort());
+            await evaluate(([selector, ids]) => {
+                const form = document.querySelector(selector);
+                for (const box of form.querySelectorAll('input[type="checkbox"]')) {
+                    box.checked = ids.includes(Number(box.value));
+                }
+                form.requestSubmit();
+            }, [groupsForm, after]);
+        };
+        await setGroups([], [members, editors]);
+        await waitFor(`[data-direct="${members}"]`);
+        await setGroups([members, editors], [editors]);
+        await waitFor(`[data-inherited="${members}"]`);
+        await setGroups([editors], []);
+        await waitFor(`[data-automatic="${members}"]`);
+        await clickMembership(".account-add-collab");
+        await searchGroups("noSuchTeamForAccountTest");
+        await waitFor(".account-no-groups");
+        await searchGroups("Browser");
+        await clickMembership(`[data-join="${team}"] .account-join`);
+        await clickMembership(`[data-collab="${team}"][data-role="member"] .account-promote`);
+        await clickMembership(`[data-collab="${team}"][data-role="manager"] .account-demote`);
+        await clickMembership(`[data-collab="${team}"][data-role="member"] .account-remove`);
+        await waitFor("#account-access:not(:has([data-collab])) .account-add-collab");
+        await clickMembership(".account-add-collab");
+        await waitFor(`[data-join="${team}"]`);
+        await followAccountLink('#nav-account a[href$="/users/1/account"]');
+        await waitFor("#account-overview");
+        await selectAccountTab("identities", "#account-identities");
+        await waitFor('[data-identity-type="test_secret"] .account-delete-identity');
+        await waitFor('[data-identity-type="username_pw"]');
+        assert.equal(await evaluate(() => document.querySelectorAll('[data-identity-type="username_pw"] button').length), 0);
+    }
 }
 
 const lines = createInterface({input: process.stdin});

@@ -1,0 +1,91 @@
+.account-tabs > .nav-pills {
+    margin-bottom: 16px;
+}
+.account-tabs > .tab-content > .active ~ .account-tab-unavailable {
+    display: none;
+}
+.account-tabs .tab-pane > .row > [class*="col-"] {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+}
+.account-tabs .tab-pane > .row > [class*="col-"] > .widget {
+    margin-bottom: 0;
+}
+.account-tabs .table > tbody > tr > td {
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+.account-tabs .table-responsive,
+.account-tabs .table:last-child {
+    margin-bottom: 0;
+}
+.account-tabs .table-responsive + .btn {
+    margin-top: 12px;
+}
+#account-credentials > .widget-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+#account-credentials > .widget-content > .btn {
+    align-self: flex-start;
+}
+.account-tabs #account-access .widget,
+.account-tabs #account-access .widget-content {
+    display: flex;
+    flex-direction: column;
+}
+.account-tabs #account-access .widget-content {
+    flex: 1;
+    gap: 16px;
+}
+.account-tabs #account-access .widget-content > :first-child {
+    margin-bottom: 0;
+}
+.account-tabs #account-access .widget-content > .btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
+@media (min-width: 992px) {
+    .account-tabs #account-access {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .account-tabs #account-access::before,
+    .account-tabs #account-access::after {
+        display: none;
+    }
+    .account-tabs #account-access > .col-md-6 {
+        width: auto;
+    }
+}
+@media (max-width: 991px) {
+    .account-tabs .tab-pane > .row > [class*="col-"] + [class*="col-"] {
+        margin-top: 16px;
+    }
+}
+@media (max-width: 767px) {
+    #account-identities thead {
+        position: absolute;
+        clip-path: inset(50%);
+    }
+    #account-identities tbody,
+    #account-identities tr {
+        display: block;
+    }
+    #account-identities tbody tr td {
+        display: grid;
+        grid-template-columns: 35% minmax(0, 1fr);
+        gap: 8px;
+        border: 0;
+        white-space: normal;
+    }
+    #account-identities td::before {
+        content: attr(data-label);
+        font-weight: bold;
+    }
+    #account-identities td .btn {
+        justify-self: start;
+    }
+}

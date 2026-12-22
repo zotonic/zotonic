@@ -131,6 +131,12 @@ Delegate callbacks:
 -mod_provides([authentication]).
 -mod_config([
         #{
+            key => hide_session_ip_addresses,
+            type => boolean,
+            default => false,
+            description => "Hide IP addresses in active sessions and login history for everyone, including administrators. Login logging is unchanged."
+        },
+        #{
             key => tos_update_agree,
             type => boolean,
             default => false,

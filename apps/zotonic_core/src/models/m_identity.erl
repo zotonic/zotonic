@@ -48,7 +48,7 @@ Available Model API Paths
 | `get` | `/+id/is_user/...` | Return whether resource `+id` has at least one identity of a user-defining type (`auth_identity_types`, default includes `username_pw`; requires visibility). |
 | `get` | `/+id/username/...` | Return the current username identity key for resource `+id` (requires edit permission on `+id`). |
 | `get` | `/+id/user_info/...` | Return user info map for `+id` with `user_id`, `username`, `visited`, `modified`, and `is_expired`; returns empty/default values when no `username_pw` identity exists (requires edit permission). |
-| `get` | `/+id/logon_history/...` | Return login history rows (`user_agent`, `ip_address`, `created`) ordered by newest first for user `+id` (self or admin). |
+| `get` | `/+id/logon_history/...` | Return login history rows (`user_agent`, `ip_address`, `created`) ordered by newest first for user `+id` (self or admin). The IP field is empty when `mod_authentication.hide_session_ip_addresses` is enabled. |
 | `get` | `/+id/all_types/...` | Return all identity `type` values present for user/resource `+id`; returns `[]` when caller cannot edit `+id`. |
 | `get` | `/+id/all` | Return all identities for user/resource `+id` as filtered identity records (admin only). No further lookups. |
 | `get` | `/+id/all/email/...` | Return all filtered `email` identities for user `+id`; ensures the resource primary email is represented as an identity when valid (requires edit permission). |
@@ -1709,7 +1709,7 @@ set_visited_trans(UserId, Context) when is_integer(UserId) ->
 -spec logon_history(m_rsc:resource_id(), z:context()) ->
         {ok, list({UserAgent, IpAddress, Created})} | {error, eacces} when
     UserAgent :: binary(),
-    IpAddress :: binary(),
+    IpAddress :: binary() | undefined,
     Created :: calendar:datetime().
 logon_history(undefined, _Context) ->
     {ok, []};
@@ -1717,11 +1717,11 @@ logon_history(UserId, Context) when is_integer(UserId) ->
     case UserId =:= z_acl:user(Context) orelse z_acl:is_admin(Context) of
         true ->
             case z_db:q("
-                SELECT user_agent, ip_address, created
+                SELECT user_agent, CASE WHEN $2 THEN NULL ELSE ip_address END, created
                 FROM identity_log
                 WHERE rsc_id = $1
                 ORDER BY created DESC",
-                [UserId],
+                [UserId, z_auth:hide_session_ip_addresses(Context)],
                 Context)
             of
                 Res when is_list(Res) ->
