@@ -22,6 +22,12 @@
     {% all include "_admin_edit_sidebar_identity_actions.tpl" %}
 {% endif %}
 
+{% if m.acl.is_admin and m.identity[id].is_user %}
+    <div class="form-group">
+        <a class="btn btn-default" href="{% url admin_user_sessions id=id %}">{_ Sessions overview _}</a>
+    </div>
+{% endif %}
+
 {% if m.modules.active.mod_translation %}
     <div class="form-group">
         <label class="control-label" for="pref_language">{_ Language _}</label>

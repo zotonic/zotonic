@@ -53,6 +53,9 @@
                             <li>
                                 <a href="{% url admin_edit_rsc id=m.acl.user %}">{_ User page _}</a>
                             </li>
+                            <li>
+                                <a href="{% url sessions_user %}">{_ Sessions overview _}</a>
+                            </li>
                             {% if m.site.ui_theme == 'user' %}
                                 <li class="divider"></li>
                                 <li class="dropdown-header">
