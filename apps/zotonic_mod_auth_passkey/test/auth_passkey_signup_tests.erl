@@ -24,23 +24,8 @@ setup() ->
     Activate = [M || M <- [mod_signup, mod_auth_passkey], not z_module_manager:active(M, C)],
     [ok = z_module_manager:activate_await(M, C) || M <- Activate],
     ok = z_module_manager:upgrade_await(C),
-    ok = await_signup_templates(C, 100),
+    ok = auth_passkey_test_support:await_template(<<"_signup_credential_choice.tpl">>, C),
     {C, Activate}.
-
-%% Module activation can overlap an earlier asynchronous index scan.
-%% Wait for the optional credential choice before opening a browser.
-await_signup_templates(C, Remaining) ->
-    case z_module_indexer:find(template, <<"_signup_credential_choice.tpl">>, C) of
-        {ok, _} -> ok;
-        {error, enoent} when Remaining > 0 ->
-            case Remaining rem 10 of
-                0 -> z_module_indexer:reindex(C);
-                _ -> ok
-            end,
-            timer:sleep(100),
-            await_signup_templates(C, Remaining - 1);
-        {error, enoent} -> error(signup_template_missing)
-    end.
 
 cleanup({C, Activate}) ->
     [z_module_manager:deactivate(M, C) || M <- lists:reverse(Activate)],

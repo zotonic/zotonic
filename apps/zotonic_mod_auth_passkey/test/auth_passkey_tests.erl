@@ -162,10 +162,13 @@ acl(A, B, C) ->
     ?assertEqual({error,eacces}, m_auth_passkey:list(A)).
 
 identity_widget(A, B, C) ->
+    ok = auth_passkey_test_support:await_template(<<"_admin_edit_sidebar_identity_actions.tpl">>, C),
+    ok = z_dispatcher:update(C),
     User = z_acl:user(A),
     Admin = session(z_acl:logon(1, C)),
     Render = fun(Ctx) ->
-        {Html, _} = z_template:render_to_iolist("_admin_edit_sidebar_identity_live.tpl", [{id, User}], Ctx),
+        {Html, _} = z_template:render_to_iolist(
+            "_admin_edit_sidebar_identity_live.tpl", [{id, User}], z_context:set_csp_nonce(Ctx)),
         iolist_to_binary(Html)
     end,
     Links = fun(Ctx) -> binary:matches(Render(Ctx), <<"/logon/passkeys">>) end,
