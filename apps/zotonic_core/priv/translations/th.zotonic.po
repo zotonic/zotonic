@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-22 17:54\n"
+"PO-Revision-Date: 2026-12-22 19:20\n"
 "Last-Translator: \n"
 "Language-Team: Thai\n"
 "MIME-Version: 1.0\n"
@@ -662,7 +662,7 @@ msgstr "กฎเนื้อหาสำหรับสมาชิกและ
 
 #: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:597
 msgid "Could not change this membership."
-msgstr "ไม่สามารถเปลี่ยนแปลงสมาชิกนี้ได้"
+msgstr "ไม่สามารถเปลี่ยนสถานะการเป็นสมาชิกนี้ได้"
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:141
 msgid "Could not import the ACL rules. No changes were saved."
@@ -840,7 +840,7 @@ msgstr "นำเข้ากฎ ACL ฉบับร่าง"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:27
 msgid "Inherited"
-msgstr "ได้รับมาโดยทางพันธุกรรม"
+msgstr "รับช่วงมา"
 
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:144
 msgid "Invalid ACL export file."
@@ -853,11 +853,11 @@ msgstr "เก็บไว้"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:60
 msgid "Make manager"
-msgstr "ตั้งผู้จัดการ"
+msgstr "ตั้งเป็นผู้จัดการ"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:64
 msgid "Make member"
-msgstr "สมัครเป็นสมาชิก"
+msgstr "ตั้งเป็นสมาชิก"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:159
 msgid "Manage own"
@@ -970,7 +970,7 @@ msgstr "ไม่มีกฎ ACL"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:77
 msgid "No collaboration groups to show."
-msgstr "ไม่มีกลุ่มความร่วมมือใดที่จะแสดง"
+msgstr "ไม่มีกลุ่มทำงานร่วมกันให้แสดง"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_account_groups.tpl:16
 msgid "No editable user groups."
@@ -1172,7 +1172,7 @@ msgstr "เลือกหมวดหมู่"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_account_groups.tpl:6
 msgid "Select direct memberships for"
-msgstr "เลือกการสมัครสมาชิกแบบตรงสำหรับ"
+msgstr "เลือกกลุ่มที่เป็นสมาชิกโดยตรงสำหรับ"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:36
 msgid "Set user groups"
@@ -1778,7 +1778,7 @@ msgstr "สำเนาในเครื่อง ยกเลิกการ�
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:160
 msgid "A preview check or repair is already in progress."
-msgstr "การตรวจสอบหรือซ่อมแซมเบื้องต้นกำลังดำเนินการอยู่"
+msgstr "กำลังตรวจสอบหรือซ่อมแซมภาพตัวอย่างอยู่แล้ว"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:10
 msgid "About categories"
@@ -2195,11 +2195,11 @@ msgstr "ตรวจสอบภาพตัวอย่างที่เก็
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:30
 msgid "Check previews (dry run)"
-msgstr "ตรวจสอบตัวอย่าง (การทดสอบแบบไม่ใช้จริง)"
+msgstr "ตรวจสอบภาพตัวอย่าง (ทดลองทำงาน)"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:28
 msgid "Check stored preview images for missing or damaged files. A dry run reports problems without changing previews. Repair can fetch new thumbnails from video providers and extract frames from MP4 files. Generated image sizes are excluded."
-msgstr "ตรวจสอบภาพตัวอย่างที่เก็บไว้เพื่อหาไฟล์ที่ขาดหรือเสียหาย การทดสอบแบบไม่บันทึกจะรายงานปัญหาโดยไม่เปลี่ยนแปลงภาพตัวอย่าง การซ่อมแซมสามารถดาวน์โหลดภาพตัวอย่างใหม่จากผู้ให้บริการวิดีโอและสกัดเฟรมจากไฟล์ MP4 ได้ ขนาดภาพที่สร้างขึ้นจะไม่ถูกรวมอยู่ในการตรวจสอบ"
+msgstr "ตรวจสอบภาพตัวอย่างที่เก็บไว้เพื่อหาไฟล์ที่ขาดหรือเสียหาย การทดลองทำงานจะรายงานปัญหาโดยไม่เปลี่ยนแปลงภาพตัวอย่าง การซ่อมแซมสามารถดาวน์โหลดภาพตัวอย่างใหม่จากผู้ให้บริการวิดีโอและสกัดเฟรมจากไฟล์ MP4 ได้ ขนาดภาพที่สร้างขึ้นจะไม่ถูกรวมอยู่ในการตรวจสอบ"
 
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:41
 msgid "Check the pages you want to delete."
@@ -2426,7 +2426,7 @@ msgstr "ไม่สามารถจัดคิวการลดการซ
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:164
 msgid "Could not queue the preview check. Check the logs."
-msgstr "ไม่สามารถจัดคิวการตรวจสอบตัวอย่างได้ โปรดตรวจสอบบันทึก"
+msgstr "ไม่สามารถจัดคิวการตรวจสอบภาพตัวอย่างได้ โปรดตรวจสอบบันทึก"
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:138
 msgid "Could not reload the site configuration, check the logs."
@@ -2718,7 +2718,7 @@ msgstr "ลากเพื่อจัดเรียงใหม่"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:15
 msgid "Dry run"
-msgstr "การทดลองแบบไม่ใช้จริง"
+msgstr "ทดลองทำงาน"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:24
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:29
@@ -3580,7 +3580,7 @@ msgstr "สะท้อนในแนวตั้ง"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:22
 msgid "Missing"
-msgstr "หาย"
+msgstr "ขาดหาย"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:24
@@ -3991,7 +3991,7 @@ msgstr "จำนวนรายการในคิว Pivot:"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:24
 msgid "Placeholders"
-msgstr "ตัวแทน"
+msgstr "ภาพแทน"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:10
 #: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:169
@@ -4038,7 +4038,7 @@ msgstr "ดูตัวอย่าง"
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:156
 msgid "Preview check queued. No previews will be changed."
-msgstr "การตรวจสอบตัวอย่างได้ถูกจัดเข้าคิวแล้ว ตัวอย่างจะไม่มีการเปลี่ยนแปลงใดๆ"
+msgstr "เพิ่มการตรวจสอบภาพตัวอย่างลงในคิวแล้ว โดยจะไม่มีการเปลี่ยนแปลงภาพตัวอย่าง"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:32
 msgid "Preview cleanup"
@@ -4046,7 +4046,7 @@ msgstr "การล้างภาพตัวอย่าง"
 
 #: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:158
 msgid "Preview repair queued."
-msgstr "กำลังตรวจสอบการซ่อมแซมที่อยู่ในคิว"
+msgstr "เพิ่มการซ่อมแซมภาพตัวอย่างลงในคิวแล้ว"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:15
 msgid "Preview results"
@@ -4266,7 +4266,7 @@ msgstr "ซ่อมแซม"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:31
 msgid "Repair previews"
-msgstr "ดูตัวอย่างการซ่อมแซม"
+msgstr "ซ่อมแซมภาพตัวอย่าง"
 
 #: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:32
 msgid "Repair stored previews"
@@ -6705,7 +6705,7 @@ msgstr "ไม่สามารถลบข้อมูลประจำตั
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:344
 msgid "Could not disconnect this identity."
-msgstr "ไม่สามารถตัดการเชื่อมต่อตัวตนนี้ได้"
+msgstr "ไม่สามารถยกเลิกการเชื่อมโยงข้อมูลประจำตัวนี้ได้"
 
 #: zotonic_mod_admin_identity/src/mod_admin_identity.erl:350
 msgid "Could not find this email address."
@@ -6735,7 +6735,7 @@ msgstr "ลบที่อยู่อีเมลนี้"
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:38
 msgid "Delete this identity and sign the user out?"
-msgstr "จะลบข้อมูลประจำตัวนี้และออกจากระบบของผู้ใช้หรือไม่?"
+msgstr "ลบข้อมูลประจำตัวนี้และให้ผู้ใช้ออกจากระบบหรือไม่?"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_delete_username.tpl:11
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_basics_user.tpl:19
@@ -6754,11 +6754,11 @@ msgstr "ลบ…"
 
 #: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:29
 msgid "Delivery paused"
-msgstr "การส่งสินค้าถูกระงับชั่วคราว"
+msgstr "หยุดส่งอีเมลชั่วคราว"
 
 #: zotonic_mod_admin_identity/priv/templates/_account_disconnect.tpl:2
 msgid "Disconnect this identity and sign the user out?"
-msgstr "จะยกเลิกการเชื่อมโยงบัญชีนี้และออกจากระบบสำหรับผู้ใช้หรือไม่?"
+msgstr "ยกเลิกการเชื่อมโยงข้อมูลประจำตัวนี้และให้ผู้ใช้ออกจากระบบหรือไม่?"
 
 #: zotonic_mod_admin_identity/priv/templates/_account_disconnect.tpl:1
 msgid "Disconnect…"
@@ -6983,7 +6983,7 @@ msgstr "ไม่มีที่อยู่อีเมล"
 
 #: zotonic_mod_admin_identity/priv/templates/_account_username.tpl:4
 msgid "No password is set. You can sign in with a passkey."
-msgstr "ยังไม่ได้ตั้งรหัสผ่าน คุณสามารถเข้าสู่ระบบด้วย passkey ได้"
+msgstr "ยังไม่ได้ตั้งรหัสผ่าน คุณสามารถเข้าสู่ระบบด้วยพาสคีย์ได้"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:126
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_results.tpl:12
@@ -7077,7 +7077,7 @@ msgstr "แสดงรายการที่แก้ไขล่าสุด
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_delete_username.tpl:6
 msgid "Removing the username also revokes the account’s passkeys and signs the user out."
-msgstr "การลบชื่อผู้ใช้จะทำให้กุญแจผ่านของบัญชีถูกยกเลิก และผู้ใช้จะถูกออกจากระบบ"
+msgstr "การลบชื่อผู้ใช้จะเพิกถอนพาสคีย์ของบัญชีและทำให้ผู้ใช้ออกจากระบบด้วย"
 
 #: zotonic_mod_admin_identity/priv/templates/_account_overview.tpl:21
 msgid "Save preferences"
@@ -7309,7 +7309,7 @@ msgstr "ยืนยันที่อยู่ |"
 
 #: zotonic_mod_admin_identity/priv/templates/_account_security.tpl:16
 msgid "Verify an address before selecting it as your primary address."
-msgstr "ตรวจสอบที่อยู่ก่อนที่จะเลือกเป็นที่อยู่หลักของคุณ"
+msgstr "ยืนยันที่อยู่อีเมลก่อนเลือกเป็นที่อยู่อีเมลหลัก"
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:10
 msgid "Verifying..."
@@ -9109,7 +9109,7 @@ msgstr "ถามในทุกหน้า"
 
 #: zotonic_mod_auth2fa/priv/templates/_account_summary_extra.tpl:1
 msgid "Authenticator app enabled"
-msgstr "เปิดใช้งานแอป Authenticator แล้ว"
+msgstr "เปิดใช้งานแอปยืนยันตัวตนแล้ว"
 
 #: zotonic_mod_auth2fa/src/mod_auth2fa.erl:83
 msgid "Changed the 2FA setting."
@@ -9215,7 +9215,7 @@ msgstr "ลบการรับรองความถูกต้องด้
 
 #: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:32
 msgid "Remove two-factor authentication and sign this user out"
-msgstr "ยกเลิกการยืนยันตัวตนสองขั้นตอน และออกจากระบบสำหรับผู้ใช้รายนี้"
+msgstr "ปิดการยืนยันตัวตนสองขั้นตอนและให้ผู้ใช้รายนี้ออกจากระบบ"
 
 #: zotonic_mod_auth2fa/priv/templates/_auth2fa_user_actions.tpl:7
 msgid "Remove two-factor..."
@@ -9302,7 +9302,7 @@ msgstr "ไม่ได้เปิดใช้งานการตรวจส
 
 #: zotonic_mod_auth2fa/priv/templates/_auth2fa_user_actions.tpl:12
 msgid "Two-factor authentication is required for this account. Contact an administrator if you need to reset it."
-msgstr "บัญชีนี้จำเป็นต้องใช้การยืนยันตัวตนสองขั้นตอน หากต้องการตั้งค่ารหัสผ่านใหม่ โปรดติดต่อผู้ดูแลระบบ"
+msgstr "บัญชีนี้ต้องใช้การยืนยันตัวตนสองขั้นตอน หากต้องการรีเซ็ตการยืนยันนี้ โปรดติดต่อผู้ดูแลระบบ"
 
 #: zotonic_mod_auth2fa/priv/templates/_logon_login_set_passcode.tpl:30
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:9
@@ -9353,36 +9353,36 @@ msgstr "รหัสยืนยันตัวตนสองขั้นตอ
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:3
 msgid "A passkey lets you use your device’s screen lock or a security key to verify your identity."
-msgstr "รหัสผ่านช่วยให้คุณใช้การล็อกหน้าจอของอุปกรณ์หรือกุญแจความปลอดภัยเพื่อยืนยันตัวตนของคุณ"
+msgstr "พาสคีย์ช่วยให้คุณใช้การล็อกหน้าจอของอุปกรณ์หรือกุญแจความปลอดภัยเพื่อยืนยันตัวตนของคุณ"
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:7
 msgid "A passkey was added to your account."
-msgstr "ได้เพิ่มรหัสผ่านไปยังบัญชีของคุณแล้ว"
+msgstr "ได้เพิ่มพาสคีย์ไปยังบัญชีของคุณแล้ว"
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:19
 msgid "A passkey was removed from your account."
-msgstr "รหัสผ่านได้ถูกลบออกจากบัญชีของคุณแล้ว"
+msgstr "พาสคีย์ได้ถูกลบออกจากบัญชีของคุณแล้ว"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:18
 msgid "Add a passkey"
-msgstr "เพิ่มรหัสผ่าน"
+msgstr "เพิ่มพาสคีย์"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:19
 msgid "Adding passkeys requires a compatible browser and a secure connection."
-msgstr "การเพิ่มรหัสผ่านแบบ passkey ต้องใช้เบราว์เซอร์ที่รองรับและเชื่อมต่อผ่านเครือข่ายที่ปลอดภัย"
+msgstr "การเพิ่มพาสคีย์ต้องใช้เบราว์เซอร์ที่รองรับและการเชื่อมต่อที่ปลอดภัย"
 
 #: zotonic_mod_auth_passkey/priv/templates/_admin_edit_sidebar_identity_actions.tpl:8
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:29
 msgid "All passkeys have been revoked and the user has been signed out."
-msgstr "รหัสผ่านทั้งหมดได้ถูกยกเลิกแล้ว และผู้ใช้ได้ถูกออกจากระบบแล้ว"
+msgstr "เพิกถอนพาสคีย์ทั้งหมดและให้ผู้ใช้ออกจากระบบแล้ว"
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:15
 msgid "An administrator reset your two-factor authentication and signed you out. Your passkeys were kept."
-msgstr "ผู้ดูแลระบบได้รีเซ็ตระบบการยืนยันตัวตนสองขั้นตอนของคุณและยกเลิกการเข้าสู่ระบบของคุณแล้ว แต่รหัสผ่านของคุณยังคงถูกเก็บไว้"
+msgstr "ผู้ดูแลระบบรีเซ็ตการยืนยันตัวตนสองขั้นตอนและให้คุณออกจากระบบแล้ว โดยยังเก็บพาสคีย์ของคุณไว้"
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:9
 msgid "An administrator revoked all your passkeys and signed you out on all devices."
-msgstr "ผู้ดูแลระบบได้ยกเลิกสิทธิ์การเข้าถึงทั้งหมดของคุณ และยกเลิกการเข้าสู่ระบบของคุณบนทุกอุปกรณ์"
+msgstr "ผู้ดูแลระบบเพิกถอนพาสคีย์ทั้งหมดของคุณและให้คุณออกจากระบบบนทุกอุปกรณ์แล้ว"
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:17
 msgid "Check the code and try again. If setup has expired, reload this page."
@@ -9407,7 +9407,7 @@ msgstr "ยืนยัน"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:31
 msgid "Confirm this change with an existing passkey."
-msgstr "ยืนยันการเปลี่ยนแปลงนี้ด้วยรหัสผ่านที่มีอยู่"
+msgstr "ยืนยันการเปลี่ยนแปลงนี้ด้วยพาสคีย์ที่มีอยู่"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:33
 msgid "Confirm this change with your current password."
@@ -9415,27 +9415,27 @@ msgstr "ยืนยันการเปลี่ยนแปลงนี้ด
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:20
 msgid "Could not log in with this passkey. Try again or use your password."
-msgstr "ไม่สามารถเข้าสู่ระบบด้วยรหัสผ่านนี้ได้ โปรดลองอีกครั้งหรือใช้รหัสผ่านของคุณ"
+msgstr "ไม่สามารถเข้าสู่ระบบด้วยพาสคีย์นี้ได้ โปรดลองอีกครั้งหรือใช้รหัสผ่านของคุณ"
 
 #: zotonic_mod_auth_passkey/priv/templates/_signup_passkey.tpl:9
 msgid "Could not register this passkey. Switch to password and back to try again."
-msgstr "ไม่สามารถลงทะเบียนรหัสผ่านนี้ได้ โปรดเปลี่ยนไปใช้รหัสผ่าน แล้วกลับมาใช้รหัสผ่านนี้อีกครั้งเพื่อลองใหม่"
+msgstr "ไม่สามารถลงทะเบียนพาสคีย์นี้ได้ โปรดเปลี่ยนไปใช้รหัสผ่านแล้วกลับมาใช้พาสคีย์เพื่อลองอีกครั้ง"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:23
 msgid "Could not revoke passkeys. Check your permissions and try again."
-msgstr "ไม่สามารถยกเลิก passkeys ได้ โปรดตรวจสอบสิทธิ์ของคุณและลองอีกครั้ง"
+msgstr "ไม่สามารถเพิกถอนพาสคีย์ได้ โปรดตรวจสอบสิทธิ์ของคุณแล้วลองอีกครั้ง"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:55
 msgid "Could not update your passkeys. Please try signing in again."
-msgstr "ไม่สามารถอัปเดตรหัสผ่านของคุณได้ โปรดลองเข้าสู่ระบบใหม่"
+msgstr "ไม่สามารถอัปเดตพาสคีย์ของคุณได้ โปรดลองเข้าสู่ระบบใหม่"
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_second_factor.tpl:8
 msgid "Could not verify this passkey. Enter your passcode or start login again."
-msgstr "ไม่สามารถยืนยันรหัสผ่านนี้ได้ โปรดป้อนรหัสผ่านของคุณหรือเริ่มเข้าสู่ระบบใหม่"
+msgstr "ไม่สามารถยืนยันพาสคีย์นี้ได้ โปรดป้อนรหัสยืนยันแบบใช้ครั้งเดียวหรือเริ่มเข้าสู่ระบบใหม่"
 
 #: zotonic_mod_auth_passkey/priv/templates/_signup_passkey.tpl:5
 msgid "Create passkey"
-msgstr "สร้างรหัสผ่าน"
+msgstr "สร้างพาสคีย์"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:36
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:2
@@ -9444,7 +9444,7 @@ msgstr "รหัสผ่านปัจจุบัน"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:20
 msgid "Enable JavaScript to manage passkeys."
-msgstr "เปิดใช้งาน JavaScript เพื่อจัดการรหัสผ่าน"
+msgstr "เปิดใช้งาน JavaScript เพื่อจัดการพาสคีย์"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:52
 msgid "Enter a name of at most 128 UTF-8 bytes."
@@ -9452,11 +9452,11 @@ msgstr "กรอกชื่อที่มีความยาวไม่เ
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:16
 msgid "Enter the code from your authenticator app and use your passkey again to finish setup."
-msgstr "ป้อนรหัสจากแอปยืนยันตัวตนของคุณ และใช้รหัสผ่านอีกครั้งเพื่อเสร็จสิ้นการตั้งค่า"
+msgstr "ป้อนรหัสจากแอปยืนยันตัวตนของคุณ และใช้พาสคีย์อีกครั้งเพื่อเสร็จสิ้นการตั้งค่า"
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:15
 msgid "Enter your two-factor passcode and use your passkey again."
-msgstr "ป้อนรหัสผ่านสองขั้นตอนและใช้ passkey ของคุณอีกครั้ง"
+msgstr "ป้อนรหัสยืนยันสองขั้นตอนแล้วใช้พาสคีย์อีกครั้ง"
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:21
 msgid "If you did not make this change, contact the site administrator immediately."
@@ -9468,46 +9468,46 @@ msgstr "ครั้งสุดท้ายที่ใช้"
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:12
 msgid "Log in with a passkey"
-msgstr "เข้าสู่ระบบด้วยรหัสผ่าน"
+msgstr "เข้าสู่ระบบด้วยพาสคีย์"
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:11
 msgid "Login access was removed from your account. All passkeys and sessions were invalidated."
-msgstr "สิทธิ์การเข้าสู่ระบบได้ถูกยกเลิกจากบัญชีของคุณแล้ว รหัสผ่านและเซสชันทั้งหมดได้ถูกยกเลิกแล้ว"
+msgstr "สิทธิ์การเข้าสู่ระบบได้ถูกยกเลิกจากบัญชีของคุณแล้ว พาสคีย์และเซสชันทั้งหมดได้ถูกยกเลิกแล้ว"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_manage_link.tpl:1
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_manage_link.tpl:2
 #: zotonic_mod_auth_passkey/priv/templates/auth_passkeys.tpl:3
 msgid "Manage passkeys"
-msgstr "จัดการรหัสผ่าน"
+msgstr "จัดการพาสคีย์"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:31
 msgid "No passkeys are available for you to revoke."
-msgstr "ไม่มีรหัสผ่านใดที่คุณสามารถยกเลิกได้"
+msgstr "ไม่มีพาสคีย์ใดที่คุณสามารถยกเลิกได้"
 
 #: zotonic_mod_auth_passkey/priv/templates/_signup_passkey.tpl:7
 msgid "Passkey created. Complete signup to save it to your account."
-msgstr "รหัสผ่านได้สร้างแล้ว โปรดเสร็จสิ้นการลงทะเบียนเพื่อบันทึกรหัสผ่านนี้ไว้ในบัญชีของคุณ"
+msgstr "สร้างพาสคีย์แล้ว โปรดลงทะเบียนให้เสร็จเพื่อบันทึกพาสคีย์ลงในบัญชีของคุณ"
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:19
 msgid "Passkey login was cancelled or timed out."
-msgstr "การเข้าสู่ระบบด้วยรหัสผ่านถูกยกเลิกหรือหมดเวลาแล้ว"
+msgstr "การเข้าสู่ระบบด้วยพาสคีย์ถูกยกเลิกหรือหมดเวลาแล้ว"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:27
 msgid "Passkey name"
-msgstr "ชื่อรหัสผ่าน"
+msgstr "ชื่อพาสคีย์"
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_second_factor.tpl:7
 msgid "Passkey verification was cancelled or timed out."
-msgstr "การตรวจสอบรหัสผ่านถูกยกเลิกหรือหมดเวลาแล้ว"
+msgstr "การตรวจสอบพาสคีย์ถูกยกเลิกหรือหมดเวลาแล้ว"
 
 #: zotonic_mod_auth_passkey/priv/templates/_account_summary_extra.tpl:2
 #: zotonic_mod_auth_passkey/priv/templates/auth_passkeys.tpl:7
 msgid "Passkeys"
-msgstr "รหัสผ่าน"
+msgstr "พาสคีย์"
 
 #: zotonic_mod_auth_passkey/priv/templates/_account_summary_extra.tpl:4
 msgid "Passkeys registered"
-msgstr "Passkeys ที่ได้ลงทะเบียนแล้ว"
+msgstr "พาสคีย์ที่ลงทะเบียนแล้ว"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:53
 msgid "Registration expired. Please start again."
@@ -9519,7 +9519,7 @@ msgstr "การลงทะเบียนถูกยกเลิกหรื
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:25
 msgid "Removing this passkey prevents its use here. You may also need to delete it from your device or password manager."
-msgstr "การลบรหัสผ่านนี้จะทำให้ไม่สามารถใช้รหัสผ่านนี้ที่นี่ได้ คุณอาจต้องลบมันออกจากอุปกรณ์หรือโปรแกรมจัดการรหัสผ่านของคุณด้วย"
+msgstr "หากลบพาสคีย์นี้ คุณจะใช้พาสคีย์นี้ที่นี่ไม่ได้อีก คุณอาจต้องลบพาสคีย์นี้ออกจากอุปกรณ์หรือโปรแกรมจัดการรหัสผ่านด้วย"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:11
 msgid "Rename"
@@ -9527,51 +9527,51 @@ msgstr "เปลี่ยนชื่อ"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:48
 msgid "Restore a working password before removing your last passkey."
-msgstr "ตั้งรหัสผ่านที่ใช้งานได้ก่อนที่จะลบรหัสผ่านสุดท้ายของคุณ"
+msgstr "ตั้งรหัสผ่านที่ใช้งานได้ก่อนลบพาสคีย์สุดท้ายของคุณ"
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:22
 msgid "Review your passkeys"
-msgstr "ตรวจสอบรหัสผ่านของคุณ"
+msgstr "ตรวจสอบพาสคีย์ของคุณ"
 
 #: zotonic_mod_auth_passkey/priv/templates/_admin_edit_sidebar_identity_actions.tpl:7
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:27
 #: zotonic_mod_auth_passkey/priv/templates/auth_passkey_revoke.tpl:3
 #: zotonic_mod_auth_passkey/priv/templates/auth_passkey_revoke.tpl:6
 msgid "Revoke all passkeys"
-msgstr "ยกเลิกสิทธิ์การเข้าถึงทั้งหมด"
+msgstr "เพิกถอนพาสคีย์ทั้งหมด"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:18
 msgid "Revoke all passkeys and sign this user out"
-msgstr "ยกเลิกสิทธิ์การเข้าถึงทั้งหมดและออกจากระบบสำหรับผู้ใช้รายนี้"
+msgstr "เพิกถอนพาสคีย์ทั้งหมดและให้ผู้ใช้รายนี้ออกจากระบบ"
 
 #: zotonic_mod_auth_passkey/priv/templates/_admin_edit_sidebar_identity_actions.tpl:6
 msgid "Revoke all passkeys…"
-msgstr "ยกเลิกสิทธิ์การเข้าถึงทั้งหมด…"
+msgstr "เพิกถอนพาสคีย์ทั้งหมด…"
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:4
 msgid "Scan this QR code or enter the setup key in your authenticator app."
-msgstr "สแกนรหัส QR นี้ หรือป้อนรหัสตั้งค่าลงในแอปยืนยันตัวตนของคุณ"
+msgstr "สแกนรหัส QR นี้หรือป้อนคีย์การตั้งค่าในแอปยืนยันตัวตนของคุณ"
 
 #: zotonic_mod_auth_passkey/priv/templates/_dialog_passkeys.tpl:9
 #: zotonic_mod_auth_passkey/priv/templates/auth_passkeys.tpl:12
 msgid "Sign in with your password to manage passkeys for your own account."
-msgstr "ลงชื่อเข้าใช้ด้วยรหัสผ่านของคุณเพื่อจัดการรหัสผ่านสำหรับบัญชีของคุณเอง"
+msgstr "เข้าสู่ระบบด้วยรหัสผ่านเพื่อจัดการพาสคีย์สำหรับบัญชีของคุณเอง"
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:14
 msgid "This browser does not support passkey login."
-msgstr "เบราว์เซอร์นี้ไม่สนับสนุนการเข้าสู่ระบบด้วย passkey"
+msgstr "เบราว์เซอร์นี้ไม่รองรับการเข้าสู่ระบบด้วยพาสคีย์"
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_second_factor.tpl:6
 msgid "This browser does not support passkeys. Enter your passcode instead."
-msgstr "เบราว์เซอร์นี้ไม่สนับสนุน passkeys โปรดป้อนรหัสผ่านของคุณแทน"
+msgstr "เบราว์เซอร์นี้ไม่รองรับพาสคีย์ โปรดป้อนรหัสยืนยันแบบใช้ครั้งเดียวแทน"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:51
 msgid "This passkey is already registered."
-msgstr "รหัสผ่านนี้ได้รับการลงทะเบียนแล้ว"
+msgstr "ลงทะเบียนพาสคีย์นี้แล้ว"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:5
 msgid "This permanently revokes all passkeys for this account, signs the user out on every device and cancels outstanding password reset links. This can lock the user out if they have no working password. Their password and two-factor settings remain unchanged."
-msgstr "การนี้จะยกเลิก passkeys ทั้งหมดของบัญชีนี้อย่างถาวร ออกจากระบบผู้ใช้บนทุกอุปกรณ์ และยกเลิกลิงก์การตั้งรหัสผ่านใหม่ที่ยังไม่ถูกใช้ ซึ่งอาจทำให้ผู้ใช้ไม่สามารถเข้าสู่ระบบได้หากไม่มีรหัสผ่านที่ใช้งานได้ ส่วนรหัสผ่านและการตั้งค่าการยืนยันสองขั้นตอนของผู้ใช้จะยังคงไม่เปลี่ยนแปลง"
+msgstr "การดำเนินการนี้จะเพิกถอนพาสคีย์ทั้งหมดของบัญชีนี้อย่างถาวร ทำให้ผู้ใช้ออกจากระบบบนทุกอุปกรณ์ และยกเลิกลิงก์การตั้งรหัสผ่านใหม่ที่ยังไม่ถูกใช้ ซึ่งอาจทำให้ผู้ใช้ไม่สามารถเข้าสู่ระบบได้หากไม่มีรหัสผ่านที่ใช้งานได้ ส่วนรหัสผ่านและการตั้งค่าการยืนยันสองขั้นตอนของผู้ใช้จะยังคงไม่เปลี่ยนแปลง"
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:18
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:49
@@ -9585,11 +9585,11 @@ msgstr "รหัส QR สำหรับการยืนยันตัว�
 
 #: zotonic_mod_auth_passkey/priv/templates/_logon_second_factor.tpl:4
 msgid "Use a passkey instead of a passcode"
-msgstr "ใช้รหัสผ่านแบบ passkey แทนรหัสผ่านแบบ passcode"
+msgstr "ใช้พาสคีย์แทนรหัสยืนยันแบบใช้ครั้งเดียว"
 
 #: zotonic_mod_auth_passkey/priv/templates/_signup_credential_choice.tpl:8
 msgid "Use a passkey instead of a password"
-msgstr "ใช้รหัสผ่านแบบครั้งเดียว (passkey) แทนรหัสผ่าน"
+msgstr "ใช้พาสคีย์แทนรหัสผ่าน"
 
 #: zotonic_mod_auth_passkey/priv/templates/_signup_credential_choice.tpl:2
 msgid "Use a password instead"
@@ -9601,31 +9601,31 @@ msgstr "ใช้การล็อกหน้าจอหรือกุญแ
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:15
 msgid "You have no passkeys yet."
-msgstr "คุณยังไม่มีรหัสผ่าน"
+msgstr "คุณยังไม่มีพาสคีย์"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:50
 msgid "You have reached the passkey limit."
-msgstr "คุณได้ใช้รหัสผ่านถึงขีดจำกัดแล้ว"
+msgstr "คุณมีพาสคีย์ครบตามจำนวนที่กำหนดแล้ว"
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:5
 msgid "Your account was created with a passkey. No password was set."
-msgstr "บัญชีของคุณถูกสร้างขึ้นโดยใช้รหัสผ่านแบบครั้งเดียว (passkey) โดยไม่ได้ตั้งรหัสผ่าน"
+msgstr "บัญชีของคุณสร้างขึ้นด้วยพาสคีย์ โดยไม่ได้ตั้งรหัสผ่าน"
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:13
 msgid "Your account was involved in an account merge. Sessions were closed and passkeys from the removed account were discarded."
-msgstr "บัญชีของคุณได้ถูกรวมเข้ากับบัญชีอื่นแล้ว เซสชันทั้งหมดได้ถูกปิดลง และรหัสผ่านแบบถาวร (passkeys) จากบัญชีที่ถูกนำออกไปแล้วได้ถูกลบออกแล้ว"
+msgstr "บัญชีของคุณถูกรวมกับบัญชีอื่น ระบบปิดเซสชันและลบพาสคีย์ของบัญชีที่ถูกนำออกแล้ว"
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:2
 msgid "Your passkeys have changed"
-msgstr "รหัสผ่านของคุณได้เปลี่ยนแล้ว"
+msgstr "พาสคีย์ของคุณมีการเปลี่ยนแปลง"
 
 #: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:17
 msgid "Your password was reset and your previous sessions were closed. Please review your passkeys."
-msgstr "รหัสผ่านของคุณได้ถูกตั้งใหม่แล้ว และเซสชันก่อนหน้านี้ของคุณได้ถูกปิดลงแล้ว โปรดตรวจสอบรหัสผ่านของคุณ"
+msgstr "ระบบรีเซ็ตรหัสผ่านและปิดเซสชันก่อนหน้าของคุณแล้ว โปรดตรวจสอบพาสคีย์ของคุณ"
 
 #: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:13
 msgid "Your two-factor passcode"
-msgstr "รหัสผ่านสองขั้นตอนของคุณ"
+msgstr "รหัสยืนยันสองขั้นตอนของคุณ"
 
 #: zotonic_mod_authentication/src/actions/action_authentication_auth_disconnect.erl:63
 #: zotonic_mod_authentication/src/actions/action_authentication_auth_disconnect.erl:71
@@ -9646,7 +9646,7 @@ msgstr "เชื่อมต่อแล้ว"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_session_close.tpl:6
 msgid "Any password reset links you’ve already requested will stop working. Your password and passkeys won’t change."
-msgstr "ลิงก์การรีเซ็ตรหัสผ่านที่คุณได้ขอไว้แล้วจะหยุดทำงาน รหัสผ่านและรหัสผ่านแบบคีย์ของคุณจะไม่เปลี่ยนแปลง"
+msgstr "ลิงก์การรีเซ็ตรหัสผ่านที่คุณได้ขอไว้แล้วจะหยุดทำงาน รหัสผ่านและพาสคีย์ของคุณจะไม่เปลี่ยนแปลง"
 
 #: zotonic_mod_authentication/priv/templates/email_password_reset.tpl:12
 msgid "Are you sure you have created an account? If not, you can create one here:"
@@ -10320,7 +10320,7 @@ msgstr "ชื่อผู้ใช้ของคุณคือ"
 
 #: zotonic_mod_authentication/priv/templates/_dialog_session_close.tpl:2
 msgid "You’ll need to log in again on this device and on every other device, even if you chose “Keep me logged in”."
-msgstr "คุณจะต้องเข้าสู่ระบบใหม่บนอุปกรณ์นี้และบนทุกอุปกรณ์อื่น ๆ แม้ว่าคุณจะเลือกตัวเลือก “เก็บข้อมูลการเข้าสู่ระบบไว้” แล้วก็ตาม"
+msgstr "คุณจะต้องเข้าสู่ระบบใหม่บนอุปกรณ์นี้และบนทุกอุปกรณ์อื่น ๆ แม้ว่าคุณจะเลือกตัวเลือก “คงสถานะการเข้าสู่ระบบไว้” แล้วก็ตาม"
 
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:239
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:101
@@ -19182,7 +19182,7 @@ msgstr "ไม่สามารถส่งอีเมลไปยัง <stro
 
 #: zotonic_mod_signup/src/controllers/controller_signup.erl:779
 msgid "Could not start passkey registration. Please try again."
-msgstr "ไม่สามารถเริ่มการลงทะเบียนรหัสผ่านได้ โปรดลองอีกครั้ง"
+msgstr "ไม่สามารถเริ่มลงทะเบียนพาสคีย์ได้ โปรดลองอีกครั้ง"
 
 #: zotonic_mod_signup/priv/templates/email_signup_code.tpl:19
 msgid "Did you start this signup?"
