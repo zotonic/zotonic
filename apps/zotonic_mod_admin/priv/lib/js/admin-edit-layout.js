@@ -140,7 +140,7 @@
     function publicationDate(name, end) {
         // Read-only editors render the dates as text instead of input controls.
         if (field("dt:ymd:" + (end ? "1:" : "0:") + name)) return dateValue(name, end);
-        return publishing.querySelectorAll("#sidebar-pub-period .row .date")[end ? 1 : 0]?.textContent.trim() || "";
+        return publishing.querySelectorAll("#sidebar-pub-period .date-range-fields .date")[end ? 1 : 0]?.textContent.trim() || "";
     }
 
     function accessLabel() {
@@ -316,12 +316,23 @@
         dates.open = true;
         jumpTo(dates, dates.querySelector('input[type="date"]:enabled') || dates.querySelector("summary"));
     });
-    const timezoneJump = dates?.querySelector("[data-timezone-jump]");
-    const timezone = publishing.querySelector("#rsc-tz");
+    const timezone = form.querySelector("#rsc-tz");
+    const timezonePanel = publishing.querySelector("#edit-timezone");
+    const timezoneToggle = publishing.querySelector("[data-timezone-jump]");
+    function showTimezone(open) {
+        if (timezonePanel) timezonePanel.hidden = !open;
+        timezoneToggle?.setAttribute("aria-expanded", String(open));
+    }
+    showTimezone(false);
     document.addEventListener("click", event => {
-        if (timezone && timezoneJump?.contains(event.target)) {
+        const timezoneJump = timezone && form.contains(event.target) && event.target.closest("[data-timezone-jump]");
+        if (timezoneJump) {
+            // The pen in the publication panel also closes the setting again.
+            const open = timezoneJump !== timezoneToggle || timezonePanel?.hidden !== false;
+            showTimezone(open);
+            if (!open) return;
             reveal(timezone);
-            // The optional time zone widget can be collapsed independently of the panel.
+            // The time zone widget starts collapsed when it is the time zone of the user.
             $(timezone.closest(".widget")).data("z-adminwidget")?.show(true);
             timezone.focus({ preventScroll: true });
             timezone.scrollIntoView({ block: "center" });

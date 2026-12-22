@@ -4235,13 +4235,6 @@ body.edit-page.cat-survey #translation-tabs {
 }
 
 /* Survey edit page looks like the dashboard: gray page, white boxes with rounded corners. */
-html body.edit-page.cat-survey.admin-resource-editor {
-  background: #f2f1f0;
-}
-html body.edit-page.cat-survey.admin-resource-editor #translation-tabs {
-  background: #f2f1f0;
-}
-html body.edit-page.cat-survey.admin-resource-editor .edit-masthead, html body.edit-page.cat-survey.admin-resource-editor .edit-toolbar, html body.edit-page.cat-survey.admin-resource-editor .rscform-columns, html body.edit-page.cat-survey.admin-resource-editor #poststuff,
 html body.edit-page.cat-survey.admin-resource-editor #poststuff > .tab-content, html body.edit-page.cat-survey.admin-resource-editor #poststuff > .tab-content > .tab-pane {
   background: transparent;
 }
@@ -4270,22 +4263,9 @@ html body.edit-page.cat-survey.admin-resource-editor #survey-settings #content-s
 html body.edit-page.cat-survey.admin-resource-editor #survey-questions > .survey-with-tools {
   margin-top: 0;
 }
-html body.edit-page.cat-survey.admin-resource-editor .survey-outline, html body.edit-page.cat-survey.admin-resource-editor .survey-outline-controls, html body.edit-page.cat-survey.admin-resource-editor #admin-survey-questions li.block {
+html body.edit-page.cat-survey.admin-resource-editor .survey-tools, html body.edit-page.cat-survey.admin-resource-editor .survey-question-column > .survey-column-header, html body.edit-page.cat-survey.admin-resource-editor .survey-outline, html body.edit-page.cat-survey.admin-resource-editor .survey-outline-controls, html body.edit-page.cat-survey.admin-resource-editor #admin-survey-questions li.block {
   border-color: transparent;
   border-radius: 10px;
-}
-html body.edit-page.cat-survey.admin-resource-editor #referrers {
-  background: #fff;
-  border-radius: 10px;
-  margin: 0 0 15px;
-  padding-inline: 15px;
-}
-html body.edit-page.cat-survey.admin-resource-editor #connections {
-  background: #fff;
-  border: 0;
-  border-radius: 10px;
-  margin: 0 0 15px 15px;
-  padding-inline: 15px;
 }
 
 /* Settings: boxes in pairs (Answering + Filling in, Maximum submissions + Show after submit, Progress + Test pass), Handling across the full width, some space on the right. */
@@ -4333,9 +4313,6 @@ html body.edit-page.cat-survey.admin-resource-editor #poststuff #survey-basics >
 }
 html body.edit-page.cat-survey.admin-resource-editor #poststuff #survey-basics > .edit-article-context:not(:has(span > *, > :not(span))) + .widget {
   padding-top: 16px;
-}
-html body.edit-page.cat-survey.admin-resource-editor #poststuff #survey-basics > .edit-article-context:not(:has(span > *, > :not(span))) + .widget .field-title {
-  margin-bottom: 6px;
 }
 
 @container survey-questions (max-width: 39.99rem) {

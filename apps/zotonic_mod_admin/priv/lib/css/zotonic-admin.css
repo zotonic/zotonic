@@ -1805,10 +1805,6 @@ div + .admin-edit-no-features {
   --edit-accent: color-mix(in srgb, var(--bs-primary, #009edb) 72%, var(--z-admin-text));
   --edit-tint: color-mix(in srgb, var(--bs-primary, #009edb) 10%, var(--z-admin-surface));
   --edit-line: color-mix(in srgb, var(--z-admin-text) 12%, var(--z-admin-surface));
-  --edit-side: color-mix(in srgb, var(--z-admin-text-muted) 7%, var(--z-admin-surface));
-}
-.admin-resource-editor:has(.edit-ready:not([data-edit-view=tools])) {
-  background-color: var(--z-admin-surface);
 }
 .admin-resource-editor .admin-container {
   margin-top: 50px;
@@ -1820,7 +1816,7 @@ div + .admin-edit-no-features {
   align-items: center;
   gap: 8px;
   padding-inline: 0 var(--edit-gutter);
-  background: var(--z-admin-surface);
+  background: var(--z-admin-bg);
   border-bottom: 1px solid var(--z-admin-table-border);
 }
 .admin-resource-editor #edit_admin_header :is(.edit-back, .dropdown-toggle, .edit-details-jump, .edit-revisions a):hover, .admin-resource-editor #edit_admin_header :is(.edit-back, .dropdown-toggle, .edit-details-jump, .edit-revisions a):focus-visible,
@@ -1978,8 +1974,11 @@ div + .admin-edit-no-features {
   color: var(--note-ink);
   background: var(--note-bg);
 }
-.admin-resource-editor .edit-masthead #rsc-note-btn > :not(.fa-file-text-o), .admin-resource-editor .edit-masthead .edit-note-toggle {
+.admin-resource-editor .edit-masthead #rsc-note-btn > :not(.fa-file-text-o, .edit-note-add), .admin-resource-editor .edit-masthead .edit-note-toggle {
   display: none;
+}
+.admin-resource-editor .edit-masthead .edit-note-add {
+  display: block;
 }
 .admin-resource-editor #admin-rsc-note {
   --note-bg: color-mix(in srgb, #ffb020 12%, var(--z-admin-surface));
@@ -2098,7 +2097,8 @@ div + .admin-edit-no-features {
   padding-top: 4px;
 }
 .admin-resource-editor .edit-article-context + #edit-basics .field-title {
-  padding: 0;
+  min-height: 0;
+  padding: 0 0 4px;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -2291,7 +2291,7 @@ div + .admin-edit-no-features {
   position: absolute;
   top: 100%;
   inset-inline-end: 0;
-  width: min(620px, 100%);
+  width: min(680px, 100%);
   max-height: 55dvh;
   overflow: auto;
   background: var(--z-admin-surface);
@@ -2346,23 +2346,23 @@ div + .admin-edit-no-features {
   inset-inline-end: 28px;
 }
 .admin-resource-editor .edit-ready:not([data-edit-view=tools]) .rscform-columns {
-  gap: 0;
+  gap: 15px;
   padding-top: 0;
-  background: var(--z-admin-surface);
 }
 .admin-resource-editor .edit-ready:not([data-edit-view=tools]) .rscform-columns #sidebar {
-  gap: 0;
+  gap: 15px;
 }
 .admin-resource-editor .edit-ready #translation-tabs {
   margin: 0;
-  background: var(--z-admin-surface);
+  background: var(--z-admin-bg);
 }
 .admin-resource-editor .edit-ready #translation-tabs .language-tabs {
   border-color: var(--edit-line);
   font-size: 0.93em;
 }
-.admin-resource-editor .edit-ready #translation-tabs .language-tabs > li > a {
+.admin-resource-editor .edit-ready #translation-tabs .language-tabs > li > a, .admin-resource-editor .edit-ready #translation-tabs .language-tabs > li.active > a {
   padding-inline: var(--edit-gutter);
+  background: transparent;
 }
 .admin-resource-editor .edit-ready #translation-tabs .language-tabs li.active > a {
   border-bottom-color: var(--edit-accent);
@@ -2374,13 +2374,12 @@ div + .admin-edit-no-features {
 .admin-resource-editor .edit-ready #translation-tabs .language-tabs li:has(.translation-action-label) a {
   color: var(--z-admin-text-muted);
 }
-.admin-resource-editor .edit-ready #poststuff > .widget {
-  margin-bottom: 0;
-  border: 0;
-  border-radius: 0;
+.admin-resource-editor .edit-ready #poststuff > .edit-article-context {
+  margin-top: 15px;
 }
-.admin-resource-editor .edit-ready #poststuff > .widget:not(#edit-basics) {
-  border-top: 1px solid var(--edit-line);
+.admin-resource-editor .edit-ready #poststuff > .widget {
+  margin-bottom: 15px;
+  border: 0;
 }
 .admin-resource-editor .edit-ready #poststuff > .widget > .widget-header {
   font-size: 1em;
@@ -2390,7 +2389,10 @@ div + .admin-edit-no-features {
   background: transparent;
 }
 .admin-resource-editor .edit-ready #connections, .admin-resource-editor .edit-ready #referrers {
+  margin-bottom: 15px;
   padding-inline: 16px;
+  background: var(--z-admin-surface);
+  border-radius: 10px;
 }
 .admin-resource-editor .edit-ready #connections > h3, .admin-resource-editor .edit-ready #referrers > h3 {
   margin: 0;
@@ -2418,10 +2420,6 @@ div + .admin-edit-no-features {
 }
 .admin-resource-editor .edit-ready #connections > .widget > .widget-content > .form-group:first-child .btn:hover, .admin-resource-editor .edit-ready #referrers > .widget > .widget-content > .form-group:first-child .btn:hover {
   text-decoration: underline;
-}
-.admin-resource-editor .edit-ready #connections {
-  background: var(--edit-side);
-  border-inline-start: 1px solid var(--edit-line);
 }
 .admin-resource-editor .edit-ready #connections > h3 {
   position: relative;
@@ -2604,17 +2602,131 @@ div + .admin-edit-no-features {
   white-space: nowrap;
   pointer-events: none;
 }
-.admin-resource-editor .edit-dates [data-timezone-jump] {
+.admin-resource-editor .edit-timezone-same {
+  vertical-align: -3px;
+}
+.admin-resource-editor .is-other-timezone .edit-timezone-same, .admin-resource-editor .edit-timezone-line:not(.is-other-timezone) .edit-timezone-other {
+  display: none;
+}
+.admin-resource-editor #edit-access select[name=privacy] {
+  width: auto;
+  max-width: 100%;
+}
+.admin-resource-editor #edit-timezone #rsc-tz {
+  width: 40%;
+  min-width: min(240px, 100%);
+}
+.admin-resource-editor .edit-dates [data-timezone-jump], .admin-resource-editor #sidebar-pub-period [data-timezone-jump] {
   padding: 0;
   vertical-align: baseline;
+  text-decoration: none;
+}
+.admin-resource-editor .edit-dates [data-timezone-jump] .rsc-timezone, .admin-resource-editor #sidebar-pub-period [data-timezone-jump] .rsc-timezone {
   text-decoration: underline;
 }
-.admin-resource-editor .edit-dates .date-range .row {
+.admin-resource-editor .edit-dates [data-timezone-jump] .fa, .admin-resource-editor #sidebar-pub-period [data-timezone-jump] .fa {
+  margin-inline-start: 4px;
+}
+.admin-resource-editor .edit-dates .widget-content, .admin-resource-editor #sidebar-pub-period .widget-content {
+  container: date-range/inline-size;
+}
+.admin-resource-editor .edit-dates .form-control, .admin-resource-editor .edit-dates .input-group-text, .admin-resource-editor #sidebar-pub-period .form-control, .admin-resource-editor #sidebar-pub-period .input-group-text {
+  height: 38px;
+  border: 1px solid var(--bs-border-color);
+  box-shadow: none;
+}
+.admin-resource-editor .edit-dates .form-control, .admin-resource-editor #sidebar-pub-period .form-control {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--z-admin-surface);
+}
+.admin-resource-editor .edit-dates .form-control:focus, .admin-resource-editor #sidebar-pub-period .form-control:focus {
+  border-color: color-mix(in srgb, var(--bs-primary) 50%, var(--z-admin-surface));
+  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--bs-primary) 25%, transparent);
+}
+.admin-resource-editor .edit-dates .date-range-fields, .admin-resource-editor #sidebar-pub-period .date-range-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 760px;
+}
+.admin-resource-editor .edit-dates .date-range-fields .input-group, .admin-resource-editor #sidebar-pub-period .date-range-fields .input-group {
+  flex: 1 1 0;
+  flex-wrap: nowrap;
+}
+.admin-resource-editor .edit-dates .date-range-fields .input-group > *, .admin-resource-editor #sidebar-pub-period .date-range-fields .input-group > * {
+  border-radius: 0;
+}
+.admin-resource-editor .edit-dates .date-range-fields .input-group > .form-control, .admin-resource-editor #sidebar-pub-period .date-range-fields .input-group > .form-control {
+  flex: 2 1 0;
+  width: auto;
+  min-width: 0;
+  margin-inline-start: -1px;
+}
+.admin-resource-editor .edit-dates .date-range-fields .input-group > [type=date], .admin-resource-editor #sidebar-pub-period .date-range-fields .input-group > [type=date] {
+  flex-grow: 3;
+}
+.admin-resource-editor .edit-dates .date-range-fields .input-group > :first-child, .admin-resource-editor #sidebar-pub-period .date-range-fields .input-group > :first-child {
+  border-start-start-radius: 6px;
+  border-end-start-radius: 6px;
+}
+.admin-resource-editor .edit-dates .date-range-fields .input-group > :last-child, .admin-resource-editor .edit-dates .date-range-fields .input-group > [type=date]:has(+ :disabled), .admin-resource-editor #sidebar-pub-period .date-range-fields .input-group > :last-child, .admin-resource-editor #sidebar-pub-period .date-range-fields .input-group > [type=date]:has(+ :disabled) {
+  border-start-end-radius: 6px;
+  border-end-end-radius: 6px;
+}
+.admin-resource-editor .edit-dates .date-range-fields .input-group > .date, .admin-resource-editor #sidebar-pub-period .date-range-fields .input-group > .date {
+  align-self: center;
+  padding-inline: 10px;
+}
+.admin-resource-editor .edit-dates .date-range-fields .input-group-text, .admin-resource-editor #sidebar-pub-period .date-range-fields .input-group-text {
+  justify-content: center;
+  min-width: 40px;
+  padding: 0 10px;
+  background: var(--bs-tertiary-bg);
+  color: var(--z-admin-text-muted);
+  font-size: 1em;
+}
+@container date-range (min-width: 590px) {
+  .admin-resource-editor .edit-dates .date-range-fields, .admin-resource-editor #sidebar-pub-period .date-range-fields {
+    flex-direction: row;
+    gap: 0;
+  }
+  .admin-resource-editor .edit-dates .date-range-fields .input-group:not(:last-child) > :is(:last-child, [type=date]), .admin-resource-editor #sidebar-pub-period .date-range-fields .input-group:not(:last-child) > :is(:last-child, [type=date]) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .admin-resource-editor .edit-dates .date-range-fields .input-group:only-child, .admin-resource-editor #sidebar-pub-period .date-range-fields .input-group:only-child {
+    max-width: 50%;
+  }
+  .admin-resource-editor .edit-dates .date-range-fields .input-group:not(:first-child), .admin-resource-editor #sidebar-pub-period .date-range-fields .input-group:not(:first-child) {
+    margin-inline-start: -1px;
+  }
+  .admin-resource-editor .edit-dates .date-range-fields .input-group:not(:first-child) > :first-child, .admin-resource-editor #sidebar-pub-period .date-range-fields .input-group:not(:first-child) > :first-child {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+}
+.admin-resource-editor .edit-dates .date-range-options, .admin-resource-editor #sidebar-pub-period .date-range-options {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+  margin-top: 12px;
 }
-.admin-resource-editor .edit-dates .date-range .row > div {
-  flex: 1 1 255px;
+.admin-resource-editor .edit-dates .date-range-options .form-check, .admin-resource-editor #sidebar-pub-period .date-range-options .form-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+.admin-resource-editor .edit-dates .date-range-options .form-check-input, .admin-resource-editor #sidebar-pub-period .date-range-options .form-check-input {
+  float: none;
+  margin: 0;
+}
+.admin-resource-editor .edit-dates .date-range-options .help-block, .admin-resource-editor #sidebar-pub-period .date-range-options .help-block {
+  margin: 0;
 }
 .admin-resource-editor #translation-tabs .language-tabs {
   display: flex;

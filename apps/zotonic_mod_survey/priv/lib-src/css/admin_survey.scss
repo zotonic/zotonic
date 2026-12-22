@@ -1802,16 +1802,9 @@ body.edit-page.cat-survey #translation-tabs { padding-top: 10px; }
 }
 
 /* Survey edit page looks like the dashboard: gray page, white boxes with rounded corners. */
-$survey-page-gray: #f2f1f0;
-// Higher specificity than the editor's own .admin-resource-editor:has(.edit-ready) surface rules.
+// The gray page and the white connection boxes come from mod_admin, for all categories (_edit-layout.scss).
 html body.edit-page.cat-survey.admin-resource-editor {
-    background: $survey-page-gray;
-    // The language tabs are sticky: gray like the page, so the questions do not show through above the Page bar.
-    #translation-tabs { background: $survey-page-gray; }
-    .edit-masthead, .edit-toolbar, .rscform-columns, #poststuff,
-    #poststuff > .tab-content, #poststuff > .tab-content > .tab-pane {
-        background: transparent;
-    }
+    #poststuff > .tab-content, #poststuff > .tab-content > .tab-pane { background: transparent; }
     #poststuff > .nav-tabs > li.active > a { background: #fff; }
     // Description and Settings: every widget is a white rounded box.
     // Only the boxes directly in a tab: a widget inside a question keeps the question's own (gray-column) background.
@@ -1832,18 +1825,9 @@ html body.edit-page.cat-survey.admin-resource-editor {
     // Questions: the outline and the questions touch the Questions tab, like the Results boxes.
     #survey-questions > .survey-with-tools { margin-top: 0; }
     // Questions: outline, toolbar and question boxes.
-    .survey-outline, .survey-outline-controls, #admin-survey-questions li.block {
+    .survey-tools, .survey-question-column > .survey-column-header, .survey-outline, .survey-outline-controls, #admin-survey-questions li.block {
         border-color: transparent;
         border-radius: 10px;
-    }
-    // Connections and incoming connections: white boxes on the gray.
-    #referrers { background: #fff; border-radius: 10px; margin: 0 0 15px; padding-inline: 15px; }
-    #connections {
-        background: #fff;
-        border: 0;
-        border-radius: 10px;
-        margin: 0 0 15px 15px;
-        padding-inline: 15px;
     }
 }
 
@@ -1880,7 +1864,7 @@ html body.edit-page.cat-survey.admin-resource-editor #poststuff label:has(> inpu
 }
 
 /* Under the survey tabs: no empty picture/collection strip. It shows the page picture, authoritative info and collections; hide it when there's none. */
-html body.edit-page.cat-survey.admin-resource-editor #poststuff #survey-basics > .edit-article-context:not(:has(span > *, > :not(span))) { display: none; + .widget { padding-top: 16px; .field-title { margin-bottom: 6px; } } }
+html body.edit-page.cat-survey.admin-resource-editor #poststuff #survey-basics > .edit-article-context:not(:has(span > *, > :not(span))) { display: none; + .widget { padding-top: 16px; } }
 
 // A narrow question list: the gray options column moves under the question. That whole
 // section stays gray, edge to edge and down to the bottom of the question.

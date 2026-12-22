@@ -18,26 +18,25 @@
 {% block widget_id %}sidebar-pub-period{% endblock %}
 
 {% block widget_content %}
-<p class="help-block" {% if not id.tz or id.tz == m.req.timezone %}style="display:none"{% endif %}>
-    <i class="fa fa-exclamation-triangle"></i>
-    {_ Showing dates in _}: <b class="rsc-timezone">{{ id.tz|escape }}</b>
-</p>
 <fieldset>
-    <div class="row">
-        <div class="col-sm-6">
-            <div class="form-group">
-                <label class="control-label">{_ Visible from _}</label>
-                <div>
-                    {% include "_edit_date.tpl" date=id.publication_start name="publication_start" is_end=0 is_editable=id.is_editable timezone=id.tz %}
-                </div>
+    <div class="form-group">
+        <label class="control-label">{_ Visible _}</label>
+        <div class="date-range-fields">
+            <div class="input-group">
+                <span class="input-group-text" title="{_ Visible from _}"><span class="fa fa-calendar" aria-hidden="true"></span></span>
+                {% include "_edit_date.tpl"
+                    date=id.publication_start name="publication_start" is_end=0
+                    is_editable=id.is_editable timezone=id.tz
+                    class="form-control" date_label=_"Visible from" time_label=_"Start time"
+                %}
             </div>
-        </div>
-        <div class="col-sm-6">
-            <div class="form-group">
-                <label class="control-label">{_ Visible till _}</label>
-                <div>
-                    {% include "_edit_date.tpl" date=id.publication_end name="publication_end" is_end=1 is_editable=id.is_editable timezone=id.tz %}
-                </div>
+            <div class="input-group">
+                <span class="input-group-text" title="{_ Visible till _}">{_ to _}</span>
+                {% include "_edit_date.tpl"
+                    date=id.publication_end name="publication_end" is_end=1
+                    is_editable=id.is_editable timezone=id.tz
+                    class="form-control" date_label=_"Visible till" time_label=_"End time"
+                %}
             </div>
         </div>
     </div>
@@ -45,10 +44,19 @@
     {% block org_pubdate %}
         <div class="form-group">
             <label class="control-label">{_ Publication date of original article _}</label>
-            <div>
-                {% include "_edit_date.tpl" date=id.org_pubdate name="org_pubdate" is_end=0 is_editable=id.is_editable timezone=id.tz %}
+            <div class="date-range-fields">
+                <div class="input-group">
+                    <span class="input-group-text"><span class="fa fa-calendar" aria-hidden="true"></span></span>
+                    {% include "_edit_date.tpl"
+                        date=id.org_pubdate name="org_pubdate" is_end=0
+                        is_editable=id.is_editable timezone=id.tz
+                        class="form-control" date_label=_"Publication date of original article" time_label=_"Time"
+                    %}
+                </div>
             </div>
         </div>
     {% endblock %}
 </fieldset>
+
+{% include "_admin_edit_timezone_line.tpl" %}
 {% endblock %}

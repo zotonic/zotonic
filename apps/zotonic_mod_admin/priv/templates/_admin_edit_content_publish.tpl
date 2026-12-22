@@ -111,7 +111,10 @@
             </div>
             {% if not id.is_a.meta %}
                 {% include "_admin_edit_content_pub_period.tpl" show_opened %}
-                {% optional include "_admin_edit_content_timezone.tpl" %}
+                {# Opened with the pen after the time zone. #}
+                <div id="edit-timezone" hidden>
+                    {% optional include "_admin_edit_content_timezone.tpl" noheader %}
+                </div>
             {% endif %}
         </div>
         <div id="edit-access" class="edit-popover" hidden>

@@ -32,52 +32,43 @@
 {% endblock %}
 
 {% block widget_content_nolang_before %}
-{% with id.is_editable and m.modules.active.mod_l10n as can_set_timezone %}
-    <p class="help-block" {% if not can_set_timezone and (not id.tz or id.tz == m.req.timezone) %}style="display:none"{% endif %}>
-        {% if id.tz and id.tz /= m.req.timezone %}
-            <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
-        {% endif %}
-        {_ Showing dates in _}:
-        {% if can_set_timezone %}
-            <button type="button" class="btn btn-link rsc-timezone" data-timezone-jump
-                    aria-controls="edit-period" title="{_ Change time zone _}">{{ id.tz|default:m.req.timezone|escape }}</button>
-        {% else %}
-            <b class="rsc-timezone">{{ id.tz|escape }}</b>
-        {% endif %}
-    </p>
-{% endwith %}
-
 <div class="date-range">
-    <fieldset>
-        <div class="checkbox">
-            <label>
-                <input name="date_is_all_day" {% if not id.is_editable %}disabled{% endif %} id="{{ #all_day }}" type="checkbox" {% if id.date_is_all_day %}checked{% endif %}> {_ All day _}
-            </label>
+    <div class="date-range-fields">
+        <div class="input-group">
+            <span class="input-group-text" title="{_ Start date _}"><span class="fa fa-calendar" aria-hidden="true"></span></span>
+            {% include "_edit_date.tpl"
+                date=id.date_start name="date_start" is_end=0
+                date_is_all_day=id.date_is_all_day is_editable=id.is_editable timezone=id.tz
+                class="form-control" date_label=_"Start date" time_label=_"Start time"
+            %}
         </div>
+        <div class="input-group">
+            <span class="input-group-text">{_ to _}</span>
+            {% include "_edit_date.tpl"
+                date=id.date_end name="date_end" is_end=1
+                date_is_all_day=id.date_is_all_day is_editable=id.is_editable timezone=id.tz
+                class="form-control" date_label=_"End date" time_label=_"End time"
+            %}
+        </div>
+    </div>
 
-        {% javascript %}
-            $("#{{ #all_day }}").on('change', function() {
-                const $times = $(this).closest('.date-range').find("input[type='time']");
-                if ($(this).is(":checked"))
-                    $times.hide().val('').attr('disabled', 'disabled');
-                else
-                    $times.show().removeAttr('disabled');
-            });
-        {% endjavascript %}
-        <div class="row">
-            <div class="col-sm-6">
-                <label class="control-label">{_ Start date _}</label>
-                <div>
-                    {% include "_edit_date.tpl" date=id.date_start name="date_start" is_end=0 date_is_all_day=id.date_is_all_day is_editable=id.is_editable timezone=id.tz %}
-                </div>
-            </div>
-            <div class="col-sm-6">
-                <label class="control-label">{_ Till _}</label>
-                <div>
-                    {% include "_edit_date.tpl" date=id.date_end name="date_end" is_end=1 date_is_all_day=id.date_is_all_day  is_editable=id.is_editable timezone=id.tz %}
-                </div>
-            </div>
+    <div class="date-range-options">
+        <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" name="date_is_all_day" id="{{ #all_day }}"
+                {% if not id.is_editable %}disabled{% endif %} {% if id.date_is_all_day %}checked{% endif %}>
+            <label class="form-check-label" for="{{ #all_day }}">{_ All day _}</label>
         </div>
-    </fieldset>
+        {% include "_admin_edit_timezone_line.tpl" %}
+    </div>
+
+    {% javascript %}
+        $("#{{ #all_day }}").on('change', function() {
+            const $times = $(this).closest('.date-range').find("input[type='time']");
+            if ($(this).is(":checked"))
+                $times.hide().val('').attr('disabled', 'disabled');
+            else
+                $times.show().removeAttr('disabled');
+        });
+    {% endjavascript %}
 </div>
 {% endblock %}
