@@ -104,17 +104,21 @@
                             <td>{{ id.modified|date:_"d M Y, H:i" }}</td>
                             <td>
                                 <div class="pull-right buttons">
-                                    {% if is_users_editable and id != 1 %}
+                                    {% if user_info.username or m.identity[id].is_user %}
+                                        {% if m.admin_identity.can_view_account[id] %}
+                                            <a href="{% url admin_user_account id=id %}" class="btn btn-default btn-xs">{_ Manage account _}</a>
+                                        {% endif %}
+                                    {% elseif is_users_editable and id != 1 and id.is_editable %}
                                         {% button class="btn btn-default btn-xs"
-                                                  action={dialog_set_username_password id=id on_delete={slide_fade_out target=#tr.id}}
-                                                  text=_"set username / password"
+                                                  action={dialog_set_username_password id=id}
+                                                  text=_"Create account…"
                                         %}
                                     {% endif %}
                                     <a href="{% url admin_edit_rsc id=id %}" class="btn btn-default btn-xs">{_ edit _}</a>
                                 </div>
                             </td>
                         </tr>
-                        {% wire id=#tr.id|append:" td" action={dialog_edit_basics id=id target=undefined} %}
+                        {% wire id=#tr.id|append:" td:not(:last-child)" action={dialog_edit_basics id=id target=undefined} %}
                     {% endwith %}
                     {% empty %}
                         <tr>

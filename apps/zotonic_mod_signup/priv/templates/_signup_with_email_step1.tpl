@@ -4,6 +4,7 @@
         delegate=`controller_signup`
 %}
 <form id="signup_form" method="post" action="postback">
+    {% all include "_signup_credential_preference.tpl" form_id="signup_form" %}
     {% if page == '#reload' %}
         <input type="hidden" name="signup_page" value="">
         {% javascript %}

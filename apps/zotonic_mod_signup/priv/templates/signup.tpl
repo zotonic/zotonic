@@ -5,6 +5,7 @@
 {% block html_head_extra %}
 	{% inherit %}
 	{% lib
+	    "css/z.icons.css"
 	    "css/logon.css"
 	%}
 {% endblock %}

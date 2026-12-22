@@ -37,7 +37,7 @@ Available Model API Paths
 | `get` | `/+user/is_allowed_reset/...` | Return whether the current user may reset 2FA for user `+user` (self or admin-identity edit rights). |
 | `get` | `/mode/...` | Return site-wide 2FA mode from `mod_auth2fa.mode` (`0=optional`, `1=ask`, `2=required`, `3=forced`). |
 | `get` | `/user_mode/...` | Return effective 2FA mode for the current user (site mode combined with ACL user-group `acl_2fa` settings). |
-| `get` | `/session_mode/...` | Return effective 2FA mode for the current session; only username/password and autologon-cookie sessions enforce user mode. |
+| `get` | `/session_mode/...` | Return effective 2FA mode for the current session; local password, passkey and autologon-cookie sessions enforce user mode. |
 | `get` | `/clock_check` | Return clock skew report for payload timestamp (`delta`, `delta_abs`, `delta_acceptable`, `is_ok`). No further lookups. |
 | `get` | `/clock_check/+timestamp/...` | Return clock skew report for explicit `+timestamp` (`delta`, `delta_abs`, `delta_acceptable`, `is_ok`). |
 
@@ -68,6 +68,9 @@ Available Model API Paths
     new_totp_image_url/2,
 
     totp_disable/2,
+    remove_totp/2,
+    passkey_enrollment/2,
+    enroll/4,
     totp_set/3
 
 ]).
@@ -165,9 +168,10 @@ is_allowed_reset(undefined, _Context) ->
 is_allowed_reset(1, Context) ->
     z_acl:user(Context) =:= 1;
 is_allowed_reset(UserId, Context) ->
-    (z_acl:user(Context) =:= UserId)
-    orelse (z_acl:rsc_editable(UserId, Context)
-            andalso z_acl:is_allowed(use, mod_admin_identity, Context)).
+    case z_acl:user(Context) of
+        UserId -> user_mode(Context) < 2;
+        _ -> m_authentication:can_admin_recover(UserId, Context)
+    end.
 
 %% @doc Check if for this session the TOTP dialog has been shown.
 -spec set_totp_requested(Context) -> ok | {error, Reason} when
@@ -198,13 +202,15 @@ mode(Context) ->
         _ -> 0
     end.
 
-%% @doc Check the totp mode for the current session of the user. Only if the
-%% session is authenticated using username_pw we will enforce the 2FA code.
+%% @doc Apply the site and group enrollment policy to all local logins.
 %% 0 = optional, 1 = ask, 2 = required, 3 = forced
 -spec session_mode( z:context() ) -> 0 | 1 | 2 | 3.
 session_mode(Context) ->
     case auth_service(Context) of
         <<"username_pw">> -> user_mode(Context);
+        <<"signup_passkey">> -> user_mode(Context);
+        <<"passkey">> -> user_mode(Context);
+        <<"username_pw_passkey">> -> user_mode(Context);
         <<"autologon_cookie">> -> user_mode(Context);
         _ -> 0
     end.
@@ -251,6 +257,20 @@ user_group_mode(Context) ->
             0
     end.
 
+%% The event handler checks permission and fresh proof. Administrative
+%% recovery must invalidate sessions even without the passkey module.
+-spec remove_totp(pos_integer(), z:context()) -> ok.
+remove_totp(User, Context) ->
+    case z_acl:user(Context) of
+        User -> totp_disable(User, Context);
+        _ ->
+            ok = z_db:transaction(fun(Ctx) ->
+                ok = totp_disable(User, Ctx),
+                z_auth_generation:invalidate(User, Ctx)
+            end, Context),
+            z_notifier:notify_sync({auth_recovered, User, totp}, Context)
+    end.
+
 %% @doc Remove the totp tokens and disable totp for the user
 -spec totp_disable(UserId, Context) -> ok when
     UserId :: m_rsc:resource_id(),
@@ -265,18 +285,30 @@ totp_disable(UserId, Context) ->
     m_identity:delete_by_type(UserId, ?TOTP_IDENTITY_TYPE, Context).
 
 %% @doc Set the totp token for the user
--spec totp_set(UserId, Secret, Context) -> ok | {error, already_set} when
-    UserId :: m_rsc:resource_id(),
-    Secret :: binary(),
-    Context :: z:context().
+-spec totp_set(pos_integer(), binary(), z:context()) -> ok | {error, already_set}.
 totp_set(UserId, Secret, Context) ->
-    case is_totp_enabled(UserId, Context) of
-        true ->
-            {error, already_set};
-        false ->
-            {ok, _} = set_user_secret(UserId, Secret, Context),
-            ok
-    end.
+    set_user_secret(UserId, Secret, <<>>, Context).
+
+%% The QR secret is sent only to the browser that proved possession.
+%% The second assertion must match the account and browser session.
+-spec passkey_enrollment(pos_integer(), z:context()) -> {error, term()}.
+passkey_enrollment(User, Context) ->
+    {ok, Sid} = z_context:session_id(Context),
+    {ok, {Image, Secret}} = new_totp_image_url(z_acl:logon(User, Context)),
+    Value = {passkey_totp, User, crypto:hash(sha256, Sid), z_auth_generation:snapshot(Context), Secret},
+    Token = z_crypto:encode_value_expire(Value, z_datetime:next_minute(calendar:universal_time(), 5), Context),
+    {error, {set_passcode, #{image => Image, enrollment => Token, secret => z_auth2fa_base32:encode(Secret)}}}.
+
+%% Save the test code's step together with the secret. It cannot then
+%% authenticate a second request, even immediately after enrollment.
+-spec enroll(pos_integer(), binary(), binary(), z:context()) -> ok | {error, term()}.
+enroll(User, Secret, Code, Context) when byte_size(Secret) =:= 20, is_binary(Code) ->
+    case matching_step(Secret, Code) of
+        undefined -> {error, passcode};
+        Step -> set_user_secret(User, Secret, integer_to_binary(Step), Context)
+    end;
+enroll(_, _, _, _) ->
+    {error, passcode}.
 
 %% @doc Generate a new totp QR code and secret, do not save it.
 -spec new_totp_image_url(Context) -> {ok, {Url, Secret}} when
@@ -343,8 +375,17 @@ url_encode(S) ->
 is_valid_totp(UserId, Code, Context) when is_integer(UserId), is_binary(Code) ->
     case m_identity:get_rsc_by_type(UserId, ?TOTP_IDENTITY_TYPE, Context) of
         [Idn] ->
-            Passcode = proplists:get_value(propb, Idn),
-            is_valid_totp_test(Passcode, Code);
+            %% prop1 stores the highest accepted step on this identity.
+            %% A replacement secret has a different row id. Concurrent
+            %% submissions for the same step can update only one row once.
+            case matching_step(proplists:get_value(propb, Idn), Code) of
+                undefined -> false;
+                Step ->
+                    1 =:= z_db:q("update identity set prop1=($2::bigint)::text
+                                  where id=$1 and rsc_id=$3 and type='auth2fa_totp'
+                                    and coalesce(nullif(prop1,'')::bigint,-1) < $2::bigint",
+                                 [proplists:get_value(id, Idn), Step, UserId], Context)
+            end;
         [] ->
             false
     end.
@@ -354,33 +395,39 @@ is_valid_totp(UserId, Code, Context) when is_integer(UserId), is_binary(Code) ->
     Secret :: binary(),
     Code :: string() | binary() | integer().
 is_valid_totp_test(Secret, Code) ->
-    {A, B, C} = totp(Secret, ?TOTP_PERIOD),
-    case z_string:trim(z_convert:to_binary(Code)) of
-        A -> true;
-        B -> true;
-        C -> true;
-        _ -> false
+    matching_step(Secret, z_convert:to_binary(Code)) =/= undefined.
+
+matching_step(Secret, Code) ->
+    T = z_datetime:timestamp() div ?TOTP_PERIOD,
+    Input = z_string:trim(Code),
+    case [N || N <- [T + 1, T, T - 1], hotp(Secret, N) =:= Input] of
+        [Step | _] -> Step;
+        [] -> undefined
     end.
 
-set_user_secret(UserId, Passcode, Context) ->
-    F = fun(Ctx) ->
-        totp_disable(UserId, Context),
-        Props = [
-            {propb, {term, Passcode}}
-        ],
-        m_identity:insert(UserId, ?TOTP_IDENTITY_TYPE, <<>>, Props, Ctx),
-        ?LOG_INFO(#{
-            in => zotonic_mod_auth2fa,
-            text => <<"2FA code added for user">>,
-            for_user_id => UserId,
-            by_user_id => z_acl:user(Context)
-        }),
-        {ok, Passcode}
-    end,
-    z_db:transaction(F, Context).
+set_user_secret(User, Secret, Step, Context) ->
+    Generation = z_auth_generation:snapshot(Context),
+    Result = z_db:transaction(fun(Ctx) ->
+        maybe
+            ok ?= z_auth_generation:guard(User, Generation, Ctx),
+            false ?= is_totp_enabled(User, Ctx),
+            Props = [{propb, {term, Secret}}, {prop1, Step}],
+            {ok, _} ?= m_identity:insert(User, ?TOTP_IDENTITY_TYPE, <<>>, Props, Ctx),
+            ok
+        else
+            _ -> {rollback, already_set}
+        end
+    end, Context),
+    case Result of
+        ok ->
+            ?LOG_INFO(#{in => zotonic_mod_auth2fa, text => <<"2FA code added for user">>,
+                        for_user_id => User, by_user_id => z_acl:user(Context)}),
+            ok;
+        {rollback, _} -> {error, already_set}
+    end.
 
 new_secret() ->
-    crypto:hash(sha, z_ids:id(32)).
+    crypto:strong_rand_bytes(20).
 
 is_valid_secret(undefined) ->
     false;
@@ -445,12 +492,6 @@ get_pixels0(<<0:1, Bits/bits>>, Acc) ->
     get_pixels0(Bits, <<Acc/binary, White/binary>>);
 get_pixels0(<<>>, Acc) ->
     Acc.
-
-%% @doc Generate the three acceptable totp codes for the given key.
--spec totp( binary(), pos_integer() ) -> {binary(), binary(), binary()}.
-totp(Key, Period) ->
-    T = z_datetime:timestamp() div Period,
-    {hotp(Key, T - 1), hotp(Key, T), hotp(Key, T + 1)}.
 
 %% RFC-4226 "HOTP: An HMAC-Based One-Time Password Algorithm"
 %% See <http://tools.ietf.org/html/rfc4226>

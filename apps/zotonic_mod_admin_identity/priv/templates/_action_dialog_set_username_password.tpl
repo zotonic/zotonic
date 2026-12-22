@@ -10,16 +10,14 @@
 	    {% endif %}
     </p>
 
-    {% wire id=#form type="submit" postback="set_username_password" delegate=delegate %}
+    {% wire id=#form type="submit" postback={set_username_password id=id} delegate=delegate %}
     <form id="{{ #form }}" method="POST" action="postback" class="form">
-        <input type="hidden" name="id" value="{{ id }}" />
-
         {% include "_identity_password.tpl" %}
 
         <div class="modal-footer">
             {% if username and id != m.acl.user and id != 1 %}
                 {% button class="btn btn-danger pull-left" text=_"Delete Username"
-                          action={dialog_delete_username id=id}
+                          action={dialog_delete_username id=id on_success=on_delete}
                 %}
             {% endif %}
 	        {% button class="btn btn-default" action={dialog_close} text=_"Cancel" tag="a" %}

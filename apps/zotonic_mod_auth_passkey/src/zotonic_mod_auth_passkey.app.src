@@ -1,0 +1,17 @@
+{application, zotonic_mod_auth_passkey, [
+    {description, "WebAuthn passkeys for Zotonic"},
+    {vsn, {file, "../../VERSION"}},
+    {registered, []},
+    {applications, [
+        kernel, stdlib,
+        zotonic_core, erl_webauthn
+    ]},
+    {env, []},
+    {modules, []},
+    {maintainers, []},
+    {licenses, ["Apache-2.0"]},
+    {links, [
+        {"Website", "https://zotonic.com/"},
+        {"GitHub", "https://github.com/zotonic/zotonic"}
+    ]}
+]}.

@@ -26,10 +26,10 @@
 
         <!-- Show all signup SSO buttons -->
         <div id="signup-services">
-            <ul class="z-logon-external">
-                <li class="text-muted z-logon-extra-separator -first"><span>{_ or _}</span></li>
+            <div class="z-logon-external">
+                <div class="text-muted z-logon-extra-separator -first"><span>{_ or _}</span></div>
                 {% all include "_logon_extra.tpl" p=page is_signup %}
-            </ul>
+            </div>
         </div>
     </div>
 {% endif %}

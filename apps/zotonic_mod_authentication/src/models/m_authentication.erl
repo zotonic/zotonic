@@ -31,6 +31,7 @@ Available Model API Paths
 | --- | --- | --- |
 | `get` | `/authenticate/password/...` | Validate username/password and return auth payload with short-lived `auth.token` and `cookie.token` plus cookie exchange URL. |
 | `get` | `/password_min_length/...` | Return configured minimum password length (`mod_authentication.password_min_length`, default `8`). |
+| `get` | `/hide_session_ip_addresses/...` | Return whether session lists hide IP addresses for all viewers. |
 | `get` | `/is_one_step_logon/...` | Return site setting `mod_authentication.is_one_step_logon`. |
 | `get` | `/is_supported/rememberme/...` | Return whether remember-me authentication is supported (requires active database connection). |
 | `get` | `/status/...` | Return authentication status map with `is_authenticated`, `user_id`, `username`, language/timezone preferences, and auth options. |
@@ -46,6 +47,8 @@ Available Model API Paths
 
 -behaviour(zotonic_model).
 
+-define(RESET_TOKEN_MAXAGE, 48*3600).
+
 -export([
     m_get/3,
     m_post/3,
@@ -56,6 +59,10 @@ Available Model API Paths
 
     send_reminder/2,
     set_reminder_secret/2,
+    get_by_reminder_secret/2,
+    can_admin_recover/2,
+    confirm_admin_recovery/3,
+    reauthenticate/2,
 
     auth_token/2,
     cookie_token/2,
@@ -88,6 +95,8 @@ m_get([ <<"password_min_length">> | Rest ], _Msg, Context) ->
         N -> z_convert:to_integer(N)
     end,
     {ok, {Len, Rest}};
+m_get([ <<"hide_session_ip_addresses">> | Rest ], _Msg, Context) ->
+    {ok, {z_auth:hide_session_ip_addresses(Context), Rest}};
 m_get([ <<"is_one_step_logon">> | Rest ], _Msg, Context) ->
     IsOneStep = m_config:get_boolean(mod_authentication, is_one_step_logon, Context),
     {ok, {IsOneStep, Rest}};
@@ -261,7 +270,7 @@ handle_auth_confirm(Auth, Url, Context) ->
                 in => zotonic_mod_authentication,
                 result => error,
                 reason => no_auth,
-                auth => Auth
+                service => Auth#auth_validated.service
             }),
             {error, nohandler};
         {ok, UserId} ->
@@ -282,7 +291,7 @@ handle_auth_confirm(Auth, Url, Context) ->
                         in => zotonic_mod_authentication,
                         result => error,
                         reason => Reason,
-                        auth => Auth
+                        service => Auth#auth_validated.service
                     }),
                     Err
             end;
@@ -292,7 +301,7 @@ handle_auth_confirm(Auth, Url, Context) ->
                 in => zotonic_mod_authentication,
                 result => error,
                 reason => Reason,
-                auth => Auth
+                service => Auth#auth_validated.service
             }),
             {error, signup}
     end.
@@ -330,8 +339,65 @@ auth_checked(Username, IsAccepted, Context) when is_binary(Username) ->
     z_notifier:first(#auth_checked{ username = Username, is_accepted = IsAccepted }, Context).
 
 
-%% @doc Send password reminders to everybody with the given email address in one of their
-%% registered email-identities. The email is sent to the primary email address of the user.
+%% Eligibility to initiate recovery is separate from authentication.
+%% A remembered session and an administrator who switched back to their
+%% own identity must still supply fresh credentials for each operation.
+-spec can_admin_recover(term(), z:context()) -> boolean().
+can_admin_recover(User, Context) when is_integer(User), User > 1, User =< 2147483647 ->
+    Actor = z_acl:user(Context),
+    Options = z_context:get(auth_options, Context, #{}),
+    is_integer(Actor) andalso Actor =/= User
+        andalso not z_acl:is_sudo(Context)
+        andalso not z_acl:is_read_only(Context)
+        andalso is_original_actor(Actor, Options)
+        andalso z_auth:is_enabled(Actor, Context)
+        andalso z_acl:is_allowed(use, mod_admin_identity, Context)
+        andalso z_acl:rsc_editable(User, Context);
+can_admin_recover(_, _) -> false.
+
+is_original_actor(Actor, #{sudo_user_id := Original}) -> Original =:= Actor;
+is_original_actor(_, #{auth_service := <<"sudo">>}) -> false;
+is_original_actor(_, _) -> true.
+
+%% Verify the actor in the request that performs the target operation.
+%% No new cookie, elevated context or reusable proof is issued.
+-spec confirm_admin_recovery(term(), map(), z:context()) -> ok | {error, atom()}.
+confirm_admin_recovery(User, Request, Context) ->
+    case can_admin_recover(User, Context) of
+        true ->
+            Generation = z_auth_generation:snapshot(Context),
+            maybe
+                {ok, _} ?= reauthenticate(Request, Context),
+                case z_auth_generation:valid(z_acl:user(Context), Generation, Context) of
+                    true -> ok;
+                    false -> {error, eacces}
+                end
+            end;
+        false -> {error, eacces}
+    end.
+
+%% Reuse the normal password, rate-limit and TOTP checks. Never forward
+%% client-supplied usernames, account IDs, or TOTP enrollment parameters.
+-spec reauthenticate(map(), z:context()) -> {ok, binary()} | {error, atom()}.
+reauthenticate(#{<<"password">> := Password} = Request, Context)
+        when is_binary(Password), byte_size(Password) > 0, byte_size(Password) =< 1024 ->
+    UserId = z_acl:user(Context),
+    Username = case UserId of
+        1 -> <<"admin">>;
+        _ -> m_identity:get_username(UserId, Context)
+    end,
+    Code = maps:get(<<"passcode">>, Request, <<>>),
+    Payload = #{<<"username">> => Username, <<"password">> => Password, <<"passcode">> => Code},
+    case is_binary(Username) andalso is_binary(Code) andalso byte_size(Code) =< 32 andalso
+            z_notifier:first(#logon_submit{payload = Payload}, Context) of
+        {ok, UserId} -> {ok, Username};
+        {error, ratelimit} -> {error, ratelimit};
+        _ -> {error, reauthenticate}
+    end;
+reauthenticate(_, _) -> {error, reauthenticate}.
+
+%% @doc Send reset links only to the requested, verified email identity.
+%% Keep the public response independent of account existence.
 -spec request_reminder( map(), z:context() ) -> {ok, map()} | {error, email}.
 request_reminder(Payload, Context) ->
     case maps:find(<<"email">>, Payload) of
@@ -367,30 +433,14 @@ request_reminder(Payload, Context) ->
             {error, email}
     end.
 
-%% @doc Find all users with a certain email address or username identity. The email
-%% address is already normalized.
--spec lookup_email_identities(EmailOrUsername, Context) -> UserIds when
-    EmailOrUsername :: binary(),
-    Context :: z:context(),
-    UserIds :: [ m_rsc:resource_id() ].
-lookup_email_identities(<<>>, _Context) ->
-    [];
-lookup_email_identities(EmailOrUsername, Context) ->
-    Es = m_identity:lookup_by_type_and_key_multi(email, EmailOrUsername, Context),
-    Us = m_identity:lookup_by_type_and_key_multi(username_pw, EmailOrUsername, Context),
-    RscIds = lists:usort([ proplists:get_value(rsc_id, Row) || Row <- Es ++ Us ]),
-    lists:filter(
-        fun (RscId) ->
-            case m_identity:get_username(RscId, Context) of
-                undefined -> false;
-                <<"admin">> -> false;
-                _ -> true
-            end
-        end,
-        RscIds).
+lookup_email_identities(Email, Context) ->
+    [ Id || {Id} <- z_db:q(
+        "select distinct e.rsc_id from identity e
+         join identity u on u.rsc_id=e.rsc_id and u.type='username_pw'
+         where e.type='email' and e.key=$1 collate ucs_basic and e.is_verified
+           and e.rsc_id <> 1 and u.key <> 'admin'", [Email], Context) ].
 
-
-%% @doc Email a reset code to the user.
+%% @doc Explicit reminder requests use the verified primary address.
 send_reminder(Id, Context) ->
     Email = m_rsc:p_no_acl(Id, <<"email_raw">>, Context),
     send_reminder(Id, Email, Context).
@@ -406,66 +456,89 @@ send_reminder(1, _Email, _Context) ->
     }),
     {error, admin};
 send_reminder(undefined, Email, Context) ->
-    send_password_reset_email(Email, <<>>, undefined, [], Context);
+    send_password_reset_email(Email, [], Context);
 send_reminder(Id, Email, Context) ->
-    PrefEmail = case m_rsc:p_no_acl(Id, <<"email_raw">>, Context) of
-        undefined -> Email;
-        <<>> -> Email;
-        E -> m_identity:normalize_key(email, E)
-    end,
-    case m_identity:get_username(Id, Context) of
-        undefined ->
-            send_reminder(undefined, Email, Context);
-        Username when Username =/= <<"admin">> ->
-            Vars = [
-                {recipient_id, Id},
-                {id, Id},
-                {secret, set_reminder_secret(Id, Context)},
-                {username, Username},
-                {email, PrefEmail}
-            ],
-            ContextUser = z_acl:logon(Id, Context),
-            send_password_reset_email(Email, Username, Id, Vars, ContextUser),
-            case Email of
-                PrefEmail -> ok;
-                _ ->
-                    send_password_reset_email(PrefEmail, Username, Id, Vars, ContextUser)
-            end
+    Address = m_identity:normalize_key(email, Email),
+    case z_db:q_row(
+        "select e.id, u.key from identity e
+         join identity u on u.rsc_id=e.rsc_id and u.type='username_pw'
+         where e.rsc_id=$1 and e.type='email' and e.key=$2 collate ucs_basic
+           and e.is_verified and u.key <> 'admin'", [Id, Address], Context)
+    of
+        undefined -> {error, noemail};
+        {Identity, Username} ->
+            Code = set_reminder_secret(Id, {email, Identity, Address}, Context),
+            Vars = [{recipient_id, Id}, {id, Id}, {secret, Code},
+                    {username, Username}, {email, Address}],
+            send_password_reset_email(Address, Vars, z_acl:logon(Id, Context))
     end.
 
-%% Send and log sending the password reset email
-send_password_reset_email(Email, Username, Id, Vars, Context) ->
-    z:info(
-      "Sending password reset email for user ~s(~p) to ~s", [Username, Id, Email],
-      [ {module, ?MODULE} ],
-      Context),
+send_password_reset_email(Email, Vars, Context) ->
     z_email:send_render(Email, "email_password_reset.tpl", Vars, Context).
 
-%% @doc Set the unique reminder code for the account.
--spec set_reminder_secret( m_rsc:resource_id(), z:context() ) -> binary().
+%% @doc Only for a successful login with an expired password. Mailed
+%% links always carry the identity that authorized delivery.
+-spec set_reminder_secret(m_rsc:resource_id(), z:context()) -> binary().
 set_reminder_secret(Id, Context) ->
-    Code = z_ids:id(24),
-    ok = m_identity:set_by_type(Id, <<"logon_reminder_secret">>, Code, Context),
+    set_reminder_secret(Id, {expired_password, z_auth_generation:snapshot(Context)}, Context).
+
+set_reminder_secret(Id, Proof, Context) ->
+    Code = binary:encode_hex(crypto:strong_rand_bytes(24), lowercase),
+    ok = m_identity:set_by_type(Id, <<"logon_reminder_secret">>, Code, Proof, Context),
     Code.
 
 
+%% @doc Validate the proof and hold the rows until transaction end.
+%% A standalone lookup is a preview only. Recheck inside the reset transaction.
+-spec get_by_reminder_secret(binary(), z:context()) -> {ok, pos_integer()} | undefined.
+get_by_reminder_secret(Code, Context) ->
+    MaxAge = case z_convert:to_integer( m_config:get_value(mod_authentication, reset_token_maxage, Context) ) of
+        undefined -> ?RESET_TOKEN_MAXAGE;
+        MA -> MA
+    end,
+    case z_db:q_row(
+        "select rsc_id, propb from identity
+         where type='logon_reminder_secret' and key=$1 collate ucs_basic
+           and modified > clock_timestamp() - $2::integer * interval '1 second'
+         for update", [Code, MaxAge], Context)
+    of
+        {UserId, {expired_password, Generation}} ->
+            case z_auth_generation:valid(UserId, Generation, Context) of
+                true -> {ok, UserId};
+                false -> undefined
+            end;
+        {UserId, {email, Id, Address}} ->
+            case z_db:q1(
+                "select true from identity where id=$1 and rsc_id=$2 and type='email'
+                   and key=$3 collate ucs_basic and is_verified for share",
+                [Id, UserId, Address], Context)
+            of
+                true -> {ok, UserId};
+                _ -> undefined
+            end;
+        _ -> undefined
+    end.
+
 %% @doc If authentication was possible, then return auth tokens and cookie url.
 -spec auth_tokens( map(), z:context() ) -> {ok, map()} | {error, term()}.
-auth_tokens( #{ <<"username">> := Username, <<"password">> := Password } = QArgs, Context) ->
-    case m_identity:check_username_pw(Username, Password, QArgs, Context) of
-        {ok, UserId} ->
-            UserSecret = user_auth_key(UserId, Context),
-            {ok, #{
-                <<"auth">> => #{
-                    <<"token">> => auth_token(UserId, UserSecret, Context)
-                },
-                <<"cookie">> => #{
-                    <<"token">> => cookie_token(UserId, UserSecret, Context),
-                    <<"url">> => cookie_url(Context)
-                }
-            }};
-        {error, _} = Error ->
-            Error
+auth_tokens( #{ <<"username">> := Username, <<"password">> := Password } = QArgs, Context0) ->
+    Context = z_auth_generation:capture(Context0),
+    maybe
+        {ok, UserId} ?= m_identity:check_username_pw(Username, Password, QArgs, Context),
+        true ?= z_auth_generation:valid(UserId, z_auth_generation:snapshot(Context), Context),
+        UserSecret = user_auth_key(UserId, Context),
+        {ok, #{
+            <<"auth">> => #{
+                <<"token">> => auth_token(UserId, UserSecret, Context)
+            },
+            <<"cookie">> => #{
+                <<"token">> => cookie_token(UserId, UserSecret, Context),
+                <<"url">> => cookie_url(Context)
+            }
+        }}
+    else
+        false -> {error, password};
+        {error, _} = Error -> Error
     end.
 
 
@@ -503,11 +576,12 @@ site_auth_key(Context) ->
 decode_token(Token, Context) ->
     try
         <<1, Hash:32/binary, Payload/binary>> = base64:decode(Token),
-        {Type, UserId, Timestamp} = decode_payload(Payload),
+        {Type, UserId, Timestamp, Generation} = decode_payload(Payload),
         SiteSecret = site_auth_key(Context),
         UserSecret = user_auth_key(UserId, Context),
         HashCheck = z_crypto:auth_hash(SiteSecret, UserSecret, Payload),
         true = equal(Hash, HashCheck),
+        true = z_auth_generation:valid(UserId, Generation, Context),
         {ok, {Type, UserId, Timestamp}}
     catch
         error:_ ->
@@ -515,9 +589,13 @@ decode_token(Token, Context) ->
     end.
 
 decode_payload(<<"cookie", 1, UserId:32, Timestamp:64/big-unsigned-integer, _Nonce1:64>>) ->
-    {cookie, UserId, Timestamp};
+    {cookie, UserId, Timestamp, 0};
 decode_payload(<<"auth", 1, UserId:32, Timestamp:64/big-unsigned-integer, _Nonce1:64>>) ->
-    {auth, UserId, Timestamp}.
+    {auth, UserId, Timestamp, 0};
+decode_payload(<<"cookie", 2, UserId:32, Timestamp:64, _Nonce:64, Generation:64>>) ->
+    {cookie, UserId, Timestamp, Generation};
+decode_payload(<<"auth", 2, UserId:32, Timestamp:64, _Nonce:64, Generation:64>>) ->
+    {auth, UserId, Timestamp, Generation}.
 
 
 
@@ -559,7 +637,8 @@ cookie_token(UserId, Context) when is_integer(UserId) ->
 cookie_token(UserId, UserSecret, Context) when is_integer(UserId) ->
     Timestamp = z_datetime:timestamp(),
     Nonce1 = z_ids:number(),
-    Payload = <<"cookie", 1, UserId:32, Timestamp:64/big-unsigned-integer, Nonce1:64>>,
+    Generation = z_auth_generation:snapshot(Context),
+    Payload = <<"cookie", 2, UserId:32, Timestamp:64, Nonce1:64, Generation:64>>,
     encode_payload_v1(Payload, UserSecret, Context).
 
 %% @doc Return a token that can be used to logon a user. The token is only valid
@@ -572,7 +651,8 @@ auth_token(UserId, Context) when is_integer(UserId) ->
 auth_token(UserId, UserSecret, Context) when is_integer(UserId) ->
     Timestamp = z_datetime:timestamp(),
     Nonce1 = z_ids:number(),
-    Payload = <<"auth", 1, UserId:32, Timestamp:64/big-unsigned-integer, Nonce1:64>>,
+    Generation = z_auth_generation:snapshot(Context),
+    Payload = <<"auth", 2, UserId:32, Timestamp:64, Nonce1:64, Generation:64>>,
     encode_payload_v1(Payload, UserSecret, Context).
 
 %% @doc Encode the payload to base64 string that can be included in the returned value.

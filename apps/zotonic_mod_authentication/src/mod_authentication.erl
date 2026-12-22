@@ -42,6 +42,27 @@ Configuration keys:
 | `mod_authentication.auth_user_secret` | The secret to sign authentication cookies for the identified users if there is no database to store individual secrets. |
 | `mod_authentication.auth_autologon_secret` | The secret to sign *remember me* cookies. This secret is automatically generated. Changing this secret will invalidate all *remember me* cookies for all users. |
 
+Account recovery and session lifetime
+-------------------------------------
+
+The module installs two PostgreSQL tables, `auth_generation_clock` and
+`auth_generation`. The first records the latest committed invalidation on
+this site. The second records the last invalidation for each affected account.
+Sessions created before the upgrade remain valid until expiry or the first
+account invalidation. Authenticated requests check the account generation
+in PostgreSQL even on a cookie cache hit.
+
+Password changes, recovery, administrative TOTP and passkey resets,
+account removal, merging and **Close all sessions** invalidate earlier
+proofs, including pending logins. Use `z_auth_generation:invalidate/2`
+inside the credential change transaction. A successful password reset
+can start a fresh session using its own transaction's generation.
+
+The 30-second authentication handoff is tied to the Cotonic session.
+Redemption consumes a pending nonce from the supervised per-site replay
+table. Restarting that process discards outstanding handoffs. Retry login
+after a restart or an upgrade. Issue and redeem on the same node.
+
 Renewed agreement to terms
 --------------------------
 
@@ -105,9 +126,16 @@ Delegate callbacks:
 -mod_title("Authentication").
 -mod_description("Handles authentication and identification of users.").
 -mod_prio(500).
+-mod_schema(1).
 -mod_depends([base, acl]).
 -mod_provides([authentication]).
 -mod_config([
+        #{
+            key => hide_session_ip_addresses,
+            type => boolean,
+            default => false,
+            description => "Hide IP addresses in active sessions and login history for everyone, including administrators. Login logging is unchanged."
+        },
         #{
             key => tos_update_agree,
             type => boolean,
@@ -203,6 +231,10 @@ Delegate callbacks:
 %% gen_server exports
 -export([
     init/1,
+    manage_schema/2,
+    observe_auth_invalidate/2,
+    observe_auth_invalidated/2,
+    observe_rsc_delete/2,
     event/2,
 
     observe_request_context/3,
@@ -220,6 +252,27 @@ Delegate callbacks:
 -include_lib("zotonic_core/include/zotonic.hrl").
 -include_lib("zotonic_mod_admin/include/admin_menu.hrl").
 
+
+manage_schema(install, Context) ->
+    z_auth_generation:install(Context).
+
+observe_auth_invalidate({auth_invalidate, User}, Context) ->
+    z_auth_generation:invalidate(User, Context).
+
+observe_auth_invalidated({auth_invalidated, User}, Context) ->
+    z_auth_generation:close(User, Context).
+
+%% The generation row cascades on deletion. Session verification also
+%% requires the account to exist.
+observe_rsc_delete(#rsc_delete{id = User}, Context) ->
+    case z_db:q1("select true from identity where rsc_id=$1 and type in
+                  ('username_pw','auth_secret','auth_autologon_secret') limit 1", [User], Context) of
+        true ->
+            z_notifier:notify_sync({auth_invalidating, User}, Context),
+            z_notifier:notify({auth_invalidated, User}, Context),
+            ok;
+        _ -> ok
+    end.
 
 init(Context) ->
     % Ensure password_min_length config
@@ -263,14 +316,7 @@ event(#postback{message={close_all_sessions, _Args}}, Context) ->
             % Force all user-agents connected via MQTT to logoff
             Context1 = z_auth:logoff(Context),
             Context2 = z_authentication_tokens:reset_cookies(Context1),
-            % Change secrets - invalidates all existing sessions and autologon cookies.
-            z_authentication_tokens:regenerate_user_secret(UserId, Context2),
-            z_authentication_tokens:regenerate_user_autologon_secret(UserId, Context2),
-            % Force a reload of the page (the user will have to log in again)
-            z_mqtt:publish(
-                [ <<"~user">>, <<"session">>, <<"logoff">> ],
-                #{},
-                Context),
+            ok = z_auth_generation:invalidate(UserId, Context2),
             z_render:wire({reload, []}, Context2)
     end.
 
@@ -325,7 +371,11 @@ observe_logon_submit(#logon_submit{
         {ok, 1} ->
             {ok, 1};
         {ok, UserId} ->
-            case m_authentication:is_valid_password(Password, Context) of
+            %% A policy change can make the old password too short. Its
+            %% postcheck already ran, so don't ask for another code while
+            %% replacing it. An expired identity still returns expired below.
+            case z_context:get(auth_password_change, Context, false)
+                 orelse m_authentication:is_valid_password(Password, Context) of
                 true ->
                     {ok, UserId};
                 false ->

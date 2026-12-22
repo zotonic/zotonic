@@ -1,11 +1,11 @@
 {% extends "admin_edit_widget_std.tpl" %}
 
-{# editing rsc username and password #}
+{# Account summary and profile preferences #}
 
 {% block widget_id %}username-password{% endblock %}
 
 {% block widget_title %}
-{_ Username / password _}
+{_ Account _}
 <div class="widget-header-tools">
     <a href="#" class="z-btn-help do_dialog" data-dialog="{{
             %{

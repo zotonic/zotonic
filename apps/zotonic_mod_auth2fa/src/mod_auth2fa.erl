@@ -26,6 +26,12 @@
 -moduledoc("
 Two-factor authentication module adding TOTP setup, verification flows, and related auth checks.
 
+An identity administrator with edit permission can remove another user's
+TOTP after confirming the target and entering their own password and any
+required passcode. This closes the target's sessions. Remembered sessions
+and administrators who have switched back to their own account can use
+this dialog. Each removal requires a new confirmation.
+
 
 Accepted Events
 ---------------
@@ -81,14 +87,14 @@ event(#postback{ message={auth2fa_ug, Args} }, Context) ->
 event(#postback{ message={auth2fa_remove_confirm, Args} }, Context) ->
     {id, Id} = proplists:lookup(id, Args),
     UserId = z_acl:user(Context),
-    case m_auth2fa:is_allowed_reset(UserId, Context) of
+    case m_auth2fa:is_allowed_reset(Id, Context) of
         true when Id =:= 1, UserId =/= 1 ->
             z_render:growl(?__("Only the admin can change the two-factor authentication of the admin.", Context), Context);
         true ->
             z_render:dialog(
                 ?__("Remove two-factor authentication", Context),
                 "_dialog_auth2fa_remove.tpl",
-                [ {id, Id} ],
+                [ {id, Id}, {refresh, proplists:get_value(refresh, Args)} ],
                 Context);
         false ->
             z_render:growl(?__("Sorry, you are not allowed to remove the 2FA.", Context), Context)
@@ -96,29 +102,26 @@ event(#postback{ message={auth2fa_remove_confirm, Args} }, Context) ->
 event(#submit{ message={auth2fa_remove, Args} }, Context) ->
     {id, Id} = proplists:lookup(id, Args),
     UserId = z_acl:user(Context),
-    case m_auth2fa:is_allowed_reset(UserId, Context) of
-        true when Id =:= 1, UserId =/= 1 ->
-            z_render:growl(?__("Only the admin can change the two-factor authentication of the admin.", Context), Context);
-        true when Id =:= 1, UserId =:= 1 ->
-            ok = m_auth2fa:totp_disable(Id, Context),
-            z_render:dialog_close(Context);
-        true when is_integer(UserId) ->
-            case z_acl:is_allowed(use, mod_admin_identity, Context) of
+    case is_integer(UserId) andalso m_auth2fa:is_allowed_reset(Id, Context) of
+        true ->
+            case confirm_removal(Id, UserId, Context) of
                 true ->
-                    ok = m_auth2fa:totp_disable(Id, Context),
-                    z_render:dialog_close(Context);
+                    ok = m_auth2fa:remove_totp(Id, Context),
+                    % Refresh the initiating live control even if the MQTT
+                    % notification arrived before the transaction committed.
+                    Closed = z_render:dialog_close(Context),
+                    case proplists:get_value(refresh, Args) of
+                        undefined -> Closed;
+                        Target ->
+                            z_render:update(Target, #render{
+                                template = "_auth2fa_user_actions.tpl",
+                                vars = [{id, Id}, {target, Target}]
+                            }, Closed)
+                    end;
                 false ->
-                    Code = z_convert:to_binary(z_context:get_q(<<"passcode">>, Context)),
-                    case m_auth2fa:is_valid_totp(UserId, Code, Context) of
-                        true ->
-                            ok = m_auth2fa:totp_disable(Id, Context),
-                            z_render:dialog_close(Context);
-                        false ->
-                            OnError = proplists:get_all_values(onerror, Args),
-                            z_render:wire(OnError, Context)
-                    end
+                    z_render:wire(proplists:get_all_values(onerror, Args), Context)
             end;
-        _ ->
+        false ->
             z_render:growl(?__("Sorry, you are not allowed to remove the 2FA.", Context), Context)
     end;
 event(#postback{ message={request_2fa, _Args} }, Context) ->
@@ -153,15 +156,14 @@ event(#submit{ message={auth2fa_set, Args} }, Context) ->
         Id =:= UserId ->
             Secret1 = z_auth2fa_base32:decode(Secret),
             Code = z_context:get_q(<<"passcode">>, Context),
-            case m_auth2fa:is_valid_totp_test(Secret1, Code) of
-                true ->
-                    ok = m_auth2fa:totp_set(UserId, Secret1, Context),
+            case m_auth2fa:enroll(UserId, Secret1, Code, Context) of
+                ok ->
                     Context1 = z_render:dialog_close(Context),
                     z_render:wire({alert, [
                         {title, ?__("Success", Context1)},
                         {text, ?__("Two-factor authentication has been enabled for your account.", Context1)}
                     ]}, Context1);
-                false ->
+                {error, _} ->
                     z_render:wire(proplists:get_all_values(onerror, Args), Context)
             end;
         true ->
@@ -197,7 +199,21 @@ observe_admin_menu(#admin_menu{}, Acc, Context) ->
 
      | Acc ].
 
+%% Owners prove possession of their own factor. For another account,
+%% authenticate the actor using only their own login and second factor.
+confirm_removal(Id, Id, Context) ->
+    Code = z_convert:to_binary(z_context:get_q(<<"passcode">>, Context)),
+    m_auth2fa:is_valid_totp(Id, Code, Context);
+confirm_removal(Target, _, Context) ->
+    Request = #{<<"password">> => z_context:get_q(<<"password">>, Context),
+                <<"passcode">> => z_context:get_q(<<"passcode">>, Context, <<>>)},
+    z_context:get_q(<<"confirm_removal">>, Context) =:= <<"1">>
+        andalso m_authentication:confirm_admin_recovery(Target, Request, Context) =:= ok.
+
 %% @doc Check the 2FA code, called after password check passed.
+observe_auth_postcheck(#auth_postcheck{service = username_pw, service_props = #{second_factor := passkey}}, _) ->
+    % Set only by the server after verifying both factors. Never trust query_args.
+    undefined;
 observe_auth_postcheck(#auth_postcheck{ service = Service, id = UserId, query_args = QueryArgs }, Context) ->
     case m_auth2fa:is_totp_enabled(UserId, Context) of
         true ->
@@ -210,32 +226,40 @@ observe_auth_postcheck(#auth_postcheck{ service = Service, id = UserId, query_ar
                         false -> {error, passcode}
                     end
             end;
-        false when Service =:= username_pw ->
-            % Could also have a POST of the new passcode secret to be set.
-            % In that case the passcode can be set for the user and 'undefined'
-            % returned
+        false when Service =:= passkey; Service =:= username_pw ->
             case mode(UserId, Context) of
-                3 ->
-                    case maps:get(<<"code-new">>, QueryArgs, undefined) of
-                        CodeNew when is_binary(CodeNew), CodeNew =/= <<>> ->
-                            Secret = z_auth2fa_base32:decode(CodeNew),
-                            Code = maps:get(<<"test_passcode">>, QueryArgs, <<>>),
-                            case m_auth2fa:is_valid_totp_test(Secret, Code) of
-                                true ->
-                                    % Save the new 2FA code
-                                    m_auth2fa:totp_set(UserId, Secret, Context),
-                                    undefined;
-                                false ->
-                                    {error, set_passcode_error}
-                            end;
-                        _ ->
-                            {error, set_passcode}
-                    end;
-                _ ->
-                    undefined
+                3 -> enroll(Service, UserId, QueryArgs, Context);
+                _ -> undefined
             end;
         false ->
             undefined
+    end.
+
+enroll(passkey, User, #{<<"enrollment">> := Token, <<"passcode">> := Code}, Context)
+        when is_binary(Token), byte_size(Token) =< 1024 ->
+    try
+        {ok, Sid} = z_context:session_id(Context),
+        Binding = crypto:hash(sha256, Sid),
+        {ok, {passkey_totp, User, Binding, Generation, Secret}} = z_crypto:decode_value_expire(Token, Context),
+        {Generation, Secret}
+    of
+        {Gen, Key} ->
+            finish_enrollment(User, Key, Code, z_auth_generation:bind(Gen, Context))
+    catch _:_ -> {error, set_passcode_error}
+    end;
+enroll(username_pw, User, #{<<"code-new">> := Encoded, <<"test_passcode">> := Code}, Context)
+        when byte_size(Encoded) =:= 32 ->
+    try z_auth2fa_base32:decode(Encoded) of
+        Secret -> finish_enrollment(User, Secret, Code, Context)
+    catch _:_ -> {error, set_passcode_error}
+    end;
+enroll(_, _, _, _) ->
+    {error, set_passcode}.
+
+finish_enrollment(User, Secret, Code, Context) ->
+    case m_auth2fa:enroll(User, Secret, Code, Context) of
+        ok -> undefined;
+        {error, _} -> {error, set_passcode_error}
     end.
 
 mode(UserId, Context) ->
