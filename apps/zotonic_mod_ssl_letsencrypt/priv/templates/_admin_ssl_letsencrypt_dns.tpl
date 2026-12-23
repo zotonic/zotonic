@@ -1,5 +1,5 @@
 {% if m.acl.is_admin %}
-    <h4>{_ DNS validation _}</h4>
+    <h4 id="letsencrypt-dns">{_ DNS validation _}</h4>
     <p>{_ Configure a DNS zone to request wildcard certificates. Other domains use HTTP validation. _}</p>
     {% if routes %}
         <p class="help-block">{_ Zotonic tests each zone daily. Click Test DNS to run the same check now. Each test creates, verifies and removes a temporary TXT record without requesting a certificate. _}</p>

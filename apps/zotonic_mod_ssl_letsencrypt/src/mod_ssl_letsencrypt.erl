@@ -105,7 +105,8 @@ Once a day Zotonic runs **Test DNS** for each configured zone, including zones
 handled by other modules. The checks run in the background, independently of
 certificate renewal, and do not request a certificate. See **DNS validation**
 for the last daily result per zone. Results are kept in memory until the module
-restarts or DNS settings change. Failures are also logged.
+restarts or DNS settings change. Administrators can see the results under
+**System status**. Failed checks also appear on the dashboard and in the log.
 
 A successful test verifies access at the test name. Check permissions for the
 actual challenge name too. After validation, Zotonic attempts to remove only
