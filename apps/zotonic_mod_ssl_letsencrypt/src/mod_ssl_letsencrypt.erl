@@ -106,7 +106,16 @@ handled by other modules. The checks run in the background, independently of
 certificate renewal, and do not request a certificate. See **DNS validation**
 for the last daily result per zone. Results are kept in memory until the module
 restarts or that zone’s settings change. Administrators can see the results under
-**System status**. Failed checks also appear on the dashboard and in the log.
+**System status**. The dashboard warns about failed checks and unreadable
+DNS settings. If Zotonic cannot read the configuration, check the permissions
+and JSON in `letsencrypt/dns.json` in the site security directory.
+
+Allow six hours for scheduled checks to finish. A result older than 30 hours
+is marked stale. For a new zone the warning appears six hours after its first
+scheduled check if no result arrived. Inspect the logs for interrupted jobs or
+overload. **Test DNS** can verify access immediately. Only a completed daily
+check refreshes the daily result. If cleanup fails, the log identifies the
+temporary record even if the zone was edited or removed during the test.
 
 A successful test verifies access at the test name. Check permissions for the
 actual challenge name too. After validation, Zotonic attempts to remove only
@@ -258,6 +267,7 @@ Events
 -include_lib("zotonic_mod_ssl_letsencrypt/include/mod_ssl_letsencrypt.hrl").
 
 -define(SNI_CACHE_TIME, 60).
+-define(DNS_CHECK_GRACE, 6 * 3600).
 -define(CA_CERT_URL, "https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem").
 
 -ifdef(TEST).
@@ -497,13 +507,15 @@ handle_call(get_challenge, _From, #state{request_letsencrypt_pid = _Pid} = State
     end;
 handle_call(status, _From, State) ->
     Context = z_context:new(State#state.site),
-    Routes = z_letsencrypt_dns_config:routes(Context),
+    {Routes, ConfigError} = case z_letsencrypt_dns_config:load_routes(Context) of
+        {ok, Configured} -> {Configured, false};
+        {error, _} -> {[], true}
+    end,
+    Now = calendar:datetime_to_gregorian_seconds(calendar:universal_time()),
     Props = [
+        {dns_config_error, ConfigError},
         {dns_test, maps:remove(pid, State#state.dns_test)},
-        {dns_routes, [
-            #{zone => Z, provider => P, health => maps:get(Route, State#state.dns_health, undefined)}
-            || {Z, P} = Route <- Routes
-        ]},
+        {dns_routes, [dns_route_status(Route, State#state.dns_health, Now) || Route <- Routes]},
         {dns_primary, z_letsencrypt_dns_config:route(z_context:hostname(Context), Routes) =/= undefined},
         {request_status, State#state.request_status},
         {request_start, State#state.request_start},
@@ -526,14 +538,18 @@ handle_cast(dns_health_check, #state{dns_health_worker = undefined, site = Site}
         {ok, []} ->
             {noreply, State#state{dns_health = #{}}};
         {ok, Routes} ->
+            % Remember the first due time even if the worker never starts.
+            Now = calendar:datetime_to_gregorian_seconds(calendar:universal_time()),
+            Health = dns_due(Routes, State#state.dns_health, Now),
+            State1 = State#state{dns_health = Health},
             case z_sidejob:start(z_letsencrypt_dns, check_routes, [self(), Routes, Context]) of
                 {ok, Pid} ->
                     Worker = {Pid, erlang:monitor(process, Pid), maps:from_list(Routes)},
-                    {noreply, State#state{dns_health_worker = Worker}};
+                    {noreply, State1#state{dns_health_worker = Worker}};
                 {error, overload} ->
                     ?LOG_WARNING(#{in => zotonic_mod_ssl_letsencrypt, site => Site,
                         text => <<"Could not start daily DNS health check">>, reason => overload}),
-                    {noreply, State}
+                    {noreply, State1}
             end;
         {error, _} ->
             ?LOG_ERROR(#{in => zotonic_mod_ssl_letsencrypt, site => Site,
@@ -612,6 +628,7 @@ handle_info({dns_health, Pid, {Zone, Provider} = Route, Result},
         when map_get(Zone, Routes) =:= Provider ->
     case Result of
         #{check := visible, cleanup := ok} -> ok;
+        #{cleanup := failed} -> ok; % Logged by the probe before delivery.
         _ ->
             ?LOG_WARNING(#{in => zotonic_mod_ssl_letsencrypt, site => Site,
                 text => <<"Daily DNS health check failed">>, zone => Zone,
@@ -676,6 +693,20 @@ handle_info(Info, State) ->
         message => Info
     }),
     {noreply, State}.
+
+%% Keep the last result or the first due time across missed ticks.
+dns_due(Routes, Health, Now) ->
+    maps:from_list([{Route, maps:get(Route, Health, {due, Now})} || Route <- Routes]).
+
+dns_route_status({Zone, Provider} = Route, Health, Now) ->
+    {Result, Stale} = case maps:get(Route, Health, undefined) of
+        undefined -> {undefined, false};
+        {due, Since} -> {undefined, Now - Since >= ?DNS_CHECK_GRACE};
+        #{checked_at := Checked} = Last ->
+            Age = Now - calendar:datetime_to_gregorian_seconds(Checked),
+            {Last, Age >= 86400 + ?DNS_CHECK_GRACE}
+    end,
+    #{zone => Zone, provider => Provider, health => Result, health_stale => Stale}.
 
 finish_dns_test(Status, #state{site = Site, dns_test = Test} = State) ->
     notify_dns_test(Site),
@@ -1051,6 +1082,22 @@ save_ca_cert(Cert, Context) ->
 
 -ifdef(TEST).
 -include_lib("eunit/include/eunit.hrl").
+
+dns_overdue_test() ->
+    Route = {<<"example.org">>, <<"inwx">>},
+    Now = calendar:datetime_to_gregorian_seconds({{2026,1,1},{0,0,0}}),
+    Due = dns_due([Route], #{}, Now),
+    ?assertMatch(#{health := undefined, health_stale := false},
+        dns_route_status(Route, Due, Now + 6 * 3600 - 1)),
+    ?assertMatch(#{health := undefined, health_stale := true},
+        dns_route_status(Route, Due, Now + 6 * 3600)),
+    ?assertEqual(Due, dns_due([Route], Due, Now + 86400)),
+    Last = #{check => visible, cleanup => ok, checked_at => {{2026,1,1},{0,0,0}}},
+    Health = dns_due([Route], #{Route => Last}, Now + 86400),
+    ?assertMatch(#{health := Last, health_stale := false},
+        dns_route_status(Route, Health, Now + 30 * 3600 - 1)),
+    ?assertMatch(#{health := Last, health_stale := true},
+        dns_route_status(Route, Health, Now + 30 * 3600)).
 
 renewal_names_test() ->
     Host = <<"example.org">>,

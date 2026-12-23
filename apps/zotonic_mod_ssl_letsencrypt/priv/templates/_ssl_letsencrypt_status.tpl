@@ -69,7 +69,9 @@
         <p>{_ There is no certificate from Let’s Encrypt. You can request one with the form. _}</p>
     {% endif %}
 
-    {% if m.acl.use.mod_admin_config %}
+    {% if status.dns_config_error %}
+        {% include "_ssl_letsencrypt_dns_config_error.tpl" %}
+    {% elseif m.acl.use.mod_admin_config %}
         {% if m.acl.is_admin %}
             {% include "_admin_ssl_letsencrypt_dns.tpl" routes=status.dns_routes test=status.dns_test %}
         {% endif %}

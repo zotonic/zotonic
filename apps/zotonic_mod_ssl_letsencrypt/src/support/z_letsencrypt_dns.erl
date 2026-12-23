@@ -89,6 +89,19 @@ check_route(Parent, {Zone, Provider}, Context) ->
     end.
 
 check_record(Record, Context) ->
+    Result = probe(Record, Context),
+    % Settings can change during lookup. The parent may discard this result.
+    case Result of
+        #{cleanup := failed, check := Check} ->
+            ?LOG_WARNING(#{in => zotonic_mod_ssl_letsencrypt, site => z_context:site(Context),
+                text => <<"Failed to remove DNS test TXT record">>, result => error,
+                zone => Record#ssl_letsencrypt_dns.zone, provider => Record#ssl_letsencrypt_dns.provider,
+                hostname => Record#ssl_letsencrypt_dns.name, check => Check});
+        _ -> ok
+    end,
+    Result.
+
+probe(Record, Context) ->
     case z_letsencrypt_dns_provider:present(Record, Context) of
         {ok, Cleanup} ->
             Check = try wait([Record], erlang:monotonic_time(second) + 180) of

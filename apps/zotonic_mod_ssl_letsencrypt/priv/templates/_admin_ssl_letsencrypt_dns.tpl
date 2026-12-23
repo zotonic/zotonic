@@ -21,9 +21,14 @@
                     postback={dns_remove zone=route.zone} delegate=`mod_ssl_letsencrypt`}
             %}
         </p>
+        {% if route.health_stale %}
+            {% include "_ssl_letsencrypt_dns_stale.tpl" %}
+        {% endif %}
         {% if route.health %}
             {% if route.health.check == `visible` and route.health.cleanup == `ok` %}
-                <p class="text-success">{_ Daily DNS check passed _} &mdash; {{ route.health.checked_at|timesince }}</p>
+                {% if not route.health_stale %}
+                    <p class="text-success">{_ Daily DNS check passed _} &mdash; {{ route.health.checked_at|timesince }}</p>
+                {% endif %}
             {% else %}
                 {% include "_ssl_letsencrypt_dns_result.tpl" test=route.health %}
             {% endif %}
