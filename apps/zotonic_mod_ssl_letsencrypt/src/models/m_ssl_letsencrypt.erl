@@ -25,13 +25,14 @@
     ]
 }).
 -moduledoc("
-Read certificate and DNS validation status for the current site. Both model
+Read certificate and DNS validation status for the current site. All model
 paths require administrator access and return `{error, eacces}` otherwise.
 
 | Model path | Result |
 | --- | --- |
 | `/status` | Certificate details, request status, configured DNS routes and the latest DNS test result. |
-| `/dns_providers` | Sorted list of distinct module names registered for `ssl_letsencrypt_dns`, as binaries. Built-in providers are listed separately in the admin panel. |
+| `/dns_providers` | Sorted list of distinct module names registered for `ssl_letsencrypt_dns`, as binaries. |
+| `/dns_provider_choices` | Built-in and module providers sorted by display name. Each entry has an `id` and a `label`. |
 
 For example, list the configured zones without exposing credentials.
 
@@ -77,6 +78,11 @@ m_get([ <<"dns_providers">> | Rest ], _Msg, Context) ->
         true -> {ok, {z_letsencrypt_dns_config:provider_modules(Context), Rest}};
         false -> {error, eacces}
     end;
+m_get([ <<"dns_provider_choices">> | Rest ], _Msg, Context) ->
+    case z_acl:is_admin(Context) of
+        true -> {ok, {provider_choices(z_letsencrypt_dns_config:provider_modules(Context)), Rest}};
+        false -> {error, eacces}
+    end;
 m_get([ <<"status">> | Rest ], _Msg, Context) ->
     case z_acl:is_admin(Context) of
         true ->
@@ -90,6 +96,23 @@ m_get([ <<"status">> | Rest ], _Msg, Context) ->
 m_get(_Vs, _Msg, _Context) ->
     {error, unknown_path}.
 
+
+provider_choices(Modules) ->
+    Builtin = [
+        {<<"AWS Route 53">>, <<"route53">>},
+        {<<"Cloudflare">>, <<"cloudflare">>},
+        {<<"DigitalOcean">>, <<"digitalocean">>},
+        {<<"EuroDNS">>, <<"eurodns">>},
+        {<<"GoDaddy">>, <<"godaddy">>},
+        {<<"Hetzner">>, <<"hetzner">>},
+        {<<"INWX">>, <<"inwx">>},
+        {<<"OpenProvider">>, <<"openprovider">>},
+        {<<"OVHcloud">>, <<"ovhcloud">>},
+        {<<"TransIP">>, <<"transip">>}
+    ],
+    Choices = Builtin ++ [{Name, Name} || Name <- Modules],
+    Sorted = lists:sort([{z_string:to_lower(Label), Label, Id} || {Label, Id} <- Choices]),
+    [#{label => Label, id => Id} || {_, Label, Id} <- Sorted].
 
 status(Context) ->
     mod_ssl_letsencrypt:status(Context).
