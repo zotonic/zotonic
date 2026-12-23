@@ -61,7 +61,7 @@
 								id=id
 								blk=blk
 								result=feedback_result
-	                            answer_user_id=answer_user_id|default:m.acl.user
+	                            answer_user_id=answer_user_id
 								editing=editing
 								nr=forloop.counter
 								is_survey_answer_view
@@ -80,7 +80,7 @@
 										blk=blk
 										answers=answers_prefill
 										result=readonly_result
-					                            answer_user_id=answer_user_id|default:m.acl.user
+					                            answer_user_id=answer_user_id
 										editing=editing
 										nr=forloop.counter
 										is_survey_answer_view
@@ -93,7 +93,7 @@
 										id=id
 										blk=blk
 										answers=answers_prefill
-					                            answer_user_id=answer_user_id|default:m.acl.user
+					                            answer_user_id=answer_user_id
 										editing=editing
 										nr=forloop.counter
 								%}
@@ -103,7 +103,7 @@
 									id=id
 									blk=blk
 									answers=answers_prefill
-		                            answer_user_id=answer_user_id|default:m.acl.user
+		                            answer_user_id=answer_user_id
 									editing=editing
 									nr=forloop.counter
 							%}

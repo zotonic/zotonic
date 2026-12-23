@@ -1234,7 +1234,7 @@ render_next_page(SurveyId, PageNr, Direction, Answers, History, Editing, Args, C
                         {pages, count_pages(Questions)},
                         {answers, Answers2},
                         {answers_novalidate, AnswersNoValidate2},
-                        {answer_user_id, proplists:get_value(answer_user_id, Args)},
+                        {answer_user_id, answer_user_id(Editing, Args, Context)},
                         {history, push_history(NewPageNr, History)},
                         {editing, Editing},
                         {viewer, Viewer},
@@ -1308,6 +1308,14 @@ render_next_page(SurveyId, PageNr, Direction, Answers, History, Editing, Args, C
                     {id, SurveyId},
                     {viewer, Viewer}
                 ]}
+    end.
+
+%% Only a new response can default to the current user. An existing
+%% response without a user must never pick up the editor's profile.
+answer_user_id(Editing, Args, Context) ->
+    case proplists:get_value(answer_user_id, Args) of
+        undefined when Editing =:= undefined -> z_acl:user(Context);
+        UserId -> UserId
     end.
 
 push_history(PageNr, []) -> [ PageNr ];             % first page

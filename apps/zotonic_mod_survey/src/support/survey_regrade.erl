@@ -128,7 +128,7 @@ plan(Id, Survey, Operation, Lock, Context) ->
     Join = case Operation of recalculate -> "left join"; undo -> "join" end,
     Suffix = case Lock of true -> " for update of a"; false -> "" end,
     Rows = z_db:q("
-        select a.id, a.modified, a.points, a.props, r.previous
+        select a.id, a.modified, a.points, a.props, a.language, r.previous
         from survey_answers a " ++ Join ++ " survey_score_revision r on r.answer_id = a.id
         where a.survey_id = $1
         order by a.id" ++ Suffix, [Id], Context),
@@ -149,7 +149,7 @@ plan(Id, Survey, Operation, Lock, Context) ->
             {ok, lists:foldl(fun summarize/2, Summary, Changes), Changes}
     end.
 
-change(Operation, {Id, Modified, Points, Props0, Previous}, Rules, Context) ->
+change(Operation, {Id, Modified, Points, Props0, Language, Previous}, Rules, Context) ->
     Props = case Props0 of
         M when is_map(M) -> M;
         undefined -> #{};
@@ -164,7 +164,8 @@ change(Operation, {Id, Modified, Points, Props0, Previous}, Rules, Context) ->
     },
     case Operation of
         recalculate ->
-            New = survey_test_results:submission(Rules, maps:get(<<"answers">>, Old), Context),
+            New = survey_test_results:submission(Rules, maps:get(<<"answers">>, Old),
+                grading_context(Language, Context)),
             {Id, Modified, Props, Old, New};
         undo ->
             {Guard, Settings, Annotations} = Previous,
@@ -175,6 +176,14 @@ change(Operation, {Id, Modified, Points, Props0, Previous}, Rules, Context) ->
                 _ ->
                     conflict
             end
+    end.
+
+%% Matching options can have identical labels in only one translation.
+%% Keep the editor's language out of the fallback chain, also for legacy rows.
+grading_context(Language, Context) ->
+    case z_language:to_language_atom(Language) of
+        {ok, Lang} -> Context#context{language = [Lang]};
+        {error, _} -> Context#context{language = [z_language:default_language(Context)]}
     end.
 
 %% Store only scoring metadata. Bind it to the exact answers we graded so an

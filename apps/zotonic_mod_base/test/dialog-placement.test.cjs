@@ -327,7 +327,7 @@ test('survey deletion warnings leave questions, pages and references unchanged o
                 entries: [...root.querySelectorAll('.block')].map((node, index) => ({
                     node, name: node.querySelector('.block-name').value, page: index + 1, title: 'Question text'
                 })),
-                text: {chooseReplacement: 'Choose another question', deleteUpdateConditions: 'Update conditions', page: 'Page', deleteRedirect: 'Redirect', deleteKeepTargets: 'Keep',
+                text: {pageNr: 'Page {n}', chooseReplacement: 'Choose another question', deleteUpdateConditions: 'Update conditions', page: 'Page', deleteRedirect: 'Redirect', deleteKeepTargets: 'Keep',
                     deleteNext: 'Next', deletePrevious: 'Previous', deleteNextPage: 'Next page', deletePreviousPage: 'Previous page',
                     deleteReferences: 'References', deletePageReferences: 'References', renameJumpsTargets: 'Jumps',
                     renameJumpsConditions: 'Conditions', deleteConditions: 'Review', deletePageReview: 'Review',
@@ -495,7 +495,7 @@ test('blank custom-button and conditional-jump destinations are problems, but un
     panel.innerHTML = '<ul class="survey-problem-list"></ul><span class="survey-problem-count"></span><span class="survey-validation-status"></span>';
     const block = pages.querySelector('.block');
     const tools = Object.assign(Object.create(window.ZSurveyEditorTools.prototype), {
-        pages, tools: panel, entries: [{node: block, name: 'button', page: 1}],
+        root: pages, pages, tools: panel, entries: [{node: block, name: 'button', page: 1}],
         cache: new Map([['true', {status: 'ok', variables: []}]]),
         text: {missingDestination: 'Choose a destination.', page: 'Page', pageJump: 'Page jump', valid: 'Valid'}
     });
@@ -568,7 +568,7 @@ async function surveyDeletionFixture(t, {expression = 'question == 1', result, r
         entries: [...pages.querySelectorAll('.block')].map((node, index) => ({
             node, name: node.querySelector('.block-name').value, page: index + 1, title: 'Question text'
         })),
-        text: {page: 'Page', chooseReplacement: 'Choose another question', deleteUpdateConditions: 'Update conditions',
+        text: {page: 'Page', pageNr: 'Page {n}', chooseReplacement: 'Choose another question', deleteUpdateConditions: 'Update conditions',
             deleteUncheckedConditions: 'Some conditions could not be checked yet.',
             deleteUnrewritableConditions: 'Nothing was deleted. These expressions could not be updated safely.',
             deleteChooseValidReplacement: 'Nothing was deleted. Choose a valid replacement.',

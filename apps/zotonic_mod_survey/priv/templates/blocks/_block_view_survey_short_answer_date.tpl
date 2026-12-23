@@ -4,8 +4,8 @@
     {% endif %}
 
     <input id="{{ #id }}" type="date" name="{{ blk.name }}" value="{% if answers[blk.name]|is_defined %}{{ answers[blk.name]|escape }}{% else %}{{ blk|survey_prefill:answer_user_id }}{% endif %}"
-        {% if blk.minval %}min="{{ blk.minval|date:'Y-m-d' }}"{% endif %}
-        {% if blk.maxval %}max="{{ blk.maxval|date:'Y-m-d' }}"{% endif %}
+        {% if blk.minval|survey_date_limit as min_date %}min="{{ min_date }}"{% endif %}
+        {% if blk.maxval|survey_date_limit as max_date %}max="{{ max_date }}"{% endif %}
     >
     <span class="short-answer-date-text" aria-hidden="true"></span>
 </div>

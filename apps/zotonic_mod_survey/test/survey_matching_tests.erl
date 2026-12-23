@@ -131,3 +131,30 @@ chart_test() ->
         survey_q_matching:prep_chart((block())#{ <<"name">> => <<"m">> }, Answers, #context{}),
     ?assertEqual([ {<<"1">>, 3}, {<<"2">>, 1}, {<<"4">>, 0} ],
                  lists:sort(maps:get(<<"values">>, Chart))).
+
+regrade_language_test() ->
+    C = z_acl:logon(1, z_context:new(zotonic_site_testsandbox)),
+    Result = z_db:transaction(fun(Admin) ->
+        %% Both options are identical in English, distinct in Dutch.
+        Block = (block())#{<<"matching">> => #trans{tr = [
+            {en, <<"Sky = blue\nSea = blue">>},
+            {nl, <<"Lucht = lichtblauw\nZee = donkerblauw">>}
+        ]}},
+        {ok, Id} = m_rsc:insert(#{category_id => survey, survey_test_percentage => 100,
+            blocks => [Block]}, Admin),
+        Answers = [{Name, [{block, <<"m">>}, {answer, <<"1">>}]} || Name <- [<<"m_1">>, <<"m_2">>]],
+        Insert = fun(Lang) ->
+            {ok, A} = z_db:insert(survey_answers, #{survey_id => Id, language => Lang,
+                answers => Answers, points => 0}, Admin),
+            A
+        end,
+        En = Insert(<<"en">>),
+        Nl = Insert(<<"nl">>),
+        {ok, #{token := Token}} = survey_regrade:preview(Id, recalculate, Admin#context{language = [en]}),
+        ok = survey_regrade:confirm(Id, recalculate, Token, Admin#context{language = [nl]}),
+        Points = fun(A) -> proplists:get_value(points, m_survey:single_result(Id, A, Admin)) end,
+        ?assertEqual(1, Points(En)),
+        ?assertEqual(0, Points(Nl)),
+        {rollback, tested}
+    end, C),
+    ?assertEqual({rollback, tested}, Result).

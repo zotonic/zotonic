@@ -20,6 +20,7 @@
 -module(survey_prefill_tests).
 
 -include_lib("eunit/include/eunit.hrl").
+-include_lib("zotonic_core/include/zotonic.hrl").
 
 field_test() ->
     F = fun(Props) -> filter_survey_prefill:field(Props) end,
@@ -40,3 +41,20 @@ options_test() ->
     {ok, Tpl} = file:read_file("apps/zotonic_mod_survey/priv/templates/blocks/_admin_survey_prefill_options.tpl"),
     {match, Ms} = re:run(Tpl, <<"\\[\"([a-z_0-9]+)\", _\"">>, [ global, {capture, all_but_first, binary} ]),
     ?assertEqual(lists:sort(filter_survey_prefill:fields()), lists:sort(lists:flatten(Ms))).
+
+editing_respondent_test() ->
+    C = z_acl:logon(1, z_context:new(zotonic_site_testsandbox)),
+    Result = z_db:transaction(fun(Admin) ->
+        Block = #{<<"type">> => <<"survey_short_answer">>, <<"name">> => <<"email">>},
+        {ok, Id} = m_rsc:insert(#{category_id => survey, blocks => [Block]}, Admin),
+        User = fun(Editing, Args) ->
+            #render{vars = Vars} = mod_survey:render_next_page(Id, 1, exact, [], [], Editing, Args, Admin),
+            proplists:get_value(answer_user_id, Vars)
+        end,
+        Edit = {editing, 42, undefined},
+        ?assertEqual(1, User(undefined, [])),
+        ?assertEqual(undefined, User(Edit, [{answer_user_id, undefined}])),
+        ?assertEqual(2, User(Edit, [{answer_user_id, 2}])),
+        {rollback, tested}
+    end, C),
+    ?assertEqual({rollback, tested}, Result).

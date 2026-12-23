@@ -14,7 +14,7 @@ test('language switching follows the corresponding field through delayed layout 
     const anchor = {isConnected: true, getClientRects: () => [1],
         getBoundingClientRect: () => ({top: 100, bottom: 400, height: 300}),
         closest: () => pane, querySelector: () => ({id: 'rsc-body--en'})};
-    const form = {querySelectorAll: () => [anchor]};
+    const form = {querySelector: () => null, querySelectorAll: () => [anchor]};
     const document = {
         getElementById: id => id === 'rscform' ? form : id === 'rsc-body--nl' ? {closest: () => target} : null,
         querySelectorAll: () => [], addEventListener: (type, fn) => { inputs[type] = fn; }
