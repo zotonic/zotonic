@@ -58,7 +58,12 @@ test_result(Block, Answer) ->
 -spec test_max_points(Block) -> non_neg_integer() when
     Block :: map().
 test_max_points(Block) ->
-    lists:sum([ Points || {Points, _} <- fields(Block) ]).
+    sum_points(fields(Block), 0).
+
+sum_points([], Total) ->
+    Total;
+sum_points([{Points, _} | Fields], Total) when is_integer(Points) ->
+    sum_points(Fields, Total + Points).
 
 %% @doc The given answer and its points, for the exports.
 -spec prep_answer_score(Block, Answers) -> [ binary() | integer() ] when

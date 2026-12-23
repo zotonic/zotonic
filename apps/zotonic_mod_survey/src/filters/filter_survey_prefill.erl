@@ -43,7 +43,7 @@ survey_prefill(Block, UserId, Context) ->
         <<"date_start">> -> date_value(UserId, IsDate, Context);
         _ when IsDate -> <<>>;
         undefined -> <<>>;
-        Field -> z_html:escape_check(value(Field, UserId, Context))
+        Field -> z_convert:to_binary(z_html:escape_check(value(Field, UserId, Context)))
     end.
 
 %% @doc The person's field that is used for the question. Without a choice the

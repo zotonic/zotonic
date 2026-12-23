@@ -109,10 +109,10 @@ escape_props_check(Props, Context) ->
 escape_props_check(Props, FollowUrls, Context) ->
     z_html:escape_props_check(normalize_flags(Props), context_options(FollowUrls, Context)).
 
-%% @doc z_html handles all properties starting with "is_a" as the category list "is_a". A flag
-%% like "is_answers_beside" is then stored as [<<>>] or [<<"1">>], and the first one is
-%% true when it is converted to a boolean. Make these flags booleans, also if they were stored
-%% as a list. This includes the flags in blocks.
+%% @doc z_html treats all properties starting with "is_a" as category lists.
+%% An unchecked flag such as "is_answers_beside" can then become a list containing
+%% an empty binary. That list converts to true. Normalize flags to booleans,
+%% including flags already stored as lists and flags in blocks.
 normalize_flags(Props) when is_map(Props) ->
     maps:map(fun normalize_flag/2, Props);
 normalize_flags(Props) when is_list(Props) ->
