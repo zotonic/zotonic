@@ -87,7 +87,7 @@ ensure_safe_js_callback(Callback) ->
     iolist_to_binary(Callback).
 
 escape_props(Props) ->
-    z_html:escape_props(Props, default_options()).
+    z_html:escape_props(normalize_flags(Props), default_options()).
 
 escape_props(Props, Context) ->
     escape_props(Props, [], Context).
@@ -96,10 +96,10 @@ escape_props(Props, Context) ->
 %% The caller must authorize changes to this list; generic callers use /2.
 -spec escape_props(map() | list(), [binary()], z:context()) -> map() | list().
 escape_props(Props, FollowUrls, Context) ->
-    z_html:escape_props(Props, context_options(FollowUrls, Context)).
+    z_html:escape_props(normalize_flags(Props), context_options(FollowUrls, Context)).
 
 escape_props_check(Props) ->
-    z_html:escape_props_check(Props, default_options()).
+    z_html:escape_props_check(normalize_flags(Props), default_options()).
 
 escape_props_check(Props, Context) ->
     escape_props_check(Props, [], Context).
@@ -107,7 +107,35 @@ escape_props_check(Props, Context) ->
 %% @doc Re-sanitize already escaped properties using the resource URL policy.
 -spec escape_props_check(map() | list(), [binary()], z:context()) -> map() | list().
 escape_props_check(Props, FollowUrls, Context) ->
-    z_html:escape_props_check(Props, context_options(FollowUrls, Context)).
+    z_html:escape_props_check(normalize_flags(Props), context_options(FollowUrls, Context)).
+
+%% @doc z_html treats all properties starting with "is_a" as category lists.
+%% An unchecked flag such as "is_answers_beside" can then become a list containing
+%% an empty binary. That list converts to true. Normalize flags to booleans,
+%% including flags already stored as lists and flags in blocks.
+normalize_flags(Props) when is_map(Props) ->
+    maps:map(fun normalize_flag/2, Props);
+normalize_flags(Props) when is_list(Props) ->
+    lists:map(
+        fun
+            ({K, V}) when is_binary(K) -> {K, normalize_flag(K, V)};
+            (M) when is_map(M) -> normalize_flags(M);
+            (V) -> V
+        end,
+        Props);
+normalize_flags(Props) ->
+    Props.
+
+normalize_flag(<<"is_a">>, V) ->
+    V;
+normalize_flag(<<"is_a", _/binary>>, V) when is_binary(V) ->
+    z_convert:to_bool(V);
+normalize_flag(<<"is_a", _/binary>>, [V]) when is_binary(V); is_boolean(V) ->
+    z_convert:to_bool(V);
+normalize_flag(_K, V) when is_map(V); is_list(V) ->
+    normalize_flags(V);
+normalize_flag(_K, V) ->
+    V.
 
 escape_link(#trans{ tr = Tr }) ->
     [ {Lang, escape_link(Text)} || {Lang, Text} <- Tr ];

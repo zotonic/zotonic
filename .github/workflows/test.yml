@@ -56,11 +56,12 @@ jobs:
           apt-get update
           apt-get -y install sudo libseccomp-dev imagemagick ghostscript ffmpeg file libimage-exiftool-perl curl ca-certificates python3
           adduser --disabled-login zotonic
-      - name: Install passkey test browsers
+      - name: Install JavaScript tools and passkey test browsers
         if: matrix.otp_version == 29
         run: |
-          apt-get install -y --no-install-recommends nodejs chromium firefox-esr fonts-liberation
+          apt-get install -y --no-install-recommends nodejs npm chromium firefox-esr fonts-liberation
           node --version
+          npm --version
           chromium --version
           firefox-esr --version
           # Docker restricts Chromium's namespace sandbox. Limit these flags
@@ -90,6 +91,9 @@ jobs:
           # OTP 26 derives filename encoding from the locale; cover Unicode paths.
           sudo -u zotonic env SHELL=/bin/sh LANG=C.UTF-8 LC_ALL=C.UTF-8 \
             ZOTONIC_DBHOST=postgres "$@" bin/zotonic runtests
+      - name: JavaScript tests
+        if: matrix.otp_version == 29
+        run: sudo -H -u zotonic make test-js
       - name: XRef
         run: make xref
       - name: Sandbox integration tests

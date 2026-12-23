@@ -103,12 +103,7 @@ textarea[data-tiptap-installed] {
   border-inline-start: 4px solid var(--editor-focus);
   border-radius: 4px;
 }
-.z-tiptap-link-heading {
-  flex-basis: 100%;
-  font-size: 14px;
-  line-height: 1.4;
-}
-.z-tiptap-link-panel input[type="text"] {
+.z-tiptap-link-panel input[type=text] {
   flex: 1;
   min-width: 120px;
   max-width: 100%;
@@ -117,6 +112,17 @@ textarea[data-tiptap-installed] {
   background: var(--editor-surface);
   border: 1px solid var(--editor-border);
 }
+.z-tiptap-link-panel button {
+  border-color: var(--editor-border);
+  background: var(--editor-surface);
+}
+
+.z-tiptap-link-heading {
+  flex-basis: 100%;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
 .z-tiptap-link-status {
   align-self: center;
   margin: 0;
@@ -126,10 +132,6 @@ textarea[data-tiptap-installed] {
   background: var(--editor-surface);
   color: var(--editor-text);
   font-size: 0.875em;
-}
-.z-tiptap-link-panel button {
-  border-color: var(--editor-border);
-  background: var(--editor-surface);
 }
 
 .z-tiptap-content {
@@ -284,7 +286,6 @@ textarea[data-tiptap-installed] {
     margin: 0 1px;
   }
 }
-
 /* Keep approval and its explanation together when the link panel wraps. */
 .z-tiptap-link-approval {
   flex-basis: 100%;
@@ -295,9 +296,244 @@ textarea[data-tiptap-installed] {
   gap: 6px;
   margin: 0;
 }
-.z-tiptap-link-approval input[type="checkbox"] {
+.z-tiptap-link-approval input[type=checkbox] {
   flex: none;
   width: auto;
   min-width: 0;
   margin: 0;
+}
+
+.z-tiptap:not(.is-fullscreen) {
+  position: relative;
+}
+
+.z-tiptap-menubar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px 5px;
+  border-bottom: 1px solid var(--editor-border);
+  background: var(--editor-controls);
+  border-radius: 4px 4px 0 0;
+}
+.z-tiptap-menubar + .z-tiptap-toolbar {
+  border-radius: 0;
+}
+.z-tiptap-menubar button {
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  margin: 0;
+  padding: 4px 10px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.z-tiptap-menubar button:hover, .z-tiptap-menubar button[aria-expanded=true] {
+  background: var(--editor-active-bg);
+  border-color: var(--editor-active-border);
+}
+.z-tiptap-menubar button:focus-visible {
+  outline: 2px solid var(--editor-focus);
+  outline-offset: 1px;
+}
+
+.z-tiptap-menu {
+  position: absolute;
+  z-index: 1060;
+  min-width: 200px;
+  max-width: 320px;
+  padding: 5px 0;
+  margin: 0;
+  background: var(--editor-surface);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+  font-size: 14px;
+  text-align: start;
+}
+.z-tiptap-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 16px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--editor-text);
+  font: inherit;
+  line-height: 1.6;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.z-tiptap-menu > button:hover:not(:disabled), .z-tiptap-menu > button:focus, .z-tiptap-menu > button[aria-expanded=true] {
+  background: var(--editor-controls);
+  outline: none;
+}
+.z-tiptap-menu > button:disabled {
+  color: var(--bs-secondary-color, #999);
+  cursor: default;
+}
+.z-tiptap-menu > button:disabled svg {
+  opacity: 0.45;
+}
+.z-tiptap-menu > button svg {
+  flex: none;
+}
+.z-tiptap-menu > button kbd {
+  margin-inline-start: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--bs-secondary-color, #888);
+  font: 12px/1 inherit;
+}
+.z-tiptap-menu .z-tiptap-menu-label {
+  flex: 1;
+}
+.z-tiptap-menu .z-tiptap-menu-check {
+  width: 14px;
+  flex: none;
+  color: var(--editor-focus);
+}
+.z-tiptap-menu .z-tiptap-menu-glyph {
+  width: 22px;
+  flex: none;
+  text-align: center;
+  color: var(--bs-secondary-color, #555);
+}
+.z-tiptap-menu .z-tiptap-menu-more {
+  margin-inline-start: auto;
+  color: var(--bs-secondary-color, #888);
+}
+
+.z-tiptap-submenu {
+  inset-inline-start: 100%;
+  margin-inline-start: -4px;
+}
+
+.z-tiptap-menu-separator {
+  height: 1px;
+  margin: 5px 0;
+  background: var(--bs-border-color-translucent, #e5e5e5);
+}
+
+.z-tiptap-menu-header {
+  padding: 3px 16px;
+  font-size: 12px;
+  color: var(--bs-secondary-color, #777);
+}
+
+.z-tiptap-split {
+  display: inline-flex;
+  align-items: center;
+}
+.z-tiptap-toolbar .z-tiptap-split > button.z-tiptap-split-caret {
+  min-width: 16px;
+  padding: 4px 1px;
+}
+
+.z-tiptap-toolbar[hidden],
+.z-tiptap-toolbar > [hidden] {
+  display: none !important;
+}
+
+.z-tiptap-toolbar button.z-tiptap-dropdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding-inline: 4px 2px;
+}
+
+.z-tiptap-toolbar button.z-tiptap-format {
+  justify-content: space-between;
+  gap: 6px;
+  width: 120px;
+  padding-inline: 8px 6px;
+  border-color: var(--editor-border);
+  background: var(--editor-controls);
+}
+.z-tiptap-toolbar button.z-tiptap-format .z-tiptap-dropdown-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.z-tiptap-search-panel {
+  flex-direction: column;
+}
+.z-tiptap-search-panel .z-tiptap-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.z-tiptap-search-panel .z-tiptap-search-count {
+  min-width: 70px;
+  color: var(--bs-secondary-color, #555);
+  font-size: 13px;
+}
+.z-tiptap-search-panel .z-tiptap-search-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: normal;
+}
+.z-tiptap-search-panel .z-tiptap-search-option input {
+  flex: none;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+}
+.z-tiptap-search-panel button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.z-tiptap .z-tiptap-search-match {
+  background: #fff3a3;
+  border-radius: 2px;
+}
+.z-tiptap .z-tiptap-search-match.is-current {
+  background: #f0ad4e;
+}
+
+.z-tiptap-source {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px;
+  border: 0;
+  border-top: 1px solid var(--editor-border);
+  background: var(--editor-surface);
+  color: var(--editor-text);
+  font: 13px/1.5 Menlo, Consolas, "Liberation Mono", monospace;
+  white-space: pre;
+  resize: vertical;
+  border-radius: 0 0 4px 4px;
+}
+.z-tiptap-source:focus {
+  outline: 2px solid var(--editor-focus);
+  outline-offset: -2px;
+}
+.z-tiptap.is-fullscreen .z-tiptap-source {
+  flex: 1;
+}
+
+.z-tiptap-properties-panel form {
+  flex-basis: 100%;
+}
+
+.z-tiptap .ProseMirror caption {
+  caption-side: top;
+  padding: 4px 0;
+  color: var(--bs-secondary-color, #555);
+  text-align: start;
 }

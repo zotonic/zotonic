@@ -62,6 +62,15 @@ dev:
 test: compile
 	bin/zotonic runtests
 
+# Share Tiptap's locked jsdom dependency with the standalone module tests.
+# The nested passkey browser scripts are driven by EUnit.
+TIPTAP_DIR := apps/zotonic_mod_editor_tiptap/priv/lib-src/tiptap
+.PHONY: test-js
+test-js:
+	npm --prefix $(TIPTAP_DIR) ci --include=dev --no-audit --no-fund
+	npm --prefix $(TIPTAP_DIR) test
+	NODE_PATH="$(CURDIR)/$(TIPTAP_DIR)/node_modules" node --test $(wildcard apps/*/test/*.js apps/*/test/*.cjs apps/*/test/*.mjs)
+
 update:
 	@echo "Updating Zotonic from branch: " `git rev-parse --abbrev-ref HEAD`
 	@git pull

@@ -5,11 +5,6 @@
     --edit-tint: color-mix(in srgb, var(--bs-primary, #009edb) 10%, var(--z-admin-surface));
 
     --edit-line: color-mix(in srgb, var(--z-admin-text) 12%, var(--z-admin-surface));
-    --edit-side: color-mix(in srgb, var(--z-admin-text-muted) 7%, var(--z-admin-surface));
-
-    &:has(.edit-ready:not([data-edit-view=tools])) {
-        background-color: var(--z-admin-surface);
-    }
     .admin-container {
         margin-top: $topbarHeight;
     }
@@ -20,7 +15,7 @@
         align-items: center;
         gap: 8px;
         padding-inline: 0 var(--edit-gutter);
-        background: var(--z-admin-surface);
+        background: var(--z-admin-bg);
         border-bottom: 1px solid var(--z-admin-table-border);
     }
     #edit_admin_header :is(.edit-back, .dropdown-toggle, .edit-details-jump, .edit-revisions a),
@@ -141,7 +136,8 @@
             &:hover { background: var(--z-admin-surface-hover); }
         }
         #rsc-note-btn.has-note { color: var(--note-ink); background: var(--note-bg); }
-        #rsc-note-btn > :not(.fa-file-text-o), .edit-note-toggle { display: none; }
+        #rsc-note-btn > :not(.fa-file-text-o, .edit-note-add), .edit-note-toggle { display: none; }
+        .edit-note-add { display: block; }
     }
 
     #admin-rsc-note {
@@ -236,7 +232,9 @@
             border-top: 0;
             .widget-content { padding-top: 4px; }
             .field-title {
-                padding: 0;
+                // As tall as its text, so the focus line sits right under the title.
+                min-height: 0;
+                padding: 0 0 4px;
                 background: transparent;
                 border: 0;
                 box-shadow: none;
@@ -326,7 +324,8 @@
         margin-inline-start: auto;
         padding-block: 6px;
         gap: 6px;
-        #save_stay { order: 2; }
+        // View, Save, More and, last, the button of the side panel.
+        #save_stay { order: 1; }
         #save_duplicate {
             width: 100%;
             text-align: start;
@@ -335,7 +334,8 @@
             background: transparent;
             &:hover, &:focus { background: var(--z-admin-surface-muted); }
         }
-        .btn-group { order: 1; }
+        .btn-group { order: 2; }
+        .admin-edit-preview-open { order: 3; }
     }
     .edit-publishing {
         gap: 4px 12px;
@@ -390,7 +390,7 @@
         position: absolute;
         top: 100%;
         inset-inline-end: 0;
-        width: min(620px, 100%);
+        width: min(680px, 100%);
         max-height: 55dvh;
         overflow: auto;
         background: var(--z-admin-surface);
@@ -423,21 +423,32 @@
         &[data-edit-view=content] :is(#referrers, #tools),
         &[data-edit-view=tools] :is(#poststuff, #referrers, #connections),
         &[data-edit-view=connections] :is(#poststuff, #tools) { display: none; }
+        // Connections column closed with its X: the content takes the full width.
+        &[data-edit-view=content][data-connections-closed] .rscform-columns {
+            grid-template-columns: minmax(0, 1fr);
+            #sidebar { display: none; }
+        }
+        &:not([data-edit-view=content]) .edit-connections-close { display: none; }
+        // The expand sign sits to the left of the X.
+        &[data-edit-view=content] #connections > h3 {
+            padding-inline-end: 60px;
+            [data-edit-shortcut] { width: auto; inset-inline-end: 28px; }
+        }
 
-        // Keep the article on one surface. Only the outgoing list is tinted.
+        // Like the dashboard: white rounded boxes on the gray page.
         &:not([data-edit-view=tools]) .rscform-columns {
-            gap: 0;
+            gap: 15px;
             padding-top: 0;
-            background: var(--z-admin-surface);
-            #sidebar { gap: 0; }
+            #sidebar { gap: 15px; }
         }
         #translation-tabs {
             margin: 0;
-            background: var(--z-admin-surface);
+            background: var(--z-admin-bg);
             .language-tabs {
                 border-color: var(--edit-line);
                 font-size: .93em;
-                > li > a { padding-inline: var(--edit-gutter); }
+                // No tab color, only the line under the active language.
+                > li > a, > li.active > a { padding-inline: var(--edit-gutter); background: transparent; }
                 li.active > a { border-bottom-color: var(--edit-accent); color: var(--edit-accent); }
                 li:has(.translation-action-label) {
                     margin-inline-start: auto;
@@ -445,16 +456,18 @@
                 }
             }
         }
+        #poststuff > .edit-article-context { margin-top: 15px; }
         #poststuff > .widget {
-            margin-bottom: 0;
+            margin-bottom: 15px;
             border: 0;
-            border-radius: 0;
-            &:not(#edit-basics) { border-top: 1px solid var(--edit-line); }
             > .widget-header { font-size: 1em; font-weight: 500; }
         }
         #edit-basics .field-summary:not(:focus) { background: transparent; }
         #connections, #referrers {
+            margin-bottom: 15px;
             padding-inline: 16px;
+            background: var(--z-admin-surface);
+            border-radius: $radiusWidget;
             > h3 { margin: 0; padding-block: 12px; font-size: 1em; }
             > .widget {
                 background: transparent;
@@ -476,8 +489,6 @@
             }
         }
         #connections {
-            background: var(--edit-side);
-            border-inline-start: 1px solid var(--edit-line);
             > h3 {
                 position: relative;
                 margin: 3px -8px;
@@ -488,6 +499,22 @@
                     background: var(--edit-tint);
                     border-radius: 4px;
                 }
+            }
+            .edit-connections-close {
+                position: absolute;
+                inset-block: 0;
+                inset-inline-end: 0;
+                width: 28px;
+                padding: 0;
+                border: 0;
+                border-radius: 4px;
+                background: transparent;
+                color: var(--z-admin-text-muted);
+                font-size: 1.4em;
+                line-height: 1;
+                cursor: pointer;
+                &:hover, &:focus-visible { color: var(--edit-accent); background: var(--edit-tint); }
+                &:focus-visible { outline: 2px solid var(--edit-accent); }
             }
             [data-edit-shortcut] {
                 position: absolute;
@@ -606,10 +633,81 @@
         white-space: nowrap;
         pointer-events: none; // The widget listens for clicks on the header itself.
     }
-    .edit-dates {
-        [data-timezone-jump] { padding: 0; vertical-align: baseline; text-decoration: underline; }
-        .date-range .row { display: flex; flex-wrap: wrap; }
-        .date-range .row > div { flex: 1 1 255px; }
+    .edit-timezone-same { vertical-align: -3px; }
+    .is-other-timezone .edit-timezone-same, .edit-timezone-line:not(.is-other-timezone) .edit-timezone-other { display: none; }
+    #edit-access select[name=privacy] { width: auto; max-width: 100%; }
+    #edit-timezone #rsc-tz { width: 40%; min-width: min(240px, 100%); }
+    .edit-dates, #sidebar-pub-period {
+        [data-timezone-jump] {
+            padding: 0;
+            vertical-align: baseline;
+            text-decoration: none;
+            .rsc-timezone { text-decoration: underline; }
+            .fa { margin-inline-start: 4px; }
+        }
+        .widget-content { container: date-range / inline-size; }
+        // Bootstrap 5 bordered fields, also for the remarks.
+        .form-control, .input-group-text {
+            height: 38px;
+            border: 1px solid var(--bs-border-color);
+            box-shadow: none;
+        }
+        .form-control {
+            padding: 6px 10px;
+            border-radius: 6px;
+            background: var(--z-admin-surface);
+            &:focus {
+                border-color: color-mix(in srgb, var(--bs-primary) 50%, var(--z-admin-surface));
+                box-shadow: 0 0 0 .25rem color-mix(in srgb, var(--bs-primary) 25%, transparent);
+            }
+        }
+        // Start and end: joined in one row, two rows when there is no room.
+        .date-range-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 760px;
+            .input-group {
+                flex: 1 1 0;
+                flex-wrap: nowrap;
+                > * { border-radius: 0; }
+                > .form-control { flex: 2 1 0; width: auto; min-width: 0; margin-inline-start: -1px; }
+                > [type=date] { flex-grow: 3; }
+                > :first-child { border-start-start-radius: 6px; border-end-start-radius: 6px; }
+                > :last-child, > [type=date]:has(+ :disabled) { border-start-end-radius: 6px; border-end-end-radius: 6px; }
+                > .date { align-self: center; padding-inline: 10px; }
+            }
+            .input-group-text {
+                justify-content: center;
+                min-width: 40px;
+                padding: 0 10px;
+                background: var(--bs-tertiary-bg);
+                color: var(--z-admin-text-muted);
+                font-size: 1em;
+            }
+        }
+        @container date-range (min-width: 590px) {
+            .date-range-fields {
+                flex-direction: row;
+                gap: 0;
+                .input-group:not(:last-child) > :is(:last-child, [type=date]) { border-start-end-radius: 0; border-end-end-radius: 0; }
+                .input-group:only-child { max-width: 50%; }
+                .input-group:not(:first-child) {
+                    margin-inline-start: -1px;
+                    > :first-child { border-start-start-radius: 0; border-end-start-radius: 0; }
+                }
+            }
+        }
+        .date-range-options {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 20px;
+            margin-top: 12px;
+            .form-check { display: flex; align-items: center; gap: 8px; min-height: 0; margin: 0; padding: 0; }
+            .form-check-input { float: none; margin: 0; }
+            .help-block { margin: 0; }
+        }
     }
     #translation-tabs .language-tabs { display: flex; flex-wrap: wrap; }
 

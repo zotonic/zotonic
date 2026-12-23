@@ -2,11 +2,11 @@
 
 {% with m.survey.did_survey_results[id] as result %}
     {# A form with a pass percentage but no questions with points is no test: show the answers #}
-    {% if id.survey_test_percentage and id|survey_test_max_points %}
-        {% with id|survey_test_max_points as max_points %}
-            {% with result.points >= max_points * (id.survey_test_percentage / 100) as is_passed %}
+    {% if result.score %}
+        {% with result.score.max_points as max_points %}
+            {% with result.score.is_passed as is_passed %}
                 <h2>
-                    {{ (result.points / max_points * 100)|round }}% &ndash;
+                    {{ result.score.percentage }}% &ndash;
                     {% if is_passed %}
                         {_ Passed _}
                     {% else %}
@@ -21,17 +21,17 @@
                     </tr>
                     <tr>
                         <td>{_ Needed for pass _}</td>
-                        <th style="text-align: right">{{ id.survey_test_percentage }}%</th>
+                        <th style="text-align: right">{{ result.score.pass_percentage }}%</th>
                     </tr>
                     <tr>
                         <td>{_ Your result _}</td>
-                        <th style="text-align: right">{{ (result.points / max_points * 100)|round }}%</th>
+                        <th style="text-align: right">{{ result.score.percentage }}%</th>
                     </tr>
                 </table>
 
                 {% if (is_passed or id.survey_show_results /= 3) %}
                     {% for blk in id.blocks %}
-                        {% if blk.is_hide_result %}
+                        {% if blk.is_hide_result or blk.type == 'survey_hidden' %}
                             {# nothing #}
                         {% elseif blk.name != 'survey_feedback' %}
                             {% optional include "blocks/_block_view_"++blk.type++".tpl" blk=blk is_survey_answer_view result=result %}
@@ -42,7 +42,7 @@
         {% endwith %}
     {% else %}
         {% for blk in id.blocks %}
-            {% if blk.is_hide_result %}
+            {% if blk.is_hide_result or blk.type == 'survey_hidden' %}
                 {# nothing #}
             {% elseif blk.name != 'survey_feedback' %}
                 {% optional include "blocks/_block_view_"++blk.type++".tpl" blk=blk is_survey_answer_view result=result %}

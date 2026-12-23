@@ -133,6 +133,10 @@ definitions does not rebuild mounted editors. There are no module-specific `m.co
 link-policy settings are described above.
 The admin `editor_profile` template block can override the body-level default.
 
+The `advanced` profile's right-click menu and list styles are in a separate
+`advanced_menus` block, so a site that overrides only the `advanced` block (its
+toolbar) keeps them. Override `advanced_menus` to change them or to add the menu bar.
+
 | Profile option | Purpose |
 | --- | --- |
 | `toolbar` | Ordered array of control names; `|` inserts a separator. |
@@ -140,12 +144,26 @@ The admin `editor_profile` template block can override the body-level default.
 | `buttons` | Custom controls keyed by toolbar name, each with `label`, optional Lucide `icon` data, and `run(editor)`. |
 | `transformPastedHTML(html)` | Replace the default paste normalizer. |
 | `onCreate(editor, textarea)` | Run additional integration after mounting. |
+| `more` | Controls in the More (…) menu that the `more` toolbar control opens. Same names as `toolbar`, plus `{ label, items }` submenus. |
+| `small` | The toolbar for small devices: an object with its own `toolbar` and `more`, used when the editor is narrower than `smallWidth`. |
+| `smallWidth` | Width in pixels below which the `small` toolbar is used. Default 700. |
+| `menubar` | `true` for a menu bar with Edit, Insert, Format, Table and Tools, or an array of menu names. |
+| `menus` | Replace or add menus: an object of menu name to an array of command names, `|` and `{ label, items }` submenus. |
+| `contextmenu` | `true` for a right-click menu with link, media and table actions. Shift + right-click opens the browser's menu. |
+| `listStyles` | `true` for an arrow next to the list buttons: circle and square bullets, a. A. i. I. numbering. |
 
 Toolbar controls include `undo`, `redo`, `format`, `bold`, `italic`, `underline`,
 `strike`, `subscript`, `superscript`, `bulletList`, `orderedList`, `indent`,
 `outdent`, `blockquote`, `codeBlock`, `alignLeft`, `alignCenter`, `alignRight`,
 `ltr`, `rtl`, `horizontalRule`, `hardBreak`, `link`, `unlink`, `zlink`, `zmedia`,
-`table`, `removeFormat`, and `fullscreen`.
+`table`, `removeFormat`, `search` (find and replace, also Ctrl+F), `source` (edit
+the HTML), `fullscreen`, `align` (one alignment dropdown), `insert` (a + menu with
+table, horizontal line and line break) and `more` (the … menu).
+The `advanced` profile has two sets: the default desktop set in the `advanced`
+block and the default small device set in the `advanced_small` block. The `advanced` profile has all of them, the
+right-click menu and the list styles. The Table control and menu include rows
+and columns before and after, and the Table properties and Cell properties dialogs
+(width, alignment, border, cell padding, caption, class, header row and cell).
 
 A smaller toolbar does not remove content types from the document schema, so
 reduced frontend forms can preserve content created in the full admin editor.
@@ -214,8 +232,17 @@ checks and read-only controls are not server-side authorization.
 
 Untouched textareas are not rewritten. After editing, content is serialized using
 the supported schema. Standard text formatting, images, links, lists, and tables
-are supported; arbitrary HTML, scripts/iframes, and every TinyMCE style or element
-are not. Test representative existing bodies before migrating a site.
+are supported. For content made with TinyMCE, the schema also keeps `div`,
+`section`, `article`, `header`, `footer`, `nav`, `address`, `pre` without `code`,
+`dl`/`dt`/`dd`, `audio`/`video` with their sources, the inline elements `span`
+(with a class or other styles), `small`, `cite`, `abbr`, `dfn`, `q`, `kbd`,
+`samp`, `var`, `big`, `tt`, `bdo`, `ins` and `del`, list styles, table captions and
+the TinyMCE table attributes (`border`, `cellpadding`, `cellspacing`, `width`,
+`align`, `valign`). Not kept: scripts/iframes, image maps, `colgroup`/`col`,
+`thead`/`tfoot` sections, and styles on paragraphs and headings other than text
+alignment. A `div` holding only text stays a `div`; a `div` holding blocks keeps
+its blocks. Pasted layout `div`s and sections from web pages become paragraphs.
+Test representative existing bodies before migrating a site.
 
 Paste cleanup removes Office typography and reconstructs basic `mso-list`
 paragraphs. It is not the commercial Tiptap Office paste handler: complex list
@@ -231,6 +258,14 @@ the JavaScript package and tests live in `priv/lib-src/tiptap/`.
 The default build (or `make css`) compiles only CSS using Dart Sass (`sass` on
 PATH, overridable with `SASS`). It never runs the JavaScript Makefile or npm.
 Use the explicit `js` target to rebuild the browser bundle:
+
+Upgrading Tiptap: change the versions in `priv/lib-src/tiptap/package.json`,
+run `npm install` there, then the `js` and `test` targets. The Zotonic additions
+use only Tiptap's public extension API (`Node`, `Mark`, `Extension`, global
+attributes, commands, the Table `View` option) and ProseMirror plugins, each in
+its own file: `html-elements.js`, `list-style.js`, `table-properties.js`,
+`search.js`, `source-view.js`, `menubar.js`, `context-menu.js` and `menu.js`.
+No Tiptap package is patched.
 
 ```sh
 make -C apps/zotonic_mod_editor_tiptap

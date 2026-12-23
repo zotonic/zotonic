@@ -22,6 +22,8 @@
     prep_chart/3,
     prep_answer_header/2,
     prep_answer/3,
+    prep_answer_score/3,
+    test_max_points/1,
     prep_block/2,
     to_block/1
 ]).
@@ -52,6 +54,14 @@ prep_answer(_Q, [], _Context) ->
 prep_answer(_Q, [{_Name, Text}|_], _Context) ->
     z_convert:to_binary(Text).
 
+
+%% @doc The answer and its points, for test questions.
+prep_answer_score(Block, Answers, _Context) ->
+    survey_test_words:prep_answer_score(Block, Answers).
+
+-spec test_max_points(map()) -> non_neg_integer().
+test_max_points(Block) ->
+    survey_test_words:test_max_points(Block).
 
 prep_block(B, _Context) ->
     B.

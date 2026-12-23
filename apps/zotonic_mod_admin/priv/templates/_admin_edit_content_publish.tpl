@@ -7,7 +7,6 @@
     <div class="edit-actions">
         {% include "_admin_edit_content_note.tpl" %}
         {% include "_admin_edit_save_buttons.tpl" save_id="save_stay" view_id="save_view" %}
-        {% include "_admin_edit_preview_button.tpl" compact %}
         <div class="btn-group">
             <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="{_ More actions _}">
                 {_ More _} <span class="caret"></span>
@@ -52,6 +51,7 @@
                 {% endwith %}
             </ul>
         </div>
+        {% include "_admin_edit_preview_button.tpl" compact %}
     </div>
 </div>
 
@@ -111,7 +111,10 @@
             </div>
             {% if not id.is_a.meta %}
                 {% include "_admin_edit_content_pub_period.tpl" show_opened %}
-                {% optional include "_admin_edit_content_timezone.tpl" %}
+                {# Opened with the pen after the time zone. #}
+                <div id="edit-timezone" hidden>
+                    {% optional include "_admin_edit_content_timezone.tpl" noheader %}
+                </div>
             {% endif %}
         </div>
         <div id="edit-access" class="edit-popover" hidden>

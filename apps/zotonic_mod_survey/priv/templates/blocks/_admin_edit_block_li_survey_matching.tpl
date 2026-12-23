@@ -25,15 +25,37 @@
          <textarea class="form-control" id="block-{{name}}-matching{{ lang_code_for_id }}" name="blocks[].matching{{ lang_code_with_dollar }}" rows="4"
                 placeholder="{_ Apple = Red _} ({{ lang_code }})" >{{ blk.matching|translation:lang_code  }}</textarea>
 
-          {#
-          <p class="help-block">
-            <strong>{_ Example: _}</strong><br>
-            {_ Apple = Red<br>Milk = White<br>Vienna = Austria<br> Flying dutchman = Wagner._}
-          </p>
-          #}
+          {# An example under the field; "read more" unfolds how the pairs work, with more examples. #}
+          <details class="help-block survey-matching-help">
+              <summary>
+                  <strong>{_ Example: _}</strong> <span class="survey-matching-help-first">{_ Banana = yellow _}</span>
+                  <span class="survey-help-more">{_ read more… _}</span>
+              </summary>
+              <p>{_ Put one pair on each line: the item, an equals sign, and its answer. Respondents match each item with the right answer. _}</p>
+              <p class="survey-matching-help-pairs">
+                  {_ Banana = yellow _}<br>
+                  {_ Strawberry = red _}<br>
+                  {_ Blueberry = blue _}<br>
+                  {_ Kiwi = green _}
+              </p>
+          </details>
       </div>
 
-      {% include "_admin_block_test_feedback.tpl" %}
+      <div class="survey-quiz-area">
+          <div class="test-controls" {% if not blk.is_test %}style="display:none"{% endif %}>
+              <div class="survey-matching-test view-expanded">
+                  <span>
+                      <input type="number" min="1" step="1" class="form-control" id="block-{{ name }}-needed{{ lang_code_for_id }}" value="{{ blk.test_matches_needed|escape }}" placeholder="{_ All _}" data-matching-field="needed">
+                      <label for="block-{{ name }}-needed{{ lang_code_for_id }}">{_ matches needed for correct answer _}</label>
+                  </span>
+                  <select class="form-control" aria-label="{_ Points _}" data-matching-field="points">
+                      <option value="">{_ 1 point in total _}</option>
+                      <option value="match" {% if blk.test_points_mode == "match" %}selected{% endif %}>{_ 1 point per correct match _}</option>
+                  </select>
+              </div>
+          </div>
+          {% include "_admin_block_test_feedback.tpl" %}
+      </div>
 
     {% else %}
         <p>{{ blk.narrative|translation:lang_code  }}</p>
@@ -41,25 +63,47 @@
 {% endblock %}
 
 {% block widget_content_nolang %}
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group view-expanded">
-                <div class="checkbox">
-                  <label>
-                      <input type="checkbox" id="block-{{name}}-is_random" name="blocks[].is_random" value="1" {% if blk.is_random %}checked="checked"{% endif %} />
-                      {_ Randomize answers _}
-                  </label>
-                </div>
-
-                <div class="question-options">
-                    {% include "blocks/_admin_survey_question_options.tpl" %}
-                </div>
+    <section class="survey-question-options-section view-expanded">
+        <h4 class="survey-question-section-title">{_ Question options _}</h4>
+        <div class="checkbox">
+            <label>
+                <input type="checkbox" value="1" name="blocks[].is_test" id="{{ #is_test }}" {% if blk.is_test %}checked{% endif %}>
+                {_ Quiz or test question _}
+            </label>
+            {% include "_admin_block_test_toggle.tpl" check_id=#is_test %}
+        </div>
+        {# The matches needed and the points, the same for all languages. They are changed below the pairs. #}
+        <input type="hidden" id="block-{{ name }}-test_matches_needed" name="blocks[].test_matches_needed" value="{{ blk.test_matches_needed|escape }}" data-matching-value="needed">
+        <input type="hidden" id="block-{{ name }}-test_points_mode" name="blocks[].test_points_mode" value="{{ blk.test_points_mode|escape }}" data-matching-value="points">
+        {% javascript %}
+            (function() {
+                const value = document.getElementById('block-{{ name }}-test_matches_needed');
+                const block = value?.closest('li.block') || value?.closest('.widget');
+                if (!block) return;
+                // Copy a change to the saved field and to the same field of the other languages.
+                const sync = event => {
+                    const field = event.target.closest('[data-matching-field]');
+                    if (!field) return;
+                    const key = field.dataset.matchingField;
+                    block.querySelectorAll(`[data-matching-field="${key}"]`).forEach(el => { if (el !== field) el.value = field.value; });
+                    const saved = block.querySelector(`[data-matching-value="${key}"]`);
+                    if (saved.value !== field.value) {
+                        saved.value = field.value;
+                        saved.dispatchEvent(new Event('change', {bubbles: true}));
+                    }
+                };
+                block.addEventListener('input', sync);
+                block.addEventListener('change', sync);
+            })();
+        {% endjavascript %}
+        <div class="survey-question-settings">
+            <div class="checkbox">
+                <label>
+                    <input type="checkbox" id="block-{{name}}-is_random" name="blocks[].is_random" value="1" {% if blk.is_random %}checked="checked"{% endif %}>
+                    {_ Randomize answers _}
+                </label>
             </div>
+            {% include "blocks/_admin_survey_question_options.tpl" is_answers_beside_option %}
         </div>
-        <div class="col-md-6">
-            {#
-              {% include "_admin_block_test_checkbox.tpl" %}
-            #}
-        </div>
-    </div>
+    </section>
 {% endblock %}

@@ -33,6 +33,7 @@
 
     to_datetime/1,
     to_datetime/2,
+    to_local_date/2,
 
     timesince/2,
     timesince/3,
@@ -271,6 +272,22 @@ to_datetime(DT) ->
 to_datetime(DT, Tz) ->
     Now = to_local(calendar:universal_time(), Tz),
     to_utc(to_dt(DT, Now), Tz).
+
+%% @doc Resolve a calendar date or relative expression in the given timezone.
+%% A date has no time of day, so avoid a round trip through UTC at DST changes.
+-spec to_local_date(Value, Tz) -> calendar:date() | undefined when
+    Value :: binary() | string(),
+    Tz :: binary() | string() | z:context().
+to_local_date(Value, Tz) ->
+    Now = to_local(calendar:universal_time(), Tz),
+    case to_dt(Value, Now) of
+        {{_,_,_} = Date, _} ->
+            case calendar:valid_date(Date) of
+                true -> Date;
+                false -> undefined
+            end;
+        _ -> undefined
+    end.
 
 to_dt({{_,_,_},{_,_,_}} = DT, _Now) -> DT;
 to_dt({_,_,_} = D, _Now) -> {D, {0,0,0}};

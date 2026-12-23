@@ -10,6 +10,7 @@ function fixture() {
     const markers = [];
     const listeners = new Map();
     const status = {setAttribute() {}, classList: {add() {}}};
+    const close = {setAttribute() {}, addEventListener() {}};
     const zone = {append() {}, getAttribute() {}, querySelector: () => status};
     const range = {startContainer: {}, collapse() {}, setStartAfter() {}, insertNode: node => markers.push(node)};
     const doc = {
@@ -27,7 +28,11 @@ function fixture() {
     const uploader = {clearDragState() {}, editorUpload: ({reserve}) => { insertion = reserve(); }};
     vm.runInNewContext(source, {
         window: {z_fileuploader: uploader, tinyMCEzMedia: {toHTML: () => '<img>'}},
-        document: {getElementById: () => ({dataset: {}}), createElement: tag => tag === 'div' ? zone : status},
+        document: {
+            addEventListener() {},
+            getElementById: () => ({dataset: {}}),
+            createElement: tag => ({div: zone, p: status, button: close})[tag]
+        },
         crypto: {randomUUID: () => 'test'}
     });
     const event = {dataTransfer: {types: ['Files'], files: [{}]}, preventDefault() { this.prevented = true; }, stopPropagation() {}};

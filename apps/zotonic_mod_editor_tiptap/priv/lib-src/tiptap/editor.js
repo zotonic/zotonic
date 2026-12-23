@@ -6,6 +6,12 @@ import { Step, StepResult } from '@tiptap/pm/transform';
 import { importHTML, exportHTML, cleanPaste, safeUrl } from './content.js';
 import { extensions, rememberSelection, restoreSelection } from './extensions.js';
 import { toolbar } from './toolbar.js';
+import { menubar } from './menubar.js';
+import { contextMenu } from './context-menu.js';
+import { isMenuOpen } from './menu.js';
+import { openSearch } from './search.js';
+import { toggleSource, syncSource } from './source-view.js';
+import { tableProperties, cellProperties } from './table-properties.js';
 
 // A document-neutral step keeps approval decisions in ProseMirror's own undo
 // groups, including paste and grouped typing. Applying a step is pure; the
@@ -93,7 +99,14 @@ function install() {
         else record.textarea.dispatchEvent(new CustomEvent('z:editorChange', { bubbles: true }));
     }
 
+    // Loads HTML into an editor the same way as the saved content of the textarea.
+    function load(record, html) {
+        const prepared = record.linkPolicy ? record.linkPolicy.prepare(html) : html;
+        record.editor.commands.setContent(importHTML(prepared), { emitUpdate: true });
+    }
+
     function save(record) {
+        if (record.source) syncSource(record, html => load(record, html));
         if (record.dirty) record.textarea.value = exportHTML(record.editor);
     }
 
@@ -397,7 +410,7 @@ function install() {
             const previous = fullscreen;
             previous.fullscreenCleanup?.();
             previous.shell.classList.remove('is-fullscreen');
-            previous.toolbar.querySelector('[data-command="fullscreen"]')?.setAttribute('aria-pressed', 'false');
+            previous.toolbar.refresh?.();
             document.body.classList.remove('z-tiptap-fullscreen');
             fullscreen = null;
             if (live(previous)) previous.editor.view.focus();
@@ -409,7 +422,7 @@ function install() {
         fullscreen = record;
         record.fullscreenCleanup = fullscreenSaveActions(record);
         record.shell.classList.add('is-fullscreen');
-        record.toolbar.querySelector('[data-command="fullscreen"]')?.setAttribute('aria-pressed', 'true');
+        record.toolbar.refresh?.();
         document.body.classList.add('z-tiptap-fullscreen');
         record.editor.view.focus();
     }
@@ -431,12 +444,16 @@ function install() {
             const record = { textarea, shell, config, dirty: false, hidden: textarea.hidden, required: textarea.required };
             record.linkPolicy = window.z_editor_link_policy?.forField(textarea);
             record.linkHistory = record.linkPolicy?.history();
+            const names = list => (list || []).flatMap(entry => typeof entry === 'object' ? names(entry.items) : [entry]);
+            const searchEnabled = Boolean(config.menubar) || [config.toolbar, config.more, config.small?.toolbar, config.small?.more]
+                .some(list => names(list).includes('search'));
             const extra = typeof config.extensions === 'function' ? config.extensions({ Editor, Extension, Node, Mark }) : config.extensions || [];
             editor = new Editor({
                 element: content,
                 injectCSS: false,
                 extensions: [...extensions({ previewUrl: settings.mediaPreviewUrl, openProperties: mediaProperties,
-                    mediaLabel: () => label('mediaProperties'), codeLanguages: config.codeLanguages, label }),
+                    mediaLabel: () => label('mediaProperties'), codeLanguages: config.codeLanguages, label,
+                    openSearch: searchEnabled ? () => { openSearch(record, label); record.toolbar?.refresh?.(); } : null }),
                     ...(record.linkHistory ? [linkPolicyExtension(record.linkHistory)] : []), ...extra],
                 content: importHTML(record.linkPolicy ? record.linkPolicy.prepare(textarea.value) : textarea.value),
                 editable: !textarea.disabled && !textarea.readOnly,
@@ -472,11 +489,21 @@ function install() {
             });
             record.editor = editor;
             records.set(textarea, record);
-            record.toolbar = toolbar(record, {
+            const actions = {
                 link: () => editLink(record), zlink: () => selectLink(record),
-                zmedia: () => selectMedia(record), fullscreen: () => toggleFullscreen(record)
-            }, label);
+                zmedia: () => selectMedia(record), fullscreen: () => toggleFullscreen(record),
+                source: () => {
+                    toggleSource(record, { exportHTML, label, load: html => load(record, html), signal: () => signal(record) });
+                    record.toolbar.refresh?.();
+                },
+                tableProperties: () => tableProperties(record, label),
+                cellProperties: () => cellProperties(record, label)
+            };
+            if (searchEnabled) actions.search = () => { openSearch(record, label); record.toolbar.refresh?.(); };
+            record.toolbar = toolbar(record, actions, label);
             shell.prepend(record.toolbar);
+            if (config.menubar) shell.prepend(menubar(record, actions, label));
+            if (config.contextmenu) contextMenu(record, actions, label);
             textarea.hidden = true;
             textarea.dataset.tiptapInstalled = 'true';
             textarea.required = false;
@@ -589,7 +616,7 @@ function install() {
     });
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && fullscreen && fullscreen.shell.contains(event.target)
-            && !event.target.closest('.z-tiptap-link-panel')) {
+            && !event.target.closest('.z-tiptap-link-panel') && !isMenuOpen()) {
             event.preventDefault(); event.stopPropagation(); toggleFullscreen(fullscreen);
         }
     }, true);

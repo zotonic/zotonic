@@ -1,7 +1,7 @@
 {% with id.s.haspart|is_visible|is_a:"collection" as parents %}
     {% if parents %}
         <span class="admin-parent-collections">
-            {_ Part of collection: _}
+            {% trans "Part of collection:" "Part of collections:" n=parents|length %}
             {% with parents[1] as parent %}
                 <a href="{% url admin_edit_rsc id=parent.id %}">{{ parent.title|default:parent.short_title }}</a>
             {% endwith %}
