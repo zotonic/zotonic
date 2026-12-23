@@ -91,7 +91,7 @@ credentials(Zone, Provider, Context) ->
 save(Fields, Context) ->
     Zone = z_string:to_lower(field(<<"zone">>, Fields)),
     Provider = field(<<"provider">>, Fields),
-    update(fun(Zones) ->
+    update(Zone, fun(Zones) ->
         Previous = maps:get(Zone, Zones, #{}),
         case settings(Provider, Fields, Previous, Context) of
             {ok, Config} ->
@@ -105,7 +105,7 @@ save(Fields, Context) ->
 
 -spec remove(binary(), z:context()) -> ok | {error, term()}.
 remove(Zone, Context) ->
-    update(fun(Zones) -> {ok, maps:remove(Zone, Zones)} end, Context).
+    update(Zone, fun(Zones) -> {ok, maps:remove(Zone, Zones)} end, Context).
 
 %% Passwords may include spaces, including at the beginning or end.
 field(<<"password">> = Key, Fields) ->
@@ -169,11 +169,11 @@ valid(<<"private_key">>, Pem) ->
 valid(_, B) ->
     re:run(B, <<"^[!-~]+$">>, [{capture, none}]) =:= match.
 
-update(Fun, Context) ->
+update(Zone, Fun, Context) ->
     case z_acl:is_admin(Context) of
         false -> {error, eacces};
         true ->
-            global:trans({{?MODULE, z_context:site(Context)}, self()}, fun() ->
+            Result = global:trans({{?MODULE, z_context:site(Context)}, self()}, fun() ->
                 case read(Context) of
                     {ok, Zones} ->
                         case Fun(Zones) of
@@ -182,7 +182,13 @@ update(Fun, Context) ->
                         end;
                     Error -> Error
                 end
-            end)
+            end),
+            case Result of
+                ok ->
+                    Server = z_utils:name_for_site(mod_ssl_letsencrypt, Context),
+                    gen_server:cast(Server, {clear_dns_test, Zone});
+                Error -> Error
+            end
     end.
 
 path(Context) ->

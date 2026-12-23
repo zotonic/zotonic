@@ -105,7 +105,7 @@ Once a day Zotonic runs **Test DNS** for each configured zone, including zones
 handled by other modules. The checks run in the background, independently of
 certificate renewal, and do not request a certificate. See **DNS validation**
 for the last daily result per zone. Results are kept in memory until the module
-restarts or DNS settings change. Administrators can see the results under
+restarts or that zone’s settings change. Administrators can see the results under
 **System status**. Failed checks also appear on the dashboard and in the log.
 
 A successful test verifies access at the test name. Check permissions for the
@@ -273,7 +273,7 @@ Events
     dns_test = #{} :: map(),
     dns_test_monitor = undefined :: reference() | undefined,
     dns_health = #{} :: map(),
-    dns_health_worker = undefined :: {pid(), reference()} | undefined,
+    dns_health_worker = undefined :: {pid(), reference(), map()} | undefined,
     % State information when requesting a new cert
     request_letsencrypt_pid = undefined :: undefined | pid(),
     request_monitor = undefined :: undefined | reference(),
@@ -375,7 +375,6 @@ event(_Event, Context) ->
 dns_settings(Fun, Context) ->
     case z_acl:is_admin(Context) andalso Fun() of
         ok ->
-            gen_server:cast(z_utils:name_for_site(?MODULE, Context), clear_dns_test),
             z_render:wire({reload, []}, Context);
         {error, invalid_credentials} ->
             z_render:growl_error(?__("Check the access keys for this DNS provider.", Context), Context);
@@ -529,7 +528,7 @@ handle_cast(dns_health_check, #state{dns_health_worker = undefined, site = Site}
         {ok, Routes} ->
             case z_sidejob:start(z_letsencrypt_dns, check_routes, [self(), Routes, Context]) of
                 {ok, Pid} ->
-                    Worker = {Pid, erlang:monitor(process, Pid)},
+                    Worker = {Pid, erlang:monitor(process, Pid), maps:from_list(Routes)},
                     {noreply, State#state{dns_health_worker = Worker}};
                 {error, overload} ->
                     ?LOG_WARNING(#{in => zotonic_mod_ssl_letsencrypt, site => Site,
@@ -543,19 +542,27 @@ handle_cast(dns_health_check, #state{dns_health_worker = undefined, site = Site}
     end;
 handle_cast(dns_health_check, State) ->
     {noreply, State};
-handle_cast(clear_dns_test, State) ->
-    % Let an active probe clean up, but discard results for the old settings.
-    case State#state.dns_health_worker of
-        {Pid, Ref} ->
-            erlang:demonitor(Ref, [flush]),
-            Pid ! stop_dns_health;
-        undefined -> ok
+handle_cast({clear_dns_test, Zone}, State) ->
+    % Skip queued probes and ignore late results, even for the same provider.
+    % Never interrupt a running probe's cleanup or discard another zone's warning.
+    Worker = case State#state.dns_health_worker of
+        {Pid, Ref, Routes} ->
+            Pid ! {skip_dns_health, Zone},
+            {Pid, Ref, maps:remove(Zone, Routes)};
+        undefined -> undefined
     end,
-    Test = case State#state.dns_test_monitor of
-        undefined -> #{};
-        _ -> State#state.dns_test
-    end,
-    {noreply, State#state{dns_test = Test, dns_health = #{}, dns_health_worker = undefined}};
+    Health = maps:filter(fun({Z, _}, _) -> Z =/= Zone end, State#state.dns_health),
+    State1 = State#state{dns_health = Health, dns_health_worker = Worker},
+    case State#state.dns_test of
+        #{zone := Zone} ->
+            case State#state.dns_test_monitor of
+                undefined -> ok;
+                Monitor -> erlang:demonitor(Monitor, [flush])
+            end,
+            {noreply, State1#state{dns_test = #{}, dns_test_monitor = undefined}};
+        _ ->
+            {noreply, State1}
+    end;
 handle_cast(load_cert, State) ->
     State1 = do_load_cert(State),
     z_mqtt:publish(<<"model/letsencrypt/event/status">>, <<"reload">>, z_acl:sudo(z_context:new(State#state.site))),
@@ -601,7 +608,8 @@ handle_cast(Message, State) ->
     {stop, {unknown_cast, Message}, State}.
 
 handle_info({dns_health, Pid, {Zone, Provider} = Route, Result},
-            #state{dns_health_worker = {Pid, _}, dns_health = Health, site = Site} = State) ->
+            #state{dns_health_worker = {Pid, _, Routes}, dns_health = Health, site = Site} = State)
+        when map_get(Zone, Routes) =:= Provider ->
     case Result of
         #{check := visible, cleanup := ok} -> ok;
         _ ->
@@ -613,7 +621,7 @@ handle_info({dns_health, Pid, {Zone, Provider} = Route, Result},
     {noreply, State#state{dns_health = Health#{Route => Result}}};
 handle_info({dns_health, _, _, _}, State) ->
     {noreply, State};
-handle_info({'DOWN', Ref, process, Pid, Reason}, #state{dns_health_worker = {Pid, Ref}} = State) ->
+handle_info({'DOWN', Ref, process, Pid, Reason}, #state{dns_health_worker = {Pid, Ref, _}} = State) ->
     case Reason of
         normal -> ok;
         _ ->
@@ -628,6 +636,8 @@ handle_info({dns_test_result, Pid, Result}, #state{dns_test = #{pid := Pid}} = S
         _ -> Result
     end,
     finish_dns_test(Status, State);
+handle_info({dns_test_result, _, _}, State) ->
+    {noreply, State};
 handle_info({'DOWN', Ref, process, _, _}, #state{dns_test_monitor = Ref} = State) ->
     finish_dns_test(#{check => interrupted}, State);
 handle_info({'DOWN', MRef, process, _Pid, normal}, #state{request_monitor = MRef} = State) ->

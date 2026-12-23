@@ -168,6 +168,15 @@ settings() ->
             z_letsencrypt_dns_config:credentials(?ZONE, <<"hetzner">>, Context)),
         ?assertEqual({error, invalid_credentials},
             z_letsencrypt_dns_config:save(Input#{<<"provider">> => <<"godaddy">>}, Context)),
+        Server = z_utils:name_for_site(mod_ssl_letsencrypt, Context),
+        true = register(Server, self()),
+        try
+            Rotated = Input#{<<"zone">> => <<" EXAMPLE.ORG ">>, <<"hetzner_token">> => <<"new-token">>},
+            ok = z_letsencrypt_dns_config:save(Rotated, Context),
+            receive {'$gen_cast', {clear_dns_test, ?ZONE}} -> ok after 100 -> error(no_invalidation) end
+        after
+            unregister(Server)
+        end,
         Ovh = #{<<"zone">> => ?ZONE, <<"provider">> => <<"ovhcloud">>,
             <<"region">> => <<"ca">>, <<"application_key">> => <<"key">>,
             <<"application_secret">> => <<"secret">>, <<"consumer_key">> => <<"consumer">>},
@@ -550,7 +559,7 @@ daily_dns() ->
         meck:expect(z_notifier, first, fun
             (#ssl_letsencrypt_dns{action = present, zone = ?ZONE}, _) -> {error, denied};
             (#ssl_letsencrypt_dns{action = present, value = Value}, _) -> put(txt, Value), ok;
-            (#ssl_letsencrypt_dns{action = cleanup, value = Value}, _) -> Value = erase(txt), ok
+            (#ssl_letsencrypt_dns{action = cleanup, value = Value}, _) -> Value = erase(txt), {error, denied}
         end),
         meck:expect(inet_res, lookup, fun(_, in, txt, [], _) -> [[get(txt)]] end),
         {noreply, Running} = M:handle_cast(dns_health_check, Initial),
@@ -567,15 +576,42 @@ daily_dns() ->
         From = {self(), make_ref()},
         {reply, {ok, Status}, Done} = M:handle_call(status, From, Done),
         ?assertMatch([#{health := #{check := publish_failed}},
-            #{health := #{check := visible, cleanup := ok, checked_at := {_, _}}}],
+            #{health := #{check := visible, cleanup := failed, checked_at := {_, _}}}],
             proplists:get_value(dns_routes, Status)),
         ?assertEqual(#{}, proplists:get_value(dns_test, Status)),
         ?assertEqual(none, proplists:get_value(request_status, Status)),
-        {noreply, Initial} = M:handle_cast(clear_dns_test, Done),
-        ?assertEqual({noreply, Initial},
-            M:handle_info({dns_health, self(), hd(Routes), #{check => visible}}, Initial)),
+        % Rotating A's credentials invalidates its old result, even if the
+        % provider is unchanged. B's cleanup warning and timestamp survive.
+        [A, B] = proplists:get_value(dns_routes, Status),
+        {noreply, Edited} = M:handle_cast({clear_dns_test, ?ZONE}, Done),
+        ?assertEqual({noreply, Edited},
+            M:handle_info({dns_health, self(), hd(Routes), maps:get(health, A)}, Edited)),
+        {reply, {ok, Updated}, Edited} = M:handle_call(status, From, Edited),
+        ?assertEqual([A#{health => undefined}, B], proplists:get_value(dns_routes, Updated)),
+
+        % A queued probe is skipped. B still runs and attempts cleanup.
         ok = z_letsencrypt_dns:check_routes(self(), Routes, #context{}),
-        ?assertEqual(3, meck:num_calls(z_notifier, first, 2))
+        ?assertEqual(5, meck:num_calls(z_notifier, first, 2)),
+        receive
+            {dns_health, _, {<<"other.org">>, _}, #{cleanup := failed}} -> ok
+        after 100 -> error(missing_cleanup)
+        end,
+
+        % Invalidate B during DNS lookup, after publication. The worker must
+        % still call the original cleanup function and discard the late result.
+        meck:expect(inet_res, lookup, fun(_, in, txt, [], _) ->
+            {noreply, Changed} = M:handle_cast({clear_dns_test, <<"other.org">>}, Edited),
+            put(changed_state, Changed),
+            [[get(txt)]]
+        end),
+        ok = z_letsencrypt_dns:check_routes(self(), tl(Routes), #context{}),
+        Changed = erase(changed_state),
+        ?assertEqual(undefined, get(txt)),
+        receive
+            {dns_health, _, {<<"other.org">>, _}, #{cleanup := failed}} = Late ->
+                ?assertEqual({noreply, Changed}, M:handle_info(Late, Changed))
+        after 100 -> error(missing_late_result)
+        end
     after
         meck:unload([inet_res | Mods])
     end.

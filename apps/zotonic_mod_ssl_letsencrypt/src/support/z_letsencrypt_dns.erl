@@ -66,6 +66,7 @@ check_routes(Parent, [Route | Rest], Context) ->
     Check = fun() -> check_route(Parent, Route, Context) end,
     case global:trans({z_letsencrypt_job, self()}, Check) of
         stop -> ok;
+        skip -> check_routes(Parent, Rest, Context);
         aborted ->
             ?LOG_WARNING(#{in => zotonic_mod_ssl_letsencrypt, site => z_context:site(Context),
                 text => <<"Daily DNS health check aborted">>});
@@ -76,7 +77,7 @@ check_routes(Parent, [Route | Rest], Context) ->
 
 check_route(Parent, {Zone, Provider}, Context) ->
     receive
-        stop_dns_health -> stop
+        {skip_dns_health, Zone} -> skip
     after 0 ->
         case is_process_alive(Parent) of
             false -> stop;
