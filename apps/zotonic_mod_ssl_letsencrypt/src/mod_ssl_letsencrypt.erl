@@ -97,9 +97,15 @@ If access is restricted by record name, allow both kinds of TXT records.
 
 | Operation | Example record name | What Zotonic checks |
 | --- | --- | --- |
-| **Test DNS** | `_zotonic-test-<random>.example.org` | Waits up to three minutes for the server's resolver to return the unique value, then reports cleanup separately. |
+| **Test DNS** and daily health check | `_zotonic-test-<random>.example.org` | Waits up to three minutes for the server's resolver to return the unique value, then reports cleanup separately. |
 | Issue or renew `example.org` and `*.example.org` | `_acme-challenge.example.org` | Waits up to 15 minutes for all requested values before asking Let’s Encrypt to validate. Two TXT values can coexist at this name. |
 | Issue or renew `*.shop.example.org` | `_acme-challenge.shop.example.org` | Uses the same DNS-01 process at the more specific name. |
+
+Once a day Zotonic runs **Test DNS** for each configured zone, including zones
+handled by other modules. The checks run in the background, independently of
+certificate renewal, and do not request a certificate. See **DNS validation**
+for the last daily result per zone. Results are kept in memory until the module
+restarts or DNS settings change. Failures are also logged.
 
 A successful test verifies access at the test name. Check permissions for the
 actual challenge name too. After validation, Zotonic attempts to remove only
@@ -130,7 +136,7 @@ It lists the current values, then submits the exact deletion and replacement
 together in a [transactional change batch](https://docs.aws.amazon.com/Route53/latest/APIReference/API_ChangeResourceRecordSets.html).
 This preserves unrelated values and the existing TTL. Restrict any record type,
 name and action conditions to the change permission, keeping the list permission
-separate. Include `_zotonic-test-*.example.org` in name patterns if you use **Test DNS**.
+separate. Include `_zotonic-test-*.example.org` in name patterns for the daily and manual tests.
 
 **OVHcloud.** For the example zone, authorize the following API paths. Replace
 `example.org` with your own zone. The client also reads `GET /auth/time` to
@@ -208,7 +214,7 @@ Events
 ------
 
 * `observe_ssl_options/2` returns the site's cached certificate options.
-* `observe_tick_24h/2` reloads the certificate and checks for renewal.
+* `observe_tick_24h/2` reloads the certificate and checks for renewal and DNS access.
 * `event/2` handles `request_cert` and `dns_save` submissions and the `dns_test`
   and `dns_remove` postbacks.
 ").
@@ -265,6 +271,8 @@ Events
     self_ping :: binary() | undefined,
     dns_test = #{} :: map(),
     dns_test_monitor = undefined :: reference() | undefined,
+    dns_health = #{} :: map(),
+    dns_health_worker = undefined :: {pid(), reference()} | undefined,
     % State information when requesting a new cert
     request_letsencrypt_pid = undefined :: undefined | pid(),
     request_monitor = undefined :: undefined | reference(),
@@ -299,10 +307,12 @@ observe_ssl_options(#ssl_options{server_name=_NormalizedHostnameBin}, Context) -
         ?SNI_CACHE_TIME,
         Context).
 
-%% @doc Period tick, used to check for cert upgrade
+%% @doc Check DNS access even on sites without a certificate.
 observe_tick_24h(tick_24h, Context) ->
     load_cert(Context),
-    gen_server:cast(z_utils:name_for_site(?MODULE, Context), renewal_check).
+    Server = z_utils:name_for_site(?MODULE, Context),
+    gen_server:cast(Server, renewal_check),
+    gen_server:cast(Server, dns_health_check).
 
 %% @doc Handle UI events
 event(#postback{message = {dns_test, Args}}, Context) ->
@@ -490,7 +500,10 @@ handle_call(status, _From, State) ->
     Routes = z_letsencrypt_dns_config:routes(Context),
     Props = [
         {dns_test, maps:remove(pid, State#state.dns_test)},
-        {dns_routes, [#{zone => Z, provider => P} || {Z, P} <- Routes]},
+        {dns_routes, [
+            #{zone => Z, provider => P, health => maps:get(Route, State#state.dns_health, undefined)}
+            || {Z, P} = Route <- Routes
+        ]},
         {dns_primary, z_letsencrypt_dns_config:route(z_context:hostname(Context), Routes) =/= undefined},
         {request_status, State#state.request_status},
         {request_start, State#state.request_start},
@@ -507,10 +520,41 @@ handle_call(status, _From, State) ->
 handle_call(Message, _From, State) ->
     {stop, {unknown_call, Message}, State}.
 
-handle_cast(clear_dns_test, #state{dns_test_monitor = undefined} = State) ->
-    {noreply, State#state{dns_test = #{}}};
-handle_cast(clear_dns_test, State) ->
+handle_cast(dns_health_check, #state{dns_health_worker = undefined, site = Site} = State) ->
+    Context = z_context:new(Site),
+    case z_letsencrypt_dns_config:load_routes(Context) of
+        {ok, []} ->
+            {noreply, State#state{dns_health = #{}}};
+        {ok, Routes} ->
+            case z_sidejob:start(z_letsencrypt_dns, check_routes, [self(), Routes, Context]) of
+                {ok, Pid} ->
+                    Worker = {Pid, erlang:monitor(process, Pid)},
+                    {noreply, State#state{dns_health_worker = Worker}};
+                {error, overload} ->
+                    ?LOG_WARNING(#{in => zotonic_mod_ssl_letsencrypt, site => Site,
+                        text => <<"Could not start daily DNS health check">>, reason => overload}),
+                    {noreply, State}
+            end;
+        {error, _} ->
+            ?LOG_ERROR(#{in => zotonic_mod_ssl_letsencrypt, site => Site,
+                text => <<"Could not read DNS configuration for daily health check">>}),
+            {noreply, State}
+    end;
+handle_cast(dns_health_check, State) ->
     {noreply, State};
+handle_cast(clear_dns_test, State) ->
+    % Let an active probe clean up, but discard results for the old settings.
+    case State#state.dns_health_worker of
+        {Pid, Ref} ->
+            erlang:demonitor(Ref, [flush]),
+            Pid ! stop_dns_health;
+        undefined -> ok
+    end,
+    Test = case State#state.dns_test_monitor of
+        undefined -> #{};
+        _ -> State#state.dns_test
+    end,
+    {noreply, State#state{dns_test = Test, dns_health = #{}, dns_health_worker = undefined}};
 handle_cast(load_cert, State) ->
     State1 = do_load_cert(State),
     z_mqtt:publish(<<"model/letsencrypt/event/status">>, <<"reload">>, z_acl:sudo(z_context:new(State#state.site))),
@@ -555,6 +599,27 @@ handle_cast(renewal_check, #state{cert_is_valid = true, cert_san = SANs} = State
 handle_cast(Message, State) ->
     {stop, {unknown_cast, Message}, State}.
 
+handle_info({dns_health, Pid, {Zone, Provider} = Route, Result},
+            #state{dns_health_worker = {Pid, _}, dns_health = Health, site = Site} = State) ->
+    case Result of
+        #{check := visible, cleanup := ok} -> ok;
+        _ ->
+            ?LOG_WARNING(#{in => zotonic_mod_ssl_letsencrypt, site => Site,
+                text => <<"Daily DNS health check failed">>, zone => Zone,
+                provider => Provider, result => error, details => Result})
+    end,
+    notify_dns_test(Site),
+    {noreply, State#state{dns_health = Health#{Route => Result}}};
+handle_info({dns_health, _, _, _}, State) ->
+    {noreply, State};
+handle_info({'DOWN', Ref, process, Pid, Reason}, #state{dns_health_worker = {Pid, Ref}} = State) ->
+    case Reason of
+        normal -> ok;
+        _ ->
+            ?LOG_WARNING(#{in => zotonic_mod_ssl_letsencrypt, site => State#state.site,
+                text => <<"Daily DNS health check interrupted">>})
+    end,
+    {noreply, State#state{dns_health_worker = undefined}};
 handle_info({dns_test_result, Pid, Result}, #state{dns_test = #{pid := Pid}} = State) ->
     erlang:demonitor(State#state.dns_test_monitor, [flush]),
     Status = case Result of

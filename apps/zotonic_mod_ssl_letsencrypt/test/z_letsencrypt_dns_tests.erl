@@ -57,7 +57,7 @@ mocked_dns_test_() ->
             end}} || Test <- [
                 fun hetzner_poll_failure/0, fun provider_modules/0, fun settings/0,
                 fun cleanup/0, fun providers/0, fun validation/0, fun dns_probe/0,
-                fun dns_test_admin/0, fun route53/0
+                fun dns_test_admin/0, fun daily_dns/0, fun route53/0
             ], {name, Name} <- [erlang:fun_info(Test, name)]]
         end}.
 
@@ -521,6 +521,63 @@ dns_test_admin() ->
         ?assertEqual(none, proplists:get_value(request_status, Status))
     after
         meck:unload(Mods)
+    end.
+
+daily_dns() ->
+    Mods = [z_letsencrypt_dns_config, z_sidejob, z_mqtt, z_context, z_notifier],
+    meck:new(Mods),
+    meck:new(inet_res, [unstick, passthrough]),
+    try
+        M = mod_ssl_letsencrypt,
+        meck:expect(z_context, site, fun(#context{site = Site}) -> Site end),
+        meck:expect(z_context, new, fun(default) -> #context{} end),
+        meck:expect(z_context, hostname, fun(_) -> ?ZONE end),
+        meck:expect(z_mqtt, publish, fun(_, _, _) -> ok end),
+        meck:expect(z_letsencrypt_dns_config, load_routes, fun(_) -> {ok, []} end),
+        {ok, Initial} = M:init([{context, #context{}}]),
+        receive {'$gen_cast', load_cert} -> ok after 100 -> error(init_timeout) end,
+        ?assertEqual({noreply, Initial}, M:handle_cast(dns_health_check, Initial)),
+        ?assertEqual(0, meck:num_calls(z_sidejob, start, 3)),
+
+        Routes = [{?ZONE, <<"custom_dns">>}, {<<"other.org">>, <<"another_dns">>}],
+        meck:expect(z_letsencrypt_dns_config, load_routes, fun(_) -> {ok, Routes} end),
+        meck:expect(z_letsencrypt_dns_config, routes, fun(_) -> Routes end),
+        meck:expect(z_letsencrypt_dns_config, route, fun(?ZONE, [First | _]) -> First end),
+        meck:expect(z_sidejob, start, fun(z_letsencrypt_dns, check_routes, Args) ->
+            ok = apply(z_letsencrypt_dns, check_routes, Args),
+            {ok, self()}
+        end),
+        meck:expect(z_notifier, first, fun
+            (#ssl_letsencrypt_dns{action = present, zone = ?ZONE}, _) -> {error, denied};
+            (#ssl_letsencrypt_dns{action = present, value = Value}, _) -> put(txt, Value), ok;
+            (#ssl_letsencrypt_dns{action = cleanup, value = Value}, _) -> Value = erase(txt), ok
+        end),
+        meck:expect(inet_res, lookup, fun(_, in, txt, [], _) -> [[get(txt)]] end),
+        {noreply, Running} = M:handle_cast(dns_health_check, Initial),
+        ?assertEqual({noreply, Running}, M:handle_cast(dns_health_check, Running)),
+        ?assertEqual(1, meck:num_calls(z_sidejob, start, 3)),
+        Done = lists:foldl(fun(Route, State) ->
+            receive
+                {dns_health, _, Route, _} = Msg ->
+                    {noreply, Next} = M:handle_info(Msg, State),
+                    Next
+            after 100 -> error(missing_health)
+            end
+        end, Running, Routes),
+        From = {self(), make_ref()},
+        {reply, {ok, Status}, Done} = M:handle_call(status, From, Done),
+        ?assertMatch([#{health := #{check := publish_failed}},
+            #{health := #{check := visible, cleanup := ok, checked_at := {_, _}}}],
+            proplists:get_value(dns_routes, Status)),
+        ?assertEqual(#{}, proplists:get_value(dns_test, Status)),
+        ?assertEqual(none, proplists:get_value(request_status, Status)),
+        {noreply, Initial} = M:handle_cast(clear_dns_test, Done),
+        ?assertEqual({noreply, Initial},
+            M:handle_info({dns_health, self(), hd(Routes), #{check => visible}}, Initial)),
+        ok = z_letsencrypt_dns:check_routes(self(), Routes, #context{}),
+        ?assertEqual(3, meck:num_calls(z_notifier, first, 2))
+    after
+        meck:unload([inet_res | Mods])
     end.
 
 route53() ->

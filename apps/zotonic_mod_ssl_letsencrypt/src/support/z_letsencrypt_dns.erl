@@ -24,7 +24,7 @@
 -include_lib("zotonic_core/include/zotonic.hrl").
 -include_lib("zotonic_mod_ssl_letsencrypt/include/mod_ssl_letsencrypt.hrl").
 
--export([record/4, with_records/3, test_record/2, run_test/3]).
+-export([record/4, with_records/3, test_record/2, run_test/3, check_routes/3]).
 
 -spec record(binary(), {binary(), binary()}, map(), binary()) -> #ssl_letsencrypt_dns{}.
 record(Domain, {Zone, Provider}, AccountKey, Token) ->
@@ -48,7 +48,7 @@ test_record(Zone, Provider) ->
     }.
 
 %% Serialize with certificate requests that may update the same DNS zone.
-%% Never queue a test behind a long-running order.
+%% Never queue a manual test behind a long-running order.
 -spec run_test(pid(), #ssl_letsencrypt_dns{}, z:context()) -> ok.
 run_test(Parent, Record, Context) ->
     Result = global:trans({z_letsencrypt_job, self()}, fun() ->
@@ -56,6 +56,36 @@ run_test(Parent, Record, Context) ->
     end, [node() | nodes()], 0),
     Parent ! {dns_test_result, self(), Result},
     ok.
+
+%% Wait for ongoing orders, releasing the lock between zones. Check for
+%% cancellation inside the lock as the configuration can change while waiting.
+-spec check_routes(pid(), [{binary(), binary()}], z:context()) -> ok.
+check_routes(_, [], _) ->
+    ok;
+check_routes(Parent, [Route | Rest], Context) ->
+    Check = fun() -> check_route(Parent, Route, Context) end,
+    case global:trans({z_letsencrypt_job, self()}, Check) of
+        stop -> ok;
+        aborted ->
+            ?LOG_WARNING(#{in => zotonic_mod_ssl_letsencrypt, site => z_context:site(Context),
+                text => <<"Daily DNS health check aborted">>});
+        Health ->
+            Parent ! {dns_health, self(), Route, Health},
+            check_routes(Parent, Rest, Context)
+    end.
+
+check_route(Parent, {Zone, Provider}, Context) ->
+    receive
+        stop_dns_health -> stop
+    after 0 ->
+        case is_process_alive(Parent) of
+            false -> stop;
+            true ->
+                Record = test_record(Zone, Provider),
+                Result = check_record(Record, Context),
+                Result#{name => Record#ssl_letsencrypt_dns.name, checked_at => calendar:universal_time()}
+        end
+    end.
 
 check_record(Record, Context) ->
     case z_letsencrypt_dns_provider:present(Record, Context) of

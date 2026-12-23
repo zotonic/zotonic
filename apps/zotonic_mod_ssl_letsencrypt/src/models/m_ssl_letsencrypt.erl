@@ -43,8 +43,10 @@ For example, list the configured zones without exposing credentials.
 
 Check `request_status` for `none`, `requesting`, `ok` or `error`. After a renewal
 request, `omitted_san` lists previously certified aliases excluded from the
-request. Check `cert_valid_till` for expiry. A configured route alone does not
-verify DNS access.
+request. Check `cert_valid_till` for expiry. Each entry in `dns_routes` has a `health` map after its daily
+check. Inspect `checked_at` (UTC), `name` (temporary TXT record), `check` and
+`cleanup`. Success requires both `check = visible` and `cleanup = ok`.
+The latest manual test is available separately in `dns_test`.
 
 In Erlang, `m_ssl_letsencrypt:status(Context)` calls the site process directly
 and returns `{ok, Props}` with a property list. This function bypasses the
