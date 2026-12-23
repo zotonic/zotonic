@@ -31,7 +31,7 @@
       # Code was entered correctly, show form with:
       # - Name fields (first, prefix, last)
       # - Optional: Username (prefilled with email address or name part of email address)
-      # - Password
+      # - Passkey or password
       # - Agree to T and C checkbox
       # - Sign up button
       #

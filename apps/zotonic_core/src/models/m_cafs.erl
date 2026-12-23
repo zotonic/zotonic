@@ -96,6 +96,13 @@ controlled error, releasing partial staging pins on failure. Use `release/2` to
 release remaining staging pins from a list of `{Filename, Stage}` pairs, including
 after failure.
 
+For a replacement preview, `stage_repair/2` also verifies any local object
+already stored under the replacement's hash. If its bytes are corrupt, the
+staged copy atomically replaces them. A registered filestore copy must also
+match. A cache mismatch triggers one eviction and re-read. Persistent corruption
+returns `{error, corrupt_filestore}` before attachment. Attach or release the
+returned stage as for `stage_file/2`.
+
 Use `clone_filename/3` to share an existing logical filename mapping without
 reading or downloading its bytes.
 
@@ -199,7 +206,7 @@ hash both source and copy to detect changes while copying. Publication always
 uses the hash of the staged bytes, with an atomic rename on the CAFS filesystem.
 """).
 
--export([delete_uploaded_file/2, is_enabled/1, install/1, schema/0, stage_file/2, stage_original/2, stage_remote/4, attach/3, attach_original/3, lookup/2,
+-export([delete_uploaded_file/2, is_enabled/1, install/1, schema/0, stage_file/2, stage_repair/2, stage_original/2, stage_remote/4, attach/3, attach_original/3, lookup/2,
     clone_filename/3, promote/3, stage_medium/2, stage_medium/3, attach_medium/2,
     release/2, pin/3, unpin/3, with_local_file/3, with_path_pin/3,
     path/1, path_hash/1, aliases/2, retire_filename/2, maintenance/1,
@@ -394,7 +401,59 @@ stage_file_db(File, UploadPending, Context) ->
         {error, _} = Error -> Error
     end.
 
+%% @doc A replacement can have the very same hash as a damaged local object.
+%% Only repair jobs need to verify an existing copy under the CAFS row lock.
+-spec stage_repair(File, Context) -> {ok, map()} | {error, term()}
+    when File :: file:filename_all(), Context :: z:context().
+stage_repair(File, Context) ->
+    case stage_hashed(File, undefined, true, true, Context) of
+        {ok, #{hash := Hash} = Stage} = Ok ->
+            try verify_filestore(path(Hash), Hash, Context) of
+                ok -> Ok;
+                Error ->
+                    release([{undefined, Stage}], Context),
+                    Error
+            catch Class:Reason:Stack ->
+                release([{undefined, Stage}], Context),
+                erlang:raise(Class, Reason, Stack)
+            end;
+        Error -> Error
+    end.
+
+%% A remote object can shadow the staged local copy. Keep the staging pin
+%% during I/O, outside the row lock. Never let a local fallback mask a bad read.
+verify_filestore(Path, Hash, Context) ->
+    case z_file_request:remote_exists(Path, Context) of
+        true ->
+            case verify_remote_hash(Path, Hash, Context) of
+                {error, corrupt_filestore} = Error ->
+                    case z_notifier:first(#filestore{action=cafs_invalidate, path=Path}, Context) of
+                        ok -> verify_remote_hash(Path, Hash, Context);
+                        _ -> Error
+                    end;
+                Result -> Result
+            end;
+        false -> ok;
+        {error, _} = Error -> Error
+    end.
+
+verify_remote_hash(Path, Hash, Context) ->
+    file_callback(fun() ->
+        case z_notifier:first(#filestore{action=lookup, path=Path}, Context) of
+            undefined -> {error, filestore_unavailable};
+            Remote ->
+                case remote_callback(Remote, fun z_crypto:hex_sha2_file/1) of
+                    {ok, Hash} -> ok;
+                    {ok, _} -> {error, corrupt_filestore};
+                    Error -> Error
+                end
+        end
+    end).
+
 stage_hashed(File, ExpectedHash, UploadPending, Context) ->
+    stage_hashed(File, ExpectedHash, UploadPending, false, Context).
+
+stage_hashed(File, ExpectedHash, UploadPending, Repair, Context) ->
     Token = z_ids:id(),
     %% An upload has no hash yet. Place its private copy on the CAFS filesystem
     %% in the existing staging layout, so interrupted copies remain GC-visible.
@@ -425,6 +484,12 @@ stage_hashed(File, ExpectedHash, UploadPending, Context) ->
             case stage_state(Hash, UploadPending, Ctx) of
                 <<"ready">> ->
                     case filelib:is_regular(Target) of
+                        true when Repair ->
+                            case z_crypto:hex_sha2_file(Target) of
+                                {ok, Hash} -> ok;
+                                {ok, _} -> ok = file:rename(Tmp, Target);
+                                {error, Reason0} -> throw({rollback, Reason0})
+                            end;
                         true -> ok;
                         false -> ok = file:rename(Tmp, Target)
                     end,
@@ -725,16 +790,18 @@ with_local_file(Hash, Fun, Context) ->
             Local = z_path:files_subdir(Path, Context),
             case z_notifier:first(#filestore{action=lookup, path=Path, local_path=Local}, Context) of
                 undefined -> local_callback(Local, Fun);
-                {ok, {filename, File, _}} -> local_callback(File, Fun);
-                {ok, {filezcache, Pid, _}} ->
-                    case filezcache:lookup_file(Pid, [lock]) of
-                        {ok, {file, _, File}} -> Fun(File);
-                        Error -> Error
-                    end;
-                Error -> Error
+                Remote -> remote_callback(Remote, Fun)
             end
         end, Context)
     end).
+
+remote_callback({ok, {filename, File, _}}, Fun) -> local_callback(File, Fun);
+remote_callback({ok, {filezcache, Pid, _}}, Fun) ->
+    case filezcache:lookup_file(Pid, [lock]) of
+        {ok, {file, _, File}} -> Fun(File);
+        Error -> Error
+    end;
+remote_callback({error, _} = Error, _) -> Error.
 
 -spec aliases(Path, Context) -> [binary()] when Path :: binary(), Context :: z:context().
 aliases(Path, Context) ->

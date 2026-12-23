@@ -14,6 +14,7 @@ name_fields() ->
         end),
         meck:expect(z_notifier, foldr, fun(signup_form_fields, Fields, _) -> Fields end),
         % Stop after collecting the form fields: an existing username is reported.
+        meck:expect(m_identity, normalize_key, fun(email, Email) -> string:lowercase(Email) end),
         meck:expect(m_identity, lookup_by_username, fun(_, _) -> [{id, 42}, {rsc_id, 42}, {type, <<"username_pw">>}] end),
         meck:expect(m_identity, lookup_users_by_verified_type_and_key, fun(_, _, _) -> [] end),
         meck:expect(z_render, wire, fun(_, C) -> C end),

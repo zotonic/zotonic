@@ -1,5 +1,5 @@
 {# Step 3 of the signup.
- # Request the user's name, email address, username and password.
+ # Request the user's name, email address, username and authentication method.
  #}
 <p class="clearfix">
     <strong>{{ email|escape }}</strong>
@@ -20,7 +20,7 @@
        as show_signup_name_first, show_signup_name_prefix, show_signup_name_last %}
     {% wire id="signup_form_step3"
             type="submit"
-            postback={signup_email_step3 email=email page=page props=props signup_props=signup_props form_fields=signup_form_fields
+            postback={signup_email_step3 signup_grant=signup_grant passkey_ref=passkey_ref email=email page=page props=props signup_props=signup_props form_fields=signup_form_fields
                 show_signup_name_first=show_signup_name_first
                 show_signup_name_prefix=show_signup_name_prefix
                 show_signup_name_last=show_signup_name_last}
@@ -45,7 +45,7 @@
                                 only_on_blur
                             %}
 
-                            {% wire action={focus target="name_first"} %}
+                            {% if not is_method_switch %}{% wire action={focus target="name_first"} %}{% endif %}
                         </div>
                     {% endif %}
 
@@ -99,6 +99,13 @@
                 {% endblock %}
             {% endif %}
 
+            {% if is_method_switch and not passkey_ref %}
+                {% all include "_signup_credential_choice.tpl" %}
+            {% endif %}
+
+            {% if passkey_ref %}
+                {% include "_signup_passkey.tpl" %}
+            {% else %}
             {% block signup_form_fields_password %}
                 <div class="form-group" id="signup_password">
                     <label for="password" class="control-label">{_ Password _}</label>
@@ -149,6 +156,8 @@
                     {% endjavascript %}
                 </p>
             {% endblock %}
+
+            {% endif %}
 
             {% block signup_form_fields_tos %}
                 <input type="hidden" name="signup_terms_token" value="{{ m.authentication_terms.signup_token|escape }}">

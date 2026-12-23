@@ -25,6 +25,13 @@
                     {% button class="btn btn-default" text=_"Deduplicate media files" action={admin_tasks task='migrate_to_cafs'} %}
                 {% endblock %}
             {% endcompose %}
+            {% compose "_admin_maintenance_action.tpl" title=_"Stored previews" description=_"Check stored preview images for missing or damaged files. A dry run reports problems without changing previews. Repair can fetch new thumbnails from video providers and extract frames from MP4 files. Generated image sizes are excluded." %}
+                {% block action %}
+                    {% button class="btn btn-default" text=_"Check previews (dry run)" action={admin_tasks task='check_previews'} %}
+                    {% button class="btn btn-default" text=_"Repair previews"
+                        action={confirm title=_"Repair stored previews" text=_"Check all stored previews and replace missing or invalid images where possible? This may download thumbnails and read video files from remote storage." action={admin_tasks task='repair_previews'}} %}
+                {% endblock %}
+            {% endcompose %}
             {% compose "_admin_maintenance_action.tpl" title=_"Generated previews" description=_"Delete all resized image variants, including variants in remote storage. Uploaded originals and preview images extracted from movies, PDFs and embeds are kept. Previews regenerate when requested. Remote deletion follows the filestore retention policy." %}
                 {% block action %}
                     {% button class="btn btn-danger" text=_"Delete generated previews"

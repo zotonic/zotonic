@@ -48,7 +48,7 @@ Available Model API Paths
 | `get` | `/+id/is_user/...` | Return whether resource `+id` has at least one identity of a user-defining type (`auth_identity_types`, default includes `username_pw`; requires visibility). |
 | `get` | `/+id/username/...` | Return the current username identity key for resource `+id` (requires edit permission on `+id`). |
 | `get` | `/+id/user_info/...` | Return user info map for `+id` with `user_id`, `username`, `visited`, `modified`, and `is_expired`; returns empty/default values when no `username_pw` identity exists (requires edit permission). |
-| `get` | `/+id/logon_history/...` | Return login history rows (`user_agent`, `ip_address`, `created`) ordered by newest first for user `+id` (self or admin). |
+| `get` | `/+id/logon_history/...` | Return login history rows (`user_agent`, `ip_address`, `created`) ordered by newest first for user `+id` (self or admin). The IP field is empty when `mod_authentication.hide_session_ip_addresses` is enabled. |
 | `get` | `/+id/all_types/...` | Return all identity `type` values present for user/resource `+id`; returns `[]` when caller cannot edit `+id`. |
 | `get` | `/+id/all` | Return all identities for user/resource `+id` as filtered identity records (admin only). No further lookups. |
 | `get` | `/+id/all/email/...` | Return all filtered `email` identities for user `+id`; ensures the resource primary email is represented as an identity when valid (requires edit permission). |
@@ -467,13 +467,9 @@ delete_username(?ACL_ADMIN_USER_ID, Context) ->
 delete_username(RscId, Context) when is_integer(RscId) ->
     case is_allowed_set_username(RscId, Context)  of
         true ->
-            z_db:q(
-                "delete from identity where rsc_id = $1 and type in ('username_pw', 'auth_autologon_secret')",
-                [RscId],
-                Context
-            ),
-            notify(RscId, delete, <<"username_pw">>, undefined, undefined, Context),
-            ok;
+            ok = z_db:transaction(fun(Ctx) ->
+                delete_by_type(RscId, username_pw, Ctx)
+            end, Context);
         false ->
             {error, eacces}
     end;
@@ -753,7 +749,14 @@ set_username_pw_1(false, Id, Username, Password, Context) when is_integer(Id) ->
 
 set_username_pw_2(Id, Username, Password, Context) when is_integer(Id) ->
     Hash = hash(Password),
-    case z_db:transaction(fun(Ctx) -> set_username_pw_trans(Id, Username, Hash, Ctx) end, Context) of
+    case z_db:transaction(fun(Ctx) ->
+        case set_username_pw_trans(Id, Username, Hash, Ctx) of
+            {ok, _} = Result ->
+                ok = reset_auth_tokens(Id, Ctx),
+                Result;
+            Error -> Error
+        end
+    end, Context) of
         {ok, S} ->
             Action = case S of
                 new ->
@@ -787,7 +790,6 @@ set_username_pw_2(Id, Username, Password, Context) when is_integer(Id) ->
                         Context),
                     update
             end,
-            reset_auth_tokens(Id, Context),
             notify(Id, Action, <<"username_pw">>, Username, true, Context),
             ok;
         {rollback, {error, _} = Error} ->
@@ -888,6 +890,13 @@ flush_idn(RscId, Context) ->
 notify(RscId, Action, Type, Key, IsVerified, Context) ->
     flush(RscId, Context),
     Type1 = z_convert:to_binary(Type),
+    % Complete credential cleanup before the username can be reused.
+    case {Action, Type1} of
+        {delete, <<"username_pw">>} ->
+            ok = reset_auth_tokens(RscId, Context),
+            z_notifier:notify_sync({auth_account_removed, RscId}, Context);
+        _ -> ok
+    end,
     z_mqtt:publish(
         [ <<"model">>, <<"identity">>, <<"event">>, RscId, Type1 ],
         #{
@@ -957,7 +966,7 @@ ensure_username_pw_1(Id, Username, Context) ->
 -spec reset_password(UserId, Context) -> ok | {error, Reason} when
     UserId :: m_rsc:resource(),
     Context :: z:context(),
-    Reason :: enoent | eacces | nouser.
+    Reason :: enoent | eacces | nouser | database.
 reset_password(undefined, _Context) ->
     {error, enoent};
 reset_password(?ACL_ADMIN_USER_ID, Context) ->
@@ -976,15 +985,18 @@ reset_password(UserId, Context)  when is_integer(UserId) ->
         true ->
             NewPassword = z_ids:password(),
             Hash = hash(NewPassword),
-            case z_db:q("
-                update identity
-                set propb = $2
-                where rsc_id = $1
-                  and type = 'username_pw'",
-                [ UserId, ?DB_PROPS(Hash) ],
-                Context)
-            of
-                0 ->
+            %% Keep the reset marker until set_username_pw_trans/4 installs
+            %% a chosen password. The random hash cannot serve as a fallback.
+            case z_db:transaction(fun(Ctx) ->
+                ok = delete_by_type(UserId, logon_reminder_secret, Ctx),
+                case z_db:q("update identity set propb=$2, prop1='password_reset'
+                             where rsc_id=$1 and type='username_pw'",
+                            [UserId, ?DB_PROPS(Hash)], Ctx) of
+                    0 -> {rollback, nouser};
+                    1 -> reset_auth_tokens(UserId, Ctx)
+                end
+            end, Context) of
+                {rollback, nouser} ->
                     ?LOG_WARNING(#{
                         in => zotonic_core,
                         text => <<"Password reset of user, but no username_pw identity">>,
@@ -994,8 +1006,10 @@ reset_password(UserId, Context)  when is_integer(UserId) ->
                         user => UserId
                     }),
                     {error, nouser};
-                1 ->
-                    reset_auth_tokens(UserId, Context),
+                {rollback, _} ->
+                    {error, database};
+                ok ->
+                    z_notifier:notify_sync({auth_recovered, UserId, password}, Context),
                     notify(UserId, update, <<"username_pw">>, undefined, true, Context),
                     ?LOG_INFO(#{
                         in => zotonic_core,
@@ -1144,7 +1158,8 @@ check_username_pw_do(Username, Password, QueryArgs, Context) when is_map(QueryAr
     NormalizedUsername = normalize_key(username_pw, Username),
     case z_notifier:first(#auth_precheck{ username =  NormalizedUsername }, Context) of
         Ok when Ok =:= ok; Ok =:= undefined ->
-            case post_check( check_username_pw_1(NormalizedUsername, Password, Context), QueryArgs, Context ) of
+            PasswordResult = check_username_pw_1(NormalizedUsername, Password, Context),
+            case post_check(PasswordResult, QueryArgs, Context) of
                 {ok, RscId} ->
                     z_notifier:notify_sync(
                         #auth_checked{
@@ -1164,7 +1179,7 @@ check_username_pw_do(Username, Password, QueryArgs, Context) when is_map(QueryAr
                         Context),
                     {error, {expired, RscId}};
                 {error, need_passcode} = Error ->
-                    Error;
+                    password_prompt(Error, PasswordResult, Context);
                 {error, set_passcode} = Error ->
                     Error;
                 Error ->
@@ -1175,11 +1190,21 @@ check_username_pw_do(Username, Password, QueryArgs, Context) when is_map(QueryAr
                             is_accepted = false
                         },
                         Context),
-                    Error
+                    password_prompt(Error, PasswordResult, Context)
             end;
         {error, _} = Error ->
             Error
     end.
+
+%% Only the login controller needs the verified account for a second
+%% factor. Never infer it from a submitted name, even on a TOTP retry.
+password_prompt({error, Reason} = Error, {ok, UserId}, Context)
+        when Reason =:= need_passcode; Reason =:= passcode ->
+    case z_context:get(auth_password_login, Context) of
+        true -> {error, {Reason, UserId}};
+        _ -> Error
+    end;
+password_prompt(Error, _, _) -> Error.
 
 post_check({ok, RscId}, QueryArgs, Context) ->
     case z_notifier:first(#auth_postcheck{ id = RscId, query_args = QueryArgs }, Context) of
@@ -1330,13 +1355,14 @@ check_email_pw1([Idn | Rest], Email, Password, Context) ->
 %%      This invalidates all authentication cookies.
 -spec reset_auth_tokens( m_rsc:resource_id(), z:context() )  -> ok.
 reset_auth_tokens(UserId, Context) ->
-    z_db:transaction(
-        fun(Ctx) ->
-            delete_by_type(UserId, auth_autologon_secret, Ctx),
-            delete_by_type(UserId, auth_secret, Ctx),
-            ok
-        end,
-        Context).
+    case z_notifier:first({auth_invalidate, UserId}, Context) of
+        undefined ->
+            %% Core can run without an authentication provider.
+            ok = delete_by_type(UserId, auth_autologon_secret, Context),
+            ok = delete_by_type(UserId, auth_secret, Context),
+            delete_by_type(UserId, logon_reminder_secret, Context);
+        ok -> ok
+    end.
 
 
 %% @doc Fetch a specific identity entry.
@@ -1683,7 +1709,7 @@ set_visited_trans(UserId, Context) when is_integer(UserId) ->
 -spec logon_history(m_rsc:resource_id(), z:context()) ->
         {ok, list({UserAgent, IpAddress, Created})} | {error, eacces} when
     UserAgent :: binary(),
-    IpAddress :: binary(),
+    IpAddress :: binary() | undefined,
     Created :: calendar:datetime().
 logon_history(undefined, _Context) ->
     {ok, []};
@@ -1691,11 +1717,11 @@ logon_history(UserId, Context) when is_integer(UserId) ->
     case UserId =:= z_acl:user(Context) orelse z_acl:is_admin(Context) of
         true ->
             case z_db:q("
-                SELECT user_agent, ip_address, created
+                SELECT user_agent, CASE WHEN $2 THEN NULL ELSE ip_address END, created
                 FROM identity_log
                 WHERE rsc_id = $1
                 ORDER BY created DESC",
-                [UserId],
+                [UserId, z_auth:hide_session_ip_addresses(Context)],
                 Context)
             of
                 Res when is_list(Res) ->
@@ -1921,6 +1947,9 @@ merge(WinnerId, LoserId, Context) ->
     case z_acl:rsc_editable(WinnerId, Context) andalso z_acl:rsc_editable(LoserId, Context) of
         true ->
             F = fun(Ctx) ->
+                %% Invalidate both sides before moving any login identities.
+                lists:foreach(fun(Id) -> ok = reset_auth_tokens(Id, Ctx) end,
+                              lists:usort([m_rsc:rid(WinnerId, Ctx), m_rsc:rid(LoserId, Ctx)])),
                 % Move all identities to the winner, except for duplicate type+key combinations
                 LoserIdns = z_db:q("select type, key, id from identity where rsc_id = $1",
                     [m_rsc:rid(LoserId, Context)], Ctx),
@@ -1946,12 +1975,13 @@ merge(WinnerId, LoserId, Context) ->
                 case proplists:is_defined(<<"username_pw">>, AddIdns) of
                     true ->
                         z_db:q("update rsc set creator_id = id where id = $1 and creator_id <> id",
-                            [m_rsc:rid(WinnerId, Context)], Context);
+                            [m_rsc:rid(WinnerId, Ctx)], Ctx),
+                        ok;
                     false ->
                         ok
                 end
             end,
-            z_db:transaction(F, Context),
+            ok = z_db:transaction(F, Context),
             z_depcache:flush({idn, LoserId}, Context),
             z_depcache:flush({idn, WinnerId}, Context),
             z_mqtt:publish(
@@ -2154,6 +2184,9 @@ set_propb_1(IdnId, PropB, Context) ->
     end.
 
 
+%% A username reserved by passwordless signup has no local password.
+check_hash(_, _, _, undefined, _) ->
+    {error, password};
 check_hash(RscId, Username, Password, Hash, Context) ->
     PwMatch = #identity_password_match{
         rsc_id = RscId,
@@ -2162,10 +2195,16 @@ check_hash(RscId, Username, Password, Hash, Context) ->
     },
     case z_notifier:first(PwMatch, Context) of
         {ok, rehash} ->
-            %% OK but module says it needs rehashing; do that using
-            %% the current hashing mechanism
-            ok = set_username_pw(RscId, Username, Password, z_acl:sudo(Context)),
-            {ok, RscId};
+            %% A transparent hash upgrade is not a password change. Never
+            %% overwrite a concurrent reset or invalidate our own login.
+            case z_db:q("update identity set propb=$4
+                         where rsc_id=$1 and type='username_pw' and key=$2 and propb=$3",
+                        [RscId, Username, ?DB_PROPS(Hash), ?DB_PROPS(hash(Password))], Context) of
+                1 ->
+                    flush_idn(RscId, Context),
+                    {ok, RscId};
+                0 -> {error, password}
+            end;
         ok ->
             {ok, RscId};
         {error, Reason} ->

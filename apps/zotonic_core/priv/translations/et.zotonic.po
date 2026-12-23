@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: zotonic\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-21 11:32\n"
+"PO-Revision-Date: 2026-12-22 17:54\n"
 "Last-Translator: \n"
 "Language-Team: Estonian\n"
 "MIME-Version: 1.0\n"
@@ -315,9 +315,14 @@ msgstr "ACL-reeglid on imporditud."
 msgid "ACL user group"
 msgstr "ACL-i kasutajagrupp"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_account_tab.tpl:2
+msgid "Access & groups"
+msgstr "Juurdepääs ja rühmad"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:7
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:7
 #: zotonic_mod_acl_user_groups/priv/templates/page_acl_user_group_try.tpl:18
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:1031
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:1076
 msgid "Access control rules"
 msgstr "Juurdepääsu kontrolli reeglid"
 
@@ -325,14 +330,32 @@ msgstr "Juurdepääsu kontrolli reeglid"
 msgid "Access to personal information"
 msgstr "Juurdepääs isikuandmetele"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_dialog_account_collab.tpl:17
+#: zotonic_mod_admin_identity/priv/templates/_account_tab_load.tpl:5
+#: zotonic_mod_admin_identity/priv/templates/admin_user_account.tpl:28
+msgid "Account unavailable."
+msgstr "Konto pole kättesaadav."
+
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list.tpl:22
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list.tpl:25
 msgid "Add Rule"
 msgstr "Lisa reegel"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_account_collab_results.tpl:10
+msgid "Add as member"
+msgstr "Lisage liikmeks"
+
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:55
 msgid "Add links to the collaboration group"
 msgstr "Lisage koostöögrupi lingid"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:81
+msgid "Add to a collaboration group"
+msgstr "Lisage koostöörühma"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:80
+msgid "Add to a collaboration group…"
+msgstr "Lisage koostöörühma…"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:91
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:141
@@ -406,9 +429,17 @@ msgstr "Kas olete kindel, et soovite taastada kõik ACL-reeglid nende praegu ava
 msgid "Assigned groups, including default memberships. Inherited permissions are not listed."
 msgstr "Määratud rühmad, sealhulgas vaikimisi määratud liikmesused. Pärandatud õigused ei ole loetelus esitatud."
 
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:24
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:53
+#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:83
+msgid "Automatic"
+msgstr "Automaatne"
+
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_change_category.tpl:16
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_delete_rsc.acl_user_group.tpl:36
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_delete_rsc.acl_user_group.tpl:50
+#: zotonic_mod_acl_user_groups/priv/templates/_dialog_account_collab.tpl:14
+#: zotonic_mod_acl_user_groups/priv/templates/_dialog_account_groups.tpl:11
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:182
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:78
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:39
@@ -433,8 +464,8 @@ msgstr "Määratud rühmad, sealhulgas vaikimisi määratud liikmesused. Pärand
 #: zotonic_mod_admin_config/priv/templates/_action_dialog_config_delete.tpl:7
 #: zotonic_mod_admin_config/priv/templates/_action_dialog_config_edit.tpl:32
 #: zotonic_mod_admin_config/priv/templates/_admin_config_ssl_panel.tpl:28
-#: zotonic_mod_admin_identity/priv/templates/_action_dialog_delete_username.tpl:7
-#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:25
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_delete_username.tpl:10
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:23
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:69
 #: zotonic_mod_admin_merge/priv/templates/_confirm_merge.tpl:100
 #: zotonic_mod_admin_modules/priv/templates/_dialog_admin_modules_activate_depending.tpl:31
@@ -444,8 +475,10 @@ msgstr "Määratud rühmad, sealhulgas vaikimisi määratud liikmesused. Pärand
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_predicate_new.tpl:15
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_recording.tpl:26
 #: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_passcode.tpl:68
-#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:33
-#: zotonic_mod_authentication/priv/templates/_dialog_session_close.tpl:16
+#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:40
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:57
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:25
+#: zotonic_mod_authentication/priv/templates/_dialog_session_close.tpl:14
 #: zotonic_mod_authentication/priv/templates/_logon_box.tpl:120
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:52
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:90
@@ -539,7 +572,7 @@ msgstr "Kategooria: <strong>{category}</strong>. Sisurühm: <strong><a href='{ur
 msgid "Change category and/or content group..."
 msgstr "Muuda kategooriat ja/või sisugruppi..."
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:544
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:580
 #: zotonic_mod_backup/src/controllers/controller_admin_backup.erl:160
 msgid "Changed configuration."
 msgstr "Konfiguratsiooni muudetud."
@@ -557,7 +590,8 @@ msgstr "Konfiguratsiooni muudetud."
 #: zotonic_mod_admin_predicate/priv/templates/_admin_graph_filter_predicates.tpl:20
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_info.tpl:40
 #: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_passcode.tpl:79
-#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:43
+#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:50
+#: zotonic_mod_auth_passkey/priv/templates/_dialog_passkeys.tpl:12
 #: zotonic_mod_development/priv/templates/_development_template_matches.tpl:27
 #: zotonic_mod_editor_tinymce/priv/templates/_admin_configure_module.tpl:30
 #: zotonic_mod_editor_tiptap/priv/templates/_editor.tpl:63
@@ -595,8 +629,10 @@ msgstr "Koostöögruppide juhid"
 msgid "Collaboration group members"
 msgstr "Koostöögrupi liikmed"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:43
+#: zotonic_mod_acl_user_groups/priv/templates/_account_overview_extra.tpl:7
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_base.tpl:22
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:1027
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:1072
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:160
 msgid "Collaboration groups"
 msgstr "Koostöögrupid"
@@ -645,6 +681,10 @@ msgstr "Sisugrupid"
 msgid "Content rules for collaboration group members and managers"
 msgstr "Sisureeglid koostöögrupi liikmetele ja juhtidele"
 
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:597
+msgid "Could not change this membership."
+msgstr "Seda liikmesust ei õnnestunud muuta."
+
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:141
 msgid "Could not import the ACL rules. No changes were saved."
 msgstr "ACL-reegleid ei õnnestunud importida. Muudatusi ei salvestatud."
@@ -672,9 +712,10 @@ msgstr "Koostöögruppi teisaldamine ebaõnnestus."
 #: zotonic_mod_admin_category/priv/templates/_action_dialog_delete_rsc.category.tpl:53
 #: zotonic_mod_admin_config/priv/templates/_action_dialog_config_delete.tpl:8
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:78
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:30
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:53
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:345
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:38
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:32
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:55
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:419
 #: zotonic_mod_admin_predicate/priv/templates/_action_dialog_delete_rsc.predicate.tpl:47
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:26
 #: zotonic_mod_content_groups/priv/templates/_action_dialog_delete_rsc.content_group.tpl:51
@@ -700,7 +741,7 @@ msgstr "Koostöögruppi teisaldamine ebaõnnestus."
 msgid "Delete"
 msgstr "Kustuta"
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:532
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:568
 msgid "Delete is canceled, there are users in the user groups."
 msgstr "Kustutamine on tühistatud, kasutajagruppides on kasutajaid."
 
@@ -708,7 +749,7 @@ msgstr "Kustutamine on tühistatud, kasutajagruppides on kasutajaid."
 msgid "Delete user group and move users"
 msgstr "Kustutage kasutajagrupp ja teisaldage kasutajad"
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:577
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:622
 #: zotonic_mod_admin_category/src/mod_admin_category.erl:116
 #: zotonic_mod_admin_category/src/mod_admin_category.erl:134
 #: zotonic_mod_admin_predicate/src/mod_admin_predicate.erl:124
@@ -724,6 +765,10 @@ msgstr "Kustutamine ..."
 #: zotonic_mod_traffic_guard/priv/templates/admin_traffic_guard.tpl:45
 msgid "Deny"
 msgstr "Keela"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:20
+msgid "Direct"
+msgstr "Otsene"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:43
 msgid "Edit &amp; link rights on the collaboration groups"
@@ -773,6 +818,11 @@ msgstr "Leidke koostöögrupp"
 msgid "First select a category"
 msgstr "Valige kõigepealt kategooria"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:14
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:47
+msgid "Group"
+msgstr "Rühm"
+
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:50
 msgid "Group managers can edit"
 msgstr "Grupihaldurid saavad muuta"
@@ -788,6 +838,10 @@ msgstr "Grupi liikmed ja juhid saavad muuta"
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:59
 msgid "Group members and managers can link"
 msgstr "Grupi liikmed ja juhid saavad linkida"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_dialog_account_collab.tpl:6
+msgid "Group name"
+msgstr "Rühma nimi"
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_options.tpl:19
 msgid "If checked then users connected with an <em>author</em> predicate are considered resource owners for the ACL rule evaluation. This ensures that ACL rules marked as <em>manage own</em> are applicable to authors."
@@ -805,6 +859,10 @@ msgstr "Impordi reeglite tööversioon..."
 msgid "Import edit version of ACL rules"
 msgstr "Importige ACL-reeglite redigeerimisversioon"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:27
+msgid "Inherited"
+msgstr "Pärandatud"
+
 #: zotonic_mod_acl_user_groups/src/support/admin_acl_rules.erl:144
 msgid "Invalid ACL export file."
 msgstr "ACL-ekspordifail on kehtetu."
@@ -814,9 +872,26 @@ msgstr "ACL-ekspordifail on kehtetu."
 msgid "Keep"
 msgstr "Säilita"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:60
+msgid "Make manager"
+msgstr "Määrake juhiks"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:64
+msgid "Make member"
+msgstr "Määrake liikmeks"
+
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:159
 msgid "Manage own"
 msgstr "Hallake oma"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:56
+#: zotonic_mod_acl_user_groups/priv/templates/_account_overview_extra.tpl:9
+msgid "Manager"
+msgstr "Juht"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:55
+msgid "Manager and member"
+msgstr "Juht ja liige"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rule_row.tpl:45
 msgid "Manually added"
@@ -830,6 +905,11 @@ msgstr "Maksimaalne faili üleslaadimise suurus kasutajagrupi kohta. See piirab 
 msgid "Maximum upload size"
 msgstr "Maksimaalne üleslaadimise suurus"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:54
+#: zotonic_mod_acl_user_groups/priv/templates/_account_overview_extra.tpl:12
+msgid "Member"
+msgstr "Liige"
+
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_content_acl.tpl:29
 msgid "Members"
 msgstr "Liikmed"
@@ -841,6 +921,14 @@ msgstr "Kasutajagrupi liikmed kuuluvad ka kõigisse selle ülemgruppidesse. Grup
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_content_acl.tpl:31
 msgid "Members of same user group"
 msgstr "Sama kasutajagrupi liikmed"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:14
+msgid "Membership"
+msgstr "Liikmesus"
+
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:595
+msgid "Membership has changed. Reload the page and try again."
+msgstr "Liikmesus on muutunud. Laadige leht uuesti ja proovige veel kord."
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:13
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:137
@@ -882,15 +970,46 @@ msgstr "Teisaldage kõik nende kasutajagruppide kasutajad:"
 msgid "Move to {title}…"
 msgstr "Teisalda rühma {title}…"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_account_collab_results.tpl:26
+#: zotonic_mod_analytics/priv/templates/_dialog_analytics_recording.tpl:28
+#: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:210
+#: zotonic_mod_filestore/priv/templates/_filestore_prolonged_errors.tpl:55
+#: zotonic_mod_import_feed/priv/templates/admin_import_feed_edit.tpl:88
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:51
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:54
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step1.tpl:34
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:56
+#: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:198
+#: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:206
+#: zotonic_mod_translation/priv/templates/_translation_navigation.tpl:17
+msgid "Next"
+msgstr "Järgmine"
+
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list.tpl:15
 msgid "No ACL rules"
 msgstr "Puuduvad ACL-reeglid"
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:570
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:77
+msgid "No collaboration groups to show."
+msgstr "Näidata pole ühtegi koostöörühma."
+
+#: zotonic_mod_acl_user_groups/priv/templates/_dialog_account_groups.tpl:16
+msgid "No editable user groups."
+msgstr "Muudetavaid kasutajarühmi pole."
+
+#: zotonic_mod_acl_user_groups/priv/templates/_account_collab_results.tpl:16
+msgid "No matching groups."
+msgstr "Sobivaid rühmi ei leitud."
+
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:30
+msgid "No visible groups."
+msgstr "Nähtavaid rühmi pole."
+
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:615
 msgid "Not all user groups could be deleted."
 msgstr "Kõiki kasutajagruppe ei saanud kustutada."
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:550
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:586
 msgid "Not allowed to change ACL options."
 msgstr "ACL-i valikuid pole lubatud muuta."
 
@@ -937,6 +1056,15 @@ msgstr "Load"
 msgid "Please select a collaboration_group"
 msgstr "Valige koostöögrupp"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_account_collab_results.tpl:21
+#: zotonic_mod_filestore/priv/templates/_filestore_prolonged_errors.tpl:54
+#: zotonic_mod_import_feed/priv/templates/admin_import_feed_edit.tpl:85
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:45
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:48
+#: zotonic_mod_translation/priv/templates/_translation_navigation.tpl:12
+msgid "Previous"
+msgstr "Eelmine"
+
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_content_acl.tpl:35
 msgid "Private"
 msgstr "Privaatne"
@@ -961,6 +1089,18 @@ msgstr "Avaldatud juurdepääsukontrolli reeglid on aktiivsed."
 msgid "Published rules"
 msgstr "Avaldatud reeglid"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:68
+#: zotonic_mod_admin/priv/templates/blocks/_admin_edit_block_li_page.tpl:16
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:12
+#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_connection.tpl:4
+#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:79
+#: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:35
+#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:279
+#: zotonic_mod_translation/priv/templates/_dialog_language_delete.tpl:7
+#: zotonic_mod_translation/priv/templates/_translation_language_status.tpl:34
+msgid "Remove"
+msgstr "Eemalda"
+
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_config_privacy_panel.tpl:3
 msgid "Resource privacy and access rules determine who can read personal information."
 msgstr "Andmete privaatsus- ja juurdepääsueeskirjad määravad kindlaks, kes võib isikuandmeid lugeda."
@@ -982,7 +1122,12 @@ msgstr "Reeglid taastati"
 msgid "Review access control rules"
 msgstr "Juurdepääsukontrolli reeglite läbivaatamine"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:47
+msgid "Role"
+msgstr "Roll"
+
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_change_category.tpl:17
+#: zotonic_mod_acl_user_groups/priv/templates/_dialog_account_groups.tpl:12
 #: zotonic_mod_acl_user_groups/priv/templates/_dialog_acl_rule_edit.tpl:183
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:64
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:40
@@ -994,7 +1139,7 @@ msgstr "Juurdepääsukontrolli reeglite läbivaatamine"
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:162
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:141
 #: zotonic_mod_admin_frontend/priv/templates/page_admin_frontend_edit.tpl:86
-#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:26
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:24
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:105
 #: zotonic_mod_development/priv/templates/_development_editor_settings.tpl:56
 #: zotonic_mod_editor_tinymce/priv/templates/_tinymce_dialog_zmedia_props.tpl:126
@@ -1022,6 +1167,15 @@ msgstr "Salvestage üleslaadimisõigused"
 msgid "Saved collaboration group settings"
 msgstr "Koostöörühma seaded on salvestatud"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_dialog_account_collab.tpl:7
+#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:328
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:45
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:36
+#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:66
+#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:9
+msgid "Search"
+msgstr "Otsi"
+
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_catcg.tpl:38
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_visible_for.tpl:43
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:263
@@ -1037,6 +1191,18 @@ msgstr "Vali"
 msgid "Select category"
 msgstr "Vali kategooria"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_dialog_account_groups.tpl:6
+msgid "Select direct memberships for"
+msgstr "Valige otsesed rühmakuuluvused kasutajale"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:36
+msgid "Set user groups"
+msgstr "Määrake kasutajarühmad"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:35
+msgid "Set user groups…"
+msgstr "Määrake kasutajarühmad…"
+
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules.tpl:84
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:4
 msgid "Show"
@@ -1050,8 +1216,8 @@ msgstr "Näita privaatseid andmeid järgmistele kasutajatele"
 msgid "Show this ACL user group first:"
 msgstr "Kõigepealt kuvage see ACL-i kasutajagrupp:"
 
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:511
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:527
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:547
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:563
 #: zotonic_mod_admin_category/src/mod_admin_category.erl:93
 #: zotonic_mod_admin_category/src/mod_admin_category.erl:109
 #: zotonic_mod_admin_predicate/src/mod_admin_predicate.erl:99
@@ -1086,6 +1252,10 @@ msgstr "Testjuurdepääsu kontrollireeglid on aktiivsed. Valige „Avaldatud ree
 #: zotonic_mod_acl_user_groups/priv/templates/page_acl_user_group_try.tpl:25
 msgid "Test rules"
 msgstr "Testreeglid"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_dialog_account_groups.tpl:9
+msgid "The default Members group applies when there are no direct memberships."
+msgstr "Kui otseseid liikmesusi pole, kehtib vaikimisi liikmete rühm."
 
 #: zotonic_mod_acl_user_groups/priv/templates/admin_acl_rules_upload.tpl:7
 msgid "The default upload size is:"
@@ -1152,13 +1322,19 @@ msgstr "Kasutage järgmist URL-i juurdepääsureeglite testimiseks enne nende av
 msgid "User group"
 msgstr "Kasutajagrupp"
 
+#: zotonic_mod_acl_user_groups/priv/templates/_account_access.tpl:9
+#: zotonic_mod_acl_user_groups/priv/templates/_account_overview_extra.tpl:2
 #: zotonic_mod_acl_user_groups/priv/templates/_action_dialog_user_add.tpl:8
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_edit_basics_user_extra.tpl:3
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_menu_hierarchy_title.name.acl_user_group.tpl:1
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_user_group_header.tpl:1
-#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:1022
+#: zotonic_mod_acl_user_groups/src/mod_acl_user_groups.erl:1067
 msgid "User groups"
 msgstr "Kasutajagrupid"
+
+#: zotonic_mod_acl_user_groups/priv/templates/_account_overview_extra.tpl:17
+msgid "View access and groups"
+msgstr "Vaadake juurdepääsuõigusi ja rühmi"
 
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:7
 #: zotonic_mod_acl_user_groups/priv/templates/_admin_acl_rules_list_header.tpl:10
@@ -1625,6 +1801,10 @@ msgstr "Kasutuselevõtt ebaõnnestus. Automaatsed uuendused ja skeemiuuendused o
 msgid "A local copy, disconnected from the remote site."
 msgstr "Kohalik koopia, mis on kaugest saidist lahti ühendatud."
 
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:160
+msgid "A preview check or repair is already in progress."
+msgstr "Eelvaadete kontroll või parandamine on juba käimas."
+
 #: zotonic_mod_admin/priv/templates/_action_dialog_change_category.tpl:10
 msgid "About categories"
 msgstr "Kategooriate kohta"
@@ -1746,6 +1926,7 @@ msgstr "Lisa juhtpaneelile"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:11
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:5
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:8
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:57
 #: zotonic_mod_backup/priv/templates/_admin_backup_diff.tpl:87
 #: zotonic_mod_translation/priv/templates/_dialog_language_edit_detail_item.tpl:28
@@ -1780,7 +1961,7 @@ msgstr "Haldaja märkus"
 msgid "Advanced"
 msgstr "Täpsemad seaded"
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:59
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:66
 msgid "Advanced repair"
 msgstr "Täpsem remont"
 
@@ -1812,7 +1993,7 @@ msgstr "Kogu meedia"
 msgid "All pages"
 msgstr "Kõik lehed"
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:39
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:53
 msgid "All sites have been flushed."
 msgstr "Kõigi saitide vahemälud on tühjendatud."
 
@@ -1894,7 +2075,7 @@ msgstr "Kas olete kindel, et soovite need {n} lehte kustutada?"
 msgid "Are you sure you want to delete this note?"
 msgstr "Kas soovite kindlasti selle märkme kustutada?"
 
-#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:86
+#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:93
 msgid "Are you sure you want to exit the admin interface?"
 msgstr "Kas soovite kindlasti administraatori liidesest väljuda?"
 
@@ -1922,10 +2103,6 @@ msgstr "Auth"
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:142
 msgid "Authentication"
 msgstr "Autentimine"
-
-#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:76
-msgid "Automatic"
-msgstr "Automaatne"
 
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:162
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:164
@@ -1994,7 +2171,7 @@ msgstr "Plokktsitaat"
 msgid "Caches"
 msgstr "Vahemälud"
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:48
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:62
 msgid "Caches have been flushed."
 msgstr "Vahemälud on tühjendatud."
 
@@ -2037,6 +2214,18 @@ msgstr "Vaikesätete muutmine rühmas"
 msgid "Chart"
 msgstr "Diagramm"
 
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:32
+msgid "Check all stored previews and replace missing or invalid images where possible? This may download thumbnails and read video files from remote storage."
+msgstr "Kontrollida kõiki salvestatud eelvaateid ja asendada puuduvad või kehtetud pildid, kui see on võimalik? See võib kaasa tuua pisipiltide allalaadimise ja videofailide lugemise kaugsalvestusest."
+
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:30
+msgid "Check previews (dry run)"
+msgstr "Kontrollige eelvaateid (proovikäivitus)"
+
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:28
+msgid "Check stored preview images for missing or damaged files. A dry run reports problems without changing previews. Repair can fetch new thumbnails from video providers and extract frames from MP4 files. Generated image sizes are excluded."
+msgstr "Kontrollige salvestatud eelvaatepilte, et tuvastada puuduvad või rikutud failid. Proovikäivitus teavitab probleemidest, ilma et eelvaateid muudetaks. Parandamise käigus saab videoteenusepakkujatelt hankida uusi pisipilte ja MP4-failidest kaadreid eraldada. Loodud piltide suurused jäävad välja."
+
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:41
 msgid "Check the pages you want to delete."
 msgstr "Märkige lehed, mida soovite kustutada."
@@ -2044,6 +2233,10 @@ msgstr "Märkige lehed, mida soovite kustutada."
 #: zotonic_mod_admin/priv/templates/_admin_overview_bulk_actions.tpl:53
 msgid "Check the pages you want to update."
 msgstr "Märkige lehed, mida soovite värskendada."
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:20
+msgid "Checked"
+msgstr "Kontrollitud"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_check.tpl:5
 msgid "Checking…"
@@ -2111,6 +2304,11 @@ msgstr "Koodi uuendused vajavad tähelepanu"
 msgid "Compact list"
 msgstr "Lühike nimekiri"
 
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:16
+#: zotonic_mod_base/priv/templates/tests/chart_test.tpl:130
+msgid "Completed"
+msgstr "Lõpetatud"
+
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:59
 msgid "Config directory"
 msgstr "Konfiguratsioonikataloog"
@@ -2136,7 +2334,7 @@ msgstr "Rühmale määratud vaikesätted ja saidi juhtpaneel"
 msgid "Confirm delete"
 msgstr "Kinnitage kustutamine"
 
-#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:85
+#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:92
 msgid "Confirm logoff"
 msgstr "Kinnitage väljalogimine"
 
@@ -2182,7 +2380,7 @@ msgstr "Ühendused"
 msgid "Content origin"
 msgstr "Sisu allikas"
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:49
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:56
 msgid "Content repair"
 msgstr "Sisu parandamine"
 
@@ -2207,7 +2405,7 @@ msgstr "Allalaadimise link kopeeriti lõikelauale"
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:60
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:91
 #: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:119
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:127
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:134
 #: zotonic_mod_video_embed/priv/templates/_admin_edit_media_metadata_extra.tpl:46
 #: zotonic_mod_video_embed/priv/templates/_admin_edit_media_metadata_extra.tpl:62
 #: zotonic_mod_video_embed/priv/templates/_admin_edit_media_metadata_extra.tpl:78
@@ -2243,15 +2441,19 @@ msgstr "Salvestatud otsingut ei õnnestunud kustutada."
 msgid "Could not detect anything to import on that URL or embed code."
 msgstr "Sellelt URL-ilt või manustuskoodist ei leitud midagi importimiseks."
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:68
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:87
 msgid "Could not queue generated preview cleanup. Check the logs."
 msgstr "Loodud eelvaadete puhastamist ei õnnestunud järjekorda panna. Kontrollige logifaile."
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:58
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:72
 msgid "Could not queue media deduplication. Check the logs."
 msgstr "Meediafailide duplikaatide eemaldamist ei õnnestunud järjekorda panna. Kontrollige logifaile."
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:119
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:164
+msgid "Could not queue the preview check. Check the logs."
+msgstr "Eelvaadete kontrolli ei õnnestunud järjekorda panna. Kontrollige logifaile."
+
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:138
 msgid "Could not reload the site configuration, check the logs."
 msgstr "Saidi konfiguratsiooni ei saanud uuesti laadida, kontrollige logisid."
 
@@ -2343,7 +2545,7 @@ msgstr "Kohanda juhtpaneeli"
 msgid "Customize panel"
 msgstr "Paneeli kohandamine"
 
-#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:70
+#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:77
 msgid "Dark"
 msgstr "Tume"
 
@@ -2358,7 +2560,7 @@ msgstr "Töölaud"
 msgid "Data directory"
 msgstr "Andmekataloog"
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:62
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:69
 msgid "Datamodel upgrades and reinstalls preserve your existing data. No content or uploaded files will be deleted."
 msgstr "Andmemudeli uuendamine ja uuesti paigaldamine säilitab teie olemasolevad andmed. Ühtegi sisu ega üleslaaditud faili ei kustutata."
 
@@ -2387,16 +2589,16 @@ msgstr "Eemaldage meediafailide duplikaadid"
 msgid "Define the query using the query arguments or JSON."
 msgstr "Määrake päring, kasutades päringu argumente või JSONi."
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:31
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:38
 msgid "Delete all generated image sizes? Preview originals are kept. Image requests may be slower while previews regenerate."
 msgstr "Kas soovite kustutada kõik loodud pildisuurused? Eelvaadete originaalid säilitatakse. Piltide laadimine võib eelvaadete uuesti genereerimise ajal aeglasemaks muutuda."
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:28
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:35
 msgid "Delete all resized image variants, including variants in remote storage. Uploaded originals and preview images extracted from movies, PDFs and embeds are kept. Previews regenerate when requested. Remote deletion follows the filestore retention policy."
 msgstr "Kustutage kõik muudetud suurusega pildivariandid, sealhulgas kaugsalvestuses olevad variandid. Üleslaaditud originaalid ning videotest, PDF-failidest ja manustatud elementidest eraldatud eelvaatepildid säilitatakse. Eelvaatepildid genereeritakse uuesti vastava taotluse korral. Kaugkustutamine toimub vastavalt failisalvestuse säilitamispoliitikale."
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:30
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:31
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:37
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:38
 msgid "Delete generated previews"
 msgstr "Kustutage loodud eelvaated"
 
@@ -2487,6 +2689,7 @@ msgstr "Kas soovite salvestamata muudatused tühistada ja vahetada juhtpaneeli?"
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_page_referrers_list.tpl:15
 #: zotonic_mod_admin/priv/templates/_rsc_edge.tpl:28
 #: zotonic_mod_admin/priv/templates/_rsc_edge_media.tpl:8
+#: zotonic_mod_admin_identity/priv/templates/_account_disconnect.tpl:2
 #: zotonic_mod_facebook/priv/templates/_facebook_login_link.tpl:8
 #: zotonic_mod_linkedin/priv/templates/_linkedin_login_link.tpl:8
 #: zotonic_mod_microsoft/priv/templates/_microsoft_login_link.tpl:8
@@ -2537,6 +2740,10 @@ msgstr "Asendi muutmiseks lohistage"
 #: zotonic_mod_analytics/priv/templates/admin_analytics_config.tpl:21
 msgid "Drag to reorder"
 msgstr "Lohistage, et järjestust muuta"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:15
+msgid "Dry run"
+msgstr "Proovikäivitus"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:24
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_acl.tpl:29
@@ -2648,11 +2855,11 @@ msgid "Embed page | a citation, popup, or link to another page"
 msgstr "Manusta leht | tsitaat, hüpikaken või link teisele lehele"
 
 #: zotonic_mod_admin/src/support/z_admin_media_discover.erl:226
-#: zotonic_mod_oembed/src/mod_oembed.erl:356
+#: zotonic_mod_oembed/src/mod_oembed.erl:358
 msgid "Embedded Content"
 msgstr "Manustatud sisu"
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:51
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:58
 msgid "Embedded-page references"
 msgstr "Viited manustatud lehtedele"
 
@@ -2728,7 +2935,7 @@ msgstr "Täpne kategooria"
 msgid "Excess connections"
 msgstr "Ülemäärased ühendused"
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:106
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:125
 msgid "Excess connections have been closed."
 msgstr "Ülemäärased ühendused on suletud."
 
@@ -2739,6 +2946,19 @@ msgstr "Välista kategooria"
 #: zotonic_mod_admin/priv/templates/_action_dialog_new_rsc_tab.tpl:287
 msgid "Existing pages"
 msgstr "Olemasolevad lehed"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:27
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:164
+#: zotonic_mod_mailinglist/priv/templates/_mailing_recipient_status.tpl:6
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_status.tpl:14
+#: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:112
+#: zotonic_mod_survey/priv/templates/_survey_result_test_score.tpl:14
+#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:13
+#: zotonic_mod_survey/priv/templates/email_survey_result.tpl:54
+#: zotonic_mod_translation/priv/templates/_translation_tree_init.tpl:14
+#: zotonic_site_status/priv/templates/_sites.tpl:17
+msgid "Failed"
+msgstr "Ebaõnnestunud"
 
 #: zotonic_mod_admin/src/actions/action_admin_dialog_media_upload.erl:266
 #: zotonic_mod_admin/src/actions/action_admin_dialog_new_rsc.erl:210
@@ -2833,7 +3053,7 @@ msgstr "Leidke leht"
 msgid "Find a query"
 msgstr "Leia päring"
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:51
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:58
 msgid "Find embedded page references and rebuild their refers connections. This runs in the background."
 msgstr "Leidke viited manustatud lehtedele ja looge nende refers-seosed uuesti. See toimub taustal."
 
@@ -2888,11 +3108,11 @@ msgstr "Kogu laius"
 msgid "Function"
 msgstr "Funktsioon"
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:64
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:83
 msgid "Generated preview cleanup has been queued. Preview originals are kept."
 msgstr "Loodud eelvaadete puhastamine on järjekorda pandud. Eelvaadete originaalid säilitatakse."
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:28
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:35
 msgid "Generated previews"
 msgstr "Loodud eelvaated"
 
@@ -2961,8 +3181,8 @@ msgid "Home directory"
 msgstr "Kodukataloog"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_connections.tpl:14
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:48
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:93
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:18
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:61
 msgid "IP Address"
 msgstr "IP-aadress"
 
@@ -3046,7 +3266,7 @@ msgstr "Sissetulevad"
 msgid "Indexed by search engines"
 msgstr "Otsingumootorite indekseeritud"
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:64
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:71
 msgid "Individual modules can be reinstalled from the Modules list."
 msgstr "Üksikuid mooduleid saab uuesti installida moodulite nimekirjast."
 
@@ -3080,6 +3300,11 @@ msgstr "Paigaldamise üksikasjad on kättesaadavad süsteemiadministraatoritele.
 #: zotonic_mod_admin/src/mod_admin.erl:674
 msgid "Integrations"
 msgstr "Integreerimised"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:23
+#: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:28
+msgid "Invalid"
+msgstr "Kehtetu"
 
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:85
 #: zotonic_mod_admin/priv/templates/admin_overview.tpl:74
@@ -3134,7 +3359,7 @@ msgstr "Viimati muudetud isikud"
 msgid "Latest modified texts"
 msgstr "Viimati muudetud tekstid"
 
-#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:64
+#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:71
 msgid "Light"
 msgstr "Valgus"
 
@@ -3152,6 +3377,7 @@ msgid "Live view"
 msgstr "Reaalaja vaade"
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel.tpl:6
+#: zotonic_mod_admin_identity/priv/templates/_account_tab_item.tpl:21
 #: zotonic_mod_filestore/priv/templates/admin_filestore.tpl:222
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:20
 msgid "Loading…"
@@ -3185,7 +3411,7 @@ msgstr "Kohalik testkeskkond ja tööriistad (kohalik töötlemine on keelatud)"
 msgid "Local tools"
 msgstr "Kohalikud tööriistad"
 
-#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:82
+#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:89
 #: zotonic_site_status/priv/templates/_menu.tpl:5
 #: zotonic_site_status/priv/templates/_navbar.tpl:34
 msgid "Log Off"
@@ -3283,7 +3509,7 @@ msgstr "Meedia sisu"
 msgid "Media deduplication"
 msgstr "Meediafailide duplikaatide eemaldamine"
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:54
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:68
 msgid "Media deduplication has been queued."
 msgstr "Meediafailide duplikaatide eemaldamine on järjekorda pandud."
 
@@ -3307,11 +3533,11 @@ msgstr "Meediumüksus on loodud."
 msgid "Media maintenance"
 msgstr "Meedia hooldus"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:18
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:41
 msgid "Media maintenance runs in the background. Waiting tasks resume automatically. Remote deletion follows the filestore retention policy."
 msgstr "Meedia hooldus toimub taustal. Ootel olevad ülesanded jätkuvad automaatselt. Kaugkustutamine toimub vastavalt failide säilitamise eeskirjadele."
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:15
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:38
 msgid "Media maintenance status is unavailable."
 msgstr "Meedia hooldusstaatus ei ole kättesaadav."
 
@@ -3377,6 +3603,10 @@ msgstr "Horisontaalselt peegelpildis, 90 kraadi pööratud"
 msgid "Mirrored vertically"
 msgstr "Vertikaalselt peegelpildis"
 
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:22
+msgid "Missing"
+msgstr "Puudub"
+
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:23
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:24
 msgid "Mobile"
@@ -3393,6 +3623,8 @@ msgstr "Muutmise kuupäev, vanim enne"
 #: zotonic_mod_admin/priv/templates/_admin_edit_header.tpl:38
 #: zotonic_mod_admin/priv/templates/admin_media.tpl:154
 #: zotonic_mod_admin_config/priv/templates/admin_config.tpl:35
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:8
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:23
 msgid "Modified"
 msgstr "Muudetud"
 
@@ -3447,6 +3679,10 @@ msgstr "Teisaldage originaalfailid ja eraldatud eelvaatepildid sisu järgi adres
 #: zotonic_mod_admin/priv/templates/_admin_pin_lists.tpl:25
 msgid "Move up"
 msgstr "Nihuta üles"
+
+#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:58
+msgid "My account"
+msgstr "Minu konto"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:207
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:208
@@ -3618,7 +3854,7 @@ msgstr "Ei tööta"
 msgid "Ongoing"
 msgstr "Jätkuv"
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:108
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:127
 msgid "Only system administrators can close node connections."
 msgstr "Ainult süsteemiadministraatorid saavad sõlmede ühendusi sulgeda."
 
@@ -3631,7 +3867,7 @@ msgid "Open"
 msgstr "Avage"
 
 #: zotonic_mod_admin/priv/templates/_admin_status_alert.tpl:13
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:64
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:71
 msgid "Open Modules list"
 msgstr "Avage moodulite loend"
 
@@ -3778,6 +4014,10 @@ msgstr "Kinnitatud leheküljed"
 msgid "Pivot queue count size:"
 msgstr "Pivot-järjekorra pikkus:"
 
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:24
+msgid "Placeholders"
+msgstr "Asenduspildid"
+
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:10
 #: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:169
 msgid "Port"
@@ -3821,9 +4061,17 @@ msgstr "Predikaat"
 msgid "Preview"
 msgstr "Eelvaade"
 
-#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:9
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:156
+msgid "Preview check queued. No previews will be changed."
+msgstr "Eelvaadete kontroll on järjekorda pandud. Ühtegi eelvaadet ei muudeta."
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:32
 msgid "Preview cleanup"
 msgstr "Eelvaadete puhastamine"
+
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:158
+msgid "Preview repair queued."
+msgstr "Eelvaadete parandamine on järjekorda pandud."
 
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_query_matches.tpl:15
 msgid "Preview results"
@@ -3928,7 +4176,7 @@ msgstr "Päring"
 msgid "Query results"
 msgstr "Päringu tulemused"
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:42
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:49
 msgid "Queue every page for search indexing. Large sites can take a long time to finish."
 msgstr "Lisage iga leht otsinguindekseerimise järjekorda. Suurte veebisaitide puhul võib see võtta kaua aega."
 
@@ -3944,11 +4192,11 @@ msgstr "Ranchi piirang"
 msgid "Rebuild derived data and maintain this site. Queued work can be followed on the Status page."
 msgstr "Looge tuletatud andmed uuesti ja hooldage seda veebisaiti. Järjekorras olevaid töid saate jälgida olekulehel."
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:52
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:59
 msgid "Rebuild references"
 msgstr "Looge viited uuesti"
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:43
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:50
 #: zotonic_mod_translation/priv/templates/admin_translation.tpl:169
 msgid "Rebuild search indices"
 msgstr "Ehita otsinguindeksid uuesti"
@@ -3984,13 +4232,13 @@ msgstr "Viitajad sinna"
 msgid "Refresh"
 msgstr "Värskenda"
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:75
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:76
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:82
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:83
 msgid "Reinstall Zotonic datamodel"
 msgstr "Installige Zotonicu andmemudel uuesti"
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:68
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:69
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:75
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:76
 msgid "Reinstall site datamodel"
 msgstr "Installige saidi datamudel uuesti"
 
@@ -4025,16 +4273,6 @@ msgstr "Kaugmeediatöötlusteenused kohaliku varutöötlusega"
 msgid "Remote sandbox isolation and queue details are available on each runner’s dashboard."
 msgstr "Iga käivitaja juhtpaneelil on näha kaug-sandboxi eraldamise ja järjekorra üksikasjad."
 
-#: zotonic_mod_admin/priv/templates/blocks/_admin_edit_block_li_page.tpl:16
-#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_connection.tpl:4
-#: zotonic_mod_media_exif/priv/templates/_admin_config_privacy_panel.tpl:79
-#: zotonic_mod_menu/priv/templates/_menu_edit_item.tpl:35
-#: zotonic_mod_menu/priv/templates/_menu_edit_scripts.tpl:279
-#: zotonic_mod_translation/priv/templates/_dialog_language_delete.tpl:7
-#: zotonic_mod_translation/priv/templates/_translation_language_status.tpl:34
-msgid "Remove"
-msgstr "Eemalda"
-
 #: zotonic_mod_admin/priv/templates/_admin_dashboard_panel_row.tpl:35
 msgid "Remove panel"
 msgstr "Paneeli eemaldamine"
@@ -4046,6 +4284,22 @@ msgstr "Kas need jagatud seaded tuleks eemaldada ja taastada päritud paigutus?"
 #: zotonic_mod_admin/src/mod_admin.erl:1378
 msgid "Removed the connection to"
 msgstr "Eemaldati seos lehega"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:15
+msgid "Repair"
+msgstr "Parandamine"
+
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:31
+msgid "Repair previews"
+msgstr "Parandage eelvaated"
+
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:32
+msgid "Repair stored previews"
+msgstr "Salvestatud eelvaadete parandamine"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:26
+msgid "Repaired"
+msgstr "Parandatud"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:67
 #: zotonic_mod_admin/priv/templates/_admin_edit_media.tpl:95
@@ -4122,15 +4376,15 @@ msgstr "Pööratud 270 kraadi"
 msgid "Rotated 90 degrees"
 msgstr "Pööratud 90 kraadi võrra"
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:73
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:80
 msgid "Run the Zotonic core datamodel installation again for this site's database."
 msgstr "Käivitage selle veebisaidi andmebaasi jaoks uuesti Zotonicu tuuma andmemudeli paigaldamine."
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:76
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:83
 msgid "Run the Zotonic core datamodel installation again for this site's database? Your existing data will be preserved."
 msgstr "Kas soovite käivitada Zotonicu põhilise andmemudeli paigaldamise selle saidi andmebaasi jaoks uuesti? Teie olemasolevad andmed jäävad alles."
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:66
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:73
 msgid "Run the site's schema installation again. The site will stop and restart."
 msgstr "Käivitage veebisaidi skeemi paigaldamine uuesti. Veebisait peatatakse ja taaskäivitatakse."
 
@@ -4223,14 +4477,6 @@ msgstr "Ajastatud avaldamised"
 msgid "Scheduled tasks"
 msgstr "Planeeritud ülesanded"
 
-#: zotonic_mod_admin/priv/templates/_admin_overview_filter_panel.tpl:328
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:38
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:36
-#: zotonic_mod_admin_predicate/priv/templates/admin_edges.tpl:66
-#: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:9
-msgid "Search"
-msgstr "Otsi"
-
 #: zotonic_mod_admin/src/mod_admin.erl:797
 msgid "Search added to your dashboard."
 msgstr "Otsing on lisatud teie juhtpaneelile."
@@ -4247,7 +4493,7 @@ msgstr "Otsingu indekseerimine"
 msgid "Search indexing runs separately from the scheduled task queue."
 msgstr "Otsinguindekseerimine toimub eraldi planeeritud ülesannete järjekorrast."
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:42
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:49
 msgid "Search indices"
 msgstr "Otsinguindeksid"
 
@@ -4272,7 +4518,7 @@ msgstr "Otsingupäring"
 msgid "Search results"
 msgstr "Otsingu tulemused"
 
-#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:100
+#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:107
 msgid "Search..."
 msgstr "Otsing..."
 
@@ -4348,6 +4594,13 @@ msgstr "Teenus"
 #: zotonic_mod_admin/priv/templates/admin_status.tpl:50
 msgid "Services"
 msgstr "Teenused"
+
+#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:60
+#: zotonic_mod_auth_passkey/priv/templates/auth_passkeys.tpl:6
+#: zotonic_mod_authentication/priv/templates/sessions.tpl:3
+#: zotonic_mod_authentication/priv/templates/sessions.tpl:24
+msgid "Sessions overview"
+msgstr "Seansside ülevaade"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:39
 #: zotonic_mod_admin/priv/templates/_admin_edit_basics_form.tpl:44
@@ -4426,13 +4679,20 @@ msgstr "Veebisaidi seadistused ja moodulite vaikimisi seaded"
 msgid "Site dashboard"
 msgstr "Veebisaidi juhtpaneel"
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:66
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:73
 msgid "Site datamodel"
 msgstr "Veebisaidi andmemudel"
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:56
 msgid "Site files directory"
 msgstr "Veebisaidi failide kataloog"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:25
+#: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_review.tpl:65
+#: zotonic_mod_mailinglist/priv/templates/_mailing_recipient_status.tpl:8
+#: zotonic_mod_translation/priv/templates/_translation_tree_init.tpl:13
+msgid "Skipped"
+msgstr "Vahelejäänud"
 
 #: zotonic_mod_admin/priv/templates/admin_system_info.tpl:13
 msgid "Software"
@@ -4539,7 +4799,8 @@ msgstr "Osariik või provints"
 #: zotonic_mod_admin/priv/templates/_admin_status_media_tools.tpl:6
 #: zotonic_mod_admin/priv/templates/_admin_system_navigation.tpl:3
 #: zotonic_mod_admin/src/mod_admin.erl:684
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:37
+#: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:12
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:39
 #: zotonic_mod_base/priv/templates/_session_info.tpl:12
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:221
 #: zotonic_mod_import_feed/priv/templates/admin_import_feed.tpl:42
@@ -4561,6 +4822,22 @@ msgstr "Osariik või provints"
 #: zotonic_site_status/priv/templates/_sites.tpl:4
 msgid "Status"
 msgstr "Staatus"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:16
+#: zotonic_mod_mailinglist/priv/templates/_admin_edit_mailing_runs_panel.tpl:23
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:16
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:53
+#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:81
+#: zotonic_mod_websub/priv/templates/admin_websub.tpl:49
+#: zotonic_mod_websub/priv/templates/admin_websub.tpl:105
+#: zotonic_site_status/priv/templates/_sites.tpl:18
+msgid "Stopped"
+msgstr "Peatatud"
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:9
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:28
+msgid "Stored previews"
+msgstr "Salvestatud eelvaated"
 
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:99
 #: zotonic_mod_admin/priv/templates/_admin_edit_content_address.tpl:100
@@ -4681,7 +4958,7 @@ msgstr "Vigadega ülesandeid proovitakse uuesti kuni 10 korda, enne kui need kõ
 msgid "Telephone"
 msgstr "Telefon"
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:74
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:93
 msgid "Templates will be recompiled."
 msgstr "Mallid kompileeritakse uuesti."
 
@@ -4698,7 +4975,7 @@ msgstr "Tekst"
 msgid "Text | a (rich) text block"
 msgstr "Tekst | vormindatud tekstiplokk"
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:92
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:111
 msgid "The Zotonic datamodel is being reinstalled. Watch the console for messages"
 msgstr "Zotonicu andmemudelit installitakse uuesti. Vaadake konsooli sõnumeid"
 
@@ -4710,7 +4987,7 @@ msgstr "Aadressid 0.0.0.0 ja :: tähistavad vastavalt kõiki kohalikke IPv4- ja 
 msgid "The billing address is only visible for people who can edit this page."
 msgstr "Arveldusaadress on nähtav ainult inimestele, kes saavad seda lehte muuta."
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:98
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:117
 msgid "The category tree is rebuilding. This can take a long time."
 msgstr "Kategooriapuud ehitatakse uuesti. See võib võtta kaua aega."
 
@@ -4767,15 +5044,15 @@ msgstr "Päringu tekst on tühi."
 msgid "The resource properties have changed. Reload the page to display the updated values."
 msgstr "Ressursi omadused on muutunud. Laadige leht uuesti, et näha uuendatud väärtusi."
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:80
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:99
 msgid "The search index is rebuilding. Depending on the database size, this can take a long time."
 msgstr "Otsingu register on ülesehitamisel. Sõltuvalt andmebaasi suurusest võib see võtta kaua aega."
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:117
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:136
 msgid "The site configuration has been reloaded."
 msgstr "Saidi konfiguratsioon on uuesti laaditud."
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:86
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:105
 msgid "The site’s data is being reinstalled. Watch the console for messages"
 msgstr "Saidi andmeid installitakse uuesti. Jälgige konsooli teateid"
 
@@ -4787,7 +5064,7 @@ msgstr "Süsteem on eraldanud rohkem kui määratud lävi vaba mälu, nagu teata
 msgid "The update coordinator restarted. Restart the Zotonic node before deploying again."
 msgstr "Uuenduste koordinaator taaskäivitati. Enne uut kasutuselevõttu taaskäivitage Zotonicu sõlm."
 
-#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:59
+#: zotonic_mod_admin/priv/templates/_admin_menu.tpl:66
 msgid "Theme"
 msgstr "Teema"
 
@@ -4937,7 +5214,7 @@ msgstr "Selle ressursi lõi moodul"
 msgid "This runner does not report FFmpeg capabilities."
 msgstr "See käivitusprogramm ei näita FFmpeg-i võimalusi."
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:69
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:76
 msgid "This runs the site's schema installation again and stops and restarts the site. Your existing data will be preserved. Continue?"
 msgstr "See käivitab saidi skeemi paigaldamise uuesti ning peatab ja taaskäivitab saidi. Teie olemasolevad andmed säilivad. Kas soovite jätkata?"
 
@@ -5174,6 +5451,7 @@ msgstr "Värskendage {n} lehte järgmiste atribuutidega:"
 #: zotonic_mod_admin/priv/templates/_admin_status_excess_sockets.tpl:14
 #: zotonic_mod_admin/priv/templates/_admin_status_indexing.tpl:8
 #: zotonic_mod_admin/priv/templates/_admin_status_listeners.tpl:54
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:16
 msgid "Updated"
 msgstr "Uuendatud"
 
@@ -5222,7 +5500,7 @@ msgstr "Kasutage selle isiku kuvatava nimena põhisisu pealkirja."
 msgid "Use the undo buttons to restore inherited settings, then save."
 msgstr "Taastage päritud sätted tagasivõtmisnuppudega ja seejärel salvestage."
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:61
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:68
 msgid "Use these operations to repair installation data, not for routine maintenance."
 msgstr "Kasutage neid toiminguid paigaldusandmete parandamiseks, mitte aga rutiinseks hoolduseks."
 
@@ -5233,6 +5511,10 @@ msgstr "Kasutaja leht"
 #: zotonic_mod_admin/priv/templates/_admin_media_import_list.tpl:178
 msgid "Uses the Connections setting. Connected resources keep their subscriptions when disconnected from this page."
 msgstr "Kasutab seadet „Ühendused”. Ühendatud ressursid säilitavad oma tellimused ka siis, kui ühendus selle lehega katkeb."
+
+#: zotonic_mod_admin/priv/templates/_admin_status_media_maintenance.tpl:21
+msgid "Valid"
+msgstr "Kehtiv"
 
 #: zotonic_mod_admin/priv/templates/_action_dialog_connect_tab_find.tpl:131
 msgid "Valid for:"
@@ -5347,7 +5629,9 @@ msgid "Work directory"
 msgstr "Töökataloog"
 
 #: zotonic_mod_admin/priv/templates/_rsc_preview.tpl:9
-#: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:54
+#: zotonic_mod_admin_identity/priv/templates/_account_summary.tpl:3
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:23
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:24
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:40
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:188
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:36
@@ -5420,10 +5704,11 @@ msgstr "Teil pole selle lehe muutmise luba."
 msgid "You don't have the proper permissions to upload this type of file."
 msgstr "Teil pole seda tüüpi failide üleslaadimiseks õigeid õigusi."
 
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:56
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:66
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:122
-#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:131
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:70
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:85
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:141
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:150
+#: zotonic_mod_admin/src/actions/action_admin_admin_tasks.erl:162
 msgid "You don’t have permission to perform this action."
 msgstr "Teil pole selle toimingu tegemiseks luba."
 
@@ -5443,7 +5728,7 @@ msgstr "Teie otsingupäring on kehtetu. Palun parandage see enne salvestamist."
 msgid "Zotonic"
 msgstr "Zotonic"
 
-#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:73
+#: zotonic_mod_admin/priv/templates/admin_maintenance.tpl:80
 msgid "Zotonic datamodel"
 msgstr "Zotonicu andmemudel"
 
@@ -5509,7 +5794,7 @@ msgstr "nt võivad muutuda"
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:83
 #: zotonic_mod_admin/priv/templates/admin_widget_dashboard_latest.tpl:91
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:38
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:113
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:117
 #: zotonic_mod_admin_predicate/priv/templates/admin_predicate.tpl:57
 #: zotonic_mod_search/priv/templates/_search_view_list_item.media.tpl:21
 #: zotonic_mod_search/priv/templates/_search_view_list_item.tpl:16
@@ -5998,7 +6283,7 @@ msgstr "Avage imporditud sertifikaat, laiendage jaotis „Trust“ ja valige „
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:151
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:155
 #: zotonic_mod_authentication/priv/templates/logon_confirm_form.tpl:15
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:104
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:111
 #: zotonic_mod_zotonic_site_management/priv/templates/addsite.tpl:202
 msgid "Password"
 msgstr "Parool"
@@ -6086,7 +6371,7 @@ msgid "Self signed certificate"
 msgstr "Ise allkirjastatud sertifikaat"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:193
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:270
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:357
 #: zotonic_mod_authentication/priv/templates/_logon_reminder_admin_form_fields.tpl:21
 #: zotonic_mod_authentication/priv/templates/_logon_reminder_form_fields.tpl:17
 #: zotonic_mod_comment/priv/templates/_comments_form.tpl:49
@@ -6201,6 +6486,8 @@ msgstr "Kasuta e-posti saatmiseks edastusserverit"
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:61
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:87
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:88
+#: zotonic_mod_admin_identity/priv/templates/_account_summary.tpl:2
+#: zotonic_mod_admin_identity/priv/templates/_account_username.tpl:2
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:2
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:3
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:77
@@ -6230,7 +6517,7 @@ msgstr "Väärtus"
 
 #: zotonic_mod_admin_config/priv/templates/admin_config_email.tpl:195
 #: zotonic_mod_admin_config/src/mod_admin_config.erl:173
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:37
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:39
 msgid "View email status"
 msgstr "Kuva e-posti olek"
 
@@ -6284,7 +6571,8 @@ msgstr "Peida menüü"
 
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:73
 #: zotonic_mod_admin_frontend/priv/templates/_admin_frontend_edit.tpl:103
-#: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:24
+#: zotonic_mod_admin_identity/priv/templates/_account_overview.tpl:29
+#: zotonic_mod_admin_identity/priv/templates/_account_preference_fields.tpl:3
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailing_run.tpl:97
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_testaddress.tpl:21
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:10
@@ -6343,11 +6631,29 @@ msgstr "(see olete teie)"
 msgid "A secure password is prefilled, replace if needed."
 msgstr "Eeltäidetud on turvaline parool, vajadusel asendage see."
 
+#: zotonic_mod_admin_identity/priv/templates/_account.tpl:4
+#: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity.tpl:8
+#: zotonic_mod_admin_identity/priv/templates/admin_user_account.tpl:3
+#: zotonic_mod_admin_identity/priv/templates/admin_user_account.tpl:12
+#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:15
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:2
+msgid "Account"
+msgstr "Konto"
+
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:8
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:25
+#: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:27
+#: zotonic_mod_development/priv/templates/_development_template_matches.tpl:8
+#: zotonic_mod_filestore/priv/templates/admin_filestore.tpl:226
+#: zotonic_site_status/priv/templates/_sites.tpl:6
+msgid "Actions"
+msgstr "Toimingud"
+
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:63
 msgid "Add a new user"
 msgstr "Lisage uus kasutaja"
 
-#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:36
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:34
 msgid "Add an email address to this user to send a welcome email."
 msgstr "Lisage sellele kasutajale e-posti aadress, et talle tervituskiri saata."
 
@@ -6367,11 +6673,12 @@ msgstr "Näita ka kasutajakontota isikuid"
 msgid "Are you sure you want to delete the username from"
 msgstr "Kas soovite kindlasti eemaldada kasutajanime isikult"
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:344
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:418
 msgid "Are you sure you want to delete this entry?"
 msgstr "Kas soovite kindlasti selle kirje kustutada?"
 
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:19
+#: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:27
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:21
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:45
 #: zotonic_mod_email_status/priv/templates/_email_status_view.tpl:99
 #: zotonic_mod_logging/priv/templates/admin_log_csp.tpl:36
@@ -6385,7 +6692,7 @@ msgid "Changed the username."
 msgstr "Kasutajanimi muudeti."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_basics_user.tpl:14
-#: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:12
+#: zotonic_mod_admin_identity/priv/templates/admin_user_account.tpl:19
 msgid "Click OK to log on as this user. You will be redirected to the home page if this user has no rights to access the admin system."
 msgstr "Selle kasutajana sisselogimiseks klõpsake nuppu OK. Kui sellel kasutajal pole õigusi administraatorile juurde pääseda, suunatakse teid avalehele."
 
@@ -6401,31 +6708,86 @@ msgstr "Olemasoleva kasutajanime / parooli eemaldamiseks inimeselt klõpsake nup
 msgid "Confirm user deletion"
 msgstr "Kinnitage kasutaja kustutamine"
 
+#: zotonic_mod_admin_identity/priv/templates/_account_services.tpl:5
+msgid "Connected services"
+msgstr "Ühendatud teenused"
+
+#: zotonic_mod_admin_identity/priv/templates/_account_summary.tpl:5
+msgid "Connected via"
+msgstr "Ühenduse loomise viis"
+
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:145
+msgid "Could not change the username."
+msgstr "Kasutajanime muutmine ei õnnestunud."
+
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_user_add.erl:128
 msgid "Could not create the user. Sorry."
 msgstr "Kasutajat ei õnnestunud luua. Vabandust."
+
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:337
+msgid "Could not delete this identity."
+msgstr "Seda identiteeti ei õnnestunud kustutada."
+
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:344
+msgid "Could not disconnect this identity."
+msgstr "Seda identiteeti ei õnnestunud lahti ühendada."
+
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:350
+msgid "Could not find this email address."
+msgstr "Seda e-posti aadressi ei leitud."
+
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:330
+msgid "Could not save preferences."
+msgstr "Eelistusi ei õnnestunud salvestada."
+
+#: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:10
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:114
+msgid "Create account…"
+msgstr "Looge konto…"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:48
 msgid "Default order"
 msgstr "Vaikimisi järjekord"
 
-#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:21
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:19
 msgid "Delete Username"
 msgstr "Kustuta kasutajanimi"
 
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:30
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:53
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:32
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:55
 msgid "Delete this e-mail address"
 msgstr "Kustutage see e-posti aadress"
 
-#: zotonic_mod_admin_identity/priv/templates/_action_dialog_delete_username.tpl:8
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:38
+msgid "Delete this identity and sign the user out?"
+msgstr "Kas soovite selle identiteedi kustutada ja kasutaja välja logida?"
+
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_delete_username.tpl:11
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_basics_user.tpl:19
 msgid "Delete username"
 msgstr "Kustuta kasutajanimi"
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:104
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:108
 msgid "Deleted the user account."
 msgstr "Kasutajakonto kustutati."
+
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:29
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:33
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:37
+msgid "Delete…"
+msgstr "Kustutage…"
+
+#: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:29
+msgid "Delivery paused"
+msgstr "Saatmine on peatatud"
+
+#: zotonic_mod_admin_identity/priv/templates/_account_disconnect.tpl:2
+msgid "Disconnect this identity and sign the user out?"
+msgstr "Kas soovite selle identiteedi lahti ühendada ja kasutaja välja logida?"
+
+#: zotonic_mod_admin_identity/priv/templates/_account_disconnect.tpl:1
+msgid "Disconnect…"
+msgstr "Katkestage ühendus…"
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:9
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:76
@@ -6454,10 +6816,20 @@ msgstr "See kasutajanimi on juba kasutusel. Palun valige teine kasutajanimi."
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_testaddress.tpl:16
 #: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_testaddress.tpl:17
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_subscribe_form.tpl:39
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step1.tpl:27
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step1.tpl:28
 msgid "E-mail"
 msgstr "E-post"
 
+#: zotonic_mod_admin_identity/priv/templates/admin_user_account.tpl:14
+#: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:44
+#: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:50
+#: zotonic_mod_mailinglist/priv/templates/_admin_mailing_run.tpl:121
+#: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:222
+#: zotonic_mod_mailinglist/priv/templates/admin_mailing_status.tpl:27
+msgid "Edit page"
+msgstr "Muuda lehte"
+
+#: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:10
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:10
 #: zotonic_mod_authentication/priv/templates/email_password_reset.tpl:23
 #: zotonic_mod_comment/priv/templates/admin_comments.tpl:22
@@ -6470,10 +6842,21 @@ msgstr "E-post"
 msgid "Email"
 msgstr "E-mail"
 
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:38
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:40
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_email_status_flag.tpl:4
 msgid "Email Status"
 msgstr "E-posti olek"
+
+#: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:3
+#: zotonic_mod_admin_identity/priv/templates/_account_security.tpl:14
+msgid "Email addresses"
+msgstr "E-posti aadressid"
+
+#: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:13
+#: zotonic_mod_logging/priv/templates/admin_log_base.tpl:12
+#: zotonic_mod_logging/src/mod_logging.erl:371
+msgid "Email log"
+msgstr "E-posti logi"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:7
 msgid "Enter a unique username and password. Usernames and passwords are case sensitive, so be careful when entering them."
@@ -6482,6 +6865,11 @@ msgstr "Sisestage kordumatu kasutajanimi ja parool. Kasutajanimed ja paroolid on
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:17
 msgid "Every page/person can be made into a user on the edit page. The difference between a user and a normal page is only that the former has logon credentials attached to its page record."
 msgstr "Iga lehe või isiku saab redigeerimislehel muuta kasutajaks. Kasutaja erineb tavalisest lehest ainult selle poolest, et tema lehekirjega on seotud sisselogimisandmed."
+
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:8
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:24
+msgid "Expires"
+msgstr "Aegub"
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:9
 msgid "Give the name and the e-mail address of the new user. A <em>person</em> page will be created for this user."
@@ -6506,6 +6894,17 @@ msgstr "Tere"
 msgid "Home"
 msgstr "Kodu"
 
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:7
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:15
+msgid "Identifier"
+msgstr "Tunnus"
+
+#: zotonic_mod_admin_identity/priv/templates/_account_tabs.tpl:14
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identities.tpl:3
+#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:53
+msgid "Identities"
+msgstr "Identiteedid"
+
 #: zotonic_mod_admin_identity/priv/templates/_admin_overview_list_page1.tpl:4
 msgid "Identities with this email address"
 msgstr "Selle e-posti aadressiga identiteedid"
@@ -6518,6 +6917,7 @@ msgstr "Kui te seda saiti ei tunne, eirake seda kirja. Võib-olla keegi eksis."
 msgid "If you don’t know your password, click on <i>Forgot your password?</i> at the login."
 msgstr "Kui te ei tea oma parooli, klõpsake nuppu <i>Unustasite parooli?</i> sisselogimisel."
 
+#: zotonic_mod_admin_identity/priv/templates/_account_summary.tpl:3
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:80
 msgid "Last logon"
 msgstr "Viimane sisselogimine"
@@ -6531,13 +6931,30 @@ msgid "Leave empty to not change the password."
 msgstr "Jätke väli tühjaks, kui te ei soovi parooli muuta."
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_basics_user.tpl:14
-#: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:15
+#: zotonic_mod_admin_identity/priv/templates/admin_user_account.tpl:22
 msgid "Log on as this user"
 msgstr "Logige selle kasutajana sisse"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:23
 msgid "Make a new user"
 msgstr "Loo uus kasutaja"
+
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:12
+msgid "Make primary"
+msgstr "Määrake peamiseks"
+
+#: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:5
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:109
+msgid "Manage account"
+msgstr "Konto haldamine"
+
+#: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:46
+msgid "Manage email addresses"
+msgstr "E-posti aadresside haldamine"
+
+#: zotonic_mod_admin_identity/priv/templates/_account_overview.tpl:8
+msgid "Manage sign-in and recovery"
+msgstr "Sisselogimise ja taastamise haldamine"
 
 #: zotonic_mod_admin_identity/priv/templates/_search_view.tpl:7
 msgid "Matching e-mail"
@@ -6555,7 +6972,6 @@ msgstr "Nimi ja e-maili aadress"
 msgid "Name or username"
 msgstr "Nimi või kasutajanimi"
 
-#: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:26
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:27
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:17
 #: zotonic_mod_authentication/priv/templates/_logon_reset_form_fields.tpl:3
@@ -6566,18 +6982,55 @@ msgstr "Uus parool"
 msgid "Newest accounts first"
 msgstr "Kõige uuemad kontod esimesena"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:122
+#: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:23
+#: zotonic_mod_base/priv/templates/tests/chart_test.tpl:34
+#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:145
+#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:187
+#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:267
+#: zotonic_mod_development/priv/templates/admin_development_dispatch_details.tpl:44
+#: zotonic_mod_filestore/priv/templates/admin_filestore.tpl:55
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:48
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_yesno.tpl:35
+#: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_yesno.tpl:28
+#: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_yesno.tpl:35
+#: zotonic_mod_survey/src/questions/survey_q_yesno.erl:70
+#: zotonic_mod_translation/priv/templates/admin_translation_texts.tpl:164
+msgid "No"
+msgstr "Ei"
+
+#: zotonic_mod_admin_identity/priv/templates/_account_services.tpl:15
+msgid "No connected services."
+msgstr "Ühendatud teenuseid pole."
+
+#: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:43
+msgid "No email addresses."
+msgstr "E-posti aadresse ei ole."
+
+#: zotonic_mod_admin_identity/priv/templates/_account_username.tpl:4
+msgid "No password is set. You can sign in with a passkey."
+msgstr "Parooli pole määratud. Saate sisse logida pääsuvõtmega."
+
+#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:126
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_results.tpl:12
 msgid "No users found."
 msgstr "Kasutajaid ei leitud."
 
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:68
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:70
 msgid "No verified e-mail addresses."
 msgstr "Kinnitatud e-posti aadresse pole."
 
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:66
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:68
 msgid "No verified e-mail addresses. Please add one below."
 msgstr "Kinnitatud e-posti aadresse pole. Lisage üks allpool."
+
+#: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:30
+#: zotonic_mod_base/priv/templates/_action_dialog_alert.tpl:5
+#: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:8
+#: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:11
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:70
+#: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:15
+msgid "OK"
+msgstr "Okei"
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:53
 msgid "Oldest accounts first"
@@ -6601,15 +7054,43 @@ msgstr "Ainult administraatorid saavad kasutajanimesid kustutada."
 msgid "Only an administrator can delete usernames."
 msgstr "Kasutajanimesid saab kustutada ainult administraator."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:96
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:110
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:166
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:100
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:114
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:168
 msgid "Only an administrator or the user him/herself can set a password."
 msgstr "Ainult administraator või kasutaja saab ise parooli määrata."
+
+#: zotonic_mod_admin_identity/priv/templates/_account_tabs.tpl:2
+#: zotonic_mod_mailinglist/priv/templates/_admin_mailing_run.tpl:11
+msgid "Overview"
+msgstr "Ülevaade"
+
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:412
+msgid "Please select a verified email address."
+msgstr "Palun valige kinnitatud e-posti aadress."
 
 #: zotonic_mod_admin_identity/priv/templates/email_identity_verify.tpl:3
 msgid "Please verify your email address"
 msgstr "Palun kinnitage oma e-posti aadress"
+
+#: zotonic_mod_admin_identity/priv/templates/_account_overview.tpl:18
+#: zotonic_mod_admin_identity/priv/templates/_account_overview.tpl:27
+msgid "Preferences"
+msgstr "Eelistused"
+
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:329
+msgid "Preferences saved."
+msgstr "Eelistused on salvestatud."
+
+#: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:21
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:10
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:39
+msgid "Primary"
+msgstr "Esmane"
+
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:411
+msgid "Primary email address changed."
+msgstr "Peamine e-posti aadress on muutunud."
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:29
 msgid "Random secure password:"
@@ -6619,17 +7100,25 @@ msgstr "Juhuslik turvaline parool:"
 msgid "Recently modified first"
 msgstr "Viimati muudetud esimesena"
 
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_delete_username.tpl:6
+msgid "Removing the username also revokes the account’s passkeys and signs the user out."
+msgstr "Kasutajanime eemaldamine tühistab ka konto pääsuvõtmed ja logib kasutaja välja."
+
+#: zotonic_mod_admin_identity/priv/templates/_account_overview.tpl:21
+msgid "Save preferences"
+msgstr "Salvestage eelistused"
+
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:33
 #: zotonic_mod_import_feed/priv/templates/_admin_import_feed_user_dialog.tpl:7
 msgid "Search users"
 msgstr "Otsi kasutajaid"
 
-#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:31
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:29
 msgid "Send the saved username and login instructions without changing the password."
 msgstr "Saatke salvestatud kasutajanimi ja sisselogimisjuhised parooli muutmata."
 
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:23
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:46
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:25
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:48
 msgid "Send verification e-mail"
 msgstr "Saada kinnitusmeil"
 
@@ -6637,20 +7126,33 @@ msgstr "Saada kinnitusmeil"
 msgid "Send welcome e-mail"
 msgstr "Saada tervitusmeil"
 
-#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:33
+#: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:31
 msgid "Send welcome email"
 msgstr "Saada tervituskiri"
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:284
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:295
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:371
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:382
 msgid "Sent verification e-mail."
 msgstr "Saadetud kinnitusmeil."
 
+#: zotonic_mod_admin_identity/priv/templates/_account_tabs.tpl:10
+msgid "Sessions"
+msgstr "Seansid"
+
+#: zotonic_mod_admin_identity/priv/templates/_account_username.tpl:10
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_basics_user.tpl:9
-#: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:7
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:90
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:91
 msgid "Set username / password"
 msgstr "Sisesta kasutajanimi / parool"
+
+#: zotonic_mod_admin_identity/priv/templates/_account_tabs.tpl:4
+msgid "Sign-in & recovery"
+msgstr "Sisselogimine ja konto taastamine"
+
+#: zotonic_mod_admin_identity/priv/templates/_account_overview.tpl:5
+#: zotonic_mod_admin_identity/priv/templates/_account_security.tpl:5
+msgid "Sign-in methods"
+msgstr "Sisselogimismeetodid"
 
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:27
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:97
@@ -6665,11 +7167,11 @@ msgstr "Vabandust"
 msgid "Sorry, this username is already in use. Please try another one."
 msgstr "Vabandust, see kasutajanimi on juba kasutusel. Palun proovige mõnda muud."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:304
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:391
 msgid "Sorry, you are not allowed to verify this email address."
 msgstr "Kahjuks ei ole teil lubatud seda e-posti aadressi kinnitada."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:98
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:102
 msgid "Sorry, you cannot remove your own username."
 msgstr "Vabandame, te ei saa oma kasutajanime eemaldada."
 
@@ -6679,15 +7181,19 @@ msgstr "Vabandame, te ei saa oma kasutajanime eemaldada."
 msgid "Thank you"
 msgstr "Aitäh"
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:392
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:462
 msgid "The address is invalid."
 msgstr "Aadress on vale."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:100
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:104
 msgid "The admin user cannot be removed."
 msgstr "Admin-kasutajat ei saa eemaldada."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:297
+#: zotonic_mod_admin_identity/priv/templates/_account_username.tpl:12
+msgid "The administrator password is set in the site configuration."
+msgstr "Administraatori parool määratakse saidi seadetes."
+
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:384
 msgid "The e-mail address has been verified."
 msgstr "E-posti aadress on kinnitatud."
 
@@ -6695,24 +7201,28 @@ msgstr "E-posti aadress on kinnitatud."
 msgid "The email address {email} was added to your personal information on {site}."
 msgstr "E-posti aadress {email} lisati teie isikuandmetele veebilehel {site}."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:161
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:163
 msgid "The new username/ password has been set."
 msgstr "Uus kasutajanimi / parool on määratud."
+
+#: zotonic_mod_admin_identity/priv/templates/_account_username.tpl:6
+msgid "The password has expired."
+msgstr "Parool on aegunud."
 
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_set_username_password.tpl:3
 msgid "The password of the admin user cannot be changed in the database. Please edit your site’s configuration file in <tt>priv/zotonic_site.config</tt> if you want to change the admin password."
 msgstr "Admin kasutaja parooli ei saa andmebaasis muuta. Kui soovite administraatori parooli muuta, muutke oma saidi konfiguratsioonifaili failis <tt>priv/zotonic_site.config</tt> ."
 
 #: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:143
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:149
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:151
 msgid "The username is already in use, please try another."
 msgstr "Kasutajanimi on juba kasutusel, proovige teist."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:120
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:124
 msgid "The welcome email could not be queued. Please try again later."
 msgstr "Tervituskirja ei õnnestunud järjekorda panna. Palun proovige hiljem uuesti."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:116
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:120
 msgid "The welcome email has been queued."
 msgstr "Tervituskiri on järjekorda pandud."
 
@@ -6720,27 +7230,19 @@ msgstr "Tervituskiri on järjekorda pandud."
 msgid "There is no username coupled to this person."
 msgstr "Selle inimesega pole seotud ühtegi kasutajanime."
 
+#: zotonic_mod_admin_identity/priv/templates/_account.tpl:10
+msgid "This account tab is unavailable."
+msgstr "See konto vahekaart pole saadaval."
+
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_delete_username.tpl:4
 msgid "This can't be undone. The username and password will be lost forever."
 msgstr "Seda ei saa tagasi võtta. Kasutajanimi ja parool kustutatakse jäädavalt."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:331
-msgid "This is not a valid e-mail address."
-msgstr "See ei ole kehtiv e-posti aadress."
-
-#: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:57
-msgid "This person is also a user."
-msgstr "See isik on ka kasutaja."
-
-#: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:59
-msgid "This person is not yet a user."
-msgstr "See isik ei ole veel kasutaja."
-
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:117
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:121
 msgid "This user has no email address."
 msgstr "Sellel kasutajal puudub e-posti aadress."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:118
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:122
 msgid "This user has no username."
 msgstr "Sellel kasutajal pole kasutajanime."
 
@@ -6748,18 +7250,28 @@ msgstr "Sellel kasutajal pole kasutajanime."
 msgid "This verification key is unknown."
 msgstr "See kinnitusvõti pole teada."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:267
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:354
 msgid "This will send a verification e-mail to "
 msgstr "See saadab kinnitusmeili aadressile "
 
-#: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:38
+#: zotonic_mod_admin_identity/priv/templates/_account_overview.tpl:30
+#: zotonic_mod_admin_identity/priv/templates/_account_preference_fields.tpl:17
 #: zotonic_mod_l10n/priv/templates/admin_l10n.tpl:14
 msgid "Timezone"
 msgstr "Ajavöönd"
 
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:7
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:14
+#: zotonic_mod_base/priv/templates/directory_index.tpl:15
+#: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:38
+#: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:35
+#: zotonic_mod_websub/priv/templates/admin_websub.tpl:74
+msgid "Type"
+msgstr "Tüüp"
+
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:26
-msgid "Type password to change password"
-msgstr "Parooli muutmiseks sisestage parool"
+msgid "Type new password to change password"
+msgstr "Parooli muutmiseks sisestage uus parool"
 
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:30
 msgid "Use this password"
@@ -6785,14 +7297,6 @@ msgstr "Kasutajakonto"
 msgid "User actions"
 msgstr "Kasutaja toimingud"
 
-#: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity.tpl:8
-msgid "Username / password"
-msgstr "Kasutajanimi / parool"
-
-#: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity_live.tpl:52
-msgid "Username <b>{username}</b>, last logon at {date}."
-msgstr "Kasutajanimi <b>{username}</b>, viimane sisselogimine kell {date}."
-
 #: zotonic_mod_admin_identity/priv/templates/_action_dialog_user_add.tpl:64
 msgid "Username and password"
 msgstr "Kasutajanimi ja parool"
@@ -6803,7 +7307,7 @@ msgstr "Kasutajanimi on kustutatud."
 
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:3
 #: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:11
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:251
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:317
 msgid "Users"
 msgstr "Kasutajad"
 
@@ -6811,13 +7315,16 @@ msgstr "Kasutajad"
 msgid "Users Overview"
 msgstr "Kasutajate ülevaade"
 
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:21
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:44
+#: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:11
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:7
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:22
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:23
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:46
 msgid "Verified"
 msgstr "Kontrollitud"
 
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:23
-#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:46
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:25
+#: zotonic_mod_admin_identity/priv/templates/_identity_verify_table.tpl:48
 msgid "Verify"
 msgstr "Kontrollige"
 
@@ -6825,13 +7332,40 @@ msgstr "Kontrollige"
 msgid "Verify Address |"
 msgstr "Kinnita aadress |"
 
+#: zotonic_mod_admin_identity/priv/templates/_account_security.tpl:16
+msgid "Verify an address before selecting it as your primary address."
+msgstr "Kontrollige aadressi enne, kui valite selle oma peamiseks aadressiks."
+
 #: zotonic_mod_admin_identity/priv/templates/identity_verify.tpl:10
 msgid "Verifying..."
 msgstr "Kinnitamine ..."
 
+#: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:35
+msgid "View log"
+msgstr "Vaadake logi"
+
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_sidebar_identity.tpl:13
 msgid "When you add credentials to a person then the person becomes a user. A person or machine can log on with those credentials and perform actions on your Zotonic system.<br/><br/>What a user can do depends on the groups the user is member of."
 msgstr "Kui lisate isikule mandaadid, saab sellest inimesest kasutaja. Inimene või masin saab nende mandaatidega sisse logida ja teie Zotonicu süsteemis toiminguid teha.<br/><br/>See, mida kasutaja saab teha, sõltub rühmadest, mille liige ta on."
+
+#: zotonic_mod_admin_identity/priv/templates/_account_email_overview.tpl:23
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:22
+#: zotonic_mod_base/priv/templates/tests/chart_test.tpl:33
+#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:187
+#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:251
+#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:274
+#: zotonic_mod_development/priv/templates/_development_dispatch_options.tpl:14
+#: zotonic_mod_development/priv/templates/admin_development_dispatch_details.tpl:44
+#: zotonic_mod_filestore/priv/templates/admin_filestore.tpl:55
+#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:47
+#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_yesno.tpl:30
+#: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_yesno.tpl:25
+#: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_yesno.tpl:32
+#: zotonic_mod_survey/src/questions/survey_q_yesno.erl:72
+#: zotonic_mod_translation/priv/templates/_translation_status.tpl:26
+#: zotonic_mod_translation/priv/templates/admin_translation_texts.tpl:163
+msgid "Yes"
+msgstr "Jah"
 
 #: zotonic_mod_admin_identity/priv/templates/_admin_edit_user_indicator_live.tpl:8
 msgid "You"
@@ -6841,21 +7375,21 @@ msgstr "Teie"
 msgid "You are not allowed to create the person page."
 msgstr "Teil pole lubatud isikulehte luua."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:107
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:111
 msgid "You are not allowed to delete this user account."
 msgstr "Teil pole lubatud seda kasutajakontot kustutada."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:338
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:365
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:399
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:432
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:469
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:93
 msgid "You are not allowed to edit identities."
 msgstr "Teil pole lubatud identiteete redigeerida."
 
-#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:119
+#: zotonic_mod_admin_identity/src/actions/action_admin_identity_dialog_set_username_password.erl:123
 msgid "You are not allowed to send a welcome email to this user."
 msgstr "Sellele kasutajale ei ole lubatud tervituskirja saata."
 
-#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:416
+#: zotonic_mod_admin_identity/src/mod_admin_identity.erl:486
 msgid "You are not allowed to switch users."
 msgstr "Teil pole lubatud kasutajaid vahetada."
 
@@ -6899,7 +7433,7 @@ msgstr "Teie sisselogimisandmed saidile"
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:19
 #: zotonic_mod_admin_identity/priv/templates/_identity_password.tpl:42
 #: zotonic_mod_authentication/priv/templates/logon_error/message.tooshort.tpl:1
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:115
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:122
 msgid "Your new password is too short or not strong enough. Use a: uppercase letter, lowercase letter, number, and symbol."
 msgstr "Teie uus parool on liiga lühike või pole piisavalt tugev. Kasutage suurtähte, väiketähte, numbrit ja sümbolit."
 
@@ -6911,9 +7445,9 @@ msgstr "Teie kasutajakonto"
 msgid "Your username is:"
 msgstr "Teie kasutajanimi on:"
 
-#: zotonic_mod_admin_identity/priv/templates/admin_users.tpl:110
-msgid "set username / password"
-msgstr "määrake kasutajanimi / parool"
+#: zotonic_mod_admin_identity/priv/templates/_admin_account_identity_list.tpl:19
+msgid "hidden"
+msgstr "peidetud"
 
 #: zotonic_mod_admin_keyword/priv/templates/admin_keyword.tpl:307
 msgid "<em>Jaccard similarity</em> divides the number of content items using both keywords by the number using either keyword, counting each item once. <em>Smaller-set overlap</em> divides the shared content count by the content count for the less-used keyword. This helps reveal keywords that may be redundant or nested. Keywords used on very few content items can score highly, so use the minimum-uses filter when looking for meaningful patterns."
@@ -7135,14 +7669,6 @@ msgstr "Kinnitage liitmine"
 #: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:116
 msgid "Depiction"
 msgstr "Pilt"
-
-#: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:44
-#: zotonic_mod_admin_merge/priv/templates/admin_merge_compare.tpl:50
-#: zotonic_mod_mailinglist/priv/templates/_admin_mailing_run.tpl:121
-#: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_page.tpl:222
-#: zotonic_mod_mailinglist/priv/templates/admin_mailing_status.tpl:27
-msgid "Edit page"
-msgstr "Muuda lehte"
 
 #: zotonic_mod_admin_merge/priv/templates/admin_merge.tpl:9
 msgid "Find page to merge with:"
@@ -8237,20 +8763,6 @@ msgstr "Uusi sündmusi ei ole hetkel võimalik töödelda. Varem salvestatud aja
 msgid "Newest stored interval"
 msgstr "Viimane salvestatud ajavahemik"
 
-#: zotonic_mod_analytics/priv/templates/_dialog_analytics_recording.tpl:28
-#: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:210
-#: zotonic_mod_filestore/priv/templates/_filestore_prolonged_errors.tpl:55
-#: zotonic_mod_import_feed/priv/templates/admin_import_feed_edit.tpl:88
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:51
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:54
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step1.tpl:33
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:55
-#: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:198
-#: zotonic_mod_survey/priv/templates/_survey_question_page.tpl:206
-#: zotonic_mod_translation/priv/templates/_translation_navigation.tpl:17
-msgid "Next"
-msgstr "Järgmine"
-
 #: zotonic_mod_analytics/priv/templates/_dialog_analytics_recording.tpl:10
 msgid "Next, choose a breakdown and filters supported by this event type."
 msgstr "Seejärel vali selle sündmustüübi puhul toetatud jaotus ja filtrid."
@@ -8601,18 +9113,14 @@ msgstr "Lugu"
 msgid "2FA"
 msgstr "2FA"
 
-#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:140
-#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:182
+#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:143
+#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:184
 msgid "Add two-factor authentication"
 msgstr "Lisage kaheastmeline autentimine"
 
 #: zotonic_mod_auth2fa/priv/templates/_logon_login_set_passcode.tpl:27
 msgid "After you scanned the QR code, please enter the passcode generated by your two-factor authentication app below."
 msgstr "Pärast QR-koodi skannimist sisestage allpool oma kahefaktorilise autentimise rakenduse loodud ühekordne kood."
-
-#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:29
-msgid "Are you sure you want to remove the two-factor authentication from this account?"
-msgstr "Kas olete kindel, et soovite sellelt kontolt kahefaktorilise autentimise eemaldada?"
 
 #: zotonic_mod_auth2fa/priv/templates/admin_auth2fa_config.tpl:44
 #: zotonic_mod_auth2fa/priv/templates/admin_auth2fa_config.tpl:86
@@ -8624,13 +9132,21 @@ msgstr "Küsi peale sisselogimist"
 msgid "Ask on every page"
 msgstr "Küsi igal lehel"
 
-#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:77
+#: zotonic_mod_auth2fa/priv/templates/_account_summary_extra.tpl:1
+msgid "Authenticator app enabled"
+msgstr "Autentimise rakendus on aktiveeritud"
+
+#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:83
 msgid "Changed the 2FA setting."
 msgstr "2FA seadet on muudetud."
 
 #: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_passcode.tpl:26
 msgid "Copied to clipboard"
 msgstr "Kopeeritud lõikelauale"
+
+#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:36
+msgid "Could not confirm your credentials. Please try again."
+msgstr "Teie kasutajatunnuseid ei õnnestunud kinnitada. Palun proovige uuesti."
 
 #: zotonic_mod_auth2fa/priv/templates/admin_auth2fa_config.tpl:22
 msgid "Default configuration"
@@ -8644,9 +9160,22 @@ msgstr "Määrake, kes peaks kasutama kaheastmelist autentimist, see on kõigi k
 msgid "Enable two-factor authentication"
 msgstr "Lülita sisse kaheastmeline autentimine"
 
-#: zotonic_mod_auth2fa/priv/templates/_auth2fa_user_actions.tpl:21
+#: zotonic_mod_auth2fa/priv/templates/_auth2fa_user_actions.tpl:23
 msgid "Enable two-factor authentication..."
 msgstr "Luba kaheastmeline autentimine ..."
+
+#: zotonic_mod_auth2fa/priv/templates/_account_credentials_extra.tpl:5
+#: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:60
+#: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:85
+#: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app.tpl:15
+#: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app_new.tpl:13
+#: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:47
+msgid "Enabled"
+msgstr "Aktiveeritud"
+
+#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:16
+msgid "Enter your own credentials. Removing two-factor authentication signs this user out on all devices and cancels outstanding password reset links."
+msgstr "Sisestage oma sisselogimisandmed. Kahefaktorilise autentimise eemaldamisel logitakse see kasutaja kõigist seadmetest välja ja tühistatakse kõik kehtivad parooli lähtestamise lingid."
 
 #: zotonic_mod_auth2fa/priv/templates/admin_auth2fa_config.tpl:66
 #: zotonic_mod_auth2fa/priv/templates/admin_auth2fa_config.tpl:88
@@ -8669,6 +9198,10 @@ msgstr "Kui te ei saa QR-koodi skannida, kopeerige kood käsitsi oma autentimisr
 msgid "It is possible to force two-factor authentication for a specific user group, regardless of the setting above."
 msgstr "Kindla kasutajarühma jaoks saab kaheastmelise autentimise kohustuslikuks muuta, olenemata ülaltoodud seadistusest."
 
+#: zotonic_mod_auth2fa/priv/templates/_account_credentials_extra.tpl:5
+msgid "Not enabled"
+msgstr "Pole aktiveeritud"
+
 #: zotonic_mod_auth2fa/priv/templates/admin_auth2fa_config.tpl:57
 msgid "On each page load a dialog appears for setting the two-factor authentication."
 msgstr "Igal lehe laadimisel kuvatakse kahefaktorilise autentimise seadistamise dialoog."
@@ -8677,9 +9210,8 @@ msgstr "Igal lehe laadimisel kuvatakse kahefaktorilise autentimise seadistamise 
 msgid "On the first page load a dialog appears for setting the two-factor authentication."
 msgstr "Esimesel lehe laadimisel kuvatakse kahefaktorilise autentimise seadistamise dialoog."
 
-#: zotonic_mod_auth2fa/priv/templates/_auth2fa_user_actions.tpl:31
-#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:86
-#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:101
+#: zotonic_mod_auth2fa/priv/templates/_auth2fa_user_actions.tpl:33
+#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:92
 msgid "Only the admin can change the two-factor authentication of the admin."
 msgstr "Ainult admin saab muuta administraatori kaheastmelist autentimist."
 
@@ -8687,8 +9219,8 @@ msgstr "Ainult admin saab muuta administraatori kaheastmelist autentimist."
 msgid "Only the user themselves can set their new two-factor authentication QR code."
 msgstr "Ainult kasutaja saab ise määrata oma uue kaheastmelise autentimise QR-koodi."
 
-#: zotonic_mod_auth2fa/priv/templates/_auth2fa_user_actions.tpl:12
-#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:39
+#: zotonic_mod_auth2fa/priv/templates/_auth2fa_user_actions.tpl:14
+#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:46
 msgid "Only the user themselves or an admin can remove the two-factor authentication."
 msgstr "Kahefaktorilise autentimise saab eemaldada ainult kasutaja ise või administraator."
 
@@ -8701,14 +9233,14 @@ msgstr "Valikuline"
 msgid "Passcode generated by your app"
 msgstr "Teie rakenduse loodud ühekordne kood"
 
-#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:17
-msgid "Please enter the current two-factor authentication code to remove the two-factor authentication from this account."
-msgstr "Sisestage praegune kahefaktoriline autentimiskood, et eemaldada sellelt kontolt kahefaktoriline autentimine."
-
-#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:34
-#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:89
+#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:41
+#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:95
 msgid "Remove two-factor authentication"
 msgstr "Eemaldage kahefaktoriline autentimine"
+
+#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:32
+msgid "Remove two-factor authentication and sign this user out"
+msgstr "Eemaldage kahefaktoriline autentimine ja logige see kasutaja välja"
 
 #: zotonic_mod_auth2fa/priv/templates/_auth2fa_user_actions.tpl:7
 msgid "Remove two-factor..."
@@ -8722,20 +9254,20 @@ msgstr "Skannige kahefaktorilise autentimise QR-koodi rakendusega, nagu <a href=
 msgid "Scan the two-factor authentication QR code with an app such as <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://support.google.com/accounts/answer/1066447\">Google Authenticator</a> or <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://duo.com/product/trusted-users/two-factor-authentication/duo-mobile\">Duo Mobile</a>."
 msgstr "Skannige kaheastmeline autentimise QR-kood rakendusega, näiteks <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://support.google.com/accounts/answer/1066447\">Google Authenticator</a> või <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://duo.com/product/trusted-users/two-factor-authentication/duo-mobile\">Duo Mobile</a>."
 
-#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:79
+#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:85
 msgid "Sorry, you are not allowed to change the 2FA settings."
 msgstr "Vabandust, teil pole lubatud 2FA seadeid muuta."
 
-#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:94
-#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:122
+#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:100
+#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:125
 msgid "Sorry, you are not allowed to remove the 2FA."
 msgstr "Vabandust, teil pole lubatud 2FA-d eemaldada."
 
-#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:168
+#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:170
 msgid "Sorry, you are not allowed to set the 2FA."
 msgstr "Kahjuks ei ole teil lubatud 2FA-d määrata."
 
-#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:161
+#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:163
 #: zotonic_mod_oauth2/src/mod_oauth2.erl:294
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:41
 msgid "Success"
@@ -8751,7 +9283,6 @@ msgid "The two-factor authentication can be added per user in the admin or (if a
 msgstr "Kahefaktorilise autentimise saab lisada iga kasutaja kohta administraatoris või (kui see on saidil saadaval) nende profiililehel."
 
 #: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_passcode.tpl:49
-#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:25
 #: zotonic_mod_authentication/priv/templates/logon_error/message.passcode.tpl:2
 msgid "The two-factor authentication passcode is not correct. Please try again."
 msgstr "Kahefaktorilise autentimise ühekordne kood ei ole õige. Palun proovige uuesti."
@@ -8760,8 +9291,9 @@ msgstr "Kahefaktorilise autentimise ühekordne kood ei ole õige. Palun proovige
 msgid "The user will be prompted to set the two-factor authentication before being allowed to log in."
 msgstr "Enne sisselogimist palutakse kasutajal seadistada kahefaktoriline autentimine."
 
+#: zotonic_mod_auth2fa/priv/templates/_account_credentials_extra.tpl:3
 #: zotonic_mod_auth2fa/priv/templates/_admin_edit_sidebar.person.tpl:6
-#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:194
+#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:196
 msgid "Two-factor authentication"
 msgstr "Kaheastmeline autentimine"
 
@@ -8773,7 +9305,7 @@ msgstr "Kahefaktoriline autentimine lisab sisselogimisel täiendava kontrolli. K
 msgid "Two-factor authentication configuration"
 msgstr "Kaheastmelise autentimise seadistus"
 
-#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:162
+#: zotonic_mod_auth2fa/src/mod_auth2fa.erl:164
 msgid "Two-factor authentication has been enabled for your account."
 msgstr "Teie konto jaoks on lubatud kahefaktoriline autentimine."
 
@@ -8789,11 +9321,17 @@ msgstr "Selle konto jaoks on lubatud kahefaktoriline autentimine."
 msgid "Two-factor authentication is not enabled"
 msgstr "Kahefaktoriline autentimine pole lubatud"
 
-#: zotonic_mod_auth2fa/priv/templates/_auth2fa_user_actions.tpl:16
+#: zotonic_mod_auth2fa/priv/templates/_auth2fa_user_actions.tpl:18
 msgid "Two-factor authentication is not enabled for this account."
 msgstr "Kahefaktoriline autentimine pole selle konto jaoks lubatud."
 
+#: zotonic_mod_auth2fa/priv/templates/_auth2fa_user_actions.tpl:12
+msgid "Two-factor authentication is required for this account. Contact an administrator if you need to reset it."
+msgstr "Selle konto jaoks on nõutav kahefaktoriline autentimine. Kui soovite selle taastada, võtke ühendust administraatoriga."
+
 #: zotonic_mod_auth2fa/priv/templates/_logon_login_set_passcode.tpl:30
+#: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:9
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:42
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:46
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:41
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:139
@@ -8805,8 +9343,6 @@ msgstr "Kaheastmelise autentimise pääsukood"
 
 #: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_passcode.tpl:46
 #: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_passcode.tpl:47
-#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:22
-#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:23
 msgid "Type the code generated by your app"
 msgstr "Sisestage oma rakenduse loodud kood"
 
@@ -8831,18 +9367,299 @@ msgstr "Peate kohe kaheastmelise autentimise sisse lülitama. Järgmisel sisselo
 msgid "You need to be allowed to edit the system configuration to view or change the two-factor authentication configuration."
 msgstr "Kaheastmelise autentimise seadistuse vaatamiseks või muutmiseks peab teil olema õigus muuta süsteemi seadistust."
 
+#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:18
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:8
+msgid "Your administrator password"
+msgstr "Teie administraatori parool"
+
+#: zotonic_mod_auth2fa/priv/templates/_dialog_auth2fa_remove.tpl:25
+msgid "Your two-factor authentication code"
+msgstr "Teie kahefaktorilise autentimise kood"
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:3
+msgid "A passkey lets you use your device’s screen lock or a security key to verify your identity."
+msgstr "Pääsuvõti võimaldab teil oma isiku kinnitamiseks kasutada seadme ekraanilukku või turvavõtit."
+
+#: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:7
+msgid "A passkey was added to your account."
+msgstr "Teie kontole lisati pääsuvõti."
+
+#: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:19
+msgid "A passkey was removed from your account."
+msgstr "Teie kontolt eemaldati pääsuvõti."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:18
+msgid "Add a passkey"
+msgstr "Lisage pääsuvõti"
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:19
+msgid "Adding passkeys requires a compatible browser and a secure connection."
+msgstr "Pääsuvõtmete lisamiseks on vaja ühilduvat brauserit ja turvalist ühendust."
+
+#: zotonic_mod_auth_passkey/priv/templates/_admin_edit_sidebar_identity_actions.tpl:8
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:29
+msgid "All passkeys have been revoked and the user has been signed out."
+msgstr "Kõik pääsuvõtmed on tühistatud ja kasutaja on välja logitud."
+
+#: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:15
+msgid "An administrator reset your two-factor authentication and signed you out. Your passkeys were kept."
+msgstr "Administraator lähtestas teie kahefaktorilise autentimise ja logis teid välja. Teie pääsuvõtmed säilitati."
+
+#: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:9
+msgid "An administrator revoked all your passkeys and signed you out on all devices."
+msgstr "Administraator tühistas kõik teie pääsuvõtmed ja logis teid kõigist seadmetest välja."
+
+#: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:17
+msgid "Check the code and try again. If setup has expired, reload this page."
+msgstr "Kontrollige koodi ja proovige uuesti. Kui seadistuse kehtivusaeg on lõppenud, laadige leht uuesti."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:21
+msgid "Check your administrator password and two-factor passcode."
+msgstr "Kontrollige oma administraatori parooli ja kahefaktorilise autentimise koodi."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:47
+msgid "Check your password and two-factor passcode."
+msgstr "Kontrollige oma parooli ja kahefaktorilist koodi."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:56
+#: zotonic_mod_authentication/priv/templates/logon_confirm_form.tpl:28
+#: zotonic_mod_authentication/priv/templates/logon_service_error.tpl:8
+#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:73
+#: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:18
+#: zotonic_mod_wires/src/actions/action_wires_confirm.erl:82
+msgid "Confirm"
+msgstr "Kinnita"
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:31
+msgid "Confirm this change with an existing passkey."
+msgstr "Kinnitage muudatus olemasoleva pääsuvõtmega."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:33
+msgid "Confirm this change with your current password."
+msgstr "Kinnitage see muudatus oma praeguse parooliga."
+
+#: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:20
+msgid "Could not log in with this passkey. Try again or use your password."
+msgstr "Selle pääsuvõtmega ei õnnestunud sisse logida. Proovige uuesti või kasutage parooli."
+
+#: zotonic_mod_auth_passkey/priv/templates/_signup_passkey.tpl:9
+msgid "Could not register this passkey. Switch to password and back to try again."
+msgstr "Seda pääsuvõtit ei õnnestunud registreerida. Valige parool ja seejärel uuesti pääsuvõti, et proovida veel kord."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:23
+msgid "Could not revoke passkeys. Check your permissions and try again."
+msgstr "Pääsuvõtmeid ei õnnestunud tühistada. Kontrollige oma õigusi ja proovige uuesti."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:55
+msgid "Could not update your passkeys. Please try signing in again."
+msgstr "Teie pääsuvõtmeid ei õnnestunud uuendada. Palun proovige uuesti sisse logida."
+
+#: zotonic_mod_auth_passkey/priv/templates/_logon_second_factor.tpl:8
+msgid "Could not verify this passkey. Enter your passcode or start login again."
+msgstr "Pääsuvõtit ei õnnestunud kinnitada. Sisestage ühekordne kood või alustage sisselogimist uuesti."
+
+#: zotonic_mod_auth_passkey/priv/templates/_signup_passkey.tpl:5
+msgid "Create passkey"
+msgstr "Looge pääsuvõti"
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:36
+#: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:2
+msgid "Current password"
+msgstr "Praegune salasõna"
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:20
+msgid "Enable JavaScript to manage passkeys."
+msgstr "Pääsuvõtmete haldamiseks lubage JavaScript."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:52
+msgid "Enter a name of at most 128 UTF-8 bytes."
+msgstr "Sisestage nimi, mille pikkus on kuni 128 UTF-8 baiti."
+
+#: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:16
+msgid "Enter the code from your authenticator app and use your passkey again to finish setup."
+msgstr "Sisestage autentimisrakenduse kood ja kasutage seadistamise lõpetamiseks uuesti oma pääsuvõtit."
+
+#: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:15
+msgid "Enter your two-factor passcode and use your passkey again."
+msgstr "Sisestage oma kahefaktorilise autentimise kood ja kasutage uuesti oma pääsuvõtit."
+
+#: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:21
+msgid "If you did not make this change, contact the site administrator immediately."
+msgstr "Kui te seda muudatust ei teinud, võtke viivitamatult ühendust veebisaidi administraatoriga."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:9
+msgid "Last used"
+msgstr "Viimati kasutatud"
+
+#: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:12
+msgid "Log in with a passkey"
+msgstr "Logige sisse pääsuvõtmega"
+
+#: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:11
+msgid "Login access was removed from your account. All passkeys and sessions were invalidated."
+msgstr "Teie kontole sisselogimise õigus eemaldati. Kõik pääsuvõtmed ja seansid muudeti kehtetuks."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_manage_link.tpl:1
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_manage_link.tpl:2
+#: zotonic_mod_auth_passkey/priv/templates/auth_passkeys.tpl:3
+msgid "Manage passkeys"
+msgstr "Pääsuvõtmete haldamine"
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:31
+msgid "No passkeys are available for you to revoke."
+msgstr "Teil pole ühtegi pääsuvõtit, mida tühistada."
+
+#: zotonic_mod_auth_passkey/priv/templates/_signup_passkey.tpl:7
+msgid "Passkey created. Complete signup to save it to your account."
+msgstr "Pääsuvõti on loodud. Selle kontole salvestamiseks viige registreerimine lõpule."
+
+#: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:19
+msgid "Passkey login was cancelled or timed out."
+msgstr "Pääsuvõtmega sisselogimine tühistati või aegus."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:27
+msgid "Passkey name"
+msgstr "Pääsuvõtme nimi"
+
+#: zotonic_mod_auth_passkey/priv/templates/_logon_second_factor.tpl:7
+msgid "Passkey verification was cancelled or timed out."
+msgstr "Pääsuvõtme kinnitamine tühistati või aegus."
+
+#: zotonic_mod_auth_passkey/priv/templates/_account_summary_extra.tpl:2
+#: zotonic_mod_auth_passkey/priv/templates/auth_passkeys.tpl:7
+msgid "Passkeys"
+msgstr "Pääsuvõtmed"
+
+#: zotonic_mod_auth_passkey/priv/templates/_account_summary_extra.tpl:4
+msgid "Passkeys registered"
+msgstr "Registreeritud pääsuvõtmed"
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:53
+msgid "Registration expired. Please start again."
+msgstr "Registreerimine on aegunud. Palun alustage uuesti."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:54
+msgid "Registration was cancelled or timed out."
+msgstr "Registreerimine tühistati või aegus."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:25
+msgid "Removing this passkey prevents its use here. You may also need to delete it from your device or password manager."
+msgstr "Kui eemaldate selle pääsuvõtme, ei saa te seda siin enam kasutada. Võimalik, et peate selle kustutama ka oma seadmest või paroolihaldurist."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:11
+msgid "Rename"
+msgstr "Nime muutmine"
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:48
+msgid "Restore a working password before removing your last passkey."
+msgstr "Enne viimase pääsuvõtme eemaldamist taastage toimiv parool."
+
+#: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:22
+msgid "Review your passkeys"
+msgstr "Vaadake oma pääsuvõtmed üle"
+
+#: zotonic_mod_auth_passkey/priv/templates/_admin_edit_sidebar_identity_actions.tpl:7
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:27
+#: zotonic_mod_auth_passkey/priv/templates/auth_passkey_revoke.tpl:3
+#: zotonic_mod_auth_passkey/priv/templates/auth_passkey_revoke.tpl:6
+msgid "Revoke all passkeys"
+msgstr "Tühistage kõik pääsuvõtmed"
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:18
+msgid "Revoke all passkeys and sign this user out"
+msgstr "Tühistage kõik pääsuvõtmed ja logige see kasutaja välja"
+
+#: zotonic_mod_auth_passkey/priv/templates/_admin_edit_sidebar_identity_actions.tpl:6
+msgid "Revoke all passkeys…"
+msgstr "Tühistage kõik pääsuvõtmed…"
+
+#: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:4
+msgid "Scan this QR code or enter the setup key in your authenticator app."
+msgstr "Skannige see QR-kood või sisestage seadistusvõti oma autentimise rakendusse."
+
+#: zotonic_mod_auth_passkey/priv/templates/_dialog_passkeys.tpl:9
+#: zotonic_mod_auth_passkey/priv/templates/auth_passkeys.tpl:12
+msgid "Sign in with your password to manage passkeys for your own account."
+msgstr "Oma konto pääsuvõtmete haldamiseks logige sisse parooliga."
+
+#: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:14
+msgid "This browser does not support passkey login."
+msgstr "See brauser ei toeta sisselogimist pääsuvõtmega."
+
+#: zotonic_mod_auth_passkey/priv/templates/_logon_second_factor.tpl:6
+msgid "This browser does not support passkeys. Enter your passcode instead."
+msgstr "See brauser ei toeta pääsuvõtmeid. Sisestage selle asemel ühekordne kood."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:51
+msgid "This passkey is already registered."
+msgstr "See pääsuvõti on juba registreeritud."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:5
+msgid "This permanently revokes all passkeys for this account, signs the user out on every device and cancels outstanding password reset links. This can lock the user out if they have no working password. Their password and two-factor settings remain unchanged."
+msgstr "See tühistab lõplikult kõik selle konto pääsuvõtmed, logib kasutaja kõikidelt seadmetelt välja ja tühistab kõik kehtivad parooli taastamise lingid. See võib kasutaja kontole juurdepääsu blokeerida, kui tal pole toimivat parooli. Tema parool ja kahefaktorilise autentimise seaded jäävad muutumatuks."
+
+#: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:18
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:49
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:22
+msgid "Too many attempts. Please try again later."
+msgstr "Liiga palju katseid. Proovige hiljem uuesti."
+
+#: zotonic_mod_auth_passkey/priv/templates/_logon_extra.tpl:5
+msgid "Two-factor authentication QR code"
+msgstr "Kahefaktorilise autentimise QR-kood"
+
+#: zotonic_mod_auth_passkey/priv/templates/_logon_second_factor.tpl:4
+msgid "Use a passkey instead of a passcode"
+msgstr "Kasutage ühekordse koodi asemel pääsuvõtit"
+
+#: zotonic_mod_auth_passkey/priv/templates/_signup_credential_choice.tpl:8
+msgid "Use a passkey instead of a password"
+msgstr "Kasutage parooli asemel pääsuvõtit"
+
+#: zotonic_mod_auth_passkey/priv/templates/_signup_credential_choice.tpl:2
+msgid "Use a password instead"
+msgstr "Kasutage selle asemel parooli"
+
+#: zotonic_mod_auth_passkey/priv/templates/_signup_passkey.tpl:2
+msgid "Use your device’s screen lock or security key to sign up. Keep access to your verified email for account recovery."
+msgstr "Kasutage registreerumiseks oma seadme ekraanilukku või turvavõtit. Hoidke oma kinnitatud e-posti aadressile juurdepääs alles, et saaksite oma konto taastada."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:15
+msgid "You have no passkeys yet."
+msgstr "Teil pole veel pääsuvõtmeid."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_list.tpl:50
+msgid "You have reached the passkey limit."
+msgstr "Olete saavutanud pääsuvõtmete lubatud arvu."
+
+#: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:5
+msgid "Your account was created with a passkey. No password was set."
+msgstr "Teie konto loodi pääsuvõtmega. Parooli pole määratud."
+
+#: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:13
+msgid "Your account was involved in an account merge. Sessions were closed and passkeys from the removed account were discarded."
+msgstr "Teie konto ühendati teise kontoga. Seansid lõpetati ja eemaldatud konto pääsuvõtmed kustutati."
+
+#: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:2
+msgid "Your passkeys have changed"
+msgstr "Teie pääsuvõtmed on muutunud"
+
+#: zotonic_mod_auth_passkey/priv/templates/email_passkey_changed.tpl:17
+msgid "Your password was reset and your previous sessions were closed. Please review your passkeys."
+msgstr "Teie parool lähtestati ja varasemad seansid lõpetati. Vaadake oma pääsuvõtmed üle."
+
+#: zotonic_mod_auth_passkey/priv/templates/_passkey_revoke_form.tpl:13
+msgid "Your two-factor passcode"
+msgstr "Teie kahefaktorilise autentimise kood"
+
 #: zotonic_mod_authentication/src/actions/action_authentication_auth_disconnect.erl:63
 #: zotonic_mod_authentication/src/actions/action_authentication_auth_disconnect.erl:71
 msgid "Access denied"
 msgstr "Ligipääs keelatud"
 
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:35
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:6
 msgid "Active sessions in the last hour"
 msgstr "Viimase tunni aktiivsed seansid"
-
-#: zotonic_mod_authentication/priv/templates/_dialog_session_close.tpl:4
-msgid "Afterwards, you'll be asked to log in again."
-msgstr "Pärast seda palutakse teil uuesti sisse logida."
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:16
 msgid "Agree and continue"
@@ -8852,13 +9669,13 @@ msgstr "Nõustu ja jätka"
 msgid "Already connected"
 msgstr "Juba ühendatud"
 
+#: zotonic_mod_authentication/priv/templates/_dialog_session_close.tpl:6
+msgid "Any password reset links you’ve already requested will stop working. Your password and passkeys won’t change."
+msgstr "Kõik parooli taastamise lingid, mida olete juba taotlenud, lakkavad toimimast. Teie parool ja pääsuvõtmed ei muutu."
+
 #: zotonic_mod_authentication/priv/templates/email_password_reset.tpl:12
 msgid "Are you sure you have created an account? If not, you can create one here:"
 msgstr "Kas olete kindel, et olete konto loonud? Kui ei, saate selle luua siin:"
-
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:61
-msgid "Are you sure?"
-msgstr "Kas olete kindel?"
 
 #: zotonic_mod_authentication/priv/templates/logon_service_done.tpl:5
 #: zotonic_mod_base/priv/templates/tests/connection_test.tpl:259
@@ -8880,18 +9697,18 @@ msgstr "Autoriseerimine ..."
 msgid "Back to login"
 msgstr "Tagasi sisselogimise juurde"
 
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:84
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:51
 msgid "Below are the last known logins to your account."
 msgstr "Allpool on viimased teadaolevad sisselogimised teie kontole."
 
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:49
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:94
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:19
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:62
 msgid "Browser info"
 msgstr "Brauseri teave"
 
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:87
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:84
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step1.tpl:19
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step1.tpl:20
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:9
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:7
 #: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:48
@@ -8928,14 +9745,6 @@ msgstr "Uue parooli sisestamiseks klõpsake lingil või kopeerige ja kleepige ko
 msgid "Close this window and log on if you are already a user of {site}."
 msgstr "Sulgege see aken ja logige sisse, kui olete juba {site} kasutaja."
 
-#: zotonic_mod_authentication/priv/templates/logon_confirm_form.tpl:28
-#: zotonic_mod_authentication/priv/templates/logon_service_error.tpl:8
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:73
-#: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:18
-#: zotonic_mod_wires/src/actions/action_wires_confirm.erl:82
-msgid "Confirm"
-msgstr "Kinnita"
-
 #: zotonic_mod_authentication/priv/templates/_logon_login_title.tpl:4
 msgid "Confirm to connect"
 msgstr "Ühenduse loomiseks kinnitage"
@@ -8953,10 +9762,6 @@ msgstr "Jätka"
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:13
 msgid "Could not save your agreement. Please try again."
 msgstr "Teie nõusolekut ei õnnestunud salvestada. Palun proovige uuesti."
-
-#: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:2
-msgid "Current password"
-msgstr "Praegune salasõna"
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:142
 msgid "Disabled account"
@@ -9010,17 +9815,13 @@ msgstr "Parooli lähtestamise juhiste saamiseks sisestage oma e-posti aadress."
 msgid "Error"
 msgstr "Viga"
 
-#: zotonic_mod_authentication/priv/templates/_dialog_session_close.tpl:3
-msgid "Every session will be interrupted and you will be logged out."
-msgstr "Iga seanss katkestatakse ja teid logitakse välja."
-
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:132
 msgid "Expected another account"
 msgstr "Oodati teist kontot"
 
 #: zotonic_mod_authentication/priv/templates/admin_authentication_services.tpl:3
 #: zotonic_mod_authentication/priv/templates/admin_authentication_services.tpl:7
-#: zotonic_mod_authentication/src/mod_authentication.erl:451
+#: zotonic_mod_authentication/src/mod_authentication.erl:501
 msgid "External Services"
 msgstr "Välisteenused"
 
@@ -9031,10 +9832,6 @@ msgstr "Lisateabe saamiseks külastage <a target=\"_blank\" rel=\"noreferrer noo
 #: zotonic_mod_authentication/priv/templates/_logon_reset_form.tpl:28
 msgid "For security reasons, password reset codes are only kept for a limited amount of time and can only be used once."
 msgstr "Turvalisuse huvides hoitakse parooli lähtestamise koode ainult piiratud aja jooksul ja neid saab kasutada ainult üks kord."
-
-#: zotonic_mod_authentication/priv/templates/_dialog_session_close.tpl:12
-msgid "Force-close all active sessions"
-msgstr "Sundsulge kõik aktiivsed seansid"
 
 #: zotonic_mod_authentication/priv/templates/_logon_change_form_fields.tpl:12
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:66
@@ -9074,7 +9871,7 @@ msgstr "Minge avalehele"
 msgid "Go to the your profile page"
 msgstr "Minge oma profiililehele"
 
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:104
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:72
 msgid "H:i:s"
 msgstr "H:i:s"
 
@@ -9092,7 +9889,7 @@ msgstr "Kuid see e-posti aadress ei kuulu ühele meie kasutajale või te pole li
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:11
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:33
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:163
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:172
 msgid "I agree to the Terms of Service and the Privacy policies."
 msgstr "Nõustun kasutustingimuste ja privaatsuspoliitikaga."
 
@@ -9125,26 +9922,17 @@ msgstr "Kui arvate, et teil on konto, proovige uuesti, kasutades õiget e-posti 
 msgid "In the email you will find instructions on how to confirm your account."
 msgstr "E-kirjast leiate juhised oma konto kinnitamiseks."
 
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:58
-msgid "Interrupt all active sessions"
-msgstr "Katkesta kõik aktiivsed seansid"
-
-#: zotonic_mod_authentication/priv/templates/_dialog_session_close.tpl:8
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:68
-msgid "Interrupted sessions might still be visible in the sessions overview, but will not be updated anymore."
-msgstr "Katkestatud seansid võivad olla endiselt nähtavad seansside ülevaates, kuid neid enam ei värskendata."
-
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:54
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:182
 #: zotonic_mod_authentication/priv/templates/_logon_reset_form_fields.tpl:43
 msgid "Keep me logged in"
 msgstr "Hoia mind sisse logituna"
 
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:79
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:47
 msgid "Last known logins"
 msgstr "Viimased teadaolevad sisselogimised"
 
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:47
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:17
 msgid "Last seen"
 msgstr "Viimati nähtud"
 
@@ -9152,8 +9940,8 @@ msgstr "Viimati nähtud"
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:197
 #: zotonic_mod_authentication/priv/templates/_logon_off.tpl:4
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:22
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:207
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:216
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:225
 msgid "Log in"
 msgstr "Logi sisse"
 
@@ -9167,7 +9955,7 @@ msgid "Log in with your existing {site} account to connect the accounts. You onl
 msgstr "Kontode ühendamiseks logige sisse oma olemasoleva {site} kontoga. Seda tuleb teha ainult üks kord."
 
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:239
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:100
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:101
 msgid "Log on with"
 msgstr "Logige sisse"
 
@@ -9177,7 +9965,16 @@ msgstr "Logige sisse"
 msgid "Log out"
 msgstr "Logi välja"
 
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:92
+#: zotonic_mod_authentication/priv/templates/_dialog_session_close.tpl:10
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:29
+msgid "Log out on all devices"
+msgstr "Logige kõigist seadmetest välja"
+
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:32
+msgid "Log out on all devices?"
+msgstr "Kas soovite end kõikidelt seadmetelt välja logida?"
+
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:60
 msgid "Logon time"
 msgstr "Sisselogimise aeg"
 
@@ -9200,19 +9997,23 @@ msgstr "Järgmisel korral sisestage esmalt oma e-posti aadress, et kiiremini sis
 msgid "No Access"
 msgstr "Juurdepääs puudub"
 
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:111
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:79
 msgid "No recent known logons"
 msgstr "Hiljutisi teadaolevaid sisselogimisi pole"
 
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:40
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:10
 msgid "Note: sessions will appear here only when actively used by a browser tab, it’s recommended to keep this page open for a while."
 msgstr "Märkus: seansid kuvatakse siin ainult siis, kui brauseri vahekaart neid aktiivselt kasutab. Soovitatav on see leht mõnda aega avatuna hoida."
 
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:85
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:53
 msgid "Note: these are periodically deleted."
 msgstr "Märkus: need kustutatakse perioodiliselt."
 
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:27
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:40
+msgid "Old sessions may still appear in the list for a while, but they no longer give access to your account."
+msgstr "Varasemaid seansse võidakse veel mõnda aega loendis kuvada, kuid need ei anna enam juurdepääsu teie kontole."
+
+#: zotonic_mod_authentication/priv/templates/sessions.tpl:28
 msgid "On this page you can see the recent logins and the active sessions for your account:"
 msgstr "Sellel lehel näete oma konto hiljutisi sisselogimisi ja aktiivseid seansse:"
 
@@ -9278,7 +10079,7 @@ msgid "Please use a different method to sign in. You can’t sign in using a use
 msgstr "Kasutage sisselogimiseks teist meetodit. Te ei saa sisse logida kasutajanime ja parooliga."
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:44
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:175
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:184
 msgid "Privacy policies"
 msgstr "Privaatsuseeskirjad"
 
@@ -9310,12 +10111,7 @@ msgstr "Vaheta parool"
 msgid "Send Verification Message"
 msgstr "Saada kontrollteade"
 
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:3
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:24
-msgid "Sessions overview"
-msgstr "Seansside ülevaade"
-
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:39
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:9
 msgid "Sessions that have been used by a browser in the last hour."
 msgstr "Seansid, mida brauser on viimase tunni jooksul kasutanud."
 
@@ -9353,7 +10149,7 @@ msgid "Stay logged on unless I log off."
 msgstr "Jäta mind sisselogituks, kuni ma ise välja login."
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:41
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:172
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:181
 msgid "Terms of Service"
 msgstr "Kasutustingimused"
 
@@ -9389,9 +10185,13 @@ msgstr "Saidil {site} on teie e-posti aadressiga mitu kontot."
 msgid "There was a problem authenticating with {service}."
 msgstr "{service}-ga autentimisel ilmnes probleem."
 
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:144
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:136
 msgid "This is you"
 msgstr "See olete teie"
+
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:39
+msgid "This logs you out of this site in every browser, including this one."
+msgstr "Teid logitakse sellelt saidilt välja kõigis brauserites, sealhulgas selles."
 
 #: zotonic_mod_authentication/priv/templates/_dialog_authentication_terms.tpl:4
 msgid "To continue, please agree to the updated Terms of Service and Privacy policies."
@@ -9443,7 +10243,7 @@ msgstr "Tundub, et meil pole teie kohta ühtegi kehtivat e-posti aadressi ega mu
 msgid "We have sent an email with a link to reset your password to"
 msgstr "Saatsime parooli lähtestamise lingiga e-kirja aadressile"
 
-#: zotonic_mod_authentication/priv/templates/sessions.tpl:103
+#: zotonic_mod_authentication/priv/templates/_sessions_overview.tpl:71
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person.tpl:32
 #: zotonic_mod_survey/priv/templates/_dialog_survey_link_person_results.tpl:22
 msgid "Y-m-d"
@@ -9482,7 +10282,7 @@ msgid "You can log in using the following external service"
 msgstr "Võite sisse logida järgmise välise teenuse abil"
 
 #: zotonic_mod_authentication/priv/templates/_logon_service_error.tpl:39
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:170
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:179
 msgid "You can read them here:"
 msgstr "Neid saab lugeda siit:"
 
@@ -9543,15 +10343,19 @@ msgstr "Teie parool on lähtestatud"
 msgid "Your username is"
 msgstr "Teie kasutajanimi on"
 
+#: zotonic_mod_authentication/priv/templates/_dialog_session_close.tpl:2
+msgid "You’ll need to log in again on this device and on every other device, even if you chose “Keep me logged in”."
+msgstr "Peate selles seadmes ja kõigis teistes seadmetes uuesti sisse logima, isegi kui valisite „Hoia mind sisselogituna”."
+
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:239
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:100
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:101
 msgid "external service"
 msgstr "väline teenus"
 
 #: zotonic_mod_authentication/priv/templates/_logon_login_extra.tpl:6
 #: zotonic_mod_authentication/priv/templates/_logon_login_form_fields.tpl:222
 #: zotonic_mod_signup/priv/templates/_signup_box.tpl:30
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:83
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:84
 msgid "or"
 msgstr "või"
 
@@ -10231,10 +11035,6 @@ msgid "Compatibility tags"
 msgstr "Ühilduvussildid"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:130
-msgid "Completed"
-msgstr "Lõpetatud"
-
-#: zotonic_mod_base/priv/templates/tests/chart_test.tpl:130
 msgid "Completion"
 msgstr "Lõpetamine"
 
@@ -10425,21 +11225,6 @@ msgstr "Mai"
 msgid "Net change"
 msgstr "Muutus, neto"
 
-#: zotonic_mod_base/priv/templates/tests/chart_test.tpl:34
-#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:145
-#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:187
-#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:267
-#: zotonic_mod_development/priv/templates/admin_development_dispatch_details.tpl:44
-#: zotonic_mod_filestore/priv/templates/admin_filestore.tpl:55
-#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:48
-#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_yesno.tpl:35
-#: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_yesno.tpl:28
-#: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_yesno.tpl:35
-#: zotonic_mod_survey/src/questions/survey_q_yesno.erl:70
-#: zotonic_mod_translation/priv/templates/admin_translation_texts.tpl:164
-msgid "No"
-msgstr "Ei"
-
 #: zotonic_mod_base/src/support/z_chart_svg.erl:1397
 msgid "No data"
 msgstr "Andmeid pole"
@@ -10465,14 +11250,6 @@ msgstr "Pole ühendatud"
 #: zotonic_mod_l10n/src/support/l10n_date.erl:49
 msgid "November"
 msgstr "November"
-
-#: zotonic_mod_base/priv/templates/_action_dialog_alert.tpl:5
-#: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:8
-#: zotonic_mod_base/priv/templates/_action_dialog_confirm.tpl:11
-#: zotonic_mod_survey/priv/templates/_admin_edit_main_parts.survey.tpl:70
-#: zotonic_mod_survey/priv/templates/page_admin_frontend_edit.tpl:15
-msgid "OK"
-msgstr "Okei"
 
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:115
 #: zotonic_mod_l10n/src/support/l10n_date.erl:48
@@ -10655,13 +11432,6 @@ msgstr "See testib autentimist serveriga."
 msgid "This tests the communication with the server."
 msgstr "See testib suhtlust serveriga."
 
-#: zotonic_mod_base/priv/templates/directory_index.tpl:15
-#: zotonic_mod_oembed/priv/templates/_admin_edit_media_metadata_extra.tpl:38
-#: zotonic_mod_survey/priv/templates/_dialog_survey_results_download.tpl:35
-#: zotonic_mod_websub/priv/templates/admin_websub.tpl:74
-msgid "Type"
-msgstr "Tüüp"
-
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:92
 msgid "Vertical bar chart"
 msgstr "Vertikaalne tulpdiagramm"
@@ -10689,23 +11459,6 @@ msgstr "Lääs"
 #: zotonic_mod_base/priv/templates/tests/chart_test.tpl:47
 msgid "Work items"
 msgstr "Tööülesanded"
-
-#: zotonic_mod_base/priv/templates/tests/chart_test.tpl:33
-#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:187
-#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:251
-#: zotonic_mod_base/priv/templates/tests/connection_test.tpl:274
-#: zotonic_mod_development/priv/templates/_development_dispatch_options.tpl:14
-#: zotonic_mod_development/priv/templates/admin_development_dispatch_details.tpl:44
-#: zotonic_mod_filestore/priv/templates/admin_filestore.tpl:55
-#: zotonic_mod_survey/priv/templates/_admin_survey_question_editor.tpl:47
-#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_yesno.tpl:30
-#: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_yesno.tpl:25
-#: zotonic_mod_survey/priv/templates/blocks/_block_view_survey_yesno.tpl:32
-#: zotonic_mod_survey/src/questions/survey_q_yesno.erl:72
-#: zotonic_mod_translation/priv/templates/_translation_status.tpl:26
-#: zotonic_mod_translation/priv/templates/admin_translation_texts.tpl:163
-msgid "Yes"
-msgstr "Jah"
 
 #: zotonic_mod_base/priv/templates/error.403.tpl:23
 msgid "You may try to log in as a different user."
@@ -11075,13 +11828,6 @@ msgstr "Selle lehe litsents ja omistamine."
 #: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app.tpl:109
 msgid "Year"
 msgstr "Aasta"
-
-#: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:27
-#: zotonic_mod_development/priv/templates/_development_template_matches.tpl:8
-#: zotonic_mod_filestore/priv/templates/admin_filestore.tpl:226
-#: zotonic_site_status/priv/templates/_sites.tpl:6
-msgid "Actions"
-msgstr "Toimingud"
 
 #: zotonic_mod_custom_redirect/priv/templates/admin_custom_redirect.tpl:3
 msgid "Admin Custom Redirects"
@@ -12938,7 +13684,7 @@ msgstr "Enne seadete salvestamist kontrollitakse neid väikese faili üleslaadim
 msgid "Check the storage service and its access permissions. Failed reads are retried when requested, with a delay of up to ten minutes."
 msgstr "Kontrollige salvestusteenust ja selle juurdepääsuõigusi. Ebaõnnestunud lugemiskatsed korratakse nõudmise korral kuni kümne minuti pikkuse viivitusega."
 
-#: zotonic_mod_filestore/src/mod_filestore.erl:619
+#: zotonic_mod_filestore/src/mod_filestore.erl:629
 msgid "Cloud File Store"
 msgstr "Pilvefailide hoidla"
 
@@ -13155,14 +13901,6 @@ msgstr "Nüüd"
 #: zotonic_mod_filestore/src/support/filestore_admin.erl:39
 msgid "Only the admin account (user 1) can mark files unrecoverable."
 msgstr "Ainult administraatori konto (kasutaja 1) saab faile märkida taastamatuks."
-
-#: zotonic_mod_filestore/priv/templates/_filestore_prolonged_errors.tpl:54
-#: zotonic_mod_import_feed/priv/templates/admin_import_feed_edit.tpl:85
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:45
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:48
-#: zotonic_mod_translation/priv/templates/_translation_navigation.tpl:12
-msgid "Previous"
-msgstr "Eelmine"
 
 #: zotonic_mod_filestore/priv/templates/_filestore_prolonged_errors.tpl:5
 msgid "Read errors older than 24 hours"
@@ -14775,11 +15513,6 @@ msgstr "Direktiiv"
 msgid "Each message appears once, with its latest failure or pending retry in the last hour."
 msgstr "Iga sõnum kuvatakse üks kord, koos viimase tunni jooksul toimunud viimase ebaõnnestumise või ootava uue katsega."
 
-#: zotonic_mod_logging/priv/templates/admin_log_base.tpl:12
-#: zotonic_mod_logging/src/mod_logging.erl:371
-msgid "Email log"
-msgstr "E-posti logi"
-
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:45
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_email_lookup.tpl:8
 #: zotonic_mod_mailinglist/priv/templates/_mailinglist_email_status_flag.tpl:10
@@ -14795,25 +15528,9 @@ msgstr "Vead ja muud ootamatud erandid brauseris."
 msgid "Explanation of email status"
 msgstr "Selgitus e-kirja staatuse kohta"
 
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:164
-#: zotonic_mod_mailinglist/priv/templates/_mailing_recipient_status.tpl:6
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_status.tpl:14
-#: zotonic_mod_survey/priv/templates/_admin_survey_editor_results.tpl:112
-#: zotonic_mod_survey/priv/templates/_survey_result_test_score.tpl:14
-#: zotonic_mod_survey/priv/templates/_survey_results_user.tpl:13
-#: zotonic_mod_survey/priv/templates/email_survey_result.tpl:54
-#: zotonic_mod_translation/priv/templates/_translation_tree_init.tpl:14
-#: zotonic_site_status/priv/templates/_sites.tpl:17
-msgid "Failed"
-msgstr "Ebaõnnestunud"
-
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:148
 msgid "Fatal"
 msgstr "Kriitiline"
-
-#: zotonic_mod_logging/priv/templates/admin_log_email.tpl:53
-msgid "Identities"
-msgstr "Identiteedid"
 
 #: zotonic_mod_logging/priv/templates/admin_log_email.tpl:34
 msgid "If many addresses are affected, check the outgoing relay and the receiving servers’ replies for signs of blocklisting."
@@ -15345,14 +16062,6 @@ msgstr "Töödeldud e-kirjad: {processed} / {selected}"
 msgid "Emails waiting to be sent: {count}."
 msgstr "Saatmiseks ootavad e-kirjad: {count}."
 
-#: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:60
-#: zotonic_mod_mailinglist/priv/templates/admin_mailinglist_recipients.tpl:85
-#: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app.tpl:15
-#: zotonic_mod_oauth2/priv/templates/_dialog_oauth2_app_new.tpl:13
-#: zotonic_mod_oauth2/priv/templates/admin_oauth2_apps.tpl:47
-msgid "Enabled"
-msgstr "Aktiveeritud"
-
 #: zotonic_mod_mailinglist/priv/templates/_mailing_email_history.tpl:37
 msgid "Enter a valid email address to look up mailing results."
 msgstr "Sisestage kehtiv e-posti aadress, et vaadata postitustulemusi."
@@ -15803,10 +16512,6 @@ msgstr "Loobunud uudiskirjade saamisest"
 #: zotonic_mod_mailinglist/priv/templates/mailinglist_unsubscribe.tpl:23
 msgid "Our excuses for the inconvenience."
 msgstr "Meie vabandused ebamugavuste pärast."
-
-#: zotonic_mod_mailinglist/priv/templates/_admin_mailing_run.tpl:11
-msgid "Overview"
-msgstr "Ülevaade"
 
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_recipients.tpl:40
 msgid "Page {page} of {pages} ({total} recipients)"
@@ -16325,12 +17030,6 @@ msgstr "Lehel kuvatakse kuni 200 saatmist, kusjuures esimesena kuvatakse aktiivs
 msgid "Skip recipients whose preferred language is unavailable or who have not set a preference."
 msgstr "Jätke välja saajad, kelle eelistatud keel pole saadaval või kes pole keele-eelistust määranud."
 
-#: zotonic_mod_mailinglist/priv/templates/_dialog_mailing_review.tpl:65
-#: zotonic_mod_mailinglist/priv/templates/_mailing_recipient_status.tpl:8
-#: zotonic_mod_translation/priv/templates/_translation_tree_init.tpl:13
-msgid "Skipped"
-msgstr "Vahelejäänud"
-
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailing_run.tpl:152
 msgid "Some emails have an uncertain sending result. Ask your administrator to investigate before sending them again, to avoid duplicates."
 msgstr "Mõnede e-kirjade saatmise tulemus on ebaselge. Palun paluge oma administraatoril olukorda uurida enne nende uuesti saatmist, et vältida dubleerimist."
@@ -16386,16 +17085,6 @@ msgstr "Lõpeta saatmine"
 #: zotonic_mod_mailinglist/priv/templates/_admin_mailing_run.tpl:133
 msgid "Stop sending? Only emails not yet queued can be stopped. Emails already queued will still be sent."
 msgstr "Saatmise peatamine? Peatada saab ainult neid e-kirju, mis pole veel järjekorda lisatud. Juba järjekorda lisatud e-kirjad saadetakse ikkagi ära."
-
-#: zotonic_mod_mailinglist/priv/templates/_admin_edit_mailing_runs_panel.tpl:23
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:16
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:53
-#: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:81
-#: zotonic_mod_websub/priv/templates/admin_websub.tpl:49
-#: zotonic_mod_websub/priv/templates/admin_websub.tpl:105
-#: zotonic_site_status/priv/templates/_sites.tpl:18
-msgid "Stopped"
-msgstr "Peatatud"
 
 #: zotonic_mod_mailinglist/priv/templates/_mailing_run_timeline.tpl:52
 msgid "Stopped; already queued emails are still being processed"
@@ -18027,7 +18716,7 @@ msgstr "API võtme leiate aadressilt"
 msgid "Attempt to fix embedded videos for which OEmbed embedding has failed previously."
 msgstr "Katse parandada manustatud videoid, mille OEmbedi manustamine pole varem õnnestunud."
 
-#: zotonic_mod_oembed/src/mod_oembed.erl:461
+#: zotonic_mod_oembed/src/mod_oembed.erl:494
 msgid "Attempting to fix ~p videos."
 msgstr "Proovitakse parandada ~p videot."
 
@@ -18054,7 +18743,7 @@ msgstr "Meediumüksuse manustamine HTTP-koodiga nurjus"
 msgid "Fix embedded videos"
 msgstr "Parandage manustatud videod"
 
-#: zotonic_mod_oembed/src/mod_oembed.erl:458
+#: zotonic_mod_oembed/src/mod_oembed.erl:491
 msgid "No embedded videos found which need fixing."
 msgstr "Parandamist vajavaid manustatud videoid ei leitud."
 
@@ -18074,7 +18763,7 @@ msgstr "Teenusepakkuja"
 msgid "Save Embedly Key"
 msgstr "Salvesta Embedly võti"
 
-#: zotonic_mod_oembed/src/mod_oembed.erl:470
+#: zotonic_mod_oembed/src/mod_oembed.erl:503
 msgid "Saved the Embedly settings."
 msgstr "Salvestati Embedly seaded."
 
@@ -18096,7 +18785,7 @@ msgstr "Versioon"
 msgid "Video ID"
 msgstr "Video ID"
 
-#: zotonic_mod_oembed/src/mod_oembed.erl:472
+#: zotonic_mod_oembed/src/mod_oembed.erl:505
 msgid "You don't have permission to change the Embedly settings."
 msgstr "Teil pole luba Embedly seadeid muuta."
 
@@ -18491,7 +19180,7 @@ msgstr "vaikimisi"
 msgid "not in sitemap"
 msgstr "mitte saidikaardil"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:76
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:77
 msgid "A new verification code has been sent to your email address. Please check your inbox and spam folder."
 msgstr "Teie e-posti aadressile on saadetud uus kinnituskood. Palun kontrollige oma postkasti ja rämpsposti kausta."
 
@@ -18508,13 +19197,17 @@ msgstr "Kinnitage minu konto."
 msgid "Confirming..."
 msgstr "Kinnitamine ..."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:126
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:133
 msgid "Copy the password to the clipboard."
 msgstr "Kopeeri parool lõikelauale."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:114
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:115
 msgid "Could not send email to <strong>{email}</strong>. Please check the email address and try again."
 msgstr "E-kirja ei õnnestunud saata aadressile <strong>{email}</strong>. Palun kontrollige e-posti aadressi ja proovige uuesti."
+
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:779
+msgid "Could not start passkey registration. Please try again."
+msgstr "Pääsuvõtme registreerimist ei õnnestunud alustada. Proovige uuesti."
 
 #: zotonic_mod_signup/priv/templates/email_signup_code.tpl:19
 msgid "Did you start this signup?"
@@ -18524,15 +19217,15 @@ msgstr "Kas teie alustasite seda registreerimist?"
 msgid "Didn't start this signup?"
 msgstr "Kas te ei alustanud seda registreerimist?"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:65
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:66
 msgid "Didn’t receive the email?"
 msgstr "Kas te ei saanud e-kirja kätte?"
 
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:679
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:691
 msgid "Email address mismatch"
 msgstr "E-posti aadress ei klapi"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:113
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:120
 msgid "Enter a password"
 msgstr "Sisesta salasõna"
 
@@ -18540,7 +19233,7 @@ msgstr "Sisesta salasõna"
 msgid "Enter a username"
 msgstr "Sisestage kasutajanimi"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:43
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:44
 msgid "Enter code"
 msgstr "Sisestage kood"
 
@@ -18556,11 +19249,11 @@ msgstr "Sisestage perekonnanimi"
 msgid "Enter the code only on the signup page. Do not share it with anyone."
 msgstr "Sisestage kood ainult registreerimislehel. Ärge jagage seda kellegagi."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:122
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:129
 msgid "Generate a new and secure password."
 msgstr "Looge uus turvaline parool."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:123
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:130
 msgid "Generate a secure password"
 msgstr "Loo turvaline parool"
 
@@ -18597,12 +19290,12 @@ msgstr "Palun kinnitage oma konto"
 msgid "Please follow the link below."
 msgstr "Palun järgige allolevat linki."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:66
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:67
 msgid "Resend code"
 msgstr "Saada kood uuesti"
 
 #: zotonic_mod_signup/priv/templates/_signup_box.tpl:13
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:197
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:206
 #: zotonic_mod_signup/priv/templates/signup.tpl:3
 msgid "Sign Up"
 msgstr "Registreeri"
@@ -18611,15 +19304,15 @@ msgstr "Registreeri"
 msgid "Sign up"
 msgstr "Registreeri"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:120
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:121
 msgid "Something went wrong, please retry again later."
 msgstr "Midagi läks valesti. Palun proovige hiljem uuesti."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:221
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:230
 msgid "Something went wrong. Please try again later."
 msgstr "Midagi läks valesti. Palun proovige hiljem uuesti."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:227
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:236
 msgid "Sorry, you already have an account. Maybe your account here was suspended."
 msgstr "Vabandust, teil on juba konto olemas. Võimalik, et teie konto siin on peatatud."
 
@@ -18631,20 +19324,20 @@ msgstr "Täname, et registreerisite end veebilehel {site}."
 msgid "Thank you for signing up. Please confirm your email address to activate your account."
 msgstr "Täname registreerumise eest. Palun kinnitage oma e-posti aadress, et oma konto aktiveerida."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:47
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:48
 msgid "The code is incorrect or expired. After five failed attempts, request a new code."
 msgstr "Kood on vale või aegunud. Pärast viit ebaõnnestunud katset taotlege uus kood."
 
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:680
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:692
 msgid "The email address you entered does not match the email address you provided in the previous step. Please check your input and try again."
 msgstr "Sisestatud e-posti aadress ei vasta eelmises etapis esitatud e-posti aadressile. Palun kontrollige oma sisestust ja proovige uuesti."
 
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:649
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:659
 msgid "The terms have changed. Please reload this page and review them before signing up."
 msgstr "Tingimused on muutunud. Palun laadige see leht uuesti ja tutvuge tingimustega enne registreerumist."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:204
 #: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:213
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:222
 msgid "There is already an account connected to your email address."
 msgstr "Teie e-posti aadressiga on juba seotud üks konto."
 
@@ -18656,24 +19349,28 @@ msgstr "Selle kasutajanimega on juba olemas konto."
 msgid "This code expires in 10 minutes."
 msgstr "See kood kaotab kehtivuse 10 minuti pärast."
 
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:750
+msgid "This signup form has expired. Please start again."
+msgstr "Selle registreerimisvormi kehtivusaeg on lõppenud. Palun alustage uuesti."
+
 #: zotonic_mod_signup/priv/templates/email_signup_code.tpl:10
 msgid "To continue, enter this code on the signup page:"
 msgstr "Jätkamiseks sisestage see kood registreerimislehel:"
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:190
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:199
 msgid "To sign up you must agree with the Terms of Service and Privacy policies."
 msgstr "Registreerumiseks peate nõustuma teenusetingimuste ja privaatsuseeskirjadega."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:111
-#: zotonic_mod_signup/src/controllers/controller_signup.erl:727
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:112
+#: zotonic_mod_signup/src/controllers/controller_signup.erl:739
 msgid "Too many code requests. Please try again later."
 msgstr "Liiga palju kooditaotlusi. Palun proovige hiljem uuesti."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:51
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:52
 msgid "Too many tries, you can try to signup again in an hour."
 msgstr "Liiga palju katseid. Proovige tunni pärast uuesti registreeruda."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:41
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:42
 msgid "Verification code"
 msgstr "Kinnituskood"
 
@@ -18681,11 +19378,11 @@ msgstr "Kinnituskood"
 msgid "We have sent a code to <strong>{email}</strong> to confirm your email address."
 msgstr "Oleme saatnud koodi aadressile <strong>{email}</strong> , et kinnitada teie e-posti aadressi."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:156
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:165
 msgid "We will be very careful with all the information given to us and will never give your name or address away without your permission. We do have some rules that we need you to agree with."
 msgstr "Hoiame kõiki meile antud andmeid hoolikalt ega avalda kunagi teie nime või aadressi ilma teie loata. Meil on mõned reeglid, millega peate nõustuma."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step1.tpl:37
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step1.tpl:38
 msgid "We will mail you a code to confirm your email address."
 msgstr "Saadame teile e-postiga koodi, millega saate oma e-posti aadressi kinnitada."
 
@@ -18709,7 +19406,7 @@ msgstr "Olete juba sisse logitud kasutajana <a href=\"{url}\">{name}</a>."
 msgid "You can safely ignore this email. Someone may have entered your email address by mistake."
 msgstr "Võite selle e-kirja julgelt ignoreerida. Keegi on teie e-posti aadressi ilmselt kogemata sisestanud."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:88
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step2.tpl:89
 msgid "You can sign up using the following external service."
 msgstr "Võite registreeruda järgmise välise teenuse kaudu."
 
@@ -18717,7 +19414,7 @@ msgstr "Võite registreeruda järgmise välise teenuse kaudu."
 msgid "You might have confirmed your account twice so that the account is already confirmed. If so, try logging in.<br>If that doesn’t work, make sure you copied the link correctly and try again."
 msgstr "Võimalik, et olete oma konto kaks korda kinnitanud, nii et konto on juba kinnitatud. Sel juhul proovige sisse logida.<br>Kui see ei aita, veenduge, et kopeerisite lingi õigesti, ja proovige uuesti."
 
-#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:183
+#: zotonic_mod_signup/priv/templates/_signup_with_email_step3.tpl:192
 msgid "You must agree to the Terms in order to sign up."
 msgstr "Registreerumiseks peate nõustuma tingimustega."
 
@@ -19895,10 +20592,6 @@ msgstr "Palun laadige oma pilt üles."
 #: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_thurstone.tpl:80
 msgid "Points"
 msgstr "Punktid"
-
-#: zotonic_mod_survey/priv/templates/blocks/_admin_edit_block_li_survey_button.tpl:39
-msgid "Primary"
-msgstr "Esmane"
 
 #: zotonic_mod_survey/priv/templates/_admin_survey_results_tab.tpl:24
 msgid "Printable list"
@@ -21456,11 +22149,11 @@ msgstr "Veebisait"
 msgid "Video embed"
 msgstr "Video manustus"
 
-#: zotonic_mod_video_embed/src/mod_video_embed.erl:276
+#: zotonic_mod_video_embed/src/mod_video_embed.erl:295
 msgid "Vimeo Video"
 msgstr "Vimeo video"
 
-#: zotonic_mod_video_embed/src/mod_video_embed.erl:274
+#: zotonic_mod_video_embed/src/mod_video_embed.erl:293
 msgid "Youtube Video"
 msgstr "Youtube'i video"
 
@@ -22101,4 +22794,8 @@ msgstr "käivita"
 #: zotonic_site_status/priv/templates/_sites.tpl:44
 msgid "stop"
 msgstr "peata"
+
+#: zotonic_site_testsandbox/priv/templates/_account_tab.tpl:2
+msgid "Sandbox"
+msgstr "Liivakast"
 

@@ -1,6 +1,6 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2016-2024 Marc Worrell
-%% @doc Handle the challenge requested by Letsencrypt
+%% @doc Serve key authorizations for active ACME HTTP-01 challenges.
 %% @end
 
 %% Copyright 2016-2024 Marc Worrell
@@ -19,14 +19,20 @@
 
 -module(controller_letsencrypt_challenge).
 -moduledoc(#{
-    zotonic_keywords => ["reference", "operator", "controller", "tls_and_certificates", "http", "validate"]
+    zotonic_keywords => [
+        "reference", "operator", "controller",
+        "tls_and_certificates", "http", "validate"
+    ]
 }).
 -moduledoc("
-Serve an ACME HTTP-01 challenge for Let's Encrypt certificate issuance.
+Serve the key authorization for an active ACME HTTP-01 challenge.
 
-The GET endpoint looks up the requested `token` in the site's active challenge
-set and returns its key authorization as plain text. Unknown tokens receive a
-404 response. Challenge responses are not cached or indexed.
+The `letsencrypt_challenge` dispatch rule handles
+`GET /.well-known/acme-challenge/<token>`. Forward this path through the
+reverse proxy to the site requesting the certificate. The response is plain
+text. Unknown tokens return HTTP 404. Responses are not cached or indexed.
+
+DNS-01 authorizations use TXT records and do not require this endpoint.
 ").
 -author("Marc Worrell <marc@worrell.nl>").
 

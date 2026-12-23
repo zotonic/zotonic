@@ -125,6 +125,71 @@ This checks the password against the old MD5 format. The `{ok,
 rehash}` return value indicates that the user’s password hash will be updated by Zotonic, and as such, this method is
 only called once per user, as the next time the password is stored using Zotonic’s internal hashing scheme.
 
+Account pages
+-------------
+
+The `admin_user_account` dispatch rule takes a resource `id`. An optional
+`tab` query parameter selects the initial pane. Sessions are visible to the
+owner and ACL administrators. Only ACL administrators can inspect all identity
+records. The identities tab hides secret identifiers. Deleting an identity
+from this tab or disconnecting an OAuth service signs the user out. Username
+and authenticator removal use their dedicated confirmation and recovery flows.
+Only the built-in administrator signed in directly can manage identities on
+account 1. Its configured username cannot be deleted.
+
+The overview uses the enabled site languages and the time zones supplied by
+`mod_l10n`. The email table includes delivery health from `mod_email_status`
+and a recipient-filtered email log link for users with access to `mod_logging`.
+
+### Site templates
+
+A site can reuse the account body in a template extending its own base. Use
+an authenticated, uncached route, pass the current user as the target and
+provide links to the same page with the appropriate tab selected.
+
+```django
+{% include \"_account.tpl\" id=m.acl.user tab=q.tab is_site_account
+    overview_url={my_account}|url security_url={my_account tab=\"security\"}|url
+    sessions_url={my_account tab=\"sessions\"}|url %}
+```
+
+### Adding an account tab
+
+An active module can add a tab by providing `priv/templates/_account_tab.tpl`.
+The following example adds an administrator-only orders tab.
+
+```django
+{% if m.acl.is_admin and not is_site_account %}
+    {% include \"_account_tab_item.tpl\" name=\"orders\" label=_\"Orders\"
+        panel_template=\"_account_orders.tpl\" %}
+{% endif %}
+```
+
+Put the content in `_account_orders.tpl`. It receives the account resource
+`id`. Choose a unique, URL-safe name using lowercase letters, digits and
+hyphens. The built-in names are `overview`, `security`, `sessions` and
+`identities`. Use a literal template name. The URL selects a declared tab
+and never supplies a template path. Link directly with
+`{% url admin_user_account id=id tab=\"orders\" %}`.
+
+The admin renders the selected pane on the first request. Other panes load
+on first selection and stay mounted until navigation or reload. Switching tabs
+leaves the URL and browser history unchanged. The hook runs
+for navigation, pane placeholders and lazy requests. Keep it cheap, put data
+lookups in the content template, and check authorization in the hook, data
+model and action handlers. The lazy request also checks the viewer and account.
+
+Site pages use ordinary links so the site can choose its own JavaScript.
+Pass `tab_url` to the helper for a site-specific URL and select the name via
+`tab` on that page. For example, the user groups module accepts `access_url`
+and uses `tab=\"access\"`.
+
+The site flag omits admin identity management. Override `_account_overview.tpl`
+to change the layout. Modules can contribute `_account_summary_extra.tpl`,
+`_account_credentials_extra.tpl`, `_account_security_extra.tpl` and `_account_overview_extra.tpl`. Each receives
+`id`. Provider-specific admin actions belong in `_admin_account_identity_actions.tpl`
+with `id` and the filtered `identity` record. Recheck permissions in each handler.
+
 User search
 -----------
 
@@ -153,7 +218,8 @@ This module handles the following notifier callbacks:
 
 Delegate callbacks:
 
-- `event/2` with `postback` messages: `identity_add`, `identity_delete`, `identity_delete_confirm`, `identity_verify`, `identity_verify_check`, `identity_verify_confirm`, `identity_verify_preferred`.
+- `event/2` with the `account_preferences` submit message saves language and timezone.
+- `event/2` with `postback` messages: `account_disconnect`, `account_delete_identity`, `identity_add`, `identity_delete`, `identity_delete_confirm`, `identity_verify`, `identity_verify_check`, `identity_verify_confirm`, `identity_verify_preferred`.
 
 ").
 -author("Marc Worrell <marc@worrell.nl>").
@@ -255,17 +321,38 @@ observe_admin_menu(#admin_menu{}, Acc, Context) ->
      |Acc].
 
 
-% Verify an identity - for now assume an e-mail identity
+event(#submit{message={account_preferences, Args}}, Context) ->
+    User = proplists:get_value(id, Args),
+    Lang = z_context:get_q(<<"pref_language">>, Context),
+    Tz = z_context:get_q(<<"pref_tz">>, Context),
+    case m_admin_identity:save_preferences(User, Lang, Tz, Context) of
+        ok -> z_render:growl(?__("Preferences saved.", Context), Context);
+        _ -> z_render:growl_error(?__("Could not save preferences.", Context), Context)
+    end;
+event(#postback{message={account_delete_identity, Args}}, Context) ->
+    User = proplists:get_value(id, Args),
+    Identity = proplists:get_value(idn_id, Args),
+    case m_admin_identity:delete_identity(User, Identity, Context) of
+        ok -> z_render:wire({reload, [{tab, <<"identities">>}]}, Context);
+        _ -> z_render:growl_error(?__("Could not delete this identity.", Context), Context)
+    end;
+event(#postback{message={account_disconnect, Args}}, Context) ->
+    User = proplists:get_value(id, Args),
+    Identity = proplists:get_value(idn_id, Args),
+    case m_admin_identity:disconnect(User, Identity, Context) of
+        ok -> z_render:wire({reload, [{tab, <<"security">>}]}, Context);
+        _ -> z_render:growl_error(?__("Could not disconnect this identity.", Context), Context)
+    end;
 event(#postback{message={identity_verify_confirm, Args}}, Context) ->
     {idn_id, IdnId} = proplists:lookup(idn_id, Args),
-    case m_identity:get(IdnId, Context) of
+    case editable_email(proplists:get_value(id, Args), IdnId, Context) of
         undefined ->
-            z_render:growl_error("Sorry, can not find this identity.", Context);
+            z_render:growl_error(?__("Could not find this email address.", Context), Context);
         Idn ->
             z_render:wire({confirm, [
                             {text, [
                                     ?__("This will send a verification e-mail to ", Context),
-                                    proplists:get_value(key, Idn), $.
+                                    z_html:escape(proplists:get_value(key, Idn)), $.
                                 ]},
                             {ok, ?__("Send", Context)},
                             {action, {postback, [
@@ -315,27 +402,14 @@ event(#postback{message={identity_verify_check, Args}}, Context) ->
             z_render:wire({fade_in, [{target, "verify-ok"}]}, Context1)
     end;
 event(#postback{message={identity_verify_preferred, Args}}, Context) ->
-    {id, RscId} = proplists:lookup(id, Args),
-    {type, Type} = proplists:lookup(type, Args),
-    Key = z_context:get_q(<<"key">>, Context),
-    case m_rsc:is_editable(RscId, Context) of
-        true ->
-            case Type of
-                <<"email">> ->
-                    case Key /= undefined andalso z_email_utils:is_email(Key) of
-                        true ->
-                            % Set the email property of the resource
-                            {ok, _} = m_rsc:update(RscId, [{email, Key}], Context),
-                            Context;
-                        false ->
-                            z_render:growl_error(?__("This is not a valid e-mail address.", Context), Context)
-                    end;
-                _ ->
-                    % Ignore - don't know what to do here
-                    Context
-            end;
-        false ->
-            z_render:growl_error(?__("You are not allowed to edit identities.", Context), Context)
+    User = proplists:get_value(id, Args),
+    Identity = proplists:get_value(idn_id, Args),
+    case m_admin_identity:prefer_email(User, Identity, Context) of
+        ok ->
+            z_mqtt:publish([<<"model">>, <<"identity">>, <<"event">>, User, <<"email">>],
+                           #{id => User, type => email}, z_acl:sudo(Context)),
+            z_render:growl(?__("Primary email address changed.", Context), Context);
+        _ -> z_render:growl_error(?__("Please select a verified email address.", Context), Context)
     end;
 
 % Delete an identity
@@ -353,23 +427,19 @@ event(#postback{message={identity_delete, Args}}, Context) ->
     {id, RscId} = proplists:lookup(id, Args),
     {idn_id, IdnId} = proplists:lookup(idn_id, Args),
     {list_element, ListId} = proplists:lookup(list_element, Args),
-    case m_rsc:is_editable(RscId, Context) of
-        true ->
-            case m_identity:get(IdnId, Context) of
-                undefined -> nop;
-                Idn -> {rsc_id, RscId} = proplists:lookup(rsc_id, Idn)
-            end,
+    case editable_email(RscId, IdnId, Context) of
+        undefined ->
+            z_render:growl_error(?__("You are not allowed to edit identities.", Context), Context);
+        _ ->
             {ok, _} = m_identity:delete(IdnId, Context),
-            z_render:wire({mask, [{target, ListId}]}, Context);
-        false ->
-            z_render:growl_error(?__("You are not allowed to edit identities.", Context), Context)
+            z_render:wire({mask, [{target, ListId}]}, Context)
     end;
 
 % Add an identity
 event(#postback{message={identity_add, Args}}, Context0) ->
     {id, RscId} = proplists:lookup(id, Args),
     Context = z_render:wire(proplists:get_all_values(on_submit, Args), Context0),
-    case m_rsc:is_editable(RscId, Context) of
+    case not z_acl:is_read_only(Context) andalso m_rsc:is_editable(RscId, Context) of
         true ->
             Type = z_convert:to_atom(proplists:get_value(type, Args, email)),
             case z_string:trim(z_context:get_q(<<"idn-key">>, Context, <<>>)) of
@@ -456,26 +526,31 @@ is_email_identity_category(IsA) when is_list(IsA) ->
     orelse lists:member(institution, IsA).
 
 
+editable_email(User, Id, Context) ->
+    case not z_acl:is_read_only(Context) andalso m_rsc:is_editable(User, Context) of
+        true ->
+            case m_identity:get(Id, Context) of
+                undefined -> undefined;
+                Row ->
+                    case {proplists:get_value(rsc_id, Row), proplists:get_value(type, Row)} of
+                        {User, <<"email">>} -> Row;
+                        _ -> undefined
+                    end
+            end;
+        false -> undefined
+    end.
+
 send_verification(RscId, IdnId, Context) ->
-    case m_identity:get(IdnId, Context) of
+    case editable_email(RscId, IdnId, Context) of
         undefined ->
             {error, enoent};
         Idn ->
-            {rsc_id, RscId} = proplists:lookup(rsc_id, Idn),
-            case proplists:get_value(type, Idn) of
-                <<"email">> ->
-                    % Send the verfication e-mail
-                    Email = proplists:get_value(key, Idn),
-                    {ok, VerifyKey} = m_identity:set_verify_key(IdnId, Context),
-                    Vars = [
-                        {idn, Idn},
-                        {id, RscId},
-                        {verify_key, VerifyKey}
-                    ],
-                    z_email:send_render(Email, "email_identity_verify.tpl", Vars, Context),
-                    ok;
-                _Type ->
-                    {error, unsupported}
+            Email = proplists:get_value(key, Idn),
+            {ok, VerifyKey} = m_identity:set_verify_key(IdnId, Context),
+            Vars = [{idn, Idn}, {id, RscId}, {verify_key, VerifyKey}],
+            case z_email:send_render(Email, "email_identity_verify.tpl", Vars, Context) of
+                {ok, _} -> ok;
+                {error, _} -> {error, unsupported}
             end
     end.
 

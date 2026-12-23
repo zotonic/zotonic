@@ -13,7 +13,8 @@ code_test_() ->
         fun({Pid, _}) -> gen_server:stop(Pid) end,
         fun({Pid, Context}) -> [
             ?_test(attempts(Pid, Context)),
-            ?_test(concurrent_checks(Context))
+            ?_test(concurrent_checks(Context)),
+            ?_test(grants(Pid, Context))
         ] end}.
 
 attempts(Pid, Context) ->
@@ -46,6 +47,41 @@ concurrent_checks(Context) ->
     end) || _ <- lists:seq(1, 8)],
     Results = [receive {Pid, Result} -> Result end || Pid <- Pids],
     ?assertEqual(1, length([ok || true <- Results])).
+
+grants(Pid, C) ->
+    Email = <<"owner@example.com">>,
+    S = z_context:set_session_id(<<"session">>, C#context{client_id = <<"client">>}),
+    Ref = mod_signup:new_grant(Email, S),
+    ?assert(mod_signup:valid_grant(Ref, <<"Owner@example.com">>, S)),
+    ?assertNot(mod_signup:valid_grant(Ref, <<"other@example.com">>, S)),
+    ?assertNot(mod_signup:valid_grant(Ref, Email, C)),
+    ?assertNot(mod_signup:valid_grant(Ref, Email, S#context{client_id = <<"other">>})),
+    ?assertNot(mod_signup:valid_grant(Ref, Email, z_context:set_session_id(<<"other">>, S))),
+    ?assertEqual({error, duplicate}, mod_signup:with_grant(Ref, Email, fun() -> {error, duplicate} end, S)),
+    ?assert(mod_signup:valid_grant(Ref, Email, S)),
+    Parent = self(),
+    Workers = [spawn_link(fun() ->
+        receive go -> ok end,
+        Parent ! {self(), mod_signup:with_grant(Ref, Email, fun() -> ok end, S)}
+    end) || _ <- lists:seq(1, 8)],
+    [Pid1 ! go || Pid1 <- Workers],
+    Results = [receive {W, R} -> R end || W <- Workers],
+    ?assertEqual(1, length([ok || ok <- Results])),
+    ?assertNot(mod_signup:valid_grant(Ref, Email, S)),
+    Expired = mod_signup:new_grant(Email, S),
+    Tag = {signup, Email},
+    {ok, Code} = mod_signup:new_onetime_code(Tag, S),
+    ?assertMatch({match, _}, re:run(Code, <<"^[0-9]{6}$">>)),
+    %% Expiry does not depend on the periodic GC timer.
+    sys:replace_state(Pid, fun(#{codes := Codes, grants := Grants} = State) ->
+        Past = erlang:monotonic_time(millisecond) - 1,
+        Expire = fun(_, {A, B, _}) -> {A, B, Past} end,
+        State#{codes := [maps:map(Expire, Gen) || Gen <- Codes],
+               grants := maps:map(fun(_, {G, _, Status}) -> {G, Past, Status} end, Grants)}
+    end),
+    ?assertNot(mod_signup:check_onetime_code(Tag, Code, S)),
+    ?assertNot(mod_signup:valid_grant(Expired, Email, S)),
+    ?assertEqual({error, invalid_grant}, mod_signup:with_grant(Expired, Email, fun() -> ok end, S)).
 
 send_limit_test_() ->
     z_test_support:isolated(fun send_limit/0).

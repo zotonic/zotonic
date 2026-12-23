@@ -72,9 +72,17 @@ The public email signup is staged:
 3. The visitor enters the code. A valid code is deleted and the final account
    details form is rendered.
 4. The final form posts resource fields and signup identities. The controller
-   rechecks username and email uniqueness, calls `signup_existing/5`, logs the
-   new user on, and sends a one-time authentication token to the client auth
-   model for the browser redirect.
+   rechecks username and email uniqueness and validates the displayed terms.
+   A ten-minute grant binds the final form to the email, session and client.
+   Switching between password and passkey keeps the same grant. Both use
+   `signup_verified/5` to commit the account and credentials under a mailbox
+   lock. A successful signup consumes the grant. Forced TOTP redirects to
+   login for enrollment before issuing a session.
+
+For passkey signup, the identity in the signup notifications is
+`{username_pw, {Username, passkey}, true, true}`. The atom identifies the
+method to observers. The database reserves the username with no password
+hash. Site-specific signup checks should account for this case.
 
 The lower level `#signup{}` notification and `signup/4` API skip the staged
 email-code controller flow. They still run the signup preflight checks, insert
@@ -323,12 +331,17 @@ This module handles the following notifier callbacks:
     observe_identity_verification/2,
     observe_logon_ready_page/2,
 
+    new_grant/2,
+    valid_grant/3,
+    with_grant/4,
     new_onetime_code/2,
     delete_onetime_code/2,
     check_onetime_code/3,
 
     signup/4,
     signup_existing/5,
+    signup_with_passkey/4,
+    signup_verified/5,
     request_verification/2
 ]).
 
@@ -339,9 +352,11 @@ This module handles the following notifier callbacks:
     handle_cast/2,
     handle_info/2,
     terminate/2,
+    format_status/1,
     code_change/3
 ]).
 
+-define(GRANT_TIMEOUT, 600_000). % 10 minutes
 -define(CODE_ATTEMPTS, 5).
 -define(CODE_TIMEOUT, 900_000). % 15 minutes
 -define(CODE_CG, 10).           % 10 generations for CG
@@ -487,11 +502,67 @@ init(Args) ->
     }),
     % Simple generational garbage collection.
     timer:send_interval(?CODE_TIMEOUT div ?CODE_CG, self(), cg),
-    {ok, #{ codes => [] }}.
+    {ok, #{ codes => [], grants => #{} }}.
+
+%% A signed form carries only an opaque reference. Keep one current grant
+%% per verified address and client. Never log the binding or the code.
+format_status(Status) ->
+    maps:without([state, message, log, reason], Status).
+
+-spec new_grant(binary(), z:context()) -> binary() | undefined.
+new_grant(Email, Context) ->
+    grant(new, Email, Context).
+
+-spec valid_grant(term(), binary(), z:context()) -> boolean().
+valid_grant(Ref, Email, Context) ->
+    grant({check, Ref}, Email, Context) =:= true.
+
+%% Reserve before running the transaction outside the server. Release only
+%% on a known failure. A crashed caller cannot reopen a committed grant.
+-spec with_grant(term(), binary(), fun(() -> term()), z:context()) -> term().
+with_grant(Ref, Email, Fun, Context) ->
+    case grant({reserve, Ref}, Email, Context) of
+        true ->
+            Result = Fun(),
+            case Result of
+                {error, _} -> grant({release, Ref}, Email, Context);
+                _ -> grant({consume, Ref}, Email, Context)
+            end,
+            Result;
+        _ -> {error, invalid_grant}
+    end.
+
+grant(Action, Email, Context) ->
+    case {z_context:session_id(Context), z_context:client_id(Context)} of
+        {{ok, Sid}, {ok, Client}} when byte_size(Sid) > 0, byte_size(Client) > 0 ->
+            Binding = {signup, m_identity:normalize_key(email, Email), z_acl:user(Context), Sid, Client},
+            Key = crypto:hash(sha256, term_to_binary(Binding)),
+            gen_server:call(z_utils:name_for_site(?MODULE, z_context:site(Context)), {grant, Key, Action});
+        _ -> undefined
+    end.
+
+handle_call({grant, Key, Action}, _From, State) ->
+    Grants = maps:get(grants, State, #{}),
+    Now = erlang:monotonic_time(millisecond),
+    {Reply, Next} = case {Action, maps:get(Key, Grants, undefined)} of
+        {new, _} ->
+            Ref = base64:encode(crypto:strong_rand_bytes(32), #{mode => urlsafe, padding => false}),
+            {Ref, Grants#{Key => {Ref, Now + ?GRANT_TIMEOUT, available}}};
+        {{check, Ref}, {Ref, Until, available}} when Now < Until ->
+            {true, Grants};
+        {{reserve, Ref}, {Ref, Until, available}} when Now < Until ->
+            {true, Grants#{Key := {Ref, Until, reserved}}};
+        {{release, Ref}, {Ref, Until, reserved}} ->
+            {ok, Grants#{Key := {Ref, Until, available}}};
+        {{consume, Ref}, {Ref, _, reserved}} ->
+            {ok, maps:remove(Key, Grants)};
+        _ -> {false, Grants}
+    end,
+    {reply, Reply, State#{grants => Next}};
 
 handle_call({new_code, Tag}, _From, #{ codes := Codes } = State) ->
     Code = new_code(),
-    Entry = {Code, ?CODE_ATTEMPTS},
+    Entry = {Code, ?CODE_ATTEMPTS, erlang:monotonic_time(millisecond) + ?CODE_TIMEOUT},
     Codes1 = tag_delete(Tag, Codes),
     Codes2 = case Codes1 of
         [] -> [ #{ Tag => Entry } ];
@@ -516,7 +587,10 @@ handle_cast(_Msg, State) ->
 handle_info(cg, #{ codes := Codes } = State) ->
     Codes1 = lists:sublist(Codes, ?CODE_CG),
     State1 = State#{
-        codes => [ #{} | Codes1 ]
+        codes => [ #{} | Codes1 ],
+        grants => maps:filter(fun(_, {_, Until, _}) ->
+            Until > erlang:monotonic_time(millisecond)
+        end, maps:get(grants, State, #{}))
     },
     {noreply, State1};
 handle_info(_Info, State) ->
@@ -538,11 +612,12 @@ tag_delete(Tag, Codes) ->
 
 %% Keep retries in the original generation so they do not extend the expiry.
 tag_check(Tag, Code, [Generation | Rest]) ->
+    Now = erlang:monotonic_time(millisecond),
     case Generation of
-        #{ Tag := {Code, _} } ->
+        #{ Tag := {Code, _, Until} } when Now < Until ->
             {true, [maps:remove(Tag, Generation) | Rest]};
-        #{ Tag := {Expected, N} } when N > 1 ->
-            {false, [Generation#{ Tag := {Expected, N - 1} } | Rest]};
+        #{ Tag := {Expected, N, Until} } when N > 1, Now < Until ->
+            {false, [Generation#{ Tag := {Expected, N - 1, Until} } | Rest]};
         #{ Tag := _ } ->
             % Last attempt or an old entry without an attempt count.
             {false, [maps:remove(Tag, Generation) | Rest]};
@@ -554,7 +629,11 @@ tag_check(_, _, []) ->
     {false, []}.
 
 new_code() ->
-    prepend(integer_to_binary(z_ids:number(999999))).
+    %% Reject the unused part of the 20-bit range to avoid modulo bias.
+    case crypto:strong_rand_bytes(3) of
+        <<_:4, N:20>> when N < 1000000 -> prepend(integer_to_binary(N));
+        _ -> new_code()
+    end.
 
 prepend(Code) when size(Code) < 6 ->
     prepend(<<"0", Code/binary>>);
@@ -604,17 +683,100 @@ check_identity(UserId, [_|Idents], Context) ->
     check_identity(UserId, Idents, Context).
 
 
+%% The browser never supplies Store. Only a verified registration can
+%% select the passwordless branch, and only for a new account.
+signup_with_passkey(Props, SignupProps, Store, Context) when is_function(Store, 2) ->
+    case signup_verified(undefined, Props, SignupProps, Store, Context) of
+        {ok, Id, _} -> {ok, Id};
+        Error -> Error
+    end.
+
+%% Serialize both final forms on the same normalized mailbox. Recheck
+%% identities after acquiring the lock and notify only after commit.
+-spec signup_verified(integer() | undefined, map(), list(), undefined | function(), z:context()) ->
+    {ok, integer(), non_neg_integer()} | {error, term()}.
+signup_verified(User, #{<<"email">> := Email} = Props, SignupProps, Store, Context) ->
+    Result = z_db:transaction(fun(Ctx) ->
+        _ = z_db:q1("select pg_advisory_xact_lock(hashtext($1))",
+                    [m_identity:normalize_key(email, Email)], Ctx),
+        maybe
+            [] ?= m_identity:lookup_users_by_verified_type_and_key(email, Email, Ctx),
+            {ok, #{<<"email">> := Email} = P, S} ?= case check_signup(Props, SignupProps, Ctx) of
+                {error, Reason} -> {preflight, Reason};
+                Checked -> Checked
+            end,
+            undefined ?= proplists:get_value(user_id, S),
+            [{username_pw, {Username, Credential}, true, true}] ?=
+                [I || {identity, {username_pw, _, _, _} = I} <- S],
+            true ?= lists:any(fun
+                ({identity, {email, Address, _, true}}) ->
+                    m_identity:normalize_key(email, Address) =:= m_identity:normalize_key(email, Email);
+                (_) -> false
+            end, S),
+            true ?= case Store of
+                undefined -> is_binary(Credential) andalso Credential =/= <<>>;
+                _ -> Credential =:= passkey andalso User =:= undefined andalso z_acl:user(Ctx) =:= undefined
+            end,
+            {ok, Id} ?= insert_or_update(User, props_to_rsc(P, true, Ctx), Ctx),
+            Owner = signup_context(Id, Ctx),
+            ok ?= store_login(Id, Username, Credential, Owner),
+            ok ?= store_identities(Id, S, Owner),
+            true ?= m_identity:is_email_verified(Id, Owner),
+            {ok, _} ?= case Store of
+                undefined -> {ok, password};
+                _ -> Store(Id, Owner)
+            end,
+            {ok, Id, P, S, z_auth_generation:clock(Ctx)}
+        else
+            [_|_] -> {rollback, duplicate};
+            {preflight, Rejection} -> {rollback, {preflight, Rejection}};
+            _ -> {rollback, invalid_signup}
+        end
+    end, Context),
+    case Result of
+        {ok, NewId, VerifiedProps, Identities, Generation} ->
+            {ok, NewId} = signup_complete(NewId, true, VerifiedProps, Identities, signup_context(NewId, Context)),
+            {ok, NewId, Generation};
+        {rollback, duplicate} -> {error, duplicate};
+        %% Preserve observer feedback without returning the transaction's
+        %% database connection to a controller after rollback.
+        {rollback, {preflight, #context{} = Feedback}} ->
+            {error, z_db:transaction_clear(Feedback)};
+        {rollback, {preflight, Reason}} -> {error, Reason};
+        {rollback, _} when is_function(Store) -> {error, invalid_passkey};
+        {rollback, _} -> {error, invalid_signup}
+    end.
+
+store_login(Id, Username, passkey, Context) ->
+    maybe
+        {ok, _} ?= m_identity:insert_unique(Id, username_pw, Username, [{is_verified, true}], Context),
+        ok
+    end;
+store_login(Id, Username, Password, Context) ->
+    m_identity:set_username_pw(Id, Username, Password, Context).
+
+store_identities(Id, [{identity, {Type, _, _, _} = I} | Rest], Context) when Type =/= username_pw ->
+    maybe
+        {ok, _} ?= ensure_identity(Id, I, Context),
+        store_identities(Id, Rest, Context)
+    end;
+store_identities(Id, [_ | Rest], Context) -> store_identities(Id, Rest, Context);
+store_identities(_, [], _) -> ok.
+
+signup_context(Id, Context) ->
+    LoggedIn = z_acl:logon(Id, Context),
+    case m_rsc:p_no_acl(Id, <<"creator_id">>, Context) of
+        Id -> z_acl:sudo(LoggedIn);
+        _ -> LoggedIn
+    end.
+
 %% @doc Insert or update a new user, return the user id on success. Assume all args are ok as we did
 %% a preflight check and users sign up slowly (ie. no race condition)
 do_signup(UserId, Props, SignupProps, RequestConfirm, Context) ->
     IsVerified = not RequestConfirm orelse has_verified_identity(SignupProps),
     case insert_or_update(UserId, props_to_rsc(Props, IsVerified, Context), Context) of
         {ok, NewUserId} ->
-            ContextLogon = z_acl:logon(NewUserId, Context),
-            ContextUser = case m_rsc:p_no_acl(NewUserId, <<"creator_id">>, Context) of
-                NewUserId -> z_acl:sudo(ContextLogon);
-                _ -> ContextLogon
-            end,
+            ContextUser = signup_context(NewUserId, Context),
             ensure_identities(NewUserId, SignupProps, ContextUser),
             case IsVerified of
                 false ->
@@ -622,16 +784,19 @@ do_signup(UserId, Props, SignupProps, RequestConfirm, Context) ->
                         proplists:get_value(ready_page, SignupProps), ContextUser);
                 true -> ok
             end,
-            z_notifier:notify_sync(#signup_done{id=NewUserId, is_verified=IsVerified, props=Props, signup_props=SignupProps}, ContextUser),
-            case IsVerified of
-                true -> z_notifier:map(#signup_confirm{id=NewUserId}, ContextUser);
-                false -> nop
-            end,
-            maybe_add_depiction(NewUserId, Props, ContextUser),
-            {ok, NewUserId};
+            signup_complete(NewUserId, IsVerified, Props, SignupProps, ContextUser);
         {error, Reason} ->
             {error, Reason}
     end.
+
+signup_complete(NewUserId, IsVerified, Props, SignupProps, ContextUser) ->
+    z_notifier:notify_sync(#signup_done{id=NewUserId, is_verified=IsVerified, props=Props, signup_props=SignupProps}, ContextUser),
+    case IsVerified of
+        true -> z_notifier:map(#signup_confirm{id=NewUserId}, ContextUser);
+        false -> nop
+    end,
+    maybe_add_depiction(NewUserId, Props, ContextUser),
+    {ok, NewUserId}.
 
 %% @doc Optionally add a depiction using the 'depiction_url' in the user's props
 -spec maybe_add_depiction( UserId :: m_rsc:resource_id(), map(), z:context() ) -> ok | {error, term()}.

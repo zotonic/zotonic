@@ -1,3 +1,8 @@
+%% @author Guillaume Bour <guillaume@bour.cc>
+%% @copyright 2015-2020 Guillaume Bour
+%% @doc Manage RSA keys, sign ACME requests and generate certificate signing requests.
+%% @end
+
 %% Copyright 2015-2020 Guillaume Bour
 %% 
 %% Licensed under the Apache License, Version 2.0 (the "License");
@@ -15,7 +20,7 @@
 -module(z_letsencrypt_ssl).
 -author("Guillaume Bour <guillaume@bour.cc>").
 
--export([rsa_key_bits/0, private_key/2, cert_request/3, cert_autosigned/3, certificate/3]).
+-export([rsa_key_bits/0, private_key/2, sign/2, cert_request/3, cert_autosigned/3, certificate/3]).
 
 -include_lib("public_key/include/public_key.hrl").
 -include_lib("kernel/include/logger.hrl").
@@ -39,23 +44,37 @@ private_key({new, KeyFile}, CertsPath) ->
     private_key(FileName, CertsPath);
 
 private_key(KeyFile, _) ->
-    {ok, Pem} = file:read_file(KeyFile),
-    [Key]     = public_key:pem_decode(Pem),
-    #'RSAPrivateKey'{modulus=N, publicExponent=E, privateExponent=D} = public_key:pem_entry_decode(Key),
-    #{
-        raw => [E,N,D],
-        b64 => {
-            z_letsencrypt_utils:b64encode(binary:encode_unsigned(N)),
-            z_letsencrypt_utils:b64encode(binary:encode_unsigned(E))
-        },
-        file => KeyFile
-    }.
+    % Only public metadata and the path may enter gen_statem callback
+    % arguments. OTP can print those arguments even with format_status/1.
+    #{b64 => public_components(read_key(KeyFile)), file => KeyFile}.
 
+public_components(#'RSAPrivateKey'{modulus = N, publicExponent = E}) ->
+    {z_letsencrypt_utils:b64encode(binary:encode_unsigned(N)),
+     z_letsencrypt_utils:b64encode(binary:encode_unsigned(E))}.
+
+read_key(KeyFile) ->
+    try
+        {ok, Pem} = file:read_file(KeyFile),
+        [Entry] = public_key:pem_decode(Pem),
+        #'RSAPrivateKey'{} = public_key:pem_entry_decode(Entry)
+    catch
+        _:_ -> error(invalid_private_key)
+    end.
+
+%% Fail closed if the account key was replaced during an order.
+-spec sign(z_letsencrypt:ssl_privatekey(), binary()) -> binary().
+sign(#{file := KeyFile, b64 := Expected}, Data) ->
+    Key = read_key(KeyFile),
+    Expected = public_components(Key),
+    try public_key:sign(Data, sha256, Key)
+    catch
+        _:_ -> error(signing_failed)
+    end.
 
 -spec cert_request(z_letsencrypt:domain(), file:filename_all(), list(z_letsencrypt:domain())) -> z_letsencrypt:ssl_csr().
 cert_request(Domain, CertsPath, SANs) ->
     true = z_letsencrypt_utils:check_host(Domain),
-    true = lists:all(fun z_letsencrypt_utils:check_host/1, SANs),
+    true = lists:all(fun z_letsencrypt_utils:check_san/1, SANs),
     DomainStr = z_letsencrypt_utils:str(Domain),
     KeyFile  = filename:join(CertsPath, DomainStr ++ ".key"),
     CertFile = filename:join(CertsPath, DomainStr ++ ".csr"),
@@ -97,7 +116,7 @@ certificate(Domain, DomainCert, CertsPath) ->
 -spec cert_autosigned(z_letsencrypt:domain(), file:filename_all(), list(z_letsencrypt:domain())) -> {ok, file:filename_all()}.
 cert_autosigned(Domain, KeyFile, SANs) ->
     true = z_letsencrypt_utils:check_host(Domain),
-    true = lists:all(fun z_letsencrypt_utils:check_host/1, SANs),
+    true = lists:all(fun z_letsencrypt_utils:check_san/1, SANs),
     DomainStr = z_letsencrypt_utils:str(Domain),
     KeyDir = filename:dirname(KeyFile),
     CertFile = filename:join(KeyDir, DomainStr ++ "-tlssni-autosigned.pem"),
@@ -106,7 +125,7 @@ cert_autosigned(Domain, KeyFile, SANs) ->
 
 -spec mkcert(request|autosigned, z_letsencrypt:domain(), file:filename_all(), file:filename_all(), list(z_letsencrypt:domain())) -> {ok, file:filename_all()}.
 mkcert(Type, Domain, OutName, Keyfile, SANs) ->
-    Names = [ Domain | SANs ],
+    [CommonName | _] = Names = z_letsencrypt_utils:identifiers(Domain, SANs),
     NamesNr = lists:zip(Names, lists:seq(1,length(Names))),
     Cnf = [
         "[req]\n",
@@ -114,7 +133,7 @@ mkcert(Type, Domain, OutName, Keyfile, SANs) ->
         "x509_extensions = v3_req\n",
         "prompt = no\n",
         "[req_distinguished_name]\n",
-        "CN = ", Domain, "\n",
+        "CN = ", CommonName, "\n",
         "[v3_req]\n",
         "subjectAltName = @alt_names\n",
         "[alt_names]\n"

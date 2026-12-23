@@ -34,6 +34,7 @@
 
 -export([
     new_token/0,
+    issue/2, consume/2,
     invalidate_token/3,
     is_spent_token/2
     ]).
@@ -61,6 +62,22 @@
 -spec new_token() -> binary().
 new_token() ->
     z_ids:id().
+
+%% Pending handoffs are a positive list. A supervisor restart therefore
+%% rejects outstanding tokens instead of making spent tokens usable again.
+-spec issue(pos_integer(), z:context()) -> binary().
+issue(Seconds, Context) ->
+    Nonce = crypto:strong_rand_bytes(32),
+    true = ets:insert_new(table(Context), #spent{
+        token = <<"pending:", Nonce/binary>>, timeout = z_datetime:timestamp() + Seconds}),
+    Nonce.
+
+-spec consume(binary(), z:context()) -> boolean().
+consume(Nonce, Context) ->
+    case ets:take(table(Context), <<"pending:", Nonce/binary>>) of
+        [#spent{timeout = Until}] -> Until >= z_datetime:timestamp();
+        [] -> false
+    end.
 
 %% @doc Invalidate a token, garbage collected at the given timestamp.
 -spec invalidate_token(Token, Timestamp, Context) -> ok when

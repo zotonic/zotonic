@@ -5,8 +5,8 @@
         <p>{_ Check the following urls: _}</p>
 
         <ul>
-            <li><a href="http://{{ m.site.hostname }}/">http://{{ m.site.hostname }}/</a></li>
-            <li><a href="https://{{ m.site.hostname }}/">https://{{ m.site.hostname }}/</a></li>
+            <li><a href="http://{{ m.site.hostname|escape }}/">http://{{ m.site.hostname|escape }}/</a></li>
+            <li><a href="https://{{ m.site.hostname|escape }}/">https://{{ m.site.hostname|escape }}/</a></li>
         </ul>
     </div>
 {% else %}
@@ -21,7 +21,7 @@
             <ul class="list-unstyled">
                 <li>
                     <label>
-                        <input type="checkbox" checked disabled> {{ m.site.hostname }}
+                        <input type="checkbox" checked disabled> {{ m.site.hostname|escape }}
                     </label>
                     <span class="text-success">√ – primary</span>
                 </li>
@@ -43,7 +43,7 @@
                                 <label class="text-muted">
                                     <input type="checkbox" disabled> {{ hostalias|escape }}
                                 </label>
-                                <em class="text-danger">&times; – {_ not reachable or local IP _}</em>
+                                <em class="text-danger">&times; – {_ Configure DNS-01 for wildcards or check HTTP reachability. _}</em>
                             </li>
                         {% endif %}
                     {% endfor %}

@@ -1,6 +1,6 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2020-2026 Marc Worrell, Maas-Maarten Zeeman
-%% @doc Interface to erlang-letsencrypt
+%% @doc Serialize certificate requests and DNS tests and report issuance failures.
 %% @end
 
 %% Copyright 2020-2026 Marc Worrell, Maas-Maarten Zeeman
@@ -28,11 +28,11 @@
 -include_lib("kernel/include/logger.hrl").
 
 
-%% @doc Start a letsencrypt server for requesting this hostname
+%% @doc Request a certificate for the primary hostname and selected aliases.
 -spec request( pid(), binary(), list( binary() ), list(), z:context()) -> {ok, pid()} | {error, overload}.
 request(ModulePid, Hostname, SANs, LetsOpts, Context) ->
     true = z_letsencrypt_utils:check_host(Hostname),
-    true = lists:all(fun z_letsencrypt_utils:check_host/1, SANs),
+    true = lists:all(fun z_letsencrypt_utils:check_san/1, SANs),
     z_sidejob:start(?MODULE, request_process, [ ModulePid, Hostname, SANs, LetsOpts, Context ]).
 
 request_process(ModulePid, Hostname, SANs, LetsOpts, Context) ->
@@ -40,18 +40,16 @@ request_process(ModulePid, Hostname, SANs, LetsOpts, Context) ->
     case global:trans(
         {?MODULE, self()},
         fun() ->
-            CertOpts = #{
-                san => SANs,
-                async => false
-            },
-            case z_letsencrypt:start(LetsOpts) of
-                {ok, _}  ->
-                    Result = z_letsencrypt:make_cert(Hostname, CertOpts),
+            case z_letsencrypt_dns_config:load_routes(Context) of
+                {ok, Routes} ->
+                    CertOpts = #{san => SANs, context => Context, dns_routes => Routes, async => false},
+                    Result = issue(Hostname, CertOpts, LetsOpts),
                     gen_server:cast(ModulePid, {complete, Result, self()}),
-                    z_letsencrypt:stop(),
-                    ok;
-                {error, _} = Error ->
-                    Error
+                    case Result of
+                        {ok, _} -> ok;
+                        {error, _} = Error -> Error
+                    end;
+                {error, Reason} -> {error, {dns_config, Reason}}
             end
         end)
     of
@@ -79,6 +77,21 @@ request_process(ModulePid, Hostname, SANs, LetsOpts, Context) ->
             }),
             send_admin(aborted, Hostname, Context),
             {error, aborted}
+    end.
+
+%% Let the DNS cleanup handlers run even if the linked state machine exits
+%% while activating or checking challenges. Keep ACME key data out of errors.
+issue(Hostname, CertOpts, LetsOpts) ->
+    process_flag(trap_exit, true),
+    case z_letsencrypt:start(LetsOpts) of
+        {ok, Pid} ->
+            try z_letsencrypt:make_cert(Hostname, CertOpts)
+            catch _:_ -> {error, acme_failed}
+            after
+                try gen_statem:stop(Pid)
+                catch exit:_ -> ok end
+            end;
+        {error, _} -> {error, acme_start_failed}
     end.
 
 send_admin(Reason, Hostname, Context) ->

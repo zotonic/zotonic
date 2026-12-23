@@ -5,9 +5,11 @@
       {% if m.auth2fa[id].is_allowed_reset %}
           {% button class="btn btn-default"
                     text=_"Remove two-factor..."
-                    postback={auth2fa_remove_confirm id=id}
+                    postback={auth2fa_remove_confirm id=id refresh=target}
                     delegate=`mod_auth2fa`
           %}
+      {% elseif id == m.acl.user %}
+          {_ Two-factor authentication is required for this account. Contact an administrator if you need to reset it. _}
       {% else %}
           {_ Only the user themselves or an admin can remove the two-factor authentication. _}
       {% endif %}

@@ -59,8 +59,8 @@ sni_fun(Hostname) ->
     NormalizedHostname = normalize_hostname(Hostname),
     NormalizedHostnameBin = z_convert:to_binary(NormalizedHostname),
     case get_site_for_hostname(NormalizedHostnameBin) of
-        {ok, Site} ->
-            get_ssl_options(NormalizedHostnameBin, z_context:new(Site));
+        {ok, Site, Match} ->
+            get_ssl_options(NormalizedHostnameBin, z_context:new(Site), Match);
         {error, nosite} ->
             %% @todo Serve the correct cert for sites that are down or disabled
             {ok, LocalHostname} = inet:gethostname(),
@@ -104,12 +104,12 @@ sign(Data, Context) ->
     end.
 
 %% @doc Find the site or fallback site that will handle the request
--spec get_site_for_hostname( binary() ) -> {ok, atom()} | {error, nosite}.
+-spec get_site_for_hostname( binary() ) -> {ok, atom(), binary()} | {error, nosite}.
 get_site_for_hostname(Hostname) ->
-    case z_sites_dispatcher:get_site_for_hostname(Hostname) of
-        {ok, Site} ->
+    case z_sites_dispatcher:match_site(Hostname) of
+        {ok, Site, Match} when is_binary(Match) ->
             case z_sites_manager:wait_for_running(Site) of
-                ok -> {ok, Site};
+                ok -> {ok, Site, Match};
                 {error, _} -> {error, nosite}
             end;
         undefined ->
@@ -125,11 +125,15 @@ get_ssl_options(Context) ->
 %%      is no module observing ssl_options, then return the self signed certificates.
 -spec get_ssl_options( binary(), z:context() ) -> list( ssl:tls_option() ) | undefined.
 get_ssl_options(Hostname, Context) when is_binary(Hostname) ->
+    get_ssl_options(Hostname, Context, Hostname).
+
+get_ssl_options(Hostname, Context, Match) ->
     case z_notifier:first(#ssl_options{ server_name=Hostname }, Context) of
         {ok, SSLOptions} ->
             SSLOptions;
         undefined ->
-            sni_self_signed( z_convert:to_list(Hostname) )
+            % Never generate a key per client-supplied wildcard label.
+            sni_self_signed(fallback_hostname(Match, Context))
     end.
 
 
@@ -283,3 +287,15 @@ filter_server_name(<<32, Rest/binary>>, Acc) ->
     filter_server_name(Rest, <<Acc/binary, 32>>);
 filter_server_name(<<_, Rest/binary>>, Acc) ->
     filter_server_name(Rest, Acc).
+
+fallback_hostname(<<"*.", _/binary>>, Context) -> site_hostname(Context);
+fallback_hostname(Hostname, _Context) -> Hostname.
+
+-ifdef(TEST).
+-include_lib("eunit/include/eunit.hrl").
+
+wildcard_fallback_test() ->
+    {ok, Local} = inet:gethostname(),
+    ?assertEqual(list_to_binary(Local), fallback_hostname(<<"*.example.org">>, undefined)),
+    ?assertEqual(<<"www.example.org">>, fallback_hostname(<<"www.example.org">>, undefined)).
+-endif.

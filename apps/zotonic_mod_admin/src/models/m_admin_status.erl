@@ -55,7 +55,7 @@ Available Model API Paths
 | `get` | `/disks/alert/...` | Return whether any disk usage crosses configured alert thresholds. |
 | `get` | `/os_memory/...` | Return operating-system memory statistics. |
 | `get` | `/os_memory/alert/...` | Return whether OS memory pressure crosses alert thresholds. |
-| `get` | `/media_maintenance/...` | Return this site’s media deduplication and preview-cleanup task counts and running flags. Requires `use mod_admin_config`; includes queued work, retries and migration cleanup. |
+| `get` | `/media_maintenance/...` | Return this site’s media maintenance task counts, running flags and latest stored preview check results. Requires `use mod_admin_config`; includes queued work, retries and migration cleanup. |
 | `get` | `/task_queue/...` | Return pivot/task queue counters from `z_pivot_rsc:count_tasks/1`. |
 | `get` | `/media_processing/...` | Return local sandbox and cached media runner availability, without credentials. |
 | `get` | `/is_ssl_application_configured/...` | Return whether the `ssl` application has session settings configured. |
@@ -285,7 +285,8 @@ listener_port(Port) -> Port.
 -spec media_maintenance(Context) -> {ok, map()} | {error, term()} when Context :: z:context().
 media_maintenance(Context) ->
     Empty = #{pending => 0, running => false},
-    Initial = #{migration => Empty, previews => Empty},
+    Initial = #{migration => Empty, previews => Empty, preview_check => Empty,
+        preview_report => z_media_preview_check:status(Context)},
     case m_cafs:is_enabled(Context) of
         false -> {ok, Initial};
         true ->
@@ -294,13 +295,14 @@ media_maintenance(Context) ->
             case z_db:qmap("select module, count(*) as pending,
                     coalesce(bool_or(id=$1), false) as running
                 from pivot_task_queue
-                where module in ('z_media_cafs_migrate', 'z_media_preview_purge')
+                where module in ('z_media_cafs_migrate', 'z_media_preview_purge', 'z_media_preview_check')
                 group by module", [TaskId], [{keys, atom}], Context) of
                 {ok, Rows} ->
                     {ok, lists:foldl(fun(#{module := Module} = Row, Acc) ->
                         Key = case Module of
                             <<"z_media_cafs_migrate">> -> migration;
-                            <<"z_media_preview_purge">> -> previews
+                            <<"z_media_preview_purge">> -> previews;
+                            <<"z_media_preview_check">> -> preview_check
                         end,
                         Acc#{Key => maps:remove(module, Row)}
                     end, Initial, Rows)};

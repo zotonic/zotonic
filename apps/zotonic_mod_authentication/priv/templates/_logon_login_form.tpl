@@ -21,6 +21,9 @@
             }|to_json|escape }}"
       {% endif %}
       >
+    {% if is_show_passcode %}
+        {% all include "_logon_second_factor.tpl" %}
+    {% endif %}
     {% include form_fields_tpl %}
 
     {% if q.authuser %}

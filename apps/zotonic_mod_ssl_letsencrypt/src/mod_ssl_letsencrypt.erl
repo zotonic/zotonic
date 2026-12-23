@@ -1,6 +1,6 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2016-2026 Marc Worrell, Maas-Maarten Zeeman
-%% @doc Certificate handling for Let's Encrypt
+%% @doc Request, install and renew Let's Encrypt certificates using HTTP-01 and DNS-01.
 %% @end
 
 %% Copyright 2016-2026 Marc Worrell, Maas-Maarten Zeeman
@@ -19,97 +19,214 @@
 
 -module(mod_ssl_letsencrypt).
 -moduledoc(#{
-    zotonic_keywords => ["reference", "operator", "module", "tls_and_certificates", "configure"]
+    zotonic_keywords => [
+        "reference", "operator", "backend_developer", "module",
+        "tls_and_certificates", "security", "configure", "notification"
+    ]
 }).
 -moduledoc("
-Request certificates from Let’s Encrypt.
+`mod_ssl_letsencrypt` requests and renews [Let’s Encrypt](https://letsencrypt.org/)
+certificates for a Zotonic site. Use **HTTP-01** for publicly reachable hostnames
+or **DNS-01** for wildcard names and sites that cannot serve a public HTTP challenge.
+A single certificate can use both [validation methods](https://letsencrypt.org/docs/challenge-types/).
 
-Let’s Encrypt &lt;https://www.letsencrypt.com/> provides free SSL certificates.
+Enable the module under **System > Modules**. As a site administrator, open
+**System > SSL Certificates** and find the **Let’s Encrypt** panel.
 
-Zotonic can request these certificates automatically, easing deployment of https secured web sites.
+Configure a wildcard site
+-------------------------
 
+To serve `example.org` and subdomains such as `shop.example.org` from the same
+site, merge these settings into the site's `priv/zotonic_site.config` and restart
+the site to load the changes.
 
+```erlang
+[
+    {hostname, \"example.org\"},
+    {hostalias, [\"*.example.org\"]},
+    {redirect, false}
+].
+```
 
-Hostname & port requirements
-----------------------------
+Keep a concrete primary `hostname`. Put wildcards in `hostalias`. By default,
+Zotonic redirects aliases to the primary hostname. Setting `redirect` to `false`
+keeps the requested hostname for **all** aliases on this site.
 
-There are some criteria that must for each site requesting a certificate.
+* An exact hostname takes precedence over a wildcard alias. While a site is
+  stopped or being removed, its configured exact names stay reserved and
+  requests return HTTP 503. Once the name is removed from the configuration,
+  a matching wildcard can serve it.
+* `*.example.org` matches one label, such as `shop.example.org`. It excludes
+  both `example.org` (the apex) and `a.shop.example.org`. Add `*.shop.example.org`
+  if you also need that deeper level.
+* Configure public DNS separately to direct visitors to your server. For example,
+  point the apex and wildcard A or AAAA records at the site. Zotonic manages
+  temporary validation records only.
 
-1.   Primary hostname(s) resolve using DNS
-2.   Resolved DNS address is not a LAN address
-3.   Site is reachable on the resolved address
-4.   Listening for the hostname on that address
+### Request the certificate
 
-Zotonic *must* listen on http port 80 and ssl port 443 for connections. If you use any other ports then requesting a
-certificate will fail.
+1. Under **DNS validation**, select the provider hosting the authoritative DNS
+   zone. Enter `example.org` as the **DNS zone**, without `*.`, a URL scheme or a
+   trailing dot. Expand **How to set up DNS access** below the credential fields
+   for provider-specific instructions. Enter the credentials and click **Save**.
+2. Click **Test DNS** next to the saved zone. Confirm that Zotonic can publish,
+   resolve and remove a temporary TXT record. This test makes no certificate request.
+3. In the certificate form, leave `*.example.org` checked alongside the primary
+   `example.org`. Review the other checked aliases and click **Request Certificate**.
+4. Follow the background request in the panel. Check HTTPS on the apex and a
+   matching subdomain. If another certificate is served, check the module order
+   on **SSL Certificates**. The first module that provides a certificate wins.
 
-See [Port configurations](/id/doc_developerguide_configuration_port_ssl_configuration#ref-port-ssl-configuration) for
-more information about the configuring the correct port numbers and optional proxy settings.
+The apex and wildcard need separate certificate entries. If the primary hostname
+is `www.example.org`, the wildcard already covers it. Zotonic omits redundant
+names from the order and certificate signing request. To include the apex in
+that case, also add `example.org` to `hostalias` and select it in the form.
 
+Validation and DNS permissions
+------------------------------
 
+Configure one provider per zone. The most specific matching zone wins. For
+example, a saved zone for `shop.example.org` takes precedence over `example.org`
+for `*.shop.example.org`. Every name in a configured zone uses DNS-01, including
+ordinary hostnames. DNS-01 needs publicly visible TXT records but does not
+require public web ports or an address record for the name being validated.
 
-Requesting a certificate
-------------------------
+Use dedicated credentials limited to the intended zone where the provider allows
+it. If access is restricted by source IP, allow the Zotonic server's outbound IP.
+If access is restricted by record name, allow both kinds of TXT records.
 
-In the admin, go to System > Modules and ensure that `mod_ssl_letsencrypt` is enabled.
+| Operation | Example record name | What Zotonic checks |
+| --- | --- | --- |
+| **Test DNS** and daily health check | `_zotonic-test-<random>.example.org` | Waits up to three minutes for the server's resolver to return the unique value, then reports cleanup separately. |
+| Issue or renew `example.org` and `*.example.org` | `_acme-challenge.example.org` | Waits up to 15 minutes for all requested values before asking Let’s Encrypt to validate. Two TXT values can coexist at this name. |
+| Issue or renew `*.shop.example.org` | `_acme-challenge.shop.example.org` | Uses the same DNS-01 process at the more specific name. |
 
-After mod_ssl_letsencrypt is enabled, go to System > SSL Certificates.
+Once a day Zotonic runs **Test DNS** for each configured zone, including zones
+handled by other modules. The checks run in the background, independently of
+certificate renewal, and do not request a certificate. See **DNS validation**
+for the last daily result per zone. Results are kept in memory until the module
+restarts or that zone’s settings change. Administrators can see the results under
+**System status**. The dashboard warns about failed checks and unreadable
+DNS settings. If Zotonic cannot read the configuration, check the permissions
+and JSON in `letsencrypt/dns.json` in the site security directory.
 
-In the *Let’s Encrypt* panel you can request a certificate. Check the alternative names you want to include in the
-certificates. (E.g. *example.com* and *www.example.com*).
+Allow six hours for scheduled checks to finish. A result older than 30 hours
+is marked stale. For a new zone the warning appears six hours after its first
+scheduled check if no result arrived. Inspect the logs for interrupted jobs or
+overload. **Test DNS** can verify access immediately. Only a completed daily
+check refreshes the daily result. If cleanup fails, the log identifies the
+temporary record even if the zone was edited or removed during the test.
 
-The certificate request will run on the background and the status will be shown in the panel.
+A successful test verifies access at the test name. Check permissions for the
+actual challenge name too. After validation, Zotonic attempts to remove only
+the values it published. If the test reports a cleanup failure, look up the
+displayed name at the provider and remove any leftover test record.
+For EuroDNS, Zotonic reports a cleanup failure if the response does not
+identify a unique record ID or confirm removal. Check the TXT values at
+that name before deleting anything, especially for concurrent challenges.
 
-After a certificate was received, make sure that Let’s Encrypt is the first module on the SSL Certificates list by
-disabling all modules above Lets’s Encrypt.
+### Built-in providers
 
-Now go to your site using https, you should be see your site protected by a Let’s Encrypt certificate.
+| Provider | Credentials to enter | Required access and restrictions |
+| --- | --- | --- |
+| [AWS Route 53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/specifying-conditions-route53.html) | Public hosted zone ID starting with `Z`, AWS access key ID and secret access key | Allow `route53:ListResourceRecordSets` and `route53:ChangeResourceRecordSets` on `arn:aws:route53:::hostedzone/ZONE_ID`. Allow both `CREATE` and `DELETE` for TXT records. See below. |
+| [Cloudflare](https://developers.cloudflare.com/api/dns/records/methods/create/) | 32-character zone ID and API token | Grant **Zone > DNS > Edit** (DNS Write) for the selected zone. The zone ID is distinct from the account ID. |
+| [DigitalOcean](https://docs.digitalocean.com/products/networking/dns/reference/api/domain-records/) | Personal access token | Grant `domain:create` and `domain:delete` to add and remove domain records. |
+| [EuroDNS](https://docapi.eurodns.com/) | [API user](https://my.eurodns.com/apiusers) application ID and API key | Zotonic uses the REST API directly. MCP access is optional and can stay disabled. Allow `POST /dns-zones/{zone}/dns-records` and `DELETE /dns-zones/{zone}/dns-records/{record-id}`. Zotonic adds a single TXT record and removes it by ID. |
+| [GoDaddy](https://developer.godaddy.com/en/docs/api-users/domains/manage/dns) | v3 personal access token | Grant `domains.dns:update` to create and delete individual records. The adapter uses bearer authentication. |
+| [Hetzner](https://docs.hetzner.com/cloud/api/getting-started/generating-api-token/) | Hetzner Cloud API token for the project containing the zone | Select **Read & Write** to add and remove TXT values and check action status. Legacy DNS Console keys are unsupported. |
+| [INWX](https://www.inwx.de/en/offer/api) | DomRobot API username and password | Allow `account.login`, `nameserver.createRecord`, `nameserver.deleteRecord` and `account.logout`. The login must work without an interactive second factor. |
+| [OpenProvider](https://docs.openprovider.com/doc/all) | API username and password | Enable API login and zone updates for the standard DNS zone. Allow `POST /v1beta/auth/login` and `PUT /v1beta/dns/zones/{zone}` with the `add` and `remove` record modifiers. Zotonic uses a TTL of 900 seconds. |
+| [OVHcloud](https://docs.ovhcloud.com/en/guides/manage-and-operate/api/first-steps) | API region (Europe, Canada or United States), application key, application secret and consumer key | Grant the consumer key the three zone operations listed below. |
+| [TransIP](https://api.transip.nl/rest/docs.html) | Account login and unencrypted RSA private key in PEM format | Enable API access, allow the server's outbound IP and permit adding and deleting DNS entries on the domain. Zotonic signs in to obtain a short-lived, IP-restricted write token. |
 
+**AWS Route 53.** Replace `ZONE_ID` in the resource ARN with the hosted zone ID.
+The adapter uses the standard AWS partition and supports simple TXT record sets.
+It lists the current values, then submits the exact deletion and replacement
+together in a [transactional change batch](https://docs.aws.amazon.com/Route53/latest/APIReference/API_ChangeResourceRecordSets.html).
+This preserves unrelated values and the existing TTL. Restrict any record type,
+name and action conditions to the change permission, keeping the list permission
+separate. Include `_zotonic-test-*.example.org` in name patterns for the daily and manual tests.
 
+**OVHcloud.** For the example zone, authorize the following API paths. Replace
+`example.org` with your own zone. The client also reads `GET /auth/time` to
+synchronize request signatures.
+
+```text
+POST   /domain/zone/example.org/record
+DELETE /domain/zone/example.org/record/*
+POST   /domain/zone/example.org/refresh
+```
+
+### HTTP-01 for other hostnames
+
+Names outside configured DNS zones use HTTP-01. Wildcards require DNS-01 and
+remain disabled until a matching zone is configured. For HTTP-01, the form
+checks that the hostname resolves to a public address and that the request
+reaches this Zotonic site. Configure public `port` as `80` and `ssl_port` as
+`443`. If you use a reverse proxy, forward both
+`/.well-known/acme-challenge/<token>` and `/.zotonic/letsencrypt-self-ping`
+to the correct site. See [Port configurations](/id/doc_developerguide_configuration_port_ssl_configuration#ref-port-ssl-configuration).
+
+Renewal and credential storage
+------------------------------
+
+Zotonic checks daily and attempts renewal during the last month of validity.
+Renewal retains previously certified aliases that are still configured.
+Removed aliases and wildcards without a matching DNS configuration are
+omitted and listed in the admin status. Restore the configuration and request
+a new certificate to cover omitted or newly added names. If the certificate
+has expired, request a new one manually.
+
+**Save** checks the format of the settings. Use **Test DNS** to check access.
+**Edit** leaves saved keys unchanged when you leave their fields blank.
+**Remove** deletes the zone configuration and its credentials. A wildcard
+depending on that zone needs another matching DNS configuration to renew.
+
+Zotonic stores credentials in plaintext in `<security-dir>/<sitename>/letsencrypt/dns.json`
+with file mode `0600`. Protect that file and its backups. The admin form never
+displays saved secrets. The site administrator can configure and test providers.
+The certificate request handler accepts administrators and users with `use`
+permission on `mod_ssl_letsencrypt`.
 
 Certificate and key files
 -------------------------
 
-The certificate and key files are placed into the site sub-directory of the security directory. The subdirectory will
-be: `sitename/letsencrypt/`
+Run `bin/zotonic config` to locate the security directory. Zotonic checks
+`ZOTONIC_SECURITY_DIR`, `~/.zotonic/security` and, on Unix, `/etc/zotonic/security`.
+The OS-specific default is `~/.config/zotonic/security/` on Linux and
+`~/Library/Application Support/zotonic/security/` on macOS.
 
-Where *sitename* must be replaced with the name of your site.
+Certificates and keys normally share the site's `letsencrypt/` directory with
+`dns.json`. File names use the primary hostname, even when a wildcard covers it.
+If the site application contains `priv/security/letsencrypt/`, Zotonic uses that
+directory for certificates and keys. The credentials stay in the site security
+directory.
 
-The security directory can be found by inspecting the output of:
+Custom DNS providers
+--------------------
 
+Enable the DNS provider module on the site and select its button under
+**DNS validation**. Each active observer module appears once. Its full module
+name (for example `mod_dns_example`) is the binary provider ID for new zones.
+Existing zones keep their saved IDs. Manage credentials in the provider module.
+Include `zotonic_mod_ssl_letsencrypt/include/mod_ssl_letsencrypt.hrl` in the
+provider module and implement
+`observe_ssl_letsencrypt_dns/2` for the `#ssl_letsencrypt_dns{}` first notification.
 
-```erlang
-bin/zotonic config
-```
+For example, match `provider = <<\"mod_dns_example\">>` in the observer for
+`mod_dns_example`. Handle `present` and `cleanup` for the supplied
+`zone`, absolute `name` without a trailing dot and TXT `value`. Preserve all other
+values. Handle the temporary test names as well as ACME challenge names.
+Return `ok` or `{error, Reason}` for your provider and `undefined` for others.
 
-The Zotonic *security* directory can be in one of the following directories:
+Events
+------
 
-*   The environment variable `ZOTONIC_SECURITY_DIR`
-*   The `~/.zotonic/security` directory
-*   The `/etc/zotonic/security` directory (only on Linux)
-*   The OS specific directory for application data files
-
-The OS specific directories are:
-
-*   On Unix: `~/.config/zotonic/security/`
-*   On macOS: `~/Library/Application Support/zotonic/security/`
-
-The default is the OS specific directory.
-
-If there is a directory `priv/security/letsencrypt` inside your site’s OTP application folder then that directory will
-be used.
-
-Accepted Events
----------------
-
-This module handles the following notifier callbacks:
-
-- `observe_ssl_options`: Return the certificates of this site using `z_depcache:memo`.
-- `observe_tick_24h`: Period tick, used to check for cert upgrade using `gen_server:cast`.
-
-Delegate callbacks:
-
-- `event/2` with `submit` messages: `request_cert`.
+* `observe_ssl_options/2` returns the site's cached certificate options.
+* `observe_tick_24h/2` reloads the certificate and checks for renewal and DNS access.
+* `event/2` handles `request_cert` and `dns_save` submissions and the `dns_test`
+  and `dns_remove` postbacks.
 ").
 
 -mod_title("SSL - Let's Encrypt").
@@ -147,8 +264,10 @@ Delegate callbacks:
 ]).
 
 -include_lib("zotonic_core/include/zotonic.hrl").
+-include_lib("zotonic_mod_ssl_letsencrypt/include/mod_ssl_letsencrypt.hrl").
 
 -define(SNI_CACHE_TIME, 60).
+-define(DNS_CHECK_GRACE, 6 * 3600).
 -define(CA_CERT_URL, "https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem").
 
 -ifdef(TEST).
@@ -161,12 +280,17 @@ Delegate callbacks:
 -record(state, {
     site :: atom(),
     self_ping :: binary() | undefined,
+    dns_test = #{} :: map(),
+    dns_test_monitor = undefined :: reference() | undefined,
+    dns_health = #{} :: map(),
+    dns_health_worker = undefined :: {pid(), reference(), map()} | undefined,
     % State information when requesting a new cert
     request_letsencrypt_pid = undefined :: undefined | pid(),
     request_monitor = undefined :: undefined | reference(),
     request_hostname = undefined :: binary() | undefined,
     request_san = [] :: list(binary()),
     request_start = undefined :: undefined | calendar:datetime(),
+    omitted_san = [] :: [binary()],
     request_status = none :: none | requesting | ok | error,
     % Information about the current certificate
     cert_is_valid = false :: boolean(),
@@ -194,13 +318,31 @@ observe_ssl_options(#ssl_options{server_name=_NormalizedHostnameBin}, Context) -
         ?SNI_CACHE_TIME,
         Context).
 
-%% @doc Period tick, used to check for cert upgrade
+%% @doc Check DNS access even on sites without a certificate.
 observe_tick_24h(tick_24h, Context) ->
     load_cert(Context),
-    gen_server:cast(z_utils:name_for_site(?MODULE, Context), renewal_check).
+    Server = z_utils:name_for_site(?MODULE, Context),
+    gen_server:cast(Server, renewal_check),
+    gen_server:cast(Server, dns_health_check).
 
 %% @doc Handle UI events
-%% @todo ACL check
+event(#postback{message = {dns_test, Args}}, Context) ->
+    Zone = proplists:get_value(zone, Args),
+    case z_acl:is_admin(Context) andalso
+        gen_server:call(z_utils:name_for_site(?MODULE, Context), {dns_test, Zone})
+    of
+        ok -> z_render:growl(?__("Testing DNS configuration.", Context), Context);
+        {error, busy} -> z_render:growl_error(?__("A DNS test is already running.", Context), Context);
+        _ -> z_render:growl_error(?__("Could not start the DNS test.", Context), Context)
+    end;
+event(#submit{message = {dns_save, _}}, Context) ->
+    dns_settings(fun() ->
+        z_letsencrypt_dns_config:save(z_context:get_q_map_noz(Context), Context)
+    end, Context);
+event(#postback{message = {dns_remove, Args}}, Context) ->
+    dns_settings(fun() ->
+        z_letsencrypt_dns_config:remove(proplists:get_value(zone, Args), Context)
+    end, Context);
 event(#submit{message = {request_cert, Args}}, Context) ->
     case z_acl:is_allowed(use, mod_ssl_letsencrypt, Context)
         orelse z_acl:is_admin(Context)
@@ -208,8 +350,8 @@ event(#submit{message = {request_cert, Args}}, Context) ->
         true ->
             {hostname, Hostname} = proplists:lookup(hostname, Args),
             SANs = z_context:get_q_all(<<"san">>, Context),
-            SANs1 = [ z_letsencrypt_utils:sanitize_host(San) || San <- SANs, San /= <<>> ],
-            Hostname1 = z_letsencrypt_utils:sanitize_host(Hostname),
+            SANs1 = normalize_names([San || San <- SANs, is_binary(San), San /= <<>>]),
+            Hostname1 = z_letsencrypt_utils:sanitize_host(z_convert:to_binary(Hostname)),
             case gen_server:call(z_utils:name_for_site(?MODULE, Context), {cert_request, Hostname1, SANs1}) of
                 ok ->
                     z_render:growl(?__("Requesting certificates", Context), Context);
@@ -239,6 +381,16 @@ event(#submit{message = {request_cert, Args}}, Context) ->
     end;
 event(_Event, Context) ->
     Context.
+
+dns_settings(Fun, Context) ->
+    case z_acl:is_admin(Context) andalso Fun() of
+        ok ->
+            z_render:wire({reload, []}, Context);
+        {error, invalid_credentials} ->
+            z_render:growl_error(?__("Check the access keys for this DNS provider.", Context), Context);
+        _ ->
+            z_render:growl_error(?__("Could not save DNS settings. Check the zone and permissions.", Context), Context)
+    end.
 
 
 %% @doc Generate a new self-ping value
@@ -298,6 +450,24 @@ handle_call(get_self_ping, _From, State) ->
     {reply, {ok, Ping}, State#state{self_ping = Ping}};
 handle_call({is_self_ping, SelfPing}, _From, #state{self_ping = Ping} = State) ->
     {reply, z_convert:to_binary(SelfPing) =:= Ping, State};
+handle_call({dns_test, _}, _From, #state{dns_test_monitor = Ref} = State) when is_reference(Ref) ->
+    {reply, {error, busy}, State};
+handle_call({dns_test, Zone}, _From, #state{site = Site} = State) ->
+    Context = z_context:new(Site),
+    case lists:keyfind(Zone, 1, z_letsencrypt_dns_config:routes(Context)) of
+        {Zone, Provider} ->
+            Record = z_letsencrypt_dns:test_record(Zone, Provider),
+            case z_sidejob:start(z_letsencrypt_dns, run_test, [self(), Record, Context]) of
+                {ok, Pid} ->
+                    Ref = erlang:monitor(process, Pid),
+                    Test = #{zone => Zone, provider => Provider, name => Record#ssl_letsencrypt_dns.name,
+                        check => running, pid => Pid},
+                    notify_dns_test(Site),
+                    {reply, ok, State#state{dns_test = Test, dns_test_monitor = Ref}};
+                Error -> {reply, Error, State}
+            end;
+        false -> {reply, {error, unknown_zone}, State}
+    end;
 handle_call({cert_request, _Hostname, _SANs}, _From, #state{request_letsencrypt_pid = Pid} = State) when is_pid(Pid) ->
     ?LOG_ERROR(#{
         text => <<"Letsencrypt cert request whilst another request is running">>,
@@ -307,7 +477,7 @@ handle_call({cert_request, _Hostname, _SANs}, _From, #state{request_letsencrypt_
     }),
     {reply, {error, busy}, State};
 handle_call({cert_request, Hostname, SANs}, _From, State) ->
-    case start_cert_request(Hostname, SANs, State) of
+    case start_cert_request(manual, Hostname, SANs, State) of
         {ok, State1} ->
             z_mqtt:publish(<<"model/letsencrypt/event/status">>, <<"started">>, z_acl:sudo(z_context:new(State#state.site))),
             {reply, ok, State1};
@@ -336,11 +506,22 @@ handle_call(get_challenge, _From, #state{request_letsencrypt_pid = _Pid} = State
             {reply, {ok, Map}, State}
     end;
 handle_call(status, _From, State) ->
+    Context = z_context:new(State#state.site),
+    {Routes, ConfigError} = case z_letsencrypt_dns_config:load_routes(Context) of
+        {ok, Configured} -> {Configured, false};
+        {error, _} -> {[], true}
+    end,
+    Now = calendar:datetime_to_gregorian_seconds(calendar:universal_time()),
     Props = [
+        {dns_config_error, ConfigError},
+        {dns_test, maps:remove(pid, State#state.dns_test)},
+        {dns_routes, [dns_route_status(Route, State#state.dns_health, Now) || Route <- Routes]},
+        {dns_primary, z_letsencrypt_dns_config:route(z_context:hostname(Context), Routes) =/= undefined},
         {request_status, State#state.request_status},
         {request_start, State#state.request_start},
         {request_hostname, State#state.request_hostname},
         {request_san, State#state.request_san},
+        {omitted_san, State#state.omitted_san},
 
         {cert_is_valid, State#state.cert_is_valid},
         {cert_hostname, State#state.cert_hostname},
@@ -351,6 +532,53 @@ handle_call(status, _From, State) ->
 handle_call(Message, _From, State) ->
     {stop, {unknown_call, Message}, State}.
 
+handle_cast(dns_health_check, #state{dns_health_worker = undefined, site = Site} = State) ->
+    Context = z_context:new(Site),
+    case z_letsencrypt_dns_config:load_routes(Context) of
+        {ok, []} ->
+            {noreply, State#state{dns_health = #{}}};
+        {ok, Routes} ->
+            % Remember the first due time even if the worker never starts.
+            Now = calendar:datetime_to_gregorian_seconds(calendar:universal_time()),
+            Health = dns_due(Routes, State#state.dns_health, Now),
+            State1 = State#state{dns_health = Health},
+            case z_sidejob:start(z_letsencrypt_dns, check_routes, [self(), Routes, Context]) of
+                {ok, Pid} ->
+                    Worker = {Pid, erlang:monitor(process, Pid), maps:from_list(Routes)},
+                    {noreply, State1#state{dns_health_worker = Worker}};
+                {error, overload} ->
+                    ?LOG_WARNING(#{in => zotonic_mod_ssl_letsencrypt, site => Site,
+                        text => <<"Could not start daily DNS health check">>, reason => overload}),
+                    {noreply, State1}
+            end;
+        {error, _} ->
+            ?LOG_ERROR(#{in => zotonic_mod_ssl_letsencrypt, site => Site,
+                text => <<"Could not read DNS configuration for daily health check">>}),
+            {noreply, State}
+    end;
+handle_cast(dns_health_check, State) ->
+    {noreply, State};
+handle_cast({clear_dns_test, Zone}, State) ->
+    % Skip queued probes and ignore late results, even for the same provider.
+    % Never interrupt a running probe's cleanup or discard another zone's warning.
+    Worker = case State#state.dns_health_worker of
+        {Pid, Ref, Routes} ->
+            Pid ! {skip_dns_health, Zone},
+            {Pid, Ref, maps:remove(Zone, Routes)};
+        undefined -> undefined
+    end,
+    Health = maps:filter(fun({Z, _}, _) -> Z =/= Zone end, State#state.dns_health),
+    State1 = State#state{dns_health = Health, dns_health_worker = Worker},
+    case State#state.dns_test of
+        #{zone := Zone} ->
+            case State#state.dns_test_monitor of
+                undefined -> ok;
+                Monitor -> erlang:demonitor(Monitor, [flush])
+            end,
+            {noreply, State1#state{dns_test = #{}, dns_test_monitor = undefined}};
+        _ ->
+            {noreply, State1}
+    end;
 handle_cast(load_cert, State) ->
     State1 = do_load_cert(State),
     z_mqtt:publish(<<"model/letsencrypt/event/status">>, <<"reload">>, z_acl:sudo(z_context:new(State#state.site))),
@@ -363,9 +591,11 @@ handle_cast({complete, Ret, LetsPid}, #state{request_letsencrypt_pid = LetsPid} 
         request_letsencrypt_pid = undefined,
         request_monitor = undefined
     }};
+handle_cast(renewal_check, #state{request_letsencrypt_pid = Pid} = State) when is_pid(Pid) ->
+    {noreply, State};
 handle_cast(renewal_check, #state{cert_is_valid = false} = State) ->
     {noreply, State};
-handle_cast(renewal_check, #state{cert_is_valid = true, cert_hostname = Hostname, cert_san = SANs} = State) ->
+handle_cast(renewal_check, #state{cert_is_valid = true, cert_san = SANs} = State) ->
     % We try renewal during the last month of validity
     % After the last validity we stop trying, as there is clearly something wrong.
     Now = calendar:universal_time(),
@@ -374,13 +604,18 @@ handle_cast(renewal_check, #state{cert_is_valid = true, cert_hostname = Hostname
         andalso Now < State#state.cert_valid_till
     of
         true ->
-            SANs1 = lists:usort(SANs) -- [Hostname],
-            case start_cert_request(Hostname, SANs1, State) of
+            % The certificate CN may be a wildcard covering the site hostname.
+            Hostname = z_letsencrypt_utils:sanitize_host(z_context:hostname(z_context:new(State#state.site))),
+            case start_cert_request(renewal, Hostname, SANs, State) of
                 {ok, State1} ->
                     z_mqtt:publish(<<"model/letsencrypt/event/status">>, <<"started">>, z_acl:sudo(z_context:new(State#state.site))),
                     {noreply, State1};
-                {error, _Reason, State1} ->
-                    {noreply, State1}
+                {error, Reason, State1} ->
+                    ?LOG_ERROR(#{in => zotonic_mod_ssl_letsencrypt, result => error,
+                        text => <<"Could not start certificate renewal">>,
+                        hostname => Hostname, reason => Reason}),
+                    z_mqtt:publish(<<"model/letsencrypt/event/status">>, <<"error">>, z_acl:sudo(z_context:new(State#state.site))),
+                    {noreply, State1#state{request_status = error, request_start = Now}}
             end;
         false ->
             {noreply, State}
@@ -388,6 +623,40 @@ handle_cast(renewal_check, #state{cert_is_valid = true, cert_hostname = Hostname
 handle_cast(Message, State) ->
     {stop, {unknown_cast, Message}, State}.
 
+handle_info({dns_health, Pid, {Zone, Provider} = Route, Result},
+            #state{dns_health_worker = {Pid, _, Routes}, dns_health = Health, site = Site} = State)
+        when map_get(Zone, Routes) =:= Provider ->
+    case Result of
+        #{check := visible, cleanup := ok} -> ok;
+        #{cleanup := failed} -> ok; % Logged by the probe before delivery.
+        _ ->
+            ?LOG_WARNING(#{in => zotonic_mod_ssl_letsencrypt, site => Site,
+                text => <<"Daily DNS health check failed">>, zone => Zone,
+                provider => Provider, result => error, details => Result})
+    end,
+    notify_dns_test(Site),
+    {noreply, State#state{dns_health = Health#{Route => Result}}};
+handle_info({dns_health, _, _, _}, State) ->
+    {noreply, State};
+handle_info({'DOWN', Ref, process, Pid, Reason}, #state{dns_health_worker = {Pid, Ref, _}} = State) ->
+    case Reason of
+        normal -> ok;
+        _ ->
+            ?LOG_WARNING(#{in => zotonic_mod_ssl_letsencrypt, site => State#state.site,
+                text => <<"Daily DNS health check interrupted">>})
+    end,
+    {noreply, State#state{dns_health_worker = undefined}};
+handle_info({dns_test_result, Pid, Result}, #state{dns_test = #{pid := Pid}} = State) ->
+    erlang:demonitor(State#state.dns_test_monitor, [flush]),
+    Status = case Result of
+        aborted -> #{check => busy};
+        _ -> Result
+    end,
+    finish_dns_test(Status, State);
+handle_info({dns_test_result, _, _}, State) ->
+    {noreply, State};
+handle_info({'DOWN', Ref, process, _, _}, #state{dns_test_monitor = Ref} = State) ->
+    finish_dns_test(#{check => interrupted}, State);
 handle_info({'DOWN', MRef, process, _Pid, normal}, #state{request_monitor = MRef} = State) ->
     gen_server:cast(self(), load_cert),
     {noreply, State#state{
@@ -424,6 +693,28 @@ handle_info(Info, State) ->
         message => Info
     }),
     {noreply, State}.
+
+%% Keep the last result or the first due time across missed ticks.
+dns_due(Routes, Health, Now) ->
+    maps:from_list([{Route, maps:get(Route, Health, {due, Now})} || Route <- Routes]).
+
+dns_route_status({Zone, Provider} = Route, Health, Now) ->
+    {Result, Stale} = case maps:get(Route, Health, undefined) of
+        undefined -> {undefined, false};
+        {due, Since} -> {undefined, Now - Since >= ?DNS_CHECK_GRACE};
+        #{checked_at := Checked} = Last ->
+            Age = Now - calendar:datetime_to_gregorian_seconds(Checked),
+            {Last, Age >= 86400 + ?DNS_CHECK_GRACE}
+    end,
+    #{zone => Zone, provider => Provider, health => Result, health_stale => Stale}.
+
+finish_dns_test(Status, #state{site = Site, dns_test = Test} = State) ->
+    notify_dns_test(Site),
+    Result = maps:merge(maps:remove(pid, Test), Status),
+    {noreply, State#state{dns_test = Result, dns_test_monitor = undefined}}.
+
+notify_dns_test(Site) ->
+    z_mqtt:publish(<<"model/letsencrypt/event/status">>, <<"dns_test">>, z_acl:sudo(z_context:new(Site))).
 
 %% @doc This function is called by a gen_server when it is about to
 %% terminate. It should be the opposite of Module:init/1 and do any necessary
@@ -520,8 +811,42 @@ handle_letsencrypt_result({error, Reason}, State) ->
         request_status = error
     }.
 
-start_cert_request(Hostname, SANs, #state{site = Site, request_letsencrypt_pid = undefined} = State) ->
+normalize_names(Names) ->
+    lists:usort([z_letsencrypt_utils:sanitize_host(z_convert:to_binary(N)) || N <- Names]).
+
+start_cert_request(Mode, Hostname, SANs, #state{site = Site} = State) ->
     Context = z_context:new(Site),
+    Primary = z_letsencrypt_utils:sanitize_host(z_context:hostname(Context)),
+    case z_letsencrypt_dns_config:load_routes(Context) of
+        {ok, Routes} when Hostname =:= Primary ->
+            Aliases = case m_site:get(hostalias, Context) of
+                undefined -> [];
+                List -> normalize_names(List)
+            end,
+            case certificate_names(Mode, Primary, SANs, Aliases, Routes) of
+                {ok, Names, Omitted} ->
+                    request_validated(Primary, Names, State#state{omitted_san = Omitted}, Context);
+                error -> {error, invalid_hostname, State}
+            end;
+        {ok, _} -> {error, invalid_hostname, State};
+        {error, Reason} -> {error, Reason, State}
+    end.
+
+%% Never expand a renewal to newly configured aliases. Explicit requests
+%% must still pass validation in full.
+certificate_names(Mode, Primary, SANs, Aliases, Routes) ->
+    IsAllowed = fun(Name) ->
+        lists:member(Name, Aliases) andalso z_letsencrypt_utils:check_san(Name)
+            andalso (z_letsencrypt_utils:check_host(Name)
+                orelse z_letsencrypt_dns_config:route(Name, Routes) =/= undefined)
+    end,
+    {Names, Omitted} = lists:partition(IsAllowed, normalize_names(SANs) -- [Primary]),
+    case z_letsencrypt_utils:check_host(Primary) andalso (Mode =:= renewal orelse Omitted =:= []) of
+        true -> {ok, Names, Omitted};
+        false -> error
+    end.
+
+request_validated(Hostname, SANs, State, Context) ->
     {ok, KeyFile} = ensure_key_file(Context),
     TempDir = cert_temp_dir(Context),
     ok = case file:make_dir(TempDir) of
@@ -542,9 +867,7 @@ start_cert_request(Hostname, SANs, #state{site = Site, request_letsencrypt_pid =
         request_san = SANs,
         request_start = calendar:universal_time(),
         request_status = requesting
-    }};
-start_cert_request(_Hostname, _SANs, #state{request_letsencrypt_pid = _Pid} = State) ->
-    {error, already_started, State}.
+    }}.
 
 
 %% @doc Split the returned cert data in the certificate and the intermediate chain certs.
@@ -756,3 +1079,44 @@ save_ca_cert(Cert, Context) ->
         {error, _} = Error ->
             Error
     end.
+
+-ifdef(TEST).
+-include_lib("eunit/include/eunit.hrl").
+
+dns_overdue_test() ->
+    Route = {<<"example.org">>, <<"inwx">>},
+    Now = calendar:datetime_to_gregorian_seconds({{2026,1,1},{0,0,0}}),
+    Due = dns_due([Route], #{}, Now),
+    ?assertMatch(#{health := undefined, health_stale := false},
+        dns_route_status(Route, Due, Now + 6 * 3600 - 1)),
+    ?assertMatch(#{health := undefined, health_stale := true},
+        dns_route_status(Route, Due, Now + 6 * 3600)),
+    ?assertEqual(Due, dns_due([Route], Due, Now + 86400)),
+    Last = #{check => visible, cleanup => ok, checked_at => {{2026,1,1},{0,0,0}}},
+    Health = dns_due([Route], #{Route => Last}, Now + 86400),
+    ?assertMatch(#{health := Last, health_stale := false},
+        dns_route_status(Route, Health, Now + 30 * 3600 - 1)),
+    ?assertMatch(#{health := Last, health_stale := true},
+        dns_route_status(Route, Health, Now + 30 * 3600)).
+
+renewal_names_test() ->
+    Host = <<"example.org">>,
+    Wild = <<"*.example.org">>,
+    Www = <<"www.example.org">>,
+    Old = <<"old.example.org">>,
+    Aliases = [Wild, Www, <<"new.example.org">>],
+    SANs = [Host, Wild, Old, Www],
+    ?assertEqual({ok, [Www], [Wild, Old]}, certificate_names(renewal, Host, SANs, Aliases, [])),
+    ?assertEqual({ok, [Wild, Www], [Old]},
+        certificate_names(renewal, Host, SANs, Aliases, [{Host, <<"inwx">>}])),
+    ?assertEqual(error, certificate_names(manual, Host, SANs, Aliases, [])),
+    ?assertEqual(error, certificate_names(manual, Host, [Wild], Aliases, [])).
+
+alias_port_test() ->
+    Host = <<"example.org">>,
+    Aliases = normalize_names(["WWW.Example.org:8443", "*.Example.org:443"]),
+    Names = [<<"*.example.org">>, <<"www.example.org">>],
+    ?assertEqual(Names, Aliases),
+    ?assertEqual({ok, Names, []}, certificate_names(manual, Host,
+        [<<"WWW.example.org:8443">>, <<"*.example.org:443">>], Aliases, [{Host, <<"inwx">>}])).
+-endif.

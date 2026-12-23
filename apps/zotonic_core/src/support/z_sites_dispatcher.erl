@@ -41,6 +41,7 @@
     dispatch_trace/3,
     get_fallback_site/0,
     get_site_for_hostname/1,
+    match_site/1,
     get_site_for_url/1,
     update_hosts/0,
     update_dispatchinfo/0
@@ -104,7 +105,8 @@
 }).
 
 -record(stop_request, {
-    status :: pos_integer()
+    status :: pos_integer(),
+    is_static = false :: boolean()
 }).
 
 -type redirect() :: #redirect{}.
@@ -265,6 +267,8 @@ execute(Req, Env) ->
                         Host,
                         raw_path(Req)]),
             redirect(Uri, IsPermanent, Req);
+        #stop_request{ status = RespCode, is_static = true } ->
+            handle_error(RespCode, cowboy_req:method(Req), undefined, Req, Env, [], undefined);
         #stop_request{ status = RespCode } ->
             stop_request(RespCode, Req, Env)
     end.
@@ -306,7 +310,7 @@ dispatch_url( Url ) ->
                 <<"http">> -> http
             end,
             DispReq = #dispatch{
-                host = Host,
+                host = z_string:to_lower(Host),
                 path = Path,
                 method = <<"GET">>,
                 protocol = Protocol
@@ -369,7 +373,7 @@ dispatch(Method, Host, Path, IsSsl, OptTracerPid) when is_boolean(IsSsl) ->
         false -> http
     end,
     DispReq = #dispatch{
-        host = z_convert:to_binary(Host),
+        host = z_string:to_lower(z_convert:to_binary(Host)),
         path = z_convert:to_binary(Path),
         method = z_convert:to_binary(Method),
         protocol = Protocol,
@@ -400,23 +404,76 @@ dispatch_trace(Protocol, Path, Context) ->
 get_fallback_site() ->
     get_site_for_hostname('*').
 
-%% @doc Fetch the site handling the given hostname (with optional port)
+%% @doc Fetch the site handling the given hostname (with optional port).
+%% Exact hosts take precedence over wildcard aliases such as "*.example.com".
+%% Wildcards match one DNS label. The global '*' fallback must be requested explicitly.
 -spec get_site_for_hostname(string()|binary()|'*') -> {ok, atom()} | undefined.
 get_site_for_hostname(Hostname) when is_list(Hostname) ->
     get_site_for_hostname(list_to_binary(Hostname));
 get_site_for_hostname(Hostname) ->
-    case ets:lookup(?ETS_HOSTS, strip_port(Hostname)) of
-        [{_, Site, _Redirect}] -> {ok, Site};
+    case match_site(Hostname) of
+        {ok, Site, _Match} -> {ok, Site};
+        undefined -> undefined
+    end.
+
+%% Return the configured name so TLS can distinguish wildcard matches.
+-spec match_site(binary() | '*') -> {ok, atom(), binary() | '*'} | undefined.
+match_site(Hostname) ->
+    match_site(Hostname, ?ETS_HOSTS).
+
+match_site(Hostname, Table) ->
+    case lookup_host(Table, strip_port(Hostname)) of
+        [{_, unavailable}] -> undefined;
+        [{Match, Site, _Redirect}] -> {ok, Site, Match};
         [] -> undefined
     end.
 
-%% @doc Fetch the site handling the given URL. Scheme is not checked.
+%% Keep the alias redirect setting and the original request hostname intact.
+-spec lookup_host(Table, Host) -> Matches when
+    Table :: ets:table(),
+    Host :: binary() | '*' | undefined,
+    Matches :: [{binary(), unavailable} | {binary() | '*', atom(), binary() | undefined}].
+lookup_host(Table, Host) ->
+    case ets:lookup(Table, Host) of
+        [] when is_binary(Host) ->
+            lookup_wildcard(Table, binary:split(Host, <<".">>));
+        Matches ->
+            Matches
+    end.
+
+%% Only accept hostname labels, never arbitrary prefixes from a Host header.
+lookup_wildcard(_, [<<"-", _/binary>>, _]) ->
+    [];
+lookup_wildcard(Table, [Label, Suffix]) when byte_size(Label) > 0, byte_size(Label) =< 63, Suffix =/= <<>> ->
+    case is_label_tail(Label) of
+        true -> ets:lookup(Table, <<"*.", Suffix/binary>>);
+        false -> []
+    end;
+lookup_wildcard(_, _) ->
+    [].
+
+is_label_tail(<<>>) -> true;
+is_label_tail(<<"-">>) -> false;
+is_label_tail(<<C, Rest/binary>>) when C >= $a, C =< $z; C >= $0, C =< $9; C =:= $- ->
+    is_label_tail(Rest);
+is_label_tail(_) -> false.
+
+%% @doc Only explicit hosts establish local URL trust (e.g. login redirects).
+%% A wildcard may also cover subdomains delegated to other services.
 -spec get_site_for_url( binary() | string() ) -> {ok, atom()} | undefined.
 get_site_for_url(Url) ->
+    get_site_for_url(Url, ?ETS_HOSTS).
+
+get_site_for_url(Url, Table) ->
     UrlBin = unicode:characters_to_binary(Url, utf8),
     case uri_string:parse(UrlBin) of
         #{ host := Host } ->
-            get_site_for_hostname(Host);
+            case ets:lookup(Table, strip_port(Host)) of
+                [{_, unavailable}] -> undefined;
+                [{<<"*.", _/binary>>, _, _}] -> undefined;
+                [{_, Site, _}] -> {ok, Site};
+                [] -> undefined
+            end;
         #{} ->
             undefined;
         {error, invalid_uri, _Path} ->
@@ -536,10 +593,16 @@ send_static_response(RespCode, Req) ->
 
 %% Always redirect to https
 -spec dispatch_1( #dispatch{}, undefined | cowboy_req:req(), undefined | cowboy_middleware:env() ) -> dispatch().
-dispatch_1(#dispatch{ protocol = http, host = Hostname } = DispReq, OptReq, OptEnv) when Hostname =/= undefined ->
+dispatch_1(DispReq, OptReq, OptEnv) ->
+    dispatch_host(lookup_host(?ETS_HOSTS, DispReq#dispatch.host), DispReq, OptReq, OptEnv).
+
+%% Never pass the request or its cookies to another site's error handler.
+dispatch_host([{_, unavailable}], _, _, _) ->
+    #stop_request{status = 503, is_static = true};
+dispatch_host(Matches, #dispatch{ protocol = http, host = Hostname } = DispReq, OptReq, OptEnv) when Hostname =/= undefined ->
     % If we redirect to https, then first check if we also have to change the hostname.
     % Otherwise we might have a mismatch between the certs and the requested hostname.
-    case ets:lookup(?ETS_HOSTS, DispReq#dispatch.host) of
+    case Matches of
         [] ->
             case find_no_host_match(DispReq, OptReq, OptEnv) of
                 {fallback, FallbackSite} ->
@@ -550,8 +613,8 @@ dispatch_1(#dispatch{ protocol = http, host = Hostname } = DispReq, OptReq, OptE
         [{_, Site, _}] ->
             redirect_protocol(Site, Hostname, DispReq#dispatch.tracer_pid, [])
     end;
-dispatch_1(DispReq, OptReq, OptEnv) ->
-    case ets:lookup(?ETS_HOSTS, DispReq#dispatch.host) of
+dispatch_host(Matches, DispReq, OptReq, OptEnv) ->
+    case Matches of
         [] ->
             % Check for fallback sites or other site handling this hostname
             case find_no_host_match(DispReq, OptReq, OptEnv) of
@@ -851,15 +914,18 @@ code_change(_OldVsn, State, _Extra) ->
 %% @doc Update the ets table with all host/site mappings
 do_update_hosts() ->
     {ok, SitesHosts} = z_sites_manager:get_sites_hosts(),
-    Hosts = maps:fold(
+    update_host_table(?ETS_HOSTS, SitesHosts).
+
+update_host_table(Table, SitesHosts) ->
+    {Hosts, Reserved} = maps:fold(
         fun
-            (_Site, {stopped, _Hs, _IsRedirect}, Acc) ->
-                Acc;
-            (_Site, {removing, _Hs, _IsRedirect}, Acc) ->
-                Acc;
+            (_Site, {Status, Hs, _}, {Live, Blocked}) when Status =:= stopped; Status =:= removing ->
+                Names = [strip_port(H) || {H, _} <- Hs],
+                Exact = [H || H <- Names, is_exact_host(H)],
+                {Live, Exact ++ Blocked};
             (_Site, {_State, [], _IsRedirect}, Acc) ->
                 Acc;
-            (Site, {_State, [{PrimaryHost, _} | _] = Hs, IsRedirect}, Acc) ->
+            (Site, {_State, [{PrimaryHost, _} | _] = Hs, IsRedirect}, {Live, Blocked}) ->
                 PrimaryHost1 = strip_port(PrimaryHost),
                 Hs1 = lists:map(
                     fun
@@ -871,30 +937,29 @@ do_update_hosts() ->
                             {Prio, strip_port(H), Site, undefined}
                     end,
                     Hs),
-                Hs1 ++ Acc
+                {Hs1 ++ Live, Blocked}
         end,
-        [],
+        {[], []},
         SitesHosts),
-    % Keep the highest prio definition per hostname
-    Dict = lists:foldr(
+    % Live exact mappings take priority over reservations for the same name.
+    Mappings = lists:foldr(
         fun({_Prio, Host, Site, Redirect}, Acc) ->
             H1 = map_generic(Host),
-            dict:store(H1, {H1, Site, Redirect}, Acc)
+            Acc#{H1 => {H1, Site, Redirect}}
         end,
-        dict:new(),
+        maps:from_list([{H, {H, unavailable}} || H <- Reserved]),
         lists:sort(Hosts)),
-    HostList = [ HSR || {_,HSR} <- dict:to_list(Dict) ],
-    % Fetch current list from ets
-    HostSiteNew = lists:sort(HostList),
-    HostSiteOld = lists:sort(ets:tab2list(?ETS_HOSTS)),
-    % Insert/delete the changed host definitions
-    lists:foreach(
-        fun(HostSite) ->
-            ets:delete_object(?ETS_HOSTS, HostSite)
-        end,
-        HostSiteOld -- HostSiteNew),
-    ets:insert(?ETS_HOSTS, HostSiteNew -- HostSiteOld),
+    HostList = maps:values(Mappings),
+    % Replace changed mappings before deleting obsolete ones. A delete
+    % followed by an insert would briefly expose the wildcard during a stop.
+    Old = ets:tab2list(Table),
+    ets:insert(Table, HostList -- Old),
+    lists:foreach(fun(Entry) -> ets:delete_object(Table, Entry) end, Old -- HostList),
     ok.
+
+is_exact_host(<<"*">>) -> false;
+is_exact_host(<<"*.", _/binary>>) -> false;
+is_exact_host(Host) -> is_binary(Host) andalso Host =/= <<>>.
 
 map_generic("*") -> '*';
 map_generic(<<"*">>) -> '*';
@@ -1353,6 +1418,69 @@ add_port(_, Hostname, Port) ->
 
 -ifdef(TEST).
 -include_lib("eunit/include/eunit.hrl").
+
+stopped_exact_host_test() ->
+    Table = ets:new(hosts, [set, private]),
+    Host = <<"billing.example.org">>,
+    Alias = <<"pay.example.org">>,
+    Wild = <<"*.example.org">>,
+    Sites = #{tenant => {running, [{<<"example.org">>, 1}, {Wild, 2}], false}},
+    Billing = fun(Status) ->
+        Sites#{billing => {Status, [{Host, 1}, {<<"PAY.example.org:443">>, 2}], true}}
+    end,
+    try
+        update_host_table(Table, Billing(running)),
+        ?assertEqual({ok, billing, Host}, match_site(Host, Table)),
+        lists:foreach(fun(Status) ->
+            update_host_table(Table, Billing(Status)),
+            ?assertEqual(undefined, get_site_for_url(<<"https://billing.example.org/">>, Table)),
+            ?assertEqual({ok, tenant, Wild}, match_site(<<"shop.example.org">>, Table)),
+            lists:foreach(fun(H) ->
+                ?assertEqual(undefined, match_site(H, Table)),
+                lists:foreach(fun(Protocol) ->
+                    Req = #dispatch{host = H, protocol = Protocol},
+                    ?assertMatch(#stop_request{status = 503, is_static = true},
+                        dispatch_host(lookup_host(Table, H), Req, undefined, undefined))
+                end, [http, https])
+            end, [Host, Alias])
+        end, [stopped, removing]),
+        % A live exact mapping still wins when two sites share an alias.
+        update_host_table(Table, (Billing(stopped))#{other => {running, [{Alias, 1}], false}}),
+        ?assertEqual({ok, other, Alias}, match_site(Alias, Table)),
+        update_host_table(Table, Billing(running)),
+        ?assertEqual({ok, billing, Alias}, match_site(Alias, Table)),
+        update_host_table(Table, Sites),
+        ?assertEqual({ok, tenant, Wild}, match_site(Host, Table))
+    after
+        ets:delete(Table)
+    end.
+
+wildcard_host_test() ->
+    Table = ets:new(hosts, [set, private]),
+    Exact = {<<"www.example.com">>, www, undefined},
+    Alias = {<<"*.example.com">>, tenants, undefined},
+    Redirect = {<<"*.shop.example.com">>, shop, <<"shop.example.com">>},
+    Fallback = {'*', fallback, undefined},
+    try
+        ets:insert(Table, [Exact, Alias, Redirect, Fallback]),
+        ?assertEqual({ok, www}, get_site_for_url(<<"https://WWW.example.com:8443/path">>, Table)),
+        ?assertEqual(undefined, get_site_for_url(<<"https://tenant.example.com/">>, Table)),
+        ?assertEqual(undefined, get_site_for_url(<<"//tenant.example.com/">>, Table)),
+        ?assertEqual(undefined, get_site_for_url(<<"https://*.example.com/">>, Table)),
+        ?assertEqual([Exact], lookup_host(Table, <<"www.example.com">>)),
+        ?assertEqual([Alias], lookup_host(Table, strip_port(<<"Tenant-1.Example.com:8443">>))),
+        ?assertEqual([Alias], lookup_host(Table, <<(binary:copy(<<"a">>, 63))/binary, ".example.com">>)),
+        ?assertEqual([Redirect], lookup_host(Table, <<"a.shop.example.com">>)),
+        ?assertEqual([Fallback], lookup_host(Table, '*')),
+        lists:foreach(
+            fun(Host) -> ?assertEqual([], lookup_host(Table, Host)) end,
+            [ <<"example.com">>, <<"a.b.example.com">>, <<"a.example.org">>,
+              <<"localhost">>, <<".example.com">>, <<"-a.example.com">>,
+              <<"a-.example.com">>, <<"a/b.example.com">>, undefined,
+              <<(binary:copy(<<"a">>, 64))/binary, ".example.com">> ])
+    after
+        ets:delete(Table)
+    end.
 
 invalid_path_test_() ->
     Controls = lists:seq(0, 31),

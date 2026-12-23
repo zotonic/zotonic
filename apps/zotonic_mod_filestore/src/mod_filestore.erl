@@ -492,6 +492,16 @@ observe_filestore(#filestore{action=exists, path=Path}, Context) ->
         {error, enoent} -> false;
         {error, _} = Error -> Error
     end;
+observe_filestore(#filestore{action=cafs_invalidate, path=Path}, Context) ->
+    case m_filestore:lookup(Path, Context) of
+        {ok, #{location := Location}} ->
+            lists:foreach(fun(Pid) ->
+                try z_file_entry:stop(Pid)
+                catch exit:_ -> ok end
+            end, m_cafs:readers(Path, Context)),
+            filezcache:delete(Location);
+        Error -> Error
+    end;
 observe_filestore(#filestore{action=lookup, path=Path, local_path=OptLocalPath}, Context) ->
     lookup(Path, OptLocalPath, Context);
 observe_filestore(#filestore{action=upload, path=Path, mime=undefined} = Upload, Context) ->
