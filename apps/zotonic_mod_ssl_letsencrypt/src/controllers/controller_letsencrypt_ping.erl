@@ -1,6 +1,6 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2016-2024 Marc Worrell
-%% @doc Return the current ping value to check if we are reachable
+%% @doc Return the site token used to check HTTP reachability.
 %% @end
 
 %% Copyright 2016-2024 Marc Worrell
@@ -19,14 +19,22 @@
 
 -module(controller_letsencrypt_ping).
 -moduledoc(#{
-    zotonic_keywords => ["reference", "operator", "controller", "tls_and_certificates", "http", "monitor"]
+    zotonic_keywords => [
+        "reference", "operator", "controller",
+        "tls_and_certificates", "http", "validate"
+    ]
 }).
 -moduledoc("
-Return the site's current Let's Encrypt reachability token as plain text.
+Return the site's current reachability token as plain text.
 
-The certificate workflow requests this GET endpoint to verify that the public
-hostname reaches the correct Zotonic site before starting an ACME challenge.
-The response is not cached or indexed.
+The `letsencrypt_ping` dispatch rule handles
+`GET /.zotonic/letsencrypt-self-ping`. The `is_letsencrypt_valid_hostname`
+filter requests this path over HTTP to check whether a hostname reaches
+the correct site. Responses are not cached or indexed.
+
+For example, to check reverse proxy routing, request
+`http://example.org/.zotonic/letsencrypt-self-ping` with the site's hostname.
+Names covered by a configured DNS-01 zone skip this check.
 ").
 -author("Marc Worrell <marc@worrell.nl>").
 

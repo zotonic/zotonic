@@ -1,3 +1,8 @@
+%% @author Guillaume Bour <guillaume@bour.cc>
+%% @copyright 2015-2026 Guillaume Bour, Marc Worrell
+%% @doc Validate certificate names, select ACME identifiers and encode protocol values.
+%% @end
+
 %% Copyright 2015-2026 Guillaume Bour, Marc Worrell
 %% 
 %% Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,6 +25,8 @@
     hexdigest/1, hashdigest/2,
     bin/1, str/1,
     sanitize_host/1,
+    identifiers/2,
+    check_san/1,
     check_host/1
 ]).
 
@@ -70,24 +77,15 @@ str(X) when is_binary(X); is_list(X) ->
 str(X) when is_integer(X) ->
     z_convert:to_list(X).
 
--spec sanitize_host(Host) -> Result when
-    Host :: binary(),
-    Result :: binary().
-sanitize_host(Host) ->
-    sanitize_host(Host, <<>>).
+-spec sanitize_host(binary()) -> binary().
+sanitize_host(Host) when is_binary(Host) ->
+    [Name | _] = binary:split(Host, <<":">>),
+    z_string:to_lower(Name).
 
--spec sanitize_host(Host, Acc) -> Result when
-    Host :: binary(),
-    Acc ::  binary(),
-    Result :: binary().
-sanitize_host(<<>>, Acc) -> Acc;
-sanitize_host(<<C, Rest/binary>>, Acc) when C >= $a, C =< $z -> sanitize_host(Rest, <<Acc/binary, C>>);
-sanitize_host(<<C, Rest/binary>>, Acc) when C >= $A, C =< $Z -> sanitize_host(Rest, <<Acc/binary, (C + 32)>>);
-sanitize_host(<<C, Rest/binary>>, Acc) when C >= $0, C =< $9 -> sanitize_host(Rest, <<Acc/binary, C>>);
-sanitize_host(<<$-, Rest/binary>>, Acc) -> sanitize_host(Rest, <<Acc/binary, $->>);
-sanitize_host(<<$., Rest/binary>>, Acc) -> sanitize_host(Rest, <<Acc/binary, $.>>);
-sanitize_host(<<$:, _/binary>>, Acc) -> Acc;
-sanitize_host(<<_, Rest/binary>>, Acc) -> sanitize_host(Rest, <<Acc/binary, $->>).
+-spec check_san(binary() | string()) -> boolean().
+check_san(<<"*.", Domain/binary>>) -> check_host(Domain);
+check_san(Host) when is_list(Host) -> check_san(z_convert:to_binary(Host));
+check_san(Host) -> check_host(Host).
 
 -spec check_host(Host) -> Result when
     Host :: binary() | string(),
@@ -97,8 +95,22 @@ check_host(Host) when is_list(Host) ->
         B when is_binary(B) -> check_host(B);
         _ -> false
     end;
-check_host(Host) when is_binary(Host) ->
-    case re:run(Host, "^([a-z0-9\\-]+\\.)+[a-z][a-z]+$", [{capture, none}]) of
-        match -> true;
-        nomatch -> false
+check_host(Host) when is_binary(Host), byte_size(Host) =< 253 ->
+    re:run(Host, <<"^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}\\z">>,
+        [{capture, none}]) =:= match;
+check_host(_) -> false.
+
+%% Let's Encrypt rejects a concrete identifier covered by a wildcard in the
+%% same order. Use this same list for the order and the CSR, including its CN.
+-spec identifiers(binary() | string(), list()) -> [binary()].
+identifiers(Primary, SANs) ->
+    Names = lists:uniq([bin(Primary) | [bin(S) || S <- SANs]]),
+    Suffixes = [Suffix || <<"*.", Suffix/binary>> <- Names],
+    [Name || Name <- Names, not covered(Name, Suffixes)].
+
+covered(<<"*.", _/binary>>, _) -> false;
+covered(Name, Suffixes) ->
+    case binary:split(Name, <<".">>) of
+        [_, Suffix] -> lists:member(Suffix, Suffixes);
+        _ -> false
     end.

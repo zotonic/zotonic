@@ -3,7 +3,7 @@
     {vsn, {file, "../../VERSION"}},
     {registered, []},
     {applications, [
-        kernel, stdlib, crypto,
+        kernel, stdlib, crypto, inets, ssl, public_key, tls_certificate_check, xmerl,
         zotonic_ssl, zotonic_core,
         jsx
     ]},

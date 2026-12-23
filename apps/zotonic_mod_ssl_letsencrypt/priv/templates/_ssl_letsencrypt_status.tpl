@@ -19,6 +19,14 @@
         </div>
     {% endif %}
 
+    {% if status.omitted_san %}
+        <p class="alert alert-warning">
+            {_ These names were omitted from the renewal request because an alias or DNS configuration was missing. _}
+            {% for name in status.omitted_san %}<strong>{{ name|escape }}</strong>{% if not forloop.last %}, {% endif %}{% endfor %}
+            {_ Restore the configuration and request a new certificate to cover these names. _}
+        </p>
+    {% endif %}
+
     {% if status.cert_is_valid %}
         <p>{_ There is a certificate with the following details: _}</p>
 
@@ -61,22 +69,28 @@
         <p>{_ There is no certificate from Let’s Encrypt. You can request one with the form. _}</p>
     {% endif %}
 
-    {% if m.acl.use.mod_admin_config %}
-        {% if m.sysconfig.port /= 80 %}
+    {% if status.dns_config_error %}
+        {% include "_ssl_letsencrypt_dns_config_error.tpl" %}
+    {% elseif m.acl.use.mod_admin_config %}
+        {% if m.acl.is_admin %}
+            {% include "_admin_ssl_letsencrypt_dns.tpl" routes=status.dns_routes test=status.dns_test %}
+        {% endif %}
+
+        {% if not status.dns_primary and m.sysconfig.port /= 80 %}
             <p class="alert alert-danger">
                 {_ The port for HTTP requests must be 80, it is now _} {{ m.sysconfig.port }}<br>
                 {_ You can change this by setting <tt>port</tt> in the <tt>zotonic.config</tt> configuration file. _}
             </p>
         {% endif %}
 
-        {% if m.sysconfig.ssl_port /= 443 %}
+        {% if not status.dns_primary and m.sysconfig.ssl_port /= 443 %}
             <p class="alert alert-danger">
                 {_ The port for HTTPS requests must be 443, it is now _} {{ m.sysconfig.ssl_port }}<br>
                 {_ You can change this by setting <tt>ssl_port</tt> in the <tt>zotonic.config</tt> configuration file. _}
             </p>
         {% endif %}
 
-        {% if m.sysconfig.port == 80 and m.sysconfig.ssl_port == 443 %}
+        {% if status.dns_primary or (m.sysconfig.port == 80 and m.sysconfig.ssl_port == 443) %}
             {% if status.request_status != `requesting` %}
                 {% lazy template="_admin_ssl_letsencrypt_form.tpl" %}
             {% endif %}

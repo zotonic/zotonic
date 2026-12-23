@@ -1,3 +1,8 @@
+%% @author Guillaume Bour <guillaume@bour.cc>
+%% @copyright 2015-2020 Guillaume Bour
+%% @doc Send ACME requests and decode account, order and challenge responses.
+%% @end
+
 %% Copyright 2015-2020 Guillaume Bour
 %% 
 %% Licensed under the Apache License, Version 2.0 (the "License");
