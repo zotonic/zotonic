@@ -60,6 +60,8 @@ jobs:
         run: sh docker/install-xberg.sh
       - name: Compile
         run: make
+      - name: Test Git dependency bootstrap
+        run: make test-zotonic-deps
       - name: Check addsite launcher directory handoff
         run: python3 .github/scripts/test_addsite_launcher.py
       - name: Test

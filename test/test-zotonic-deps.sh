@@ -1,5 +1,5 @@
 #!/bin/sh
-# Offline integration tests. Run from the checkout with tools/test-zotonic-deps.sh.
+# Offline integration tests. Run with make test-zotonic-deps.
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 rebar=${REBAR:-"$root/rebar3"}
@@ -7,6 +7,7 @@ tmp=$(mktemp -d "${TMPDIR:-/tmp}/zotonic-deps.XXXXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_ALLOW_PROTOCOL=file
+export ZOTONIC_ALLOW_FILE_DEPS=1
 unset ZOTONIC_APPS ZOTONIC_SKIP_GIT_DEPS
 
 app() {
@@ -41,6 +42,64 @@ mkdir apps/zotonic_core/include
 echo '-define(VALUE, ok).' > apps/zotonic_core/include/zotonic.hrl
 app apps_user/sites/apps/site site ,zotonic_core
 site=apps_user/sites/apps/site/rebar.config
+# Exercise the transport policy without network access. The inherited
+# GIT_ALLOW_PROTOCOL=file also prevents the accepted network URLs from fetching.
+(
+    unset ZOTONIC_ALLOW_FILE_DEPS
+    for url in 'file:///local/repo' '/local/repo' '../repo' 'git://example.org/repo' \
+        'http://example.org/repo' 'other::repo' 'https://user:secret@example.org/repo' \
+        'ssh://user:secret@example.org/repo' 'https://example.org/repo\nother'; do
+        printf '{deps,[{bad,{git,"%s"}}]}.\n' "$url" > "$site"
+        expect_failure 'Invalid or disallowed Git URL' "$deps"
+        if grep -q secret output; then exit 1; fi
+    done
+    for url in https://example.invalid/repo ssh://git@example.invalid:2222/repo git@example.invalid:org/repo; do
+        printf '{deps,[{bad,{git,"%s"}}]}.\n' "$url" > "$site"
+        expect_failure 'No allowed Git transports' "$deps"
+    done
+)
+
+# A downloaded application cannot opt into a different transport.
+app repos/indirect indirect
+echo '{deps,[{bad,{git,"http://example.invalid/repo"}}]}.' > repos/indirect/rebar.config
+repo repos/indirect
+echo "{deps,[{indirect,{git,\"file://$tmp/repos/indirect\"}}]}." > "$site"
+expect_failure 'Invalid or disallowed Git URL' "$deps"
+test ! -e apps_user/indirect
+
+app repos/named named
+repo repos/named
+git -C repos/named branch master
+git -C repos/named branch release
+git -C repos/named -c user.name=test -c user.email=test@example.org tag -a release -m release
+git -C repos/named -c user.name=test -c user.email=test@example.org commit -qm later --allow-empty
+named="file://$tmp/repos/named"
+(
+    echo "{deps,[{named,{git,\"$named\"}}]}." > "$site"
+    export GIT_CONFIG_GLOBAL="$tmp/policy"
+    git config --global protocol.file.allow never
+    expect_failure 'No allowed Git transports' "$deps"
+)
+# An annotated tag object ID is not a commit ID, even though Git can peel it.
+tag_id=$(git -C repos/named rev-parse refs/tags/release)
+echo "{deps,[{named,{git,\"$named\",{ref,\"$tag_id\"}}}]}." > "$site"
+expect_failure 'Git commit does not match' "$deps"
+for rev in '{branch,"-bad"}' '{ref,"master~1"}' '{tag,"release^"}' '{tag,""}' '{ref,42}' '{branch,"bad..name"}'; do
+    printf '{deps,[{named,{git,"%s",%s}}]}.\n' "$named" "$rev" > "$site"
+    expect_failure 'Invalid Git revision' "$deps"
+done
+echo "{deps,[{named,{git,\"$named\",{ref,\"release\"}}}]}." > "$site"
+expect_failure 'Ambiguous Git ref' "$deps"
+echo "{deps,[{named,{git,\"$named\",{tag,\"master\"}}}]}." > "$site"
+expect_failure 'Unknown Git ref' "$deps"
+test ! -e apps_user/named
+for rev in '{ref,"master"}' '{tag,"release"}'; do
+    printf '{deps,[{named,{git,"%s",%s}}]}.\n' "$named" "$rev" > "$site"
+    "$deps"
+    test "$(git -C apps_user/named rev-parse HEAD)" = "$(git -C repos/named rev-parse master)"
+    mv apps_user/named "$(mktemp -d "$tmp/verified.XXXXXXXX")/"
+done
+
 # git_subdir can point outside the conventional apps/* layout.
 app repos/helper helper
 repo repos/helper
@@ -143,6 +202,8 @@ echo "{deps,[{middle,{git,\"file://$tmp/repos/middle\"}}]}." > repos/leaf/rebar.
 repo repos/leaf
 sha=$(git -C repos/leaf rev-parse HEAD)
 git -C repos/leaf -c user.name=test -c user.email=test@example.org commit -qm later --allow-empty
+# A branch named after the pinned object must never override the pin.
+git -C repos/leaf branch "$sha"
 leaf="{leaf,{git,\"file://$tmp/repos/leaf\",{ref,\"$sha\"}}}"
 echo "{deps,[$leaf]}." > repos/bundle/apps/left/rebar.config
 echo "{deps,[$leaf]}." > repos/bundle/apps/right/rebar.config
@@ -170,11 +231,11 @@ grep -q 'parent/rebar.config' output
 grep -q "$site" output
 test ! -e apps_user/parent
 test ! -e apps_user/child
-echo '{deps,[{bad,{git,"one"}},{bad,{git,"two"}}]}.' > "$site"
+echo '{deps,[{bad,{git,"https://example.invalid/one"}},{bad,{git,"https://example.invalid/two"}}]}.' > "$site"
 expect_failure 'Conflicting Git dependencies for bad' "$deps"
 echo "{deps,[{bad,{git,\"file://$tmp/repos/child\"}}]}." > "$site"
 expect_failure 'does not provide bad' "$deps"
-echo '{deps,[{bad,{git,"missing"}}]}.' > "$site"
+echo "{deps,[{bad,{git,\"file://$tmp/repos/missing\"}}]}." > "$site"
 expect_failure 'git exited' "$deps"
 test ! -e apps_user/bad
 ln -s missing apps_user/bad

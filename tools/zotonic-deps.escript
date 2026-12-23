@@ -3,6 +3,7 @@
 %% Run from the umbrella root before Rebar3 discovers project applications.
 %% Read only static deps. Never execute configuration scripts in downloaded repos.
 %% Existing apps always win. Missing apps are cloned once, without pulls or locks.
+%% Set ZOTONIC_ALLOW_FILE_DEPS=1 only for trusted local file:// fixtures.
 %% ZOTONIC_SKIP_GIT_DEPS=1 bypasses automatic invocation from rebar.config.script.
 -mode(compile).
 
@@ -31,6 +32,7 @@ ensure_apps(Dirs) ->
     case requests(Apps, Local) of
         {_, []} -> ok;
         {Known, Pending} ->
+            configure_git(),
             %% Keep incomplete repositories outside both project discovery patterns.
             Stage = filename:join("apps_user", ".zotonic-deps-" ++
                 integer_to_list(rand:uniform(1 bsl 64), 16)),
@@ -91,17 +93,77 @@ register_request(Name, {Url, Ref, Subdir} = Spec, File, {Known, Pending} = State
             fail("Conflicting Git dependencies for ~p in ~ts and ~ts (~ts)",
                 [Name, Other, File, Reason]);
         #{} ->
+            validate_url(Url),
             {Known#{Name => {Spec, File}}, [Name | Pending]}
     end.
 
-revision({ref, [$- | _] = Ref}) -> fail("Invalid Git ref ~p", [Ref]);
-revision({ref, Ref}) -> {ref, Ref};
-revision({branch, Branch}) -> {branch, Branch};
-revision({tag, Tag}) -> {tag, Tag};
 revision(default) -> default;
 revision("") -> default;
 revision(Ref) when is_list(Ref) -> revision({ref, Ref});
-revision(Ref) -> fail("Unsupported Git revision ~p", [Ref]).
+revision({Kind, Name}) when Kind =:= ref; Kind =:= tag; Kind =:= branch ->
+    case valid_string(Name) andalso hd(Name) =/= $- of
+        true -> {Kind, Name};
+        false -> fail("Invalid Git revision", [])
+    end;
+revision(_) -> fail("Invalid Git revision", []).
+
+valid_string([_ | _] = S) ->
+    io_lib:printable_unicode_list(S) andalso
+        lists:all(fun(C) -> C > 32 andalso C =/= 127 end, S);
+valid_string(_) -> false.
+
+%% Restrict both the spelling of the URL and Git's effective transport after
+%% any url.*.insteadOf rewrites. Never include a rejected URL in diagnostics.
+validate_url(Url) ->
+    Host = "(?:[A-Za-z0-9][A-Za-z0-9._-]*|\\[[0-9a-fA-F:]+\\])",
+    User = "[A-Za-z0-9_][A-Za-z0-9_.-]*@",
+    Remote = "(?:(?:https://|ssh://(?:" ++ User ++ ")?)" ++ Host ++
+        "(?::[0-9]+)?/|" ++ User ++ Host ++ ":)",
+    case valid_string(Url) andalso
+         (matches(Url, Remote ++ "[A-Za-z0-9_./~+%-]+") orelse
+          (allow_file() andalso matches(Url, "file:///[^?#]+"))) of
+        true -> ok;
+        false -> fail("Invalid or disallowed Git URL", [])
+    end.
+
+matches(Text, Pattern) ->
+    re:run(Text, "\\A(?:" ++ Pattern ++ ")\\z", [unicode, {capture, none}]) =:= match.
+
+allow_file() ->
+    os:getenv("ZOTONIC_ALLOW_FILE_DEPS") =:= "1".
+
+%% GIT_ALLOW_PROTOCOL overrides protocol.*.allow. Retain stricter local
+%% policies as well as constraints inherited from the parent process.
+configure_git() ->
+    Allowed = case allow_file() of
+        true -> ["https", "ssh", "file"];
+        false -> ["https", "ssh"]
+    end,
+    Inherited = case os:getenv("GIT_ALLOW_PROTOCOL") of
+        false -> Allowed;
+        List -> string:split(List, ":", all)
+    end,
+    Policy = protocol_policy(),
+    Default = maps:get("protocol.allow", Policy, "always"),
+    Protocols = [P || P <- Allowed, lists:member(P, Inherited),
+        maps:get("protocol." ++ P ++ ".allow", Policy, Default) =:= "always"],
+    case Protocols of
+        [] -> fail("No allowed Git transports", []);
+        _ ->
+            true = os:putenv("GIT_ALLOW_PROTOCOL", string:join(Protocols, ":")),
+            true = os:putenv("GIT_PROTOCOL_FROM_USER", "0")
+    end.
+
+protocol_policy() ->
+    Pattern = "^protocol([.](file|ssh|https))?[.]allow$",
+    case git_result(["config", "--get-regexp", Pattern]) of
+        {0, Output} ->
+            maps:from_list([{Key, string:lowercase(Value)}
+                || Line <- string:split(Output, "\n", all),
+                   [Key, Value] <- [string:split(Line, " ")]]);
+        {1, _} -> #{};
+        _ -> fail("Cannot read Git protocol policy", [])
+    end.
 
 %% Scan each new checkout once. The graph is complete when no requests remain.
 resolve([], _, _, Clones) ->
@@ -171,42 +233,99 @@ install({Dir, Dest}) ->
 clone(Dir, Url, Rev) ->
     Options = case Rev of
         default -> [];
-        {branch, Branch} -> ["--branch", Branch];
-        _ -> ["--no-checkout"]
+        {branch, Branch} ->
+            validate_name(Branch),
+            ["--branch", Branch];
+        {_, Name} ->
+            validate_name(Name),
+            []
     end,
-    git(["clone", "--quiet"] ++ Options ++ ["--", Url, Dir]),
-    case Rev of
-        default -> ok;
-        {branch, Name} ->
-            %% Git clone --branch also accepts tags.
-            git(["-C", Dir, "show-ref", "--verify", "--quiet", "refs/heads/" ++ Name]);
-        {tag, Tag} -> checkout(Dir, "refs/tags/" ++ Tag);
-        {ref, Ref} ->
-            %% A named ref may only exist as a remote tracking branch.
-            Remote = "refs/remotes/origin/" ++ Ref,
-            case git_status(["-C", Dir, "show-ref", "--verify", "--quiet", Remote]) of
-                0 -> checkout(Dir, Remote);
-                _ -> checkout(Dir, Ref)
+    git(["clone", "--quiet", "--no-checkout", "--origin", "origin"] ++ Options ++ ["--", Url, Dir]),
+    Commit = resolve_commit(Dir, Rev),
+    %% Keep tracking branches attached. Only immutable IDs reach checkout
+    %% as revisions, even for declarations naming branches or annotated tags.
+    Checkout = case Rev of
+        default -> [Commit, "--", "."];
+        {branch, _} -> [Commit, "--", "."];
+        _ -> ["--detach", Commit, "--"]
+    end,
+    git(["-C", Dir, "checkout", "--quiet"] ++ Checkout),
+    case git(["-C", Dir, "rev-parse", "--verify", "HEAD"]) of
+        Commit -> ok;
+        _ -> fail("Git checkout did not match the requested commit", [])
+    end.
+
+validate_name(Name) ->
+    case git_result(["check-ref-format", "refs/heads/" ++ Name]) of
+        {0, _} -> ok;
+        _ -> fail("Invalid Git revision", [])
+    end.
+
+resolve_commit(Dir, default) -> commit(Dir, "HEAD");
+resolve_commit(Dir, {branch, Name}) -> named_commit(Dir, "refs/heads/" ++ Name);
+resolve_commit(Dir, {tag, Name}) -> named_commit(Dir, "refs/tags/" ++ Name);
+resolve_commit(Dir, {ref, "refs/heads/" ++ Name}) ->
+    named_commit(Dir, "refs/remotes/origin/" ++ Name);
+resolve_commit(Dir, {ref, "refs/tags/" ++ Name}) ->
+    named_commit(Dir, "refs/tags/" ++ Name);
+resolve_commit(Dir, {ref, Ref}) ->
+    case matches(Ref, "[0-9a-fA-F]{40}|[0-9a-fA-F]{64}") of
+        true ->
+            %% Never let a branch of the same name shadow a pinned commit.
+            Pin = string:lowercase(Ref),
+            case commit(Dir, Pin) of
+                Pin -> Pin;
+                _ -> fail("Git commit does not match the requested ID", [])
+            end;
+        false ->
+            Branch = exact_ref(Dir, "refs/remotes/origin/" ++ Ref),
+            Tag = exact_ref(Dir, "refs/tags/" ++ Ref),
+            case {Branch, Tag} of
+                {undefined, undefined} -> fail("Unknown Git ref ~ts", [Ref]);
+                {undefined, Id} -> commit(Dir, Id);
+                {Id, undefined} -> commit(Dir, Id);
+                _ -> fail("Ambiguous Git ref ~ts, specify branch or tag", [Ref])
             end
     end.
 
-checkout(Dir, Ref) ->
-    git(["-C", Dir, "checkout", "--quiet", "--detach", Ref, "--"]).
-
-git(Args) ->
-    case git_status(Args) of
-        0 -> ok;
-        Code -> fail("git exited with status ~p", [Code])
+named_commit(Dir, Ref) ->
+    case exact_ref(Dir, Ref) of
+        undefined -> fail("Unknown Git ref ~ts", [Ref]);
+        Id -> commit(Dir, Id)
     end.
 
-git_status(Args) ->
+exact_ref(Dir, Ref) ->
+    Args = ["-C", Dir, "show-ref", "--verify"],
+    case git_result(Args ++ ["--quiet", "--", Ref]) of
+        {0, _} -> git(Args ++ ["--hash", "--", Ref]);
+        {1, _} -> undefined;
+        _ -> fail("Cannot verify Git ref ~ts", [Ref])
+    end.
+
+commit(Dir, Id) ->
+    git(["-C", Dir, "rev-parse", "--verify", "--end-of-options", Id ++ "^{commit}"]).
+
+git(Args) ->
+    case git_result(Args) of
+        {0, Output} -> Output;
+        {Code, _} -> fail("git exited with status ~p", [Code])
+    end.
+
+git_result(Args) ->
     case os:find_executable("git") of
         false -> fail("Git executable not found", []);
         Git ->
-            Port = open_port({spawn_executable, Git}, [{args, Args}, exit_status, nouse_stdio]),
-            receive
-                {Port, {exit_status, Code}} -> Code
-            end
+            Port = open_port({spawn_executable, Git}, [
+                {args, Args}, exit_status, binary
+            ]),
+            git_output(Port, [])
+    end.
+
+git_output(Port, Acc) ->
+    receive
+        {Port, {data, Data}} -> git_output(Port, [Data | Acc]);
+        {Port, {exit_status, Code}} ->
+            {Code, string:trim(binary_to_list(iolist_to_binary(lists:reverse(Acc))))}
     end.
 
 fail(Format, Args) ->
