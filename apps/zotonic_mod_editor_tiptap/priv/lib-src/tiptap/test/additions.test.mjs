@@ -13,6 +13,9 @@ const profilesScript = profilesTemplate.replace(/{#[\s\S]*?#}/g, '').replace(/{%
 const parsing = new JSDOM('');
 globalThis.document = parsing.window.document;
 globalThis.NodeFilter = parsing.window.NodeFilter;
+if (typeof globalThis.navigator === 'undefined') {
+    globalThis.navigator = parsing.window.navigator;
+}
 
 // Compares HTML regardless of attribute order and style punctuation.
 function normalize(html) {
