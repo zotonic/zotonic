@@ -251,7 +251,9 @@ inwx_call(Method, Params, #{<<"username">> := User, <<"password">> := Password})
     try
         #{<<"code">> := 1000} = request(post, Url, Session, #{method => Method, params => Params})
     after
-        catch request(post, Url, Session, #{method => <<"account.logout">>, params => #{}})
+        % A logout failure must not mask a successful record creation or deletion.
+        try request(post, Url, Session, #{method => <<"account.logout">>, params => #{}})
+        catch _:_ -> ok end
     end.
 
 bearer(Token) ->

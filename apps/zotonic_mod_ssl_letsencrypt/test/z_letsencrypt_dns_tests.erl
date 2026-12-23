@@ -272,7 +272,7 @@ providers() ->
         ?assertEqual([delete, create], erase(digitalocean)),
         ?assertEqual([refresh, delete, refresh, create], erase(ovh)),
         ?assertEqual([<<"remove">>, <<"add">>], erase(openprovider)),
-        ?assertEqual([delete, create], erase(inwx)),
+        ?assertEqual([logout, delete, logout, create], erase(inwx)),
         ?assert(meck:validate(httpc))
     after
         meck:unload([z_letsencrypt_dns_config, httpc])
@@ -342,7 +342,9 @@ api(post, {"https://api.domrobot.com/jsonrpc/", Headers, _, Body}) ->
                     #{<<"id">> := 123} = Params,
                     track(inwx, delete),
                     #{code => 1000};
-                <<"account.logout">> -> #{code => 1000}
+                <<"account.logout">> ->
+                    track(inwx, logout),
+                    meck:exception(error, timeout)
             end
     end;
 api(post, {"https://api.transip.nl/v6/auth", [{"Signature", _}], _, _}) ->

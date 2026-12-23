@@ -87,7 +87,10 @@ issue(Hostname, CertOpts, LetsOpts) ->
         {ok, Pid} ->
             try z_letsencrypt:make_cert(Hostname, CertOpts)
             catch _:_ -> {error, acme_failed}
-            after catch gen_statem:stop(Pid) end;
+            after
+                try gen_statem:stop(Pid)
+                catch exit:_ -> ok end
+            end;
         {error, _} -> {error, acme_start_failed}
     end.
 
