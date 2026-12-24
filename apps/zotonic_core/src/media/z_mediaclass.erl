@@ -274,7 +274,7 @@ handle_call(Message, _From, State) ->
 
 -spec handle_cast(term(), term()) ->
     {noreply, term()} | {noreply, term(), timeout() | hibernate} |
-    {stop, term(), term()} | {stop, term(), term(), timeout() | hibernate}.
+    {stop, term(), term()}.
 %%                                  {noreply, State, Timeout} |
 %%                                  {stop, Reason, State}
 handle_cast(module_reindexed, State) ->
@@ -282,7 +282,7 @@ handle_cast(module_reindexed, State) ->
 
 %% @doc Trap unknown casts
 handle_cast(Message, State) ->
-    {stop, {unknown_cast, Message}, State, ?RESCAN_PERIOD}.
+    {stop, {unknown_cast, Message}, State}.
 
 -spec handle_info(term(), term()) -> {noreply, term()} | {noreply, term(), timeout() | hibernate} | {stop, term(), term()}.
 %%                                       {noreply, State, Timeout} |
