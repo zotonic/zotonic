@@ -258,7 +258,11 @@ maybe_schedule_dependent_check(Id, Delay, Context) when is_integer(Id) ->
             case m_edge:has_dependency_subjects(Id, Context) of
                 true -> ok;
                 false ->
-                    case z_pivot_rsc:insert_task_after(Delay, ?MODULE, delete_if_unconnected, Key, [Id], Context) of
+                    %% Resource creation can still hold an open transaction.
+                    %% Queue cleanup on that connection without waiting for the pivot server.
+                    case z_pivot_rsc:insert_task_after_transaction(
+                        Delay, ?MODULE, delete_if_unconnected, Key, [Id], Context)
+                    of
                         {ok, _} -> ok;
                         {error, _} = Error -> Error
                     end
