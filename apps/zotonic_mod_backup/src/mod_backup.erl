@@ -700,7 +700,7 @@ handle_call(download_backup, _From, #state{ is_env_backup = true } = State) ->
         false -> {reply, {error, not_started}, State1}
     end;
 handle_call(download_backup, _From, #state{} = State) ->
-    {noreply, {error, not_env_backup}, State};
+    {reply, {error, not_env_backup}, State};
 
 %% @doc Trap unknown calls
 handle_call(Message, _From, #state{} = State) ->
