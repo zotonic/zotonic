@@ -235,7 +235,7 @@ legacy(Context) ->
     case filestore_config:credentials(Context) of
         #{username := K, password := P} = Cred when K =/= <<>>, P =/= <<>>, Url =/= <<>> ->
             #filestore_credentials{service = filestore_config:service(Context),
-                                   service_url = Url, credentials = Cred};
+                                   service_url = Url, location = Url, credentials = Cred};
         _ -> undefined
     end.
 
@@ -244,7 +244,7 @@ credentials(#{<<"service">> := Service, <<"url">> := Url,
               <<"read">> := Read, <<"upload">> := Upload, <<"delete">> := Delete}, Context) ->
     C = filestore_config:credentials(Service, Key, Secret, Region, filestore_config:tls_options(Context)),
     Locked = filestore_config:is_read_only(Context),
-    #filestore_credentials{service = Service, service_url = Url,
+    #filestore_credentials{service = Service, service_url = Url, location = Url,
         credentials = C#{allow_read => Read, allow_upload => Upload, allow_delete => Delete,
                          is_read_only => Locked orelse not (Upload orelse Delete)}}.
 

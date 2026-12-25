@@ -1240,7 +1240,7 @@ has_location(Root, Context) ->
 -spec move_range(Service, Root, Context) -> {integer(), integer()} when
     Service :: binary(), Root :: binary(), Context :: z:context().
 move_range(Service, Root, Context) ->
-    z_db:q_row("select count(*), coalesce(max(id), 0) from filestore
+    {_, _} = z_db:q_row("select count(*), coalesce(max(id), 0) from filestore
         where service=$1 and starts_with(location, $2) and not is_deleted",
         [Service, <<Root/binary, "/">>], Context).
 

@@ -29,7 +29,7 @@ snapshot(File, Site) ->
             end
         end, mnesia:dirty_all_keys(email_queue)),
         ok = file:write(F, <<0:64>>),
-        file:sync(F)
+        ok = file:sync(F)
     after
         ok = file:close(F)
     end.
@@ -140,7 +140,7 @@ retire(File, Site) ->
 sync_queue() ->
     case mnesia:table_info(email_queue, storage_type) of
         ram_copies -> ok;
-        _ -> mnesia:sync_log()
+        _ -> ok = mnesia:sync_log()
     end.
 
 transaction(Fun) ->

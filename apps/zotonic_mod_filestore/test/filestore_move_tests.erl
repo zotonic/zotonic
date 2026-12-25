@@ -19,7 +19,8 @@ move() ->
         meck:expect(filestore_config, is_read_only, fun(_) -> false end),
         meck:expect(filestore_config, delete_interval, fun(_) -> <<"0">> end),
         meck:expect(filestore_locations, by_name, fun(Name, _) ->
-            #filestore_credentials{service = <<"s3">>, service_url = <<"https://test.invalid/", Name/binary>>,
+            Root = <<"https://test.invalid/", Name/binary>>,
+            #filestore_credentials{service = <<"s3">>, service_url = Root, location = Root,
                 credentials = #{allow_read => true, allow_upload => Name =:= <<"b">>,
                                 allow_delete => Name =:= <<"a">>}}
         end),
