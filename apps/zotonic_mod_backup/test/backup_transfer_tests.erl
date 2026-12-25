@@ -82,6 +82,7 @@ copy_test_() ->
                 ok
             end),
             meck:expect(backup_config, has_remote_media, fun(_) -> false end),
+            lost_claim(),
             run_copy(normal),
             ?assertEqual(safety, receive A -> A after 1000 -> timeout end),
             ?assertEqual(restore, receive B -> B after 1000 -> timeout end),
@@ -106,6 +107,7 @@ copy_test_() ->
             ?assertEqual(1, meck:num_calls(backup_restore, restore_transfer, ['_', '_', production, move, '_'])),
             ?assertEqual(1, meck:num_calls(backup_restore, restore_transfer, ['_', '_', production, move_keep_storage, '_'])),
             run_transfer(move, cancel),
+            run_transfer(move, interrupted_restore),
             ok = file:delete(filename:join(Dir, <<"original.jpg">>)),
             ok = file:del_dir(Dest),
             ?assertEqual({ok, ["maintenance"]}, file:list_dir(Dir))
@@ -243,6 +245,18 @@ assert_mail(Owner) ->
 
 run_copy(Expected) -> run_transfer(copy, Expected).
 
+%% The destination may never receive the session. A claim alone cannot
+%% take the source out of service or prepare a snapshot.
+lost_claim() ->
+    Source = #context{site=source},
+    Token = binary:copy(<<"a">>, 64),
+    {ok, Server} = backup_transfer_source:start_link(Token, move, Source),
+    #{session := Session} = backup_transfer_source:request(<<"claim-move-v4">>, Token, Source),
+    ?assertMatch(#{manifest := claimed}, sys:get_state(Server)),
+    ?assertEqual(normal, z_maintenance:state(source)),
+    ?assertEqual(denied, backup_transfer_source:request(<<"database">>, Session, Source)),
+    ok = gen_server:stop(Server).
+
 run_transfer(Mode, Expected) ->
     {SourceMode, Prefix, WrongClaim, WrongMode} = case Mode of
         copy -> {copy, <<>>, <<"claim-move-v4">>, move};
@@ -294,7 +308,7 @@ run_transfer(Mode, Expected) ->
             backup_transfer:start({pull, Link, WrongMode}, <<"destination-1">>, #context{site=destination})),
         {ok, Pid, Pid} = backup_transfer:start({pull, Link, Mode}, <<"destination-1">>, #context{site=destination}),
         Mon = monitor(process, Pid),
-        receive {'DOWN', Mon, process, Pid, Result} -> ?assertEqual(case Expected of cancel -> normal; _ -> Expected end, Result) after 8000 -> error(timeout) end,
+        receive {'DOWN', Mon, process, Pid, Result} -> ?assertEqual(case Expected of cancel -> normal; interrupted_restore -> normal; _ -> Expected end, Result) after 8000 -> error(timeout) end,
         receive {'DOWN', Ref, process, Server, normal} -> ok after 1000 -> error(source_timeout) end,
         %% Download and restore never transfer delivery ownership.
         assert_mail(source),
@@ -318,13 +332,27 @@ run_transfer(Mode, Expected) ->
                 %% A damaged download must still allow the operator to cancel.
                 case Expected of
                     cancel -> damaged_spool();
+                    interrupted_restore ->
+                        H = z_maintenance:hold(transfer, destination),
+                        ok = z_maintenance:change(transfer, H, H#{phase => <<"restoring">>, mode => offline}, destination),
+                        Name = z_utils:name_for_site(backup_transfer, destination),
+                        Worker = spawn(fun() -> receive stop -> ok end end),
+                        true = register(Name, Worker),
+                        ?assertNot(backup_handover:can_cancel(destination)),
+                        ?assertEqual({error, invalid_phase}, backup_handover:decide(cancel, destination)),
+                        ?assertEqual({error, transfer_in_progress}, backup_handover:recover(destination)),
+                        WRef = monitor(process, Worker),
+                        Worker ! stop,
+                        receive {'DOWN', WRef, process, Worker, normal} -> ok after 1000 -> error(worker_timeout) end;
                     _ -> ok
                 end,
+                ?assert(backup_handover:can_cancel(destination)),
                 %% Simulate a source restart with volatile queue storage.
                 mnesia:dirty_delete(email_queue, <<"retry">>),
                 ?assertEqual({error, handover_failed}, backup_handover:decide(cancel, destination)),
                 ?assertEqual({error, invalid_phase}, backup_handover:decide(complete, destination)),
                 assert_mail(source),
+                ?assertEqual({error, retry_cancellation}, backup_handover:recover(destination)),
                 ok = backup_handover:decide(cancel, destination),
                 ?assertEqual(normal, z_maintenance:state(source)),
                 ?assertEqual(offline, z_maintenance:state(destination)),

@@ -18,7 +18,7 @@ check_options(Side, Policy, C) ->
         true ->
             try
                 lists:foreach(fun({_, P}) ->
-                    Exists = regular(P),
+                    Exists = regular(safe_path(P)),
                     true = Exists orelse Side =:= destination
                 end, paths(extra, Side, C))
             catch _:_ -> {error, invalid_security_files} end
@@ -65,7 +65,8 @@ action(Group) -> <<"security-", (atom_to_binary(Group))/binary>>.
 %% A site can have no certificates or only one of the two TLS providers.
 read_group(Group, C) ->
     Paths = paths(Group, source, C),
-    Files = lists:filtermap(fun({Key, Path}) ->
+    Files = lists:filtermap(fun({Key, Ref}) ->
+        Path = safe_path(Ref),
         case regular(Path) of
             true ->
                 {ok, Data} = file:read_file(Path),
@@ -103,14 +104,15 @@ download(_, _, _, _, _) -> {[], []}.
 
 matches(dkim, #{<<"mail">> := M}, #{<<"mail">> := M}) when is_binary(M), M =/= <<>> -> true;
 matches(dkim, _, _) -> false;
-matches(_, #{<<"hostname">> := H, <<"aliases">> := A}, #{<<"hostname">> := H, <<"aliases">> := A}) -> true;
+matches(_, #{<<"hostname">> := H, <<"aliases">> := A}, #{<<"hostname">> := H, <<"aliases">> := A})
+        when is_binary(H), H =/= <<>>, is_list(A) -> true;
 matches(_, _, _) -> false.
 
 destinations(Group, Bundle, C) ->
     Paths = paths(Group, destination, C),
     true = lists:all(fun(K) -> lists:keymember(K, 1, Paths) end, maps:keys(Bundle)),
     lists:filtermap(fun({K, P}) ->
-        Exists = regular(P),
+        Exists = regular(safe_path(P)),
         case maps:find(K, Bundle) of
             {ok, Bytes} -> {true, {P, Bytes}};
             error when K =:= <<"chain">>, not Exists -> false;
@@ -122,7 +124,7 @@ destinations(Group, Bundle, C) ->
 paths(Group, Side, C) ->
     Root = root(Group, Side, C),
     safe_dir(Root),
-    [{Key, safe_path(Root, Name)} || {Key, Name} <- names(Group, Root, C)].
+    [{Key, {Root, Name}} || {Key, Name} <- names(Group, Root, C)].
 
 %% The TLS providers prefer site code over the writable directory. Read
 %% from the effective source, but never overwrite deployed application code.
@@ -183,7 +185,7 @@ kind(N) ->
         _ -> ignore
     end.
 
-safe_path(Root, Name) ->
+safe_path({Root, Name}) ->
     Parts = binary:split(Name, <<"/">>, [global]),
     true = lists:all(fun(Part) ->
         re:run(Part, <<"\\A[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\\z">>, [{capture, none}]) =:= match
@@ -199,7 +201,7 @@ safe_dir(Dir) ->
 
 regular(Path) ->
     case file:read_link_info(Path) of
-        {ok, #file_info{type = regular, size = N}} when N =< ?MAX_BUNDLE -> true;
+        {ok, #file_info{type = regular, links = 1, size = N}} when N =< ?MAX_BUNDLE -> true;
         {error, enoent} -> false;
         _ -> error(unsafe_file)
     end.
@@ -243,7 +245,10 @@ check_pair(Pem, Public) ->
 %% original files. Publish by atomic rename and unwind partial replacements.
 -spec install(list()) -> ok.
 install([]) -> ok;
-install([{Path, Data}|Rest]) ->
+install([{Ref, Data}|Rest]) ->
+    %% Downloads and the safety backup can take hours. Resolve every
+    %% parent again at publication and rollback, including for removals.
+    Path = safe_path(Ref),
     Old = case regular(Path) of
         true -> {ok, Bytes} = file:read_file(Path), Bytes;
         false -> remove
@@ -251,7 +256,7 @@ install([{Path, Data}|Rest]) ->
     ok = replace(Path, Data),
     try install(Rest)
     catch _:_ ->
-        replace(Path, Old),
+        ok = replace(safe_path(Ref), Old),
         error(security_install_failed)
     end.
 

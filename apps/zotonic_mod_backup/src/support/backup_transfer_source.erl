@@ -20,6 +20,9 @@ start_link(Token, Mode, Policy, Context) ->
 -spec request(binary(), binary(), z:context()) -> term().
 request(Action, Session, Context) when is_binary(Session), byte_size(Session) =:= 64,
         (Action =:= <<"move-complete">> orelse Action =:= <<"move-cancel">>) ->
+    %% The receiver may have crashed without sending finish. Revoke its
+    %% download access before resuming the source or retiring its queue.
+    _ = request(<<"finish">>, Session, Context),
     backup_handover:acknowledge(Action, Session, Context);
 request(Action, Token, Context) when is_binary(Token), byte_size(Token) =:= 64 ->
     Name = z_utils:name_for_site(?MODULE, Context),
@@ -42,11 +45,18 @@ handle_call({Action, Hash}, _From, #{link := Hash, mode := Mode, context := Cont
     ?LOG_NOTICE(#{text => <<"Site transfer claimed">>, operation => Mode, site => z_context:site(Context)}),
     Session = z_url:hex_encode_lc(crypto:strong_rand_bytes(32)),
     {Dir, Path} = backup_transfer:private_dir(Context),
+    %% Start only when the receiver proves it has the session. A lost
+    %% claim response must never freeze a site with no way to cancel.
+    {reply, #{session => Session}, (maps:remove(link, State))#{
+        session => crypto:hash(sha256, Session), path => Path, dir => Dir, manifest => claimed
+    }};
+handle_call({<<"status">>, Hash}, _, #{session := Hash, manifest := claimed, mode := Mode,
+                                      context := Context, path := Path, dir := Dir} = State) ->
     Parent = self(),
     Worker = z_proc:spawn_link_md(fun() ->
         case Mode of
             move ->
-                try backup_handover:freeze(Session, Context)
+                try backup_handover:freeze(Hash, Context)
                 catch error:Reason when Reason =:= multiple_site_nodes ->
                     Parent ! {blocked, Reason},
                     exit(normal)
@@ -72,10 +82,7 @@ handle_call({Action, Hash}, _From, #{link := Hash, mode := Mode, context := Cont
         Parent ! {ready, maps:merge(Manifest, Bundles), Locations, Media, Identity}
     end),
     Timer = erlang:start_timer(timer:hours(4), self(), expire),
-    {reply, #{session => Session}, (maps:remove(link, State))#{
-        session => crypto:hash(sha256, Session), worker => Worker,
-        timer => Timer, path => Path, manifest => pending
-    }};
+    {reply, #{status => pending}, State#{worker => Worker, timer => Timer, manifest => pending}};
 handle_call({<<"finish">>, Hash}, _, #{session := Hash} = State) ->
     {stop, normal, #{status => done}, State};
 handle_call({<<"status">>, Hash}, _, #{session := Hash, manifest := {blocked, Reason}} = State) ->

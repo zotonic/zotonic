@@ -64,11 +64,32 @@ check(Dir) ->
     {Files, _} = Download(Identity, All),
     ok = backup_transfer_security:install(Files),
     ?assertEqual(6, length(Files)),
-    lists:foreach(fun({P, Bytes}) ->
+    lists:foreach(fun({{Root, Name}, Bytes}) ->
+        P = filename:join(Root, Name),
         {ok, Bytes} = file:read_file(P),
         {ok, #file_info{mode = Mode}} = file:read_file_info(P),
         ?assertEqual(8#600, Mode band 8#777)
     end, Files),
+    %% Swap a parent after validation. A later failure must unwind earlier
+    %% writes, including newly created files, without touching the link target.
+    Root = filename:join(Dir, <<"destination">>),
+    Custom = filename:join(Root, <<"custom">>),
+    Saved = filename:join(Root, <<"saved">>),
+    ok = file:rename(Custom, Saved),
+    ok = file:make_symlink(Saved, Custom),
+    ?assertError(security_install_failed, backup_transfer_security:install([
+        {{Root, <<"saved/id">>}, <<"changed">>},
+        {{Root, <<"saved/new">>}, <<"created">>},
+        {{Root, <<"custom/id">>}, <<"redirected">>}
+    ])),
+    ?assertEqual({ok, <<"selected">>}, file:read_file(filename:join(Saved, <<"id">>))),
+    ?assertEqual({error, enoent}, file:read_file(filename:join(Saved, <<"new">>))),
+    ok = file:delete(Custom),
+    ok = file:rename(Saved, Custom),
+    HardLink = filename:join(Dir, <<"source/custom/alias">>),
+    ok = file:make_link(filename:join(Dir, <<"source/custom/id">>), HardLink),
+    ?assertEqual({error, invalid_security_files}, backup_transfer_security:check_options(source, All, Source)),
+    ok = file:delete(HardLink),
     %% A symlink in the target directory must never redirect a key write.
     Target = filename:join(Dir, <<"destination/ca/site.key">>),
     ok = file:delete(Target),

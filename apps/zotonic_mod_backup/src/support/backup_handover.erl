@@ -2,7 +2,7 @@
 %% supervisors. Persist the destination decision before contacting the peer.
 -module(backup_handover).
 -export([prepare/2, safety/2, claimed/3, freeze/2, snapshot/1, stage/4, restoring/1, ready/2, failed/2,
-         decide/2, acknowledge/3, recover/1]).
+         can_cancel/1, decide/2, acknowledge/3, recover/1]).
 
 hold(C) -> z_maintenance:hold(transfer, C).
 replace(Old, New, C) -> z_maintenance:change(transfer, Old, New, C).
@@ -40,9 +40,9 @@ claimed(Host, Session, C) ->
     #{phase := <<"claiming">>} = H = hold(C),
     replace(H, H#{private => {Host, Session}, phase => <<"downloading">>}, C).
 
-freeze(Session, C) ->
+freeze(SessionHash, C) ->
     H = new(<<"source">>, <<"frozen">>),
-    pause(H#{private => crypto:hash(sha256, Session)}, C).
+    pause(H#{private => SessionHash}, C).
 
 %% The session's download directory is removed by "finish", before the
 %% restore. Keep a separate private, durable spool until the decision.
@@ -126,6 +126,20 @@ failed(Reason, C) ->
         _ -> ok
     end.
 
+%% A hard stop can leave the destination in the middle of a download or
+%% restore. A Copy has no peer session and cannot be cancelled this way.
+-spec can_cancel(Context) -> boolean() when Context :: z:context() | atom().
+can_cancel(C) ->
+    cancellable(hold(C), C).
+
+cancellable(#{role := <<"destination">>, private := {_, _}, phase := Phase}, C) ->
+    case Phase of
+        <<"downloading">> -> not worker_active(C);
+        <<"restoring">> -> not worker_active(C);
+        _ -> lists:member(Phase, [<<"ready">>, <<"interrupted">>, <<"restore_failed">>, <<"cancelling">>])
+    end;
+cancellable(_, _) -> false.
+
 %% Cancellation after a restore permanently quarantines the imported
 %% database until an operator has recovered the original destination.
 decide(Action, C) ->
@@ -146,13 +160,15 @@ decide_locked(Action, C) ->
                 error:email_id_conflict -> {error, email_id_conflict};
                 _:_ -> {error, handover_failed}
             end;
-        #{phase := P} = H when Action =:= cancel, (P =:= <<"ready">> orelse
-                P =:= <<"restore_failed">> orelse P =:= <<"interrupted">>) ->
-            commit(H, <<"cancelling">>, C);
         #{phase := <<"completing">>} = H when Action =:= complete -> send_decision(H, C);
         #{phase := <<"cancelling">>} = H when Action =:= cancel -> send_decision(H, C);
         #{phase := <<"quarantined">>} when Action =:= cancel -> ok;
         undefined -> ok;
+        H when Action =:= cancel ->
+            case cancellable(H, C) of
+                true -> commit(H, <<"cancelling">>, C);
+                false -> {error, invalid_phase}
+            end;
         _ -> {error, invalid_phase}
     end.
 
@@ -224,15 +240,23 @@ retire(H, C) ->
     cleanup(H, C),
     #{status => ok}.
 
+worker_active(C) ->
+    whereis(z_utils:name_for_site(backup_transfer, C)) =/= undefined.
+
 %% Node operator only. Never exposed as an Admin postback or remote action.
 recover(C) ->
     locked(fun() ->
         case hold(C) of
             #{phase := P} when P =:= <<"retiring">>; P =:= <<"completing">> ->
                 {error, retry_completion};
+            #{phase := <<"cancelling">>} -> {error, retry_cancellation};
             H ->
-                ok = resume_source(H, C),
-                ok = replace(H, undefined, C),
-                cleanup(H, C)
+                case worker_active(C) orelse whereis(z_utils:name_for_site(backup_transfer_source, C)) =/= undefined of
+                    true -> {error, transfer_in_progress};
+                    false ->
+                        ok = resume_source(H, C),
+                        ok = replace(H, undefined, C),
+                        cleanup(H, C)
+                end
         end
     end, C).

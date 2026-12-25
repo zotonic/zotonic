@@ -301,7 +301,21 @@ to continue. An error or exception rolls back the database copy.
 The destination database including user accounts is otherwise replaced. Matching local
 media are overwritten and unrelated files are kept. Database import is transactional,
 but media writes are separate. On failure check the logs and restore the safety backup
-if necessary. The source session expires after four hours or when downloading finishes.
+if necessary. Claiming a link alone does not freeze the source. The first status
+request starts the snapshot after the destination has saved its session. The source
+download session expires after four hours or when downloading finishes.
+
+If the worker stops during a Move, check maintenance on both servers. Keep DNS
+pointing to the source. On the destination use **Cancel move** in Admin maintenance
+or run `bin/zotonic backup garden move-cancel`. This also works after a crash during
+download or restore. If either decision loses its acknowledgement, retry the same
+command. Once completion has started, finish it with `move-complete`.
+
+Cancellation resumes the source and quarantines the destination. Check the
+database, media and security directory against the safety backup before releasing
+the destination. Only use `bin/zotonic backup garden move-recover` for emergency
+local recovery after verifying which server owns writes and queued mail. It does
+not restore data or contact the other server. A separate manual hold stays in place.
 
 Encrypted backup files can be decrypted separately:
 

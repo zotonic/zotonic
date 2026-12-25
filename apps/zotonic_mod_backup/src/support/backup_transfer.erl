@@ -180,9 +180,21 @@ private_dir(Context) ->
     Path = filename:join(backup_create:dir(Context), Dir),
     ok = file:make_dir(Path),
     ok = file:change_mode(Path, 8#700),
+    %% An untrappable exit skips both the transfer's after clause and
+    %% gen_server:terminate/2. Keep the cleanup independent of the owner.
+    Owner = self(),
+    spawn(fun() ->
+        Ref = monitor(process, Owner),
+        receive
+            {'DOWN', Ref, process, Owner, _} -> file:del_dir_r(Path)
+        end
+    end),
     {Dir, Path}.
 
 transfer(Host, Token, Name, Mode, Security, Parent, Context) ->
+    %% The worker outlives mod_backup during restart. Registration disappears
+    %% on process death, unlike a persisted maintenance hold.
+    true = register(z_utils:name_for_site(?MODULE, Context), self()),
     try
         {_, Path} = private_dir(Context),
         Totals = try

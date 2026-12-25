@@ -36,6 +36,7 @@ Available Model API Paths
 | `get` | `/daily_dump/...` | Return configured daily dump setting as binary value (`backup_config:daily_dump/1`; requires `use` on `mod_backup`). |
 | `get` | `/encrypt_backups/...` | Return whether backup archives are configured to be encrypted (`backup_config:encrypt_backups/1`; requires `use` on `mod_backup`). |
 | `get` | `/has_encrypt_password/...` | Return whether a non-empty backup encryption password is configured (`backup_config:encrypt_password/1`; requires `use` on `mod_backup`). |
+| `get` | `/can_cancel_move` | Whether an administrator can cancel the current move on this destination. |
 | `get` | `/last_transfer` | Local media totals for the last successful transfer on this node (requires `use` on `mod_backup`). |
 | `get` | `/list_backups/...` | Return available backup files/entries from `mod_backup:list_backups/1` (requires `use` on `mod_backup`). |
 | `get` | `/is_backup_in_progress/...` | Return whether a backup job is currently running (`mod_backup:backup_in_progress/1`; requires `use` on `mod_backup`). |
@@ -69,6 +70,11 @@ m_get([ <<"allow_backup_download">> | Rest ], _Msg, Context) ->
             {ok, {backup_config:allow_backup_download(Context), Rest}};
         false ->
             {error, eacces}
+    end;
+m_get([ <<"can_cancel_move">> | Rest ], _Msg, Context) ->
+    case z_acl:is_admin_editable(Context) andalso z_acl:is_allowed(use, mod_backup, Context) of
+        true -> {ok, {backup_handover:can_cancel(Context), Rest}};
+        false -> {error, eacces}
     end;
 m_get([ <<"last_transfer">> | Rest ], _Msg, Context) ->
     case z_acl:is_allowed(use, mod_backup, Context) of
