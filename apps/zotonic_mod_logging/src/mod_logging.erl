@@ -24,6 +24,8 @@
 -moduledoc("
 Logs messages to the database and adds log views to the admin.
 
+During site maintenance, the logging worker skips incoming log messages for
+the site. Check the server logs when diagnosing an interrupted transfer.
 
 
 Logging messages to the database

@@ -29,7 +29,8 @@
 
 -moduledoc(#{
     zotonic_keywords => [
-        "reference", "integrator", "module", "import_and_migration", "import", "schedule", "url"
+        "reference", "integrator", "module", "import_and_migration", "import", "schedule", "url",
+        "backup_and_restore"
     ]
 }).
 -moduledoc("
@@ -112,8 +113,9 @@ Transport, redirects and certificate checks use the shared `z_fetch` routines;
 browser input cannot change the server's environment. OAuth2 credentials are never
 sent over HTTP. Anonymous fetching remains anonymous across redirects.
 
-Transfer links between different environments pause copied feeds and clear pending
-refetch requests. Review credentials and WebSub settings before resuming a feed.
+When **Copy** crosses environments, `observe_backup_post_restore` pauses imported
+feeds and clears pending refetch requests. Review credentials and WebSub settings
+before resuming a feed. A Move or a copy within one environment skips this safeguard.
 
 ## Polling and identity
 

@@ -20,7 +20,8 @@
 -module(mod_admin).
 -moduledoc(#{
     zotonic_keywords => [
-        "reference", "content_editor", "module", "content_authoring", "editorial_workflow", "user_interface_and_interaction"
+        "reference", "content_editor", "module", "content_authoring", "editorial_workflow",
+        "user_interface_and_interaction", "operator", "reliability"
     ]
 }).
 -moduledoc("
@@ -41,6 +42,21 @@ System administration pages
 `admin_system_info` (`/admin/system-info`) shows versions and installation paths.
 Maintenance and system information require `use.mod_admin_config`; sensitive
 runtime information remains restricted to system administrators.
+
+### Pause a site
+
+In **System → Maintenance**, an administrator with write access and permission
+to use `mod_admin_config` can enable read-only mode or take the site offline.
+The site drains active work before the selected restriction takes effect.
+Read-only mode allows browsing. Offline mode serves a maintenance page to
+visitors. Both pause scheduled work and outgoing mail.
+
+Check the same state with `bin/zotonic maintenance garden status`. Manual and
+transfer holds survive restarts. Releasing manual maintenance leaves a transfer
+hold in effect. Complete or cancel a Move on the destination as described in
+`module#mod_backup`.
+
+### Extend system administration pages
 
 Modules can contribute complete status panels with `_admin_status_panel.tpl`
 and maintenance panels with `_admin_maintenance.tpl`. Both use `all include`.

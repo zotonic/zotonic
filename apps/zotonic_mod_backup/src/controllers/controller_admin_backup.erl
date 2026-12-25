@@ -19,16 +19,25 @@
 
 -module(controller_admin_backup).
 -moduledoc(#{
-    zotonic_keywords => ["reference", "operator", "controller", "backup_and_restore", "monitor", "export"]
+    zotonic_keywords => [
+        "reference", "operator", "controller", "backup_and_restore", "monitor", "export",
+        "import_and_migration"
+    ]
 }).
 -moduledoc("
-Shows the admin backup screen where you can download nightly backups that were made by `module#mod_backup`.
+Open `/admin/backup` to manage backups and transfer links for `module#mod_backup`.
+Generate the link with `{% url admin_backup %}`. The page requires permission to
+use `mod_backup`. Transfer actions also require an administrator with write access
+and manual backups enabled. Sharing requires backup downloads to be enabled.
 
 Handled events
 --------------
 
 * `backup_share` and `backup_share_move` create single-use links for a copy or a move.
-* `backup_pull` accepts a matching link and a confirmed destination site name.
+* `backup_pull` requires a matching link, a trusted source in `backup_transfer_sources`
+  and the destination site name. Both servers select which Move security files to transfer.
+* `{handover, Args}` completes or cancels a Move from **System → Maintenance**.
+  After a lost acknowledgement, retry the same action on the destination.
 * `config_backup_panel` enables or disables the backup panel.
 * `config_encrypt_backups` enables or disables backup encryption.
 * `config_backup_daily` enables or disables daily backups.

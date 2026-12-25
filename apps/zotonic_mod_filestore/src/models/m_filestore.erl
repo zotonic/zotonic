@@ -19,7 +19,10 @@
 
 -module(m_filestore).
 -moduledoc(#{
-    zotonic_keywords => ["reference", "operator", "model", "file_storage", "file_store", "reliability"]
+    zotonic_keywords => [
+        "reference", "operator", "model", "file_storage", "file_store", "reliability", "backend_developer",
+        "monitor"
+    ]
 }).
 -moduledoc("
 Read filestore configuration and statistics through `m.filestore`, for example
@@ -83,7 +86,8 @@ Available Model API Paths
 | `get` | `/health/...` | Return admin-only remote read attempts, failures, high-error-rate flag, and unresolved/prolonged error counts. |
 | `get` | `/stats/...` | Return admin-only filestore totals: archived media count/size, queued upload count, queued move/delete counts, cloud-stored count/size, and estimated local count/size. |
 | `get` | `/service/...` | Return the configured filestore backend service identifier from `filestore_config:service/1` (admin-only). |
-| `get` | `/locations` | Return storage defaults and named locations with permissions, excluding keys and passwords. |
+| `get` | `/locations` | Map with `media` and `backup` defaults, upload policy, deletion interval and a list of named `locations` with permissions. Credentials are excluded. |
+| `get` | `/move_status` | Progress of the latest storage move. Read `{{ m.filestore.move_status.phase }}` for `idle`, `running`, `finished` or `stopped`. When available, check `from`, `to`, `total`, `moved`, `failed` and `reason`. |
 | `get` | `/s3url/...` | Return the configured S3, FTP/FTPS or WebDAV base URL used for remote object location resolution (admin-only). |
 | `get` | `/s3region/...` | Return the S3 signing region; empty selects Signature V2 (admin-only). |
 | `get` | `/s3key/...` | Return the configured S3 access key or FTP/WebDAV username for filestore credentials (admin-only). |

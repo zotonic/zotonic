@@ -20,7 +20,8 @@
 -module(mod_filestore).
 -moduledoc(#{
     zotonic_keywords => [
-        "reference", "operator", "module", "file_storage", "file_store", "file_uploads", "reliability"
+        "reference", "operator", "module", "file_storage", "file_store", "file_uploads", "reliability",
+        "backup_and_restore", "import_and_migration"
     ]
 }).
 -moduledoc("
@@ -220,14 +221,17 @@ can resume when read-only mode is disabled. Local registry deletion marks can st
 be recorded. Already dispatched remote operations cannot be revoked by changing
 configuration; enable read-only mode before starting the site when that matters.
 
-When this module is active on the destination, a transfer link from production
-to any other environment disables uploads and deletion for shared named locations.
+When you use **Copy** from production to another environment, the destination's
+`observe_backup_post_restore` callback disables uploads and deletion for shared
+named locations. Enable `mod_filestore` on the destination before copying.
 Zotonic compares the service and normalized base URL independently of the name.
 Destination-only locations retain their permissions. Legacy defaults, missing
 metadata or ambiguous roots trigger site-wide read-only mode. An existing site-wide
 restriction is never cleared. Check **Cloud File Store** for the affected locations.
-Other transfers leave the settings unchanged. Remote
-objects stay in place. For a manual restore,
+A site **Move** skips this callback and imports the source settings. Use
+`--keep-storage` to retain the destination's named locations and defaults.
+Legacy settings and the site-wide restriction still come from the source.
+Remote objects stay in place. For a manual restore,
 set read-only mode in the destination configuration before starting the site.
 Check the storage location and pending uploads and deletions before enabling writes.
 

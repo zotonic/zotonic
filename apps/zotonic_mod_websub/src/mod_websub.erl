@@ -20,7 +20,8 @@
 -module(mod_websub).
 -moduledoc(#{
     zotonic_keywords => [
-        "reference", "integrator", "module", "export_and_syndication", "api_and_integration", "structured_data", "http"
+        "reference", "integrator", "module", "export_and_syndication", "api_and_integration",
+        "structured_data", "http", "backup_and_restore"
     ]
 }).
 -moduledoc(<<"WebSub keeps imported resources up to date when their source changes. A publishing
@@ -179,11 +180,11 @@ automatic subscription work.
 
 ## Transfer links
 
-When a transfer link copies a site between different environments, the destination
-discards copied WebSub subscriptions and queued deliveries in both directions.
-Imported resources remain available. Subscribe again on the destination to resume
-updates from a trusted site. Copies within the same environment keep subscriptions
-and pending deliveries.
+When **Copy** crosses environments, `observe_backup_post_restore` discards copied
+WebSub subscriptions and queued deliveries in both directions. Imported resources
+remain available. Subscribe again on the destination to resume updates from a
+trusted site. A Move or a copy within one environment keeps subscriptions and
+pending deliveries.
 
 ## Implementation and lifecycle
 

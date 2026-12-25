@@ -29,6 +29,9 @@ Provides periodic tick notifications and module-defined cron job scheduling.
 This module both sends periodic *tick* notifications (which can be observed by modules) and reads each module’s
 `-mod_cron_jobs` attribute to register scheduled jobs at specific intervals.
 
+Site maintenance leaves schedules installed. Jobs and ticks due during the
+pause are skipped. The next scheduled occurrence runs after the site resumes.
+
 tick
 ----
 
@@ -37,6 +40,7 @@ for minutes, and *h* for hours.
 
 *   tick_1s
 *   tick_1m
+*   tick_5m
 *   tick_10m
 *   tick_15m
 *   tick_30m

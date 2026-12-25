@@ -21,7 +21,9 @@
 
 -module(mod_mailinglist).
 -moduledoc(#{
-    zotonic_keywords => ["reference", "content_editor", "module", "mailing_lists", "send_and_receive"]
+    zotonic_keywords => [
+        "reference", "content_editor", "module", "mailing_lists", "send_and_receive", "backup_and_restore"
+    ]
 }).
 -moduledoc("
 This module implements a mailing list system. You can make as many mailing lists as you like and send any page to any
@@ -160,9 +162,10 @@ server; late bounces update results. Explicit retry/resend runs preserve history
 The Mailings admin page shows runs separately from Mailing lists management.
 Both page and list resource editors include live status panels.
 
-When a transfer link copies a site between different environments, scheduled
-mailings are cancelled and active runs are interrupted. The copy keeps the
-recipient lists and delivery history. Review recipients before resuming a run.
+When **Copy** crosses environments, `observe_backup_post_restore` cancels scheduled
+mailings and interrupts active runs. The copy keeps recipient lists and delivery
+history. Review recipients before resuming a run. A Move or a copy within one
+environment skips this safeguard.
 
 Accepted Events
 ---------------

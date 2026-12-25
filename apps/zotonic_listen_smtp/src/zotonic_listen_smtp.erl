@@ -31,6 +31,10 @@ Accept incoming and bounced email over SMTP.
 This module implements the SMTP server session, including STARTTLS, recipient
 validation, size limits, DNS blocklist checks, and delivery of accepted
 messages to Zotonic's email handling pipeline.
+
+During maintenance the server replies with SMTP 451 for recipients on the
+paused site so the sending server can retry later. It checks all recipient
+sites again at DATA before accepting a message for delivery.
 ").
 
 -behaviour(gen_smtp_server_session).

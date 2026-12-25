@@ -20,12 +20,16 @@
 
 -module(mod_backup).
 -moduledoc(#{
-    zotonic_keywords => ["reference", "operator", "module", "backup_and_restore", "schedule"]
+    zotonic_keywords => [
+        "reference", "operator", "module", "backup_and_restore", "schedule", "import_and_migration",
+        "file_storage", "email_delivery", "tls_and_certificates"
+    ]
 }).
 -moduledoc("
-mod_backup serves two different purposes: it makes a nightly backup of your files and database, and can also
-backup/restore individual [resource](/id/doc_glossary#term-resource) items.
-
+Enable `mod_backup` to back up a site, restore individual pages or transfer a site
+between servers. Open **Admin → Backup** to configure nightly backups or create
+a transfer link. Use **Copy** to refresh a separate installation and **Move** to
+hand over the running site, including its pending mail.
 
 
 Page backups
@@ -267,7 +271,7 @@ objects stay in place. For a copy or a move keeping destination storage,
 configure credentials for the referenced objects first. Zotonic checks for
 a configured media provider in these two cases when the source uses one, but cannot
 verify access to every object. Test a remote download after the restart.
-When copying from production to another environment, mod_filestore blocks uploads
+When using **Copy** from production to another environment, `mod_filestore` blocks uploads
 and deletions on shared named locations. Legacy or uncertain configurations
 trigger site-wide read-only mode. Check **Cloud File Store** after the copy. Review pending uploads and deletions before enabling writes.
 
@@ -294,7 +298,7 @@ imported tables. Check that local tasks still refer to the intended resources.
 
 Destination modules can handle `backup_post_restore` to sanitize imported data or reject
 the copy. Observers run in the database transaction after local settings, modules and
-tasks are restored, before media extraction and restart. Return `ok` or `undefined`
+tasks are restored, before installing local media and restarting the site. Return `ok` or `undefined`
 to continue. An error or exception rolls back the database copy.
 
 
@@ -305,11 +309,15 @@ if necessary. Claiming a link alone does not freeze the source. The first status
 request starts the snapshot after the destination has saved its session. The source
 download session expires after four hours or when downloading finishes.
 
-If the worker stops during a Move, check maintenance on both servers. Keep DNS
-pointing to the source. On the destination use **Cancel move** in Admin maintenance
+If a Move stops, run `bin/zotonic maintenance garden status` on both servers.
+Wait while the transfer worker is active. If the destination reports
+`interrupted` or `restore_failed`, cancel the move. If it reports `completing`
+or `cancelling`, retry that same decision, even after a restart. Keep DNS
+pointing to the source until completion succeeds. To cancel on the destination,
+choose **Cancel move** in **System → Maintenance**
 or run `bin/zotonic backup garden move-cancel`. This also works after a crash during
-download or restore. If either decision loses its acknowledgement, retry the same
-command. Once completion has started, finish it with `move-complete`.
+download or restore. Once completion starts, finish it with `move-complete` even
+if the source already shows `retired`.
 
 Cancellation resumes the source and quarantines the destination. Check the
 database, media and security directory against the safety backup before releasing

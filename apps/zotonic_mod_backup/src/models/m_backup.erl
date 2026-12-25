@@ -19,10 +19,18 @@
 
 -module(m_backup).
 -moduledoc(#{
-    zotonic_keywords => ["reference", "operator", "model", "backup_and_restore", "configure", "monitor"]
+    zotonic_keywords => [
+        "reference", "operator", "model", "backup_and_restore", "configure", "monitor",
+        "backend_developer", "import_and_migration"
+    ]
 }).
 -moduledoc("
-Model for backup configuration and operational status, including backup permissions, listing, directory, encryption settings, and active backup state.
+Use `m.backup` in admin templates to inspect backup settings and transfer results.
+For example, `{{ m.backup.last_transfer.reused_bytes }}` shows how much local media
+the last successful transfer reused. The result is `undefined` until a transfer
+succeeds on this node and is cleared by a node restart. Use `m.admin.maintenance`
+for the current handover phase. Restricted paths return `{error, eacces}` when
+the caller lacks permission.
 
 Available Model API Paths
 -------------------------
@@ -36,8 +44,8 @@ Available Model API Paths
 | `get` | `/daily_dump/...` | Return configured daily dump setting as binary value (`backup_config:daily_dump/1`; requires `use` on `mod_backup`). |
 | `get` | `/encrypt_backups/...` | Return whether backup archives are configured to be encrypted (`backup_config:encrypt_backups/1`; requires `use` on `mod_backup`). |
 | `get` | `/has_encrypt_password/...` | Return whether a non-empty backup encryption password is configured (`backup_config:encrypt_password/1`; requires `use` on `mod_backup`). |
-| `get` | `/can_cancel_move` | Whether an administrator can cancel the current move on this destination. |
-| `get` | `/last_transfer` | Local media totals for the last successful transfer on this node (requires `use` on `mod_backup`). |
+| `get` | `/can_cancel_move` | Whether the destination can cancel the Move. Requires an administrator with write access and permission to use `mod_backup`. |
+| `get` | `/last_transfer` | Map with `finished`, `is_move`, installed `security` groups and counts in `reused_files`, `reused_bytes`, `downloaded_files` and `downloaded_bytes`. Requires permission to use `mod_backup`. |
 | `get` | `/list_backups/...` | Return available backup files/entries from `mod_backup:list_backups/1` (requires `use` on `mod_backup`). |
 | `get` | `/is_backup_in_progress/...` | Return whether a backup job is currently running (`mod_backup:backup_in_progress/1`; requires `use` on `mod_backup`). |
 | `get` | `/directory/...` | Return the resolved backup directory path used for backup files (`backup_create:dir/1`; requires `use` on `mod_backup`). |

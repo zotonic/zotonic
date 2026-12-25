@@ -20,18 +20,19 @@
 -module(mod_oauth2).
 -moduledoc(#{
     zotonic_keywords => [
-        "reference", "integrator", "module", "authentication",
-        "authorization_and_access_control", "api_and_integration", "oauth_2_0"
+        "reference", "integrator", "module", "authentication", "authorization_and_access_control",
+        "api_and_integration", "oauth_2_0", "backup_and_restore"
     ]
 }).
 -moduledoc("
 OAuth2 provider module for app/client/token management and authorization flows.
 
 
-Transfer links between different environments disable copied applications and
-consumers. The destination rotates application secrets, clears consumer credentials
-and removes local copies of issued and received tokens. Configure credentials for
-the destination before enabling integrations again.
+When **Copy** crosses environments, `observe_backup_post_restore` disables copied
+applications and consumers. The destination rotates application secrets, clears
+consumer credentials and removes local copies of issued and received tokens.
+Configure credentials for the destination before enabling integrations again.
+A Move or a copy within one environment preserves these credentials.
 
 Accepted Events
 ---------------

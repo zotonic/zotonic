@@ -522,8 +522,10 @@ Type:
 -doc("""
 Sanitize data copied by a transfer link. The destination calls its observers
 synchronously after restoring local configuration, module activation and scheduled
-tasks, before extracting media, committing the database and restarting the site.
-Ordinary backup restores do not emit this notification.
+tasks, before installing local media, committing the database and restarting the site.
+Only Copy emits this notification. Move and ordinary restores skip it.
+Compare the two environment fields if the safeguard should apply only when
+copying between different environments.
 
 Use the supplied transaction context for database work. Read the imported rows
 with `z_db` because caches may still contain the previous site's data. Return
@@ -549,15 +551,80 @@ observe_backup_post_restore(_, _) ->
 -optional_callbacks([observe_backup_post_restore/2, pid_observe_backup_post_restore/3]).
 
 
-%% Site maintenance. Prepare pauses autonomous workers. A status observer
-%% returns busy until its outstanding work is safely committed. The changed
-%% notification also signals the transition back to normal operation.
+%% Type: map
+-doc(#{
+    zotonic_keywords => ["reference", "backend_developer", "notification", "scheduled_and_background_work", "reliability"]
+}).
+-doc("""
+Pause autonomous work when the first maintenance hold is applied to a site.
+The site calls all observers before polling `maintenance_status`. Stop accepting
+new work and return `ok` or `undefined` promptly. Report unfinished work through
+`observe_maintenance_status/2` so the site can finish draining.
+
+```erlang
+observe_maintenance_prepare(#maintenance_prepare{}, Context) ->
+    my_worker:pause(z_context:site(Context)),
+    ok.
+```
+""").
 -callback observe_maintenance_prepare(#maintenance_prepare{}, z:context()) -> ok | undefined.
+
+%% Type: map
+-doc(#{
+    zotonic_keywords => ["reference", "backend_developer", "notification", "scheduled_and_background_work", "monitor"]
+}).
+-doc("""
+Report whether a site's background work has drained. Return `busy` while a
+worker is finishing an operation and `ok` or `undefined` when it is safe to
+proceed. Zotonic polls all observers again after 500 ms while any remain busy.
+Keep the check short and safe to repeat.
+
+```erlang
+observe_maintenance_status(#maintenance_status{}, Context) ->
+    case my_worker:is_busy(z_context:site(Context)) of
+        true -> busy;
+        false -> ok
+    end.
+```
+""").
 -callback observe_maintenance_status(#maintenance_status{}, z:context()) -> ok | undefined | busy.
+
+%% Type: notify
+-doc(#{
+    zotonic_keywords => ["reference", "backend_developer", "notification", "scheduled_and_background_work", "monitor"]
+}).
+-doc("""
+Observe changes to a site's effective maintenance state. The `previous` and
+`state` fields use `normal`, `draining`, `read_only` or `offline`. Several holds
+can overlap. Resume paused work only when the site is back to `normal`.
+Use `z_maintenance:run/3` to admit work that must finish before maintenance.
+
+```erlang
+observe_maintenance_changed(#maintenance_changed{state = normal}, Context) ->
+    my_worker:resume(z_context:site(Context));
+observe_maintenance_changed(_, _) ->
+    ok.
+```
+""").
 -callback observe_maintenance_changed(#maintenance_changed{}, z:context()) -> term().
 -optional_callbacks([observe_maintenance_prepare/2, observe_maintenance_status/2, observe_maintenance_changed/2]).
 
-%% Type: first. Only public service identifiers and base URLs may be returned.
+%% Type: first
+-doc(#{
+    zotonic_keywords => ["reference", "backend_developer", "notification", "backup_and_restore", "file_storage"]
+}).
+-doc("""
+Describe source storage locations for a site transfer. Return a complete list
+of maps with binary `service` and `url` keys, or `undefined` if the inventory is
+unavailable. Include only public base URLs. Omit credentials, query strings
+and fragments. The destination uses these roots to identify shared storage
+when copying from production into another environment.
+
+```erlang
+observe_backup_filestore_locations(backup_filestore_locations, _Context) ->
+    [#{<<"service">> => <<"s3">>, <<"url">> => <<"https://media.example.org/site">>}].
+```
+""").
 -callback observe_backup_filestore_locations(backup_filestore_locations, z:context()) ->
     [map()] | undefined.
 -optional_callbacks([observe_backup_filestore_locations/2]).

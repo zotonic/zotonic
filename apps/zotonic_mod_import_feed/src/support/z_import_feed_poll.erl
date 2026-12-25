@@ -1,3 +1,4 @@
+%% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2026 Marc Worrell
 %% @doc Durable due dates and leases; transient per-site sidejob does bounded work.
 %% @end
