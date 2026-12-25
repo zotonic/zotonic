@@ -5,6 +5,7 @@
 dependent_cleanup_test_() ->
     z_test_support:isolated({foreach, fun setup/0, fun cleanup/1, [
         fun ignored_only_schedules/0,
+        fun scheduling_error/0,
         fun retaining_edge_does_not_schedule/0,
         fun nondependent_does_not_schedule/0,
         fun delete_unconnected/0,
@@ -19,7 +20,7 @@ setup() ->
     meck:expect(m_rsc, rid, fun(Id, _) -> Id end),
     meck:expect(m_rsc, p_no_acl, fun(_, <<"is_dependent">>, _) -> true end),
     meck:expect(m_predicate, dependency_ignored, fun(_) -> [20, 21] end),
-    meck:expect(z_pivot_rsc, insert_task_after, fun(_, _, _, _, _, _) -> {ok, 1} end),
+    meck:expect(z_pivot_rsc, insert_task_after_transaction, fun(_, _, _, _, _, _) -> {ok, 1} end),
     meck:expect(z_acl, sudo, fun(C) -> C end),
     meck:expect(z_context, set, fun(is_dependent_delete, true, C) -> C end),
     meck:expect(m_rsc, delete, fun(_, _) -> ok end),
@@ -31,13 +32,18 @@ cleanup(Modules) ->
 ignored_only_schedules() ->
     expect_connection(undefined),
     ?assertEqual(ok, z_edge_log_server:maybe_schedule_dependent_check(10, #context{})),
-    ?assert(meck:called(z_pivot_rsc, insert_task_after,
+    ?assert(meck:called(z_pivot_rsc, insert_task_after_transaction,
         [43200, z_edge_log_server, delete_if_unconnected, <<"10">>, [10], '_'])).
+
+scheduling_error() ->
+    expect_connection(undefined),
+    meck:expect(z_pivot_rsc, insert_task_after_transaction, fun(_, _, _, _, _, _) -> {error, backup} end),
+    ?assertEqual({error, backup}, z_edge_log_server:maybe_schedule_dependent_check(10, #context{})).
 
 retaining_edge_does_not_schedule() ->
     expect_connection(123),
     ?assertEqual(ok, z_edge_log_server:maybe_schedule_dependent_check(10, #context{})),
-    ?assertEqual(0, meck:num_calls(z_pivot_rsc, insert_task_after, '_')).
+    ?assertEqual(0, meck:num_calls(z_pivot_rsc, insert_task_after_transaction, '_')).
 
 nondependent_does_not_schedule() ->
     meck:expect(m_rsc, p_no_acl, fun(_, _, _) -> false end),
