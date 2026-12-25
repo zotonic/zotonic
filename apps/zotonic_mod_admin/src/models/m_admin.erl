@@ -69,6 +69,11 @@ can_use_admin(Context) ->
     is_integer(z_acl:user(Context)) andalso z_acl:is_allowed(use, mod_admin, Context).
 
 -spec m_get( list(), zotonic_model:opt_msg(), z:context() ) -> zotonic_model:return().
+m_get([<<"maintenance">> | Rest], _Msg, Context) ->
+    case z_acl:is_allowed(use, mod_admin_config, Context) of
+        true -> {ok, {z_maintenance:status(Context), Rest}};
+        false -> {error, eacces}
+    end;
 m_get([<<"connect_predicates">>, Direction, Rsc | Rest], _Msg, Context)
         when Direction =:= <<"outgoing">>; Direction =:= <<"incoming">> ->
     Id = m_rsc:rid(Rsc, Context),

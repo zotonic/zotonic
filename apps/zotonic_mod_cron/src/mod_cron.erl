@@ -142,6 +142,7 @@ This module handles the following notifier callbacks:
 
 -export([
     start_link/1,
+    run_job/4,
     init/1,
     handle_call/3,
     handle_cast/2,
@@ -233,7 +234,9 @@ add_job({RunWhen, MFA}, Context) ->
     add_job({RunWhen, MFA, #{}}, Context);
 add_job({RunWhen, {M, F, A}, JobOpts}=Clause, Context) ->
     try
-        case erlcron:cron( {RunWhen, {M, F, A ++ [Context]}, JobOpts}) of
+        {module, M} = code:ensure_loaded(M),
+        true = erlang:function_exported(M, F, length(A)+1),
+        case erlcron:cron({RunWhen, {?MODULE, run_job, [M, F, A, Context]}, JobOpts}) of
             ignored ->
                 ?LOG_ERROR(#{ text => <<"Could not add job">>,
                               reason => ignored,
@@ -273,3 +276,7 @@ cancel_jobs(Module, #state{ jobs = Jobs }=State) ->
 
 cancel_jobs(Jobs) ->
     lists:foreach( fun(Job) -> _ = erlcron:cancel(Job) end, Jobs).
+
+%% @doc Leave schedules installed. Skip firings while the site is paused.
+run_job(M, F, A, Context) ->
+    z_maintenance:run(cron, fun() -> apply(M, F, A ++ [Context]) end, Context).

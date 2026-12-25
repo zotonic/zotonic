@@ -108,6 +108,14 @@
 
 % 'module_ready' - Sent when modules have changed, z_module_indexer reindexes all modules' templates, actions etc.
 
+%% @doc Sanitize a transfer-link copy before the destination commits it.
+%% Type: map
+-record(backup_post_restore, {
+    operation = copy :: copy,
+    source_environment :: z:environment(),
+    destination_environment :: z:environment()
+}).
+
 %% @doc A module has been activated and started.
 %% Type: notify
 -record(module_activate, {
@@ -1503,3 +1511,8 @@
 % Simple mod_development notifications:
 % development_reload - Reload all template, modules etc
 % development_make - Perform a 'make' on Zotonic, reload all new beam files
+
+%% @doc Site admission changed. Use z_maintenance:run/3 for work that must drain.
+-record(maintenance_prepare, {}).
+-record(maintenance_status, {}).
+-record(maintenance_changed, {previous, state}).

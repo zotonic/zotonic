@@ -564,7 +564,9 @@ handle_call({insert_task_after, _Secs, _Module, _Func, _Key, _Args}, _From, #sta
     {reply, {error, backup}, State};
 handle_call({insert_task_after, SecondsOrDate, Module, Function, UniqueKey, ArgsFun}, _From, State) ->
     Context = z_context:new(State#state.site),
-    Result = do_insert_task_after(SecondsOrDate, Module, Function, UniqueKey, ArgsFun, Context),
+    Result = z_maintenance:run(schedule, fun() ->
+        do_insert_task_after(SecondsOrDate, Module, Function, UniqueKey, ArgsFun, Context)
+    end, Context),
     State1 = if
         SecondsOrDate =:= undefined ->
             next_poll(State, 0);
@@ -985,6 +987,12 @@ do_insert_queue(Ids, DueDate, Context) when is_list(Ids) ->
 %% @doc Poll a database for any queued updates.
 -spec do_poll( #state{} ) -> #state{}.
 do_poll(State) ->
+    case z_maintenance:is_read_only(State#state.site) of
+        true -> State;
+        false -> poll_running(State)
+    end.
+
+poll_running(State) ->
     Context = z_acl:sudo( z_context:new(State#state.site) ),
     State1 = maybe_start_task(State, Context),
     maybe_start_pivot(State1, Context).

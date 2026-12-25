@@ -160,6 +160,10 @@ server; late bounces update results. Explicit retry/resend runs preserve history
 The Mailings admin page shows runs separately from Mailing lists management.
 Both page and list resource editors include live status panels.
 
+When a transfer link copies a site between different environments, scheduled
+mailings are cancelled and active runs are interrupted. The copy keeps the
+recipient lists and delivery history. Review recipients before resuming a run.
+
 Accepted Events
 ---------------
 
@@ -224,6 +228,7 @@ Delegate callbacks:
     observe_mailinglist_message/2,
     observe_rsc_pivot_done/2,
     observe_tick_24h/2,
+    observe_backup_post_restore/2,
     observe_tick_1h/2,
     observe_email_sent/2,
     observe_email_failed/2,
@@ -344,6 +349,17 @@ observe_mailinglist_message(#mailinglist_message{what=Message, list_id=ListId, r
     end,
     z_email:send_render(Email, Template, Vars, z_acl:sudo(Context1)),
     ok.
+
+%% @doc Stop copied mailings before the destination scheduler starts.
+-spec observe_backup_post_restore(Event, Context) -> ok when
+    Event :: #backup_post_restore{},
+    Context :: z:context().
+observe_backup_post_restore(#backup_post_restore{
+        source_environment = Env, destination_environment = Env
+    }, _Context) ->
+    ok;
+observe_backup_post_restore(#backup_post_restore{}, Context) ->
+    m_mailinglist_run:stop_copied_runs(Context).
 
 %% @doc Remove expired mailing details in bounded hourly batches.
 observe_tick_1h(tick_1h, Context) ->
@@ -731,9 +747,14 @@ handle_cast(Message, State) ->
 handle_info({send_test_mailing, Mailing, SenderContext}, State) ->
     handle_test_mailing(Mailing, SenderContext, State);
 handle_info(ensure_scheduled_task, State) ->
-    ok = m_mailinglist_run:recover(State#state.context),
-    ok = ensure_scheduled_task(State#state.context),
     z_utils:flush_message(ensure_scheduled_task),
+    case z_maintenance:run(mailinglist, fun() ->
+        ok = m_mailinglist_run:recover(State#state.context),
+        ok = ensure_scheduled_task(State#state.context)
+    end, State#state.context) of
+        ok -> ok;
+        {error, maintenance} -> erlang:send_after(30000, self(), ensure_scheduled_task)
+    end,
     {noreply, State};
 
 %% @doc Handling all non call/cast messages

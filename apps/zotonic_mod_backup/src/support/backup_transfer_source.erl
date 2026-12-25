@@ -1,0 +1,128 @@
+%% A single-use capability for one site. Only the session obtained by the
+%% first claimant can poll or download. No remote input is used as a path.
+-module(backup_transfer_source).
+-behaviour(gen_server).
+
+-export([start_link/3, request/3]).
+-export([init/1, handle_call/3, handle_cast/2, handle_info/2, terminate/2]).
+
+-include_lib("zotonic_core/include/zotonic.hrl").
+
+-spec start_link(binary(), copy | move, z:context()) -> gen_server:start_ret().
+start_link(Token, Mode, Context) ->
+    Name = z_utils:name_for_site(?MODULE, Context),
+    gen_server:start_link({local, Name}, ?MODULE, {crypto:hash(sha256, Token), Mode, Context}, []).
+
+-spec request(binary(), binary(), z:context()) -> term().
+request(Action, Session, Context) when is_binary(Session), byte_size(Session) =:= 64,
+        (Action =:= <<"move-complete">> orelse Action =:= <<"move-cancel">>) ->
+    backup_handover:acknowledge(Action, Session, Context);
+request(Action, Token, Context) when is_binary(Token), byte_size(Token) =:= 64 ->
+    Name = z_utils:name_for_site(?MODULE, Context),
+    try gen_server:call(Name, {Action, crypto:hash(sha256, Token)})
+    catch exit:_ -> denied
+    end;
+request(_, _, _) ->
+    denied.
+
+init({Hash, Mode, Context}) ->
+    process_flag(trap_exit, true),
+    Timer = erlang:start_timer(timer:minutes(10), self(), expire),
+    {ok, #{link => Hash, mode => Mode, context => Context, timer => Timer}}.
+
+%% The issuer determines what may leave the source. Editing a link or
+%% using a different claim endpoint must never upgrade a copy to a move.
+handle_call({Action, Hash}, _From, #{link := Hash, mode := Mode, context := Context} = State)
+        when Action =:= <<"claim-copy-v2">>, Mode =:= copy;
+             Action =:= <<"claim-move-v4">>, Mode =:= move ->
+    ?LOG_NOTICE(#{text => <<"Site transfer claimed">>, operation => Mode, site => z_context:site(Context)}),
+    Session = z_url:hex_encode_lc(crypto:strong_rand_bytes(32)),
+    {Dir, Path} = backup_transfer:private_dir(Context),
+    Parent = self(),
+    Worker = z_proc:spawn_link_md(fun() ->
+        case Mode of
+            move ->
+                try backup_handover:freeze(Session, Context)
+                catch error:Reason when Reason =:= multiple_site_nodes ->
+                    Parent ! {blocked, Reason},
+                    exit(normal)
+                end;
+            copy -> ok
+        end,
+        Locations = backup_config:filestore_locations(Context),
+        Snapshot = jobs:run(mod_backup, fun() ->
+            backup_create:transfer_snapshot(<<Dir/binary, "/snapshot">>, Mode, Context)
+        end),
+        #{database := Database, media := Refs} = Snapshot,
+        Index = <<Dir/binary, "/media.index">>,
+        Media = backup_transfer_media:index(Refs, filename:join(Path, <<"media.index">>), Context),
+        Files = #{database => describe(Database, Context), media => describe(Index, Context)},
+        Manifest = case Mode of
+            copy -> Files;
+            move -> Files#{mail => backup_handover:snapshot(Context)}
+        end,
+        Parent ! {ready, Manifest, Locations, Media}
+    end),
+    Timer = erlang:start_timer(timer:hours(4), self(), expire),
+    {reply, #{session => Session}, (maps:remove(link, State))#{
+        session => crypto:hash(sha256, Session), worker => Worker,
+        timer => Timer, path => Path, manifest => pending
+    }};
+handle_call({<<"finish">>, Hash}, _, #{session := Hash} = State) ->
+    {stop, normal, #{status => done}, State};
+handle_call({<<"status">>, Hash}, _, #{session := Hash, manifest := {blocked, Reason}} = State) ->
+    {reply, #{status => blocked, reason => Reason}, State};
+handle_call({<<"status">>, Hash}, _, #{session := Hash, manifest := pending} = State) ->
+    {reply, #{status => pending}, State};
+handle_call({<<"status">>, Hash}, _, #{session := Hash, manifest := Files} = State) ->
+    Manifest = maps:map(fun(_, {_, Info}) -> Info; (_, undefined) -> null end, Files),
+    Context = maps:get(context, State),
+    {reply, Manifest#{
+        operation => maps:get(mode, State),
+        site => z_context:site(Context),
+        environment => m_site:environment(Context),
+        filestore => backup_config:has_remote_media(Context),
+        filestore_locations => maps:get(locations, State)
+    }, State};
+handle_call({Action, Hash}, _, #{session := Hash, manifest := Files} = State) when is_map(Files) ->
+    Reply = case {Action, Files} of
+        {<<"mail">>, #{mail := {Path, _}}} -> {file, Path};
+        {<<"database">>, #{database := {Path, _}}} -> {file, Path};
+        {<<"media">>, #{media := {Path, _}}} -> {file, Path};
+        _ -> backup_transfer_media:lookup(Action, maps:get(media, State))
+    end,
+    {reply, Reply, State};
+handle_call(_, _, State) ->
+    {reply, denied, State}.
+
+describe(undefined, _) -> undefined;
+describe(File, Context) ->
+    Path = filename:join(backup_create:dir(Context), File),
+    {ok, Hash} = z_crypto:hex_sha2_file(Path),
+    {Path, #{size => filelib:file_size(Path), sha256 => Hash}}.
+
+handle_cast(_, State) ->
+    {noreply, State}.
+
+handle_info({timeout, Ref, expire}, #{timer := Ref} = State) ->
+    {stop, normal, State};
+handle_info({blocked, Reason}, State) ->
+    {noreply, State#{manifest => {blocked, Reason}}};
+handle_info({ready, Manifest, Locations, Media}, State) ->
+    {noreply, State#{manifest => Manifest, locations => Locations, media => Media}};
+handle_info({'EXIT', Pid, normal}, #{worker := Pid} = State) ->
+    {noreply, maps:remove(worker, State)};
+handle_info({'EXIT', _, _}, State) ->
+    {stop, snapshot_failed, State};
+handle_info(_, State) ->
+    {noreply, State}.
+
+terminate(_, State) ->
+    case maps:find(worker, State) of
+        {ok, Pid} -> exit(Pid, shutdown);
+        error -> ok
+    end,
+    case maps:find(path, State) of
+        {ok, Path} -> file:del_dir_r(Path);
+        error -> ok
+    end.

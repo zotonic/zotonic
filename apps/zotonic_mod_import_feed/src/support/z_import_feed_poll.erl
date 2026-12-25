@@ -24,7 +24,10 @@
 -export([run/1, sort_entries/1]).
 
 -spec run(z:context()) -> ok.
-run(Context) -> run(?FEEDS_PER_RUN, Context).
+run(Context) ->
+    z_maintenance:run(import_feed, fun() -> poll_feeds(Context) end, Context).
+
+poll_feeds(Context) -> run(?FEEDS_PER_RUN, Context).
 run(0, _) -> ok;
 run(FeedsRemaining, Context) ->
     Token = binary:encode_hex(crypto:strong_rand_bytes(?LEASE_TOKEN_BYTES)),

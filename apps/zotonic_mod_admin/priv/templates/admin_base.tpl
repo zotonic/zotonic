@@ -44,6 +44,13 @@
 
     {% block container %}
         <div class="admin-container">
+            {% if m.acl.use.mod_admin_config and m.admin.maintenance.state != `normal` %}
+                <div class="alert alert-warning" role="status">
+                    <strong>{_ Maintenance mode _}</strong> · {{ m.admin.maintenance.state|escape }}
+                    {_ Changes, scheduled tasks and outgoing email are paused. _}
+                    <a href="{% url admin_maintenance %}">{_ View maintenance status _}</a>
+                </div>
+            {% endif %}
             {% block content %}{% endblock %}
         </div>
     {% endblock %}

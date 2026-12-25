@@ -46,6 +46,7 @@ Available Model API Paths
 ").
 
 -export([
+    disable_copied_consumers/1,
     m_get/3,
 
     list_consumers_auth/1,
@@ -831,4 +832,20 @@ manage_data({version, 12}, Context) ->
         end,
         Apps);
 manage_data(_, _Context) ->
+    ok.
+
+%% @doc Keep endpoint definitions but remove copied credentials and automatic renewal.
+-spec disable_copied_consumers(Context) -> ok when Context :: z:context().
+disable_copied_consumers(Context) ->
+    case z_db:q1("select to_regclass('identity') is not null", Context) of
+        true -> z_db:q("delete from identity where type = 'mod_oauth2'", Context);
+        false -> ok
+    end,
+    case z_db:q1("select to_regclass('oauth2_consumer_app') is not null", Context) of
+        true ->
+            z_db:q("update oauth2_consumer_app
+                    set is_use_auth = false, is_use_import = false, is_extend_automatic = false,
+                        app_code = '', app_secret = '', modified = now()", Context);
+        false -> ok
+    end,
     ok.

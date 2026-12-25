@@ -112,6 +112,9 @@ Transport, redirects and certificate checks use the shared `z_fetch` routines;
 browser input cannot change the server's environment. OAuth2 credentials are never
 sent over HTTP. Anonymous fetching remains anonymous across redirects.
 
+Transfer links between different environments pause copied feeds and clear pending
+refetch requests. Review credentials and WebSub settings before resuming a feed.
+
 ## Polling and identity
 
 Polling stores the source's `ETag` and `Last-Modified` after a successful
@@ -266,7 +269,18 @@ recursively imported resources may generate separate notifications.
 -include_lib("zotonic_mod_wires/include/mod_wires.hrl").
 -include_lib("zotonic_mod_admin/include/admin_menu.hrl").
 
--export([observe_rsc_update/3, observe_import_feed_log/2, observe_acl_is_allowed/2, observe_tick_24h/2, observe_admin_menu/3, observe_tick_1m/2, observe_rsc_import_fetch/2, manage_schema/2, event/2]).
+-export([observe_backup_post_restore/2, observe_rsc_update/3, observe_import_feed_log/2, observe_acl_is_allowed/2, observe_tick_24h/2, observe_admin_menu/3, observe_tick_1m/2, observe_rsc_import_fetch/2, manage_schema/2, event/2]).
+
+%% @doc Prevent automatic polling and WebSub resubscription after a copy.
+-spec observe_backup_post_restore(Event, Context) -> ok when
+    Event :: #backup_post_restore{},
+    Context :: z:context().
+observe_backup_post_restore(#backup_post_restore{
+        source_environment = Env, destination_environment = Env
+    }, _Context) ->
+    ok;
+observe_backup_post_restore(#backup_post_restore{}, Context) ->
+    m_import_feed:pause_copied_feeds(Context).
 
 %% @doc Persist feed identity and membership in the resource's own transaction.
 %% Only the importer can set this scoped context marker. Ordinary editor updates

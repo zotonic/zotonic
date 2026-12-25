@@ -69,12 +69,13 @@ stored in a safe location to be able to decrypt the backups. When encryption is 
 
 The zotonic shell command `decrypt` can be used to decrypt encrypted zotonic backup files.
 
-If `module#mod_filestore` is enabled then the media files are not backed up, as it is assumed
-that the files are already backed up on the cloud filestore. The data backups are uploaded to the cloud filestore, so
-they are also backed up.
+In **System → Cloud File Store**, choose separate defaults for media and backups.
+With writable remote media storage, regular backups omit the media archive.
+Keep an independent backup of remote objects, including files in previous locations.
+With local or read-only media storage, full backups include the local media files.
 
-If `module#mod_filestore` is not enabled then we advise to add a
-[cron](http://en.wikipedia.org/wiki/Cron) script to the server for copying the data to remote storage.
+A writable backup location receives the database, configuration, any local media
+archive and the backup index. If backups stay local, arrange an off-server copy.
 
 
 
@@ -162,6 +163,114 @@ The `restore` command also asks which configuration and security files to restor
 files are always selected. Press Enter or type `N` to keep the current configuration and security files,
 `c` to restore configuration, `s` to restore certificates and other security files, or `a` to restore both.
 The `download` command follows the replication and failover workflow described above.
+
+Copy or move a site with a transfer link
+----------------------------------------
+
+Use a single-use link between trusted servers with compatible code, matching PostgreSQL
+schema names and mod_backup running on both sites. Standby sites are excluded.
+Pause writes on both sites and isolate mail, scheduled jobs
+and integrations before copying production data to acceptance. Copies include users,
+identities and personal data. They are not anonymized.
+
+Choose **Copy** (the default) to refresh a separate installation. Choose **Move**
+to continue running the same site on a new server. Both keep the destination
+environment, configuration files, certificates and security files on disk.
+The operation is explicit even when the two environments are identical.
+
+### Copy a site
+
+1. On the source run `bin/zotonic backup garden share` or choose **Create copy link**
+   in Admin → Backup. Treat the link like a password. It can be claimed once within ten minutes.
+2. On the destination run `bin/zotonic backup garden pull`. Paste the link at the hidden
+   prompt, check both hostnames and type the destination site name. Only accept a link
+   from a trusted source. Importing a database executes SQL with the site's privileges.
+3. Check the restarted site, login, media and integrations before resuming traffic.
+
+### Move a site
+
+1. Use versions supporting queue migration on both servers. Keep both
+   sites reachable during the transfer. Install the source modules on the destination.
+2. On the source choose **Create move link** in Admin → Backup or run
+   `bin/zotonic backup garden share --move`. Protect the link. It gives access
+   to the source database configuration, including secrets.
+3. On the destination choose **Move — use source settings and storage** or run
+   `bin/zotonic backup garden pull --move`. To keep previously configured named
+   storage instead, choose **Move — keep destination named storage locations**
+   or run `bin/zotonic backup garden pull --move --keep-storage`.
+4. Paste the move link, check the destination and type its site name. Copy links
+   cannot authorize moves. Wait for the restart, verify login and media access,
+   and inspect the active modules, tasks and mail queue.
+5. In **System → Maintenance** on the destination choose **Complete move** or
+   run `bin/zotonic backup garden move-complete`. The source stays read-only.
+   To resume the source instead, choose **Cancel move** or run
+   `bin/zotonic backup garden move-cancel`. The destination stays offline.
+
+Both sites pause automatically. The source finishes active deliveries and retains
+pending messages until handover. The destination stages the pending queue privately,
+including retry times, message IDs and attachments. Existing destination messages
+remain queued. Check routing for both sets before completion. Conflicting IDs block
+the move. Cancellation discards staged mail and leaves the source queue intact.
+A copy never transfers the delivery queue.
+
+A move imports the source `config` table, module activation, scheduled tasks and
+queued email. If site names differ, the destination site application replaces the
+source site application. The copy-only `backup_post_restore` safeguards do not run.
+With `--keep-storage`, only the named location definitions, their credentials and
+permissions and the two defaults come from the destination. Other settings,
+including legacy storage and site-wide read-only mode, come from the source.
+The destination must already have named locations. The option leaves the media
+registry unchanged. Configure access to the original URLs before the move.
+
+### Requirements and recovery
+
+For the Admin form, set the destination site's top-level `backup_transfer_sources`
+to a list of trusted binary hostnames, for example
+`{backup_transfer_sources, [<<\"acceptance.example.com\">>]}` in Erlang site configuration.
+Reload the configuration and paste the link in Admin → Backup. CLI pulls use operator
+confirmation instead. The source must have a public HTTPS hostname on port 443.
+Both methods require manual backups and sharing requires backup downloads.
+
+With external storage the link copies database references and local media. Remote
+objects stay in place. For a copy or a move keeping destination storage,
+configure credentials for the referenced objects first. Zotonic checks for
+a configured media provider in these two cases when the source uses one, but cannot
+verify access to every object. Test a remote download after the restart.
+When copying from production to another environment, mod_filestore blocks uploads
+and deletions on shared named locations. Legacy or uncertain configurations
+trigger site-wide read-only mode. Check **Cloud File Store** after the copy. Review pending uploads and deletions before enabling writes.
+
+Copy and Move reuse local originals and stored medium previews when the destination
+path, size and SHA-256 checksum match. The destination downloads missing or changed
+files individually, up to six at a time. The file list and database dump use the
+same PostgreSQL snapshot. Zotonic counts each shared CAFS object once. It skips
+unrelated files and generated images, which the destination recreates on demand.
+The CLI reports file and byte totals for reused and downloaded local media.
+Admin shows the last successful transfer on this node until the node restarts.
+A missing required source file, a failed download check or a change to a reused
+file detected during maintenance stops the transfer before restore. Use compatible versions
+of Zotonic on both servers. Manual backups still use a media archive.
+
+The transfer uses private temporary directories
+with unencrypted staging files and verifies sizes and SHA-256 checksums over HTTPS.
+Allow space for these files and a full destination backup. The destination saves
+`garden-before-transfer` locally before applying the copy, replacing its previous safety backup.
+Back up remote objects separately.
+A copy excludes source settings in the config table, queued email and scheduled
+tasks. It keeps the destination's settings, active modules, scheduled tasks, configuration
+files, environment, certificates and secrets on disk. Module schema versions follow the
+imported tables. Check that local tasks still refer to the intended resources.
+
+Destination modules can handle `backup_post_restore` to sanitize imported data or reject
+the copy. Observers run in the database transaction after local settings, modules and
+tasks are restored, before media extraction and restart. Return `ok` or `undefined`
+to continue. An error or exception rolls back the database copy.
+
+
+The destination database including user accounts is otherwise replaced. Matching local
+media are overwritten and unrelated files are kept. Database import is transactional,
+but media writes are separate. On failure check the logs and restore the safety backup
+if necessary. The source session expires after four hours or when downloading finishes.
 
 Encrypted backup files can be decrypted separately:
 
@@ -664,6 +773,23 @@ init(Args) ->
         timer_ref = TimerRef
     }}.
 
+%% Transfers share the backup slot with manual and periodic jobs.
+handle_call({transfer, Cmd}, _, #state{backup_pid = undefined, upload_pid = undefined,
+        is_env_backup = false, context = Context} = State) ->
+    SafetyName = safety_backup_name(Context),
+    Result0 = case z_maintenance:hold(transfer, Context) of
+        undefined -> backup_transfer:start(Cmd, SafetyName, Context);
+        _ -> {error, in_progress}
+    end,
+    case Result0 of
+        {ok, Pid, Result} ->
+            {reply, {ok, Result}, State#state{backup_pid = Pid, backup_start = calendar:universal_time()}};
+        {error, _} = Error ->
+            {reply, Error, State}
+    end;
+handle_call({transfer, _}, _, State) ->
+    {reply, {error, in_progress}, State};
+
 %% @doc Start a backup
 handle_call({start_backup, IsFullBackup}, _From, #state{ backup_pid = undefined, is_env_backup = false } = State) ->
     Now = calendar:universal_time(),
@@ -715,20 +841,10 @@ handle_info(periodic_backup, #state{ backup_pid = Pid } = State) when is_pid(Pid
 handle_info(periodic_backup, #state{ upload_pid = Pid } = State) when is_pid(Pid) ->
     {noreply, State};
 handle_info(periodic_backup, #state{ is_env_backup = false } = State) ->
-    State1 = case backup_config:daily_dump(State#state.context) of
-        ?BACKUP_NONE -> State;
-        ?BACKUP_ALL -> maybe_daily_dump(true, State);
-        ?BACKUP_DB -> maybe_daily_dump(false, State)
-    end,
-    State2 = case State1#state.backup_pid of
-        undefined ->
-            % Only upload backup files if there are no backups running.
-            maybe_filestore_upload(State1);
-        _Pid ->
-            State1
-    end,
-    {noreply, State2};
-
+    case z_maintenance:is_read_only(State#state.context) of
+        true -> {noreply, State};
+        false -> periodic_backup(State)
+    end;
 handle_info(periodic_download, #state{ backup_pid = Pid } = State) when is_pid(Pid) ->
     {noreply, State};
 handle_info(periodic_download, #state{ download_pid = Pid } = State) when is_pid(Pid) ->
@@ -748,7 +864,10 @@ handle_info({'EXIT', Pid, normal}, #state{ backup_pid = Pid } = State) ->
         backup_pid = undefined,
         backup_start = undefined
     },
-    State2 = maybe_filestore_upload(State1),
+    State2 = case z_maintenance:is_read_only(State#state.context) of
+        true -> State1;
+        false -> maybe_filestore_upload(State1)
+    end,
     {noreply, State2};
 
 handle_info({'EXIT', Pid, Reason}, #state{ backup_pid = Pid } = State) ->
@@ -875,11 +994,14 @@ maybe_daily_dump(IsFullBackup, State) ->
             State
     end.
 
+safety_backup_name(Context) ->
+    <<(atom_to_binary(z_context:site(Context)))/binary, "-before-transfer">>.
+
 maybe_filestore_upload(#state{ context = Context, upload_pid = undefined } = State) ->
-    case backup_config:is_filestore_enabled(Context) of
-        true ->
-            % Check the backup.json if any files are not yet uploaded
-            Data = backup_create:read_admin_file(Context),
+    case backup_config:filestore_mode(Context) of
+        writable ->
+            %% The safety copy belongs only to this destination, never to a standby.
+            Data = maps:remove(safety_backup_name(Context), backup_create:read_admin_file(Context)),
             ToUpload = maps:fold(
                 fun(Nm, Bck, Acc) ->
                     case maps:get(<<"is_filestore_uploaded">>, Bck, false) of
@@ -905,7 +1027,7 @@ maybe_filestore_upload(#state{ context = Context, upload_pid = undefined } = Sta
                         upload_name = Name
                     }
             end;
-        false ->
+        _ ->
             State
     end;
 maybe_filestore_upload(State) ->
@@ -920,6 +1042,7 @@ maybe_filestore_upload(State) ->
 do_upload(Name, Backup, Context) ->
     z_proc:spawn_link_md(
         fun() ->
+            Location = backup_location(Context),
             case upload_database(Backup, Context) of
                 ok ->
                     case upload_config(Backup, Context) of
@@ -928,21 +1051,16 @@ do_upload(Name, Backup, Context) ->
                                 Bck = maps:get(Name, Data),
                                 Data#{
                                     Name => Bck#{
+                                        <<"filestore_location">> => Location,
                                         <<"is_filestore_uploaded">> => true
                                     }
                                 }
                             end,
-                            backup_create:update_admin_file(F, Context),
+                            Data = F(backup_create:read_admin_file(Context)),
                             RemoteAdminFile = <<"backup/backup.json">>,
-                            LocalAdminFile = filename:join(backup_create:dir(Context), <<"backup.json">>),
-                            case z_notifier:first(
-                                #filestore_request{
-                                    action = upload,
-                                    remote = RemoteAdminFile,
-                                    local = LocalAdminFile
-                                }, Context)
-                            of
+                            case upload_index(RemoteAdminFile, Data, Location, Context) of
                                 ok ->
+                                    {ok, _} = backup_create:update_admin_file(F, Context),
                                     ?LOG_INFO(#{
                                         text => <<"Backup uploaded database and config file to filestore">>,
                                         in => zotonic_mod_backup,
@@ -956,8 +1074,7 @@ do_upload(Name, Backup, Context) ->
                                         in => zotonic_mod_backup,
                                         result => error,
                                         reason => Reason,
-                                        remote => RemoteAdminFile,
-                                        local => LocalAdminFile
+                                        remote => RemoteAdminFile
                                     }),
                                     Error
                             end;
@@ -990,6 +1107,28 @@ do_upload(Name, Backup, Context) ->
             end
         end).
 
+%% Keep the local safety copy out of the index used by standby sites.
+%% Older indexes have no location tag and belong to the legacy store.
+backup_location(Context) ->
+    case z_notifier:first(#filestore_credentials_lookup{path = <<"backup/backup.json">>}, Context) of
+        {ok, #filestore_credentials{credentials = #{backup_location := Id}}} -> Id;
+        _ -> <<"legacy">>
+    end.
+
+upload_index(Remote, Data, Location, Context) ->
+    Safety = safety_backup_name(Context),
+    Index = maps:filter(fun(Name, Entry) ->
+        Name =/= Safety andalso maps:get(<<"is_filestore_uploaded">>, Entry, false)
+            andalso maps:get(<<"filestore_location">>, Entry, <<"legacy">>) =:= Location
+    end, Data),
+    Local = z_tempfile:new(".json"),
+    try
+        ok = file:write_file(Local, z_json:encode(Index)),
+        z_notifier:first(#filestore_request{action = upload, remote = Remote, local = Local}, Context)
+    after
+        file:delete(Local)
+    end.
+
 upload_database(#{ <<"database">> := Db }, Context) when is_binary(Db), Db =/= <<>> ->
     RemoteDbFile = <<"backup/", Db/binary>>,
     LocalDbFile = filename:join(backup_create:dir(Context), Db),
@@ -1002,18 +1141,21 @@ upload_database(#{ <<"database">> := Db }, Context) when is_binary(Db), Db =/= <
 upload_database(#{}, _Context) ->
     ok.
 
-upload_config(#{ <<"config_files">> := Cfg }, Context) when is_binary(Cfg), Cfg =/= <<>> ->
-    RemoteCfgFile = <<"backup/", Cfg/binary>>,
-    LocalCfgFile = filename:join(backup_create:dir(Context), Cfg),
-    z_notifier:first(
-        #filestore_request{
-            action = upload,
-            remote = RemoteCfgFile,
-            local = LocalCfgFile
-        }, Context);
-upload_config(#{}, _Context) ->
-    ok.
+%% A dedicated backup location can also hold archives of locally stored media.
+upload_config(Backup, Context) ->
+    case upload_part(maps:get(<<"config_files">>, Backup, undefined), Context) of
+        ok -> upload_part(maps:get(<<"files">>, Backup, undefined), Context);
+        Error -> Error
+    end.
 
+upload_part(File, Context) when is_binary(File), File =/= <<>> ->
+    z_notifier:first(#filestore_request{
+        action = upload,
+        remote = <<"backup/", File/binary>>,
+        local = filename:join(backup_create:dir(Context), File)
+    }, Context);
+upload_part(_, _) ->
+    ok.
 
 maybe_filestore_download(#state{ context = Context } = State) ->
     case backup_config:is_filestore_enabled(Context) of
@@ -1054,7 +1196,8 @@ do_download(Context) ->
                                         CurrentStatus when NewStatus =:= CurrentStatus ->
                                             % Not changed - try re-downloading missing files
                                             backup_restore:is_file_missing(maps:get(<<"database">>, NewStatus, undefined), Context)
-                                            orelse backup_restore:is_file_missing(maps:get(<<"config_files">>, NewStatus, undefined), Context);
+                                            orelse backup_restore:is_file_missing(maps:get(<<"config_files">>, NewStatus, undefined), Context)
+                                            orelse backup_restore:is_file_missing(maps:get(<<"files">>, NewStatus, undefined), Context);
                                         _ ->
                                             % New - download all files
                                             true
@@ -1068,6 +1211,10 @@ do_download(Context) ->
                                             try_download_file(
                                                 maps:get(<<"config_files">>, NewStatus, undefined),
                                                 maps:get(<<"config_files_hash">>, NewStatus, undefined),
+                                                Context),
+                                            try_download_file(
+                                                maps:get(<<"files">>, NewStatus, undefined),
+                                                maps:get(<<"files_hash">>, NewStatus, undefined),
                                                 Context);
                                         true ->
                                             ok
@@ -1194,7 +1341,9 @@ do_backup(DT, Name, IsFullBackup, IsAutomatic, Context) ->
                     % A shared queue can postpone execution beyond the nightly window.
                     Now = calendar:universal_time(),
                     case not IsAutomatic orelse is_backup_time(Now, z_context:tz_config(Context)) of
-                        true -> backup_create:make_backup(DT, Name, IsFullBackup, Context);
+                        true -> z_maintenance:run(backup, fun() ->
+                            backup_create:make_backup(DT, Name, IsFullBackup, Context)
+                        end, Context);
                         false -> ok
                     end
                 end)
@@ -1297,3 +1446,18 @@ is_backup_time_timezone_test() ->
     ?assert(is_backup_time({Winter, {18, 0, 0}}, <<"Asia/Tokyo">>)),
     ?assertNot(is_backup_time({Winter, {21, 0, 0}}, <<"Asia/Tokyo">>)).
 -endif.
+
+periodic_backup(State) ->
+    State1 = case backup_config:daily_dump(State#state.context) of
+        ?BACKUP_NONE -> State;
+        ?BACKUP_ALL -> maybe_daily_dump(true, State);
+        ?BACKUP_DB -> maybe_daily_dump(false, State)
+    end,
+    State2 = case State1#state.backup_pid of
+        undefined ->
+            % Only upload backup files if there are no backups running.
+            maybe_filestore_upload(State1);
+        _Pid ->
+            State1
+    end,
+    {noreply, State2}.

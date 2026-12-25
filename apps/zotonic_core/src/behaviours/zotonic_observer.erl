@@ -515,6 +515,53 @@ Type:
 
 -optional_callbacks([ observe_module_ready/2, pid_observe_module_ready/3 ]).
 
+%% Type: map
+-doc(#{
+    zotonic_keywords => ["reference", "backend_developer", "notification", "backup_and_restore"]
+}).
+-doc("""
+Sanitize data copied by a transfer link. The destination calls its observers
+synchronously after restoring local configuration, module activation and scheduled
+tasks, before extracting media, committing the database and restarting the site.
+Ordinary backup restores do not emit this notification.
+
+Use the supplied transaction context for database work. Read the imported rows
+with `z_db` because caches may still contain the previous site's data. Return
+`ok` or `undefined` on success. An error or exception aborts the copy.
+Avoid irreversible side effects, as the transaction can still roll back.
+`z_context:get(backup_source_filestore_locations, Context)` lists service and URL pairs without
+credentials. Older senders and legacy storage can omit this information.
+
+```erlang
+observe_backup_post_restore(#backup_post_restore{
+        source_environment = production,
+        destination_environment = acceptance
+    }, Context) ->
+    _ = z_db:q("delete from my_outgoing_webhooks", Context),
+    ok;
+observe_backup_post_restore(_, _) ->
+    ok.
+```
+""").
+-callback observe_backup_post_restore(#backup_post_restore{}, z:context()) -> ok | undefined | {error, term()}.
+-callback pid_observe_backup_post_restore(pid(), #backup_post_restore{}, z:context()) -> ok | undefined | {error, term()}.
+
+-optional_callbacks([observe_backup_post_restore/2, pid_observe_backup_post_restore/3]).
+
+
+%% Site maintenance. Prepare pauses autonomous workers. A status observer
+%% returns busy until its outstanding work is safely committed. The changed
+%% notification also signals the transition back to normal operation.
+-callback observe_maintenance_prepare(#maintenance_prepare{}, z:context()) -> ok | undefined.
+-callback observe_maintenance_status(#maintenance_status{}, z:context()) -> ok | undefined | busy.
+-callback observe_maintenance_changed(#maintenance_changed{}, z:context()) -> term().
+-optional_callbacks([observe_maintenance_prepare/2, observe_maintenance_status/2, observe_maintenance_changed/2]).
+
+%% Type: first. Only public service identifiers and base URLs may be returned.
+-callback observe_backup_filestore_locations(backup_filestore_locations, z:context()) ->
+    [map()] | undefined.
+-optional_callbacks([observe_backup_filestore_locations/2]).
+
 %% A module has been activated and started.
 %% Type: notify
 -doc(#{

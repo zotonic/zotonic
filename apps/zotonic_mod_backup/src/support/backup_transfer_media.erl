@@ -1,0 +1,251 @@
+%% @doc Local media for a transfer link. Only the source assigns file numbers.
+%% A request never supplies a filesystem path. The destination stages changed files and
+%% verifies the complete set before starting the database restore.
+-module(backup_transfer_media).
+-export([references/1, index/3, lookup/2, download/4, verify_reused/2, reset_derivatives/1, install/2]).
+
+-include_lib("kernel/include/file.hrl").
+-include_lib("zotonic_core/include/zotonic.hrl").
+
+-define(WORKERS, 6).
+
+%% Called inside the same exported snapshot as pg_dump. CAFS objects can
+%% back several logical names, including both a derivative and an original.
+-spec references(z:context()) -> [{binary(), boolean()}].
+references(C) ->
+    Path = case has_table(<<"filename_cafs">>, C) of
+        true -> "select case when f.hash is null then m.name else
+                    'cafs/sha256/' || substr(f.hash,1,2) || '/' || substr(f.hash,3,2) || '/' || f.hash
+                 end as path, m.owned from names m left join filename_cafs f on f.filename=m.name";
+        false -> "select name as path, owned from names"
+    end,
+    Required = case has_table(<<"filestore">>, C) of
+        true -> "bool_or(owned) and not exists
+                    (select 1 from filestore fs where fs.path='archive/' || paths.path
+                        and not fs.is_deleted and fs.error is null)";
+        false -> "bool_or(owned)"
+    end,
+    lists:sort(z_db:q([
+        "with names as (
+            select filename as name, is_deletable_file as owned from medium
+            union all
+            select preview_filename, is_deletable_preview from medium
+         ), paths as (", Path, ")
+         select path, ", Required, " from paths where path <> '' group by path"
+    ], [], C, 60000)).
+
+%% The JSON lines index is itself a checksummed download. This keeps the
+%% status response small even for sites with many thousands of originals.
+-spec index(list(), file:filename_all(), z:context()) -> tuple().
+index(Refs, File, C) ->
+    Root = z_path:media_archive(C),
+    {ok, F} = file:open(File, [write, exclusive, raw, binary]),
+    try
+        ok = file:write(F, <<"ZMEDIA1\n">>),
+        Paths = lists:filtermap(fun({Name, Required}) ->
+            Path = checked_path(Root, Name),
+            case file:read_link_info(Path) of
+                {ok, #file_info{type = regular, size = Size}} ->
+                    {ok, Hash} = z_crypto:hex_sha2_file(Path),
+                    ok = verify_name(Name, Hash),
+                    ok = file:write(F, [z_json:encode(#{path => Name, size => Size, sha256 => Hash}), $\n]),
+                    {true, Name};
+                {error, enoent} when not Required -> false;
+                _ -> error(media_unavailable)
+            end
+        end, Refs),
+        {Root, list_to_tuple(Paths)}
+    after
+        ok = file:close(F)
+    end.
+
+lookup(<<"media-", Number/binary>>, {Root, Paths}) when byte_size(Number) =< 12 ->
+    try
+        Id = binary_to_integer(Number),
+        Number = integer_to_binary(Id),
+        Path = checked_path(Root, element(Id, Paths)),
+        {ok, #file_info{type = regular}} = file:read_link_info(Path),
+        {file, Path}
+    catch error:_ -> denied end;
+lookup(_, _) -> denied.
+
+%% Never follow a symlink inside an archive, including a symlink to a
+%% directory. Check again at download/publication, not just at indexing.
+checked_path(Root, Name) when is_binary(Name), byte_size(Name) =< 4096 ->
+    relative = filename:pathtype(Name),
+    nomatch = binary:match(Name, [<<0>>, <<"\\">>]),
+    lists:foldl(fun
+        (Part, _) when Part =:= <<>>; Part =:= <<".">>; Part =:= <<"..">> ->
+            error(invalid_media_path);
+        (Part, Parent) ->
+            Path = filename:join(Parent, Part),
+            case file:read_link_info(Path) of
+                {ok, #file_info{type = symlink}} -> error(invalid_media_path);
+                {ok, _} -> Path;
+                {error, enoent} -> Path;
+                _ -> error(media_unavailable)
+            end
+    end, Root, binary:split(Name, <<"/">>, [global])).
+
+verify_name(<<"cafs/", _/binary>> = Name, Hash) ->
+    <<"archive/", Name/binary>> = m_cafs:path(Hash),
+    ok;
+verify_name(_, _) -> ok.
+
+-record(batch, {ref = make_ref(), files = [], reused = [], downloaded_bytes = 0, reused_bytes = 0}).
+
+-spec download(Index, Dir, Fetch, Context) -> {Files, Reused, Stats} when
+    Index :: file:filename_all(),
+    Dir :: file:filename_all(),
+    Fetch :: fun((binary(), map(), file:filename_all()) -> file:filename_all()),
+    Context :: z:context(),
+    Files :: [{file:filename_all(), binary()}],
+    Reused :: [{binary(), non_neg_integer(), binary()}],
+    Stats :: map().
+download(Index, Dir, Fetch, Context) ->
+    Root = z_path:media_archive(Context),
+    {ok, F} = file:open(Index, [read, raw, binary, read_ahead]),
+    try
+        {ok, <<"ZMEDIA1\n">>} = file:read_line(F),
+        Transfer = fun(Id, Info) -> transfer_file(Id, Info, Root, Dir, Fetch) end,
+        #batch{files = Files, reused = Reused, downloaded_bytes = DB, reused_bytes = RB} =
+            receive_files(F, Transfer, 1, <<>>, 0, #batch{}),
+        {Files, Reused, #{downloaded_files => length(Files), downloaded_bytes => DB,
+                          reused_files => length(Reused), reused_bytes => RB}}
+    after
+        file:close(F)
+    end.
+
+%% Each worker sends exactly one result. Bound both hashing and downloads,
+%% and wait for every outstanding write before cleaning up the staging area.
+receive_files(eof, _, _, _, 0, Batch) ->
+    Batch;
+receive_files(F, Transfer, Id, Previous, Active, #batch{ref = Ref} = Batch)
+        when F =:= eof; Active =:= ?WORKERS ->
+    receive
+        {Ref, error} ->
+            drain(Ref, Active - 1),
+            error(media_download_failed);
+        {Ref, Result} ->
+            receive_files(F, Transfer, Id, Previous, Active - 1, collect(Result, Batch))
+    end;
+receive_files(F, Transfer, Id, Previous, Active, #batch{ref = Ref} = Batch) ->
+    try next_file(F, Previous, Id, Transfer, Ref) of
+        eof -> receive_files(eof, Transfer, Id, Previous, Active, Batch);
+        Name -> receive_files(F, Transfer, Id + 1, Name, Active + 1, Batch)
+    catch Class:Reason:Stack ->
+        drain(Ref, Active),
+        erlang:raise(Class, Reason, Stack)
+    end.
+
+next_file(F, Previous, Id, Transfer, Ref) ->
+    case file:read_line(F) of
+        eof -> eof;
+        {error, Reason} -> error(Reason);
+        {ok, Line} ->
+            #{<<"path">> := Name} = Info = z_json:decode(Line),
+            true = is_binary(Name) andalso Name > Previous,
+            Parent = self(),
+            spawn_link(fun() ->
+                Result = try Transfer(Id, Info) catch _:_ -> error end,
+                Parent ! {Ref, Result}
+            end),
+            Name
+    end.
+
+transfer_file(Id, #{<<"path">> := Name, <<"size">> := Size, <<"sha256">> := Hash} = Info,
+              Root, Dir, Fetch) ->
+    Path = checked_path(Root, Name),
+    ok = verify_name(Name, Hash),
+    case matches(Path, Size, Hash) of
+        true -> {reused, Name, Size, Hash};
+        false ->
+            Action = <<"media-", (integer_to_binary(Id))/binary>>,
+            Tmp = filename:join(Dir, Action),
+            Tmp = Fetch(Action, Info, Tmp),
+            {downloaded, Name, Size, Tmp}
+    end.
+
+collect({reused, Name, Size, Hash}, #batch{reused = Files, reused_bytes = Bytes} = B) ->
+    B#batch{reused = [{Name, Size, Hash}|Files], reused_bytes = Bytes + Size};
+collect({downloaded, Name, Size, Tmp}, #batch{files = Files, downloaded_bytes = Bytes} = B) ->
+    B#batch{files = [{Tmp, Name}|Files], downloaded_bytes = Bytes + Size}.
+
+drain(_, 0) -> ok;
+drain(Ref, N) -> receive {Ref, _} -> drain(Ref, N - 1) end.
+
+matches(Path, Size, Hash) ->
+    case file:read_link_info(Path) of
+        {ok, #file_info{type = regular, size = Size}} -> z_crypto:hex_sha2_file(Path) =:= {ok, Hash};
+        _ -> false
+    end.
+
+%% Copy allows writes during download. Recheck under maintenance before
+%% restoring the database so a concurrent edit or deletion fails closed.
+-spec verify_reused(list(), z:context()) -> ok.
+verify_reused(Reused, C) ->
+    Root = z_path:media_archive(C),
+    lists:foreach(fun({Name, Size, Hash}) ->
+        matches(checked_path(Root, Name), Size, Hash) orelse error(media_changed)
+    end, Reused).
+
+%% Use the transaction's search path, including during a schema swap.
+has_table(Name, C) ->
+    z_db:q1("select to_regclass($1) is not null", [Name], C).
+
+%% Drop generation claims and cached results in the incoming schema only.
+%% Keep provenance, pins and shared originals. A regenerated object needs a
+%% fresh CAFS entry so it can be queued for upload again. Never issue remote
+%% deletes for omitted files.
+-spec reset_derivatives(z:context()) -> ok.
+reset_derivatives(C) ->
+    Queue = has_table(<<"filestore_queue">>, C),
+    case Queue of
+        true -> z_db:q("delete from filestore_queue where starts_with(path, 'preview/')", C);
+        false -> ok
+    end,
+    case has_table(<<"cafs_derivative">>, C) of
+        true ->
+            Cleanup = case Queue of
+                true -> "delete from filestore_queue where path in (
+                            select 'archive/cafs/sha256/' || substr(hash,1,2) || '/' ||
+                                substr(hash,3,2) || '/' || hash from discarded)";
+                false -> "select count(*) from discarded"
+            end,
+            z_db:q(["with outputs as (
+                        delete from cafs_derivative returning output_hash
+                     ), discarded as (
+                        delete from cafs c where c.hash in (select output_hash from outputs)
+                          and c.state='ready'
+                          and not exists (select 1 from filename_cafs f where f.hash=c.hash)
+                          and not exists (select 1 from cafs_pin p where p.hash=c.hash)
+                        returning hash
+                     ) ", Cleanup], [], C, 60000),
+            ok;
+        false -> ok
+    end.
+
+-spec install(list(), z:context()) -> ok.
+install(Files, C) ->
+    Root = z_path:media_archive(C),
+    lists:foreach(fun({Tmp, Name}) ->
+        Path = checked_path(Root, Name),
+        ok = filelib:ensure_dir(Path),
+        case file:rename(Tmp, Path) of
+            ok -> ok;
+            {error, exdev} -> publish_across_devices(Tmp, Path)
+        end
+    end, Files),
+    ok.
+
+%% A site may mount backup/ and archive/ on different filesystems. Publish
+%% only a complete file, even when it must first be copied to the target disk.
+publish_across_devices(Tmp, Path) ->
+    Stage = filename:join(filename:dirname(Path), <<".transfer-", (z_ids:id())/binary>>),
+    try
+        {ok, Size} = file:copy(Tmp, Stage),
+        Size = filelib:file_size(Tmp),
+        ok = file:rename(Stage, Path)
+    after
+        file:delete(Stage)
+    end.

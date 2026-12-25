@@ -33,20 +33,31 @@ through a shared local cache when they are no longer on the site's disk.
 1. Enable `mod_filestore` for the site.
 2. Open **System → Cloud File Store** in the admin. Changing settings and starting
    bulk moves require the `use mod_admin_config` permission.
-3. Enter the base URL and credentials for your storage service using the table below.
-   For S3, enter the provider's region to enable Signature V4, or leave it empty
-   to use legacy Signature V2.
-4. Select **Upload new media files to the cloud file store**. Decide whether to
-   **Keep local files after upload** and choose the remote deletion delay.
-5. Save the settings. Zotonic writes, reads back, and deletes a temporary
-   `-zotonic-filestore-test-file-` beneath the base URL. Settings are saved only
-   when this test succeeds.
-6. Upload a test image, allow the upload queue to run, and check both the original
-   and a resized preview. Use the bulk action to upload existing media when ready.
+3. Choose **Add storage location**. Enter a unique lowercase name, base URL,
+   credentials and optional S3 region. Use separate buckets or non-overlapping
+   directories. Each location has its own **Read**, **Upload** and **Delete**
+   permissions. Grant only the operations the site needs.
+4. Save the location. This does not write a test file. Verify the provider's
+   permissions before using the location. Leave credentials blank when editing
+   to retain them. To change the name or URL, add another location.
+5. Under **Storage defaults**, choose **New media** and **Backups** separately.
+   Select **Local disk only** for either role to stop sending new files there
+   to remote storage. Backups use the `backup/` directory under the selected root.
+6. For automatic media uploads, grant read and upload access and select
+   **Upload new media files to the cloud file store**. Choose whether to keep
+   a local copy and set the deletion delay. Save the defaults.
+7. Upload a test image and check both the original and a resized preview.
+   Create a backup and verify that the files appear at the backup location.
 
-A successful credential test checks these operations at the configured location;
-check normal media delivery as well. The test needs delete permission even when
-remote deletion is set to **Never**.
+Existing sites use **Legacy storage location** for both defaults until changed.
+The legacy form retains its write, read and delete test unless the site is
+read-only. Locked sites continue to use system configuration exclusively.
+Site-wide read-only mode overrides upload and delete permissions everywhere.
+
+For example, acceptance can read production media through a read-only location
+and upload its own media to a separate writable location. Configure both roots
+and choose the acceptance location for new media. The remote deletion delay
+applies only where deletion is allowed.
 
 ### Supported services and URLs
 
@@ -104,6 +115,7 @@ by the provider and grant the following object permissions beneath the base URL:
 | --- | --- |
 | `-zotonic-filestore-test-file-` | `s3:GetObject`, `s3:PutObject`, `s3:DeleteObject` |
 | `archive/*` | `s3:GetObject`, `s3:PutObject`; `s3:DeleteObject` when remote deletion is enabled |
+| `moved/*` | `s3:GetObject` and `s3:PutObject` for storage moves, plus `s3:DeleteObject` for cleanup |
 | `preview/*` | `s3:GetObject`, `s3:PutObject`; `s3:DeleteObject` when remote deletion is enabled |
 
 Other applications using the filestore may write additional paths. Give those
@@ -208,6 +220,17 @@ can resume when read-only mode is disabled. Local registry deletion marks can st
 be recorded. Already dispatched remote operations cannot be revoked by changing
 configuration; enable read-only mode before starting the site when that matters.
 
+When this module is active on the destination, a transfer link from production
+to any other environment disables uploads and deletion for shared named locations.
+Zotonic compares the service and normalized base URL independently of the name.
+Destination-only locations retain their permissions. Legacy defaults, missing
+metadata or ambiguous roots trigger site-wide read-only mode. An existing site-wide
+restriction is never cleared. Check **Cloud File Store** for the affected locations.
+Other transfers leave the settings unchanged. Remote
+objects stay in place. For a manual restore,
+set read-only mode in the destination configuration before starting the site.
+Check the storage location and pending uploads and deletions before enabling writes.
+
 Normal downloads, cached reads and copying remote files to local disk remain
 available. The admin shows the effective mode and disables upload/test buttons.
 Settings can be saved without a write test; verify credentials by downloading an
@@ -270,12 +293,44 @@ Moving files to disk requires enough disk space and
 working credentials for their existing locations. Disable uploads when bringing
 files back for a storage migration.
 
-Before switching to a different service or account, bring the files back locally
-and verify that the download queue has completed. Then configure and test the new
-location and queue uploads. Changing the base URL alone does not copy existing
-remote objects: the registry retains their original service and location. The
-default reverse lookup uses credentials for the currently configured service.
-Remote deletion also checks that an object's URL matches the configured base URL.
+Changing a default affects pending and future uploads. It does not move existing
+media or copy old backups. Zotonic resolves each registered file by its original
+service and URL. Keep the corresponding credentials available. A named location
+cannot be removed while it is a default or has registered media. Removing its
+settings leaves remote files intact.
+
+### Move media between locations
+
+1. Configure both locations and grant read access to both and upload access to
+   the destination. Site-wide read-only mode must be off. The site environment
+   does not select a source or destination.
+2. If new uploads should go to the destination, change the media default first.
+3. In **System → Cloud File Store → Move existing files**, select the source
+   and destination. Keep the originals when another site uses the source.
+4. Click **Start move**. Refresh progress to see successes and failures.
+   Check the site log for failed registry IDs. Repeat the move to retry files
+   still registered at the source, including after a site restart.
+
+The same operation is available from the command line. Use `legacy` for the
+original configured storage location.
+
+```bash
+bin/zotonic filestore mysite move legacy newstore
+bin/zotonic filestore mysite status
+```
+
+To remove the originals, select the deletion checkbox or add `--delete-source`
+**when starting the move**. This requires source delete permission and a remote
+deletion interval other than **Never**. The interval starts when each verified
+copy replaces the original. Check the deletion queue before removing credentials.
+A later move skips files already switched and cannot delete retained originals.
+
+Zotonic processes registered media and previews one at a time. It needs temporary
+disk space for the largest file. It writes a new object under `moved/`, downloads
+it again and verifies the size and SHA-256 digest before updating the registry.
+The media path and local copy stay unchanged. A failure before switching leaves
+the original registered and may leave an unused destination object. This operation
+does not scan buckets, migrate backups or change either default.
 
 ## Statistics and troubleshooting
 
@@ -435,6 +490,8 @@ for the configuration and statistics model. Storage requests use `s3filez`,
 -export([
     observe_filestore/2,
     observe_filestore_request/2,
+    observe_backup_post_restore/2,
+    observe_backup_filestore_locations/2,
     observe_media_update_done/2,
     observe_filestore_credentials_lookup/2,
     observe_filestore_credentials_revlookup/2,
@@ -478,6 +535,25 @@ for the configuration and statistics model. Storage requests use `s3filez`,
         in_flight = 0 :: non_neg_integer()
     }).
 
+%% @doc Only export validated public roots, never the credential maps.
+-spec observe_backup_filestore_locations(backup_filestore_locations, z:context()) -> [map()] | undefined.
+observe_backup_filestore_locations(backup_filestore_locations, Context) ->
+    filestore_locations:manifest(Context).
+
+%% @doc A production copy may still reference production objects. Never
+%% relax an existing restriction when copying in any other direction.
+-spec observe_backup_post_restore(Event, Context) -> ok | {error, term()} when
+    Event :: #backup_post_restore{},
+    Context :: z:context().
+observe_backup_post_restore(#backup_post_restore{
+        source_environment = production,
+        destination_environment = Destination
+    }, Context) when Destination =/= production ->
+    Locations = z_context:get(backup_source_filestore_locations, Context),
+    filestore_locations:protect(Locations, Context);
+observe_backup_post_restore(#backup_post_restore{}, _Context) ->
+    ok.
+
 observe_media_update_done(#media_update_done{action=insert, post_props=Props}, Context) ->
     queue_medium(Props, Context);
 observe_media_update_done(#media_update_done{action=update, post_props=Props}, Context) ->
@@ -508,7 +584,7 @@ observe_filestore(#filestore{action=upload, path=Path, mime=undefined} = Upload,
     Mime = z_media_identify:guess_mime(Path),
     observe_filestore(Upload#filestore{mime=Mime}, Context);
 observe_filestore(#filestore{action=upload} = Request, Context) ->
-    case filestore_config:is_read_only(Context) of
+    case filestore_config:is_read_only(Context) orelse not filestore_locations:media_upload(Context) of
         true -> {error, read_only};
         false -> queue_filestore_upload(Request, Context)
     end;
@@ -574,51 +650,24 @@ observe_filestore_request(#filestore_request{
     filestore_request:delete(RemoteFile, Context).
 
 
-%% @doc Map the local path to the URL of the remotely stored file. This depends on the
-%% service configured in the filestore config.
-observe_filestore_credentials_lookup(#filestore_credentials_lookup{ path = Path }, Context) ->
-    Service = filestore_config:service(Context),
-    S3Key = filestore_config:s3key(Context),
-    S3Secret = filestore_config:s3secret(Context),
-    S3Url = filestore_config:s3url(Context),
-    case is_defined(S3Key) andalso is_defined(S3Secret) andalso is_defined(S3Url) of
-        true ->
-            Url = make_url(S3Url, Path),
-            {ok, #filestore_credentials{
-                    service = Service,
-                    service_url = S3Url,
-                    location = Url,
-                    credentials = filestore_config:credentials(Context)
-            }};
-        false ->
-            undefined
+%% @doc New objects use the default for their role. Existing objects keep
+%% their registered location, even when either default changes.
+observe_filestore_credentials_lookup(#filestore_credentials_lookup{path = Path}, Context) ->
+    case filestore_locations:for_path(Path, Context) of
+        #filestore_credentials{service_url = Root} = Cred ->
+            Url = make_url(Root, Path),
+            case filestore_locations:matches(Root, Url) of
+                true -> {ok, Cred#filestore_credentials{location = Url}};
+                false -> undefined
+            end;
+        undefined -> undefined
     end.
 
-%% @doc Given the service, find the credentials to do a lookup of the remote file.
 observe_filestore_credentials_revlookup(
-        #filestore_credentials_revlookup{
-            service = Service,
-            location = Location
-        }, Context) ->
-    ConfiguredService = filestore_config:service(Context),
-    if
-        Service =:= ConfiguredService ->
-            S3Key = filestore_config:s3key(Context),
-            S3Secret = filestore_config:s3secret(Context),
-            S3Url = filestore_config:s3url(Context),
-            case is_defined(S3Key) andalso is_defined(S3Secret) of
-                true ->
-                    {ok, #filestore_credentials{
-                            service = Service,
-                            service_url = S3Url,
-                            location = Location,
-                            credentials = filestore_config:credentials(Context)
-                    }};
-                false ->
-                    undefined
-            end;
-        true ->
-            undefined
+        #filestore_credentials_revlookup{service = Service, location = Url}, Context) ->
+    case filestore_locations:for_url(Service, Url, Context) of
+        #filestore_credentials{} = Cred -> {ok, Cred#filestore_credentials{location = Url}};
+        undefined -> undefined
     end.
 
 observe_admin_menu(#admin_menu{}, Acc, Context) ->
@@ -691,9 +740,6 @@ replace_special_chars(<<C/utf8, Rest/binary>>, Acc) when
 replace_special_chars(<<_/utf8, Rest/binary>>, Acc) ->
     replace_special_chars(Rest, <<Acc/binary, $->>).
 
-
-is_defined(<<>>) -> false;
-is_defined(_) -> true.
 
 pid_observe_tick_1m(Pid, tick_1m, _Context) ->
     gen_server:cast(Pid, next_batch).
@@ -770,125 +816,117 @@ lookup(Path, LocalPath, Context) ->
 
 lookup_1(Path, Context) ->
     case m_filestore:lookup(Path, Context) of
-        {ok, #{ location := Location } = StoreEntry} ->
-            case filezcache:locate_monitor(Location) of
-                {ok, {file, _Size, Filename}} ->
-                    {ok, {filename, Filename, StoreEntry}};
-                {ok, {pid, Pid}} ->
-                    {ok, {filezcache, Pid, StoreEntry}};
-                {error, enoent} ->
-                    load_cache_if_due(StoreEntry, Context)
+        {ok, #{location := Location, service := Service} = Entry} ->
+            case z_notifier:first(#filestore_credentials_revlookup{
+                    service = Service, location = Location}, Context) of
+                {ok, #filestore_credentials{credentials = #{allow_read := false}}} -> undefined;
+                {ok, #filestore_credentials{} = Cred} -> lookup_cache(Entry, Cred, Context);
+                undefined -> undefined
             end;
-        {error, _} ->
-            undefined
+        {error, _} -> undefined
+    end.
+
+lookup_cache(#{location := Location} = Entry, Cred, Context) ->
+    case filezcache:locate_monitor(Location) of
+        {ok, {file, _Size, Filename}} -> {ok, {filename, Filename, Entry}};
+        {ok, {pid, Pid}} -> {ok, {filezcache, Pid, Entry}};
+        {error, enoent} -> load_cache_if_due(Entry, Cred, Context)
     end.
 
 %% Cached copies remain usable during a remote outage. Only a cache miss needs
 %% the cooldown check; the atomic claim below arbitrates concurrent retries.
-load_cache_if_due(#{is_unrecoverable := true}, _Context) ->
+load_cache_if_due(#{is_unrecoverable := true}, _Cred, _Context) ->
     undefined;
-load_cache_if_due(#{retry_after := RetryAfter} = Entry, Context) ->
+load_cache_if_due(#{retry_after := RetryAfter} = Entry, Cred, Context) ->
     case RetryAfter =:= undefined orelse RetryAfter =< calendar:universal_time() of
-        true -> load_cache(Entry, Context);
+        true -> load_cache(Entry, Cred, Context);
         false -> undefined
     end.
 
-load_cache(#{
-            service := Service,
-            location := Location,
-            size := Size,
-            id := Id
-        } = StoreEntry, Context) ->
-    case z_notifier:first(
-        #filestore_credentials_revlookup{ service=Service, location=Location },
-        Context)
-    of
-        {ok, #filestore_credentials{ service=CredService, location=Location1, credentials=Cred }} when
-            CredService =:= <<"s3">>;
-            CredService =:= <<"webdav">>;
-            CredService =:= <<"ftp">> ->
-            ?LOG_DEBUG(#{
-                text => <<"File store cache load">>,
-                in => zotonic_mod_filestore,
-                location => Location
-            }),
-            Ctx = z_context:prune_for_async(Context),
-            StreamFun = fun(CachePid) ->
-                z_context:logger_md(Ctx),
-                Claim = case m_filestore:claim_download(Id, Ctx) of
-                    {ok, C} -> C;
-                    {error, _} -> exit(normal)
-                end,
-                Mod = filestore_request:filezmod(CredService),
-                try Mod:stream(
-                    Cred,
-                    Location1,
-                    fun StreamCallback({error, FinalError}) when FinalError =:= enoent; FinalError =:= forbidden ->
-                            ?LOG_ERROR(#{
-                                text => <<"File store remote file has problems.">>,
-                                in => zotonic_mod_filestore,
-                                result => error,
-                                reason => FinalError,
-                                service => CredService,
-                                remote => Location,
-                                id => Id
-                            }),
-                            % Do not signal a backoff, as s3 has the strange behaviour
-                            % of returning 'forbidden' on missing entries...
-                            ok = m_filestore:complete_download(Id, Claim, {error, FinalError}, Ctx),
-                            exit(normal);
-                        StreamCallback({error, Reason} = Error) ->
-                            % Abnormal exit when receiving an error.
-                            % This takes down the cache entry.
-                            ?LOG_ERROR(#{
-                                text => <<"File store error on cache load.">>,
-                                in => zotonic_mod_filestore,
-                                result => error,
-                                reason => Reason,
-                                service => CredService,
-                                remote => Location,
-                                id => Id
-                            }),
-                            ok = m_filestore:complete_download(Id, Claim, Error, Ctx),
-                            update_backoff(fail, Ctx),
-                            exit(Error);
-                        StreamCallback(stream_start) ->
-                            nop;
-                        StreamCallback(T) when is_tuple(T) ->
-                            nop;
-                        StreamCallback(B) when is_binary(B) ->
-                            filezcache:append_stream(CachePid, B);
-                        StreamCallback(eof) ->
-                            ok = m_filestore:complete_download(Id, Claim, ok, Ctx),
-                            update_backoff(success, Ctx),
-                            filezcache:finish_stream(CachePid);
-                        StreamCallback(Reason) when is_atom(Reason); is_integer(Reason) ->
-                            % WebDAV delivers bare reasons/status codes; FTP and
-                            % S3 deliver {error, Reason}. Use the same retry path.
-                            StreamCallback({error, Reason})
-                    end)
-                of
-                    {error, _} = StreamError ->
-                        ok = m_filestore:complete_download(Id, Claim, StreamError, Ctx),
-                        exit(StreamError);
-                    ok -> ok
-                catch
-                    Class:Reason:Stack ->
-                        % Also cover transport exceptions and failures before the
-                        % first callback. A completed token makes this idempotent.
-                        _ = m_filestore:complete_download(Id, Claim, {error, Reason}, Ctx),
-                        erlang:raise(Class, Reason, Stack)
-                end
-            end,
-            case filezcache:insert_stream(Location, Size, StreamFun, [monitor]) of
-                {ok, Pid} ->
-                    {ok, {filezcache, Pid, StoreEntry}};
-                {error, {already_started, Pid}} ->
-                    {ok, {filezcache, Pid, StoreEntry}}
-            end;
-        undefined ->
-            undefined
-    end.
+load_cache(#{location := Location, size := Size, id := Id} = StoreEntry,
+           #filestore_credentials{service = CredService, location = Location1, credentials = Cred},
+           Context) when CredService =:= <<"s3">>; CredService =:= <<"webdav">>; CredService =:= <<"ftp">> ->
+    ?LOG_DEBUG(#{
+        text => <<"File store cache load">>,
+        in => zotonic_mod_filestore,
+        location => Location
+    }),
+    Ctx = z_context:prune_for_async(Context),
+    StreamFun = fun(CachePid) ->
+        z_context:logger_md(Ctx),
+        Claim = case m_filestore:claim_download(Id, Ctx) of
+            {ok, C} -> C;
+            {error, _} -> exit(normal)
+        end,
+        Mod = filestore_request:filezmod(CredService),
+        try Mod:stream(
+            Cred,
+            Location1,
+            fun StreamCallback({error, FinalError}) when FinalError =:= enoent; FinalError =:= forbidden ->
+                    ?LOG_ERROR(#{
+                        text => <<"File store remote file has problems.">>,
+                        in => zotonic_mod_filestore,
+                        result => error,
+                        reason => FinalError,
+                        service => CredService,
+                        remote => Location,
+                        id => Id
+                    }),
+                    % Do not signal a backoff, as s3 has the strange behaviour
+                    % of returning 'forbidden' on missing entries...
+                    ok = m_filestore:complete_download(Id, Claim, {error, FinalError}, Ctx),
+                    exit(normal);
+                StreamCallback({error, Reason} = Error) ->
+                    % Abnormal exit when receiving an error.
+                    % This takes down the cache entry.
+                    ?LOG_ERROR(#{
+                        text => <<"File store error on cache load.">>,
+                        in => zotonic_mod_filestore,
+                        result => error,
+                        reason => Reason,
+                        service => CredService,
+                        remote => Location,
+                        id => Id
+                    }),
+                    ok = m_filestore:complete_download(Id, Claim, Error, Ctx),
+                    update_backoff(fail, Ctx),
+                    exit(Error);
+                StreamCallback(stream_start) ->
+                    nop;
+                StreamCallback(T) when is_tuple(T) ->
+                    nop;
+                StreamCallback(B) when is_binary(B) ->
+                    filezcache:append_stream(CachePid, B);
+                StreamCallback(eof) ->
+                    ok = m_filestore:complete_download(Id, Claim, ok, Ctx),
+                    update_backoff(success, Ctx),
+                    filezcache:finish_stream(CachePid);
+                StreamCallback(Reason) when is_atom(Reason); is_integer(Reason) ->
+                    % WebDAV delivers bare reasons/status codes; FTP and
+                    % S3 deliver {error, Reason}. Use the same retry path.
+                    StreamCallback({error, Reason})
+            end)
+        of
+            {error, _} = StreamError ->
+                ok = m_filestore:complete_download(Id, Claim, StreamError, Ctx),
+                exit(StreamError);
+            ok -> ok
+        catch
+            Class:Reason:Stack ->
+                % Also cover transport exceptions and failures before the
+                % first callback. A completed token makes this idempotent.
+                _ = m_filestore:complete_download(Id, Claim, {error, Reason}, Ctx),
+                erlang:raise(Class, Reason, Stack)
+        end
+    end,
+    case filezcache:insert_stream(Location, Size, StreamFun, [monitor]) of
+        {ok, Pid} ->
+            {ok, {filezcache, Pid, StoreEntry}};
+        {error, {already_started, Pid}} ->
+            {ok, {filezcache, Pid, StoreEntry}}
+    end;
+load_cache(_, _, _) ->
+    undefined.
 
 %% @doc Try to put a file onto the remote server, testing the credentials.
 -spec testcred(Context) -> ok | {error, Reason} when
@@ -1034,7 +1072,9 @@ handle_cast(fail, #state{ backoff = Backoff } = State) ->
     BatchSize :: non_neg_integer(),
     Context :: z:context().
 next_batch(BatchSize, Context) ->
-    z_db:run_if_low_load(fun() -> next_batch_1(BatchSize, Context) end, Context).
+    z_maintenance:run(filestore, fun() ->
+        z_db:run_if_low_load(fun() -> next_batch_1(BatchSize, Context) end, Context)
+    end, Context).
 
 next_batch_1(BatchSize, Context) ->
     ok = m_cafs:queue_uploads(Context),
@@ -1104,6 +1144,10 @@ start_deleter_writable(#{
             location = Location
         }, Context)
     of
+        {ok, #filestore_credentials{credentials = #{is_read_only := true}}} ->
+            m_filestore:defer_delete(Id, read_only, Context);
+        {ok, #filestore_credentials{credentials = #{allow_delete := false}}} ->
+            m_filestore:defer_delete(Id, read_only, Context);
         {ok, #filestore_credentials{
                 service = CredService,
                 service_url = CredServiceUrl,
@@ -1126,8 +1170,13 @@ start_deleter_writable(#{
                     Mod = filestore_request:filezmod(CredService),
                     case m_filestore:claim_delete(Id, Context) of
                         true ->
-                            _ = Mod:queue_delete_id({?MODULE, delete, Id}, Cred, Location1,
-                                {?MODULE, delete_ready, [Id, Path, ContextAsync]});
+                            Ticket = z_maintenance:delegate(filestore_delete, Context),
+                            Async = z_context:set(maintenance_ticket, Ticket, ContextAsync),
+                            case Mod:queue_delete_id({?MODULE, delete, Id}, Cred, Location1,
+                                    {?MODULE, delete_ready, [Id, Path, Async]}) of
+                                {error, _} = Error -> delete_ready(Id, Path, Async, undefined, Error);
+                                _ -> ok
+                            end;
                         false -> ok % Cancelled before dispatch (e.g. identical CAFS reupload).
                     end;
                 false ->
@@ -1172,7 +1221,8 @@ start_deleter_writable(#{
 %% Filez callbacks run in library workers, without the caller's logger metadata.
 delete_ready(Id, Path, Context, Ref, Result) ->
     z_context:logger_md(Context),
-    delete_ready_1(Id, Path, Context, Ref, Result).
+    z_maintenance:callback(z_context:get(maintenance_ticket, Context), true,
+        fun() -> delete_ready_1(Id, Path, Context, Ref, Result) end, Context).
 
 delete_ready_1(Id, Path, Context, _Ref, ok) ->
     ?LOG_INFO(#{
@@ -1246,6 +1296,9 @@ start_downloader_claimed(#{
             location := Location
         }, Context) ->
     case z_notifier:first(#filestore_credentials_revlookup{service=Service, location=Location}, Context) of
+        {ok, #filestore_credentials{credentials = #{allow_read := false}}} ->
+            m_filestore:complete_download(Id, z_context:get(filestore_download_claim, Context),
+                                          {error, forbidden}, Context);
         {ok, #filestore_credentials{service=CredService, location=Location1, credentials=Cred}}
             when CredService =:= <<"s3">>;
                  CredService =:= <<"webdav">>;
@@ -1272,7 +1325,8 @@ start_downloader_claimed(#{
                     }),
                     download_publish(Id, Path, LocalPath, LocalPath, Context);
                 {error, _} ->
-                    ContextAsync = z_context:prune_for_async(Context),
+                    Ticket = z_maintenance:delegate(filestore_download, Context),
+                    ContextAsync = z_context:set(maintenance_ticket, Ticket, z_context:prune_for_async(Context)),
                     Mod = filestore_request:filezmod(CredService),
                     case Mod:queue_stream_id({?MODULE, stream, Id}, Cred, Location1,
                             {?MODULE, download_stream, [Id, Path, LocalPath, ContextAsync]}) of
@@ -1294,7 +1348,10 @@ start_downloader_claimed(#{
 %% Establish metadata even if the first callback is an error before stream_start.
 download_stream(Id, Path, LocalPath, Context, Data) ->
     z_context:ensure_logger_md(Context),
-    download_stream_1(Id, Path, LocalPath, Context, Data).
+    Final = case Data of eof -> true; {error, _} -> true; _ -> false end,
+    z_maintenance:callback(z_context:get(maintenance_ticket, Context), Final,
+        fun() -> download_stream_1(Id, Path, LocalPath, Context, Data) end, Context).
+
 
 %% Each claim owns its temporary file. A stale callback must never publish over
 %% a newer attempt, and a write failure aborts the backend's stream callback.

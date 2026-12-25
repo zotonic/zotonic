@@ -25,8 +25,41 @@
 -export([info/0, run/1]).
 
 info() ->
-    "Show the configuration of a site.".
+    "List, create, restore or transfer site backups.".
 
+run([Site, Cmd]) when Cmd =:= "move-complete"; Cmd =:= "move-cancel"; Cmd =:= "move-recover" ->
+    Action = case Cmd of
+        "move-complete" -> complete;
+        "move-cancel" -> cancel;
+        "move-recover" ->
+            io:format("Emergency release can cause duplicate mail and divergent data. Verify the other site is fenced and this database is safe. Type the site name to release this transfer hold.~n"),
+            case string:trim(io:get_line("> ")) of
+                Site -> recover;
+                _ -> transfer_error(cancelled)
+            end
+    end,
+    case zotonic_command:net_start() of
+        ok ->
+            ok = transfer_rpc(list_to_atom(Site), Action),
+            io:format("~s finished. Check maintenance status on both sites.~n", [Cmd]);
+        Error -> zotonic_command:format_error(Error)
+    end;
+run([ Site, Cmd | Options ]) when Cmd =:= "share"; Cmd =:= "pull" ->
+    Mode = case {Cmd, Options} of
+        {_, []} -> copy;
+        {_, ["--move"]} -> move;
+        {"pull", ["--move", "--keep-storage"]} -> move_keep_storage;
+        _ -> transfer_error(invalid_transfer_options)
+    end,
+    case zotonic_command:net_start() of
+        ok ->
+            SiteName = list_to_atom(Site),
+            case is_mod_backup_running(SiteName) of
+                true -> transfer(Cmd, SiteName, Mode);
+                false -> transfer_error(module_disabled)
+            end;
+        Error -> zotonic_command:format_error(Error)
+    end;
 run([ Site, Cmd ]) when Cmd =:= "list"; Cmd =:= "start" ->
     case zotonic_command:net_start() of
         ok ->
@@ -132,7 +165,10 @@ run([ Site, "download" ]) ->
             zotonic_command:format_error(Error)
     end;
 run(_) ->
-    io:format("USAGE: backup <site_name> list|start|restore|download [backup-name-for-restore]~n"),
+    io:format("USAGE: backup <site_name> list|start|restore|download|share|pull [backup-name-for-restore]~n"),
+    io:format("       backup <site_name> share [--move]~n"
+              "       backup <site_name> pull [--move [--keep-storage]]~n"
+              "       backup <site_name> move-complete|move-cancel|move-recover~n"),
     halt().
 
 
@@ -212,3 +248,94 @@ backup_start(SiteName) ->
 %% @doc Start a new backup (if no backup is running).
 backup_download(SiteName) ->
     zotonic_command:rpc(z, n1, [ backup_download, SiteName ]).
+
+transfer("share", Site, Mode) ->
+    case Mode of
+        copy -> ok;
+        move ->
+            io:format("Move includes configuration secrets, scheduled tasks and pending mail with attachments. "
+                      "Claiming this link freezes the source until handover.~n")
+    end,
+    {ok, Link} = transfer_rpc(Site, {share, Mode}),
+    io:format("Private one-use ~p link. Redeem within 10 minutes on a trusted destination.~n~s~n", [Mode, Link]);
+transfer("pull", Site, Mode) ->
+    Link = read_link(),
+    {ok, Source, Destination, Environment} = transfer_rpc(Site, {preview, Link, Mode}),
+    io:format("Source: https://~s~nDestination: ~s (~p, ~p)~n"
+              "Only import trusted SQL. This replaces the database (including users) and replaces changed media.~n"
+              "Matching local originals and stored previews are reused. Missing or changed files download in parallel. Generated images are recreated on demand.~n"
+              "Remote files stay in place. Destination environment and files for configuration and security stay local.~n",
+              [Source, Destination, Site, Environment]),
+    case Mode of
+        copy ->
+            io:format("Copy keeps destination settings, active modules and tasks. Queued mail is excluded.~n"
+                      "Configure access to remote files. Production copies protect shared storage. Pause writes.~n");
+        _ ->
+            io:format("Move imports settings, modules, tasks and pending mail. Existing destination mail stays queued.~n"
+                      "Both sites will pause. Verify the destination before completing the move.~n"),
+            case Mode of
+                move -> io:format("Using source storage settings.~n");
+                move_keep_storage -> io:format("Keeping destination named storage, credentials, permissions and defaults.~n")
+            end
+    end,
+    case io:get_line("Type the destination site name to continue: ") of
+        Name when is_list(Name) ->
+            string:trim(Name) =:= atom_to_list(Site) orelse transfer_error(cancelled);
+        _ -> transfer_error(cancelled)
+    end,
+    io:format("Transferring local media and backing up the destination before restore...~n"),
+    {ok, #{reused_files := RF, reused_bytes := RB,
+           downloaded_files := DF, downloaded_bytes := DB}} = transfer_rpc(Site, {pull, Link, Mode}),
+    io:format("Local media: reused ~B files (~B bytes), downloaded ~B files (~B bytes).~n",
+              [RF, RB, DF, DB]),
+    case Mode of
+        copy -> io:format("Copy complete.~n");
+        _ -> io:format("Destination ready for review. Keep the source reachable. Run bin/zotonic backup ~s move-complete or move-cancel.~n", [Site])
+    end.
+
+%% Keep the capability out of argv, terminal echo and shell history.
+read_link() ->
+    io:format("Paste the transfer link: "),
+    case erlang:function_exported(io, get_password, 0) andalso shell:start_interactive({noshell, raw}) of
+        ok ->
+            try
+                link_binary(io:get_password())
+            after
+                shell:start_interactive({noshell, cooked})
+            end;
+        _ ->
+            %% OTP 27 and terminals without raw shell support.
+            case os:cmd("stty -echo </dev/tty && echo ok") of
+                "ok\n" ->
+                    try link_binary(io:get_line(""))
+                    after os:cmd("stty echo </dev/tty"), io:nl() end;
+                _ -> transfer_error(no_terminal)
+            end
+    end.
+
+link_binary(Link) when is_list(Link); is_binary(Link) ->
+    unicode:characters_to_binary(string:trim(Link));
+link_binary(_) ->
+    transfer_error(cancelled).
+
+transfer_rpc(Site, Request) ->
+    case zotonic_command:rpc(backup_transfer, cli, [Site, Request]) of
+        {error, Reason} -> transfer_error(Reason);
+        Result -> Result
+    end.
+
+transfer_error(mode_mismatch) ->
+    io:format(standard_error, "Use pull for a copy link or pull --move for a move link.~n", []),
+    halt(1);
+transfer_error(missing_named_storage) ->
+    io:format(standard_error, "Configure named storage locations on the destination before using --keep-storage.~n", []),
+    halt(1);
+transfer_error(media_changed) ->
+    io:format(standard_error, "A local file changed during transfer. Check the destination media and maintenance status before retrying.~n", []),
+    halt(1);
+transfer_error(email_id_conflict) ->
+    io:format(standard_error, "Mail queue ID conflict. Check both sites before retrying. No conflicting message was overwritten.~n", []),
+    halt(1);
+transfer_error(Reason) ->
+    io:format(standard_error, "Site transfer failed: ~p~n", [Reason]),
+    halt(1).

@@ -29,8 +29,43 @@
 
 -include_lib("zotonic_core/include/zotonic.hrl").
 
+-include_lib("zotonic_core/include/zotonic_file.hrl").
+
 -define(BATCH_MOVE, 100).
 
+event(#submit{message=filestore_move}, Context) ->
+    From = field(<<"from">>, Context),
+    To = field(<<"to">>, Context),
+    Delete = field(<<"delete_source">>, Context) =:= <<"1">>,
+    case filestore_move:start(From, To, Delete, Context) of
+        {ok, _} -> location_result(ok, Context);
+        {error, already_running} ->
+            z_render:growl_error(?__("A storage move is already running.", Context), Context);
+        {error, delete_denied} ->
+            z_render:growl_error(?__("Allow deletion on the source and enable remote deletion, or keep the originals.", Context), Context);
+        {error, _} ->
+            z_render:growl_error(?__("Select two distinct locations. Both need read access and the destination needs upload access.", Context), Context)
+    end;
+event(#submit{message=filestore_location}, Context) ->
+    Fields = [<<"url">>, <<"region">>, <<"key">>, <<"secret">>],
+    Flags = [<<"edit">>, <<"read">>, <<"upload">>, <<"delete">>],
+    Input = maps:from_list([{K, field(K, Context)} || K <- Fields] ++
+                          [{K, field(K, Context) =:= <<"1">>} || K <- Flags]),
+    Result = filestore_locations:save(field(<<"name">>, Context), Input, Context),
+    location_result(Result, Context);
+event(#postback{message={filestore_remove, Args}}, Context) ->
+    location_result(filestore_locations:remove(proplists:get_value(name, Args), Context), Context);
+event(#submit{message=filestore_defaults}, Context) ->
+    Media = field(<<"media">>, Context),
+    Backup = field(<<"backup">>, Context),
+    case filestore_locations:defaults(Media, Backup, Context) of
+        ok ->
+            ok = m_config:set_value(mod_filestore, is_upload_enabled, field(<<"is_upload_enabled">>, Context) =:= <<"1">>, Context),
+            ok = m_config:set_value(mod_filestore, is_local_keep, field(<<"is_local_keep">>, Context) =:= <<"1">>, Context),
+            ok = m_config:set_value(mod_filestore, delete_interval, field(<<"delete_interval">>, Context), Context),
+            location_result(ok, Context);
+        Error -> location_result(Error, Context)
+    end;
 event(#postback{message={filestore_unrecoverable, Args}}, Context) ->
     case m_filestore:mark_unrecoverable(proplists:get_value(id, Args), Context) of
         ok ->
@@ -50,16 +85,15 @@ event(#submit{message=admin_filestore}, Context) ->
                     S3Secret = z_string:trim(z_context:get_q(<<"s3secret">>, Context)),
                     S3Region = z_string:trim(z_convert:to_binary(z_context:get_q(<<"s3region">>, Context))),
                     Service = url2service(S3Url),
-                    IsUploadEnabled = z_convert:to_bool(z_context:get_q(<<"is_upload_enabled">>, Context)),
                     IsCreateBucket = z_convert:to_bool(z_context:get_q(<<"is_create_bucket">>, Context)),
-                    IsLocalKeep = z_convert:to_bool(z_context:get_q(<<"is_local_keep">>, Context)),
-                    DeleteInterval = z_context:get_q(<<"delete_interval">>, Context),
                     TLS = filestore_config:tls_options(Context),
                     Cred = filestore_config:credentials(Service, S3Key, S3Secret, S3Region, TLS),
                     % Read-only settings can be saved without a write-based test.
-                    TestResult = case filestore_config:is_read_only(Context) of
-                        true -> ok;
-                        false -> testcred(Service, S3Url, Cred, IsCreateBucket)
+                    TestResult = case {filestore_locations:valid_legacy_root(S3Url, Context),
+                                       filestore_config:is_read_only(Context)} of
+                        {false, _} -> {error, overlapping_root};
+                        {true, true} -> ok;
+                        {true, false} -> testcred(Service, S3Url, Cred, IsCreateBucket)
                     end,
                     case TestResult of
                         ok ->
@@ -68,9 +102,6 @@ event(#submit{message=admin_filestore}, Context) ->
                             m_config:set_value(mod_filestore, s3key, S3Key, Context),
                             m_config:set_value(mod_filestore, s3secret, S3Secret, Context),
                             m_config:set_value(mod_filestore, s3region, S3Region, Context),
-                            m_config:set_value(mod_filestore, is_local_keep, IsLocalKeep, Context),
-                            m_config:set_value(mod_filestore, is_upload_enabled, IsUploadEnabled, Context),
-                            m_config:set_value(mod_filestore, delete_interval, DeleteInterval, Context),
                             z_render:wire([
                                     {hide, [{target, "s3error"}]},
                                     {hide, [{target, "s3error-queue"}]},
@@ -126,6 +157,22 @@ event(#postback{message={admin_filestore_test_credentials, _Args}}, Context) ->
                 ], Context),
             z_render:growl_error(?__("You are not allowed to use this.", Context), Context)
     end.
+
+field(Key, Context) ->
+    case z_context:get_q(Key, Context) of
+        Value when Key =:= <<"secret">>, is_binary(Value) -> Value;
+        Value when is_binary(Value) -> z_string:trim(Value);
+        _ -> <<>>
+    end.
+
+location_result(ok, Context) ->
+    z_render:wire({reload, []}, Context);
+location_result({error, in_use}, Context) ->
+    z_render:growl_error(?__("Change the defaults and move all registered files before removing a location.", Context), Context);
+location_result({error, eacces}, Context) ->
+    z_render:growl_error(?__("You are not allowed to change these settings.", Context), Context);
+location_result({error, _}, Context) ->
+    z_render:growl_error(?__("Check the name, credentials and URL. Storage roots must be distinct and cannot overlap.", Context), Context).
 
 -define(DATA, <<"Geen wolkje aan de lucht.">>).
 
@@ -258,10 +305,17 @@ queue_upload_all(Context) ->
     end.
 
 queue_upload_all_writable(Context) ->
-    Service = filestore_config:service(Context),
-    S3Url = filestore_config:s3url(Context),
-    Cred = filestore_config:credentials(Context),
-    case testcred_file(Service, S3Url, Cred) of
+    %% A bulk upload must not test a different backend, or issue a test
+    %% deletion when the media location only allows reads and uploads.
+    Result = case filestore_locations:for_path(<<"archive/">>, Context) of
+        undefined -> {error, no_credentials};
+        #filestore_credentials{credentials = #{allow_upload := false}} -> {error, read_only};
+        #filestore_credentials{credentials = #{allow_read := false}} -> {error, eacces};
+        #filestore_credentials{credentials = #{allow_delete := false}} -> ok;
+        #filestore_credentials{service = Service, service_url = Url, credentials = Cred} ->
+            testcred_file(Service, Url, Cred)
+    end,
+    case Result of
         ok ->
             mod_filestore:queue_all(Context),
             z_pivot_rsc:delete_task(?MODULE, task_file_to_local, <<>>, Context),

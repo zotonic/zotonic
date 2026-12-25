@@ -783,6 +783,19 @@ observe_acl_is_owner(#acl_is_owner{ id = RscId }, Context) ->
         false -> undefined
     end.
 
+event(#postback{message = {maintenance, Args}}, Context) ->
+    case z_acl:is_admin_editable(Context) andalso z_acl:is_allowed(use, mod_admin_config, Context) of
+        true ->
+            Result = case proplists:get_value(mode, Args) of
+                off -> z_maintenance:leave(manual, Context);
+                Mode -> z_maintenance:enter(#{mode => Mode, user_id => z_acl:user(Context)}, Context)
+            end,
+            case Result of
+                ok -> z_render:wire({reload, []}, Context);
+                _ -> z_render:growl_error(?__("Could not change maintenance mode.", Context), Context)
+            end;
+        false -> z_render:growl_error(?__("Access denied.", Context), Context)
+    end;
 event(#submit{message = {dashboard_search_save, Args}}, Context) ->
     Name = z_context:get_q(<<"search_title">>, Context),
     Filters = proplists:get_value(filters, Args),

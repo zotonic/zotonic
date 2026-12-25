@@ -204,7 +204,7 @@ handle_RCPT(To, State) ->
     % - To = <noreply+MSGID@example.org>
     % - Return-Path header should be present and contains <>
     case zotonic_listen_smtp_receive:get_site(To) of
-        {ok, Site} ->
+        {ok, {_, _, _, Site}} ->
             ?LOG_INFO(#{
                 text => <<"SMTP accepting incoming email">>,
                 in => zotonic_listen_smtp,
@@ -213,7 +213,10 @@ handle_RCPT(To, State) ->
                 src => inet:ntoa(State#state.peer),
                 protocol => smtp
             }),
-            {ok, State};
+            case z_maintenance:is_read_only(Site) of
+                true -> {error, "451 Site temporarily under maintenance", State};
+                false -> {ok, State}
+            end;
         {error, unknown_host} ->
             ?LOG_WARNING(#{
                 text => <<"SMTP not accepting mail">>,
@@ -245,6 +248,18 @@ handle_RCPT_extension(_Extension, State) ->
 
 -spec handle_DATA(From :: binary(), To :: [binary(),...], Data :: binary(), State :: #state{}) -> {'ok', binary(), #state{}} | {'error', string(), #state{}}.
 handle_DATA(From, To, Data, State) ->
+    %% Maintenance can begin between RCPT and DATA. Admit every recipient
+    %% site before processing any part of a multi-site message.
+    Sites = lists:usort([Site || Address <- To,
+        {ok, {_,_,_,Site}} <- [zotonic_listen_smtp_receive:get_site(Address)]]),
+    case receive_mail(Sites, From, To, Data, State) of
+        {error, maintenance} -> {error, "451 Site temporarily under maintenance", State};
+        Reply -> Reply
+    end.
+
+receive_mail([Site|Sites], From, To, Data, State) ->
+    z_maintenance:run(incoming_email, fun() -> receive_mail(Sites, From, To, Data, State) end, Site);
+receive_mail([], From, To, Data, State) ->
     MsgId = z_ids:id(32),
     DataRcvd = add_received_header(Data, MsgId, State),
     decode_and_receive(MsgId, From, To, DataRcvd, State).

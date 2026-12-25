@@ -22,6 +22,9 @@
 
 -export([
     default_options/0,
+    restore_transfer/5,
+    has_named_storage/1,
+    prepare_copy/3,
     restore_newest_backup/1,
     restore_newest_backup/2,
     restore_backup/2,
@@ -45,6 +48,153 @@
 -spec default_options() -> [ restore_option() ].
 default_options() ->
     ?DEFAULT_RESTORE_OPTIONS.
+
+%% Import into a separate schema first. The live schema stays in place until
+%% the destination has accepted the imported data in its own transaction.
+-spec restore_transfer(Database, Files, SourceEnv, Mode, Context) -> ok | {error, term()} when
+    Database :: binary(),
+    Files :: [{file:filename_all(), binary()}],
+    SourceEnv :: z:environment(),
+    Mode :: copy | move | move_keep_storage,
+    Context :: z:context().
+restore_transfer(Database, Files, SourceEnv, Mode, Context) ->
+    DbOpts = z_db_pool:get_database_options(Context),
+    Schema = z_convert:to_binary(proplists:get_value(dbschema, DbOpts)),
+    case fetch_sql_schema(Database) of
+        {ok, Schema} when Schema =/= <<>> ->
+            Operation = case Mode of
+                copy -> #backup_post_restore{
+                    source_environment = SourceEnv,
+                    destination_environment = m_site:environment(Context)
+                };
+                move -> move;
+                move_keep_storage -> move_keep_storage
+            end,
+            jobs:run(zotonic_singular_job, fun() ->
+                Live = quote_schema(Schema),
+                Staged = quote_schema(<<"incoming_", (z_ids:id(24))/binary>>),
+                Previous = <<"previous_", (z_ids:id(24))/binary>>,
+                Old = quote_schema(Previous),
+                Options = transfer_options(Live, Staged, Old),
+                case import_dump(Database, DbOpts, Options, Context) of
+                    ok -> activate_transfer(Live, Staged, Previous, Files, Operation, Context);
+                    Error -> Error
+                end
+            end);
+        _ ->
+            {error, schema_mismatch}
+    end.
+
+%% Reserve the transaction connection before pausing the other pool workers.
+%% Leave them paused on success until the site restarts.
+activate_transfer(Live, Staged, Previous, Files, Operation, Context) ->
+    Old = quote_schema(Previous),
+    Result = z_db:transaction(fun(Ctx) ->
+        ok = z_db_pool:pause_connections(Ctx),
+        z_db:q(rename_schema(Live, Old), Ctx),
+        z_db:q(rename_schema(Staged, Live), Ctx),
+        z_db:q(["SET LOCAL search_path TO ", Live], Ctx),
+        case prepare_transfer(Previous, Operation, Ctx) of
+            ok ->
+                ok = backup_transfer_media:reset_derivatives(Ctx),
+                ok = backup_transfer_media:install(Files, Ctx),
+                z_db:q(["DROP SCHEMA ", Old, " CASCADE"], [], Ctx, 60000),
+                ok;
+            {error, Reason} ->
+                {rollback, Reason}
+        end
+    end, [noretry_on_deadlock], Context),
+    case Result of
+        ok -> ok;
+        _ ->
+            z_db_pool:unpause_connections(Context),
+            z_db:q(["DROP SCHEMA IF EXISTS ", Staged, " CASCADE"], [], Context, 60000),
+            case Result of
+                {rollback, missing_named_storage} -> {error, missing_named_storage};
+                {rollback, post_restore_failed} -> {error, post_restore_failed};
+                _ -> {error, transfer_failed}
+            end
+    end.
+
+%% A move continues the same site, including its tasks, mail and active
+%% modules. Copy-only observers must not sanitize the incoming database.
+prepare_transfer(Previous, #backup_post_restore{} = Event, C) ->
+    prepare_copy(Previous, Event, C);
+prepare_transfer(Previous, Mode, C) when Mode =:= move; Mode =:= move_keep_storage ->
+    %% Site applications are tied to the installation. Keep the imported
+    %% activation list for regular modules, even when site names differ.
+    Source = z_context:get(backup_source_site, C),
+    Destination = atom_to_binary(z_context:site(C)),
+    case Source of
+        Destination -> ok;
+        _ when is_binary(Source), Source =/= <<>> ->
+            z_db:q("update module set is_active=false where name=$1", [Source], C),
+            z_db:q("insert into module(name,is_active) values($1,true)
+                    on conflict(name) do update set is_active=true", [Destination], C)
+    end,
+    case Mode of
+        move -> ok;
+        move_keep_storage -> keep_storage(Previous, C)
+    end.
+
+%% The named locations and both defaults share one secret config row.
+%% Check before claiming a move link, then again in the swap transaction.
+-define(STORAGE_KEY, " where module='mod_filestore' and key='locations_secret'").
+
+-spec has_named_storage(Context) -> boolean() when Context :: z:context().
+has_named_storage(Context) ->
+    named_storage(z_db:q1("select value from config" ?STORAGE_KEY, Context)).
+
+keep_storage(Previous, C) ->
+    Old = quote_schema(Previous),
+    Json = z_db:q1(["select value from ", Old, ".config", ?STORAGE_KEY], C),
+    case named_storage(Json) of
+        true ->
+            z_db:q("delete from config" ?STORAGE_KEY, C),
+            1 = z_db:q(["insert into config (module,key,value,props,created,modified) ",
+                        "select module,key,value,props,created,modified from ", Old, ".config", ?STORAGE_KEY], C),
+            ok;
+        false -> {error, missing_named_storage}
+    end.
+
+named_storage(Json) when is_binary(Json) ->
+    try z_json:decode(Json) of
+        #{<<"locations">> := Locations} when is_map(Locations), map_size(Locations) > 0 -> true;
+        _ -> false
+    catch error:_ -> false end;
+named_storage(_) -> false.
+
+%% @doc Restore destination state inside the schema swap transaction.
+%% The search path must point to the incoming schema.
+-doc false.
+-spec prepare_copy(binary(), #backup_post_restore{}, z:context()) -> ok | {error, post_restore_failed}.
+prepare_copy(<<"previous_", _/binary>> = Previous, #backup_post_restore{} = Event,
+             #context{dbc = Conn} = Context) when is_pid(Conn) ->
+    Old = quote_schema(Previous),
+    z_db:q(["INSERT INTO config (module, key, value, props, created, modified) ",
+            "SELECT module, key, value, props, created, modified FROM ", Old, ".config"], Context),
+    %% Schema versions describe the imported tables. A destination-only module
+    %% must install its schema on startup, so do not import its old version.
+    z_db:q("UPDATE module SET is_active = false WHERE is_active", Context),
+    z_db:q(["INSERT INTO module (name, is_active) SELECT name, true FROM ", Old,
+            ".module WHERE is_active ON CONFLICT (name) DO UPDATE SET is_active = true"], Context),
+    %% Discard any remote tasks even if the sender included them. Preserve
+    %% local task ids so callbacks can still refer to the same jobs.
+    z_db:q("TRUNCATE pivot_task_queue", Context),
+    z_db:q(["INSERT INTO pivot_task_queue (id, module, function, key, due, props, error_count) ",
+            "SELECT id, module, function, key, due, props, error_count FROM ", Old, ".pivot_task_queue"], Context),
+    z_db:q("SELECT setval(pg_get_serial_sequence('pivot_task_queue','id'),
+                   coalesce(max(id), 1), max(id) IS NOT NULL) FROM pivot_task_queue", Context),
+    post_restore(Event, Context).
+
+post_restore(Event, Context) ->
+    try
+        Results = z_notifier:map(Event, Context),
+        true = lists:all(fun(R) -> R =:= ok orelse R =:= undefined end, Results),
+        ok
+    catch
+        _:_ -> {error, post_restore_failed}
+    end.
 
 %% @doc Restore the newest backup from the backup files. This
 %% is called after backups are downloaded.
@@ -457,7 +607,7 @@ restore_database_backup_file(BackupDecrypted, Context) ->
                                 ]),
                                 30000),
                             % 4. Import the dump
-                            case import_dump(BackupDecrypted, DbOpts, Context) of
+                            case import_dump(BackupDecrypted, DbOpts, [], Context) of
                                 ok ->
                                     % 5. Drop the tmp schema
                                     {ok, [], []} = z_db_pgsql:squery(
@@ -494,7 +644,22 @@ restore_database_backup_file(BackupDecrypted, Context) ->
             Error
     end.
 
-import_dump(Filename, DbOpts, Context) ->
+%% pg_dump uses the original schema name throughout. Rename it only inside
+%% psql's transaction and restore the original name before making it visible.
+transfer_options(Live, Staged, Old) ->
+    Rename = iolist_to_binary(rename_schema(Live, Old)),
+    Stage = iolist_to_binary([rename_schema(Live, Staged), "; ", rename_schema(Old, Live)]),
+    [" -1 -v ON_ERROR_STOP=1 -c ", z_filelib:os_filename(Rename),
+     " -f - -c ", z_filelib:os_filename(Stage)].
+
+rename_schema(From, To) ->
+    ["ALTER SCHEMA ", From, " RENAME TO ", To].
+
+quote_schema(Name) ->
+    Quoted = binary:replace(Name, <<"\"">>, <<"\"\"">>, [global]),
+    <<$", Quoted/binary, $">>.
+
+import_dump(Filename, DbOpts, Options, Context) ->
     Host = z_db_pgsql:normalize_host(proplists:get_value(dbhost, DbOpts)),
     Port = proplists:get_value(dbport, DbOpts),
     User = proplists:get_value(dbuser, DbOpts),
@@ -504,13 +669,12 @@ import_dump(Filename, DbOpts, Context) ->
         " ",
         "gunzip -c ", z_filelib:os_filename(Filename), " | ",
         "PGPASSFILE=", z_filelib:os_filename(PgPass), " ",
-        "psql -q "
-            " -X ",
+        "psql -q -X ", Options,
             " -h ", z_filelib:os_filename(Host),
             " -p ", z_convert:to_list(Port),
             " -U ", z_filelib:os_filename(User),
             " -w ",
-            Database
+            z_filelib:os_filename(Database)
     ]),
     case z_exec:run(Cmd) of
         {ok, _} ->

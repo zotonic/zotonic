@@ -33,6 +33,8 @@
     credentials/5,
     tls_options/1,
     is_upload_enabled/1,
+    upload_enabled/1,
+    configured_delete_interval/1,
     is_read_only/1,
     is_local_keep/1,
     delete_interval/1
@@ -133,13 +135,18 @@ tls_options(Context) ->
 %% remote filestore.
 -spec is_upload_enabled(z:context()) -> boolean().
 is_upload_enabled(Context) ->
-    not is_read_only(Context) andalso get_boolean(is_upload_enabled, Context).
+    not is_read_only(Context) andalso upload_enabled(Context)
+        andalso filestore_locations:media_upload(Context).
+
+-spec upload_enabled(z:context()) -> boolean().
+upload_enabled(Context) ->
+    get_boolean(is_upload_enabled, Context).
 
 %% @doc Read-only restrictions are additive: neither site settings nor database
 %% settings can override a global or site-file restriction, even when locked.
 -spec is_read_only(Context) -> boolean() when Context :: z:context().
 is_read_only(Context) ->
-    z_convert:to_bool(get_app_config(is_read_only))
+    z_maintenance:is_read_only(Context) orelse z_convert:to_bool(get_app_config(is_read_only))
         orelse z_convert:to_bool(m_site:get(mod_filestore, is_read_only, Context))
         orelse z_convert:to_bool(m_config:get_value(mod_filestore, is_read_only, Context)).
 

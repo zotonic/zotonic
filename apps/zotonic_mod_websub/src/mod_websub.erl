@@ -177,6 +177,14 @@ database across nodes; overload returns 503 before accepting work. Imports reche
 identity and permissions under the resource lock, and disabled users cannot continue
 automatic subscription work.
 
+## Transfer links
+
+When a transfer link copies a site between different environments, the destination
+discards copied WebSub subscriptions and queued deliveries in both directions.
+Imported resources remain available. Subscribe again on the destination to resume
+updates from a trusted site. Copies within the same environment keep subscriptions
+and pending deliveries.
+
 ## Implementation and lifecycle
 
 `controller_websub` handles hub requests, verification and deliveries;
@@ -241,6 +249,7 @@ and regression-test commands.
 -export([
     event/2,
     observe_admin_menu/3,
+    observe_backup_post_restore/2,
     observe_acl_is_allowed/2,
     observe_resource_headers/3,
     observe_rsc_export_done/3,
@@ -260,6 +269,17 @@ and regression-test commands.
     is_editor_active/2,
     'mqtt:presence/status/mod_admin/+'/2
 ]).
+
+%% @doc Prevent a copy from pushing to or renewing the source site's subscriptions.
+-spec observe_backup_post_restore(Event, Context) -> ok when
+    Event :: #backup_post_restore{},
+    Context :: z:context().
+observe_backup_post_restore(#backup_post_restore{
+        source_environment = Env, destination_environment = Env
+    }, _Context) ->
+    ok;
+observe_backup_post_restore(#backup_post_restore{}, Context) ->
+    m_websub:clear_copied_subscriptions(Context).
 
 %% @doc The overview has the same ACL at the menu, controller, and model boundary.
 observe_admin_menu(#admin_menu{}, Acc, Context) ->
@@ -497,6 +517,9 @@ queue_changed(Context) ->
 
 %% @doc Process one batch, then remember the earliest remaining retry or renewal.
 sidejob_check_queues(Server, Context) ->
+    z_maintenance:run(websub, fun() -> check_queues(Server, Context) end, Context).
+
+check_queues(Server, Context) ->
     ok = z_websub_subscription:process(Context),
     ok = m_websub:process_push_queue(Context),
     ok = m_websub:process_import_queue(Context),
