@@ -4,6 +4,10 @@
             <strong>{_ Local media in the last successful transfer _}</strong> ({{ stats.finished|date:"Y-m-d H:i:s" }})<br>
             {_ Files reused _} {{ stats.reused_files }} ({{ stats.reused_bytes }} {_ bytes _})<br>
             {_ Files downloaded _} {{ stats.downloaded_files }} ({{ stats.downloaded_bytes }} {_ bytes _})
+            {% if stats.is_move %}
+                <br>{_ Security files installed _}
+                {% if stats.security %}{{ stats.security|join:", "|escape }}{% else %}{_ None _}{% endif %}
+            {% endif %}
         </p>
     {% endif %}
     <table class="table">

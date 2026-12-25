@@ -45,17 +45,12 @@ run([Site, Cmd]) when Cmd =:= "move-complete"; Cmd =:= "move-cancel"; Cmd =:= "m
         Error -> zotonic_command:format_error(Error)
     end;
 run([ Site, Cmd | Options ]) when Cmd =:= "share"; Cmd =:= "pull" ->
-    Mode = case {Cmd, Options} of
-        {_, []} -> copy;
-        {_, ["--move"]} -> move;
-        {"pull", ["--move", "--keep-storage"]} -> move_keep_storage;
-        _ -> transfer_error(invalid_transfer_options)
-    end,
+    {Mode, Security} = transfer_options(Cmd, Options),
     case zotonic_command:net_start() of
         ok ->
             SiteName = list_to_atom(Site),
             case is_mod_backup_running(SiteName) of
-                true -> transfer(Cmd, SiteName, Mode);
+                true -> transfer(Cmd, SiteName, Mode, Security);
                 false -> transfer_error(module_disabled)
             end;
         Error -> zotonic_command:format_error(Error)
@@ -166,8 +161,9 @@ run([ Site, "download" ]) ->
     end;
 run(_) ->
     io:format("USAGE: backup <site_name> list|start|restore|download|share|pull [backup-name-for-restore]~n"),
-    io:format("       backup <site_name> share [--move]~n"
-              "       backup <site_name> pull [--move [--keep-storage]]~n"
+    io:format("       backup <site_name> share [--move [security options]]~n"
+              "       backup <site_name> pull [--move [--keep-storage] [security options]]~n"
+              "       security options: --keep-security or [--keep-tls] [--keep-dkim] [--include-dns] [--include-security]~n"
               "       backup <site_name> move-complete|move-cancel|move-recover~n"),
     halt().
 
@@ -249,22 +245,41 @@ backup_start(SiteName) ->
 backup_download(SiteName) ->
     zotonic_command:rpc(z, n1, [ backup_download, SiteName ]).
 
-transfer("share", Site, Mode) ->
+transfer_options(_, []) -> {copy, []};
+transfer_options(Cmd, Options) ->
+    Allowed = ["--move", "--keep-security", "--keep-tls", "--keep-dkim",
+               "--include-dns", "--include-security"] ++
+              case Cmd of "pull" -> ["--keep-storage"]; "share" -> [] end,
+    Has = fun(Flag) -> lists:member(Flag, Options) end,
+    Mode = case Has("--keep-storage") of true -> move_keep_storage; false -> move end,
+    case {Has("--move"), Options -- Allowed, Has("--keep-security")} of
+        {true, [], false} ->
+            {Mode, [K || {K, true} <- [{tls, not Has("--keep-tls")}, {dkim, not Has("--keep-dkim")},
+                                      {dns, Has("--include-dns")}, {extra, Has("--include-security")}]]};
+        {true, [], true} ->
+            [] =:= Options -- ["--move", "--keep-storage", "--keep-security"]
+                orelse transfer_error(invalid_transfer_options),
+            {Mode, []};
+        _ -> transfer_error(invalid_transfer_options)
+    end.
+
+transfer("share", Site, Mode, Security) ->
     case Mode of
         copy -> ok;
         move ->
             io:format("Move includes configuration secrets, scheduled tasks and pending mail with attachments. "
-                      "Claiming this link freezes the source until handover.~n")
+                      "Claiming this link freezes the source until handover.~n"
+                      "The link authorizes export of these security groups (including private keys): ~p~n", [Security])
     end,
-    {ok, Link} = transfer_rpc(Site, {share, Mode}),
+    {ok, Link} = transfer_rpc(Site, {share, Mode, Security}),
     io:format("Private one-use ~p link. Redeem within 10 minutes on a trusted destination.~n~s~n", [Mode, Link]);
-transfer("pull", Site, Mode) ->
+transfer("pull", Site, Mode, Security) ->
     Link = read_link(),
     {ok, Source, Destination, Environment} = transfer_rpc(Site, {preview, Link, Mode}),
     io:format("Source: https://~s~nDestination: ~s (~p, ~p)~n"
               "Only import trusted SQL. This replaces the database (including users) and replaces changed media.~n"
               "Matching local originals and stored previews are reused. Missing or changed files download in parallel. Generated images are recreated on demand.~n"
-              "Remote files stay in place. Destination environment and files for configuration and security stay local.~n",
+              "Remote files stay in place. Destination environment and configuration files stay local.~n",
               [Source, Destination, Site, Environment]),
     case Mode of
         copy ->
@@ -272,7 +287,9 @@ transfer("pull", Site, Mode) ->
                       "Configure access to remote files. Production copies protect shared storage. Pause writes.~n");
         _ ->
             io:format("Move imports settings, modules, tasks and pending mail. Existing destination mail stays queued.~n"
-                      "Both sites will pause. Verify the destination before completing the move.~n"),
+                      "Both sites will pause. Verify the destination before completing the move.~n"
+                      "Requested security groups: ~p. TLS, DNS and extra files require matching hostnames. DKIM requires matching mail domains.~n"
+                      "Keep DNS pointing to the source until handover. Use --keep-security to preserve all local keys.~n", [Security]),
             case Mode of
                 move -> io:format("Using source storage settings.~n");
                 move_keep_storage -> io:format("Keeping destination named storage, credentials, permissions and defaults.~n")
@@ -285,12 +302,14 @@ transfer("pull", Site, Mode) ->
     end,
     io:format("Transferring local media and backing up the destination before restore...~n"),
     {ok, #{reused_files := RF, reused_bytes := RB,
-           downloaded_files := DF, downloaded_bytes := DB}} = transfer_rpc(Site, {pull, Link, Mode}),
+           downloaded_files := DF, downloaded_bytes := DB, security := Installed}} = transfer_rpc(Site, {pull, Link, Mode, Security}),
     io:format("Local media: reused ~B files (~B bytes), downloaded ~B files (~B bytes).~n",
               [RF, RB, DF, DB]),
     case Mode of
         copy -> io:format("Copy complete.~n");
-        _ -> io:format("Destination ready for review. Keep the source reachable. Run bin/zotonic backup ~s move-complete or move-cancel.~n", [Site])
+        _ ->
+            io:format("Installed security groups: ~p. Check TLS, renewal and DKIM before completing the move.~n", [Installed]),
+            io:format("Destination ready for review. Keep the source reachable. Run bin/zotonic backup ~s move-complete or move-cancel.~n", [Site])
     end.
 
 %% Keep the capability out of argv, terminal echo and shell history.
@@ -324,6 +343,9 @@ transfer_rpc(Site, Request) ->
         Result -> Result
     end.
 
+transfer_error(invalid_security_files) ->
+    io:format(standard_error, "Security file validation failed. Check certificate coverage, key pairs and the security file lists. Check move status before retrying.~n", []),
+    halt(1);
 transfer_error(mode_mismatch) ->
     io:format(standard_error, "Use pull for a copy link or pull --move for a move link.~n", []),
     halt(1);

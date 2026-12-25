@@ -1,7 +1,7 @@
 %% One-off transfers between trusted installations. The fragment never becomes
 %% part of a request URL. Only the canonical HTTPS origin is used for fetches.
 -module(backup_transfer).
--export([last_result/1, json/3, share/1, share/2, pull/4, pull/5, source/1, cli/2, start/3, private_dir/1]).
+-export([last_result/1, json/3, share/1, share/2, share/3, pull/4, pull/5, pull/6, source/1, cli/2, start/3, private_dir/1]).
 
 -include_lib("zotonic_core/include/zotonic.hrl").
 
@@ -11,9 +11,12 @@ share(Context) -> share(copy, Context).
 -type mode() :: copy | move | move_keep_storage.
 
 -spec share(copy | move, z:context()) -> {ok, binary()} | {error, atom()}.
-share(Mode, Context) when Mode =:= copy; Mode =:= move ->
+share(Mode, Context) -> share(Mode, [], Context).
+
+-spec share(copy | move, [atom()], z:context()) -> {ok, binary()} | {error, atom()}.
+share(Mode, Security, Context) when Mode =:= copy; Mode =:= move ->
     case allowed(Context) andalso backup_config:allow_backup_download(Context) of
-        true -> call({share, Mode}, Context);
+        true -> call({share, Mode, Security}, Context);
         false -> {error, eacces}
     end.
 
@@ -24,13 +27,17 @@ pull(Link, Host, Confirmation, Context) ->
 
 -spec pull(term(), term(), term(), mode(), z:context()) -> {ok, pid()} | {error, atom()}.
 pull(Link, Host, Confirmation, Mode, Context) ->
+    pull(Link, Host, Confirmation, Mode, [tls, dkim], Context).
+
+-spec pull(term(), term(), term(), mode(), [atom()], z:context()) -> {ok, pid()} | {error, atom()}.
+pull(Link, Host, Confirmation, Mode, Security, Context) ->
     Sources = m_site:get(backup_transfer_sources, Context),
     case source(Link) of
         {ok, Host} when is_list(Sources) ->
             case lists:member(Host, Sources) andalso allowed(Context)
                 andalso Confirmation =:= atom_to_binary(z_context:site(Context))
             of
-                true -> request_pull(Link, Mode, Context);
+                true -> request_pull(Link, Mode, Security, Context);
                 false -> {error, eacces}
             end;
         _ -> {error, untrusted_source}
@@ -50,6 +57,7 @@ cli(Site, Cmd) ->
         recover -> backup_handover:recover(Context);
         share -> share(Context);
         {share, Mode} -> share(Mode, Context);
+        {share, Mode, Security} -> share(Mode, Security, Context);
         {preview, Link} -> preview(source(Link), Context);
         {preview, Link, Mode} ->
             case destination(Link, Mode, Context) of
@@ -57,8 +65,9 @@ cli(Site, Cmd) ->
                 Error -> Error
             end;
         {pull, Link} -> cli(Site, {pull, Link, copy});
-        {pull, Link, Mode} ->
-            case request_pull(Link, Mode, Context) of
+        {pull, Link, Mode} -> cli(Site, {pull, Link, Mode, [tls, dkim]});
+        {pull, Link, Mode, Security} ->
+            case request_pull(Link, Mode, Security, Context) of
                 {ok, Pid} ->
                     Ref = monitor(process, Pid),
                     receive
@@ -87,14 +96,23 @@ last_result(Context) ->
 
 %% Do not consume a one-use link or pause either site for a missing
 %% destination setting. Keep database access outside the backup server.
-request_pull(Link, Mode, Context) ->
+request_pull(Link, Mode, Security, Context) ->
     case Mode =:= move_keep_storage andalso not backup_restore:has_named_storage(Context) of
         true -> {error, missing_named_storage};
-        false -> call({pull, Link, Mode}, Context)
+        false -> call({pull, Link, Mode, Security}, Context)
     end.
 
 call(Cmd, Context) ->
-    gen_server:call(z_utils:name_for_site(mod_backup, Context), {transfer, Cmd}).
+    Check = case Cmd of
+        {share, move, Policy} -> backup_transfer_security:check_options(source, Policy, Context);
+        {pull, _, Mode, Policy} when Mode =/= copy ->
+            backup_transfer_security:check_options(destination, Policy, Context);
+        _ -> ok
+    end,
+    case Check of
+        ok -> gen_server:call(z_utils:name_for_site(mod_backup, Context), {transfer, Cmd});
+        Error -> Error
+    end.
 
 -spec source(term()) -> {ok, binary()} | {error, invalid_link}.
 source(Link) ->
@@ -116,7 +134,13 @@ destination(Link, Mode, Context) ->
     Operation = case Mode of move_keep_storage -> move; _ -> Mode end,
     case parse_link(Link) of
         {ok, Host, Operation, Token} ->
-            case z_context:is_site_url(<<"https://", Host/binary, "/">>, Context) of
+            %% A move can retain the public hostname. DNS must still point
+            %% to the old server. A local issuer also owns our backup slot.
+            Local = case Operation of
+                copy -> z_context:is_site_url(<<"https://", Host/binary, "/">>, Context);
+                move -> whereis(z_utils:name_for_site(backup_transfer_source, Context)) =/= undefined
+            end,
+            case Local of
                 true -> {error, same_site};
                 false -> {ok, Host, Token}
             end;
@@ -126,22 +150,26 @@ destination(Link, Mode, Context) ->
 
 %% Called by mod_backup while reserving the site's backup slot.
 -spec start(term(), binary(), z:context()) -> {ok, pid(), term()} | {error, atom()}.
-start({share, Mode}, _, Context) ->
+start({share, Mode}, Name, Context) ->
+    start({share, Mode, []}, Name, Context);
+start({share, Mode, Security}, _, Context) ->
     Prefix = case Mode of copy -> <<>>; move -> <<"move-">> end,
     Token = z_url:hex_encode_lc(crypto:strong_rand_bytes(32)),
     Host = z_context:hostname(Context),
     Link = <<"https://", Host/binary, "/backup/transfer#", Prefix/binary, Token/binary>>,
     case source(Link) of
         {ok, Host} ->
-            {ok, Pid} = backup_transfer_source:start_link(Token, Mode, Context),
+            {ok, Pid} = backup_transfer_source:start_link(Token, Mode, Security, Context),
             {ok, Pid, Link};
         _ -> {error, invalid_hostname}
     end;
 start({pull, Link, Mode}, Name, Context) ->
+    start({pull, Link, Mode, [tls, dkim]}, Name, Context);
+start({pull, Link, Mode, Security}, Name, Context) ->
     case destination(Link, Mode, Context) of
         {ok, Host, Token} ->
             Parent = self(),
-            Pid = z_proc:spawn_link_md(fun() -> transfer(Host, Token, Name, Mode, Parent, Context) end),
+            Pid = z_proc:spawn_link_md(fun() -> transfer(Host, Token, Name, Mode, Security, Parent, Context) end),
             {ok, Pid, Pid};
         Error -> Error
     end.
@@ -154,13 +182,13 @@ private_dir(Context) ->
     ok = file:change_mode(Path, 8#700),
     {Dir, Path}.
 
-transfer(Host, Token, Name, Mode, Parent, Context) ->
+transfer(Host, Token, Name, Mode, Security, Parent, Context) ->
     try
         {_, Path} = private_dir(Context),
         Totals = try
             ok = backup_handover:prepare(Mode, Context),
             progress(downloading, Host, Context),
-            Snapshot = download(Host, Token, Path, Mode, Context),
+            Snapshot = download(Host, Token, Path, Mode, Security, Context),
             ok = backup_handover:safety(Mode, Context),
             progress(safety_backup, Host, Context),
             ok = jobs:run(mod_backup, fun() -> backup_create:safety_backup(Name, Context) end),
@@ -180,6 +208,8 @@ transfer(Host, Token, Name, Mode, Parent, Context) ->
             try backup_handover:failed(Reason, Context) catch _:_ -> ok end,
             %% Never include an HTTP response, credentials or raw exception in the log.
             Failure = case Reason of
+                invalid_security_files -> invalid_security_files;
+                security_install_failed -> security_install_failed;
                 media_changed -> media_changed;
                 email_id_conflict -> email_id_conflict;
                 multiple_site_nodes -> multiple_site_nodes;
@@ -198,7 +228,7 @@ transfer(Host, Token, Name, Mode, Parent, Context) ->
             exit(Failure)
     end.
 
-restore(#{database := Database, media := {Files, Reused, Stats},
+restore(#{database := Database, media := {Files, Reused, Stats}, security := {Keys, Groups},
           environment := Env, site := Site, locations := Locations}, Host, Mode, Context) ->
     ok = backup_transfer_media:verify_reused(Reused, Context),
     progress(restoring, Host, Context),
@@ -209,14 +239,21 @@ restore(#{database := Database, media := {Files, Reused, Stats},
     ok = z_maintenance:restore(fun() ->
         backup_restore:restore_transfer(Database, Files, Env, Mode, RestoreContext)
     end, Context),
-    Stats.
+    try
+        ok = backup_transfer_security:install(Keys),
+        case lists:member(ca, Groups) orelse lists:member(letsencrypt, Groups) of
+            true -> ssl:clear_pem_cache();
+            false -> ok
+        end
+    catch _:_ -> error(security_install_failed) end,
+    Stats#{is_move => Mode =/= copy, security => Groups}.
 
 progress(Status, Host, Context) ->
     ?LOG_NOTICE(#{text => <<"Site transfer">>, status => Status, source => Host, site => z_context:site(Context)}),
     z_mqtt:publish(<<"model/backup/event/backup">>, #{status => Status}, Context),
     ok.
 
-download(Host, Token, Path, Mode, Context) ->
+download(Host, Token, Path, Mode, Security, Context) ->
     {Claim, Operation} = case Mode of
         copy -> {<<"claim-copy-v2">>, <<"copy">>};
         _ -> {<<"claim-move-v4">>, <<"move">>}
@@ -241,6 +278,10 @@ download(Host, Token, Path, Mode, Context) ->
         Database = fetch_file(Host, Session, <<"database">>, Db, filename:join(Path, <<"site.sql.gz">>)),
         Index = fetch_file(Host, Session, <<"media">>, Media, filename:join(Path, <<"media.index">>)),
         Fetch = fun(Action, Info, Tmp) -> fetch_file(Host, Session, Action, Info, Tmp) end,
+        Keys = case Mode of
+            copy -> {[], []};
+            _ -> backup_transfer_security:download(Manifest, Security, Path, Fetch, Context)
+        end,
         LocalMedia = backup_transfer_media:download(Index, Path, Fetch, Context),
         Locations = case maps:get(<<"filestore_locations">>, Manifest, undefined) of
             L when is_list(L) -> L;
@@ -255,7 +296,7 @@ download(Host, Token, Path, Mode, Context) ->
                 File = fetch_file(Host, Session, <<"mail">>, Mail, filename:join(Path, <<"mail.queue">>)),
                 ok = backup_handover:stage(File, Hash, SourceSite, Context)
         end,
-        #{database => Database, media => LocalMedia, environment => SourceEnv,
+        #{database => Database, media => LocalMedia, security => Keys, environment => SourceEnv,
           site => SourceSite, locations => Locations}
     after
         try json(Host, Session, <<"finish">>) catch _:_ -> ok end
@@ -287,6 +328,10 @@ fetch_file(Host, Token, Action, #{<<"size">> := Size, <<"sha256">> := Hash}, Pat
         when is_integer(Size), Size >= 0, is_binary(Hash), byte_size(Hash) =:= 64 ->
     {ok, Fd} = file:open(Path, [binary, write, exclusive]),
     try
+        case Action of
+            <<"security-", _/binary>> -> ok = file:change_mode(Path, 8#600);
+            _ -> ok
+        end,
         case {Size, Action} of
             {0, <<"media-", _/binary>>} -> ok;
             _ when Size > 0 ->

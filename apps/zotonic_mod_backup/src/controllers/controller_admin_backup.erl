@@ -93,6 +93,8 @@ event(#postback{message=backup_share}, Context) ->
     share_link(copy, Context);
 event(#postback{message=backup_share_move}, Context) ->
     share_link(move, Context);
+event(#submit{message=backup_share_move}, Context) ->
+    share_link(move, security_options(Context), Context);
 event(#submit{message=backup_pull}, Context) ->
     Link = z_context:get_q(<<"transfer_link">>, Context),
     Confirm = z_context:get_q(<<"confirm_site">>, Context),
@@ -104,7 +106,7 @@ event(#submit{message=backup_pull}, Context) ->
         <<"move_keep_storage">> -> move_keep_storage;
         _ -> invalid
     end,
-    case backup_transfer:pull(Link, Host, Confirm, Mode, Context) of
+    case backup_transfer:pull(Link, Host, Confirm, Mode, security_options(Context), Context) of
         {ok, _} ->
             Message = case Mode of
                 copy -> ?__("Site copy started. Check the logs for progress. The site will restart after restore.", Context);
@@ -112,6 +114,8 @@ event(#submit{message=backup_pull}, Context) ->
             end,
             z_render:growl(Message,
                 z_render:wire({reset, [{target, "backup-pull"}]}, Context));
+        {error, invalid_security_files} ->
+            security_error(Context);
         {error, missing_named_storage} ->
             z_render:growl_error(?__("Configure named storage locations on this site before choosing to keep them.", Context), Context);
         {error, mode_mismatch} ->
@@ -209,11 +213,22 @@ set_config(What, Context) ->
             z_render:growl_error(?__("Sorry, you have no permission to change the configuration.", Context), Context)
     end.
 
-share_link(Mode, Context) ->
-    case backup_transfer:share(Mode, Context) of
+security_error(Context) ->
+    z_render:growl_error(?__("Check backup_transfer_security_files in the site configuration and the selected files.", Context), Context).
+
+security_options(Context) ->
+    [K || K <- [tls, dkim, dns, extra],
+          z_context:get_q(atom_to_binary(K), Context) =:= <<"1">>].
+
+share_link(Mode, Context) -> share_link(Mode, [], Context).
+
+share_link(Mode, Security, Context) ->
+    case backup_transfer:share(Mode, Security, Context) of
         {ok, Link} ->
             z_render:dialog(?__("Transfer link", Context), "_dialog_backup_transfer.tpl",
-                [{transfer_link, Link}, {is_move, Mode =:= move}], Context);
+                [{transfer_link, Link}, {is_move, Mode =:= move}, {security, Security}], Context);
+        {error, invalid_security_files} ->
+            security_error(Context);
         {error, _} ->
             z_render:growl_error(?__("Could not share this site. Check access, storage and running backups.", Context), Context)
     end.

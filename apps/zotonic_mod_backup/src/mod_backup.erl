@@ -175,7 +175,7 @@ identities and personal data. They are not anonymized.
 
 Choose **Copy** (the default) to refresh a separate installation. Choose **Move**
 to continue running the same site on a new server. Both keep the destination
-environment, configuration files, certificates and security files on disk.
+environment and configuration files on disk. Copy always keeps local security files.
 The operation is explicit even when the two environments are identical.
 
 ### Copy a site
@@ -221,6 +221,37 @@ permissions and the two defaults come from the destination. Other settings,
 including legacy storage and site-wide read-only mode, come from the source.
 The destination must already have named locations. The option leaves the media
 registry unchanged. Configure access to the original URLs before the move.
+
+### Move certificates and signing keys
+
+The **Create move link** form and `share --move` authorize the holder to
+download TLS and DKIM private keys. Only give the link to a trusted operator.
+The destination independently selects what to install. Use compatible versions
+on both servers and check the installed groups in Admin → Backup or the CLI.
+
+* TLS certificates, chains and keys from the CA and Let’s Encrypt providers
+  require the same primary hostname and aliases. The destination checks dates,
+  the supplied chain, hostname coverage and the private key before restoring.
+  Verify public trust and renewal separately. A destination certificate managed
+  by site code in `priv/security` must be deployed separately.
+* DKIM keys require matching email domains. Verify the selector and DNS before
+  enabling mail. This check is independent of the web hostname.
+* Use `--keep-security` to exclude all security files, or `--keep-tls` and
+  `--keep-dkim` individually. These options work on either side. In Admin
+  clear the corresponding checkboxes. The destination safety backup includes
+  its original site security directory.
+* DNS credentials require `--include-dns` on both sides. Additional files require
+  `--include-security` on both sides and the same explicit site configuration
+  list, e.g. `{backup_transfer_security_files, [<<\"custom/identity.dat\">>]}`.
+  Both options require matching web hostnames. Do not list configuration files
+  or server-wide keys. The ACME account key is never transferred.
+
+For identical hostnames keep DNS pointing to the old server through completion
+or cancellation. The destination must resolve the link to the source even
+while you test the new server from your workstation. Complete the move before
+switching traffic. Cancellation leaves the source files intact and keeps the
+restored destination offline. Restore its original security files from the
+safety backup as part of recovery.
 
 ### Requirements and recovery
 

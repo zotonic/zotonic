@@ -42,7 +42,7 @@ make_backup(DT, Name, IsFullBackup, Context) ->
     Result1 = maybe_encrypt_files(Result, Context),
     register_backup_in_admin_file(DT, Name, Result1, Context).
 
-%% Transfers use a private, non-rotating directory and never export security files.
+%% The SQL and media snapshot excludes security files. Move handles those separately.
 -spec transfer_snapshot(binary(), copy | move, z:context()) -> map().
 transfer_snapshot(Name, Mode, Context) ->
     %% Copies can run on a live site. Export the same point-in-time view
@@ -540,11 +540,20 @@ archive_config(Name, Context) ->
     %% Create the tarball.
     Dir = dir(Context),
     ArchiveName = <<"config-", Name/binary,  ".tar.gz">>,
-    filename:join([Dir, ArchiveName]),
     FileList = ConfigFileList ++ SecurityFileList,
 
     ConfigArchiveName = filename:join([Dir, ArchiveName]),
-    ok = erl_tar:create(ConfigArchiveName, FileList, [compressed]),
+    %% This archive includes private keys, including the pre-move keys in
+    %% a safety backup. Restrict access before writing any contents.
+    Tmp = <<ConfigArchiveName/binary, ".", (z_ids:id())/binary>>,
+    ok = file:write_file(Tmp, <<>>, [exclusive]),
+    try
+        ok = file:change_mode(Tmp, 8#600),
+        ok = erl_tar:create(Tmp, FileList, [compressed]),
+        ok = file:rename(Tmp, ConfigArchiveName)
+    after
+        file:delete(Tmp)
+    end,
 
     {ok, ArchiveName}.
 

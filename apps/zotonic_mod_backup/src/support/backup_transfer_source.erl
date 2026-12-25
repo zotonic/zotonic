@@ -3,15 +3,19 @@
 -module(backup_transfer_source).
 -behaviour(gen_server).
 
--export([start_link/3, request/3]).
+-export([start_link/3, start_link/4, request/3]).
 -export([init/1, handle_call/3, handle_cast/2, handle_info/2, terminate/2]).
 
 -include_lib("zotonic_core/include/zotonic.hrl").
 
 -spec start_link(binary(), copy | move, z:context()) -> gen_server:start_ret().
 start_link(Token, Mode, Context) ->
+    start_link(Token, Mode, [], Context).
+
+-spec start_link(binary(), copy | move, [atom()], z:context()) -> gen_server:start_ret().
+start_link(Token, Mode, Policy, Context) ->
     Name = z_utils:name_for_site(?MODULE, Context),
-    gen_server:start_link({local, Name}, ?MODULE, {crypto:hash(sha256, Token), Mode, Context}, []).
+    gen_server:start_link({local, Name}, ?MODULE, {crypto:hash(sha256, Token), Mode, Policy, Context}, []).
 
 -spec request(binary(), binary(), z:context()) -> term().
 request(Action, Session, Context) when is_binary(Session), byte_size(Session) =:= 64,
@@ -25,10 +29,10 @@ request(Action, Token, Context) when is_binary(Token), byte_size(Token) =:= 64 -
 request(_, _, _) ->
     denied.
 
-init({Hash, Mode, Context}) ->
+init({Hash, Mode, Policy, Context}) ->
     process_flag(trap_exit, true),
     Timer = erlang:start_timer(timer:minutes(10), self(), expire),
-    {ok, #{link => Hash, mode => Mode, context => Context, timer => Timer}}.
+    {ok, #{link => Hash, mode => Mode, policy => Policy, context => Context, timer => Timer}}.
 
 %% The issuer determines what may leave the source. Editing a link or
 %% using a different claim endpoint must never upgrade a copy to a move.
@@ -61,7 +65,11 @@ handle_call({Action, Hash}, _From, #{link := Hash, mode := Mode, context := Cont
             copy -> Files;
             move -> Files#{mail => backup_handover:snapshot(Context)}
         end,
-        Parent ! {ready, Manifest, Locations, Media}
+        {Identity, Bundles} = case Mode of
+            copy -> {#{}, #{}};
+            move -> backup_transfer_security:offer(maps:get(policy, State), Path, Context)
+        end,
+        Parent ! {ready, maps:merge(Manifest, Bundles), Locations, Media, Identity}
     end),
     Timer = erlang:start_timer(timer:hours(4), self(), expire),
     {reply, #{session => Session}, (maps:remove(link, State))#{
@@ -79,6 +87,7 @@ handle_call({<<"status">>, Hash}, _, #{session := Hash, manifest := Files} = Sta
     Context = maps:get(context, State),
     {reply, Manifest#{
         operation => maps:get(mode, State),
+        security => maps:get(identity, State),
         site => z_context:site(Context),
         environment => m_site:environment(Context),
         filestore => backup_config:has_remote_media(Context),
@@ -89,6 +98,7 @@ handle_call({Action, Hash}, _, #{session := Hash, manifest := Files} = State) wh
         {<<"mail">>, #{mail := {Path, _}}} -> {file, Path};
         {<<"database">>, #{database := {Path, _}}} -> {file, Path};
         {<<"media">>, #{media := {Path, _}}} -> {file, Path};
+        {<<"security-", _/binary>>, #{Action := {Path, _}}} -> {file, Path};
         _ -> backup_transfer_media:lookup(Action, maps:get(media, State))
     end,
     {reply, Reply, State};
@@ -108,8 +118,8 @@ handle_info({timeout, Ref, expire}, #{timer := Ref} = State) ->
     {stop, normal, State};
 handle_info({blocked, Reason}, State) ->
     {noreply, State#{manifest => {blocked, Reason}}};
-handle_info({ready, Manifest, Locations, Media}, State) ->
-    {noreply, State#{manifest => Manifest, locations => Locations, media => Media}};
+handle_info({ready, Manifest, Locations, Media, Identity}, State) ->
+    {noreply, State#{manifest => Manifest, locations => Locations, media => Media, identity => Identity}};
 handle_info({'EXIT', Pid, normal}, #{worker := Pid} = State) ->
     {noreply, maps:remove(worker, State)};
 handle_info({'EXIT', _, _}, State) ->

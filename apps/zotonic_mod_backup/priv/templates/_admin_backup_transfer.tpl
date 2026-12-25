@@ -3,7 +3,7 @@
         <h3>{_ Copy or move a site _}</h3>
         <p><strong>{_ Copy _}</strong> — {_ Keep the destination’s database settings, active modules and scheduled tasks. Leave queued mail on the source. Use this to refresh acceptance from production. _}</p>
         <p><strong>{_ Move _}</strong> — {_ Take over the source settings, secrets, active modules, scheduled tasks and pending mail, including retries and attachments. Both sites pause automatically. Copy safeguards do not apply, even across environments. _}</p>
-        <p>{_ Both operations keep this server’s environment, configuration files and security files. Remote files stay in place. _}</p>
+        <p>{_ Both operations keep this server’s environment and configuration files. Copy keeps all security files. Remote files stay in place. _}</p>
         <details>
             <summary>{_ How local media transfer works _}</summary>
             <p>{_ Zotonic reuses originals and stored previews when the path, size and SHA-256 checksum match. It downloads missing or changed files in parallel and regenerates resized images on demand. _}</p>
@@ -14,7 +14,13 @@
         {% if m.backup.allow_backup_download %}
             <p>{_ For a consistent copy, enable read-only mode on the source first. Share only with a trusted destination. _}</p>
             {% button class="btn btn-default" text=_"Create copy link" postback=`backup_share` delegate=`controller_admin_backup` %}
-            {% button class="btn btn-warning" text=_"Create move link" postback=`backup_share_move` delegate=`controller_admin_backup` %}
+            <form id="backup-move-share" method="post" action="postback">
+                <h4>{_ Create a move link _}</h4>
+                <p>{_ Anyone with this link can download the selected private keys and secrets. Only share it with the trusted operator of the new server. _}</p>
+                {% include "_backup_move_security.tpl" %}
+                <button class="btn btn-warning" type="submit">{_ Create move link _}</button>
+            </form>
+            {% wire id="backup-move-share" type="submit" postback=`backup_share_move` delegate=`controller_admin_backup` %}
         {% endif %}
 
         {% if transfer_sources %}
@@ -46,6 +52,11 @@
                     <label for="confirm-site">{_ Type the destination site name _} <strong>{{ m.site.site|escape }}</strong> ({{ m.site.hostname|escape }}, {{ m.site.environment|escape }})</label>
                     <input id="confirm-site" name="confirm_site" class="form-control" required>
                 </div>
+                <details>
+                    <summary>{_ Security files for Move _}</summary>
+                    <p>{_ Clear all options to keep the destination’s security files. Only files authorized by the source are available. Copy ignores these options. _}</p>
+                    {% include "_backup_move_security.tpl" %}
+                </details>
                 <p>{_ For a move, verify the destination and check mail routing before completing the handover. Pending mail from both sites can then go out. Keep the source reachable until completion. It will stay read-only. _}</p>
                 <button class="btn btn-danger" type="submit">{_ Back up and replace this site _}</button>
             </form>
