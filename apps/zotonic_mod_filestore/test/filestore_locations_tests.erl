@@ -65,7 +65,7 @@ check_locations(C) ->
                  filestore_locations:for_path(Backup, C)),
     ?assertEqual({error, read_only}, filestore_request:do_delete(filestore_locations:for_path(Media, C))),
     ?assertEqual({error, read_only}, filestore_request:do_upload(
-        filestore_locations:for_path(Backup, C), <<"bytes">>, undefined)),
+        filestore_locations:for_path(Backup, C), {data, <<"bytes">>}, <<"application/octet-stream">>)),
     ?assert(filestore_config:is_upload_enabled(C)),
     ok = filestore_locations:defaults(<<"local">>, Photo, C),
     ?assertNot(filestore_config:is_upload_enabled(C)),
