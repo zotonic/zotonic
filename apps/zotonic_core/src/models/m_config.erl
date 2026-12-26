@@ -119,6 +119,11 @@ change in the future:
 Listening for config changes
 ----------------------------
 
+Configuration reads inside a database transaction use its connection and see
+its own changes. Other requests continue to use committed settings. A successful
+outer commit invalidates the shared configuration cache once before sending
+change notifications. Rolling back discards the pending invalidation and events.
+
 m_config uses z_notifier to broadcast events when values are changed or deleted:
 
 
@@ -204,42 +209,68 @@ m_get(_Vs, _Msg, _Context) ->
 %% @doc Return all configurations from the configuration table. Returns a nested proplist (module, key)
 %% @todo Change proplists to maps
 -spec all( z:context() ) -> list().
+all(#context{dbc = undefined} = Context) ->
+    cached_all(cache_key(Context), Context);
 all(Context) ->
-    case z_depcache:get(config, Context) of
-        {ok, Cs} ->
-            Cs;
+    load_all(Context).
+
+%% Capture the generation before starting the query. A delayed reader can
+%% only populate its own generation, never the one created after a flush.
+cache_key(Context) ->
+    Generation = z_depcache:memo(
+        fun() -> erlang:unique_integer([monotonic, positive]) end,
+        config_generation, ?DAY, [config], Context),
+    {config, Generation}.
+
+cached_all(CacheKey, Context) ->
+    case z_depcache:get(CacheKey, Context) of
+        {ok, Cs} -> Cs;
         undefined ->
-            Cs = case z_db:has_connection(Context) of
-                     true ->
-                        try
-                            z_db:assoc_props("select * from config order by module, key", Context)
-                        catch
-                            %% When Zotonic has not yet been installed, there is no config table yet
-                            _:_ -> []
-                        end;
-                     false ->
-                        []
-                 end,
-            Indexed = [
-                {M, z_utils:index_proplist(key, CMs)}
-                || {M, CMs} <- z_utils:group_proplists(module, Cs)
-            ],
-            Indexed1 = lists:map(
-                fun({M, CMs}) ->
-                    CMs1 = lists:map(
-                        fun({K, Vs}) ->
-                            K1 = z_convert:to_atom(K),
-                            Vs1 = set_is_secret(z_convert:to_binary(K), Vs),
-                            {K1, Vs1}
-                        end,
-                        CMs),
-                    {z_convert:to_atom(M), CMs1}
-                end,
-                Indexed),
-            z_depcache:set(config, Indexed1, ?DAY, Context),
-            Indexed1
+            Cs = load_all(Context),
+            %% A flush during the SELECT makes this snapshot obsolete. The
+            %% generation in CacheKey also covers a flush during publication.
+            case cache_key(Context) of
+                CacheKey -> z_depcache:set(CacheKey, Cs, ?DAY, [config], Context);
+                _ -> ok
+            end,
+            Cs
     end.
 
+load_all(Context) ->
+    Rows = case z_db:has_connection(Context) of
+        true ->
+            try z_db:assoc_props("select * from config order by module, key", Context)
+            catch
+                %% The config table might not exist yet during installation.
+                _:_ -> []
+            end;
+        false -> []
+    end,
+    [{z_convert:to_atom(M), index_module(Cs)} || {M, Cs} <- z_utils:group_proplists(module, Rows)].
+
+index_module(Rows) ->
+    [{z_convert:to_atom(K), set_is_secret(z_convert:to_binary(K), Vs)}
+        || {K, Vs} <- z_utils:index_proplist(key, Rows)].
+
+%% A transaction must see its own writes without publishing them to other
+%% requests. Limit transactional queries to the requested module or key.
+module_config(Module, #context{dbc = undefined} = Context) ->
+    CacheKey = cache_key(Context),
+    case z_depcache:get_subkey(CacheKey, Module, Context) of
+        {ok, undefined} -> [];
+        {ok, Cs} -> Cs;
+        undefined -> proplists:get_value(Module, cached_all(CacheKey, Context), [])
+    end;
+module_config(Module, Context) ->
+    index_module(z_db:assoc_props("select * from config where module = $1 order by key", [Module], Context)).
+
+key_config(Module, Key, #context{dbc = undefined} = Context) ->
+    proplists:get_value(Key, module_config(Module, Context));
+key_config(Module, Key, Context) ->
+    case z_db:assoc_props_row("select * from config where module = $1 and key = $2", [Module, Key], Context) of
+        undefined -> undefined;
+        Row -> set_is_secret(atom_to_binary(Key, utf8), Row)
+    end.
 
 %% @doc Get the list of configuration key for the module.
 %%      Returns the empty list for non existing keys, otherwise
@@ -252,15 +283,7 @@ all(Context) ->
 get(undefined, _Context) ->
     [];
 get(Module, Context) when is_atom(Module) ->
-    ConfigProps = case z_depcache:get_subkey(config, Module, Context) of
-        {ok, undefined} ->
-            [];
-        {ok, Cs} ->
-            Cs;
-        undefined ->
-            All = all(Context),
-            proplists:get_value(Module, All, [])
-    end,
+    ConfigProps = module_config(Module, Context),
     case m_site:get(Module, Context) of
         L when is_list(L) -> z_convert:to_list(ConfigProps) ++ L;
         _ -> ConfigProps
@@ -283,26 +306,14 @@ get(Module, Context) when is_binary(Module) ->
 get(zotonic, Key, _Context) when is_atom(Key) ->
     [ {value, z_config:get(Key)} ];
 get(Module, Key, Context) when is_atom(Module), is_atom(Key) ->
-    Value = case z_depcache:get_subkey(config, Module, Context) of
-        {ok, undefined} ->
-            undefined;
-        {ok, Cs} ->
-            proplists:get_value(Key, Cs);
-        undefined ->
-            All = all(Context),
-            case proplists:get_value(Module, All) of
-                undefined -> undefined;
-                Cs -> proplists:get_value(Key, Cs)
-            end
-    end,
-    case Value of
+    case key_config(Module, Key, Context) of
         undefined ->
             case m_site:get(Module, Key, Context) of
                 undefined -> undefined;
                 [H|_] = V when not is_integer(H) -> [ {list, V} ];
                 V -> [ {value, maybe_convert_to_binary(V)} ]
             end;
-        _ ->
+        Value ->
             Value
     end;
 get(Module, Key, Context) when is_binary(Module) ->
@@ -393,7 +404,7 @@ set_default_value(Module, Key, Value, Context) when is_atom(Module), is_atom(Key
                     set_value_db(Module, Key, Value, false, Context);
                 false ->
                     m_site:put(Module, Key, Value, Context),
-                    z_depcache:flush(config, Context),
+                    z_db:flush_on_commit(config, Context),
                     z_notifier:notify(#m_config_update{module = Module, key = Key, value = Value}, Context),
                     ok
             end;
@@ -417,7 +428,7 @@ set_value(Module, Key, Value, Context) when is_atom(Module), is_atom(Key) ->
             set_value_db(Module, Key, Value, true, Context);
         false ->
             m_site:put(Module, Key, Value, Context),
-            z_depcache:flush(config, Context),
+            z_db:flush_on_commit(config, Context),
             z_notifier:notify(#m_config_update{module = Module, key = Key, value = Value}, Context),
             ok
     end;
@@ -475,7 +486,7 @@ set_value_db(Module, Key, Value0, IsAllowUpdate, Context) when is_atom(Module), 
         no_change ->
             ok;
         insert ->
-            z_depcache:flush(config, Context),
+            z_db:flush_on_commit(config, Context),
             z_notifier:notify(#m_config_update{module=Module, key=Key, value=Value}, Context),
             z:info(
                 "Configuration key '~p.~p' inserted, new value: '~s'",
@@ -484,7 +495,7 @@ set_value_db(Module, Key, Value0, IsAllowUpdate, Context) when is_atom(Module), 
                 Context),
             ok;
         {update, OldV} ->
-            z_depcache:flush(config, Context),
+            z_db:flush_on_commit(config, Context),
             z_notifier:notify(#m_config_update{module=Module, key=Key, value=Value}, Context),
             z:info(
                 "Configuration key '~p.~p' changed, new value: '~s', old value '~s'",
@@ -557,11 +568,11 @@ set_prop_db(Module, Key, Prop, PropValue, IsAllowUpdate, Context) when is_atom(M
             end
         end,
         Context),
-    z_depcache:flush(config, Context),
     case Result of
         {ok, no_change} ->
             ok;
         {ok, _} ->
+            z_db:flush_on_commit(config, Context),
             z_notifier:notify(
                 #m_config_update_prop{module = Module, key = Key, prop = Prop, value = PropValue},
                 Context
@@ -646,7 +657,7 @@ get_prop(Module, Key, Prop, Context) ->
     Context :: z:context().
 delete(Module, Key, Context) when is_atom(Module), is_atom(Key) ->
     z_db:q("delete from config where module = $1 and key = $2", [Module, Key], Context),
-    z_depcache:flush(config, Context),
+    z_db:flush_on_commit(config, Context),
     z_notifier:notify(
         #m_config_update{module = Module, key = Key, value = undefined},
         Context

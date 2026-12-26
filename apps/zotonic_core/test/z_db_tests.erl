@@ -150,7 +150,7 @@ disconnect_test() ->
 
     ok.
 
-%% Notifications belong to the outer transaction and must not escape a rollback.
+%% Notifications and cache invalidations belong to the outer transaction.
 transaction_notifications_test() ->
     Context = z_context:new(zotonic_site_testsandbox),
     Event = z_db_test_notification,
@@ -158,12 +158,16 @@ transaction_notifications_test() ->
     try
         lists:foreach(fun(Outcome) ->
             Ref = make_ref(),
+            ok = z_depcache:set(Ref, old, 60, Context),
             Result = z_db:transaction(fun(Tx) ->
+                ok = z_db:flush_on_commit(Ref, Tx),
                 z_notifier:notify({Event, Ref, notify}, Tx),
                 ok = z_db:transaction(fun(NestedTx) ->
+                    ok = z_db:flush_on_commit(Ref, NestedTx),
                     z_notifier:notify1({Event, Ref, notify1}, NestedTx),
                     ok
                 end, Tx),
+                ?assertEqual({ok, old}, z_depcache:get(Ref, Context)),
                 ?assertMatch([_, _], erlang:get(notify_queue)),
                 receive
                     {'$gen_cast', {{Event, Ref, _}, _}} -> error(premature_notification)
@@ -183,6 +187,7 @@ transaction_notifications_test() ->
             case Outcome of
                 commit ->
                     ?assertEqual(committed, Result),
+                    ?assertEqual(undefined, z_depcache:get(Ref, Context)),
                     lists:foreach(fun(Kind) ->
                         receive
                             {'$gen_cast', {{Event, Ref, Kind}, _}} -> ok
@@ -190,6 +195,8 @@ transaction_notifications_test() ->
                         end
                     end, [notify, notify1]);
                 _ ->
+                    ?assertEqual({ok, old}, z_depcache:get(Ref, Context)),
+                    ok = z_depcache:flush(Ref, Context),
                     case Outcome of
                         exception -> ?assertMatch({rollback, {cancelled, _}}, Result);
                         _ -> ?assertEqual({rollback, cancelled}, Result)

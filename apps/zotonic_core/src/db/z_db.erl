@@ -41,6 +41,7 @@
     transaction/2,
     transaction/3,
     transaction_clear/1,
+    flush_on_commit/2,
 
     assoc_row/2,
     assoc_row/3,
@@ -245,6 +246,20 @@ transaction(Function, Options, Context) ->
     end.
 
 
+%% @doc Invalidate a dependency once the outer transaction commits, before
+%% delivering delayed notifications. Nested transactions share the connection.
+-spec flush_on_commit(Key, Context) -> ok when Key :: term(), Context :: z:context().
+flush_on_commit(Key, #context{dbc = undefined} = Context) ->
+    z_depcache:flush(Key, Context);
+flush_on_commit(Key, #context{dbc = C}) ->
+    Pending = {?MODULE, flush_on_commit, C},
+    Keys = case erlang:get(Pending) of
+        undefined -> #{};
+        Ks -> Ks
+    end,
+    erlang:put(Pending, Keys#{Key => true}),
+    ok.
+
 % @doc Perform the transaction, return error when the transaction function crashed
 transaction1(Function, #context{dbc=undefined} = Context) ->
     case has_connection(Context) of
@@ -253,7 +268,7 @@ transaction1(Function, #context{dbc=undefined} = Context) ->
                 fun(C) ->
                     Context1 = Context#context{dbc=C},
                     DbDriver = z_context:db_driver(Context),
-                    try
+                    Outcome = try
                         case DbDriver:squery(C, "BEGIN", ?TIMEOUT) of
                             {ok, [], []} -> ok;
                             {error, _} = ErrorBegin -> throw(ErrorBegin)
@@ -296,7 +311,14 @@ transaction1(Function, #context{dbc=undefined} = Context) ->
                                     ok
                             end,
                             {rollback, {Why, S}}
-                    end
+                    end,
+                    case {erlang:erase({?MODULE, flush_on_commit, C}), Outcome} of
+                        {undefined, _} -> ok;
+                        {_, {rollback, _}} -> ok;
+                        {Keys, _} ->
+                            maps:foreach(fun(Key, _) -> z_depcache:flush(Key, Context) end, Keys)
+                    end,
+                    Outcome
                 end,
                 Context)
             of
