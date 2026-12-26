@@ -1,7 +1,24 @@
-%% @doc Run mock-based EUnit fixtures outside the live integration-test VM.
+%% @doc Isolate EUnit fixtures from other tests and live sandbox workers.
 -module(z_test_support).
--export([isolated/1, run/1, request/0]).
+-export([isolated/1, run/1, request/0, with_config_transaction/2]).
+-include_lib("zotonic_core/include/zotonic.hrl").
 -include_lib("eunit/include/eunit.hrl").
+
+%% @doc Keep temporary configuration private. A sandbox worker can refill
+%% the shared cache with committed settings between a test's writes and reads.
+%% Conversely, uncommitted settings must never enter the site's cache.
+-spec with_config_transaction(fun((z:context()) -> term()), z:context()) -> ok.
+with_config_transaction(Fun, Context) ->
+    {ok, Cache} = depcache:start_link([]),
+    try
+        Result = z_db:transaction(fun(C) ->
+            Fun(C),
+            {rollback, checked}
+        end, Context#context{depcache = Cache}),
+        ?assertEqual({rollback, checked}, Result)
+    after
+        gen_server:stop(Cache)
+    end.
 
 %% Meck mocks affect every process in a VM, including live testsandbox workers.
 %% Run the complete fixture in a peer so setup and cleanup are isolated too.

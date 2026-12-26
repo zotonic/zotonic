@@ -97,16 +97,12 @@ convert_legacy_test() ->
         application:set_env(App, s3url, "https://bucket/global"),
         ?assertEqual({error, external_config}, filestore_locations:convert_legacy(<<"store">>, C)),
         application:set_env(App, s3url, ""),
-        ?assertEqual({rollback, checked}, z_db:transaction(fun(Ctx) ->
-            check_conversion(Ctx),
-            {rollback, checked}
-        end, C))
+        z_test_support:with_config_transaction(fun check_conversion/1, C)
     after
         lists:foreach(fun
             ({K, undefined}) -> application:unset_env(App, K);
             ({K, {ok, V}}) -> application:set_env(App, K, V)
-        end, Saved),
-        z_depcache:flush(config, C)
+        end, Saved)
     end.
 
 check_conversion(C) ->
