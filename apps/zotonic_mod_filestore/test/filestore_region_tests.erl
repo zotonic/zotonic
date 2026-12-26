@@ -21,11 +21,11 @@ region_configuration_test() ->
     try
         application:set_env(zotonic_mod_filestore, is_config_locked, false),
         application:set_env(zotonic_mod_filestore, s3region, <<" eu-central-1 ">>),
-        meck:expect(m_config, get_value, fun(mod_filestore, s3region, _) -> undefined end),
+        mock_settings(#{s3region => undefined}),
         ?assertEqual(<<"eu-central-1">>, filestore_config:s3region(Context)),
-        meck:expect(m_config, get_value, fun(mod_filestore, s3region, _) -> <<>> end),
+        mock_settings(#{s3region => <<>>}),
         ?assertEqual(<<>>, filestore_config:s3region(Context)),
-        meck:expect(m_config, get_value, fun(mod_filestore, s3region, _) -> <<" eu-west-1 ">> end),
+        mock_settings(#{s3region => <<" eu-west-1 ">>}),
         ?assertEqual(<<"eu-west-1">>, filestore_config:s3region(Context)),
         application:set_env(zotonic_mod_filestore, is_config_locked, true),
         ?assertEqual(<<"eu-central-1">>, filestore_config:s3region(Context))
@@ -52,6 +52,13 @@ credential_consumers_test() ->
         end
     end.
 
+%% The sandbox runs other modules while these expectations are active.
+mock_settings(Settings) ->
+    meck:expect(m_config, get_value, fun
+        (mod_filestore, Key, _) -> maps:get(Key, Settings, undefined);
+        (Module, Key, Context) -> meck:passthrough([Module, Key, Context])
+    end).
+
 check_consumers(Region) ->
     Settings = #{
         service => <<"s3">>,
@@ -61,7 +68,7 @@ check_consumers(Region) ->
         tls_options => [{verify, verify_peer}],
         s3region => Region
     },
-    meck:expect(m_config, get_value, fun(mod_filestore, Key, _) -> maps:get(Key, Settings, undefined) end),
+    mock_settings(Settings),
     Context = #context{site = zotonic_site_testsandbox},
     Expected = filestore_config:credentials(Context),
     {ok, #filestore_credentials{credentials = Forward}} =

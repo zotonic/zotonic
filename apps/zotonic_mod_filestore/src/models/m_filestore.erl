@@ -86,7 +86,7 @@ Available Model API Paths
 | `get` | `/health/...` | Return admin-only remote read attempts, failures, high-error-rate flag, and unresolved/prolonged error counts. |
 | `get` | `/stats/...` | Return admin-only filestore totals: archived media count/size, queued upload count, queued move/delete counts, cloud-stored count/size, and estimated local count/size. |
 | `get` | `/service/...` | Return the configured filestore backend service identifier from `filestore_config:service/1` (admin-only). |
-| `get` | `/locations` | Map with `media` and `backup` defaults, upload policy, deletion interval and a list of named `locations` with permissions. Credentials are excluded. |
+| `get` | `/locations` | Admin-only map with `media` and `backup` defaults, upload policy, deletion interval and named `locations` with permissions. `legacy_external` flags file settings that prevent conversion. Credentials are excluded. |
 | `get` | `/move_status` | Progress of the latest storage move. Read `{{ m.filestore.move_status.phase }}` for `idle`, `running`, `finished` or `stopped`. When available, check `from`, `to`, `total`, `moved`, `failed` and `reason`. |
 | `get` | `/s3url/...` | Return the configured S3, FTP/FTPS or WebDAV base URL used for remote object location resolution (admin-only). |
 | `get` | `/s3region/...` | Return the S3 signing region; empty selects Signature V2 (admin-only). |
@@ -104,6 +104,7 @@ Available Model API Paths
 -export([
     m_get/3,
     has_location/2,
+    config_transaction/2,
     restore_locations/1,
     move_range/3,
     move_batch/5,
@@ -1281,6 +1282,22 @@ move_commit(#{id := Id, location := Old, version := Version}, Service, Url, Dele
     of
         Id -> ok;
         undefined -> {error, changed}
+    end.
+
+%% Serialize Admin and CLI edits, including creation of the first named
+%% location when there is no locations_secret row to lock yet.
+-spec config_transaction(fun((z:context()) -> ok | {error, atom()}), z:context()) ->
+    ok | {error, atom()}.
+config_transaction(F, Context) ->
+    Result = z_db:transaction(fun(C) ->
+        z_db:q("select name from module where name = 'mod_filestore' for update", C),
+        z_depcache:flush(config, C),
+        F(C)
+    end, Context),
+    z_depcache:flush(config, Context),
+    case Result of
+        {rollback, _} -> {error, config_save_failed};
+        _ -> Result
     end.
 
 %% Avoid reading a cached configuration while the schema is being swapped.

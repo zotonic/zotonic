@@ -55,6 +55,8 @@ event(#submit{message=filestore_location}, Context) ->
     location_result(Result, Context);
 event(#postback{message={filestore_remove, Args}}, Context) ->
     location_result(filestore_locations:remove(proplists:get_value(name, Args), Context), Context);
+event(#submit{message=filestore_convert_legacy}, Context) ->
+    location_result(filestore_locations:convert_legacy(field(<<"name">>, Context), Context), Context);
 event(#submit{message=filestore_defaults}, Context) ->
     Media = field(<<"media">>, Context),
     Backup = field(<<"backup">>, Context),
@@ -95,13 +97,24 @@ event(#submit{message=admin_filestore}, Context) ->
                         {true, true} -> ok;
                         {true, false} -> testcred(Service, S3Url, Cred, IsCreateBucket)
                     end,
-                    case TestResult of
+                    SaveResult = case TestResult of
                         ok ->
-                            m_config:set_value(mod_filestore, service, Service, Context),
-                            m_config:set_value(mod_filestore, s3url, S3Url, Context),
-                            m_config:set_value(mod_filestore, s3key, S3Key, Context),
-                            m_config:set_value(mod_filestore, s3secret, S3Secret, Context),
-                            m_config:set_value(mod_filestore, s3region, S3Region, Context),
+                            m_filestore:config_transaction(fun(C) ->
+                                % A conversion could have finished during the remote test.
+                                case filestore_locations:valid_legacy_root(S3Url, C) of
+                                    true ->
+                                        ok = m_config:set_value(mod_filestore, service, Service, C),
+                                        ok = m_config:set_value(mod_filestore, s3url, S3Url, C),
+                                        ok = m_config:set_value(mod_filestore, s3key, S3Key, C),
+                                        ok = m_config:set_value(mod_filestore, s3secret, S3Secret, C),
+                                        ok = m_config:set_value(mod_filestore, s3region, S3Region, C);
+                                    false -> {error, overlapping_root}
+                                end
+                            end, Context);
+                        Error -> Error
+                    end,
+                    case SaveResult of
+                        ok ->
                             z_render:wire([
                                     {hide, [{target, "s3error"}]},
                                     {hide, [{target, "s3error-queue"}]},
@@ -167,6 +180,12 @@ field(Key, Context) ->
 
 location_result(ok, Context) ->
     z_render:wire({reload, []}, Context);
+location_result({error, incomplete_legacy}, Context) ->
+    z_render:growl_error(?__("Save the legacy URL and credentials before converting.", Context), Context);
+location_result({error, external_config}, Context) ->
+    z_render:growl_error(?__("Storage settings from configuration files cannot be converted.", Context), Context);
+location_result({error, config_save_failed}, Context) ->
+    z_render:growl_error(?__("Could not save storage settings.", Context), Context);
 location_result({error, in_use}, Context) ->
     z_render:growl_error(?__("Change the defaults and move all registered files before removing a location.", Context), Context);
 location_result({error, eacces}, Context) ->

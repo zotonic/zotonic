@@ -24,6 +24,8 @@
 
 -export([
     is_config_locked/0,
+    legacy_keys/0,
+    is_legacy_external/1,
     service/1,
     s3url/1,
     s3key/1,
@@ -49,6 +51,25 @@
 %% global config.
 is_config_locked() ->
     z_convert:to_bool(get_app_config(is_config_locked)).
+
+-spec legacy_keys() -> [atom()].
+legacy_keys() ->
+    [service, s3url, s3key, s3secret, s3region].
+
+%% Deleting database overrides must never activate a fallback connection.
+-spec is_legacy_external(z:context()) -> boolean().
+is_legacy_external(Context) ->
+    lists:any(fun(Key) ->
+        not z_utils:is_empty(m_site:get(mod_filestore, Key, Context)) orelse
+        has_external_default(Key)
+    end, [locations_secret | legacy_keys()]).
+
+%% The stock global configuration specifies "s3" even without a connection.
+%% It is identical to service/1's built-in fallback.
+has_external_default(service) ->
+    not lists:member(z_convert:to_binary(get_app_config(service)), [<<>>, <<"s3">>]);
+has_external_default(Key) ->
+    not z_utils:is_empty(get_app_config(Key)).
 
 %% @doc Get the service for the file storage. If the config is saved then this
 %% is determined by the protocol of the s3url.

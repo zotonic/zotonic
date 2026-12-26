@@ -31,6 +31,7 @@ cli(Site, Request) ->
             C = z_acl:sudo(z_context:new(Site)),
             case Request of
                 status -> status(C);
+                {convert_legacy, Name} -> filestore_locations:convert_legacy(Name, C);
                 {move, From, To, Delete} -> start(From, To, Delete, C)
             end;
         false -> {error, module_disabled}

@@ -1,6 +1,6 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2026 Marc Worrell
-%% @doc Start or inspect a site-local filestore relocation.
+%% @doc Manage storage locations and media relocation for a site.
 %% @end
 
 %% Copyright 2026 Marc Worrell
@@ -20,8 +20,11 @@
 -module(zotonic_cmd_filestore).
 -export([info/0, run/1]).
 
-info() -> "Move registered media between storage locations or show progress.".
+info() -> "Convert legacy storage, move media or show progress.".
 
+run([Site, "convert-legacy", Name]) ->
+    ok = request(Site, {convert_legacy, list_to_binary(Name)}),
+    io:format("Converted legacy storage to ~s. Files remain in place.~n", [Name]);
 run([Site, "move", From, To]) ->
     move(Site, From, To, false);
 run([Site, "move", From, To, "--delete-source"]) ->
@@ -38,7 +41,8 @@ run([Site, "status"]) ->
     end;
 run(_) ->
     io:format(standard_error,
-        "Usage: zotonic filestore SITE move FROM TO [--delete-source]~n"
+        "Usage: zotonic filestore SITE convert-legacy NAME~n"
+        "       zotonic filestore SITE move FROM TO [--delete-source]~n"
         "       zotonic filestore SITE status~n"
         "Use location names or legacy. Originals are retained unless deletion is requested.~n", []),
     halt(1).
@@ -58,5 +62,5 @@ request(Site, Request) ->
     end.
 
 fail(Reason) ->
-    io:format(standard_error, "Filestore move error: ~p~n", [Reason]),
+    io:format(standard_error, "Filestore error: ~p~n", [Reason]),
     halt(1).

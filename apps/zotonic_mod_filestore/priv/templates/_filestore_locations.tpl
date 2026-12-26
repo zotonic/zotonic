@@ -4,6 +4,27 @@
             <h3 class="widget-header">{_ Storage locations _}</h3>
             <div class="widget-content">
                 <p>{_ Each location has its own credentials and permissions. Existing files keep their recorded URL. Use separate buckets or non-overlapping directories. _}</p>
+                {% if m.filestore.s3url %}
+                    {% if stores.legacy_external %}
+                        <p>{_ Legacy storage uses settings from configuration files and cannot be converted here. _}</p>
+                    {% else %}
+                        <details>
+                            <summary><strong>{_ Convert legacy storage to a named location _}</strong></summary>
+                            <p>{{ m.filestore.s3url|escape }}</p>
+                            <p>{_ This transfers the saved credentials and replaces legacy in the media and backup defaults. Files stay in place. _}</p>
+                            {% wire id="filestore-convert-legacy" type="submit" postback=`filestore_convert_legacy` delegate=`filestore_admin` %}
+                            <form id="filestore-convert-legacy" method="post" action="postback">
+                                <div class="form-group">
+                                    <label for="legacy-name">{_ New location name _}</label>
+                                    <input id="legacy-name" class="form-control" name="name" required maxlength="48" pattern="[a-z][a-z0-9_\-]*">
+                                    <p class="help-block">{_ Start with a lowercase letter. Use lowercase letters, digits, hyphens and underscores. The names legacy and local are reserved. _}</p>
+                                </div>
+                                <button type="submit" class="btn btn-primary">{_ Convert legacy storage _}</button>
+                            </form>
+                        </details>
+                        <hr>
+                    {% endif %}
+                {% endif %}
                 {% for loc in stores.locations %}
                     {% if loc.protected %}
                         <p class="alert alert-info" role="status">

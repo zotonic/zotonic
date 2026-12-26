@@ -125,10 +125,14 @@ Zotonic retrieves them using the configured credentials.
 
 ## Configuration reference
 
-Site settings are stored under `mod_filestore` in `m_config`. The historical
+For an unlocked site, Zotonic looks up each setting under `mod_filestore`
+in the database (`m_config`), then in `zotonic_site.config` if the database
+key is absent. Missing or empty values fall back to the corresponding
+`zotonic_mod_filestore` application setting in `zotonic.config`. The region
+and read-only exceptions are described below. The historical
 `s3` prefixes also apply to FTP and WebDAV, except `s3region`, which only applies to S3.
 An explicitly empty site region selects V2 instead of inheriting a global region.
-An unset site region inherits the global setting; locked configuration always uses the global setting.
+An unset site region inherits the global setting. Locked configuration always uses the global setting.
 
 | Key | Meaning |
 | --- | --- |
@@ -138,18 +142,26 @@ An unset site region inherits the global setting; locked configuration always us
 | `s3key` | S3 access key, or FTP/WebDAV username. |
 | `s3secret` | S3 secret key, or FTP/WebDAV password. |
 | `is_read_only` | Download-only mode. Blocks uploads, remote deletion and write-based credential tests for every backend. Default `false`. A global or site-file `true` cannot be overridden by other settings. |
-| `is_upload_enabled` | Allow background uploads. Set explicitly when configuring storage outside the admin. Disabling this does not disable reads, queued downloads, or remote deletion. |
-| `is_local_keep` | Keep local files after successful upload. When false, uploaded files move into the evictable cache. |
+| `is_upload_enabled` | Allow background media uploads. The supplied `zotonic.config` enables this. Set it explicitly in a custom configuration. Disabling this does not disable reads, queued downloads, or remote deletion. |
+| `is_local_keep` | Keep local files after successful upload. When false (the default), uploaded files move into the evictable cache. |
 | `delete_interval` | Extra delay before deleting files marked for remote deletion: `0` (the default, no extra delay), `false` (never), seconds, or a value such as `1 week`, `2 days`, or `3 months`. |
 | `tls_options` | Erlang list of TLS options passed to the selected storage client. Not an admin form field; an empty list uses the client's defaults. |
 
 ### System-wide defaults and locked settings
 
-The same keys can be set in the `zotonic_mod_filestore` application environment in
-the system configuration. Nonempty site settings override these defaults unless
-`is_config_locked` is true. For `s3region`, an explicitly empty site setting also
-overrides the default, selecting Signature V2. This lock is a **system-wide** option: it makes sites
-use the application settings and prevents editing them through the filestore form.
+Set the keys above in the `zotonic_mod_filestore` entry in `zotonic.config`.
+Use an Erlang list for `tls_options` in this file. The connection keys
+(`service`, `s3url`, `s3region`, `s3key`, `s3secret`) describe one legacy
+connection. Named locations have their own connection settings and share
+the site's TLS and storage policies.
+
+The global-only option `is_config_locked` defaults to `false`. Leave it off
+to supply defaults that sites can override. Set it to `true` to disable
+editing and conversion in Cloud File Store and use the global connection
+for both media and backups. Zotonic ignores saved named locations and
+defaults while locked. Unlocking makes them available again. Before locking,
+check that the global connection can read existing registered URLs.
+Locking alone allows writes.
 
 `is_read_only` is an exception to this override rule: setting it to `true` in the
 **global `zotonic_mod_filestore` configuration makes storage read-only for every
@@ -186,6 +198,15 @@ If the placeholder is absent, Zotonic appends the site name as a directory.
 A base URL saved in the site's admin is used as entered, without this expansion.
 Configure `service` alongside the URL: URL-based service detection happens when
 saving the admin form, not when reading application configuration.
+
+### Site-managed settings
+
+Use **Storage locations** and **Storage defaults** to manage these values.
+
+| Site key | Purpose |
+| --- | --- |
+| `mod_filestore.locations_secret` | Private JSON containing named connections, per-location read, upload and delete permissions, the media and backup defaults, and the original legacy backup identifier after conversion. Both defaults initially use `legacy`. Each can select `local` or a named location independently. Keep this value confidential. |
+| `mod_filestore.read_only_after_restore` | Internal flag for the Admin notice after a production copy falls back to site-wide protection. The restriction itself is `is_read_only`. |
 
 ### Read-only storage
 
@@ -302,6 +323,25 @@ media or copy old backups. Zotonic resolves each registered file by its original
 service and URL. Keep the corresponding credentials available. A named location
 cannot be removed while it is a default or has registered media. Removing its
 settings leaves remote files intact.
+
+### Convert legacy storage to a named location
+
+In **Storage locations**, open **Convert legacy storage to a named location**,
+enter an unused name and click **Convert legacy storage**. On the command line:
+
+```bash
+bin/zotonic filestore mysite convert-legacy production
+```
+
+This converts a database-managed connection in one transaction. It transfers
+the URL, service, credentials and signing region, then removes the old connection
+settings. Files and queues stay in place. Only defaults set to `legacy` change.
+Existing backups keep their index association. Site-wide policies remain in
+effect. A read-only store becomes a read-only location, and disabled deletion
+stays disabled on the location. Conversion requires an unlocked database-managed
+connection. A global URL, credentials or signing region can supply fallback
+values and will block conversion even when the site overrides them. The stock
+global `service` value of `s3` alone does not block conversion.
 
 ### Move media between locations
 
