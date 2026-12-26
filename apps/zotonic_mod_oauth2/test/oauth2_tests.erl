@@ -1,7 +1,7 @@
 -module(oauth2_tests).
 
 -include_lib("eunit/include/eunit.hrl").
-% -include_lib("zotonic_core/include/zotonic.hrl").
+-include_lib("zotonic_core/include/zotonic.hrl").
 
 oauth2_request_test() ->
     {timeout, 20,
@@ -71,3 +71,37 @@ oauth2_request_test() ->
         ok
     end}.
 
+
+backup_post_restore_test() ->
+    Context = z_context:new(zotonic_site_testsandbox),
+    Result = z_db:transaction(fun(C) ->
+        z_db:q("set local search_path to pg_temp", C),
+        Same = #backup_post_restore{source_environment = production, destination_environment = production},
+        Copy = Same#backup_post_restore{destination_environment = test},
+        ok = mod_oauth2:observe_backup_post_restore(Copy, C),
+        z_db:q("create temp table oauth2_app (id int, is_enabled boolean, app_secret text,
+                app_sign_secret text, modified timestamptz)", C),
+        z_db:q("insert into oauth2_app values (1,true,'old','old',now()), (2,false,'old','old',now())", C),
+        z_db:q("create temp table oauth2_token (id int)", C),
+        z_db:q("insert into oauth2_token values (1)", C),
+        z_db:q("create temp table oauth2_consumer_app (is_use_auth boolean, is_use_import boolean,
+                is_extend_automatic boolean, app_code text, app_secret text, modified timestamptz)", C),
+        z_db:q("insert into oauth2_consumer_app values (true,true,true,'client','old',now())", C),
+        z_db:q("create temp table identity (type text)", C),
+        z_db:q("insert into identity values ('mod_oauth2'), ('username_pw')", C),
+        ok = mod_oauth2:observe_backup_post_restore(Same, C),
+        ?assertEqual(1, z_db:q1("select count(*) from oauth2_token", C)),
+        ?assertEqual(2, z_db:q1("select count(*) from identity", C)),
+        ?assert(z_db:q1("select is_enabled and app_secret='old' from oauth2_app where id=1", C)),
+        ?assert(z_db:q1("select is_extend_automatic from oauth2_consumer_app", C)),
+        ok = mod_oauth2:observe_backup_post_restore(Copy, C),
+        ?assertEqual(0, z_db:q1("select count(*) from oauth2_token", C)),
+        ?assertEqual([{<<"username_pw">>}], z_db:q("select type from identity", C)),
+        ?assertEqual(2, z_db:q1("select count(distinct app_secret) from oauth2_app
+                where not is_enabled and app_secret <> 'old' and app_sign_secret <> 'old'
+                  and app_secret <> app_sign_secret", C)),
+        ?assert(z_db:q1("select not (is_use_auth or is_use_import or is_extend_automatic)
+                and app_code='' and app_secret='' from oauth2_consumer_app", C)),
+        {rollback, checked}
+    end, Context),
+    ?assertEqual({rollback, checked}, Result).

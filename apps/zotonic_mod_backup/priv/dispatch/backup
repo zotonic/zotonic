@@ -6,6 +6,8 @@
 
  {admin_backup_deleted,  [ "admin", "deleted" ], controller_admin, [ {template, <<"admin_backup_deleted.tpl">>}, seo_noindex ]},
 
+ {backup_transfer, [ "backup", "transfer", action ], controller_backup_transfer, [ seo_noindex ]},
+
  {backup_download, [ "backup", "download", '*' ], controller_file,
         [ {root, [{module,mod_backup}]}, {content_disposition,attachment}, seo_noindex ]}
 ].

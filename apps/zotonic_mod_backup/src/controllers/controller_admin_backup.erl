@@ -19,14 +19,25 @@
 
 -module(controller_admin_backup).
 -moduledoc(#{
-    zotonic_keywords => ["reference", "operator", "controller", "backup_and_restore", "monitor", "export"]
+    zotonic_keywords => [
+        "reference", "operator", "controller", "backup_and_restore", "monitor", "export",
+        "import_and_migration"
+    ]
 }).
 -moduledoc("
-Shows the admin backup screen where you can download nightly backups that were made by `module#mod_backup`.
+Open `/admin/backup` to manage backups and transfer links for `module#mod_backup`.
+Generate the link with `{% url admin_backup %}`. The page requires permission to
+use `mod_backup`. Transfer actions also require an administrator with write access
+and manual backups enabled. Sharing requires backup downloads to be enabled.
 
 Handled events
 --------------
 
+* `backup_share` and `backup_share_move` create single-use links for a copy or a move.
+* `backup_pull` requires a matching link, a trusted source in `backup_transfer_sources`
+  and the destination site name. Both servers select which Move security files to transfer.
+* `{handover, Args}` completes or cancels a Move from **System → Maintenance**.
+  After a lost acknowledgement, retry the same action on the destination.
 * `config_backup_panel` enables or disables the backup panel.
 * `config_encrypt_backups` enables or disables backup encryption.
 * `config_backup_daily` enables or disables daily backups.
@@ -64,8 +75,11 @@ process(_Method, _AcceptedCT, _ProvidedCT, Context) ->
     end,
     Vars = [
         {is_config_locked, backup_config:is_config_locked()},
+        {stores_media_remotely, backup_config:stores_media_remotely(Context)},
+        {has_remote_media, backup_config:has_remote_media(Context)},
         {is_filestore_enabled, backup_config:is_filestore_enabled(Context)},
         {page_admin_backup, true},
+        {transfer_sources, m_site:get(backup_transfer_sources, Context)},
         {backup_config, Config},
         {backup_in_progress, mod_backup:backup_in_progress(Context)}
     ],
@@ -74,6 +88,52 @@ process(_Method, _AcceptedCT, _ProvidedCT, Context) ->
 
 
 
+event(#postback{message={handover, Args}}, Context) ->
+    case z_acl:is_admin_editable(Context) andalso z_acl:is_allowed(use, mod_backup, Context)
+         andalso backup_config:allow_manual_backup(Context) of
+        true ->
+            case backup_handover:decide(proplists:get_value(action, Args), Context) of
+                ok -> z_render:wire({reload, []}, Context);
+                _ -> z_render:growl_error(?__("Handover failed. Check both sites and retry.", Context), Context)
+            end;
+        false -> z_render:growl_error(?__("Access denied.", Context), Context)
+    end;
+event(#postback{message=backup_share}, Context) ->
+    share_link(copy, Context);
+event(#postback{message=backup_share_move}, Context) ->
+    share_link(move, Context);
+event(#submit{message=backup_share_move}, Context) ->
+    share_link(move, security_options(Context), Context);
+event(#submit{message=backup_pull}, Context) ->
+    Link = z_context:get_q(<<"transfer_link">>, Context),
+    Confirm = z_context:get_q(<<"confirm_site">>, Context),
+    Host = z_context:get_q(<<"source_host">>, Context),
+    Mode = case z_context:get_q(<<"transfer_mode">>, Context) of
+        undefined -> copy;
+        <<"copy">> -> copy;
+        <<"move">> -> move;
+        <<"move_keep_storage">> -> move_keep_storage;
+        _ -> invalid
+    end,
+    case backup_transfer:pull(Link, Host, Confirm, Mode, security_options(Context), Context) of
+        {ok, _} ->
+            Message = case Mode of
+                copy -> ?__("Site copy started. Check the logs for progress. The site will restart after restore.", Context);
+                _ -> ?__("Site move started. Check the logs for progress. Keep the old site paused.", Context)
+            end,
+            z_render:growl(Message,
+                z_render:wire({reset, [{target, "backup-pull"}]}, Context));
+        {error, invalid_security_files} ->
+            security_error(Context);
+        {error, missing_named_storage} ->
+            z_render:growl_error(?__("Configure named storage locations on this site before choosing to keep them.", Context), Context);
+        {error, mode_mismatch} ->
+            z_render:growl_error(?__("Choose Copy for a copy link or Move for a move link.", Context), Context);
+        {error, in_progress} ->
+            z_render:growl_error(?__("A backup or transfer is already in progress.", Context), Context);
+        {error, _} ->
+            z_render:growl_error(?__("Check the transfer link, trusted source and destination site name.", Context), Context)
+    end;
 event(#postback{message='config_backup_panel'}, Context) ->
     set_config(admin_panel, Context);
 event(#postback{message='config_encrypt_backups'}, Context) ->
@@ -160,4 +220,24 @@ set_config(What, Context) ->
             z_render:growl(?__("Changed configuration.", Context), Context);
         false ->
             z_render:growl_error(?__("Sorry, you have no permission to change the configuration.", Context), Context)
+    end.
+
+security_error(Context) ->
+    z_render:growl_error(?__("Check backup_transfer_security_files in the site configuration and the selected files.", Context), Context).
+
+security_options(Context) ->
+    [K || K <- [tls, dkim, dns, extra],
+          z_context:get_q(atom_to_binary(K), Context) =:= <<"1">>].
+
+share_link(Mode, Context) -> share_link(Mode, [], Context).
+
+share_link(Mode, Security, Context) ->
+    case backup_transfer:share(Mode, Security, Context) of
+        {ok, Link} ->
+            z_render:dialog(?__("Transfer link", Context), "_dialog_backup_transfer.tpl",
+                [{transfer_link, Link}, {is_move, Mode =:= move}, {security, Security}], Context);
+        {error, invalid_security_files} ->
+            security_error(Context);
+        {error, _} ->
+            z_render:growl_error(?__("Could not share this site. Check access, storage and running backups.", Context), Context)
     end.

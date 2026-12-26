@@ -19,32 +19,30 @@
 
 -module(m_admin).
 -moduledoc(#{
-    zotonic_keywords => ["reference", "backend_developer", "model", "content_authoring", "user_interface_and_interaction"]
+    zotonic_keywords => [
+        "reference", "backend_developer", "model", "content_authoring", "user_interface_and_interaction",
+        "operator", "monitor"
+    ]
 }).
 -moduledoc("
-This model exposes some meta-information for the use in `mod_admin` templates.
+Use `m.admin` in templates to inspect maintenance, indexing progress and editor
+defaults. For example, `{{ m.admin.maintenance.state }}` returns `normal`,
+`draining`, `read_only` or `offline`. During a site transfer, inspect
+`m.admin.maintenance.holds.transfer.phase` to see which action is pending.
+The model omits private session data. The maintenance path returns
+`{error, eacces}` without permission to use `mod_admin_config`.
 
-There are two properties available:
-
-1.   Pivot queue count
-     
-     Retrieve the count of the pivot queue, the queue which decides which resources need re-indexing.
-     
-     To view the number of items in the pivot queue, do the following:
-     
-     
-     ```erlang
-     {% print m.admin.pivot_queue_count %}
-     ```
-2.   Default `published` setting for the new-resource dialog
-     
-     {% if m.admin.rsc_dialog_is_published %} ... {% endif %}
+```django
+{% print m.admin.pivot_queue_count %}
+{% if m.admin.rsc_dialog_is_published %} ... {% endif %}
+```
 
 Available Model API Paths
 -------------------------
 
 | Method | Path pattern | Description |
 | --- | --- | --- |
+| `get` | `/maintenance` | Map with `state`, active `holds` and counts by task in `active_operations`. Requires permission to use `mod_admin_config`. |
 | `get` | `/pivot_queue_count/...` | Return pivot queue counts as a map with `backlog` and `total` (requires `use` permission on `mod_admin`). |
 | `get` | `/rsc_dialog_is_published/...` | Return whether the admin new-resource dialog defaults `is_published` to true. |
 | `get` | `/rsc_dialog_is_dependent/...` | Return whether the admin new-resource dialog defaults `is_dependent` to true. |
@@ -69,6 +67,11 @@ can_use_admin(Context) ->
     is_integer(z_acl:user(Context)) andalso z_acl:is_allowed(use, mod_admin, Context).
 
 -spec m_get( list(), zotonic_model:opt_msg(), z:context() ) -> zotonic_model:return().
+m_get([<<"maintenance">> | Rest], _Msg, Context) ->
+    case z_acl:is_allowed(use, mod_admin_config, Context) of
+        true -> {ok, {z_maintenance:status(Context), Rest}};
+        false -> {error, eacces}
+    end;
 m_get([<<"connect_predicates">>, Direction, Rsc | Rest], _Msg, Context)
         when Direction =:= <<"outgoing">>; Direction =:= <<"incoming">> ->
     Id = m_rsc:rid(Rsc, Context),

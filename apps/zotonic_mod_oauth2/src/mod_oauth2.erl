@@ -20,13 +20,19 @@
 -module(mod_oauth2).
 -moduledoc(#{
     zotonic_keywords => [
-        "reference", "integrator", "module", "authentication",
-        "authorization_and_access_control", "api_and_integration", "oauth_2_0"
+        "reference", "integrator", "module", "authentication", "authorization_and_access_control",
+        "api_and_integration", "oauth_2_0", "backup_and_restore"
     ]
 }).
 -moduledoc("
 OAuth2 provider module for app/client/token management and authorization flows.
 
+
+When **Copy** crosses environments, `observe_backup_post_restore` disables copied
+applications and consumers. The destination rotates application secrets, clears
+consumer credentials and removes local copies of issued and received tokens.
+Configure credentials for the destination before enabling integrations again.
+A Move or a copy within one environment preserves these credentials.
 
 Accepted Events
 ---------------
@@ -69,6 +75,7 @@ Delegate callbacks:
     observe_url_fetch_options/2,
     observe_search_query/2,
     observe_admin_menu/3,
+    observe_backup_post_restore/2,
     observe_tick_3h/2,
     observe_tick_24h/2,
     manage_schema/2,
@@ -416,6 +423,18 @@ observe_url_fetch_options(_, _Context) ->
 %% @doc Queries to find OAuth2 tokens
 observe_search_query(#search_query{}, _Context) ->
     undefined.
+
+%% @doc Invalidate copied credentials locally without contacting OAuth providers.
+-spec observe_backup_post_restore(Event, Context) -> ok when
+    Event :: #backup_post_restore{},
+    Context :: z:context().
+observe_backup_post_restore(#backup_post_restore{
+        source_environment = Env, destination_environment = Env
+    }, _Context) ->
+    ok;
+observe_backup_post_restore(#backup_post_restore{}, Context) ->
+    ok = m_oauth2:disable_copied_apps(Context),
+    m_oauth2_consumer:disable_copied_consumers(Context).
 
 %% @doc Periodically try to extend tokens that are expiring in the next 8 hours.
 observe_tick_3h(tick_3h, Context) ->

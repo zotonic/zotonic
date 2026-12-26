@@ -2,7 +2,7 @@
     <div class="widget-content">
         <p>
         {_ At any moment you can make a backup of your system. _}
-        {% if not is_filestore_enabled %}
+        {% if not stores_media_remotely %}
             {_ The backup comprises three parts, the database, the configuration,
                and the uploaded files. _}
         {% endif %}<br/>
@@ -13,7 +13,7 @@
             <div class="form-group">
                 {% button class="btn btn-primary" text=_"Start backup now"
                           action={backup_start is_full_backup} %}
-                {% if not is_filestore_enabled %}
+                {% if not stores_media_remotely %}
                     {% button class="btn btn-primary" text=_"Start database-only backup now"
                                action={backup_start is_full_backup=false} %}
                 {% endif %}
@@ -42,7 +42,7 @@
                make sure there is an encryption password in the settings. _}
             </p>
         {% endif %}
-        {% if is_filestore_enabled  %}
+        {% if stores_media_remotely  %}
             <p class="help-block">
             <i class="fa fa-info-circle"></i>
 

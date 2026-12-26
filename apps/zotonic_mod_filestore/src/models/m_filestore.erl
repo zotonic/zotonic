@@ -19,7 +19,10 @@
 
 -module(m_filestore).
 -moduledoc(#{
-    zotonic_keywords => ["reference", "operator", "model", "file_storage", "file_store", "reliability"]
+    zotonic_keywords => [
+        "reference", "operator", "model", "file_storage", "file_store", "reliability", "backend_developer",
+        "monitor"
+    ]
 }).
 -moduledoc("
 Read filestore configuration and statistics through `m.filestore`, for example
@@ -83,6 +86,8 @@ Available Model API Paths
 | `get` | `/health/...` | Return admin-only remote read attempts, failures, high-error-rate flag, and unresolved/prolonged error counts. |
 | `get` | `/stats/...` | Return admin-only filestore totals: archived media count/size, queued upload count, queued move/delete counts, cloud-stored count/size, and estimated local count/size. |
 | `get` | `/service/...` | Return the configured filestore backend service identifier from `filestore_config:service/1` (admin-only). |
+| `get` | `/locations` | Admin-only map with `media` and `backup` defaults, upload policy, deletion interval and named `locations` with permissions. `legacy_external` flags file settings that prevent conversion. Credentials are excluded. |
+| `get` | `/move_status` | Progress of the latest storage move. Read `{{ m.filestore.move_status.phase }}` for `idle`, `running`, `finished` or `stopped`. When available, check `from`, `to`, `total`, `moved`, `failed` and `reason`. |
 | `get` | `/s3url/...` | Return the configured S3, FTP/FTPS or WebDAV base URL used for remote object location resolution (admin-only). |
 | `get` | `/s3region/...` | Return the S3 signing region; empty selects Signature V2 (admin-only). |
 | `get` | `/s3key/...` | Return the configured S3 access key or FTP/WebDAV username for filestore credentials (admin-only). |
@@ -98,6 +103,12 @@ Available Model API Paths
 
 -export([
     m_get/3,
+    has_location/2,
+    config_transaction/2,
+    restore_locations/1,
+    move_range/3,
+    move_batch/5,
+    move_commit/5,
 
     cafs_migrate/4,
     queue/3,
@@ -160,6 +171,16 @@ Available Model API Paths
 
 %% @doc Fetch the value for the key from a model source
 -spec m_get( list(), zotonic_model:opt_msg(), z:context() ) -> zotonic_model:return().
+m_get([ <<"move_status">> | Rest ], _Msg, Context) ->
+    case z_acl:is_admin(Context) of
+        true -> {ok, {filestore_move:status(Context), Rest}};
+        false -> {error, eacces}
+    end;
+m_get([ <<"locations">> | Rest ], _Msg, Context) ->
+    case z_acl:is_admin(Context) of
+        true -> {ok, {filestore_locations:overview(Context), Rest}};
+        false -> {error, eacces}
+    end;
 m_get([ <<"prolonged_errors">>, Page | Rest ], _Msg, Context) ->
     case z_acl:is_admin(Context) of
         true -> {ok, {prolonged_errors(Page, Context), Rest}};
@@ -1212,3 +1233,74 @@ install_unrecoverable(Context) ->
                 add column is_unrecoverable boolean not null default false", Context),
             z_db:flush(Context)
     end.
+
+%% @doc Even pending deletions need their original credentials.
+-spec has_location(Root, Context) -> boolean() when Root :: binary(), Context :: z:context().
+has_location(Root, Context) ->
+    z_db:q1("select exists(select 1 from filestore where location = $1
+             or starts_with(location, $1 || '/'))", [Root], Context).
+
+%% Bound a run by the highest id present at submission. New uploads should
+%% use the destination default and must not extend an in-progress move.
+-spec move_range(Service, Root, Context) -> {integer(), integer()} when
+    Service :: binary(), Root :: binary(), Context :: z:context().
+move_range(Service, Root, Context) ->
+    {_, _} = z_db:q_row("select count(*), coalesce(max(id), 0) from filestore
+        where service=$1 and starts_with(location, $2) and not is_deleted",
+        [Service, <<Root/binary, "/">>], Context).
+
+-spec move_batch(Service, Root, After, Last, Context) -> {ok, [map()]} | {error, term()} when
+    Service :: binary(), Root :: binary(), After :: integer(), Last :: integer(), Context :: z:context().
+move_batch(Service, Root, After, Last, Context) ->
+    z_db:qmap("select id, path, location, size, xmin::text as version, is_move_to_local,
+                      download_token, delete_started
+        from filestore where service=$1 and starts_with(location, $2) and not is_deleted
+        and id > $3 and id <= $4 order by id limit 50",
+        [Service, <<Root/binary, "/">>, After, Last], [{keys, atom}], Context).
+
+%% Compare the PostgreSQL row version after remote I/O. If requested, queue
+%% the original URL for normal delayed deletion in the same SQL statement.
+%% A private path keeps the tombstone independent of the live media path.
+-spec move_commit(Entry, Service, Url, Delete, Context) -> ok | {error, changed} when
+    Entry :: map(), Service :: binary(), Url :: binary(), Delete :: boolean(), Context :: z:context().
+move_commit(#{id := Id, location := Old, version := Version}, Service, Url, Delete, Context) ->
+    Tombstone = <<"moved-from/", (z_ids:id(24))/binary>>,
+    case z_db:q1("with original as (
+            select * from filestore where id=$1 and location=$2 and xmin::text=$3
+                and not is_deleted and not is_move_to_local and not delete_started
+                and download_token is null for update
+        ), moved as (
+            update filestore f set location=$4, service=$5, modified=now(),
+                error=null, error_count=0, error_since=null, retry_after=null, is_unrecoverable=false
+            from original o where f.id=o.id returning f.id
+        ), cleanup as (
+            insert into filestore(path, service, location, size, is_deleted, deleted)
+            select $6, o.service, o.location, o.size, true, now()
+            from original o join moved m using(id) where $7
+        ) select id from moved",
+        [Id, Old, Version, Url, Service, Tombstone, Delete], Context)
+    of
+        Id -> ok;
+        undefined -> {error, changed}
+    end.
+
+%% Serialize Admin and CLI edits, including creation of the first named
+%% location when there is no locations_secret row to lock yet.
+-spec config_transaction(fun((z:context()) -> ok | {error, atom()}), z:context()) ->
+    ok | {error, atom()}.
+config_transaction(F, Context) ->
+    Result = z_db:transaction(fun(C) ->
+        z_db:q("select name from module where name = 'mod_filestore' for update", C),
+        z_depcache:flush(config, C),
+        F(C)
+    end, Context),
+    z_depcache:flush(config, Context),
+    case Result of
+        {rollback, _} -> {error, config_save_failed};
+        _ -> Result
+    end.
+
+%% Avoid reading a cached configuration while the schema is being swapped.
+-spec restore_locations(Context) -> binary() | undefined when Context :: z:context().
+restore_locations(Context) ->
+    z_db:q1("select value from config where module='mod_filestore' and key='locations_secret'", Context).

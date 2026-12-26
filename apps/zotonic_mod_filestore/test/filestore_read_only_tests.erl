@@ -4,6 +4,28 @@
 -include_lib("zotonic_core/include/zotonic.hrl").
 -include_lib("zotonic_core/include/zotonic_file.hrl").
 
+backup_post_restore_test() ->
+    ok = z_sites_manager:await_startup(zotonic_site_testsandbox),
+    Context = z_context:new(zotonic_site_testsandbox),
+    ?assertEqual({rollback, checked}, z_db:transaction(fun check_restore/1, Context)).
+
+check_restore(C) ->
+    Copy = fun(From, To) ->
+        Event = #backup_post_restore{source_environment = From, destination_environment = To},
+        ok = mod_filestore:observe_backup_post_restore(Event, C),
+        z_db:q1("select value from config where module = 'mod_filestore' and key = 'is_read_only'", C)
+    end,
+    z_db:q("delete from config where module = 'mod_filestore' and key = 'is_read_only'", C),
+    ?assertEqual(undefined, Copy(production, production)),
+    ?assertEqual(undefined, Copy(acceptance, test)),
+    ?assertEqual(<<"true">>, Copy(production, acceptance)),
+    ?assertEqual(<<"true">>, Copy(acceptance, production)),
+    lists:foreach(fun(Env) ->
+        ok = m_config:set_value(mod_filestore, is_read_only, false, C),
+        ?assertEqual(<<"true">>, Copy(production, Env))
+    end, [development, test, education, backup]),
+    {rollback, checked}.
+
 configuration_test() ->
     Context = z_context:new(zotonic_site_testsandbox),
     Saved = application:get_env(zotonic_mod_filestore, is_read_only),
@@ -96,3 +118,49 @@ downloads_allowed_test() ->
 
 restore_env(undefined) -> application:unset_env(zotonic_mod_filestore, is_read_only);
 restore_env({ok, Value}) -> application:set_env(zotonic_mod_filestore, is_read_only, Value).
+
+named_restore_test() ->
+    ok = z_sites_manager:await_startup(zotonic_site_testsandbox),
+    C = z_context:new(zotonic_site_testsandbox),
+    try
+        ?assertEqual({rollback, checked}, z_db:transaction(fun check_named_restore/1, C))
+    after
+        z_depcache:flush(config, C)
+    end.
+
+check_named_restore(C) ->
+    Shared = #{<<"service">> => <<"s3">>, <<"url">> => <<"https://bucket.example/Media">>,
+               <<"key">> => <<"own-key">>, <<"secret">> => <<"own-secret">>, <<"region">> => <<"eu">>,
+               <<"read">> => true, <<"upload">> => true, <<"delete">> => true},
+    Local = Shared#{<<"url">> := <<"https://bucket.example/Media-test">>},
+    Backup = Local#{<<"url">> := <<"https://bucket.example/backups">>, <<"delete">> := false},
+    Locations = #{<<"external">> => Shared, <<"production">> => Local, <<"private">> => Backup},
+    Settings = #{<<"locations">> => Locations, <<"media">> => <<"production">>, <<"backup">> => <<"private">>},
+    ok = m_config:set_value(mod_filestore, locations_secret, z_json:encode(Settings), C),
+    ok = m_config:set_value(mod_filestore, is_read_only, false, C),
+    Root = #{<<"service">> => <<"s3">>, <<"url">> => <<"https://BUCKET.example:443/Media/">>},
+    Copy = fun(From, To, Roots) ->
+        Event = #backup_post_restore{source_environment = From, destination_environment = To},
+        Context = z_context:set(backup_source_filestore_locations, Roots, C),
+        ok = mod_filestore:observe_backup_post_restore(Event, Context),
+        z_json:decode(m_filestore:restore_locations(C))
+    end,
+    ReadOnly = fun() ->
+        z_db:q1("select value from config where module='mod_filestore' and key='is_read_only'", C)
+    end,
+    ?assertEqual(Settings, Copy(production, production, [Root])),
+    ?assertEqual(Settings, Copy(acceptance, production, [Root])),
+    Protected = Shared#{<<"upload">> := false, <<"delete">> := false, <<"protected">> => true},
+    Expected = Settings#{<<"locations">> := Locations#{<<"external">> := Protected}},
+    ?assertEqual(Expected, Copy(production, acceptance, [Root])),
+    ?assertEqual(<<"false">>, ReadOnly()),
+    ok = m_config:set_value(mod_filestore, is_read_only, true, C),
+    ?assertEqual(Expected, Copy(production, development, [Root])),
+    ?assertEqual(<<"true">>, ReadOnly()),
+    lists:foreach(fun(Roots) ->
+        ok = m_config:set_value(mod_filestore, is_read_only, false, C),
+        ?assertEqual(Expected, Copy(production, acceptance, Roots)),
+        ?assertEqual(<<"true">>, ReadOnly())
+    end, [undefined, [], [Root, #{}], [Root#{<<"url">> := <<"https://bucket.example/Media/sub">>}],
+          [Root#{<<"url">> := <<"https://user@bucket.example/Media">>}]]),
+    {rollback, checked}.

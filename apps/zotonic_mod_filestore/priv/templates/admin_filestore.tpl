@@ -6,6 +6,9 @@
     {% if m.filestore.is_read_only %}
         <p class="alert alert-info" role="status">{_ The cloud file store is read-only. Downloads are available; uploads, remote deletion and write-based settings tests are disabled. _}</p>
     {% endif %}
+    {% if m.filestore.is_read_only and m.config.mod_filestore.read_only_after_restore.value %}
+        <p class="alert alert-warning" role="status">{_ A copy from production made the whole file store read-only because the shared locations could not be identified safely. Check legacy storage, credentials and queued operations before allowing writes. _}</p>
+    {% endif %}
     {% include "_filestore_health.tpl" %}
     {% include "_filestore_prolonged_errors.tpl" %}
     <div class="admin-header">
@@ -26,11 +29,14 @@
 
 
     {% if m.acl.is_allowed.use.mod_admin_config %}
+        {% if m.acl.is_admin and not m.filestore.is_config_locked %}
+            {% include "_filestore_locations.tpl" stores=m.filestore.locations %}
+        {% endif %}
         <div class="row">
             <div class="col-md-6">
             {% if m.filestore.is_config_locked %}
                 <div class="widget">
-                    <h3 class="widget-header">{_ S3 Cloud Location and Credentials _}</h3>
+                    <h3 class="widget-header">{_ Legacy storage location _}</h3>
                     <div class="widget-content">
                         <p class="alert alert-info"><span class="glyphicon glyphicon-info-sign"></span> {_ The cloud file store uses a global Zotonic configuration. The configuration cannot be changed here. _}</p>
                         <p>{_ The configuration is: _}</p>
@@ -103,7 +109,7 @@
                 %}
                 <form name="admin_filestore" id="admin_filestore" method="POST" action="postback" class="form">
                     <div class="widget">
-                        <h3 class="widget-header">{_ S3 Cloud Location and Credentials _}</h3>
+                        <h3 class="widget-header">{_ Legacy storage location _}</h3>
                         <div class="widget-content">
                             <div class="form-group">
                                 <label class="control-label" for="s3url">{_ Base URL _}</label>
@@ -154,25 +160,6 @@
                             <div class="form-group">
                                 <div class="form-inline">
                                     <label class="checkbox">
-                                        <input type="checkbox" class="checkbox" id="is_upload_enabled" name="is_upload_enabled"
-                                            {% if m.filestore.is_upload_enabled %}checked{% endif %} />
-                                        {_ Upload new media files to the cloud file store _}
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <div class="form-inline">
-                                    <label class="checkbox">
-                                        <input type="checkbox" class="checkbox" id="is_local_keep" name="is_local_keep"
-                                            {% if m.filestore.is_local_keep %}checked{% endif %} />
-                                        {_ Keep local files after upload to the cloud file store _}
-                                    </label>
-                                    <p class="help-block">{_ Enable this to let the filestore act as a backup of  your local media files. _}</p>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <div class="form-inline">
-                                    <label class="checkbox">
                                         <input type="checkbox" id="is_create_bucket" name="is_create_bucket">
                                         {_ Try to create a private S3 bucket if the S3 bucket does not exist _}
                                     </label>
@@ -180,23 +167,6 @@
                                 </div>
                             </div>
 
-                            <div class="form-group">
-                                <div class="form-inline">
-                                    <label for="delete_interval" class="control-label">{_ Delete files from the cloud file store _}&nbsp;</label>
-                                    {% with m.filestore.delete_interval as value %}
-                                         <select class="form-control input-sm" id="delete_interval" name="delete_interval">
-                                             <option value="0"{% if value == "0" %} selected{% endif %}>{_ No extra delay _}</option>
-                                             <option value="1 week"{% if value == "1 week" %} selected{% endif %}>{_ After 1 week _}</option>
-                                             <option value="1 month"{% if value == "1 month" %} selected{% endif %}>{_ After 1 month _}</option>
-                                             <option value="3 months"{% if value == "3 months" %} selected{% endif %}>{_ After 3 months _}</option>
-                                             <option value="false"{% if value == "false" %} selected{% endif %}>{_ Never _}</option>
-                                         </select>
-                                     {% endwith %}
-                                     <p class="help-block">
-                                        {_ To allow recovery of deleted pages, Zotonic keeps files for 5 weeks. _} {_ This extra deletion delay extends the period files can be recovered. _}
-                                     </p>
-                                </div>
-                            </div>
 
                             <p class="help-block">{% if m.filestore.is_read_only %}{_ Settings are saved without a write test while the file store is read-only. Verify access by downloading an existing file. _}{% else %}{_ Before the settings are saved they will be checked by uploading (and removing) a small file. _}{% endif %}</p>
 

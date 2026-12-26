@@ -91,12 +91,40 @@ transport(<<"postback">>, #postback_event{ postback = Postback } = Event, Contex
             TriggerValue = Event#postback_event.triggervalue,
             Context3 = z_context:set_q(<<"triggervalue">>, TriggerValue, Context2),
             ContextRsc = z_context:set_controller_module(Module, Context3),
-            ContextRes = incoming_postback_event(is_submit_event(EventType), Module, Tag, TriggerId1, TargetId1, ContextRsc),
+            Dispatch = fun() ->
+                incoming_postback_event(is_submit_event(EventType), Module, Tag, TriggerId1, TargetId1, ContextRsc)
+            end,
+            ContextRes = case maintenance_control(Module, Tag) of
+                true -> Dispatch();
+                false ->
+                    case z_maintenance:run(postback, Dispatch, Context) of
+                        {error, maintenance} ->
+                            z_render:growl_error(?__("This site is under maintenance. Please try again later.", ContextRsc),
+                                z_render:wire({unmask, [{target, TriggerId1}]}, ContextRsc));
+                        Result -> Result
+                    end
+            end,
             incoming_context_result(ContextRes);
         {error, ContextValidation} ->
             incoming_context_result(ContextValidation)
     end;
-transport(<<"notify">>, #postback_notify{ data = Data } = Notify, Context) ->
+transport(<<"postback">>, Map, Context) when is_map(Map) ->
+    Postback = z_deserialize:json(maps:get(<<"z_postback">>, Map), transport),
+    transport(<<"postback">>, Postback, Context);
+transport(<<"notify">>, Map, Context) when is_map(Map) ->
+    Postback = z_deserialize:json(maps:get(<<"z_postback">>, Map), transport),
+    transport(<<"postback">>, Postback, Context);
+transport(Delegate, Payload, Context) ->
+    z_maintenance:run(postback, fun() -> dispatch(Delegate, Payload, Context) end, Context).
+
+%% These signed postbacks must retain their own privilege checks.
+maintenance_control(mod_admin, {maintenance, _}) -> true;
+maintenance_control(controller_admin_backup, {handover, _}) -> true;
+maintenance_control(controller_admin_backup, Tag) ->
+    lists:member(Tag, [backup_share, backup_share_move, backup_pull]);
+maintenance_control(_, _) -> false.
+
+dispatch(<<"notify">>, #postback_notify{ data = Data } = Notify, Context) ->
     % Notify for observer
     Context1 = maybe_set_csp(Data, Context),
     case maybe_set_q(Data, Context1) of
@@ -109,7 +137,7 @@ transport(<<"notify">>, #postback_notify{ data = Data } = Notify, Context) ->
         {error, ContextValidation} ->
             incoming_context_result(ContextValidation)
     end;
-transport(Delegate, #postback_notify{ data = Data } = Notify, Context) ->
+dispatch(Delegate, #postback_notify{ data = Data } = Notify, Context) ->
     % Notify for delegate
     Context1 = maybe_set_csp(Data, Context),
     case maybe_set_q(Data, Context1) of
@@ -130,13 +158,7 @@ transport(Delegate, #postback_notify{ data = Data } = Notify, Context) ->
         {error, ContextValidation} ->
             incoming_context_result(ContextValidation)
     end;
-transport(<<"postback">>, Map, Context) when is_map(Map) ->
-    Postback = z_deserialize:json(maps:get(<<"z_postback">>, Map), transport),
-    transport(<<"postback">>, Postback, Context);
-transport(<<"notify">>, Map, Context) when is_map(Map) ->
-    Postback = z_deserialize:json(maps:get(<<"z_postback">>, Map), transport),
-    transport(<<"postback">>, Postback, Context);
-transport(Delegate, Payload, Context) ->
+dispatch(Delegate, Payload, Context) ->
     % Event
     case z_utils:ensure_existing_module(Delegate) of
         {ok, Module} ->

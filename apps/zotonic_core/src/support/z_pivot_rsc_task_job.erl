@@ -41,7 +41,13 @@ start_task(Task, Context) ->
 
 %% @doc Run the sidejob task queue task.
 -spec task_job( map(), z:context() ) -> ok.
-task_job(
+task_job(#{task_id := Id} = Task, Context) ->
+    case z_maintenance:run(task, fun() -> execute_task(Task, Context) end, Context) of
+        {error, maintenance} -> z_pivot_rsc:task_job_done(Id, Context);
+        Result -> Result
+    end.
+
+execute_task(
     #{
         task_id := TaskId,
         mfa := {Module, Function, Args}

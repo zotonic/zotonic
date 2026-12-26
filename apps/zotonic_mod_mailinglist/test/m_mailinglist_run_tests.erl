@@ -1463,3 +1463,27 @@ email_lookup_permissions(AdminCtx) ->
     Editable = Lookup(<<"lookup@example.org">>, ResourceEditor),
     ?assertEqual([10,11], lists:sort([Id || #{<<"rsc_id">> := Id} <- maps:get(<<"subscriptions">>, Editable)])),
     ?assertMatch(#{<<"is_blocked">> := true}, maps:get(<<"email_status">>, Editable)).
+
+backup_post_restore_test() ->
+    Context = z_context:new(zotonic_site_testsandbox),
+    Result = z_db:transaction(fun(C) ->
+        z_db:q("set local search_path to pg_temp", C),
+        Same = #backup_post_restore{source_environment = production, destination_environment = production},
+        Copy = Same#backup_post_restore{destination_environment = acceptance},
+        ok = mod_mailinglist:observe_backup_post_restore(Copy, C),
+        z_db:q("create temp table mailinglist_scheduled (id int)", C),
+        z_db:q("insert into mailinglist_scheduled values (1)", C),
+        z_db:q("create temp table mailinglist_run (id serial, status text, error text,
+                finished timestamptz, modified timestamptz)", C),
+        z_db:q("insert into mailinglist_run (status) values ('scheduled'), ('preparing'),
+                ('sending'), ('retrying'), ('completed'), ('failed')", C),
+        Runs = fun() -> z_db:q1("select string_agg(status, ',' order by id) from mailinglist_run", C) end,
+        ok = mod_mailinglist:observe_backup_post_restore(Same, C),
+        ?assertEqual(1, z_db:q1("select count(*) from mailinglist_scheduled", C)),
+        ?assertEqual(<<"scheduled,preparing,sending,retrying,completed,failed">>, Runs()),
+        ok = mod_mailinglist:observe_backup_post_restore(Copy, C),
+        ?assertEqual(0, z_db:q1("select count(*) from mailinglist_scheduled", C)),
+        ?assertEqual(<<"cancelled,interrupted,interrupted,interrupted,completed,failed">>, Runs()),
+        {rollback, checked}
+    end, Context),
+    ?assertEqual({rollback, checked}, Result).

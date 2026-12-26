@@ -55,7 +55,7 @@ filestore_redelete() ->
         lists:foreach(fun({Key, Value}) ->
             meck:expect(filestore_config, Key, fun(_) -> Value end)
         end, [{service, <<"s3">>}, {s3url, <<"https://media.example.test">>},
-              {s3key, <<"test">>}, {s3secret, <<"test">>}, {tls_options, []},
+              {credentials, #{username => <<"test">>, password => <<"test">>, tls_options => []}},
               {is_local_keep, false}, {is_upload_enabled, false},
               {delete_interval, <<"false">>}]),
         ok = meck:expect(s3filez, put, fun(_, Location, {filename, _, Path}, _) ->

@@ -26,8 +26,11 @@ left for review, never automatically submitted a second time.").
 
 -export([send/2, preview/4, review/4]).
 
--spec send(Id, Context) -> ok when Id :: integer(), Context :: z:context().
+-spec send(Id, Context) -> ok | {error, maintenance} when Id :: integer(), Context :: z:context().
 send(Id, Context) ->
+    z_maintenance:run(mailinglist, fun() -> send_run(Id, Context) end, Context).
+
+send_run(Id, Context) ->
     try
         {ok, Run} = m_mailinglist_run:get(Id, Context),
         true = mod_mailinglist:is_allowed_to_send(

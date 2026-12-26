@@ -21,6 +21,8 @@
 
 -export([
     make_backup/4,
+    transfer_snapshot/3,
+    safety_backup/2,
 
     dir/1,
     pg_passfile/2,
@@ -39,6 +41,29 @@ make_backup(DT, Name, IsFullBackup, Context) ->
     Result = do_backup_process(Name, IsFullBackup, Context),
     Result1 = maybe_encrypt_files(Result, Context),
     register_backup_in_admin_file(DT, Name, Result1, Context).
+
+%% The SQL and media snapshot excludes security files. Move handles those separately.
+-spec transfer_snapshot(binary(), copy | move, z:context()) -> map().
+transfer_snapshot(Name, Mode, Context) ->
+    %% Copies can run on a live site. Export the same point-in-time view
+    %% to pg_dump and the query selecting originals and stored previews.
+    DbDump = os:find_executable(db_dump_cmd()),
+    true = is_list(DbDump),
+    #{database := _} = z_db:transaction(fun(C) ->
+        z_db:q("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY", C),
+        Snapshot = z_db:q1("select pg_export_snapshot()", C),
+        References = backup_transfer_media:references(C),
+        {ok, Database} = pg_dump(Name, DbDump, {Mode, Snapshot}, C),
+        #{database => Database, media => References}
+    end, Context).
+
+%% A normal backup can fall back to database-only. A copy must stop instead.
+-spec safety_backup(binary(), z:context()) -> ok.
+safety_backup(Name, Context) ->
+    {ok, #{files := _} = Files} = do_backup_process(Name, safety, Context),
+    {ok, Saved} = maybe_encrypt_files({ok, Files}, Context),
+    {ok, _} = register_backup_in_admin_file(calendar:universal_time(), Name, {ok, Saved}, Context),
+    ok.
 
 %% @doc Return and ensure the backup directory
 dir(Context) ->
@@ -79,7 +104,12 @@ do_backup_process(Name, IsFullBackup, Context) ->
     end.
 
 do_backup_process_1(Name, IsFullBackup, Context) ->
-    IsFilesBackup = IsFullBackup andalso not backup_config:is_filestore_enabled(Context),
+    %% A transfer can overwrite local files even with an external filestore.
+    IsFilesBackup = case IsFullBackup of
+        safety -> true;
+        true -> not backup_config:stores_media_remotely(Context);
+        false -> false
+    end,
     case command_configuration() of
         {ok, Cmds} ->
             ?LOG_INFO(#{
@@ -351,6 +381,9 @@ write_admin_file(Data, Context) ->
 
 %% @doc Dump the sql database into the backup directory.  The Name is the basename of the dump.
 pg_dump(Name, DbDump, Context) ->
+    pg_dump(Name, DbDump, normal, Context).
+
+pg_dump(Name, DbDump, Mode, Context) ->
     DbOpts = z_db_pool:get_database_options(Context),
     Host = z_db_pgsql:normalize_host(proplists:get_value(dbhost, DbOpts)),
     Port = proplists:get_value(dbport, DbOpts),
@@ -367,6 +400,18 @@ pg_dump(Name, DbDump, Context) ->
         " -h ", z_filelib:os_filename(Host),
         " -p ", z_convert:to_list(Port),
         " -w ",
+        case Mode of
+            normal -> [];
+            {Operation, Snapshot} ->
+                [" --no-owner --no-acl --snapshot=", z_filelib:os_filename(Snapshot),
+                 " ",
+                 case Operation of
+                     move -> [];
+                     copy ->
+                         " --exclude-table-data='*.config' --exclude-table-data='*.emailq' "
+                         " --exclude-table-data='*.pivot_task_queue' "
+                 end]
+        end,
         " --compress=7 "
         " --quote-all-identifiers ",
         " -f ", z_filelib:os_filename(TmpDumpFile), " ",
@@ -495,11 +540,20 @@ archive_config(Name, Context) ->
     %% Create the tarball.
     Dir = dir(Context),
     ArchiveName = <<"config-", Name/binary,  ".tar.gz">>,
-    filename:join([Dir, ArchiveName]),
     FileList = ConfigFileList ++ SecurityFileList,
 
     ConfigArchiveName = filename:join([Dir, ArchiveName]),
-    ok = erl_tar:create(ConfigArchiveName, FileList, [compressed]),
+    %% This archive includes private keys, including the pre-move keys in
+    %% a safety backup. Restrict access before writing any contents.
+    Tmp = <<ConfigArchiveName/binary, ".", (z_ids:id())/binary>>,
+    ok = file:write_file(Tmp, <<>>, [exclusive]),
+    try
+        ok = file:change_mode(Tmp, 8#600),
+        ok = erl_tar:create(Tmp, FileList, [compressed]),
+        ok = file:rename(Tmp, ConfigArchiveName)
+    after
+        file:delete(Tmp)
+    end,
 
     {ok, ArchiveName}.
 

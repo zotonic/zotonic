@@ -394,7 +394,9 @@
  %%% it will use this configuration, unless is_config_locked is false and there is a
  %%% local site configuration.
  {zotonic_mod_filestore, [
-      %%% Lock the config, prevent changing per site.
+      %%% When locked, all sites use this connection for media and backups.
+      %%% Saved named locations are ignored until unlocked. Site read-only
+      %%% restrictions still apply. Leave unlocked to allow per-site settings.
       {is_config_locked, false},
 
       %%% Service to be used: s3, ftp or webdav.
@@ -405,6 +407,10 @@
       %%% with the name of the site, otherwise the sitename will be appended to the URL (so
       %%% the files are uploaded in a directory per site).
       {s3url, ""},
+
+      %%% S3 only. Set a region such as "eu-west-1" for Signature V4.
+      %%% An empty region selects Signature V2.
+      {s3region, ""},
 
       %%% The s3 key or ftp/webdav username.
       {s3key, ""},
@@ -421,6 +427,10 @@
       %%%% ].
       {tls_options, []},
 
+      %%% Block uploads and remote deletion for all sites, including named
+      %%% locations. This applies even when is_config_locked is false.
+      {is_read_only, false},
+
       %%% Set to true to upload new files (or previews) to the file store service.
       {is_upload_enabled, true},
 
@@ -428,11 +438,9 @@
       %%% then the file store functions as a backup of all the files.
       {is_local_keep, false},
 
-      %%% Waiting period to delete files on the remote server after they are deleted locally
-      %%% from the site. Possible values are "0" form an immediate delete, a number is a number
-      %%% of seconds, or "N days", "N weeks" or "N months" (where N is a number).
-      %%% Leave empty to use the default of mod_filestore, currently "5 weeks", which matches
-      %%% the number of weekly backups by mod_backup.
+      %%% Extra delay after a file is marked for remote deletion. Empty or
+      %%% "0" adds no delay. Use seconds, "N days", "N weeks", "N months",
+      %%% or "false" to disable remote deletion.
       {delete_interval, ""}
   ]
  },

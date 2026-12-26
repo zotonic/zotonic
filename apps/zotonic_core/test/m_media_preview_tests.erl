@@ -159,6 +159,14 @@ filestore_failures(Id, Hash, Local, Data, C) ->
     Cached = z_tempfile:new(),
     ok = meck:new([filezcache, filestore_config], [passthrough, no_link]),
     try
+        %% Cache hits also require read access to the registered location.
+        ok = z_notifier:observe(filestore_credentials_revlookup,
+            {mod_filestore, observe_filestore_credentials_revlookup, []}, self(), 1, C),
+        ok = meck:expect(filestore_config, service, fun(_) -> <<"ftp">> end),
+        ok = meck:expect(filestore_config, s3url, fun(_) -> <<"https://example.test">> end),
+        ok = meck:expect(filestore_config, credentials, fun(_) ->
+            #{username => <<"test">>, password => <<"test">>, tls_options => []}
+        end),
         ok = meck:expect(filestore_config, is_local_keep, fun(_) -> false end),
         ok = file:delete(Local),
         1 = z_db:q("update filestore set error='timeout', retry_after=now()+interval '1 hour' where id=$1", [StoreId], C),
@@ -183,6 +191,7 @@ filestore_failures(Id, Hash, Local, Data, C) ->
         ?assertEqual({ok, repaired}, m_media:ensure_preview(Id, C)),
         ?assertEqual(ok, m_media:check_preview(Id, C))
     after
+        z_notifier:detach(filestore_credentials_revlookup, self(), C),
         meck:unload([filezcache, filestore_config]),
         file:delete(Cached),
         z_db:q("delete from filestore where id=$1", [StoreId], C)

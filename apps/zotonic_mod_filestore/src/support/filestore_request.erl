@@ -115,6 +115,8 @@ handle_upload(Cred, LocalFile, Mime) ->
     Data :: ftpfilez:put_data(),
     Mime :: binary(),
     Result :: ftpfilez:sync_reply().
+do_upload(#filestore_credentials{credentials = #{allow_upload := false}}, _, _) ->
+    {error, read_only};
 do_upload(#filestore_credentials{credentials=#{is_read_only := true}}, _Data, _Mime) ->
     {error, read_only};
 do_upload(#filestore_credentials{service=Service, location=Location, credentials=Cred}, Data, undefined) ->
@@ -128,6 +130,8 @@ do_upload(#filestore_credentials{service=Service, location=Location, credentials
     CredLoc :: #filestore_credentials{},
     LocalFile :: file:filename_all(),
     Result :: ok | {error, term()}.
+do_download(#filestore_credentials{credentials = #{allow_read := false}}, _) ->
+    {error, eacces};
 do_download(#filestore_credentials{service=Service, location=Location, credentials=Cred}, LocalFile) ->
     Mod = filezmod(Service),
     download_stream(Mod, Cred, Location, LocalFile).
@@ -135,6 +139,8 @@ do_download(#filestore_credentials{service=Service, location=Location, credentia
 -spec do_delete(CredLoc) -> Result when
     CredLoc :: #filestore_credentials{},
     Result :: ftpfilez:sync_reply().
+do_delete(#filestore_credentials{credentials = #{allow_delete := false}}) ->
+    {error, read_only};
 do_delete(#filestore_credentials{credentials=#{is_read_only := true}}) ->
     {error, read_only};
 do_delete(
@@ -170,11 +176,7 @@ do_delete(
     ServiceUrl :: binary(),
     Location :: binary().
 is_matching_url(ServiceUrl, Location) ->
-    case binary:match(Location, ServiceUrl) of
-        {0, _} -> true;
-        {_, _} -> false;
-        nomatch -> false
-    end.
+    filestore_locations:matches(ServiceUrl, Location).
 
 -spec filezmod(binary()) -> module().
 filezmod(<<"s3">>) -> s3filez;

@@ -455,8 +455,27 @@ return_connection(_C, _Context) ->
 %% @doc Apply function F with a connection as parameter. Make sure the
 %% connection is returned after usage.
 -spec with_connection(fun(), z:context()) -> any().
+with_connection(F, #context{dbc = undefined} = Context) ->
+    z_maintenance:database(
+        fun() -> with_connection(F, get_connection(Context), Context) end,
+        fun() -> with_connection(fun(C) -> read_only(C, F, Context) end, get_connection(Context), Context) end,
+        Context);
 with_connection(F, Context) ->
     with_connection(F, get_connection(Context), Context).
+
+%% Apply the PostgreSQL default to this checkout only, including BEGIN in
+%% transaction1. Never return a connection with uncertain session settings.
+read_only(none, F, _) -> F(none);
+read_only(C, F, Context) ->
+    Driver = z_context:db_driver(Context),
+    {ok, [], []} = Driver:squery(C, "SET default_transaction_read_only = on", ?TIMEOUT),
+    try F(C)
+    after
+        case Driver:squery(C, "RESET default_transaction_read_only", ?TIMEOUT) of
+            {ok, [], []} -> ok;
+            _ -> exit(C, kill)
+        end
+    end.
 
 with_connection(F, {error, nodatabase}, _Context) ->
     F(none);
