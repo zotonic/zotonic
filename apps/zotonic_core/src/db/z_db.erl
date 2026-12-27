@@ -42,6 +42,8 @@
     transaction/3,
     transaction_clear/1,
     flush_on_commit/2,
+    flush_on_commit/3,
+    pending_flush/2,
 
     assoc_row/2,
     assoc_row/3,
@@ -249,16 +251,36 @@ transaction(Function, Options, Context) ->
 %% @doc Invalidate a dependency once the outer transaction commits, before
 %% delivering delayed notifications. Nested transactions share the connection.
 -spec flush_on_commit(Key, Context) -> ok when Key :: term(), Context :: z:context().
-flush_on_commit(Key, #context{dbc = undefined} = Context) ->
+flush_on_commit(Key, Context) ->
+    flush_on_commit(Key, all, Context).
+
+%% @doc Track the affected parts of a cache entry for transactional reads.
+%% The outer commit still invalidates the entire entry once.
+-spec flush_on_commit(Key, Parts, Context) -> ok when
+    Key :: term(), Parts :: all | [term()], Context :: z:context().
+flush_on_commit(Key, _, #context{dbc = undefined} = Context) ->
     z_depcache:flush(Key, Context);
-flush_on_commit(Key, #context{dbc = C}) ->
+flush_on_commit(Key, Parts, #context{dbc = C}) ->
     Pending = {?MODULE, flush_on_commit, C},
     Keys = case erlang:get(Pending) of
         undefined -> #{};
         Ks -> Ks
     end,
-    erlang:put(Pending, Keys#{Key => true}),
+    Changed = case maps:get(Key, Keys, #{}) of
+        all -> all;
+        _ when Parts =:= all -> all;
+        Previous -> maps:merge(Previous, maps:from_keys(Parts, true))
+    end,
+    erlang:put(Pending, Keys#{Key => Changed}),
     ok.
+
+%% @doc Return the parts changed in this transaction, or all for a full flush.
+-spec pending_flush(term(), z:context()) -> all | map().
+pending_flush(Key, #context{dbc = C}) ->
+    case erlang:get({?MODULE, flush_on_commit, C}) of
+        #{Key := Parts} -> Parts;
+        _ -> #{}
+    end.
 
 % @doc Perform the transaction, return error when the transaction function crashed
 transaction1(Function, #context{dbc=undefined} = Context) ->

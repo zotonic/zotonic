@@ -94,6 +94,8 @@ activate_transfer(Live, Staged, Previous, Files, Operation, Context) ->
         z_db:q(rename_schema(Live, Old), Ctx),
         z_db:q(rename_schema(Staged, Live), Ctx),
         z_db:q(["SET LOCAL search_path TO ", Live], Ctx),
+        %% The entire config table now belongs to the incoming schema.
+        ok = z_db:flush_on_commit(config, Ctx),
         case prepare_transfer(Previous, Operation, Ctx) of
             ok ->
                 ok = backup_transfer_media:reset_derivatives(Ctx),

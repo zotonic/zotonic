@@ -109,6 +109,54 @@ outside_read(C) ->
     after 2000 -> error(reader_timeout)
     end.
 
+%% Count real SELECTs through a driver on just the reader context. Writes
+%% use the original context and the same transaction connection.
+transaction_cache_test() ->
+    with_cache(fun(C) ->
+        ok = m_config:set_value(?MODULE, visibility, <<"before">>, C),
+        ok = m_config:set_value(?MODULE, delayed, <<"unchanged">>, C),
+        ?assertEqual(<<"before">>, read(visibility, C)),
+        Result = z_db:transaction(fun(Tx) ->
+            Reader = Tx#context{db = {z_context:db_pool(Tx), ?MODULE}},
+            ?assertEqual(<<"before">>, read(visibility, Reader)),
+            ?assertEqual(<<"before">>, snapshot_value(visibility, Reader)),
+            ?assert(is_list(m_config:get(?MODULE, Reader))),
+            ?assertEqual(0, query_count()),
+            ok = z_db:transaction(fun(Nested) ->
+                m_config:set_value(?MODULE, visibility, <<"changed">>, Nested)
+            end, Tx),
+            ?assertEqual(<<"unchanged">>, read(delayed, Reader)),
+            ?assertEqual(undefined, read(removed, Reader)),
+            ?assertEqual(0, query_count()),
+            ?assertEqual(<<"changed">>, read(visibility, Reader)),
+            ?assertEqual(<<"changed">>, snapshot_value(visibility, Reader)),
+            Row = proplists:get_value(visibility, m_config:get(?MODULE, Reader)),
+            ?assertEqual(<<"changed">>, proplists:get_value(value, Row)),
+            ?assertEqual(3, query_count()),
+            ?assertEqual(<<"unchanged">>, read(delayed, m_config:uncached(Reader))),
+            ?assertEqual(1, query_count()),
+            %% A cold cache must stay cold until a committed reader refills it.
+            ok = z_depcache:flush(config, C),
+            ?assertEqual(<<"unchanged">>, read(delayed, Reader)),
+            ?assertEqual(1, query_count()),
+            ?assertEqual(undefined, z_depcache:get(config_generation, C)),
+            ?assertEqual(<<"unchanged">>, read(delayed, C)),
+            %% Bulk SQL invalidates every scope, even after further model writes.
+            z_db:q("update config set value='bulk' where module=$1 and key='delayed'", [?MODULE], Tx),
+            ok = z_db:flush_on_commit(config, Tx),
+            ok = m_config:delete(?MODULE, visibility, Tx),
+            ?assertEqual(<<"bulk">>, read(delayed, Reader)),
+            ?assertEqual(undefined, read(visibility, Reader)),
+            ?assertEqual(2, query_count()),
+            {rollback, checked}
+        end, C),
+        ?assertEqual({rollback, checked}, Result),
+        ?assertEqual(<<"unchanged">>, read(delayed, C))
+    end).
+
+query_count() ->
+    receive config_query -> 1 + query_count() after 0 -> 0 end.
+
 %% Stop a real cache miss between SELECT and publication. The old reader
 %% can return the original snapshot, but must never overwrite the new one.
 late_refill_test() ->
@@ -129,10 +177,12 @@ late_refill_test() ->
         ?assertEqual(<<"new">>, snapshot_value(delayed, C))
     end).
 
-%% Only the delayed reader uses this driver. Release the pool slot before
+%% Instrument reads on the test connection. Release the pool slot before
 %% waiting for the writer so the test does not depend on pool capacity.
 pool_get_connection(C) -> z_db_pgsql:pool_get_connection(C).
-equery(Pid, Sql, Args, Timeout) -> z_db_pgsql:equery(Pid, Sql, Args, Timeout).
+equery(Pid, Sql, Args, Timeout) ->
+    self() ! config_query,
+    z_db_pgsql:equery(Pid, Sql, Args, Timeout).
 pool_return_connection(Pid, C) ->
     ok = z_db_pgsql:pool_return_connection(Pid, C),
     z_context:get(test_reader, C) ! {self(), selected},

@@ -119,8 +119,10 @@ change in the future:
 Listening for config changes
 ----------------------------
 
-Configuration reads inside a database transaction use its connection and see
-its own changes. Other requests continue to use committed settings. A successful
+Transactions reuse cached settings for unchanged keys. Reads of changed keys
+and cache misses use the transaction's connection and never populate the
+shared cache. After replacing configuration with direct SQL, call
+`z_db:flush_on_commit(config, Context)` before reading settings again. A successful
 outer commit invalidates the shared configuration cache once before sending
 change notifications. Rolling back discards the pending invalidation and events.
 
@@ -164,6 +166,7 @@ Available Model API Paths
 -export([
     m_get/3,
     all/1,
+    uncached/1,
     get/2,
     get/3,
     get_value/3,
@@ -212,7 +215,10 @@ m_get(_Vs, _Msg, _Context) ->
 all(#context{dbc = undefined} = Context) ->
     cached_all(cache_key(Context), Context);
 all(Context) ->
-    load_all(Context).
+    case transaction_cache(all, Context) of
+        {ok, Cs} -> Cs;
+        undefined -> load_all(Context)
+    end.
 
 %% Capture the generation before starting the query. A delayed reader can
 %% only populate its own generation, never the one created after a flush.
@@ -252,8 +258,31 @@ index_module(Rows) ->
     [{z_convert:to_atom(K), set_is_secret(z_convert:to_binary(K), Vs)}
         || {K, Vs} <- z_utils:index_proplist(key, Rows)].
 
-%% A transaction must see its own writes without publishing them to other
-%% requests. Limit transactional queries to the requested module or key.
+%% @doc Fetch configuration from the transaction after acquiring a database
+%% lock. The preceding writer may have committed just before cache invalidation.
+-spec uncached(z:context()) -> z:context().
+uncached(#context{dbc = C} = Context) when is_pid(C) ->
+    z_context:set(config_uncached, true, Context).
+
+%% A transaction may consume a warm snapshot, but must never publish one.
+transaction_cache(_, #context{props = #{config_uncached := true}}) ->
+    undefined;
+transaction_cache(Scope, Context) ->
+    case z_db:pending_flush(config, Context) of
+        all -> undefined;
+        #{Scope := _} -> undefined;
+        _ -> cached_scope(Scope, z_depcache:get(config_generation, Context), Context)
+    end.
+
+cached_scope(_, undefined, _) -> undefined;
+cached_scope(all, {ok, Gen}, C) -> z_depcache:get({config, Gen}, C);
+cached_scope({module, Module}, {ok, Gen}, C) -> z_depcache:get_subkey({config, Gen}, Module, C);
+cached_scope({key, Module, _}, Gen, C) -> cached_scope({module, Module}, Gen, C).
+
+%% A write affects both listings, but sibling keys remain cacheable.
+changed(Module, Key, Context) ->
+    z_db:flush_on_commit(config, [all, {module, Module}, {key, Module, Key}], Context).
+
 module_config(Module, #context{dbc = undefined} = Context) ->
     CacheKey = cache_key(Context),
     case z_depcache:get_subkey(CacheKey, Module, Context) of
@@ -262,14 +291,25 @@ module_config(Module, #context{dbc = undefined} = Context) ->
         undefined -> proplists:get_value(Module, cached_all(CacheKey, Context), [])
     end;
 module_config(Module, Context) ->
-    index_module(z_db:assoc_props("select * from config where module = $1 order by key", [Module], Context)).
+    case transaction_cache({module, Module}, Context) of
+        {ok, undefined} -> [];
+        {ok, Cs} -> Cs;
+        undefined ->
+            index_module(z_db:assoc_props("select * from config where module = $1 order by key", [Module], Context))
+    end.
 
 key_config(Module, Key, #context{dbc = undefined} = Context) ->
     proplists:get_value(Key, module_config(Module, Context));
 key_config(Module, Key, Context) ->
-    case z_db:assoc_props_row("select * from config where module = $1 and key = $2", [Module, Key], Context) of
-        undefined -> undefined;
-        Row -> set_is_secret(atom_to_binary(Key, utf8), Row)
+    case transaction_cache({key, Module, Key}, Context) of
+        {ok, undefined} -> undefined;
+        {ok, Cs} -> proplists:get_value(Key, Cs);
+        undefined ->
+            Sql = "select * from config where module = $1 and key = $2",
+            case z_db:assoc_props_row(Sql, [Module, Key], Context) of
+                undefined -> undefined;
+                Row -> set_is_secret(atom_to_binary(Key, utf8), Row)
+            end
     end.
 
 %% @doc Get the list of configuration key for the module.
@@ -404,7 +444,7 @@ set_default_value(Module, Key, Value, Context) when is_atom(Module), is_atom(Key
                     set_value_db(Module, Key, Value, false, Context);
                 false ->
                     m_site:put(Module, Key, Value, Context),
-                    z_db:flush_on_commit(config, Context),
+                    changed(Module, Key, Context),
                     z_notifier:notify(#m_config_update{module = Module, key = Key, value = Value}, Context),
                     ok
             end;
@@ -428,7 +468,7 @@ set_value(Module, Key, Value, Context) when is_atom(Module), is_atom(Key) ->
             set_value_db(Module, Key, Value, true, Context);
         false ->
             m_site:put(Module, Key, Value, Context),
-            z_db:flush_on_commit(config, Context),
+            changed(Module, Key, Context),
             z_notifier:notify(#m_config_update{module = Module, key = Key, value = Value}, Context),
             ok
     end;
@@ -486,7 +526,7 @@ set_value_db(Module, Key, Value0, IsAllowUpdate, Context) when is_atom(Module), 
         no_change ->
             ok;
         insert ->
-            z_db:flush_on_commit(config, Context),
+            changed(Module, Key, Context),
             z_notifier:notify(#m_config_update{module=Module, key=Key, value=Value}, Context),
             z:info(
                 "Configuration key '~p.~p' inserted, new value: '~s'",
@@ -495,7 +535,7 @@ set_value_db(Module, Key, Value0, IsAllowUpdate, Context) when is_atom(Module), 
                 Context),
             ok;
         {update, OldV} ->
-            z_db:flush_on_commit(config, Context),
+            changed(Module, Key, Context),
             z_notifier:notify(#m_config_update{module=Module, key=Key, value=Value}, Context),
             z:info(
                 "Configuration key '~p.~p' changed, new value: '~s', old value '~s'",
@@ -572,7 +612,7 @@ set_prop_db(Module, Key, Prop, PropValue, IsAllowUpdate, Context) when is_atom(M
         {ok, no_change} ->
             ok;
         {ok, _} ->
-            z_db:flush_on_commit(config, Context),
+            changed(Module, Key, Context),
             z_notifier:notify(
                 #m_config_update_prop{module = Module, key = Key, prop = Prop, value = PropValue},
                 Context
@@ -657,7 +697,7 @@ get_prop(Module, Key, Prop, Context) ->
     Context :: z:context().
 delete(Module, Key, Context) when is_atom(Module), is_atom(Key) ->
     z_db:q("delete from config where module = $1 and key = $2", [Module, Key], Context),
-    z_db:flush_on_commit(config, Context),
+    changed(Module, Key, Context),
     z_notifier:notify(
         #m_config_update{module = Module, key = Key, value = undefined},
         Context

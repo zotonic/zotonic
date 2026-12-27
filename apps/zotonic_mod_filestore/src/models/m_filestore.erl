@@ -1291,7 +1291,7 @@ move_commit(#{id := Id, location := Old, version := Version}, Service, Url, Dele
 config_transaction(F, Context) ->
     Result = z_db:transaction(fun(C) ->
         z_db:q("select name from module where name = 'mod_filestore' for update", C),
-        F(C)
+        F(m_config:uncached(C))
     end, Context),
     case Result of
         {rollback, _} -> {error, config_save_failed};
