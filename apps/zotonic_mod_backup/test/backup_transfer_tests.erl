@@ -75,7 +75,7 @@ copy_test_() ->
             Roots = [#{<<"service">> => <<"s3">>, <<"url">> => <<"https://bucket.example/media">>}],
             meck:expect(backup_config, filestore_locations, fun(_) -> Roots end),
             Test = self(),
-            meck:expect(backup_create, safety_backup, fun(_, _, _) -> Test ! safety, ok end),
+            meck:expect(backup_create, safety_backup, fun(_, _, _, _, _) -> Test ! safety, ok end),
             meck:expect(backup_restore, restore_transfer, fun(Db, Media, production, Mode, RestoreContext) ->
                 ?assertEqual(Roots, z_context:get(backup_source_filestore_locations, RestoreContext)),
                 ?assertEqual(<<"source">>, z_context:get(backup_source_site, RestoreContext)),
@@ -109,12 +109,12 @@ copy_test_() ->
             run_copy(destination_filestore_required),
             Read(false),
             run_copy(destination_filestore_required),
-            ?assertEqual(1, meck:num_calls(backup_create, safety_backup, 3)),
+            ?assertEqual(1, meck:num_calls(backup_create, safety_backup, 5)),
             ?assertEqual(1, meck:num_calls(backup_restore, restore_transfer, 5)),
             ?assertEqual(1, meck:num_calls(z_sites_manager, restart, 1)),
             Read(true),
             run_copy(normal),
-            ?assertEqual(2, meck:num_calls(backup_create, safety_backup, 3)),
+            ?assertEqual(2, meck:num_calls(backup_create, safety_backup, 5)),
             ?assertEqual(2, meck:num_calls(backup_restore, restore_transfer, 5)),
             ?assertEqual(2, meck:num_calls(z_sites_manager, restart, 1)),
             %% A move brings the source provider. Keeping storage needs a

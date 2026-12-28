@@ -303,7 +303,14 @@ and unrelated media stay in place. The next transfer replaces this recovery set.
 
 To undo a transfer on the same destination, keep it offline and restore
 `bin/zotonic backup garden restore garden-before-transfer`. Select security or
-configuration files if needed. Recovery restores replaced media and removes new
+configuration files if needed. Selecting security for a Move restores replaced
+keys and their original permissions and removes keys added by the Move.
+A conflicting later edit stops recovery. For encrypted Moves, keep the original
+destination backup password separately. Zotonic wraps it with a site-specific
+key under `.backup-recovery/` in the server security directory, outside the
+site and its backups. If that key is missing, add `--ask-password` to the
+restore command and enter the original password at the hidden prompt.
+Recovery restores replaced media and removes new
 files only if they still match the transfer. Resolve later edits before retrying.
 A hard link shares storage with the original. Keep independent backups of the
 local archive and remote objects for disk loss.

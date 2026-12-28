@@ -20,7 +20,7 @@
 %% limitations under the License.
 
 -module(backup_transfer_security).
--export([check_options/3, offer/3, download/5, install/1]).
+-export([check_options/3, offer/3, download/5, install/1, protect/2, rollback/3]).
 
 -include_lib("kernel/include/file.hrl").
 -include_lib("public_key/include/public_key.hrl").
@@ -259,6 +259,65 @@ check_pair(Pem, Public) ->
     Challenge = crypto:strong_rand_bytes(32),
     true = public_key:verify(Challenge, sha256, public_key:sign(Challenge, sha256, Private), Public).
 
+%% Keep only relative names, modes and digests in the local recovery index.
+%% Original bytes are already in the (optionally encrypted) security archive.
+-spec protect(list(), z:context()) -> [map()].
+protect([], _) -> [];
+protect(Files, C) ->
+    Root = site_root(C),
+    lists:map(fun({{R, Name} = Ref, Data}) ->
+        Root = R,
+        {Old, Mode} = current(safe_path(Ref)),
+        #{<<"name">> => Name, <<"mode">> => Mode, <<"original">> => digest(Old),
+          <<"incoming">> => digest(Data)}
+    end, Files).
+
+current(Path) ->
+    case regular(Path) of
+        true ->
+            {ok, #file_info{mode = Mode}} = file:read_link_info(Path),
+            {ok, Bytes} = file:read_file(Path),
+            {Bytes, Mode band 8#777};
+        false -> {remove, 0}
+    end.
+
+digest(remove) -> <<"absent">>;
+digest(Bytes) -> z_crypto:hex_sha2(Bytes).
+
+%% Preflight the complete set. A partial installation or a second recovery
+%% can leave some files already in their pre-move state.
+-spec rollback([map()], list(), z:context()) -> ok | {error, atom()}.
+rollback(Entries, Archive, C) ->
+    try
+        Root = site_root(C),
+        Prefix = "config-" ++ atom_to_list(z_context:site(C)) ++ "/security/",
+        Contents = maps:from_list(Archive),
+        Actions = lists:filtermap(fun(#{<<"name">> := Name, <<"mode">> := Mode,
+                                      <<"original">> := Old, <<"incoming">> := Incoming}) ->
+            Ref = {Root, Name},
+            {Live, LiveMode} = current(safe_path(Ref)),
+            case digest(Live) of
+                Old when Mode =:= LiveMode -> false;
+                Incoming when Live =:= remove; LiveMode =:= 8#600 ->
+                    Saved = maps:get(Prefix ++ binary_to_list(Name), Contents, remove),
+                    Old = digest(Saved),
+                    {true, {Ref, Saved, Mode, Incoming, LiveMode}};
+                _ -> error(security_changed)
+            end
+        end, Entries),
+        lists:foreach(fun({Ref, Data, Mode, Hash, ExpectedMode}) ->
+            Path = safe_path(Ref),
+            {Live, ExpectedMode} = current(Path),
+            Hash = digest(Live),
+            ok = replace(Path, Data, Mode)
+        end, Actions),
+        ssl:clear_pem_cache(),
+        ok
+    catch
+        error:security_changed -> {error, security_changed};
+        _:_ -> {error, security_restore_failed}
+    end.
+
 %% The destination is offline and its safety backup already contains the
 %% original files. Publish by atomic rename and unwind partial replacements.
 -spec install(list()) -> ok.
@@ -267,23 +326,21 @@ install([{Ref, Data}|Rest]) ->
     %% Downloads and the safety backup can take hours. Resolve every
     %% parent again at publication and rollback, including for removals.
     Path = safe_path(Ref),
-    Old = case regular(Path) of
-        true -> {ok, Bytes} = file:read_file(Path), Bytes;
-        false -> remove
-    end,
-    ok = replace(Path, Data),
+    {Old, Mode} = current(Path),
+    ok = replace(Path, Data, 8#600),
     try install(Rest)
     catch _:_ ->
-        ok = replace(safe_path(Ref), Old),
+        ok = replace(safe_path(Ref), Old, Mode),
         error(security_install_failed)
     end.
 
-replace(Path, remove) -> file:delete(Path);
-replace(Path, Bytes) ->
+replace(Path, remove, _) -> file:delete(Path);
+replace(Path, Bytes, Mode) when is_integer(Mode), Mode >= 0, Mode =< 8#777 ->
     ok = filelib:ensure_dir(Path),
     Tmp = <<Path/binary, ".move-", (z_ids:id())/binary>>,
     try
         ok = write_private(Tmp, Bytes),
+        ok = file:change_mode(Tmp, Mode),
         ok = file:rename(Tmp, Path)
     after
         file:delete(Tmp)

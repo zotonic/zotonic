@@ -58,6 +58,7 @@
                     <p>{_ Clear all options to keep the destination’s security files. Only files authorized by the source are available. Copy ignores these options. _}</p>
                     {% include "_backup_move_security.tpl" %}
                 </details>
+                <p>{_ Before moving, keep the destination’s original backup password in a separate secure place for recovery. _}</p>
                 <p>{_ For a move, verify the destination and check mail routing before completing the handover. Pending mail from both sites can then go out. Keep the source reachable until completion. It will stay read-only. _}</p>
                 <button class="btn btn-danger" type="submit">{_ Back up and replace this site _}</button>
             </form>

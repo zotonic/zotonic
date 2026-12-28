@@ -95,7 +95,9 @@ run([ Site, Cmd ]) when Cmd =:= "list"; Cmd =:= "start" ->
         {error, _} = Error ->
             zotonic_command:format_error(Error)
     end;
-run([ Site, "restore", Backup ]) ->
+run([Site, "restore", Backup]) ->
+    run([Site, "restore", Backup, configured]);
+run([Site, "restore", Backup, PasswordMode]) when PasswordMode =:= configured; PasswordMode =:= "--ask-password" ->
     case zotonic_command:net_start() of
         ok ->
             SiteName = list_to_atom(Site),
@@ -110,7 +112,16 @@ run([ Site, "restore", Backup ]) ->
                                 SiteNameStr when SiteNameStr =:= Site ->
                                     case restore_request_config_options() of
                                         {ok, Config} ->
-                                            do_backup_restore(SiteName, Backup, Config);
+                                            Options = case PasswordMode of
+                                                configured -> Config;
+                                                "--ask-password" ->
+                                                    io:format("Original destination safety backup password: "),
+                                                    case read_secret() of
+                                                        <<>> -> transfer_error(cancelled);
+                                                        Password -> [{recovery_password, Password} | Config]
+                                                    end
+                                            end,
+                                            do_backup_restore(SiteName, Backup, Options);
                                         {error, _} ->
                                             io:format("Aborting restore.~n"),
                                             halt()
@@ -161,7 +172,8 @@ run([ Site, "download" ]) ->
     end;
 run(_) ->
     io:format("USAGE: backup <site_name> list|start|restore|download|share|pull [backup-name-for-restore]~n"),
-    io:format("       backup <site_name> share [--move [security options]]~n"
+    io:format("       backup <site_name> restore <safety-backup-name> [--ask-password]~n"
+              "       backup <site_name> share [--move [security options]]~n"
               "       backup <site_name> pull [--move [--keep-storage] [security options]]~n"
               "       security options: --keep-security or [--keep-tls] [--keep-dkim] [--include-dns] [--include-security]~n"
               "       backup <site_name> move-complete|move-cancel|move-recover~n"),
@@ -200,6 +212,9 @@ do_backup_restore(SiteName, Backup, Config) ->
         undefined ->
             io:format("Could not restore backup ~s for '~p': no handler~n", [ Backup, SiteName ]),
             halt();
+        {error, recovery_password_required} ->
+            io:format(standard_error, "The server recovery key is unavailable. Retry with --ask-password and the original destination backup password.~n", []),
+            halt(1);
         {error, Reason} ->
             io:format("Could not restore backup ~s for '~p': ~p~n", [ Backup, SiteName, Reason ]),
             halt()
@@ -288,6 +303,7 @@ transfer("pull", Site, Mode, Security) ->
                       "Configure access to remote files. Production copies protect shared storage. Pause writes.~n");
         _ ->
             io:format("Move imports settings, modules, tasks and pending mail. Existing destination mail stays queued.~n"
+                      "Keep the original destination backup password separately for recovery.~n"
                       "Both sites will pause. Verify the destination before completing the move.~n"
                       "Requested security groups: ~p. TLS, DNS and extra files require matching hostnames. DKIM requires matching mail domains.~n"
                       "Keep DNS pointing to the source until handover. Use --keep-security to preserve all local keys.~n", [Security]),
@@ -316,10 +332,13 @@ transfer("pull", Site, Mode, Security) ->
 %% Keep the capability out of argv, terminal echo and shell history.
 read_link() ->
     io:format("Paste the transfer link: "),
+    string:trim(read_secret()).
+
+read_secret() ->
     case erlang:function_exported(io, get_password, 0) andalso shell:start_interactive({noshell, raw}) of
         ok ->
             try
-                link_binary(io:get_password())
+                secret_binary(io:get_password())
             after
                 shell:start_interactive({noshell, cooked})
             end;
@@ -327,15 +346,15 @@ read_link() ->
             %% OTP 27 and terminals without raw shell support.
             case os:cmd("stty -echo </dev/tty && echo ok") of
                 "ok\n" ->
-                    try link_binary(io:get_line(""))
+                    try secret_binary(io:get_line(""))
                     after os:cmd("stty echo </dev/tty"), io:nl() end;
                 _ -> transfer_error(no_terminal)
             end
     end.
 
-link_binary(Link) when is_list(Link); is_binary(Link) ->
-    unicode:characters_to_binary(string:trim(Link));
-link_binary(_) ->
+secret_binary(Input) when is_list(Input); is_binary(Input) ->
+    unicode:characters_to_binary(string:trim(Input, trailing, "\r\n"));
+secret_binary(_) ->
     transfer_error(cancelled).
 
 transfer_rpc(Site, Request) ->

@@ -19,12 +19,82 @@ security_test_() ->
             meck:expect(z_dispatcher, dispatchinfo, fun(_) -> {ok, #{hostalias => []}} end),
             meck:expect(z_email, email_domain, fun(_) -> <<"mail.example">> end),
             meck:expect(m_site, get, fun(backup_transfer_security_files, _) -> [<<"custom/id">>] end),
+            {ok, _} = application:ensure_all_started(ssl),
+            check_recovery(Dir),
             check(Dir)
         after
             meck:unload(Mods),
             file:del_dir_r(Dir)
         end
     end}).
+
+check_recovery(Dir) ->
+    C = #context{site=destination},
+    Root = filename:join(Dir, <<"destination">>),
+    ok = file:make_dir(Root),
+    Old = <<"old.key">>,
+    New = <<"new.key">>,
+    Chain = <<"chain.crt">>,
+    Path = fun(Name) -> filename:join(Root, Name) end,
+    ok = file:write_file(Path(Old), <<"prior">>),
+    ok = file:change_mode(Path(Old), 8#640),
+    ok = file:write_file(Path(Chain), <<"chain">>),
+    Files = [{{Root, New}, <<"production">>}, {{Root, Old}, <<"changed">>}, {{Root, Chain}, remove}],
+    Archive = [{"config-destination/security/old.key", <<"prior">>},
+               {"config-destination/security/chain.crt", <<"chain">>}],
+    Entries = z_json:decode(z_json:encode(backup_transfer_security:protect(Files, C))),
+    Rollback = fun() -> backup_transfer_security:rollback(Entries, Archive, C) end,
+    %% A crash before any install and a partial install must both be recoverable.
+    ?assertEqual(ok, Rollback()),
+    ok = backup_transfer_security:install([hd(Files)]),
+    ?assertEqual(ok, Rollback()),
+    ?assertEqual({error, enoent}, file:read_file(Path(New))),
+    ok = backup_transfer_security:install(Files),
+    ok = file:change_mode(Path(New), 8#400),
+    ?assertEqual({error, security_changed}, Rollback()),
+    ok = file:change_mode(Path(New), 8#600),
+    ok = file:write_file(Path(Old), <<"later edit">>),
+    ?assertEqual({error, security_changed}, Rollback()),
+    ?assertEqual({ok, <<"production">>}, file:read_file(Path(New))),
+    ?assertEqual({ok, <<"later edit">>}, file:read_file(Path(Old))),
+    ok = file:write_file(Path(Old), <<"changed">>),
+    ?assertEqual({error, security_restore_failed}, backup_transfer_security:rollback(Entries, [], C)),
+    ?assertEqual(ok, Rollback()),
+    ?assertEqual(ok, Rollback()),
+    ?assertEqual({error, enoent}, file:read_file(Path(New))),
+    ?assertEqual({ok, <<"prior">>}, file:read_file(Path(Old))),
+    ?assertEqual({ok, <<"chain">>}, file:read_file(Path(Chain))),
+    {ok, #file_info{mode = Mode}} = file:read_file_info(Path(Old)),
+    ?assertEqual(8#640, Mode band 8#777).
+
+recovery_password_test_() ->
+    z_test_support:isolated(fun() ->
+        Dir = filename:join(<<"/tmp">>, z_ids:id(24)),
+        ok = file:make_dir(Dir),
+        try
+            meck:new(z_config_files, [passthrough]),
+            meck:expect(z_config_files, security_dir, fun() -> {ok, Dir} end),
+            C = #context{site = destination},
+            Password = <<"original password">>,
+            Undo = #{<<"directory">> => <<"rollback-abc">>},
+            Saved = backup_recovery:protect_password(Password, Undo, C),
+            Data = z_json:encode(#{is_encrypted => true, media_rollback => Saved}),
+            ?assertEqual(nomatch, binary:match(Data, Password)),
+            Backup = z_json:decode(Data),
+            ?assertEqual(Password, backup_recovery:password(Backup, [], C)),
+            Wrong = Saved#{<<"directory">> := <<"rollback-xyz">>},
+            ?assertError(recovery_password_required, backup_recovery:password(
+                Backup#{<<"media_rollback">> := Wrong}, [], C)),
+            Key = filename:join([Dir, <<".backup-recovery">>, <<"destination.key">>]),
+            {ok, #file_info{mode = Mode}} = file:read_file_info(Key),
+            ?assertEqual(8#600, Mode band 8#777),
+            ok = file:delete(Key),
+            ?assertError(recovery_password_required, backup_recovery:password(Backup, [], C)),
+            ?assertEqual(Password, backup_recovery:password(Backup, [{recovery_password, Password}], C))
+        after
+            file:del_dir_r(Dir)
+        end
+    end).
 
 check(Dir) ->
     Source = #context{site=source},

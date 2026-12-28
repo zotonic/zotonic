@@ -35,7 +35,8 @@
 -type restore_option() :: database
                         | files
                         | security
-                        | config.
+                        | config
+                        | {recovery_password, binary()}.
 
 -type restore_options() :: [ restore_option() ].
 
@@ -245,14 +246,27 @@ restore_backup(Name, Options, Context) when is_binary(Name) ->
     BackupData = backup_create:read_admin_file(Context),
     restore_backup(maps:get(Name, BackupData, undefined), Options, Context);
 restore_backup(Backup, Options, Context) when is_map(Backup) ->
+    %% Read the configuration before taking database connections offline.
+    try backup_recovery:password(Backup, Options, Context) of
+        Password ->
+            SafeOptions = proplists:delete(recovery_password, Options),
+            restore_paused(Backup, Password, SafeOptions, Context)
+    catch error:recovery_password_required -> {error, recovery_password_required} end.
+
+restore_paused(Backup, Password, Options, Context) ->
     ok = z_db_pool:pause_connections(Context),
-    case restore_backup_do(Backup, Options, Context) of
+    Result = try
+        restore_backup_do(Backup, Password, Options, Context)
+    catch
+        _:_ -> {error, restore_failed}
+    end,
+    case Result of
         ok ->
             ?LOG_NOTICE(#{
                 in => zotonic_mod_backup,
                 text => <<"Restored database, restarting site">>,
                 result => ok,
-                backup => Backup
+                backup => maps:get(<<"database">>, Backup, undefined)
             }),
             % Restart site with new database (and config files)
             z_sites_manager:restart(z_context:site(Context));
@@ -263,18 +277,16 @@ restore_backup(Backup, Options, Context) when is_map(Backup) ->
                 text => <<"Restoring database failed">>,
                 result => error,
                 reason => Reason,
-                backup => Backup
+                backup => maps:get(<<"database">>, Backup, undefined)
             }),
             Error
     end.
 
-restore_backup_do(Backup, Options, Context) ->
+restore_backup_do(Backup, Password, Options, Context) ->
     jobs:run(zotonic_singular_job, fun() ->
         case Backup of
-            #{<<"standby_directory">> := _} ->
-                restore_verified(Backup, Options, Context);
-            #{<<"media_rollback">> := _} ->
-                restore_verified(Backup, Options, Context);
+            _ when is_map_key(<<"standby_directory">>, Backup); is_map_key(<<"media_rollback">>, Backup) ->
+                restore_verified(Backup, Password, Options, Context);
             _ ->
                 restore_selected(Backup, Options, Context)
         end
@@ -290,11 +302,7 @@ restore_selected(Backup, Options, Context) ->
 
 %% Validate requested backup components before removing any new media.
 %% Decrypted files never outlive the recovery attempt.
-restore_verified(Backup, Options, Context) ->
-    Password = case maps:get(<<"is_encrypted">>, Backup, false) of
-        true -> backup_config:encrypt_password(Context);
-        false -> undefined
-    end,
+restore_verified(Backup, Password, Options, Context) ->
     Media = case maps:get(<<"files">>, Backup, undefined) of
         Name when is_binary(Name), Name =/= <<>> -> [{<<"files">>, <<"files_hash">>, [files]}];
         _ -> []
@@ -309,6 +317,18 @@ restore_verified(Backup, Options, Context) ->
         _:_ -> {error, incomplete}
     end.
 
+with_verified_files([], #{<<"media_rollback">> := Rollback} = Backup, Password, Options, Context) ->
+    %% Preflight security conflicts before touching media or the database.
+    case {proplists:get_bool(security, Options), maps:find(<<"security">>, Rollback)} of
+        {true, {ok, Entries}} ->
+            Path = filename:join(backup_create:dir(Context), maps:get(<<"config_files">>, Backup)),
+            {ok, Archive} = erl_tar:extract(Path, [compressed, memory]),
+            case backup_transfer_security:rollback(Entries, Archive, Context) of
+                ok -> restore_safety(Backup, Password, proplists:delete(security, Options), Context);
+                Error -> Error
+            end;
+        _ -> restore_safety(Backup, Password, Options, Context)
+    end;
 with_verified_files([], Backup, _, Options, Context) ->
     restore_selected(Backup, Options, Context);
 with_verified_files([{Key, HashKey}|Rest], Backup, Password, Options, Context) ->
@@ -320,6 +340,12 @@ with_verified_files([{Key, HashKey}|Rest], Backup, Password, Options, Context) -
         Relative = filename:join(filename:dirname(File), filename:basename(Plain)),
         with_verified_files(Rest, Backup#{Key := Relative}, Password, Options, Context)
     end).
+
+restore_safety(#{<<"media_rollback">> := Rollback} = Backup, Password, Options, Context) ->
+    case proplists:get_bool(files, Options) andalso backup_transfer_media:rollback(Rollback, Password, Context) of
+        {error, _} = Error -> Error;
+        _ -> restore_selected(Backup, proplists:delete(files, Options), Context)
+    end.
 
 steps([], _Backup, _Options, _Context) ->
     ok;
@@ -370,34 +396,19 @@ restore_security_backup(BackupDecrypted, Context) ->
             {ok, SecurityDir} = z_sites_config:security_dir(Site),
             Sitename = atom_to_list(Site),
             Prefix = "config-" ++ Sitename ++ "/security/",
-            lists:foreach(
-                fun
-                    ({Filename, Content}) ->
-                        case string:prefix(Filename, Prefix) of
-                            nomatch ->
-                                ok;
-                            RelPath ->
-                                % Write the file in the relative path of the
-                                % security directory
-                                AbsPath = filename:join(SecurityDir, RelPath),
-                                ok = z_filelib:ensure_dir(AbsPath),
-                                case file:write_file(AbsPath, Content) of
-                                    ok ->
-                                        ok;
-                                    {error, Reason} ->
-                                        ?LOG_ERROR(#{
-                                            text => <<"Restore partially failed: cannot write security file">>,
-                                            in => zotonic_mod_backup,
-                                            result => error,
-                                            reason => Reason,
-                                            filename => AbsPath
-                                        })
-                                end
-                        end;
-                    (_) ->
-                        ok
-                end,
-                Files);
+            lists:foldl(fun
+                (_, {error, _} = Error) -> Error;
+                ({Filename, Content}, ok) ->
+                    case string:prefix(Filename, Prefix) of
+                        nomatch -> ok;
+                        RelPath ->
+                            AbsPath = filename:join(SecurityDir, RelPath),
+                            case z_filelib:ensure_dir(AbsPath) of
+                                ok -> file:write_file(AbsPath, Content);
+                                Error -> Error
+                            end
+                    end
+            end, ok, Files);
         {error, Reason} = Error ->
              ?LOG_ERROR(#{
                 text => <<"Restore failed: cannot open config tar for security files">>,
@@ -521,14 +532,7 @@ restore_config_backup(BackupDecrypted, Context) ->
     end.
 
 
-%% Transfer safety backups contain a local undo log. Regular and older
-%% safety backups continue to use the media archive.
-maybe_restore_files_backup(#{<<"media_rollback">> := Rollback} = Backup, _Options, Context) ->
-    Password = case maps:get(<<"is_encrypted">>, Backup, false) of
-        true -> backup_config:encrypt_password(Context);
-        false -> undefined
-    end,
-    backup_transfer_media:rollback(Rollback, Password, Context);
+%% Regular and pre-transfer-link backups use a media archive.
 maybe_restore_files_backup(#{ <<"files">> := BackupFile }, _Options, Context) when is_binary(BackupFile) ->
     case is_file_missing(BackupFile, Context) of
         true ->

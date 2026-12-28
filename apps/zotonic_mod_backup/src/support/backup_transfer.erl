@@ -228,8 +228,10 @@ transfer(Host, Token, Name, Mode, Security, Parent, Context) ->
             Snapshot = download(Host, Token, Path, Mode, Security, Context),
             ok = backup_handover:safety(Mode, Context),
             progress(safety_backup, Host, Context),
-            #{media := {Incoming, _, _}} = Snapshot,
-            ok = jobs:run(mod_backup, fun() -> backup_create:safety_backup(Name, Incoming, Context) end),
+            #{media := {Incoming, _, _}, security := {Keys, _}} = Snapshot,
+            ok = jobs:run(mod_backup, fun() ->
+                backup_create:safety_backup(Name, Incoming, Mode, Keys, Context)
+            end),
             restore(Snapshot, Host, Mode, Context)
         after
             file:del_dir_r(Path)

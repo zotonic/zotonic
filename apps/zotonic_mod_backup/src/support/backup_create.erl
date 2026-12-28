@@ -22,7 +22,7 @@
 -export([
     make_backup/4,
     transfer_snapshot/3,
-    safety_backup/3,
+    safety_backup/5,
 
     dir/1,
     pg_passfile/2,
@@ -59,8 +59,9 @@ transfer_snapshot(Name, Mode, Context) ->
 
 %% Prepare a complete generation before switching the index. A failed
 %% snapshot must leave the previous database and its media undo log paired.
--spec safety_backup(binary(), [backup_transfer_media:incoming()], z:context()) -> ok.
-safety_backup(Name, Incoming, Context) ->
+-spec safety_backup(binary(), [backup_transfer_media:incoming()], copy | move | move_keep_storage,
+                    list(), z:context()) -> ok.
+safety_backup(Name, Incoming, Mode, Keys, Context) ->
     Generation = <<"rollback-", (z_ids:identifier(24))/binary>>,
     Path = filename:join(dir(Context), Generation),
     ok = file:make_dir(Path),
@@ -68,6 +69,7 @@ safety_backup(Name, Incoming, Context) ->
     try
         ok = file:change_mode(Path, 8#700),
         Base = filename:join(Generation, Name),
+        Security = backup_transfer_security:protect(Keys, Context),
         {ok, Files} = do_backup_process(Base, false, Context),
         {ok, Saved} = maybe_encrypt_files({ok, Files}, Context),
         Password = case backup_file_crypto:is_encrypted(maps:get(database, Saved)) of
@@ -75,7 +77,14 @@ safety_backup(Name, Incoming, Context) ->
             false -> undefined
         end,
         Hash = backup_transfer_media:protect(Incoming, Path, Password, Context),
-        Rollback = #{<<"directory">> => Generation, <<"hash">> => Hash},
+        BaseRollback = #{<<"directory">> => Generation, <<"hash">> => Hash},
+        Rollback = case Mode of
+            copy -> BaseRollback;
+            _ ->
+                %% A renewal during the snapshot would invalidate the undo record.
+                Security = backup_transfer_security:protect(Keys, Context),
+                backup_recovery:protect_password(Password, BaseRollback#{<<"security">> => Security}, Context)
+        end,
         {ok, _} = register_backup_in_admin_file(calendar:universal_time(), Name,
             {ok, Saved#{media_rollback => Rollback}}, Context)
     catch Class:Reason:Stack ->
