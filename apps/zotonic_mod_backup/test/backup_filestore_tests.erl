@@ -83,6 +83,7 @@ standby_test_() ->
         meck:expect(z_notifier, first, fun
             (#filestore_credentials_lookup{}, _) ->
                 {ok, #filestore_credentials{service = <<"s3">>, service_url = <<"https://a.example">>,
+                                            location = <<"https://a.example/backup/backup.json">>,
                                             credentials = #{}}};
             (#filestore_request{action = download, remote = <<"backup/", F/binary>>, local = Path}, _) ->
                 case get({remote, F}) of

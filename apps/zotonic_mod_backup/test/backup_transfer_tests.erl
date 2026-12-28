@@ -92,9 +92,16 @@ copy_test_() ->
                     (#filestore_credentials_revlookup{service = <<"s3">>, location = Url}, _) ->
                         case filename:basename(Url) of
                             <<"preview.jpg">> when Preview =:= missing -> undefined;
-                            Name -> {ok, #filestore_credentials{credentials = #{
-                                allow_read => Name =:= <<"cold.jpg">> orelse Preview,
-                                allow_upload => false}}}
+                            Name ->
+                                {ok, #filestore_credentials{
+                                    service = <<"s3">>,
+                                    service_url = <<"https://bucket.example/media">>,
+                                    location = Url,
+                                    credentials = #{
+                                        allow_read => Name =:= <<"cold.jpg">> orelse Preview =:= true,
+                                        allow_upload => false
+                                    }
+                                }}
                         end;
                     (Msg, C) -> meck:passthrough([Msg, C])
                 end)
