@@ -19,7 +19,7 @@
 %% limitations under the License.
 
 -module(backup_transfer).
--export([last_result/1, json/3, share/1, share/2, share/3, pull/4, pull/5, pull/6, source/1, cli/2, start/3, private_dir/1]).
+-export([unreadable_host/1, last_result/1, json/3, share/1, share/2, share/3, pull/4, pull/5, pull/6, source/1, cli/2, start/3, private_dir/1]).
 
 -include_lib("zotonic_core/include/zotonic.hrl").
 
@@ -94,6 +94,8 @@ cli(Site, Cmd) ->
                                 {Pid, Summary} -> {ok, Summary};
                                 _ -> {error, transfer_failed}
                             end;
+                        {'DOWN', Ref, process, Pid, destination_filestore_required} ->
+                            {error, {destination_filestore_required, unreadable_host(Context)}};
                         {'DOWN', Ref, process, Pid, Reason} when is_atom(Reason) -> {error, Reason};
                         {'DOWN', Ref, process, Pid, _} -> {error, transfer_failed}
                     end;
@@ -107,6 +109,10 @@ preview(Error, _) -> Error.
 
 %% The restore restarts the site and clears its caches. Retain one small
 %% summary per destination on this node, separate from restored settings.
+-spec unreadable_host(z:context()) -> binary() | undefined.
+unreadable_host(Context) ->
+    persistent_term:get({?MODULE, unreadable, z_context:site(Context)}, undefined).
+
 -spec last_result(z:context()) -> map() | undefined.
 last_result(Context) ->
     {_, Summary} = persistent_term:get({?MODULE, z_context:site(Context)}, {undefined, undefined}),
@@ -213,6 +219,7 @@ transfer(Host, Token, Name, Mode, Security, Parent, Context) ->
     %% The worker outlives mod_backup during restart. Registration disappears
     %% on process death, unlike a persisted maintenance hold.
     true = register(z_utils:name_for_site(?MODULE, Context), self()),
+    persistent_term:erase({?MODULE, unreadable, z_context:site(Context)}),
     try
         {_, Path} = private_dir(Context),
         Totals = try
@@ -246,7 +253,9 @@ transfer(Host, Token, Name, Mode, Security, Parent, Context) ->
                 multiple_site_nodes -> multiple_site_nodes;
                 mode_mismatch -> mode_mismatch;
                 {badmatch, {error, missing_named_storage}} -> missing_named_storage;
-                destination_filestore_required -> destination_filestore_required;
+                {destination_filestore_required, StorageHost} ->
+                    persistent_term:put({?MODULE, unreadable, z_context:site(Context)}, StorageHost),
+                    destination_filestore_required;
                 {badmatch, {error, schema_mismatch}} -> schema_mismatch;
                 {badmatch, {error, post_restore_failed}} -> post_restore_failed;
                 {badmatch, {error, timeout}} -> timeout;
@@ -301,11 +310,6 @@ download(Host, Token, Path, Mode, Security, Context) ->
         #{<<"database">> := Db, <<"media">> := Media, <<"environment">> := Env} = Manifest,
         maps:get(<<"operation">>, Manifest) =:= Operation orelse error(mode_mismatch),
         SourceEnv = source_environment(Env),
-        %% Never import remote references without a configured provider.
-        case Mode =/= move andalso maps:get(<<"filestore">>, Manifest, false) of
-            true -> backup_config:has_remote_media(Context) orelse error(destination_filestore_required);
-            false -> ok
-        end,
         Database = fetch_file(Host, Session, <<"database">>, Db, filename:join(Path, <<"site.sql.gz">>)),
         Index = fetch_file(Host, Session, <<"media">>, Media, filename:join(Path, <<"media.index">>)),
         Fetch = fun(Action, Info, Tmp) -> fetch_file(Host, Session, Action, Info, Tmp) end,
@@ -313,7 +317,7 @@ download(Host, Token, Path, Mode, Security, Context) ->
             copy -> {[], []};
             _ -> backup_transfer_security:download(Manifest, Security, Path, Fetch, Context)
         end,
-        LocalMedia = backup_transfer_media:download(Index, Path, Fetch, Context),
+        LocalMedia = backup_transfer_media:download(Index, Path, Fetch, Mode, Context),
         Locations = case maps:get(<<"filestore_locations">>, Manifest, undefined) of
             L when is_list(L) -> L;
             _ -> undefined

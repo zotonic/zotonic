@@ -2,6 +2,7 @@
 -export([check_copy/2]).
 
 -include_lib("eunit/include/eunit.hrl").
+-include_lib("zotonic_core/include/zotonic_file.hrl").
 -include_lib("kernel/include/file.hrl").
 -include_lib("zotonic_core/include/zotonic.hrl").
 -include_lib("zotonic_core/src/smtp/z_email_queue.hrl").
@@ -32,7 +33,7 @@ access_test() ->
 copy_test_() ->
     z_test_support:isolated({timeout, 45, fun() ->
         Dir = filename:join(<<"/tmp">>, z_ids:id(24)),
-        Mods = [z_path, z_email_server, backup_create, backup_restore, z_context, z_ip_address, z_mqtt,
+        Mods = [z_notifier, z_path, z_email_server, backup_create, backup_restore, z_context, z_ip_address, z_mqtt,
                 z_url_fetch, z_sites_manager, backup_config, m_site, jobs],
         try
             ok = file:make_dir(Dir),
@@ -66,7 +67,10 @@ copy_test_() ->
                 Media = <<"original.jpg">>,
                 ok = file:write_file(filename:join(Dir, Db), atom_to_binary(SnapshotMode)),
                 ok = file:write_file(filename:join(Dir, Media), <<"media">>),
-                #{database => Db, media => [{Media, true}]}
+                #{database => Db, media => [
+                    {<<"cold.jpg">>, {<<"s3">>, <<"https://bucket.example/media/cold.jpg">>}},
+                    {Media, true},
+                    {<<"preview.jpg">>, {<<"s3">>, <<"https://bucket.example/media/preview.jpg">>}}]}
             end),
             Roots = [#{<<"service">> => <<"s3">>, <<"url">> => <<"https://bucket.example/media">>}],
             meck:expect(backup_config, filestore_locations, fun(_) -> Roots end),
@@ -83,27 +87,42 @@ copy_test_() ->
                 ok
             end),
             meck:expect(backup_config, has_remote_media, fun(_) -> false end),
+            Read = fun(Preview) ->
+                meck:expect(z_notifier, first, fun
+                    (#filestore_credentials_revlookup{service = <<"s3">>, location = Url}, _) ->
+                        case filename:basename(Url) of
+                            <<"preview.jpg">> when Preview =:= missing -> undefined;
+                            Name -> {ok, #filestore_credentials{credentials = #{
+                                allow_read => Name =:= <<"cold.jpg">> orelse Preview,
+                                allow_upload => false}}}
+                        end;
+                    (Msg, C) -> meck:passthrough([Msg, C])
+                end)
+            end,
+            Read(true),
             lost_claim(),
             run_copy(normal),
             ?assertEqual(safety, receive A -> A after 1000 -> timeout end),
             ?assertEqual(restore, receive B -> B after 1000 -> timeout end),
             run_copy(transfer_failed),
-            meck:expect(backup_config, has_remote_media, fun(#context{site=S}) -> S =:= source end),
+            Read(missing),
+            run_copy(destination_filestore_required),
+            Read(false),
             run_copy(destination_filestore_required),
             ?assertEqual(1, meck:num_calls(backup_create, safety_backup, 3)),
             ?assertEqual(1, meck:num_calls(backup_restore, restore_transfer, 5)),
             ?assertEqual(1, meck:num_calls(z_sites_manager, restart, 1)),
-            meck:expect(backup_config, has_remote_media, fun(_) -> true end),
+            Read(true),
             run_copy(normal),
             ?assertEqual(2, meck:num_calls(backup_create, safety_backup, 3)),
             ?assertEqual(2, meck:num_calls(backup_restore, restore_transfer, 5)),
             ?assertEqual(2, meck:num_calls(z_sites_manager, restart, 1)),
             %% A move brings the source provider. Keeping storage needs a
             %% destination provider, just like a copy.
-            meck:expect(backup_config, has_remote_media, fun(#context{site=S}) -> S =:= source end),
+            Read(missing),
             run_transfer(move_keep_storage, destination_filestore_required),
             run_transfer(move, normal),
-            meck:expect(backup_config, has_remote_media, fun(_) -> true end),
+            Read(true),
             run_transfer(move_keep_storage, normal),
             ?assertEqual(1, meck:num_calls(backup_restore, restore_transfer, ['_', '_', production, move, '_'])),
             ?assertEqual(1, meck:num_calls(backup_restore, restore_transfer, ['_', '_', production, move_keep_storage, '_'])),
@@ -150,7 +169,7 @@ check_media_files(Dir) ->
     ?assertEqual(#{reused_files => 0, reused_bytes => 0, downloaded_files => 14, downloaded_bytes => 28}, Stats),
     ok = backup_transfer_media:install(Files, Target),
     EmptyIndex = <<Index/binary, ".empty">>,
-    ok = file:write_file(EmptyIndex, <<"ZMEDIA1\n">>),
+    ok = file:write_file(EmptyIndex, <<"ZMEDIA2\n">>),
     ?assertEqual({[], [], #{reused_files => 0, reused_bytes => 0, downloaded_files => 0, downloaded_bytes => 0}},
                  backup_transfer_media:download(EmptyIndex, Dir, Fetch, Target)),
     ok = file:delete(EmptyIndex),
@@ -511,8 +530,8 @@ check_references(C) ->
                 ('alias',null,true,false),('remote',null,true,false)", C),
     ?assertEqual([{<<"alias">>,true},{<<"original">>,true},{<<"remote">>,true},{<<"stored">>,true}],
                  backup_transfer_media:references(C)),
-    z_db:q("create temp table filestore (path text, is_deleted boolean, error text)", C),
-    z_db:q("insert into filestore values ('archive/remote',false,null)", C),
+    z_db:q("create temp table filestore (path text, is_deleted boolean, error text, service text, location text)", C),
+    z_db:q("insert into filestore values ('archive/remote',false,null,'s3','https://a.example/remote')", C),
     z_db:q("create temp table cafs (hash text primary key, state text default 'ready')", C),
     z_db:q("create temp table cafs_pin (hash text)", C),
     z_db:q("create temp table filename_cafs (filename text,hash text)", C),
@@ -526,7 +545,7 @@ check_references(C) ->
     z_db:q("insert into cafs_derivative values ($1),($2)", [H,D], C),
     z_db:q("insert into filestore_queue values ($1),($2),('preview/thumb')",
            [m_cafs:path(H),m_cafs:path(D)], C),
-    ?assertEqual([{Path,true},{<<"remote">>,false},{<<"stored">>,true}], backup_transfer_media:references(C)),
+    ?assertEqual([{Path,true},{<<"remote">>,{<<"s3">>,<<"https://a.example/remote">>}},{<<"stored">>,true}], backup_transfer_media:references(C)),
     ok = backup_transfer_media:reset_derivatives(C),
     ?assertEqual([{H}], z_db:q("select hash from cafs", C)),
     ?assertEqual([], z_db:q("select * from cafs_derivative", C)),

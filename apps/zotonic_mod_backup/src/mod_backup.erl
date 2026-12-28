@@ -268,9 +268,11 @@ Both methods require manual backups and sharing requires backup downloads.
 
 With external storage the link copies database references and local media. Remote
 objects stay in place. For a copy or a move keeping destination storage,
-configure credentials for the referenced objects first. Zotonic checks for
-a configured media provider in these two cases when the source uses one, but cannot
-verify access to every object. Test a remote download after the restart.
+configure read access for the referenced objects first. Zotonic checks the service,
+URL and configured read permission of each remote-only original and stored preview
+against the destination, independently of the default for new uploads. This check
+does not contact the provider. Test a remote download after the restart.
+Both servers must support the same media index version.
 When using **Copy** from production to another environment, `mod_filestore` blocks uploads
 and deletions on shared named locations. Legacy or uncertain configurations
 trigger site-wide read-only mode. Check **Cloud File Store** after the copy. Review pending uploads and deletions before enabling writes.

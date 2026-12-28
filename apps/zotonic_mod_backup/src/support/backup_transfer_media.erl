@@ -20,7 +20,7 @@
 %% limitations under the License.
 
 -module(backup_transfer_media).
--export([references/1, index/3, lookup/2, download/4, verify_reused/2, reset_derivatives/1, install/2]).
+-export([references/1, index/3, lookup/2, download/4, download/5, verify_reused/2, reset_derivatives/1, install/2]).
 
 -export([protect/4, rollback/3, discard/2]).
 -export_type([incoming/0]).
@@ -30,11 +30,13 @@
 -include_lib("kernel/include/file.hrl").
 -include_lib("zotonic_core/include/zotonic.hrl").
 
+-include_lib("zotonic_core/include/zotonic_file.hrl").
+
 -define(WORKERS, 6).
 
 %% Called inside the same exported snapshot as pg_dump. CAFS objects can
 %% back several logical names, including both a derivative and an original.
--spec references(z:context()) -> [{binary(), boolean()}].
+-spec references(z:context()) -> [{binary(), boolean() | {binary(), binary()}}].
 references(C) ->
     Path = case has_table(<<"filename_cafs">>, C) of
         true -> "select case when f.hash is null then m.name else
@@ -42,20 +44,25 @@ references(C) ->
                  end as path, m.owned from names m left join filename_cafs f on f.filename=m.name";
         false -> "select name as path, owned from names"
     end,
-    Required = case has_table(<<"filestore">>, C) of
-        true -> "bool_or(owned) and not exists
-                    (select 1 from filestore fs where fs.path='archive/' || paths.path
-                        and not fs.is_deleted and fs.error is null)";
-        false -> "bool_or(owned)"
+    %% Retain the actual URL even when the source has since switched to local uploads.
+    Remote = case has_table(<<"filestore">>, C) of
+        true -> ", fs.service, fs.location from media left join filestore fs
+                    on fs.path='archive/' || media.path and not fs.is_deleted and fs.error is null";
+        false -> ", null, null from media"
     end,
-    lists:sort(z_db:q([
+    Rows = z_db:q([
         "with names as (
             select filename as name, is_deletable_file as owned from medium
             union all
             select preview_filename, is_deletable_preview from medium
-         ), paths as (", Path, ")
-         select path, ", Required, " from paths where path <> '' group by path"
-    ], [], C, 60000)).
+         ), paths as (", Path, "),
+         media as (select path, bool_or(owned) as owned from paths where path <> '' group by path)
+         select media.path, media.owned", Remote, " order by media.path collate \"C\""
+    ], [], C, 60000),
+    lists:map(fun
+        ({Name, Owned, undefined, undefined}) -> {Name, Owned};
+        ({Name, _, Service, Url}) -> {Name, {Service, Url}}
+    end, Rows).
 
 %% The JSON lines index is itself a checksummed download. This keeps the
 %% status response small even for sites with many thousands of originals.
@@ -64,7 +71,7 @@ index(Refs, File, C) ->
     Root = z_path:media_archive(C),
     {ok, F} = file:open(File, [write, exclusive, raw, binary]),
     try
-        ok = file:write(F, <<"ZMEDIA1\n">>),
+        ok = file:write(F, <<"ZMEDIA2\n">>),
         Paths = lists:filtermap(fun({Name, Required}) ->
             Path = checked_path(Root, Name),
             case file:read_link_info(Path) of
@@ -73,7 +80,11 @@ index(Refs, File, C) ->
                     ok = verify_name(Name, Hash),
                     ok = file:write(F, [z_json:encode(#{path => Name, size => Size, sha256 => Hash}), $\n]),
                     {true, Name};
-                {error, enoent} when not Required -> false;
+                {error, enoent} when Required =:= false -> false;
+                {error, enoent} when is_tuple(Required) ->
+                    {Service, Url} = Required,
+                    ok = file:write(F, [z_json:encode(#{path => Name, service => Service, url => Url}), $\n]),
+                    false;
                 _ -> error(media_unavailable)
             end
         end, Refs),
@@ -126,11 +137,17 @@ verify_name(_, _) -> ok.
     Reused :: [{binary(), non_neg_integer(), binary()}],
     Stats :: map().
 download(Index, Dir, Fetch, Context) ->
+    download(Index, Dir, Fetch, copy, Context).
+
+download(Index, Dir, Fetch, Mode, Context) ->
     Root = z_path:media_archive(Context),
     {ok, F} = file:open(Index, [read, raw, binary, read_ahead]),
     try
-        {ok, <<"ZMEDIA1\n">>} = file:read_line(F),
-        Transfer = fun(Id, Info) -> transfer_file(Id, Info, Root, Dir, Fetch) end,
+        {ok, <<"ZMEDIA2\n">>} = file:read_line(F),
+        Transfer = fun
+            (remote, Info) -> check_remote(Info, Mode, Context);
+            (Id, Info) -> transfer_file(Id, Info, Root, Dir, Fetch)
+        end,
         #batch{files = Files, reused = Reused, downloaded_bytes = DB, reused_bytes = RB} =
             receive_files(F, Transfer, 1, <<>>, 0, #batch{}),
         {Files, Reused, #{downloaded_files => length(Files), downloaded_bytes => DB,
@@ -155,6 +172,7 @@ receive_files(F, Transfer, Id, Previous, Active, #batch{ref = Ref} = Batch)
 receive_files(F, Transfer, Id, Previous, Active, #batch{ref = Ref} = Batch) ->
     try next_file(F, Previous, Id, Transfer, Ref) of
         eof -> receive_files(eof, Transfer, Id, Previous, Active, Batch);
+        {remote, Name} -> receive_files(F, Transfer, Id, Name, Active, Batch);
         Name -> receive_files(F, Transfer, Id + 1, Name, Active + 1, Batch)
     catch Class:Reason:Stack ->
         drain(Ref, Active),
@@ -168,13 +186,40 @@ next_file(F, Previous, Id, Transfer, Ref) ->
         {ok, Line} ->
             #{<<"path">> := Name} = Info = z_json:decode(Line),
             true = is_binary(Name) andalso Name > Previous,
-            Parent = self(),
-            spawn_link(fun() ->
-                Result = try Transfer(Id, Info) catch _:_ -> error end,
-                Parent ! {Ref, Result}
-            end),
-            Name
+            case Info of
+                #{<<"url">> := _} ->
+                    ok = Transfer(remote, Info),
+                    {remote, Name};
+                _ ->
+                    Parent = self(),
+                    spawn_link(fun() ->
+                        Result = try Transfer(Id, Info) catch _:_ -> error end,
+                        Parent ! {Ref, Result}
+                    end),
+                    Name
+            end
     end.
+
+%% A full Move imports its own credentials. Copy and --keep-storage must
+%% resolve every omitted object using the destination's read permissions.
+check_remote(_, move, _) -> ok;
+check_remote(#{<<"service">> := Service, <<"url">> := Url}, _, Context)
+        when is_binary(Service), is_binary(Url) ->
+    Request = #filestore_credentials_revlookup{service = Service, location = Url},
+    case z_notifier:first(Request, Context) of
+        {ok, #filestore_credentials{credentials = #{allow_read := false}}} ->
+            unreadable(Url);
+        {ok, #filestore_credentials{}} -> ok;
+        _ -> unreadable(Url)
+    end.
+
+%% Only expose a hostname. URLs may contain private paths or signed queries.
+unreadable(Url) ->
+    Host = case uri_string:parse(Url) of
+        #{host := H} when byte_size(H) =< 255 -> H;
+        _ -> <<"unknown">>
+    end,
+    error({destination_filestore_required, Host}).
 
 transfer_file(Id, #{<<"path">> := Name, <<"size">> := Size, <<"sha256">> := Hash} = Info,
               Root, Dir, Fetch) ->

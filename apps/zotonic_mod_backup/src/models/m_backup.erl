@@ -45,6 +45,7 @@ Available Model API Paths
 | `get` | `/encrypt_backups/...` | Return whether backup archives are configured to be encrypted (`backup_config:encrypt_backups/1`; requires `use` on `mod_backup`). |
 | `get` | `/has_encrypt_password/...` | Return whether a non-empty backup encryption password is configured (`backup_config:encrypt_password/1`; requires `use` on `mod_backup`). |
 | `get` | `/can_cancel_move` | Whether the destination can cancel the Move. Requires an administrator with write access and permission to use `mod_backup`. |
+| `get` | `/unreadable_host` | Host of the first inaccessible remote file in the last transfer attempt. Requires permission to use `mod_backup`. |
 | `get` | `/last_transfer` | Map with `finished`, `is_move`, installed `security` groups and counts in `reused_files`, `reused_bytes`, `downloaded_files` and `downloaded_bytes`. Requires permission to use `mod_backup`. |
 | `get` | `/list_backups/...` | Return available backup files/entries from `mod_backup:list_backups/1` (requires `use` on `mod_backup`). |
 | `get` | `/is_backup_in_progress/...` | Return whether a backup job is currently running (`mod_backup:backup_in_progress/1`; requires `use` on `mod_backup`). |
@@ -82,6 +83,11 @@ m_get([ <<"allow_backup_download">> | Rest ], _Msg, Context) ->
 m_get([ <<"can_cancel_move">> | Rest ], _Msg, Context) ->
     case z_acl:is_admin_editable(Context) andalso z_acl:is_allowed(use, mod_backup, Context) of
         true -> {ok, {backup_handover:can_cancel(Context), Rest}};
+        false -> {error, eacces}
+    end;
+m_get([ <<"unreadable_host">> | Rest ], _Msg, Context) ->
+    case z_acl:is_allowed(use, mod_backup, Context) of
+        true -> {ok, {backup_transfer:unreadable_host(Context), Rest}};
         false -> {error, eacces}
     end;
 m_get([ <<"last_transfer">> | Rest ], _Msg, Context) ->

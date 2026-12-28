@@ -1,4 +1,7 @@
 {% if m.acl.use.mod_backup or m.acl.use.mod_admin_config %}
+    {% if m.backup.unreadable_host as storage_host %}
+        <p class="alert alert-danger">{_ Transfer stopped. Configure read access to remote originals and previews on _} <strong>{{ storage_host|escape }}</strong> {_ before retrying. _}</p>
+    {% endif %}
     {% if m.backup.last_transfer as stats %}
         <p>
             <strong>{_ Local media in the last successful transfer _}</strong> ({{ stats.finished|date:"Y-m-d H:i:s" }})<br>

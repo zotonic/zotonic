@@ -115,7 +115,6 @@ handle_call({<<"status">>, Hash}, _, #{session := Hash, manifest := Files} = Sta
         security => maps:get(identity, State),
         site => z_context:site(Context),
         environment => m_site:environment(Context),
-        filestore => backup_config:has_remote_media(Context),
         filestore_locations => maps:get(locations, State)
     }, State};
 handle_call({Action, Hash}, _, #{session := Hash, manifest := Files} = State) when is_map(Files) ->

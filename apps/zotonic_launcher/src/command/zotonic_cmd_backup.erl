@@ -353,6 +353,9 @@ transfer_error(mode_mismatch) ->
 transfer_error(missing_named_storage) ->
     io:format(standard_error, "Configure named storage locations on the destination before using --keep-storage.~n", []),
     halt(1);
+transfer_error({destination_filestore_required, Host}) ->
+    io:format(standard_error, "Configure read access to all remote originals and previews on ~p before retrying.~n", [Host]),
+    halt(1);
 transfer_error(media_changed) ->
     io:format(standard_error, "A local file changed during transfer. Check the destination media and maintenance status before retrying.~n", []),
     halt(1);
