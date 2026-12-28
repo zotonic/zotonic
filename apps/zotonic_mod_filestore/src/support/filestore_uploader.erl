@@ -74,7 +74,12 @@ upload_job_writable(QueueId, Path, MediaInfo, Context) ->
     % A queued sidejob can start after pool load has increased. Keep its queue
     % entry for the next batch if it cannot run now.
     z_db:run_if_low_load(fun() ->
-        upload_job_2(QueueId, Path, MediaInfo, Context)
+        %% The destination or global upload policy may have changed since
+        %% this job was scheduled. Leave the queue entry intact while paused.
+        case filestore_config:upload_enabled(Context) of
+            true -> upload_job_2(QueueId, Path, MediaInfo, Context);
+            false -> {error, read_only}
+        end
     end, Context).
 
 upload_job_2(QueueId, Path, MediaInfo, Context) ->

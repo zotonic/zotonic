@@ -86,7 +86,8 @@ Available Model API Paths
 | `get` | `/health/...` | Return admin-only remote read attempts, failures, high-error-rate flag, and unresolved/prolonged error counts. |
 | `get` | `/stats/...` | Return admin-only filestore totals: archived media count/size, queued upload count, queued move/delete counts, cloud-stored count/size, and estimated local count/size. |
 | `get` | `/service/...` | Return the configured filestore backend service identifier from `filestore_config:service/1` (admin-only). |
-| `get` | `/locations` | Admin-only map with `media` and `backup` defaults, upload policy, deletion interval and named `locations` with permissions. `legacy_external` flags file settings that prevent conversion. Credentials are excluded. |
+| `get` | `/locations` | Admin-only map with `media` and `backup` defaults, effective `upload_enabled`, server override `upload_disabled_globally`, deletion interval and named `locations` with permissions. `legacy_external` flags file settings that prevent conversion. Credentials are excluded. |
+| `get` | `/location_credentials/+name` | Access key and secret for the named location edit form. Requires an administrator and unlocked configuration. |
 | `get` | `/move_status` | Progress of the latest storage move. Read `{{ m.filestore.move_status.phase }}` for `idle`, `running`, `finished` or `stopped`. When available, check `from`, `to`, `total`, `moved`, `failed` and `reason`. |
 | `get` | `/s3url/...` | Return the configured S3, FTP/FTPS or WebDAV base URL used for remote object location resolution (admin-only). |
 | `get` | `/s3region/...` | Return the S3 signing region; empty selects Signature V2 (admin-only). |
@@ -94,6 +95,7 @@ Available Model API Paths
 | `get` | `/s3secret/...` | Return the configured S3 secret key or FTP/WebDAV password only when caller is admin and filestore config is not locked. |
 | `get` | `/is_config_locked/...` | Return whether filestore credential/config values are locked (non-editable/hidden) in this site instance (admin-only). |
 | `get` | `/is_read_only/...` | Return the effective download-only restriction (admin-only). Global and site-file restrictions cannot be overridden by database settings. |
+| `get` | `/read_only_after_restore` | Whether a production copy triggered site-wide read-only protection (admin-only). |
 | `get` | `/is_upload_enabled/...` | Return whether background upload/offload from local `files` storage to remote filestore is enabled (admin-only). |
 | `get` | `/is_local_keep/...` | Return whether local files are retained after successful remote storage, instead of being scheduled for deletion (admin-only). |
 | `get` | `/delete_interval/...` | Return the configured extra delay before deleting files marked for remote deletion (admin-only). |
@@ -181,6 +183,14 @@ m_get([ <<"locations">> | Rest ], _Msg, Context) ->
         true -> {ok, {filestore_locations:overview(Context), Rest}};
         false -> {error, eacces}
     end;
+m_get([ <<"location_credentials">>, Name | Rest ], _Msg, Context) ->
+    case z_acl:is_admin(Context) andalso not filestore_config:is_config_locked() of
+        true ->
+            #{<<"locations">> := Locations} = filestore_locations:settings(Context),
+            Location = maps:get(Name, Locations, #{}),
+            {ok, {maps:with([<<"key">>, <<"secret">>], Location), Rest}};
+        false -> {error, eacces}
+    end;
 m_get([ <<"prolonged_errors">>, Page | Rest ], _Msg, Context) ->
     case z_acl:is_admin(Context) of
         true -> {ok, {prolonged_errors(Page, Context), Rest}};
@@ -231,6 +241,11 @@ m_get([ <<"is_config_locked">> | Rest ], _Msg, Context) ->
 m_get([ <<"is_read_only">> | Rest ], _Msg, Context) ->
     case z_acl:is_admin(Context) of
         true -> {ok, {filestore_config:is_read_only(Context), Rest}};
+        false -> {error, eacces}
+    end;
+m_get([ <<"read_only_after_restore">> | Rest ], _Msg, Context) ->
+    case z_acl:is_admin(Context) of
+        true -> {ok, {m_config:get_boolean(mod_filestore, read_only_after_restore, Context), Rest}};
         false -> {error, eacces}
     end;
 m_get([ <<"is_upload_enabled">> | Rest ], _Msg, Context) ->

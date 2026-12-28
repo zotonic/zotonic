@@ -20,7 +20,8 @@
 
 -module(filestore_locations).
 
--export([settings/1, overview/1, manifest/1, protect/2, convert_legacy/2, save/3, remove/2, defaults/3,
+-export([settings/1, overview/1, manifest/1, protect/2, convert_legacy/2, test_credentials/2,
+         insert/3, update/3, remove/2, defaults/3,
          by_name/2, for_path/2, for_url/3, media_upload/1, matches/2, disjoint/2, valid_legacy_root/2]).
 
 -include_lib("zotonic_core/include/zotonic.hrl").
@@ -37,58 +38,115 @@ settings(Context) ->
     case filestore_config:is_config_locked() of
         true -> ?EMPTY;
         false ->
-            case m_config:get_value(mod_filestore, locations_secret, Context) of
+            Settings = case m_config:get_value(mod_filestore, locations_secret, Context) of
                 undefined -> ?EMPTY;
                 <<>> -> ?EMPTY;
                 Json -> z_json:decode(Json)
+            end,
+            media_default(Settings, Context)
+    end.
+
+%% Older sites could select remote storage and independently turn off uploads.
+%% Only an explicit save of the defaults supersedes that site-level preference.
+media_default(#{<<"version">> := 2} = Settings, _Context) ->
+    Settings;
+media_default(Settings, Context) ->
+    case m_config:get_value(mod_filestore, is_upload_enabled, Context) of
+        undefined -> Settings;
+        <<>> -> Settings;
+        Value ->
+            case z_convert:to_bool(Value) of
+                true -> Settings;
+                false -> Settings#{<<"media">> := ?LOCAL}
             end
     end.
 
 %% Only expose fields needed by the settings form.
 -spec overview(Context) -> map() when Context :: z:context().
 overview(Context) ->
-    #{<<"locations">> := Locations} = Settings = settings(Context),
-    Rows = [(maps:with([<<"url">>, <<"region">>, <<"read">>, <<"upload">>, <<"delete">>, <<"protected">>], L))#{<<"name">> => Name}
-            || {Name, L} <- lists:sort(maps:to_list(Locations))],
-    (maps:with([<<"media">>, <<"backup">>], Settings))#{
-              <<"locations">> => Rows,
-              <<"legacy_external">> => filestore_config:is_legacy_external(Context),
-              <<"upload_enabled">> => filestore_config:upload_enabled(Context),
-              <<"delete_interval">> => filestore_config:configured_delete_interval(Context)}.
+    #{ <<"locations">> := Locations } = Settings = settings(Context),
+    LocationsList = [
+        (maps:without([<<"key">>, <<"secret">>], L))#{ <<"name">> => Name }
+        || {Name, L} <- lists:sort(maps:to_list(Locations))
+    ],
+    Settings1 = maps:with([<<"media">>, <<"backup">>], Settings),
+    Settings1#{
+        <<"locations">> => LocationsList,
+        <<"legacy_external">> => filestore_config:is_legacy_external(Context),
+        <<"upload_enabled">> => filestore_config:is_upload_enabled(Context),
+        <<"upload_disabled_globally">> => filestore_config:is_upload_disabled_globally(),
+        <<"delete_interval">> => filestore_config:configured_delete_interval(Context)
+    }.
 
--spec save(Name, Input, Context) -> ok | {error, atom()} when
-    Name :: binary(), Input :: map(), Context :: z:context().
-save(Name, Input, Context) ->
+%% @doc Add a location under an unused name.
+-spec insert(binary(), map(), z:context()) -> ok | {error, atom()}.
+insert(Name, Input, Context) ->
     change(fun(#{<<"locations">> := Locations} = S, C) ->
-        Old = maps:get(Name, Locations, #{}),
-        Url = string:trim(maps:get(<<"url">>, Input, <<>>), trailing, "/"),
-        Key = credential(<<"key">>, Input, Old),
-        Secret = credential(<<"secret">>, Input, Old),
-        Service = service(Url),
-        Other = maps:remove(Name, Locations),
-        Roots = [filestore_config:s3url(C) | roots(Other)],
-        case valid_name(Name) andalso Service =/= undefined
-             andalso maps:get(<<"edit">>, Input, false) =:= maps:is_key(Name, Locations)
-             andalso Key =/= <<>> andalso Secret =/= <<>>
-             andalso maps:get(<<"url">>, Old, Url) =:= Url
-             andalso disjoint(Url, Roots) of
-            true ->
-                L = #{<<"service">> => Service, <<"url">> => Url,
-                      <<"region">> => maps:get(<<"region">>, Input, <<>>),
-                      <<"key">> => Key, <<"secret">> => Secret,
-                      <<"read">> => maps:get(<<"read">>, Input, false) =:= true,
-                      <<"upload">> => maps:get(<<"upload">>, Input, false) =:= true,
-                      <<"delete">> => maps:get(<<"delete">>, Input, false) =:= true},
-                S#{<<"locations">> := Locations#{Name => L}};
+        case valid_name(Name) andalso not maps:is_key(Name, Locations) of
+            true -> put_location(Name, Input, S, C);
             false -> {error, invalid_location}
         end
     end, Context).
 
-credential(Field, Input, Old) ->
-    case maps:get(Field, Input, <<>>) of
-        <<>> -> maps:get(Field, Old, <<>>);
-        Value -> Value
+%% @doc Update credentials and permissions without changing the registered root.
+-spec update(binary(), map(), z:context()) -> ok | {error, atom()}.
+update(Name, Input, Context) ->
+    change(fun(#{<<"locations">> := Locations} = S, C) ->
+        Url = trim_url(maps:get(<<"url">>, Input, <<>>)),
+        case Locations of
+            #{Name := #{<<"url">> := Url}} -> put_location(Name, Input, S, C);
+            _ -> {error, invalid_location}
+        end
+    end, Context).
+
+put_location(Name, Input, #{<<"locations">> := Locations} = S, Context) ->
+    case location(Input, maps:remove(Name, Locations), Context) of
+        {ok, Loc} -> S#{<<"locations">> := Locations#{Name => Loc}};
+        {error, _} = Error -> Error
     end.
+
+%% Validate the unsaved connection against every configured root. The test
+%% has its own explicit consent and never persists these permissions.
+-spec test_credentials(map(), z:context()) -> {ok, #filestore_credentials{}} | {error, atom()}.
+test_credentials(Input, Context) ->
+    case z_acl:is_admin(Context) andalso not filestore_config:is_config_locked()
+            andalso not filestore_config:is_read_only(Context) of
+        true ->
+            Test = Input#{<<"read">> => true, <<"upload">> => true, <<"delete">> => true},
+            case location(Test, maps:get(<<"locations">>, settings(Context)), Context) of
+                {ok, Loc} -> {ok, credentials(Loc, Context)};
+                {error, _} = Error -> Error
+            end;
+        false ->
+            {error, eacces}
+    end.
+
+location(Input, Others, Context) ->
+    Url = trim_url(maps:get(<<"url">>, Input, <<>>)),
+    Key = z_string:trim(maps:get(<<"key">>, Input, <<>>)),
+    Secret = z_string:trim(maps:get(<<"secret">>, Input, <<>>)),
+    Service = service(Url),
+    Roots = [filestore_config:s3url(Context) | roots(Others)],
+    case Service =/= undefined andalso Key =/= <<>> andalso Secret =/= <<>>
+            andalso disjoint(Url, Roots) of
+        true ->
+            {ok, #{
+                <<"service">> => Service,
+                <<"url">> => Url,
+                <<"region">> => maps:get(<<"region">>, Input, <<>>),
+                <<"key">> => Key,
+                <<"secret">> => Secret,
+                <<"read">> => z_convert:to_bool(maps:get(<<"read">>, Input, false)),
+                <<"upload">> => z_convert:to_bool(maps:get(<<"upload">>, Input, false)),
+                <<"delete">> => z_convert:to_bool(maps:get(<<"delete">>, Input, false))
+            }};
+        false ->
+            {error, invalid_location}
+    end.
+
+trim_url(Url) ->
+    Url1 = z_string:trim(Url),
+    z_string:trim_right(Url1, $/).
 
 valid_name(Name) ->
     Name =/= ?LEGACY andalso Name =/= ?LOCAL andalso
@@ -123,7 +181,10 @@ safe_path(Path) ->
 roots(Locations) ->
     [Url || #{<<"url">> := Url} <- maps:values(Locations)].
 
--spec valid_legacy_root(Url, Context) -> boolean() when Url :: binary(), Context :: z:context().
+-spec valid_legacy_root(Url, Context) -> boolean()
+    when
+        Url :: binary(),
+        Context :: z:context().
 valid_legacy_root(<<>>, _) -> true;
 valid_legacy_root(Url, Context) ->
     disjoint(Url, roots(maps:get(<<"locations">>, settings(Context)))).
@@ -141,13 +202,20 @@ disjoint(Url, Roots) ->
     end.
 
 root(Url) ->
-    #{<<"service">> => service(Url), <<"url">> => Url}.
+    #{
+        <<"service">> => service(Url),
+        <<"url">> => Url
+    }.
 
 %% A sibling such as /media-old must never receive credentials for /media.
--spec matches(Base, Url) -> boolean() when Base :: binary(), Url :: binary().
-matches(<<>>, _) -> false;
+-spec matches(Base, Url) -> boolean()
+    when
+        Base :: binary(),
+        Url :: binary().
+matches(<<>>, _) ->
+    false;
 matches(Base, Url) ->
-    Root = string:trim(Base, trailing, "/"),
+    Root = trim_url(Base),
     Size = byte_size(Root),
     case Url of
         Root -> true;
@@ -174,26 +242,28 @@ defaults(Media, Backup, Context) ->
     change(fun(#{<<"locations">> := Locations} = S, _C) ->
         case lists:all(fun(N) -> N =:= ?LOCAL orelse N =:= ?LEGACY orelse maps:is_key(N, Locations) end,
                        [Media, Backup]) of
-            true -> S#{<<"media">> := Media, <<"backup">> := Backup};
+            true -> S#{<<"version">> => 2, <<"media">> := Media, <<"backup">> := Backup};
             false -> {error, invalid_location}
         end
     end, Context).
 
 change(F, Context) ->
-    case z_acl:is_admin_editable(Context) andalso z_acl:is_allowed(use, mod_admin_config, Context)
-         andalso not filestore_config:is_config_locked() of
-        false -> {error, eacces};
+    case z_acl:is_admin(Context) andalso not filestore_config:is_config_locked() of
+        false ->
+            {error, eacces};
         true ->
-            m_filestore:config_transaction(fun(C) ->
-                case F(settings(C), C) of
-                    {error, _} = Error -> Error;
-                    Settings -> ok = m_config:set_value(mod_filestore, locations_secret, z_json:encode(Settings), C)
-                end
-            end, Context)
+            m_filestore:config_transaction(
+                fun(C) ->
+                    case F(settings(C), C) of
+                        {error, _} = Error -> Error;
+                        Settings -> ok = m_config:set_value(mod_filestore, locations_secret, z_json:encode(Settings), C)
+                    end
+                end,
+                Context)
     end.
 
 %% Only the configuration changes. Registry rows already use absolute URLs.
--spec convert_legacy(binary(), z:context()) -> ok | {error, atom()}.
+-spec convert_legacy(Name :: binary(), z:context()) -> ok | {error, atom()}.
 convert_legacy(Name, Context) ->
     change(fun(S, C) ->
         case {z_maintenance:is_read_only(C), filestore_config:is_legacy_external(C)} of
@@ -205,27 +275,45 @@ convert_legacy(Name, Context) ->
 
 convert(_, undefined, _, _) ->
     {error, incomplete_legacy};
-convert(Name, #filestore_credentials{service = Service, service_url = Url,
-                                    credentials = #{username := Key, password := Secret}},
-        #{<<"locations">> := Locations} = S, C) ->
+convert(Name,
+        #filestore_credentials{
+            service = Service,
+            service_url = Url,
+            credentials = #{username := Key, password := Secret}
+        },
+        #{<<"locations">> := Locations} = S,
+        Context) ->
     case is_binary(Name) andalso valid_name(Name) andalso not maps:is_key(Name, Locations)
             andalso Service =:= service(Url) andalso disjoint(Url, roots(Locations)) of
         false -> {error, invalid_location};
         true ->
-            Writable = not filestore_config:is_read_only(C),
-            L = #{<<"service">> => Service, <<"url">> => Url,
-                  <<"key">> => Key, <<"secret">> => Secret,
-                  <<"region">> => filestore_config:s3region(C),
-                  <<"read">> => true, <<"upload">> => Writable,
-                  <<"delete">> => Writable andalso filestore_config:delete_interval(C) =/= <<"false">>},
+            Writable = not filestore_config:is_read_only(Context),
+            L = #{
+                <<"service">> => Service,
+                <<"url">> => Url,
+                <<"key">> => Key,
+                <<"secret">> => Secret,
+                <<"region">> => filestore_config:s3region(Context),
+                <<"read">> => true,
+                <<"upload">> => Writable,
+                <<"delete">> => Writable andalso filestore_config:delete_interval(Context) =/= <<"false">>
+            },
             Replace = fun(?LEGACY) -> Name; (Other) -> Other end,
-            Updated = S#{<<"locations">> := Locations#{Name => L},
-                          <<"media">> := Replace(maps:get(<<"media">>, S)),
-                          <<"backup">> := Replace(maps:get(<<"backup">>, S)),
-                          <<"legacy_backup_id">> => maps:get(<<"legacy_backup_id">>, S, backup_id(Url))},
-            lists:foreach(fun(K) ->
-                ok = m_config:delete(mod_filestore, K, C)
-            end, filestore_config:legacy_keys()),
+            Updated = S#{
+                <<"locations">> := Locations#{
+                    Name => L
+                },
+                <<"media">> := Replace(maps:get(<<"media">>, S)),
+                <<"backup">> := Replace(maps:get(<<"backup">>, S)),
+                % Removing the overrides must not expose the server's legacy connection.
+                <<"legacy_fallback">> => false,
+                <<"legacy_backup_id">> => maps:get(<<"legacy_backup_id">>, S, backup_id(Url))
+            },
+            lists:foreach(
+                fun(K) ->
+                    ok = m_config:delete(mod_filestore, K, Context)
+                end,
+                filestore_config:legacy_keys()),
             Updated
     end.
 
@@ -243,22 +331,29 @@ by_name(Name, Context) ->
     Path :: binary(), Context :: z:context().
 for_path(Path, Context) ->
     S = settings(Context),
-    Role = case Path of <<"backup/", _/binary>> -> <<"backup">>; _ -> <<"media">> end,
-    case maps:get(Role, S) of
-        ?LOCAL -> undefined;
-        ?LEGACY when Role =:= <<"backup">>, is_map_key(<<"legacy_backup_id">>, S) ->
-            backup_credentials(legacy(Context), S);
-        ?LEGACY -> legacy(Context);
-        Name ->
-            #filestore_credentials{credentials = C} = Cred =
-                credentials(maps:get(Name, maps:get(<<"locations">>, S)), Context),
-            case Role of
-                <<"backup">> ->
-                    backup_credentials(Cred, S);
-                <<"media">> ->
-                    Enabled = filestore_config:upload_enabled(Context) andalso maps:get(allow_read, C),
-                    Cred#filestore_credentials{credentials = C#{media_upload => Enabled}}
-            end
+    case Path of
+        <<"backup/", _/binary>> ->
+            case maps:get(<<"backup">>, S) of
+                ?LOCAL -> undefined;
+                ?LEGACY when not is_map_key(<<"legacy_backup_id">>, S) -> legacy(Context);
+                Name -> backup_credentials(resolve(Name, S, Context), S)
+            end;
+        _ ->
+            media_credentials(resolve(maps:get(<<"media">>, S), S, Context))
+    end.
+
+resolve(?LOCAL, _, _) -> undefined;
+resolve(?LEGACY, _, Context) -> legacy(Context);
+resolve(Name, #{<<"locations">> := Locations}, Context) ->
+    credentials(maps:get(Name, Locations), Context).
+
+%% Forward lookups also serve direct uploads and backup mode detection.
+%% Reverse lookups for existing objects retain their original permissions.
+media_credentials(undefined) -> undefined;
+media_credentials(#filestore_credentials{credentials = C} = Cred) ->
+    case filestore_config:is_upload_disabled_globally() orelse not maps:get(allow_read, C, true) of
+        true -> Cred#filestore_credentials{credentials = C#{allow_upload => false, media_upload => false}};
+        false -> Cred
     end.
 
 %% The original root owns untagged backups, even if a different legacy
@@ -304,9 +399,14 @@ for_url(Service, Url, Context) ->
     end.
 
 legacy(Context) ->
-    Url = filestore_config:s3url(Context),
+    case filestore_config:s3url(Context) of
+        <<>> -> undefined;
+        Url -> legacy(Url, Context)
+    end.
+
+legacy(Url, Context) ->
     case filestore_config:credentials(Context) of
-        #{username := K, password := P} = Cred when K =/= <<>>, P =/= <<>>, Url =/= <<>> ->
+        #{username := K, password := P} = Cred when K =/= <<>>, P =/= <<>> ->
             #filestore_credentials{service = filestore_config:service(Context),
                                    service_url = Url, location = Url, credentials = Cred};
         _ -> undefined

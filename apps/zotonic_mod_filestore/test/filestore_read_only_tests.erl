@@ -16,9 +16,14 @@ check_restore(C) ->
         z_db:q1("select value from config where module = 'mod_filestore' and key = 'is_read_only'", C)
     end,
     z_db:q("delete from config where module = 'mod_filestore' and key = 'is_read_only'", C),
+    Path = [<<"read_only_after_restore">>],
+    ?assertEqual({error, eacces}, m_filestore:m_get(Path, undefined, C)),
+    ok = m_config:delete(mod_filestore, read_only_after_restore, C),
+    ?assertEqual({ok, {false, []}}, m_filestore:m_get(Path, undefined, z_acl:sudo(C))),
     ?assertEqual(undefined, Copy(production, production)),
     ?assertEqual(undefined, Copy(acceptance, test)),
     ?assertEqual(<<"true">>, Copy(production, acceptance)),
+    ?assertEqual({ok, {true, []}}, m_filestore:m_get(Path, undefined, z_acl:sudo(C))),
     ?assertEqual(<<"true">>, Copy(acceptance, production)),
     lists:foreach(fun(Env) ->
         ok = m_config:set_value(mod_filestore, is_read_only, false, C),

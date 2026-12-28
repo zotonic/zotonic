@@ -38,19 +38,31 @@ through a shared local cache when they are no longer on the site's disk.
    credentials and optional S3 region. Use separate buckets or non-overlapping
    directories. Each location has its own **Read**, **Upload** and **Delete**
    permissions. Grant only the operations the site needs.
-4. Save the location. This does not write a test file. Verify the provider's
-   permissions before using the location. Leave credentials blank when editing
-   to retain them. To change the name or URL, add another location.
+4. In the dialog, choose **Test connection** to try the entered URL, region
+   and credentials before saving. Confirm to upload, verify and delete a
+   temporary file regardless of the selected permissions. The dialog stays
+   open. Choose **Save location** to store the settings or **Cancel** to discard
+   them. For a saved location, **Test location** uses its saved settings.
+   If the location restricts any of these operations, **Test anyway** overrides
+   its permissions for this test only. Provider restrictions and site-wide
+   read-only mode still apply. Saving a named location alone does not run the
+   test. Both credentials are required when editing. To change the name or URL,
+   add another location.
 5. Under **Storage defaults**, choose **New media** and **Backups** separately.
    Select **Local disk only** for either role to stop sending new files there
    to remote storage. Backups use the `backup/` directory under the selected root.
-6. For automatic media uploads, grant read and upload access and select
-   **Upload new media files to the cloud file store**. Choose whether to keep
-   a local copy and set the deletion delay. Save the defaults.
+6. A remote **New media** destination enables automatic uploads when it has
+   read and upload permission. Choose whether to keep a local copy and set
+   the deletion delay. Save the defaults.
 7. Upload a test image and check both the original and a resized preview.
    Create a backup and verify that the files appear at the backup location.
 
-Existing sites use **Legacy storage location** for both defaults until changed.
+Sites without saved defaults use **Legacy storage location**. If an older site
+disabled uploads with the site setting `is_upload_enabled=false`, **New media**
+shows **Local disk only**, even if a remote location was previously selected.
+The backup destination and access to existing remote files are preserved.
+Saving **Storage defaults** makes the selected destination authoritative.
+The old database or site-file flag is then ignored.
 The legacy form retains its write, read and delete test unless the site is
 read-only. Locked sites continue to use system configuration exclusively.
 Site-wide read-only mode overrides upload and delete permissions everywhere.
@@ -114,7 +126,7 @@ by the provider and grant the following object permissions beneath the base URL:
 
 | Path | Permissions |
 | --- | --- |
-| `-zotonic-filestore-test-file-` | `s3:GetObject`, `s3:PutObject`, `s3:DeleteObject` |
+| `-zotonic-filestore-test-file-*` (named locations) or `-zotonic-filestore-test-file-` (legacy) | `s3:GetObject`, `s3:PutObject`, `s3:DeleteObject` |
 | `archive/*` | `s3:GetObject`, `s3:PutObject`; `s3:DeleteObject` when remote deletion is enabled |
 | `moved/*` | `s3:GetObject` and `s3:PutObject` for storage moves, plus `s3:DeleteObject` for cleanup |
 | `preview/*` | `s3:GetObject`, `s3:PutObject`; `s3:DeleteObject` when remote deletion is enabled |
@@ -128,11 +140,11 @@ Zotonic retrieves them using the configured credentials.
 For an unlocked site, Zotonic looks up each setting under `mod_filestore`
 in the database (`m_config`), then in `zotonic_site.config` if the database
 key is absent. Missing or empty values fall back to the corresponding
-`zotonic_mod_filestore` application setting in `zotonic.config`. The region
-and read-only exceptions are described below. The historical
+`zotonic_mod_filestore` application setting in `zotonic.config`. The exceptions
+for converted legacy connections, signing regions, uploads and read-only mode are described below. The historical
 `s3` prefixes also apply to FTP and WebDAV, except `s3region`, which only applies to S3.
 An explicitly empty site region selects V2 instead of inheriting a global region.
-An unset site region inherits the global setting. Locked configuration always uses the global setting.
+An unset site region inherits the global setting until conversion. Locked configuration always uses the global setting.
 
 | Key | Meaning |
 | --- | --- |
@@ -142,7 +154,7 @@ An unset site region inherits the global setting. Locked configuration always us
 | `s3key` | S3 access key, or FTP/WebDAV username. |
 | `s3secret` | S3 secret key, or FTP/WebDAV password. |
 | `is_read_only` | Download-only mode. Blocks uploads, remote deletion and write-based credential tests for every backend. Default `false`. A global or site-file `true` cannot be overridden by other settings. |
-| `is_upload_enabled` | Allow background media uploads. The supplied `zotonic.config` enables this. Set it explicitly in a custom configuration. Disabling this does not disable reads, queued downloads, or remote deletion. |
+| `is_upload_enabled` | Global media upload switch, enabled by default. Set to `false` in `zotonic.config` to pause media uploads on every site. Site-level values are used only for compatibility with older defaults. |
 | `is_local_keep` | Keep local files after successful upload. When false (the default), uploaded files move into the evictable cache. |
 | `delete_interval` | Extra delay before deleting files marked for remote deletion: `0` (the default, no extra delay), `false` (never), seconds, or a value such as `1 week`, `2 days`, or `3 months`. |
 | `tls_options` | Erlang list of TLS options passed to the selected storage client. Not an admin form field; an empty list uses the client's defaults. |
@@ -163,7 +175,14 @@ defaults while locked. Unlocking makes them available again. Before locking,
 check that the global connection can read existing registered URLs.
 Locking alone allows writes.
 
-`is_read_only` is an exception to this override rule: setting it to `true` in the
+Set `{is_upload_enabled, false}` in the global `zotonic_mod_filestore` entry to
+pause media uploads even on unlocked sites. Admin shows a warning under
+**Storage defaults**. Unlocked sites can still save a media destination. Setting the
+global option to `true` or removing it resumes pending uploads to the current
+destination, subject to permissions and read-only mode. The pause does not
+affect backups, downloads, remote deletion or moves between remote locations.
+
+Setting `is_read_only` to `true` in the
 **global `zotonic_mod_filestore` configuration makes storage read-only for every
 site**, including sites with their own endpoints or credentials. A site cannot
 turn it off with `false`. This restriction works independently of
@@ -205,7 +224,7 @@ Use **Storage locations** and **Storage defaults** to manage these values.
 
 | Site key | Purpose |
 | --- | --- |
-| `mod_filestore.locations_secret` | Private JSON containing named connections, per-location read, upload and delete permissions, the media and backup defaults, and the original legacy backup identifier after conversion. Both defaults initially use `legacy`. Each can select `local` or a named location independently. Keep this value confidential. |
+| `mod_filestore.locations_secret` | Private JSON containing named connections, per-location read, upload and delete permissions, the media and backup defaults, and, after conversion, the original legacy backup identifier and `legacy_fallback: false`. Each default can select `legacy`, `local` or a named location independently. Keep this value confidential. |
 | `mod_filestore.read_only_after_restore` | Internal flag for the Admin notice after a production copy falls back to site-wide protection. The restriction itself is `is_read_only`. |
 
 ### Read-only storage
@@ -308,9 +327,15 @@ deletion. `0` means no **extra** delay, not deletion at the instant a page is
 removed. `false` keeps remote files indefinitely; it does not make the remote
 service itself immutable.
 
-Use the admin's bulk actions to queue existing local media for upload or to move
-remote files back to the server's disk. These operations run in the background;
-watch the queues and logs. Each download request walks a fixed range of registry
+In **System → Cloud File Store → Move existing files**, choose **To remote**
+to queue local media and previews for upload to the current media default.
+Choose **To local** to download files from all registered remote locations.
+Enable **Keep local files after upload** to keep both copies in either direction.
+Otherwise uploads move local files into the cache and downloads mark remote
+files for deletion under the configured policy.
+
+Follow the upload and download queues in **Cloud File Store Statistics**.
+Each download request walks a fixed range of registry
 IDs once, including entries previously recorded as local so missing local files
 can be recovered. Keeping the remote copy does not cause completed entries to be
 queued again. Files registered after the walk starts require a new request.
@@ -326,7 +351,7 @@ settings leaves remote files intact.
 
 ### Convert legacy storage to a named location
 
-In **Storage locations**, open **Convert legacy storage to a named location**,
+In **Legacy storage location**, open **Convert legacy storage to a named location**,
 enter an unused name and click **Convert legacy storage**. On the command line:
 
 ```bash
@@ -338,10 +363,19 @@ the URL, service, credentials and signing region, then removes the old connectio
 settings. Files and queues stay in place. Only defaults set to `legacy` change.
 Existing backups keep their index association. Site-wide policies remain in
 effect. A read-only store becomes a read-only location, and disabled deletion
-stays disabled on the location. Conversion requires an unlocked database-managed
-connection. A global URL, credentials or signing region can supply fallback
-values and will block conversion even when the site overrides them. The stock
-global `service` value of `s3` alone does not block conversion.
+stays disabled on the location.
+
+An unlocked server can supply defaults. Conversion is available when the site
+database overrides the connection settings. If the site still inherits a URL,
+key, secret, signing region or non-default service, save the site's own settings
+first. An explicitly empty region selects S3 V2. The built-in service default
+`s3` is allowed. Locked connections and site-file settings cannot be converted.
+
+Conversion disables automatic fallback to the server's legacy connection for
+this site. The legacy fields stay empty even if the server defaults change.
+You can still save a new legacy connection explicitly. Other sites, TLS options
+and server-wide policies are unaffected. A server lock still forces the global
+connection while locked. Unlocking restores the site's saved settings.
 
 ### Move media between locations
 
@@ -349,7 +383,7 @@ global `service` value of `s3` alone does not block conversion.
    the destination. Site-wide read-only mode must be off. The site environment
    does not select a source or destination.
 2. If new uploads should go to the destination, change the media default first.
-3. In **System → Cloud File Store → Move existing files**, select the source
+3. In **Move existing files → Between locations**, select the source
    and destination. Keep the originals when another site uses the source.
 4. Click **Start move**. Refresh progress to see successes and failures.
    Check the site log for failed registry IDs. Repeat the move to retry files
@@ -505,12 +539,6 @@ for the configuration and statistics model. Storage requests use `s3filez`,
             description => "Allow downloads only. Block uploads, remote deletion and write-based credential tests."
         },
         #{
-            key => is_upload_enabled,
-            type => boolean,
-            default => true,
-            description => "Enable the upload of new files to the remote server."
-        },
-        #{
             key => delete_interval,
             type => string,
             default => <<"0">>,
@@ -628,9 +656,9 @@ observe_filestore(#filestore{action=upload, path=Path, mime=undefined} = Upload,
     Mime = z_media_identify:guess_mime(Path),
     observe_filestore(Upload#filestore{mime=Mime}, Context);
 observe_filestore(#filestore{action=upload} = Request, Context) ->
-    case filestore_config:is_read_only(Context) orelse not filestore_locations:media_upload(Context) of
-        true -> {error, read_only};
-        false -> queue_filestore_upload(Request, Context)
+    case filestore_config:is_upload_enabled(Context) of
+        true -> queue_filestore_upload(Request, Context);
+        false -> {error, read_only}
     end;
 observe_filestore(#filestore{action=Action, path=Path, target_path=Target}, Context)
     when Action =:= cafs_adopt; Action =:= cafs_retire ->
@@ -1121,9 +1149,9 @@ next_batch(BatchSize, Context) ->
     end, Context).
 
 next_batch_1(BatchSize, Context) ->
-    ok = m_cafs:queue_uploads(Context),
     case filestore_config:is_upload_enabled(Context) of
         true ->
+            ok = m_cafs:queue_uploads(Context),
             start_uploaders(m_filestore:fetch_queue(BatchSize, Context), Context);
         false ->
             ok

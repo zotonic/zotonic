@@ -397,6 +397,8 @@
       %%% When locked, all sites use this connection for media and backups.
       %%% Saved named locations are ignored until unlocked. Site read-only
       %%% restrictions still apply. Leave unlocked to allow per-site settings.
+      %%% After a site converts its own legacy connection to a named location,
+      %%% it no longer inherits these connection defaults while unlocked.
       {is_config_locked, false},
 
       %%% Service to be used: s3, ftp or webdav.
@@ -431,7 +433,9 @@
       %%% locations. This applies even when is_config_locked is false.
       {is_read_only, false},
 
-      %%% Set to true to upload new files (or previews) to the file store service.
+      %%% Set to false to pause media uploads for every site, even when unlocked.
+      %%% Otherwise each site's media destination controls uploads. Backup
+      %%% destinations and downloads are independent of this setting.
       {is_upload_enabled, true},
 
       %%% Set to true to keep files on the local server disk after uploading. If this is set

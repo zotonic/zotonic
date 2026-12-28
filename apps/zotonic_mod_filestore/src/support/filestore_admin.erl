@@ -24,6 +24,7 @@
     task_file_to_local/1,
     task_file_to_local/3,
     task_file_to_remote/1,
+    test_location/3,
     testcred/1
     ]).
 
@@ -46,12 +47,14 @@ event(#submit{message=filestore_move}, Context) ->
         {error, _} ->
             z_render:growl_error(?__("Select two distinct locations. Both need read access and the destination needs upload access.", Context), Context)
     end;
-event(#submit{message=filestore_location}, Context) ->
-    Fields = [<<"url">>, <<"region">>, <<"key">>, <<"secret">>],
-    Flags = [<<"edit">>, <<"read">>, <<"upload">>, <<"delete">>],
-    Input = maps:from_list([{K, field(K, Context)} || K <- Fields] ++
-                          [{K, field(K, Context) =:= <<"1">>} || K <- Flags]),
-    Result = filestore_locations:save(field(<<"name">>, Context), Input, Context),
+event(#submit{message={filestore_location, Args}}, Context) ->
+    Input = maps:merge(connection_fields(Context), maps:from_list([
+        {K, z_convert:to_bool(field(K, Context))} || K <- [<<"read">>, <<"upload">>, <<"delete">>]
+    ])),
+    Result = case proplists:get_value(name, Args) of
+        undefined -> filestore_locations:insert(field(<<"name">>, Context), Input, Context);
+        Name -> filestore_locations:update(Name, Input, Context)
+    end,
     location_result(Result, Context);
 event(#postback{message={filestore_remove, Args}}, Context) ->
     location_result(filestore_locations:remove(proplists:get_value(name, Args), Context), Context);
@@ -62,7 +65,6 @@ event(#submit{message=filestore_defaults}, Context) ->
     Backup = field(<<"backup">>, Context),
     case filestore_locations:defaults(Media, Backup, Context) of
         ok ->
-            ok = m_config:set_value(mod_filestore, is_upload_enabled, field(<<"is_upload_enabled">>, Context) =:= <<"1">>, Context),
             ok = m_config:set_value(mod_filestore, is_local_keep, field(<<"is_local_keep">>, Context) =:= <<"1">>, Context),
             ok = m_config:set_value(mod_filestore, delete_interval, field(<<"delete_interval">>, Context), Context),
             location_result(ok, Context);
@@ -146,29 +148,95 @@ event(#postback{message={admin_filestore_queue, [{is_to_cloud, true}]}}, Context
         false ->
             z_render:growl_error(?__("You are not allowed to change these settings.", Context), Context)
     end;
-event(#postback{message={admin_filestore_test_credentials, _Args}}, Context) ->
-    case z_acl:is_allowed(use, mod_admin_config, Context)
-        orelse z_acl:is_allowed(use, mod_filestore, Context)
-    of
-        true ->
-            case testcred(Context) of
-                ok ->
-                    z_render:wire([
-                            {hide, [{target, "s3error"}]},
-                            {fade_in, [{target, "s3ok"}]}
-                        ], Context);
-                {error, _Reason} ->
-                    z_render:wire([
-                            {hide, [{target, "s3ok"}]},
-                            {fade_in, [{target, "s3error"}]}
-                        ], Context)
+event(#postback{message=filestore_test_connection}, Context) ->
+    Input = connection_fields(Context),
+    Result = case filestore_locations:test_credentials(Input, Context) of
+        {ok, #filestore_credentials{service = Service, service_url = Url, credentials = Cred}} ->
+            testcred_file(Service, Url, Cred);
+        {error, invalid_location} ->
+            case lists:any(fun(K) -> maps:get(K, Input) =:= <<>> end, [<<"url">>, <<"key">>, <<"secret">>]) of
+                true -> {error, missing_credentials};
+                false -> {error, invalid_location}
             end;
-        false ->
-            z_render:wire([
-                    {hide, [{target, "s3error"}]},
-                    {hide, [{target, "s3ok"}]}
-                ], Context),
-            z_render:growl_error(?__("You are not allowed to use this.", Context), Context)
+        {error, eacces} ->
+            {error, test_disabled}
+    end,
+    test_alert(Result, Context);
+event(#postback{message={filestore_test_location, Args}}, Context) ->
+    Name = z_convert:to_binary(proplists:get_value(name, Args)),
+    ConfirmedUrl = proplists:get_value(confirmed_url, Args),
+    case test_location(Name, ConfirmedUrl, Context) of
+        {confirm, Url} ->
+            z_render:wire({confirm, [
+                {title, [?__("Test location", Context), <<" ">>, z_html:escape(Name)]},
+                {text, ?__("This location restricts one or more operations. Test anyway using the saved credentials to upload, read and delete a temporary file? If the provider refuses deletion, the file may remain. Saved permissions will stay unchanged.", Context)},
+                {ok, ?__("Test anyway", Context)},
+                {is_danger, true},
+                {postback, {filestore_test_location, [{name, Name}, {confirmed_url, Url}]}},
+                {delegate, ?MODULE}
+            ]}, Context);
+        Result -> test_alert(Result, Context)
+    end.
+
+%% Keep the new-location dialog and its unsaved fields open under the alert.
+test_alert(Result, Context) ->
+    Title = case Result of
+        ok -> ?__("Location test succeeded", Context);
+        {error, missing_credentials} -> ?__("Connection details required", Context);
+        {error, _} -> ?__("Location test failed", Context)
+    end,
+    z_render:wire({alert, [
+        {level, <<"top">>},
+        {title, Title},
+        {text, test_message(Result, Context)}
+    ]}, Context).
+
+connection_fields(Context) ->
+    maps:from_list([{K, field(K, Context)} || K <- [<<"url">>, <<"region">>, <<"key">>, <<"secret">>]]).
+
+test_message(ok, Context) ->
+    ?__("Test file uploaded, verified and deleted.", Context);
+test_message({error, missing_credentials}, Context) ->
+    ?__("Enter the base URL, access key or username, and secret or password before testing.", Context);
+test_message({error, invalid_location}, Context) ->
+    ?__("Enter a valid storage URL that does not overlap an existing location.", Context);
+test_message({error, test_disabled}, Context) ->
+    ?__("Testing requires admin access and an unlocked, writable file store.", Context);
+test_message({error, eacces}, Context) ->
+    ?__("Testing requires admin access and a writable file store.", Context);
+test_message({error, delete}, Context) ->
+    ?__("Could not confirm deletion of the test file. Check the storage location for a leftover file.", Context);
+test_message({error, read}, Context) ->
+    ?__("Could not verify the uploaded file. The test file was deleted.", Context);
+test_message({error, {upload, _}}, Context) ->
+    ?__("Could not upload the test file. Check the credentials and storage URL.", Context);
+test_message({error, filestore_unconfigured}, Context) ->
+    ?__("Storage location unavailable. Reload the page and check the settings.", Context).
+
+%% Resolve the saved location again on every click, including its current permissions.
+-spec test_location(binary(), binary() | undefined, z:context()) ->
+    ok | {confirm, binary()} | {error, term()}.
+test_location(Name, ConfirmedUrl, Context) ->
+    case z_acl:is_admin(Context) andalso not filestore_config:is_read_only(Context) of
+        false -> {error, eacces};
+        true ->
+            case filestore_locations:by_name(Name, Context) of
+                undefined -> {error, filestore_unconfigured};
+                #filestore_credentials{service = Service, service_url = Url, credentials = Cred}
+                    when ConfirmedUrl =:= undefined ->
+                    case testcred_file(Service, Url, Cred) of
+                        {error, eacces} -> {confirm, Url};
+                        Result -> Result
+                    end;
+                #filestore_credentials{service = Service, service_url = ConfirmedUrl, credentials = Cred} ->
+                    % Only the signed confirmation for this root can override local permissions.
+                    testcred_file(Service, ConfirmedUrl, Cred#{
+                        allow_read => true, allow_upload => true, allow_delete => true,
+                        is_read_only => false
+                    });
+                #filestore_credentials{} ->
+                    {error, filestore_unconfigured}
+            end
     end.
 
 field(Key, Context) ->
@@ -234,7 +302,7 @@ testcred(Service, S3Url, Cred, IsCreateBucket) ->
     case testcred_file(Service, S3Url, Cred) of
         ok ->
             ok;
-        {error, enoent} when IsCreateBucket ->
+        {error, {upload, enoent}} when IsCreateBucket ->
             % Bucket might not exist, try creating it
             Mod = service2mod(Service),
             case Mod:create_bucket(Cred, S3Url) of
@@ -254,57 +322,42 @@ testcred(Service, S3Url, Cred, IsCreateBucket) ->
             Error
     end.
 
-testcred_file(Service, S3Url, #{username := S3Key, password := S3Secret} = Cred)
-    when is_binary(S3Url), is_binary(S3Key), is_binary(S3Secret) ->
-    Url = <<S3Url/binary, $/, "-zotonic-filestore-test-file-">>,
+testcred_file(_, _, #{allow_read := false}) -> {error, eacces};
+testcred_file(_, _, #{allow_upload := false}) -> {error, eacces};
+testcred_file(_, _, #{allow_delete := false}) -> {error, eacces};
+testcred_file(Service, Root, #{username := Key, password := Secret} = Cred)
+    when is_binary(Root), is_binary(Key), is_binary(Secret), Service =/= <<>> ->
+    % Legacy IAM policies can grant access to just the original, fixed test key.
+    Suffix = case maps:is_key(allow_upload, Cred) of
+        true -> z_ids:identifier();
+        false -> <<>>
+    end,
+    Url = <<Root/binary, "/-zotonic-filestore-test-file-", Suffix/binary>>,
     Data = iolist_to_binary([?DATA, " ", z_ids:identifier()]),
     Mod = service2mod(Service),
-    case Mod:put(Cred, Url, {data, Data}) of
+    case test_request(fun() -> Mod:put(Cred, Url, {data, Data}) end) of
         ok ->
-            case Mod:get(Cred, Url) of
-                {ok, _Mime, Data} ->
-                    Mod:delete(Cred, Url);
-                {ok, Mime, OtherData} ->
-                    ?LOG_WARNING(#{
-                        text => <<"Remote filestore get error, non matching data">>,
-                        in => zotonic_mod_filestore,
-                        result => error,
-                        reason => data,
-                        service => Service,
-                        service_mod => Mod,
-                        mime_received => Mime,
-                        data_received => OtherData,
-                        data_expected => Data,
-                        url => Url
-                    }),
-                    {error, data};
-                {error, Reason} = Error ->
-                    ?LOG_WARNING(#{
-                        text => <<"Remote filestore get error">>,
-                        in => zotonic_mod_filestore,
-                        service => Service,
-                        service_mod => Mod,
-                        result => error,
-                        reason => Reason,
-                        url => Url
-                    }),
-                    Error
+            % Always attempt cleanup, even after a failed read or a provider exception.
+            Read = test_request(fun() -> Mod:get(Cred, Url) end),
+            Delete = test_request(fun() -> Mod:delete(Cred, Url) end),
+            case {Read, Delete} of
+                {{ok, _Mime, Data}, ok} -> ok;
+                {_, ok} -> {error, read};
+                _ ->
+                    ?LOG_WARNING(#{text => <<"Could not delete filestore test file">>, url => Url}),
+                    {error, delete}
             end;
-        {error, Reason} = Error ->
-            ?LOG_WARNING(#{
-                text => <<"Remote filestore put error">>,
-                in => zotonic_mod_filestore,
-                service => Service,
-                service_mod => Mod,
-                result => error,
-                reason => Reason,
-                url => Url
-            }),
-            Error
+        {error, Reason} -> {error, {upload, Reason}};
+        _ -> {error, {upload, failed}}
     end;
 testcred_file(_, _, _) ->
     {error, filestore_unconfigured}.
 
+test_request(Request) ->
+    try Request()
+    catch
+        _:_ -> {error, provider_exception}
+    end.
 
 noslash(<<>>) ->
     <<>>;
@@ -318,9 +371,9 @@ noslash(B) ->
 
 
 queue_upload_all(Context) ->
-    case filestore_config:is_read_only(Context) of
-        true -> z_render:growl_error(?__("The cloud file store is read-only.", Context), Context);
-        false -> queue_upload_all_writable(Context)
+    case filestore_config:is_upload_enabled(Context) of
+        true -> queue_upload_all_writable(Context);
+        false -> z_render:growl_error(?__("Media uploads are disabled. Check the media destination and server settings.", Context), Context)
     end.
 
 queue_upload_all_writable(Context) ->
