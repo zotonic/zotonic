@@ -70,17 +70,10 @@ filestore_redelete() ->
             Callback(eof),
             ok
         end),
-        File = filename:join(code:priv_dir(zotonic_site_testsandbox), "files/archive/koe.jpg"),
-        {ok, Image} = file:read_file(File),
-        %% A distinct JPEG comment gives this fixture its own CAFS object.
-        %% Reusing koe.jpg shares bytes and background cache readers with other
-        %% resources, so their downloads can race with the recovery assertion.
-        <<16#ff, 16#d8, ImageRest/binary>> = Image,
-        Comment = z_ids:id(),
-        CommentSize = byte_size(Comment) + 2,
-        Original = <<16#ff, 16#d8, 16#ff, 16#fe, CommentSize:16,
-            Comment/binary, ImageRest/binary>>,
-        {ok, Id} = m_media:insert_file(#upload{ filename = <<"koe.jpg">>, data = Original }, Context),
+        %% Use a unique CAFS object without an image placeholder job. That
+        %% background reader can legitimately download the file after eviction.
+        Original = <<"Remote media recovery ", (z_ids:id())/binary>>,
+        {ok, Id} = m_media:insert_file(#upload{ filename = <<"recovery.txt">>, data = Original }, Context),
         FilestorePid = whereis(z_utils:name_for_site(mod_filestore, Context)),
         ?assert(is_pid(FilestorePid)),
         lists:foreach(fun(_) ->
