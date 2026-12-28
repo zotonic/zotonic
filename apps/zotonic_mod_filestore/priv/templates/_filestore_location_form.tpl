@@ -4,6 +4,7 @@
     <div class="form-group">
         <label for="{{ #locationname }}">{_ Name _}</label>
         <input id="{{ #locationname }}" class="form-control" name="name" required maxlength="48"
+               autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" data-form-type="other"
                pattern="[a-z][a-z0-9_\-]*" value="{{ location.name|escape }}" {% if location %}readonly{% endif %}>
         {% if not location %}<p class="help-block">{_ Start with a lowercase letter. Use lowercase letters, digits, hyphens and underscores. The names legacy and local are reserved. _}</p>{% endif %}
     </div>
@@ -19,11 +20,15 @@
     </div>
     <div class="form-group">
         <label for="{{ #accesskey }}">{_ Access key or username _}</label>
-        <input class="form-control" id="{{ #accesskey }}" name="key" autocomplete="off" {% if not location %}required{% endif %}>
+        <input class="form-control" id="{{ #accesskey }}" name="key"
+               autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" data-form-type="other"
+               {% if not location %}required{% endif %}>
     </div>
     <div class="form-group">
         <label for="{{ #password }}">{_ Secret or password _}</label>
-        <input type="password" class="form-control" id="{{ #password }}" name="secret" autocomplete="new-password" {% if not location %}required{% endif %}>
+        <input type="password" class="form-control" id="{{ #password }}" name="secret"
+               autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" data-form-type="other"
+               {% if not location %}required{% endif %}>
         {% if location %}<p class="help-block">{_ Leave either credential blank to keep its current value. _}</p>{% endif %}
     </div>
     <div class="form-group">
