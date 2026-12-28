@@ -749,7 +749,7 @@ observe_admin_menu(#admin_menu{}, Acc, Context) ->
                 parent=admin_config_group,
                 label=?__("Cloud File Store", Context),
                 url={admin_filestore},
-                visiblecheck={acl, use, mod_config}}
+                visiblecheck={acl, use, mod_admin_config}}
 
      |Acc].
 

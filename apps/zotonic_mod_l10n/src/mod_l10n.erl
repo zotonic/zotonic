@@ -248,7 +248,7 @@ observe_admin_menu(#admin_menu{}, Acc, Context) ->
                 parent=admin_modules,
                 label=?__("Localization", Context),
                 url={admin_l10n},
-                visiblecheck={acl, use, mod_config}}
+                visiblecheck={acl, use, mod_admin_config}}
 
      |Acc].
 
