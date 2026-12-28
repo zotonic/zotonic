@@ -321,7 +321,7 @@ check_location_test(C) ->
         meck:expect(s3filez, get, fun(_, _) -> {ok, <<"text/plain">>, <<"wrong">>} end),
         ?assertEqual({error, read}, Test()),
         ?assertEqual(undefined, get(probe_object)),
-        meck:expect(s3filez, get, fun(_, _) -> meck:exception(error, timeout) end),
+        meck:expect(s3filez, get, 2, meck:raise(error, timeout)),
         ?assertEqual({error, read}, Test()),
         ?assertEqual(undefined, get(probe_object)),
         meck:expect(s3filez, delete, fun(_, _) -> {error, denied} end),
