@@ -7,6 +7,7 @@
         <details>
             <summary>{_ How local media transfer works _}</summary>
             <p>{_ Zotonic reuses originals and stored previews when the path, size and SHA-256 checksum match. It downloads missing or changed files in parallel and regenerates resized images on demand. _}</p>
+            <p>{_ The destination keeps a local recovery record of new and replaced files. It uses hard links for replaced files when possible. Keep a separate full media backup. _}</p>
         </details>
         {% if has_remote_media %}
             <p>{_ A copy from production to another environment protects shared storage locations. Legacy storage or missing location information makes the whole file store read-only. Check Cloud File Store after the copy. _}</p>

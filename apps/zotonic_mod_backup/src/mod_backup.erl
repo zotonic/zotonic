@@ -288,9 +288,20 @@ of Zotonic on both servers. Manual backups still use a media archive.
 
 The transfer uses private temporary directories
 with unencrypted staging files and verifies sizes and SHA-256 checksums over HTTPS.
-Allow space for these files and a full destination backup. The destination saves
-`garden-before-transfer` locally before applying the copy, replacing its previous safety backup.
-Back up remote objects separately.
+Allow space for the downloads and a local safety backup. Before applying Copy or Move,
+Zotonic creates `garden-before-transfer` on the destination. It keeps the database,
+configuration and security files, plus a record of media paths that may change.
+It does not create a full media tar. Files being replaced are hard-linked into a
+private directory under `backup/`. Across filesystems Zotonic copies those files
+instead. With backup encryption enabled it stores encrypted copies. Reused files
+and unrelated media stay in place. The next transfer replaces this recovery set.
+
+To undo a transfer on the same destination, keep it offline and restore
+`bin/zotonic backup garden restore garden-before-transfer`. Select security or
+configuration files if needed. Recovery restores replaced media and removes new
+files only if they still match the transfer. Resolve later edits before retrying.
+A hard link shares storage with the original. Keep independent backups of the
+local archive and remote objects for disk loss.
 A copy excludes source settings in the config table, queued email and scheduled
 tasks. It keeps the destination's settings, active modules, scheduled tasks, configuration
 files, environment, certificates and secrets on disk. Module schema versions follow the
@@ -632,6 +643,15 @@ file_exists(File, Context) ->
                 file => File
             }),
             false;
+        #{<<"media_rollback">> := #{<<"directory">> := Dir}, <<"database">> := Db} ->
+            % Expose only the SQL dump via the usual download name.
+            case Root =:= safety_backup_name(Context) andalso
+                 re:run(Dir, <<"^rollback-[a-z]{24}\\z">>, [{capture, none}]) =:= match andalso
+                 (File =:= <<Root/binary, ".sql.gz">> orelse File =:= <<Root/binary, ".sql.gz.enc">>) andalso
+                 Db =:= filename:join(Dir, File) of
+                true -> {true, filename:join(backup_create:dir(Context), Db)};
+                false -> false
+            end;
         #{
             <<"database">> := DatabaseDump,
             <<"files">> := FilesTar
@@ -1420,6 +1440,7 @@ list_backup_files(Context) ->
                     is_encrypted => IsEncrypted,
                     is_database_present => IsDatabase,
                     is_files_present => IsFiles,
+                    is_transfer_rollback => maps:is_key(<<"media_rollback">>, Dump),
                     is_config_files_present => IsConfigFiles,
                     is_filestore_uploaded => maps:get(<<"is_filestore_uploaded">>, Dump, false)
                 }}

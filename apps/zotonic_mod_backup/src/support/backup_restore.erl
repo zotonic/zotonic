@@ -53,7 +53,7 @@ default_options() ->
 %% the destination has accepted the imported data in its own transaction.
 -spec restore_transfer(Database, Files, SourceEnv, Mode, Context) -> ok | {error, term()} when
     Database :: binary(),
-    Files :: [{file:filename_all(), binary()}],
+    Files :: [backup_transfer_media:incoming()],
     SourceEnv :: z:environment(),
     Mode :: copy | move | move_keep_storage,
     Context :: z:context().
@@ -270,12 +270,49 @@ restore_backup(Backup, Options, Context) when is_map(Backup) ->
 
 restore_backup_do(Backup, Options, Context) ->
     jobs:run(zotonic_singular_job, fun() ->
-        steps([
-                {files, fun maybe_restore_files_backup/3},
-                {database, fun maybe_restore_database_backup/3},
-                {security, fun maybe_restore_security_backup/3},
-                {config, fun maybe_restore_config_backup/3}
-            ], Backup, Options, Context)
+        case Backup of
+            #{<<"media_rollback">> := _} ->
+                restore_safety_backup(Backup, Options, Context);
+            _ ->
+                restore_selected(Backup, Options, Context)
+        end
+    end).
+
+restore_selected(Backup, Options, Context) ->
+    steps([
+        {files, fun maybe_restore_files_backup/3},
+        {database, fun maybe_restore_database_backup/3},
+        {security, fun maybe_restore_security_backup/3},
+        {config, fun maybe_restore_config_backup/3}
+    ], Backup, Options, Context).
+
+%% Validate requested backup components before removing any new media.
+%% Decrypted files never outlive the recovery attempt.
+restore_safety_backup(Backup, Options, Context) ->
+    Password = case maps:get(<<"is_encrypted">>, Backup, false) of
+        true -> backup_config:encrypt_password(Context);
+        false -> undefined
+    end,
+    Parts = [{<<"database">>, <<"database_hash">>, [database]},
+             {<<"config_files">>, <<"config_files_hash">>, [config, security]}],
+    Selected = [{Key, Hash} || {Key, Hash, Opts} <- Parts,
+        lists:any(fun(Opt) -> proplists:get_bool(Opt, Options) end, Opts)],
+    try
+        with_safety_files(Selected, Backup, Password, Options, Context)
+    catch
+        _:_ -> {error, incomplete}
+    end.
+
+with_safety_files([], Backup, _, Options, Context) ->
+    restore_selected(Backup, Options, Context);
+with_safety_files([{Key, HashKey}|Rest], Backup, Password, Options, Context) ->
+    File = maps:get(Key, Backup),
+    Hash = maps:get(HashKey, Backup),
+    Path = filename:join(backup_create:dir(Context), File),
+    backup_file_crypto:with_plaintext(Path, Password, fun(Plain) ->
+        {ok, Hash} = z_crypto:hex_sha2_file(Plain),
+        Relative = filename:join(filename:dirname(File), filename:basename(Plain)),
+        with_safety_files(Rest, Backup#{Key := Relative}, Password, Options, Context)
     end).
 
 steps([], _Backup, _Options, _Context) ->
@@ -478,7 +515,14 @@ restore_config_backup(BackupDecrypted, Context) ->
     end.
 
 
-%% @doc Unpack the files tar in the archive directory.
+%% Transfer safety backups contain a local undo log. Regular and older
+%% safety backups continue to use the media archive.
+maybe_restore_files_backup(#{<<"media_rollback">> := Rollback} = Backup, _Options, Context) ->
+    Password = case maps:get(<<"is_encrypted">>, Backup, false) of
+        true -> backup_config:encrypt_password(Context);
+        false -> undefined
+    end,
+    backup_transfer_media:rollback(Rollback, Password, Context);
 maybe_restore_files_backup(#{ <<"files">> := BackupFile }, _Options, Context) when is_binary(BackupFile) ->
     case is_file_missing(BackupFile, Context) of
         true ->

@@ -22,6 +22,11 @@
 -module(backup_transfer_media).
 -export([references/1, index/3, lookup/2, download/4, verify_reused/2, reset_derivatives/1, install/2]).
 
+-export([protect/4, rollback/3, discard/2]).
+-export_type([incoming/0]).
+
+-type incoming() :: {file:filename_all(), binary(), binary()}.
+
 -include_lib("kernel/include/file.hrl").
 -include_lib("zotonic_core/include/zotonic.hrl").
 
@@ -117,7 +122,7 @@ verify_name(_, _) -> ok.
     Dir :: file:filename_all(),
     Fetch :: fun((binary(), map(), file:filename_all()) -> file:filename_all()),
     Context :: z:context(),
-    Files :: [{file:filename_all(), binary()}],
+    Files :: [incoming()],
     Reused :: [{binary(), non_neg_integer(), binary()}],
     Stats :: map().
 download(Index, Dir, Fetch, Context) ->
@@ -181,13 +186,13 @@ transfer_file(Id, #{<<"path">> := Name, <<"size">> := Size, <<"sha256">> := Hash
             Action = <<"media-", (integer_to_binary(Id))/binary>>,
             Tmp = filename:join(Dir, Action),
             Tmp = Fetch(Action, Info, Tmp),
-            {downloaded, Name, Size, Tmp}
+            {downloaded, Name, Size, Hash, Tmp}
     end.
 
 collect({reused, Name, Size, Hash}, #batch{reused = Files, reused_bytes = Bytes} = B) ->
     B#batch{reused = [{Name, Size, Hash}|Files], reused_bytes = Bytes + Size};
-collect({downloaded, Name, Size, Tmp}, #batch{files = Files, downloaded_bytes = Bytes} = B) ->
-    B#batch{files = [{Tmp, Name}|Files], downloaded_bytes = Bytes + Size}.
+collect({downloaded, Name, Size, Hash, Tmp}, #batch{files = Files, downloaded_bytes = Bytes} = B) ->
+    B#batch{files = [{Tmp, Name, Hash}|Files], downloaded_bytes = Bytes + Size}.
 
 drain(_, 0) -> ok;
 drain(Ref, N) -> receive {Ref, _} -> drain(Ref, N - 1) end.
@@ -246,7 +251,7 @@ reset_derivatives(C) ->
 -spec install(list(), z:context()) -> ok.
 install(Files, C) ->
     Root = z_path:media_archive(C),
-    lists:foreach(fun({Tmp, Name}) ->
+    lists:foreach(fun({Tmp, Name, _Hash}) ->
         Path = checked_path(Root, Name),
         ok = filelib:ensure_dir(Path),
         case file:rename(Tmp, Path) of
@@ -266,4 +271,122 @@ publish_across_devices(Tmp, Path) ->
         ok = file:rename(Stage, Path)
     after
         file:delete(Stage)
+    end.
+
+%% Only downloads can change the archive. install/2 publishes by rename,
+%% so a link keeps the old inode alive without copying its contents.
+-spec protect([incoming()], binary(), binary() | undefined, z:context()) -> binary().
+protect(Files, Dir, Password, C) ->
+    Root = z_path:media_archive(C),
+    Entries = lists:map(fun({_, Name, Hash}) ->
+        Path = checked_path(Root, Name),
+        Entry = #{path => Name, incoming => Hash},
+        case file:read_link_info(Path) of
+            {error, enoent} -> Entry;
+            {ok, #file_info{type = regular}} ->
+                Saved = saved_path(Dir, Name),
+                {ok, OldHash} = z_crypto:hex_sha2_file(Path),
+                ok = preserve(Path, Saved, Password),
+                Entry#{saved => OldHash};
+            _ -> error(media_unavailable)
+        end
+    end, Files),
+    Index = filename:join(Dir, <<"media.json">>),
+    ok = file:write_file(Index, z_json:encode(Entries), [exclusive, sync]),
+    case Password of
+        undefined -> ok;
+        _ ->
+            {ok, _} = backup_file_crypto:password_encrypt(Index, Password),
+            ok = file:delete(Index)
+    end,
+    {ok, Digest} = z_crypto:hex_sha2_file(index_path(Dir, Password)),
+    Digest.
+
+%% Use flat, destination-generated filenames, never media paths under backup/.
+saved_path(Dir, Name) ->
+    filename:join(Dir, binary:encode_hex(crypto:hash(sha256, Name))).
+
+index_path(Dir, undefined) -> filename:join(Dir, <<"media.json">>);
+index_path(Dir, _) -> filename:join(Dir, <<"media.json.enc">>).
+
+preserve(Path, Saved, undefined) ->
+    case file:make_link(Path, Saved) of
+        ok -> ok;
+        {error, Why} when Why =:= exdev; Why =:= enotsup; Why =:= eperm; Why =:= emlink ->
+            {ok, Size} = file:copy(Path, Saved),
+            Size = filelib:file_size(Path),
+            ok;
+        {error, Reason} -> error(Reason)
+    end;
+preserve(Path, Saved, Password) ->
+    {ok, Saved} = backup_file_crypto:password_encrypt(Path, Saved, Password),
+    ok.
+
+%% Verify the entire set before changing any paths. A restore may be
+%% repeated after interruption. Never remove a subsequent, unrelated edit.
+-spec rollback(map(), binary() | undefined, z:context()) -> ok | {error, atom()}.
+rollback(Rollback, Password, C) ->
+    try
+        #{<<"directory">> := Generation, <<"hash">> := Digest} = Rollback,
+        Dir = rollback_dir(Generation, C),
+        Index = index_path(Dir, Password),
+        ok = verify_saved(Index, Digest),
+        Entries = backup_file_crypto:with_plaintext(Index, Password, fun(File) ->
+            {ok, Json} = file:read_file(File),
+            z_json:decode(Json)
+        end),
+        Root = z_path:media_archive(C),
+        Actions = lists:map(fun(Entry) -> undo_action(Entry, Root, Dir, Password) end, Entries),
+        lists:foreach(fun
+            (skip) -> ok;
+            ({remove, Name}) -> ok = file:delete(checked_path(Root, Name));
+            ({restore, Name, Saved}) ->
+                Path = checked_path(Root, Name),
+                ok = filelib:ensure_dir(Path),
+                backup_file_crypto:with_plaintext(Saved, Password, fun(File) -> publish_across_devices(File, Path) end)
+        end, Actions)
+    catch
+        error:media_changed -> {error, media_changed};
+        _:_ -> {error, incomplete}
+    end.
+
+undo_action(#{<<"path">> := Name, <<"incoming">> := Incoming} = Entry, Root, Dir, Password) ->
+    Path = checked_path(Root, Name),
+    Current = case file:read_link_info(Path) of
+        {ok, #file_info{type = regular}} ->
+            {ok, Hash} = z_crypto:hex_sha2_file(Path),
+            Hash;
+        {error, enoent} -> absent;
+        _ -> error(media_changed)
+    end,
+    case maps:find(<<"saved">>, Entry) of
+        error when Current =:= absent -> skip;
+        error when Current =:= Incoming -> {remove, Name};
+        {ok, Current} -> skip;
+        {ok, Digest} when Current =:= Incoming; Current =:= absent ->
+            Saved = saved_path(Dir, Name),
+            {ok, #file_info{type = regular}} = file:read_link_info(Saved),
+            ok = backup_file_crypto:with_plaintext(Saved, Password, fun(File) -> verify_saved(File, Digest) end),
+            {restore, Name, Saved};
+        _ -> error(media_changed)
+    end.
+
+verify_saved(File, Hash) ->
+    {ok, #file_info{type = regular}} = file:read_link_info(File),
+    {ok, Hash} = z_crypto:hex_sha2_file(File),
+    ok.
+
+rollback_dir(Generation, C) when is_binary(Generation) ->
+    match = re:run(Generation, <<"^rollback-[a-z]{24}\\z">>, [{capture, none}]),
+    Dir = filename:join(backup_create:dir(C), Generation),
+    {ok, #file_info{type = directory}} = file:read_link_info(Dir),
+    Dir.
+
+-spec discard(binary(), z:context()) -> ok.
+discard(Generation, C) ->
+    try
+        ok = file:del_dir_r(rollback_dir(Generation, C))
+    catch _:_ ->
+        ?LOG_WARNING(#{text => <<"Could not remove previous transfer safety backup">>}),
+        ok
     end.

@@ -22,7 +22,7 @@
 -export([
     make_backup/4,
     transfer_snapshot/3,
-    safety_backup/2,
+    safety_backup/3,
 
     dir/1,
     pg_passfile/2,
@@ -57,13 +57,43 @@ transfer_snapshot(Name, Mode, Context) ->
         #{database => Database, media => References}
     end, Context).
 
-%% A normal backup can fall back to database-only. A copy must stop instead.
--spec safety_backup(binary(), z:context()) -> ok.
-safety_backup(Name, Context) ->
-    {ok, #{files := _} = Files} = do_backup_process(Name, safety, Context),
-    {ok, Saved} = maybe_encrypt_files({ok, Files}, Context),
-    {ok, _} = register_backup_in_admin_file(calendar:universal_time(), Name, {ok, Saved}, Context),
-    ok.
+%% Prepare a complete generation before switching the index. A failed
+%% snapshot must leave the previous database and its media undo log paired.
+-spec safety_backup(binary(), [backup_transfer_media:incoming()], z:context()) -> ok.
+safety_backup(Name, Incoming, Context) ->
+    Generation = <<"rollback-", (z_ids:identifier(24))/binary>>,
+    Path = filename:join(dir(Context), Generation),
+    ok = file:make_dir(Path),
+    Previous = maps:get(Name, read_admin_file(Context), #{}),
+    try
+        ok = file:change_mode(Path, 8#700),
+        Base = filename:join(Generation, Name),
+        {ok, Files} = do_backup_process(Base, false, Context),
+        {ok, Saved} = maybe_encrypt_files({ok, Files}, Context),
+        Password = case backup_file_crypto:is_encrypted(maps:get(database, Saved)) of
+            true -> backup_config:encrypt_password(Context);
+            false -> undefined
+        end,
+        Hash = backup_transfer_media:protect(Incoming, Path, Password, Context),
+        Rollback = #{<<"directory">> => Generation, <<"hash">> => Hash},
+        {ok, _} = register_backup_in_admin_file(calendar:universal_time(), Name,
+            {ok, Saved#{media_rollback => Rollback}}, Context)
+    catch Class:Reason:Stack ->
+        file:del_dir_r(Path),
+        erlang:raise(Class, Reason, Stack)
+    end,
+    case Previous of
+        #{<<"media_rollback">> := #{<<"directory">> := Old}} ->
+            backup_transfer_media:discard(Old, Context);
+        #{<<"database">> := _} ->
+            % Retire the pre-upgrade safety backup only after the new index is live.
+            lists:foreach(fun(F) ->
+                maybe_delete_file(F, Context),
+                maybe_delete_file(<<F/binary, ".enc">>, Context)
+            end, [<<Name/binary, ".sql.gz">>, <<Name/binary, ".tar.gz">>,
+                  <<"config-", Name/binary, ".tar.gz">>]);
+        _ -> ok
+    end.
 
 %% @doc Return and ensure the backup directory
 dir(Context) ->
@@ -104,12 +134,7 @@ do_backup_process(Name, IsFullBackup, Context) ->
     end.
 
 do_backup_process_1(Name, IsFullBackup, Context) ->
-    %% A transfer can overwrite local files even with an external filestore.
-    IsFilesBackup = case IsFullBackup of
-        safety -> true;
-        true -> not backup_config:stores_media_remotely(Context);
-        false -> false
-    end,
+    IsFilesBackup = IsFullBackup andalso not backup_config:stores_media_remotely(Context),
     case command_configuration() of
         {ok, Cmds} ->
             ?LOG_INFO(#{
@@ -217,9 +242,9 @@ maybe_encrypt_files({ok, Files}, Context) ->
                                                       FileOrHash;
                                                   false ->
                                                       FullName = filename:join(Dir, FileOrHash),
-                                                      {ok, FullNameEnc} = backup_file_crypto:password_encrypt(FullName, Password),
+                                                      {ok, _} = backup_file_crypto:password_encrypt(FullName, Password),
                                                       ok = file:delete(FullName),
-                                                      filename:basename(FullNameEnc)
+                                                      <<FileOrHash/binary, ".enc">>
                                               end
                                       end,
                                       Files),
@@ -246,8 +271,12 @@ is_hash(_) -> false.
 
 register_backup_in_admin_file(DT, Name, {ok, Files}, Context) ->
     F = fun(Data) ->
+        Extra = case maps:find(media_rollback, Files) of
+            {ok, Rollback} -> #{<<"media_rollback">> => Rollback};
+            error -> #{}
+        end,
         Data1 = Data#{
-            Name => #{
+            Name => Extra#{
                 <<"timestamp">> => z_datetime:datetime_to_timestamp(DT),
 
                 <<"database">> => maps:get(database, Files),
@@ -373,8 +402,10 @@ write_admin_file(Data, Context) ->
     JSON = z_json:encode(Data),
     case file:write_file(FilenameTmp, JSON) of
         ok ->
-            file:rename(FilenameTmp, Filename),
-            {ok, Data};
+            case file:rename(FilenameTmp, Filename) of
+                ok -> {ok, Data};
+                {error, _} = Error -> Error
+            end;
         {error, _} = Error ->
             Error
     end.
@@ -539,7 +570,11 @@ archive_config(Name, Context) ->
 
     %% Create the tarball.
     Dir = dir(Context),
-    ArchiveName = <<"config-", Name/binary,  ".tar.gz">>,
+    ConfigName = <<"config-", (filename:basename(Name))/binary, ".tar.gz">>,
+    ArchiveName = case filename:dirname(Name) of
+        <<".">> -> ConfigName;
+        Subdir -> filename:join(Subdir, ConfigName)
+    end,
     FileList = ConfigFileList ++ SecurityFileList,
 
     ConfigArchiveName = filename:join([Dir, ArchiveName]),

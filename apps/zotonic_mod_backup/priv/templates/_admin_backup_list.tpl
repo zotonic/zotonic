@@ -57,7 +57,10 @@
                             <span class="text-muted">– {_ weekly backup _}</span>
                         {% endif %}
 
-                        {% if is_filestore_enabled %}
+                        {% if backup.is_transfer_rollback %}
+                            <span class="label label-info">{_ Local transfer recovery _}</span>
+                            <p class="help-block">{_ Includes only media changes from the transfer. Keep the local archive and backup directory together for recovery. _}</p>
+                        {% elseif is_filestore_enabled %}
                             <br>
                             {% if backup.is_filestore_uploaded %}
                                 <span class="label label-success">

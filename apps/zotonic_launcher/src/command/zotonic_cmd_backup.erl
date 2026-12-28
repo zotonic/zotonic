@@ -279,6 +279,7 @@ transfer("pull", Site, Mode, Security) ->
     io:format("Source: https://~s~nDestination: ~s (~p, ~p)~n"
               "Only import trusted SQL. This replaces the database (including users) and replaces changed media.~n"
               "Matching local originals and stored previews are reused. Missing or changed files download in parallel. Generated images are recreated on demand.~n"
+              "The destination safety backup covers changed media only. Keep an independent full backup.~n"
               "Remote files stay in place. Destination environment and configuration files stay local.~n",
               [Source, Destination, Site, Environment]),
     case Mode of
