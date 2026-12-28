@@ -330,16 +330,27 @@ by_name(Name, Context) ->
 -spec for_path(Path, Context) -> undefined | #filestore_credentials{} when
     Path :: binary(), Context :: z:context().
 for_path(Path, Context) ->
-    S = settings(Context),
     case Path of
         <<"backup/", _/binary>> ->
-            case maps:get(<<"backup">>, S) of
-                ?LOCAL -> undefined;
-                ?LEGACY when not is_map_key(<<"legacy_backup_id">>, S) -> legacy(Context);
-                Name -> backup_credentials(resolve(Name, S, Context), S)
-            end;
+            backup_destination(z_context:get(backup_filestore_root, Context), Context);
         _ ->
+            S = settings(Context),
             media_credentials(resolve(maps:get(<<"media">>, S), S, Context))
+    end.
+
+%% Resolve permissions and credentials anew for each part, but never redirect
+%% a running publication to a new default or to a parent of a removed root.
+backup_destination({Service, Root}, Context) ->
+    case for_url(Service, Root, Context) of
+        #filestore_credentials{service_url = Root} = Cred -> Cred;
+        _ -> undefined
+    end;
+backup_destination(undefined, Context) ->
+    S = settings(Context),
+    case maps:get(<<"backup">>, S) of
+        ?LOCAL -> undefined;
+        ?LEGACY when not is_map_key(<<"legacy_backup_id">>, S) -> legacy(Context);
+        Name -> backup_credentials(resolve(Name, S, Context), S)
     end.
 
 resolve(?LOCAL, _, _) -> undefined;

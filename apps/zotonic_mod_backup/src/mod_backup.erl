@@ -866,7 +866,7 @@ handle_call({transfer, _}, _, State) ->
     {reply, {error, in_progress}, State};
 
 %% @doc Start a backup
-handle_call({start_backup, IsFullBackup}, _From, #state{ backup_pid = undefined, is_env_backup = false } = State) ->
+handle_call({start_backup, IsFullBackup}, _From, #state{ backup_pid = undefined, upload_pid = undefined, is_env_backup = false } = State) ->
     Now = calendar:universal_time(),
     Context = State#state.context,
     Pid = do_backup(Now, name(Context), IsFullBackup, Context),
@@ -1115,122 +1115,12 @@ maybe_filestore_upload(State) ->
     State.
 
 do_upload(Name, Backup, Context) ->
-    z_proc:spawn_link_md(
-        fun() ->
-            Location = backup_location(Context),
-            case upload_database(Backup, Context) of
-                ok ->
-                    case upload_config(Backup, Context) of
-                        ok ->
-                            F = fun(Data) ->
-                                Bck = maps:get(Name, Data),
-                                Data#{
-                                    Name => Bck#{
-                                        <<"filestore_location">> => Location,
-                                        <<"is_filestore_uploaded">> => true
-                                    }
-                                }
-                            end,
-                            Data = F(backup_create:read_admin_file(Context)),
-                            RemoteAdminFile = <<"backup/backup.json">>,
-                            case upload_index(RemoteAdminFile, Data, Location, Context) of
-                                ok ->
-                                    {ok, _} = backup_create:update_admin_file(F, Context),
-                                    ?LOG_INFO(#{
-                                        text => <<"Backup uploaded database and config file to filestore">>,
-                                        in => zotonic_mod_backup,
-                                        result => ok,
-                                        name => Name
-                                    }),
-                                    ok;
-                                {error, Reason} = Error ->
-                                    ?LOG_ERROR(#{
-                                        text => <<"Backup error uploading backup.json to filestore">>,
-                                        in => zotonic_mod_backup,
-                                        result => error,
-                                        reason => Reason,
-                                        remote => RemoteAdminFile
-                                    }),
-                                    Error
-                            end;
-                        {error, Reason} = Error ->
-                            ?LOG_ERROR(#{
-                                text => <<"Backup error uploading config file to filestore">>,
-                                in => zotonic_mod_backup,
-                                result => error,
-                                reason => Reason,
-                                local => maps:get(<<"config_files">>, Backup)
-                            }),
-                            Error
-                    end;
-                {error, Reason} = Error ->
-                    ?LOG_ERROR(#{
-                        text => <<"Backup error uploading database file to filestore">>,
-                        in => zotonic_mod_backup,
-                        result => error,
-                        reason => Reason,
-                        local => maps:get(<<"database">>, Backup)
-                    }),
-                    Error;
-                undefined ->
-                    ?LOG_INFO(#{
-                        text => <<"Backup not uploading database file to filestore">>,
-                        in => zotonic_mod_backup,
-                        result => error,
-                        reason => no_filestore
-                    })
-            end
-        end).
-
-%% Keep the local safety copy out of the index used by standby sites.
-%% Older indexes have no location tag and belong to the legacy store.
-backup_location(Context) ->
-    case z_notifier:first(#filestore_credentials_lookup{path = <<"backup/backup.json">>}, Context) of
-        {ok, #filestore_credentials{credentials = #{backup_location := Id}}} -> Id;
-        _ -> <<"legacy">>
-    end.
-
-upload_index(Remote, Data, Location, Context) ->
-    Safety = safety_backup_name(Context),
-    Index = maps:filter(fun(Name, Entry) ->
-        Name =/= Safety andalso maps:get(<<"is_filestore_uploaded">>, Entry, false)
-            andalso maps:get(<<"filestore_location">>, Entry, <<"legacy">>) =:= Location
-    end, Data),
-    Local = z_tempfile:new(".json"),
-    try
-        ok = file:write_file(Local, z_json:encode(Index)),
-        z_notifier:first(#filestore_request{action = upload, remote = Remote, local = Local}, Context)
-    after
-        file:delete(Local)
-    end.
-
-upload_database(#{ <<"database">> := Db }, Context) when is_binary(Db), Db =/= <<>> ->
-    RemoteDbFile = <<"backup/", Db/binary>>,
-    LocalDbFile = filename:join(backup_create:dir(Context), Db),
-    z_notifier:first(
-        #filestore_request{
-            action = upload,
-            remote = RemoteDbFile,
-            local = LocalDbFile
-        }, Context);
-upload_database(#{}, _Context) ->
-    ok.
-
-%% A dedicated backup location can also hold archives of locally stored media.
-upload_config(Backup, Context) ->
-    case upload_part(maps:get(<<"config_files">>, Backup, undefined), Context) of
-        ok -> upload_part(maps:get(<<"files">>, Backup, undefined), Context);
-        Error -> Error
-    end.
-
-upload_part(File, Context) when is_binary(File), File =/= <<>> ->
-    z_notifier:first(#filestore_request{
-        action = upload,
-        remote = <<"backup/", File/binary>>,
-        local = filename:join(backup_create:dir(Context), File)
-    }, Context);
-upload_part(_, _) ->
-    ok.
+    z_proc:spawn_link_md(fun() ->
+        case backup_filestore:publish(Name, Backup, Context) of
+            ok -> ok;
+            {error, Reason} -> exit(Reason)
+        end
+    end).
 
 maybe_filestore_download(#state{ context = Context } = State) ->
     case backup_config:is_filestore_enabled(Context) of
@@ -1497,6 +1387,10 @@ is_backup_time(Now, Timezone) ->
 
 -ifdef(TEST).
 -include_lib("eunit/include/eunit.hrl").
+
+manual_backup_during_upload_test() ->
+    State = #state{upload_pid = self()},
+    ?assertEqual({reply, {error, in_progress}, State}, handle_call({start_backup, true}, self(), State)).
 
 is_backup_time_test() ->
     Date = {2026, 11, 26},
