@@ -271,8 +271,10 @@ restore_backup(Backup, Options, Context) when is_map(Backup) ->
 restore_backup_do(Backup, Options, Context) ->
     jobs:run(zotonic_singular_job, fun() ->
         case Backup of
+            #{<<"standby_directory">> := _} ->
+                restore_verified(Backup, Options, Context);
             #{<<"media_rollback">> := _} ->
-                restore_safety_backup(Backup, Options, Context);
+                restore_verified(Backup, Options, Context);
             _ ->
                 restore_selected(Backup, Options, Context)
         end
@@ -288,31 +290,35 @@ restore_selected(Backup, Options, Context) ->
 
 %% Validate requested backup components before removing any new media.
 %% Decrypted files never outlive the recovery attempt.
-restore_safety_backup(Backup, Options, Context) ->
+restore_verified(Backup, Options, Context) ->
     Password = case maps:get(<<"is_encrypted">>, Backup, false) of
         true -> backup_config:encrypt_password(Context);
         false -> undefined
     end,
-    Parts = [{<<"database">>, <<"database_hash">>, [database]},
+    Media = case maps:get(<<"files">>, Backup, undefined) of
+        Name when is_binary(Name), Name =/= <<>> -> [{<<"files">>, <<"files_hash">>, [files]}];
+        _ -> []
+    end,
+    Parts = Media ++ [{<<"database">>, <<"database_hash">>, [database]},
              {<<"config_files">>, <<"config_files_hash">>, [config, security]}],
     Selected = [{Key, Hash} || {Key, Hash, Opts} <- Parts,
         lists:any(fun(Opt) -> proplists:get_bool(Opt, Options) end, Opts)],
     try
-        with_safety_files(Selected, Backup, Password, Options, Context)
+        with_verified_files(Selected, Backup, Password, Options, Context)
     catch
         _:_ -> {error, incomplete}
     end.
 
-with_safety_files([], Backup, _, Options, Context) ->
+with_verified_files([], Backup, _, Options, Context) ->
     restore_selected(Backup, Options, Context);
-with_safety_files([{Key, HashKey}|Rest], Backup, Password, Options, Context) ->
-    File = maps:get(Key, Backup),
+with_verified_files([{Key, HashKey}|Rest], Backup, Password, Options, Context) ->
+    File = backup_filestore:local_file(Backup, maps:get(Key, Backup)),
     Hash = maps:get(HashKey, Backup),
     Path = filename:join(backup_create:dir(Context), File),
     backup_file_crypto:with_plaintext(Path, Password, fun(Plain) ->
         {ok, Hash} = z_crypto:hex_sha2_file(Plain),
         Relative = filename:join(filename:dirname(File), filename:basename(Plain)),
-        with_safety_files(Rest, Backup#{Key := Relative}, Password, Options, Context)
+        with_verified_files(Rest, Backup#{Key := Relative}, Password, Options, Context)
     end).
 
 steps([], _Backup, _Options, _Context) ->
@@ -786,6 +792,7 @@ unzip_loop(_Z, Acc, {finished, Output}, _MaxLength) ->
 newest_backup(BackupStatus) ->
     {Newest, _} = maps:fold(
         fun
+            (_, #{<<"media_rollback">> := _}, Acc) -> Acc;
             (_Name, #{ <<"timestamp">> := Tm } = Status, {_, Newest}) when Tm > Newest ->
                 {Status, Tm};
             (_Name, _, Acc) ->
@@ -812,3 +819,13 @@ is_file_missing(<<>>, _Context) ->
 is_file_missing(Filename, Context) ->
     LocalFile = filename:join(backup_create:dir(Context), Filename),
     (not filelib:is_regular(LocalFile)) orelse filelib:file_size(LocalFile) =:= 0.
+
+-ifdef(TEST).
+-include_lib("eunit/include/eunit.hrl").
+
+newest_excludes_safety_test() ->
+    Regular = #{<<"timestamp">> => 1},
+    Safety = #{<<"timestamp">> => 2, <<"media_rollback">> => #{}},
+    ?assertEqual(Regular, newest_backup(#{backup => Regular, safety => Safety})),
+    ?assertEqual(undefined, newest_backup(#{safety => Safety})).
+-endif.

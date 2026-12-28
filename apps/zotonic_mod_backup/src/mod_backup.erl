@@ -124,8 +124,11 @@ If a site’s environment is set to `backup` then the site will start in a speci
 modules, `mod_filestore` and `mod_backup` are started.
 
 If there is a working filestore configuration then the backup module will start polling for new backups uploaded to the
-filestore. Any newly found backups are downloaded to the local file system. After all backup files are downloaded, then
-for the newest backup:
+filestore. Each publication uses one storage root even when the default changes.
+The standby needs the original encryption password to verify encrypted backups.
+It verifies every component before switching its local index. Missing files, missing
+checksums or a wrong password leave the previous generation available. The standby
+then restores the newest verified backup.
 
 *   the database backup will be imported; and
 *   the configuration files in the `priv/` and `priv/config.d/` overwritten with the config files from the backup; and
@@ -492,7 +495,6 @@ This module handles the following notifier callbacks:
 
 
 -include_lib("zotonic_core/include/zotonic.hrl").
--include_lib("zotonic_core/include/zotonic_file.hrl").
 -include_lib("zotonic_mod_admin/include/admin_menu.hrl").
 
 -include("backup.hrl").
@@ -657,7 +659,7 @@ file_exists(File, Context) ->
         #{
             <<"database">> := DatabaseDump,
             <<"files">> := FilesTar
-        } ->
+        } = Entry ->
             if
                 File =:= DatabaseDump ->
                     ?LOG_INFO(#{
@@ -667,7 +669,7 @@ file_exists(File, Context) ->
                         backup => Root,
                         file => File
                     }),
-                    {true, filename:join([backup_create:dir(Context), DatabaseDump])};
+                    {true, filename:join(backup_create:dir(Context), backup_filestore:local_file(Entry, DatabaseDump))};
                 File =:= FilesTar ->
                     ?LOG_INFO(#{
                         text => <<"Download of files backup requested">>,
@@ -676,7 +678,7 @@ file_exists(File, Context) ->
                         backup => Root,
                         file => File
                     }),
-                    {true, filename:join([backup_create:dir(Context), FilesTar])};
+                    {true, filename:join(backup_create:dir(Context), backup_filestore:local_file(Entry, FilesTar))};
                 true ->
                     false
             end
@@ -995,8 +997,6 @@ handle_info({'EXIT', Pid, Reason}, #state{ upload_pid = Pid } = State) ->
     {noreply, State1};
 
 handle_info({'EXIT', Pid, normal}, #state{ download_pid = Pid } = State) ->
-    %% TODO: check if new database dump has been downloaded, if so, then
-    %% import this as in our schema.
     State1 = State#state{
         download_pid = undefined,
         download_start = undefined
@@ -1048,13 +1048,7 @@ maybe_daily_dump(IsFullBackup, State) ->
     {Date, _} = z_datetime:to_local(Now, Timezone),
     case is_backup_time(Now, Timezone) of
         true ->
-            Ts = lists:map(
-                fun(#{ timestamp := T }) -> z_datetime:to_local(T, Timezone) end,
-                list_backup_files(Context)),
-            DoStart = case Ts of
-                [] -> true;
-                _ -> lists:max(Ts) < {Date, {0,0,0}}
-            end,
+            DoStart = daily_due(Date, Timezone, list_backup_files(Context)),
             case DoStart of
                 true ->
                     Pid = do_backup(Now, name(Context), IsFullBackup, true, Context),
@@ -1068,6 +1062,12 @@ maybe_daily_dump(IsFullBackup, State) ->
         false ->
             State
     end.
+
+daily_due(Date, Timezone, Backups) ->
+    not lists:any(fun
+        (#{is_transfer_rollback := true}) -> false;
+        (#{timestamp := T}) -> z_datetime:to_local(T, Timezone) >= {Date, {0,0,0}}
+    end, Backups).
 
 safety_backup_name(Context) ->
     <<(atom_to_binary(z_context:site(Context)))/binary, "-before-transfer">>.
@@ -1137,160 +1137,18 @@ maybe_filestore_download(#state{ context = Context } = State) ->
 
 
 do_download(Context) ->
-    z_proc:spawn_link_md(
-        fun() ->
-            RemoteAdminFile = <<"backup/backup.json">>,
-            LocalAdminFile = filename:join(backup_create:dir(Context), "backup.json"),
-            LocalAdminFileTmp = filename:join(backup_create:dir(Context), "backup.json.tmp"),
-            case z_notifier:first(
-                #filestore_request{
-                    action = download,
-                    remote = RemoteAdminFile,
-                    local = LocalAdminFileTmp
-                }, Context)
-            of
-                ok ->
-                    case backup_create:read_json_file(LocalAdminFileTmp) of
-                        {ok, NewData} ->
-                            CurrentData = backup_create:read_admin_file(Context),
-                            maps:foreach(
-                                fun(Name, NewStatus) ->
-                                    IsChanged = case maps:get(Name, CurrentData, undefined) of
-                                        undefined ->
-                                            true;
-                                        CurrentStatus when NewStatus =:= CurrentStatus ->
-                                            % Not changed - try re-downloading missing files
-                                            backup_restore:is_file_missing(maps:get(<<"database">>, NewStatus, undefined), Context)
-                                            orelse backup_restore:is_file_missing(maps:get(<<"config_files">>, NewStatus, undefined), Context)
-                                            orelse backup_restore:is_file_missing(maps:get(<<"files">>, NewStatus, undefined), Context);
-                                        _ ->
-                                            % New - download all files
-                                            true
-                                    end,
-                                    if
-                                        IsChanged ->
-                                            try_download_file(
-                                                maps:get(<<"database">>, NewStatus, undefined),
-                                                maps:get(<<"database_hash">>, NewStatus, undefined),
-                                                Context),
-                                            try_download_file(
-                                                maps:get(<<"config_files">>, NewStatus, undefined),
-                                                maps:get(<<"config_files_hash">>, NewStatus, undefined),
-                                                Context),
-                                            try_download_file(
-                                                maps:get(<<"files">>, NewStatus, undefined),
-                                                maps:get(<<"files_hash">>, NewStatus, undefined),
-                                                Context);
-                                        true ->
-                                            ok
-                                    end
-                                end,
-                                NewData),
-                            jobs:run(?CONFIG_UPDATE_JOB,
-                                fun() ->
-                                    _ = file:delete(LocalAdminFile),
-                                    ok = file:rename(LocalAdminFileTmp, LocalAdminFile)
-                                end),
-                            z_proc:spawn_md(
-                                fun() ->
-                                    z_sites_config:maybe_set_backup_env(Context),
-                                    Options = [ database, files, security, config ],
-                                    backup_restore:restore_newest_backup(Options, Context)
-                                end),
-                            ok;
-                        {error, Reason} = Error ->
-                            ?LOG_ERROR(#{
-                                text => <<"Backup error reading downloaded backup.json temp file">>,
-                                in => zotonic_mod_backup,
-                                result => error,
-                                reason => Reason,
-                                remote => RemoteAdminFile,
-                                local => LocalAdminFileTmp
-                            }),
-                            Error
-                    end;
-                {error, Reason} = Error ->
-                    ?LOG_ERROR(#{
-                        text => <<"Backup error downloading backup.json file from filestore">>,
-                        in => zotonic_mod_backup,
-                        result => error,
-                        reason => Reason,
-                        remote => RemoteAdminFile,
-                        local => LocalAdminFileTmp
-                    }),
-                    file:delete(LocalAdminFileTmp),
-                    Error;
-                undefined ->
-                    ok
-            end
-        end).
-
-%% @doc If a filename is given, then download that file from the filestore.
-try_download_file(undefined, _Hash, _Context) ->
-    ok;
-try_download_file(<<>>, _Hash, _Context) ->
-    ok;
-try_download_file(Filename, Hash, Context) ->
-    RemoteFile = <<"backup/", Filename/binary>>,
-    LocalFileTmp = filename:join(backup_create:dir(Context), <<Filename/binary, ".tmp">>),
-    LocalFile = filename:join(backup_create:dir(Context), Filename),
-    case z_notifier:first(
-        #filestore_request{
-            action = download,
-            remote = RemoteFile,
-            local = LocalFileTmp
-        }, Context)
-    of
-        ok ->
-            case z_crypto:hex_sha2_file(LocalFileTmp) of
-                {ok, TmpHash} when Hash =:= TmpHash; Hash =:= undefined ->
-                    ok = file:rename(LocalFileTmp, LocalFile),
-                    ?LOG_INFO(#{
-                        text => <<"Backup downloaded file from filestore">>,
-                        in => zotonic_mod_backup,
-                        result => ok,
-                        remote => RemoteFile,
-                        local => LocalFile
-                    }),
-                    ok;
-                {ok, TmpHash} ->
-                    ?LOG_ERROR(#{
-                        text => <<"Backup error, hash mismatch for downloaded file">>,
-                        in => zotonic_mod_backup,
-                        result => error,
-                        reason => hash,
-                        remote => RemoteFile,
-                        local => LocalFileTmp,
-                        remote_hash => Hash,
-                        local_hash => TmpHash
-                    }),
-                    file:delete(LocalFileTmp),
-                    {error, hash};
-                {error, Reason} = Error ->
-                    ?LOG_ERROR(#{
-                        text => <<"Backup error calculating hash for downloaed file">>,
-                        in => zotonic_mod_backup,
-                        result => error,
-                        reason => Reason,
-                        remote => RemoteFile,
-                        local => LocalFileTmp
-                    }),
-                    file:delete(LocalFileTmp),
-                    Error
-            end;
-        {error, Reason} = Error ->
-            ?LOG_ERROR(#{
-                text => <<"Backup error downloading file from filestore">>,
-                in => zotonic_mod_backup,
-                result => error,
-                reason => Reason,
-                remote => RemoteFile,
-                local => LocalFileTmp
-            }),
-            file:delete(LocalFileTmp),
-            Error
-    end.
-
+    z_proc:spawn_link_md(fun() ->
+        case backup_filestore:download(Context) of
+            ok ->
+                z_sites_config:maybe_set_backup_env(Context),
+                Options = [database, files, security, config],
+                case backup_restore:restore_newest_backup(Options, Context) of
+                    ok -> ok;
+                    {error, Reason} -> exit(Reason)
+                end;
+            {error, Reason} -> exit(Reason)
+        end
+    end).
 
 %% @doc Start a backup and return the pid of the backup process, whilst linking to the process.
 do_backup(DT, Name, IsFullBackup, Context) ->
@@ -1387,6 +1245,12 @@ is_backup_time(Now, Timezone) ->
 
 -ifdef(TEST).
 -include_lib("eunit/include/eunit.hrl").
+
+safety_backup_does_not_replace_daily_test() ->
+    Date = {2026, 12, 1},
+    Safety = #{timestamp => {Date, {2,0,0}}, is_transfer_rollback => true},
+    ?assert(daily_due(Date, <<"UTC">>, [Safety])),
+    ?assertNot(daily_due(Date, <<"UTC">>, [Safety, Safety#{is_transfer_rollback := false}])).
 
 manual_backup_during_upload_test() ->
     State = #state{upload_pid = self()},
