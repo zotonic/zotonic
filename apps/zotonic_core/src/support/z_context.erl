@@ -226,7 +226,7 @@ set_default_language_tz(Context) ->
         F = fun() ->
             {z_language:enabled_languages(Context), tz_config(Context)}
         end,
-        {DefaultLangs, TzConfig} = z_depcache:memo(F, default_language_tz, ?DAY, [config], Context),
+        {DefaultLangs, TzConfig} = m_config:memo(F, default_language_tz, ?DAY, Context),
         Context#context{
             language = DefaultLangs,
             tz = TzConfig
@@ -1679,7 +1679,7 @@ hsts_header(Context) ->
                 HSTS = iolist_to_binary([ <<"max-age=">>, z_convert:to_binary(MaxAge), Options ]),
                 {<<"strict-transport-security">>, HSTS}
             end,
-            z_depcache:memo(F, hsts_header, ?DAY, [config], Context);
+            m_config:memo(F, hsts_header, ?DAY, Context);
         false ->
             undefined
     end.

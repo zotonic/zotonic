@@ -126,6 +126,9 @@ shared cache. After replacing configuration with direct SQL, call
 outer commit invalidates the shared configuration cache once before sending
 change notifications. Rolling back discards the pending invalidation and events.
 
+Use `m_config:memo/4` for values derived from site configuration. It skips
+shared caching in transactions and expires derived values with the configuration.
+
 m_config uses z_notifier to broadcast events when values are changed or deleted:
 
 
@@ -167,6 +170,7 @@ Available Model API Paths
     m_get/3,
     all/1,
     uncached/1,
+    memo/4,
     get/2,
     get/3,
     get_value/3,
@@ -188,6 +192,7 @@ Available Model API Paths
 ]).
 
 -include_lib("zotonic.hrl").
+-include_lib("depcache/include/depcache.hrl").
 
 %% @doc Fetch the value for the key from a model source
 -spec m_get( list(), zotonic_model:opt_msg(), z:context()) -> zotonic_model:return().
@@ -217,7 +222,11 @@ all(#context{dbc = undefined} = Context) ->
 all(Context) ->
     case transaction_cache(all, Context) of
         {ok, Cs} -> Cs;
-        undefined -> load_all(Context)
+        undefined ->
+            case load_all(Context) of
+                undefined -> [];
+                Cs -> Cs
+            end
     end.
 
 %% Capture the generation before starting the query. A delayed reader can
@@ -228,31 +237,63 @@ cache_key(Context) ->
         config_generation, ?DAY, [config], Context),
     {config, Generation}.
 
+%% @doc Cache a value derived solely from site configuration. Even a warm
+%% derived value can depend on a key changed by the current transaction.
+-spec memo(Fun, Key, MaxAge, Context) -> Value when
+    Fun :: fun(() -> Value),
+    Key :: term(),
+    MaxAge :: non_neg_integer(),
+    Context :: z:context(),
+    Value :: term().
+memo(Fun, Key, MaxAge, #context{dbc = undefined} = Context) ->
+    {config, Gen} = CacheKey = cache_key(Context),
+    Compute = fun() ->
+        Value = Fun(),
+        case z_depcache:get(config_generation, Context) of
+            {ok, Gen} -> Value;
+            _ -> #memo{value = Value, max_age = 0}
+        end
+    end,
+    z_depcache:memo(Compute, {CacheKey, Key}, MaxAge, [config], Context);
+memo(Fun, _, _, _) ->
+    Fun().
+
 cached_all(CacheKey, Context) ->
     case z_depcache:get(CacheKey, Context) of
         {ok, Cs} -> Cs;
         undefined ->
-            Cs = load_all(Context),
-            %% A flush during the SELECT makes this snapshot obsolete. The
-            %% generation in CacheKey also covers a flush during publication.
-            case cache_key(Context) of
-                CacheKey -> z_depcache:set(CacheKey, Cs, ?DAY, [config], Context);
-                _ -> ok
-            end,
-            Cs
+            case load_all(Context) of
+                undefined ->
+                    %% Retire this generation so a surrounding memo/4 cannot
+                    %% publish a fallback computed from a failed read.
+                    z_depcache:flush(config_generation, Context),
+                    [];
+                Cs ->
+                    case cache_key(Context) of
+                        CacheKey -> z_depcache:set(CacheKey, Cs, ?DAY, [config], Context);
+                        _ -> ok
+                    end,
+                    Cs
+            end
     end.
 
+%% An empty table is cacheable. An unavailable database or a missing table
+%% during installation must be retried on the next read.
 load_all(Context) ->
-    Rows = case z_db:has_connection(Context) of
+    case z_db:has_connection(Context) of
         true ->
-            try z_db:assoc_props("select * from config order by module, key", Context)
+            try
+                Rows = z_db:assoc_props("select * from config order by module, key", Context),
+                true = is_list(Rows),
+                Rows
+            of
+                Cs -> [{z_convert:to_atom(M), index_module(Group)}
+                    || {M, Group} <- z_utils:group_proplists(module, Cs)]
             catch
-                %% The config table might not exist yet during installation.
-                _:_ -> []
+                _:_ -> undefined
             end;
-        false -> []
-    end,
-    [{z_convert:to_atom(M), index_module(Cs)} || {M, Cs} <- z_utils:group_proplists(module, Rows)].
+        false -> undefined
+    end.
 
 index_module(Rows) ->
     [{z_convert:to_atom(K), set_is_secret(z_convert:to_binary(K), Vs)}

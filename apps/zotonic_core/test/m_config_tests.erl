@@ -157,6 +157,53 @@ transaction_cache_test() ->
 query_count() ->
     receive config_query -> 1 + query_count() after 0 -> 0 end.
 
+%% A failed read must neither cache an empty table nor persist a derived default.
+failed_read_test() ->
+    with_cache(fun(C) ->
+        ok = m_config:set_value(?MODULE, delayed, <<"present">>, C),
+        Reader = C#context{db = {z_context:db_pool(C), ?MODULE}},
+        lists:foreach(fun(Failure) ->
+            ok = z_depcache:flush(config, C),
+            Failed = z_context:set(test_reader, Failure, Reader),
+            ?assertEqual(undefined, derived_value(Failed)),
+            ?assertEqual(<<"present">>, derived_value(C)),
+            ?assertEqual(<<"present">>, read(delayed, C))
+        end, [pool_full, query_error])
+    end).
+
+derived_value(C) ->
+    m_config:memo(fun() -> read(delayed, C) end, test_derived, 60, C).
+
+%% Check both a cold and a warm derived cache. Roll back all changes to the
+%% sandbox languages and verify the result from a different process.
+language_rollback_test() ->
+    with_cache(fun(C) ->
+        Before = z_language:acceptable_languages_map(C),
+        Code = case maps:is_key(<<"nl">>, Before) of true -> en; false -> nl end,
+        lists:foreach(fun(Warm) ->
+            ok = z_depcache:flush(config, C),
+            case Warm of
+                true -> ?assertEqual(Before, z_language:acceptable_languages_map(C));
+                false -> ok
+            end,
+            Result = z_db:transaction(fun(Tx) ->
+                ok = z_language:set_language_config([{Code, true}, {fr, editable}], Tx),
+                ?assertEqual([Code], z_language:enabled_languages(Tx)),
+                ?assertEqual([Code, fr], z_language:editable_languages(Tx)),
+                Map = z_language:acceptable_languages_map(Tx),
+                ?assert(maps:is_key(atom_to_binary(Code), Map)),
+                ?assertNotEqual(Before, Map),
+                {rollback, checked}
+            end, C),
+            ?assertEqual({rollback, checked}, Result),
+            Parent = self(),
+            Pid = spawn_link(fun() -> Parent ! {self(), z_language:acceptable_languages_map(C)} end),
+            receive {Pid, After} -> ?assertEqual(Before, After)
+            after 2000 -> error(reader_timeout)
+            end
+        end, [false, true])
+    end).
+
 %% Stop a real cache miss between SELECT and publication. The old reader
 %% can return the original snapshot, but must never overwrite the new one.
 late_refill_test() ->
@@ -179,10 +226,18 @@ late_refill_test() ->
 
 %% Instrument reads on the test connection. Release the pool slot before
 %% waiting for the writer so the test does not depend on pool capacity.
-pool_get_connection(C) -> z_db_pgsql:pool_get_connection(C).
+pool_get_connection(C) ->
+    case z_context:get(test_reader, C) of
+        pool_full -> {error, full};
+        query_error -> {ok, self()};
+        _ -> z_db_pgsql:pool_get_connection(C)
+    end.
+equery(Pid, _, _, _) when Pid =:= self() ->
+    error(transient_query_failure);
 equery(Pid, Sql, Args, Timeout) ->
     self() ! config_query,
     z_db_pgsql:equery(Pid, Sql, Args, Timeout).
+pool_return_connection(Pid, _) when Pid =:= self() -> ok;
 pool_return_connection(Pid, C) ->
     ok = z_db_pgsql:pool_return_connection(Pid, C),
     z_context:get(test_reader, C) ! {self(), selected},
