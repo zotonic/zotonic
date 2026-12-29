@@ -73,7 +73,7 @@
                 </form>
                 {% wire id="backup-pull" type="submit" postback=`backup_pull` delegate=`controller_admin_backup` %}
             {% else %}
-                <p>{_ To receive a site here, list trusted source hostnames in _} <code>backup_transfer_sources</code> {_ or use the command line. _}</p>
+                <p>{_ To copy or move a site to this server using Admin, add the trusted source site’s hostname to _} <code>backup_transfer_sources</code>. {_ You can also use the command line. _}</p>
             {% endif %}
         </details>
     </div>
