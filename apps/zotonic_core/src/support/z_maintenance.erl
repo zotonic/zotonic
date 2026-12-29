@@ -52,54 +52,54 @@ name(Site) -> z_utils:name_for_site(?MODULE, Site).
 site(#context{site = Site}) -> Site;
 site(Site) -> Site.
 
--spec state(Context) -> mode() when Context :: site_context().
-state(C) -> persistent_term:get({?MODULE, site(C)}, normal).
+-spec state(SiteOrContext) -> mode() when SiteOrContext :: site_context().
+state(SiteOrContext) -> persistent_term:get({?MODULE, site(SiteOrContext)}, normal).
 
--spec is_read_only(Context) -> boolean() when Context :: site_context().
-is_read_only(C) -> state(C) =/= normal.
+-spec is_read_only(SiteOrContext) -> boolean() when SiteOrContext :: site_context().
+is_read_only(SiteOrContext) -> state(SiteOrContext) =/= normal.
 
--spec is_offline(Context) -> boolean() when Context :: site_context().
-is_offline(C) -> state(C) =:= offline.
+-spec is_offline(SiteOrContext) -> boolean() when SiteOrContext :: site_context().
+is_offline(SiteOrContext) -> state(SiteOrContext) =:= offline.
 
 %% @doc Public status never includes a peer's transfer capability.
--spec status(Context) -> map() when Context :: site_context().
-status(C) -> call(status, C).
+-spec status(SiteOrContext) -> map() when SiteOrContext :: site_context().
+status(SiteOrContext) -> call(status, SiteOrContext).
 
-hold(Key, C) -> call({hold, Key}, C).
+hold(Key, SiteOrContext) -> call({hold, Key}, SiteOrContext).
 
 %% @doc Pause writes for the lifetime of the calling process. Only durable
 %% holds are saved when an operator changes manual maintenance meanwhile.
 %% The caller must stop its work if the maintenance server goes down.
--spec temporary_read_only(Reason, Context) -> {ok, reference()} | {error, busy} when
-    Reason :: binary(), Context :: site_context().
-temporary_read_only(Reason, C) ->
-    case call({temporary, Reason}, C) of
+-spec temporary_read_only(Reason, SiteOrContext) -> {ok, reference()} | {error, busy} when
+    Reason :: binary(), SiteOrContext :: site_context().
+temporary_read_only(Reason, SiteOrContext) ->
+    case call({temporary, Reason}, SiteOrContext) of
         {ok, Pid} -> {ok, monitor(process, Pid)};
         Error -> Error
     end.
 
 %% @doc End the caller's pause early, e.g. to report a refused operation.
--spec release_temporary(Context) -> ok when Context :: site_context().
-release_temporary(C) ->
-    call(release_temporary, C).
+-spec release_temporary(SiteOrContext) -> ok when SiteOrContext :: site_context().
+release_temporary(SiteOrContext) ->
+    call(release_temporary, SiteOrContext).
 
 %% Compare-and-swap prevents a stale completion from releasing a newer move.
--spec change(Key, Old, New, Context) -> result() when
+-spec change(Key, Old, New, SiteOrContext) -> result() when
     Key :: manual | transfer, Old :: map() | undefined, New :: map() | undefined,
-    Context :: site_context().
-change(Key, Old, New, C) ->
-    call({change, Key, Old, New}, C).
+    SiteOrContext :: site_context().
+change(Key, Old, New, SiteOrContext) ->
+    call({change, Key, Old, New}, SiteOrContext).
 
-call(Request, C) ->
-    gen_server:call(name(site(C)), Request, infinity).
+call(Request, SiteOrContext) ->
+    gen_server:call(name(site(SiteOrContext)), Request, infinity).
 
--spec enter(Options, Context) -> result() when Options :: map(), Context :: site_context().
-enter(#{mode := Mode} = Options, C) when Mode =:= read_only; Mode =:= offline ->
-    change(manual, hold(manual, C), Options#{since => erlang:system_time(second)}, C).
+-spec enter(Options, SiteOrContext) -> result() when Options :: map(), SiteOrContext :: site_context().
+enter(#{mode := Mode} = Options, SiteOrContext) when Mode =:= read_only; Mode =:= offline ->
+    change(manual, hold(manual, SiteOrContext), Options#{since => erlang:system_time(second)}, SiteOrContext).
 
--spec leave(manual, Context) -> result() when Context :: site_context().
-leave(manual, C) ->
-    change(manual, hold(manual, C), undefined, C).
+-spec leave(manual, SiteOrContext) -> result() when SiteOrContext :: site_context().
+leave(manual, SiteOrContext) ->
+    change(manual, hold(manual, SiteOrContext), undefined, SiteOrContext).
 
 cli(Site, Cmd, Reason, Timeout) ->
     case whereis(name(Site)) of
@@ -128,28 +128,28 @@ cli(Site, Cmd, Reason, Timeout) ->
     end.
 
 %% @doc Timeout is in milliseconds. A timeout does not release a manual hold.
--spec await_ready(Timeout, Context) -> result() when
-    Timeout :: non_neg_integer(), Context :: site_context().
-await_ready(Timeout, C) ->
-    wait(erlang:monotonic_time(millisecond) + Timeout, C).
+-spec await_ready(Timeout, SiteOrContext) -> result() when
+    Timeout :: non_neg_integer(), SiteOrContext :: site_context().
+await_ready(Timeout, SiteOrContext) ->
+    wait(erlang:monotonic_time(millisecond) + Timeout, SiteOrContext).
 
-wait(Deadline, C) ->
-    case state(C) of
+wait(Deadline, SiteOrContext) ->
+    case state(SiteOrContext) of
         normal -> {error, cancelled};
         draining ->
             case erlang:monotonic_time(millisecond) >= Deadline of
                 true -> {error, timeout};
-                false -> timer:sleep(100), wait(Deadline, C)
+                false -> timer:sleep(100), wait(Deadline, SiteOrContext)
             end;
         _ -> ok
     end.
 
 %% An admitted task retains access to its final database updates while
 %% draining. Nested calls in the same process share the outer lease.
--spec run(Kind, Fun, Context) -> Value | {error, maintenance} when
-    Kind :: atom(), Fun :: fun(() -> Value), Context :: site_context(), Value :: term().
-run(Kind, Fun, C) ->
-    Site = site(C),
+-spec run(Kind, Fun, SiteOrContext) -> Value | {error, maintenance} when
+    Kind :: atom(), Fun :: fun(() -> Value), SiteOrContext :: site_context(), Value :: term().
+run(Kind, Fun, SiteOrContext) ->
+    Site = site(SiteOrContext),
     case get({?MODULE, Site}) of
         true -> Fun();
         _ ->
@@ -195,27 +195,27 @@ unregister_operation(Table) ->
 
 %% Extend an admitted operation until an asynchronous backend calls back.
 %% The reference is local to this supervisor generation.
-delegate(Kind, C) ->
-    delegate(Kind, undefined, C).
+delegate(Kind, SiteOrContext) ->
+    delegate(Kind, undefined, SiteOrContext).
 
 %% Monitor single-process work so an untrappable exit cannot stall draining.
-delegate(Kind, Worker, C) ->
-    Site = site(C),
+delegate(Kind, Worker, SiteOrContext) ->
+    Site = site(SiteOrContext),
     case get({?MODULE, Site}) of
-        true -> call({delegate, Kind, Worker}, C);
+        true -> call({delegate, Kind, Worker}, SiteOrContext);
         _ -> undefined
     end.
 
-callback(undefined, _, Fun, C) -> run(callback, Fun, C);
-callback(Ref, Final, Fun, C) ->
-    case call({valid, Ref}, C) of
+callback(undefined, _, Fun, SiteOrContext) -> run(callback, Fun, SiteOrContext);
+callback(Ref, Final, Fun, SiteOrContext) ->
+    case call({valid, Ref}, SiteOrContext) of
         true ->
-            try scoped(Fun, site(C)) of
+            try scoped(Fun, site(SiteOrContext)) of
                 Result ->
-                    case Final of true -> call({finish, Ref}, C); false -> ok end,
+                    case Final of true -> call({finish, Ref}, SiteOrContext); false -> ok end,
                     Result
             catch Class:Reason:Stack ->
-                call({finish, Ref}, C),
+                call({finish, Ref}, SiteOrContext),
                 erlang:raise(Class, Reason, Stack)
             end;
         false -> {error, stale_operation}
@@ -233,15 +233,15 @@ scoped(Fun, Site) ->
     end.
 
 %% Only the schema restore worker needs write access while offline.
-restore(Fun, C) ->
-    offline = state(C),
-    scoped(Fun, site(C)).
+restore(Fun, Context) ->
+    offline = state(Context),
+    scoped(Fun, site(Context)).
 
-database(Fun, Read, C) ->
-    case run(database, fun() -> {result, Fun()} end, C) of
+database(Fun, Read, Context) ->
+    case run(database, fun() -> {result, Fun()} end, Context) of
         {result, Value} -> Value;
         {error, maintenance} ->
-            case z_sites_manager:get_site_status(C) of
+            case z_sites_manager:get_site_status(Context) of
                 {ok, starting} -> Fun();
                 _ -> Read()
             end
@@ -368,9 +368,9 @@ prepare(Old, New, #{site := Site, active := A} = S) when map_size(Old) =:= 0, ma
             Parent = self(),
             Ref = make_ref(),
             spawn(fun() ->
-                C = z_context:new(Site),
-                true = observers_ready(z_notifier:map(#maintenance_prepare{}, C)),
-                poll_observers(Parent, Ref, C)
+                Context = z_context:new(Site),
+                true = observers_ready(z_notifier:map(#maintenance_prepare{}, Context)),
+                poll_observers(Parent, Ref, Context)
             end),
             S1#{preparing => Ref, active => A#{Ref => module_preparation}}
     end;
@@ -397,13 +397,13 @@ registrations(Table) ->
         end
     end, ets:tab2list(Table)).
 
-poll_observers(Parent, Ref, C) ->
+poll_observers(Parent, Ref, Context) ->
     case is_process_alive(Parent) andalso gen_server:call(Parent, {valid, Ref}) of
         false -> ok;
         true ->
-            case observers_ready(z_notifier:map(#maintenance_status{}, C)) of
+            case observers_ready(z_notifier:map(#maintenance_status{}, Context)) of
                 true -> Parent ! {prepared, Ref};
-                false -> timer:sleep(500), poll_observers(Parent, Ref, C)
+                false -> timer:sleep(500), poll_observers(Parent, Ref, Context)
             end
     end.
 
@@ -430,8 +430,8 @@ update(Old, #{site := Site} = S) ->
             persistent_term:put({?MODULE, Site}, Mode),
             ?LOG_NOTICE(#{text => <<"Site maintenance changed">>, site => Site, state => Mode}),
             spawn(fun() ->
-                C = z_context:new(Site),
-                z_notifier:notify(#maintenance_changed{previous = Previous, state = Mode}, C)
+                Context = z_context:new(Site),
+                z_notifier:notify(#maintenance_changed{previous = Previous, state = Mode}, Context)
             end)
     end,
     S.
