@@ -33,7 +33,20 @@
 
 -spec start_link(Site) -> gen_server:start_ret() when Site :: atom().
 start_link(Site) ->
-    gen_server:start_link({local, name(Site)}, ?MODULE, Site, []).
+    %% The site supervisor owns the table. Already admitted HTTP workers
+    %% can outlive a restart of the maintenance server.
+    Table = case persistent_term:get({?MODULE, admission, Site}, undefined) of
+        {T, _} ->
+            case ets:info(T, owner) of
+                undefined -> new_table();
+                _ -> T
+            end;
+        undefined -> new_table()
+    end,
+    gen_server:start_link({local, name(Site)}, ?MODULE, {Site, Table}, []).
+
+new_table() ->
+    ets:new(?MODULE, [set, public, {write_concurrency, auto}, {read_concurrency, true}]).
 
 name(Site) -> z_utils:name_for_site(?MODULE, Site).
 site(#context{site = Site}) -> Site;
@@ -140,21 +153,45 @@ run(Kind, Fun, C) ->
     case get({?MODULE, Site}) of
         true -> Fun();
         _ ->
-            case whereis(name(Site)) of
-                undefined ->
-                    case is_read_only(Site) of
-                        true -> {error, maintenance};
-                        false -> Fun()
-                    end;
-                Pid ->
-                    case gen_server:call(Pid, {admit, Kind}, infinity) of
-                        {ok, Ref} ->
-                            try scoped(Fun, Site)
-                            after gen_server:cast(Pid, {done, Ref}) end;
-                        denied -> {error, maintenance}
-                    end
+            %% Keep rejected requests out of the table while draining.
+            case state(Site) of
+                normal -> admit(Kind, Fun, Site);
+                _ -> {error, maintenance}
             end
     end.
+
+%% Publish before checking the gate. Either the drain sees our row, or
+%% we see the closed gate and cannot start work. A PID owns at most one
+%% outer scope per site. Never catch exceptions raised by the operation.
+admit(Kind, Fun, Site) ->
+    case persistent_term:get({?MODULE, admission, Site}, undefined) of
+        undefined ->
+            %% Standalone contexts without a site supervisor.
+            Fun();
+        {Table, Server} ->
+            case register_operation(Table, Kind) of
+                true ->
+                    try
+                        case state(Site) =:= normal andalso is_process_alive(Server) of
+                            true -> scoped(Fun, Site);
+                            false -> {error, maintenance}
+                        end
+                    after
+                        unregister_operation(Table)
+                    end;
+                false -> {error, maintenance}
+            end
+    end.
+
+%% A site supervisor can disappear between reading its table identifier
+%% and using it. Fail closed on entry and preserve the result on exit.
+register_operation(Table, Kind) ->
+    try ets:insert(Table, {self(), Kind})
+    catch error:badarg -> false end.
+
+unregister_operation(Table) ->
+    try ets:delete(Table, self())
+    catch error:badarg -> ok end.
 
 %% Extend an admitted operation until an asynchronous backend calls back.
 %% The reference is local to this supervisor generation.
@@ -210,10 +247,14 @@ database(Fun, Read, C) ->
             end
     end.
 
-init(Site) ->
-    S = load(Site),
-    persistent_term:put({?MODULE, Site}, effective(S)),
-    {ok, S}.
+init({Site, Table}) ->
+    S = (load(Site))#{table => Table},
+    persistent_term:put({?MODULE, Site}, draining),
+    S1 = start_drain(S),
+    persistent_term:put({?MODULE, admission, Site}, {Table, self()}),
+    persistent_term:put({?MODULE, Site}, effective(S1)),
+    schedule_cleanup(),
+    {ok, S1}.
 
 load(Site) ->
     Path = filename:join([z_config:get(data_dir), "maintenance", atom_to_list(Site) ++ ".state"]),
@@ -251,11 +292,6 @@ handle_call({valid, Ref}, _, #{active := Active} = S) ->
 handle_call({finish, Ref}, _, S) ->
     demonitor(Ref, [flush]),
     {reply, ok, done(Ref, S)};
-handle_call({admit, Kind}, {Pid,_}, #{holds := H, active := A} = S) when map_size(H) =:= 0 ->
-    Ref = monitor(process, Pid),
-    {reply, {ok, Ref}, S#{active => A#{Ref => Kind}}};
-handle_call({admit, _}, _, S) ->
-    {reply, denied, S};
 handle_call({hold, Key}, _, #{holds := H} = S) ->
     {reply, maps:get(Key, H, undefined), S};
 handle_call(status, _, S) ->
@@ -289,9 +325,15 @@ handle_call({change, Key, Old, New}, _, #{holds := H, path := Path} = S) ->
         _ -> {reply, {error, stale_operation}, S}
     end.
 
-handle_cast({done, Ref}, S) ->
-    demonitor(Ref, [flush]),
-    {noreply, done(Ref, S)}.
+handle_cast(_, S) ->
+    {noreply, S}.
+
+handle_info(cleanup, #{table := Table} = S) ->
+    _ = registrations(Table),
+    schedule_cleanup(),
+    {noreply, S};
+handle_info({timeout, Ref, drain}, #{drain := Ref} = S) ->
+    {noreply, update(S, start_drain(maps:remove(drain, S)))};
 
 handle_info({prepared, Ref}, #{preparing := Ref} = S) ->
     {noreply, done(Ref, maps:remove(preparing, S))};
@@ -308,11 +350,20 @@ drop_temporary(#{holds := H} = S) ->
 
 %% Never call observers from inside the admission server. An observer can
 %% query status or read the database. Failure keeps the barrier closed.
-prepare(_, Empty, #{preparing := Ref, active := A} = S) when map_size(Empty) =:= 0 ->
-    maps:remove(preparing, S#{active => maps:remove(Ref, A)});
+prepare(_, Empty, #{active := A} = S) when map_size(Empty) =:= 0 ->
+    case maps:find(drain, S) of
+        {ok, Timer} -> erlang:cancel_timer(Timer);
+        error -> ok
+    end,
+    A1 = maps:remove(maps:get(preparing, S, undefined), A),
+    maps:without([drain, preparing], S#{active => A1});
 prepare(Old, New, #{site := Site, active := A} = S) when map_size(Old) =:= 0, map_size(New) > 0 ->
+    %% Close admission before looking at ETS, even when there are no
+    %% module observers. Keep the gate closed across overlapping holds.
+    persistent_term:put({?MODULE, Site}, draining),
+    S1 = start_drain(S),
     case whereis(z_sites_manager) of
-        undefined -> S;
+        undefined -> S1;
         _ ->
             Parent = self(),
             Ref = make_ref(),
@@ -321,9 +372,30 @@ prepare(Old, New, #{site := Site, active := A} = S) when map_size(Old) =:= 0, ma
                 true = observers_ready(z_notifier:map(#maintenance_prepare{}, C)),
                 poll_observers(Parent, Ref, C)
             end),
-            S#{preparing => Ref, active => A#{Ref => module_preparation}}
+            S1#{preparing => Ref, active => A#{Ref => module_preparation}}
     end;
 prepare(_, _, S) -> S.
+
+%% The common case needs no completion messages or monitors. Poll only
+%% while draining. A process can finish its work without exiting.
+start_drain(#{holds := H, table := Table} = S) ->
+    case map_size(H) > 0 andalso registrations(Table) =/= [] of
+        true -> S#{drain => erlang:start_timer(25, self(), drain)};
+        false -> S
+    end.
+
+%% An untrappable exit skips the after clause. Also reap these rows on
+%% normal sites that might go months without entering maintenance.
+schedule_cleanup() ->
+    erlang:send_after(timer:minutes(1), self(), cleanup).
+
+registrations(Table) ->
+    lists:filter(fun({Pid, _} = Row) ->
+        case is_process_alive(Pid) of
+            true -> true;
+            false -> ets:delete_object(Table, Row), false
+        end
+    end, ets:tab2list(Table)).
 
 poll_observers(Parent, Ref, C) ->
     case is_process_alive(Parent) andalso gen_server:call(Parent, {valid, Ref}) of
@@ -342,6 +414,7 @@ done(Ref, #{active := A} = S) ->
     update(S, S#{active => maps:remove(Ref, A)}).
 
 effective(#{holds := H}) when map_size(H) =:= 0 -> normal;
+effective(#{drain := _}) -> draining;
 effective(#{active := A}) when map_size(A) > 0 -> draining;
 effective(#{holds := H}) ->
     case lists:any(fun(#{mode := Mode}) -> Mode =:= offline end, maps:values(H)) of
@@ -375,6 +448,12 @@ save(Path, Holds) ->
     end.
 
 public_status(#{holds := H, active := A} = S) ->
-    Ops = maps:fold(fun(_, K, Acc) -> maps:update_with(K, fun(N) -> N+1 end, 1, Acc) end, #{}, A),
+    Rows = case maps:find(table, S) of
+        {ok, Table} -> registrations(Table);
+        error -> []
+    end,
+    Ops = lists:foldl(fun({_, K}, Acc) ->
+        maps:update_with(K, fun(N) -> N+1 end, 1, Acc)
+    end, #{}, Rows ++ maps:to_list(A)),
     Public = maps:map(fun(_, V) -> maps:with([mode, reason, role, phase, since, user_id], V) end, H),
     #{state => effective(S), holds => Public, active_operations => Ops}.

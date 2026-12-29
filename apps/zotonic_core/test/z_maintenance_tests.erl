@@ -60,3 +60,131 @@ maintenance_test_() ->
             file:del_dir_r(Dir)
         end
     end).
+
+concurrent_admission_test_() ->
+    z_test_support:isolated({timeout, 30, fun() ->
+        Dir = filename:join(<<"/tmp">>, z_ids:id(24)),
+        ok = z_config:set(data_dir, Dir),
+        Site = maintenance_concurrency,
+        try
+            {ok, Server} = z_maintenance:start_link(Site),
+            check_fast_path(Server, Site),
+            check_drain(Site),
+            check_contention(Site),
+            check_restart(Server, Site)
+        after
+            file:del_dir_r(Dir)
+        end
+    end}).
+
+%% Admission and completion must work even when the server cannot
+%% process messages. User exceptions must never be treated as ETS errors.
+check_fast_path(Server, Site) ->
+    ok = sys:suspend(Server),
+    Parent = self(),
+    try
+        spawn_link(fun() ->
+            ok = z_maintenance:run(http, fun() ->
+                z_maintenance:database(fun() -> ok end, fun() -> error(read_only) end, Site)
+            end, Site),
+            Parent ! completed
+        end),
+        receive completed -> ok after 2000 -> error(serial_admission) end,
+        ?assertEqual({message_queue_len, 0}, process_info(Server, message_queue_len))
+    after
+        ok = sys:resume(Server)
+    end,
+    ?assertError(badarg, z_maintenance:run(task, fun() -> error(badarg) end, Site)),
+    ?assertThrow(abort, z_maintenance:run(task, fun() -> throw(abort) end, Site)),
+    ?assertEqual(#{}, maps:get(active_operations, z_maintenance:status(Site))).
+
+hold_worker(Site) ->
+    Parent = self(),
+    Pid = spawn(fun() ->
+        ok = z_maintenance:run(task, fun() ->
+            Parent ! {started, self()},
+            receive
+                finish -> ok;
+                nested ->
+                    ok = z_maintenance:run(database, fun() -> ok end, Site),
+                    Parent ! {nested, self()},
+                    receive finish -> ok end
+            end
+        end, Site),
+        Parent ! {finished, self()},
+        receive stop -> ok end
+    end),
+    receive {started, Pid} -> Pid after 2000 -> error(no_worker) end.
+
+finish_worker(Pid) ->
+    Pid ! finish,
+    receive {finished, Pid} -> ok after 2000 -> error(worker_stuck) end.
+
+check_drain(Site) ->
+    [First, Second | Others] = [hold_worker(Site) || _ <- lists:seq(1, 32)],
+    ?assertMatch(#{active_operations := #{task := 32}}, z_maintenance:status(Site)),
+    ok = z_maintenance:enter(#{mode => read_only}, Site),
+    ?assertEqual(draining, z_maintenance:state(Site)),
+    ?assertEqual({error, maintenance}, z_maintenance:run(task, fun() -> error(started) end, Site)),
+    First ! nested,
+    receive {nested, First} -> ok after 2000 -> error(nested_denied) end,
+    %% Cancel while waiting, then close again with the same workers alive.
+    ok = z_maintenance:leave(manual, Site),
+    ok = z_maintenance:run(task, fun() -> ok end, Site),
+    ok = z_maintenance:enter(#{mode => offline}, Site),
+    lists:foreach(fun(P) -> exit(P, kill) end, Others),
+    finish_worker(First),
+    ?assertEqual({error, timeout}, z_maintenance:await_ready(100, Site)),
+    exit(Second, kill),
+    ok = z_maintenance:await_ready(2000, Site),
+    ?assertEqual(offline, z_maintenance:state(Site)),
+    ?assertEqual(#{}, maps:get(active_operations, z_maintenance:status(Site))),
+    First ! stop,
+    ok = z_maintenance:leave(manual, Site).
+
+%% Race admission against repeated closures. No worker may observe a ready
+%% barrier inside its scope, even when it yields after entering.
+check_contention(Site) ->
+    Parent = self(),
+    Workers = [spawn_link(fun() -> contend(Site, Parent, 0) end) || _ <- lists:seq(1, 8)],
+    [receive {running, P} -> ok after 2000 -> error(not_running) end || P <- Workers],
+    lists:foreach(fun(_) ->
+        {ok, Ref} = z_maintenance:temporary_read_only(<<"test">>, Site),
+        ok = z_maintenance:await_ready(2000, Site),
+        ?assertEqual(read_only, z_maintenance:state(Site)),
+        ok = z_maintenance:release_temporary(Site),
+        demonitor(Ref, [flush]),
+        timer:sleep(2)
+    end, lists:seq(1, 12)),
+    [P ! stop || P <- Workers],
+    [receive {stopped, P} -> ok after 2000 -> error(not_stopped) end || P <- Workers],
+    ok.
+
+contend(Site, Parent, N) ->
+    receive
+        stop -> Parent ! {stopped, self()}
+    after 0 ->
+        case z_maintenance:run(task, fun() ->
+            case N of 0 -> Parent ! {running, self()}; _ -> ok end,
+            erlang:yield(),
+            ?assertNotEqual(read_only, z_maintenance:state(Site))
+        end, Site) of
+            ok -> contend(Site, Parent, N+1);
+            {error, maintenance} -> timer:sleep(1), contend(Site, Parent, N)
+        end
+    end.
+
+check_restart(Server, Site) ->
+    Worker = hold_worker(Site),
+    ok = gen_server:stop(Server),
+    ?assertEqual({error, maintenance}, z_maintenance:run(task, fun() -> error(started) end, Site)),
+    {ok, Next} = z_maintenance:start_link(Site),
+    ok = z_maintenance:enter(#{mode => read_only}, Site),
+    ?assertEqual(draining, z_maintenance:state(Site)),
+    ok = gen_server:stop(Next),
+    {ok, _} = z_maintenance:start_link(Site),
+    ?assertMatch(#{state := draining, active_operations := #{task := 1}}, z_maintenance:status(Site)),
+    finish_worker(Worker),
+    ok = z_maintenance:await_ready(2000, Site),
+    Worker ! stop,
+    ok = z_maintenance:leave(manual, Site).
