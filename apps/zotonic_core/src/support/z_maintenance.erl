@@ -149,43 +149,66 @@ wait(Deadline, SiteOrContext) ->
 -spec run(Kind, Fun, SiteOrContext) -> Value | {error, maintenance} when
     Kind :: atom(), Fun :: fun(() -> Value), SiteOrContext :: site_context(), Value :: term().
 run(Kind, Fun, SiteOrContext) ->
-    Site = site(SiteOrContext),
-    case get({?MODULE, Site}) of
+    run(Kind, Fun, undefined, SiteOrContext).
+
+%% Choose the database fallback on denial only. A successful operation
+%% can itself return {error, maintenance} or any other term unchanged.
+-spec database(Fun, Read, SiteOrContext) -> term() when
+    Fun :: fun(() -> term()), Read :: fun(() -> term()), SiteOrContext :: site_context().
+database(Fun, Read, SiteOrContext) ->
+    run(database, Fun, Read, SiteOrContext).
+
+run(Kind, Fun, Read, SiteOrContext) ->
+    Key = {?MODULE, site(SiteOrContext)},
+    case get(Key) of
         true -> Fun();
         _ ->
-            %% Keep rejected requests out of the table while draining.
-            case state(Site) of
-                normal -> admit(Kind, Fun, Site);
-                _ -> {error, maintenance}
+            case acquire(Kind, Key) of
+                denied -> denied(Read, Fun, SiteOrContext);
+                standalone -> Fun();
+                Table ->
+                    try scoped(Fun, Key)
+                    after unregister_operation(Table) end
             end
     end.
 
-%% Publish before checking the gate. Either the drain sees our row, or
-%% we see the closed gate and cannot start work. A PID owns at most one
-%% outer scope per site. Never catch exceptions raised by the operation.
-admit(Kind, Fun, Site) ->
-    case persistent_term:get({?MODULE, admission, Site}, undefined) of
-        undefined ->
-            %% Standalone contexts without a site supervisor.
-            Fun();
-        {Table, Server} ->
-            case register_operation(Table, Kind) of
-                true ->
-                    try
-                        case state(Site) =:= normal andalso is_process_alive(Server) of
-                            true -> scoped(Fun, Site);
-                            false -> {error, maintenance}
-                        end
-                    after
-                        unregister_operation(Table)
-                    end;
-                false -> {error, maintenance}
-            end
+denied(undefined, _, _) ->
+    {error, maintenance};
+denied(Read, Fun, SiteOrContext) ->
+    case z_sites_manager:get_site_status(SiteOrContext) of
+        {ok, starting} -> Fun();
+        _ -> Read()
+    end.
+
+%% Keep rejected requests out of the table while draining. Reuse the
+%% process dictionary key for both reads of the site's persistent mode.
+acquire(Kind, {?MODULE, Site} = Key) ->
+    case persistent_term:get(Key, normal) of
+        normal ->
+            case persistent_term:get({?MODULE, admission, Site}, undefined) of
+                undefined -> standalone;
+                {Table, Server} -> register_operation(Table, Server, Kind, Key)
+            end;
+        _ -> denied
+    end.
+
+%% Publish before rechecking the gate. Either the drain sees our row,
+%% or we see the closed gate and remove the row before running Read.
+register_operation(Table, Server, Kind, Key) ->
+    case insert_operation(Table, Kind) of
+        true ->
+            case persistent_term:get(Key, normal) =:= normal andalso is_process_alive(Server) of
+                true -> Table;
+                false ->
+                    unregister_operation(Table),
+                    denied
+            end;
+        false -> denied
     end.
 
 %% A site supervisor can disappear between reading its table identifier
 %% and using it. Fail closed on entry and preserve the result on exit.
-register_operation(Table, Kind) ->
+insert_operation(Table, Kind) ->
     try ets:insert(Table, {self(), Kind})
     catch error:badarg -> false end.
 
@@ -210,7 +233,7 @@ callback(undefined, _, Fun, SiteOrContext) -> run(callback, Fun, SiteOrContext);
 callback(Ref, Final, Fun, SiteOrContext) ->
     case call({valid, Ref}, SiteOrContext) of
         true ->
-            try scoped(Fun, site(SiteOrContext)) of
+            try scoped(Fun, {?MODULE, site(SiteOrContext)}) of
                 Result ->
                     case Final of true -> call({finish, Ref}, SiteOrContext); false -> ok end,
                     Result
@@ -221,8 +244,7 @@ callback(Ref, Final, Fun, SiteOrContext) ->
         false -> {error, stale_operation}
     end.
 
-scoped(Fun, Site) ->
-    Key = {?MODULE, Site},
+scoped(Fun, Key) ->
     Old = put(Key, true),
     try Fun()
     after
@@ -235,17 +257,7 @@ scoped(Fun, Site) ->
 %% Only the schema restore worker needs write access while offline.
 restore(Fun, Context) ->
     offline = state(Context),
-    scoped(Fun, site(Context)).
-
-database(Fun, Read, Context) ->
-    case run(database, fun() -> {result, Fun()} end, Context) of
-        {result, Value} -> Value;
-        {error, maintenance} ->
-            case z_sites_manager:get_site_status(Context) of
-                {ok, starting} -> Fun();
-                _ -> Read()
-            end
-    end.
+    scoped(Fun, {?MODULE, site(Context)}).
 
 init({Site, Table}) ->
     S = (load(Site))#{table => Table},

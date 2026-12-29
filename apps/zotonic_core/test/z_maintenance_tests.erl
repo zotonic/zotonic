@@ -61,6 +61,56 @@ maintenance_test_() ->
         end
     end).
 
+database_admission_test_() ->
+    z_test_support:isolated(fun() ->
+        Dir = filename:join(<<"/tmp">>, z_ids:id(24)),
+        ok = z_config:set(data_dir, Dir),
+        Site = maintenance_database,
+        Context = #context{site = Site},
+        Other = maintenance_other,
+        Write = fun() -> write end,
+        Read = fun() -> read end,
+        try
+            {ok, _} = z_maintenance:start_link(Site),
+            {ok, _} = z_maintenance:start_link(Other),
+            %% Use the real site status lookup in this isolated node.
+            Status = ets:new(sites_manager_sites_status, [set, named_table]),
+            true = ets:insert(Status, [{Site, running}, {Other, running}]),
+            %% Return values cannot be confused with admission decisions.
+            lists:foreach(fun(Result) ->
+                ?assertEqual(Result, z_maintenance:database(fun() -> Result end, Read, Context))
+            end, [{error, maintenance}, {result, ok}, denied, standalone, undefined]),
+            ?assertError(badarg, z_maintenance:database(fun() -> error(badarg) end, Read, Context)),
+            ?assertEqual(#{}, maps:get(active_operations, z_maintenance:status(Site))),
+
+            ok = z_maintenance:enter(#{mode => read_only}, Other),
+            ok = z_maintenance:database(fun() ->
+                ok = z_maintenance:enter(#{mode => read_only}, Site),
+                ?assertMatch(#{state := draining, active_operations := #{database := 1}},
+                    z_maintenance:status(Site)),
+                %% The context and site atom share a scope, another site does not.
+                ?assertEqual(write, z_maintenance:database(Write, Read, Site)),
+                ?assertEqual(read, z_maintenance:database(Write, Read, Other))
+            end, Read, Context),
+            ok = z_maintenance:await_ready(2000, Site),
+            ?assertEqual(read, z_maintenance:database(Write, Read, Context)),
+            ?assertEqual({error, maintenance}, z_maintenance:run(database, Write, Site)),
+            true = ets:insert(Status, {Site, starting}),
+            ?assertEqual(write, z_maintenance:database(Write, Read, Context)),
+            true = ets:insert(Status, {Site, running}),
+            ok = z_maintenance:enter(#{mode => offline}, Context),
+            ?assertEqual(read, z_maintenance:database(Write, Read, Context)),
+            ?assertEqual(write, z_maintenance:restore(fun() ->
+                z_maintenance:database(Write, Read, Context)
+            end, Context)),
+            ?assertEqual(read, z_maintenance:database(Write, Read, Site)),
+            ok = z_maintenance:leave(manual, Site),
+            ?assertEqual(write, z_maintenance:database(Write, Read, Site))
+        after
+            file:del_dir_r(Dir)
+        end
+    end).
+
 concurrent_admission_test_() ->
     z_test_support:isolated({timeout, 30, fun() ->
         Dir = filename:join(<<"/tmp">>, z_ids:id(24)),
