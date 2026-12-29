@@ -173,7 +173,7 @@ run([ Site, "download" ]) ->
 run(_) ->
     io:format("USAGE: backup <site_name> list|start|restore|download|share|pull [backup-name-for-restore]~n"),
     io:format("       backup <site_name> restore <safety-backup-name> [--ask-password]~n"
-              "       backup <site_name> share [--move [security options]]~n"
+              "       backup <site_name> share [--allow-writes | --move [security options]]~n"
               "       backup <site_name> pull [--move [--keep-storage] [security options]]~n"
               "       security options: --keep-security or [--keep-tls] [--keep-dkim] [--include-dns] [--include-security]~n"
               "       backup <site_name> move-complete|move-cancel|move-recover~n"),
@@ -260,6 +260,7 @@ backup_start(SiteName) ->
 backup_download(SiteName) ->
     zotonic_command:rpc(z, n1, [ backup_download, SiteName ]).
 
+transfer_options("share", ["--allow-writes"]) -> {copy, [allow_writes]};
 transfer_options(_, []) -> {copy, []};
 transfer_options(Cmd, Options) ->
     Allowed = ["--move", "--keep-security", "--keep-tls", "--keep-dkim",
@@ -280,7 +281,10 @@ transfer_options(Cmd, Options) ->
 
 transfer("share", Site, Mode, Security) ->
     case Mode of
-        copy -> ok;
+        copy when Security =:= [allow_writes] ->
+            io:format("Source writes remain enabled. Media may change during the copy.~n");
+        copy ->
+            io:format("The source pauses writes, tasks and outgoing mail during download.~n");
         move ->
             io:format("Move includes configuration secrets, scheduled tasks and pending mail with attachments. "
                       "Claiming this link freezes the source until handover.~n"
@@ -300,7 +304,7 @@ transfer("pull", Site, Mode, Security) ->
     case Mode of
         copy ->
             io:format("Copy keeps destination settings, active modules and tasks. Queued mail is excluded.~n"
-                      "Configure access to remote files. Production copies protect shared storage. Pause writes.~n");
+                      "Configure access to remote files. Production copies protect shared storage.~n");
         _ ->
             io:format("Move imports settings, modules, tasks and pending mail. Existing destination mail stays queued.~n"
                       "Keep the original destination backup password separately for recovery.~n"

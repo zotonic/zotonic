@@ -19,7 +19,7 @@
 %% limitations under the License.
 
 -module(backup_handover).
--export([prepare/2, safety/2, claimed/3, freeze/2, snapshot/1, stage/4, restoring/1, ready/2, failed/2,
+-export([prepare/2, safety/2, claimed/3, await_pause/1, freeze/2, snapshot/1, stage/4, restoring/1, ready/2, failed/2,
          can_cancel/1, decide/2, acknowledge/3, recover/1]).
 
 hold(C) -> z_maintenance:hold(transfer, C).
@@ -38,21 +38,25 @@ safety(_, _) -> ok.
 pause(H, C) ->
     ok = replace(undefined, H, C),
     try
-        ok = z_maintenance:await_ready(300000, C),
-        Site = z_context:site(C),
-        %% Peer nodes serving the same site cannot be fenced by local state.
-        lists:foreach(fun(Node) ->
-            case rpc:call(Node, z_sites_manager, get_site_status, [Site], 5000) of
-                {ok, stopped} -> ok;
-                {ok, _} -> error(multiple_site_nodes);
-                {badrpc, timeout} -> error(peer_timeout);
-                _ -> ok
-            end
-        end, nodes())
+        await_pause(C)
     catch Class:Reason:Stack ->
         replace(H, undefined, C),
         erlang:raise(Class, Reason, Stack)
     end.
+
+-spec await_pause(z:context()) -> ok.
+await_pause(C) ->
+    ok = z_maintenance:await_ready(300000, C),
+    Site = z_context:site(C),
+    %% Peer nodes serving the same site cannot be fenced by local state.
+    lists:foreach(fun(Node) ->
+        case rpc:call(Node, z_sites_manager, get_site_status, [Site], 5000) of
+            {ok, stopped} -> ok;
+            {ok, _} -> error(multiple_site_nodes);
+            {badrpc, timeout} -> error(peer_timeout);
+            _ -> ok
+        end
+    end, nodes()).
 
 claimed(Host, Session, C) ->
     #{phase := <<"claiming">>} = H = hold(C),

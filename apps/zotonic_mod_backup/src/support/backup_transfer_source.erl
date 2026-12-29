@@ -70,16 +70,25 @@ handle_call({Action, Hash}, _From, #{link := Hash, mode := Mode, context := Cont
     }};
 handle_call({<<"status">>, Hash}, _, #{session := Hash, manifest := claimed, mode := Mode,
                                       context := Context, path := Path, dir := Dir} = State) ->
+    %% The source session owns the pause until finish, expiry or failure.
+    %% A lost claim or unused link never reaches this point.
+    Paused = case Mode =:= copy andalso not lists:member(allow_writes, maps:get(policy, State)) of
+        true ->
+            {ok, Ref} = z_maintenance:temporary_read_only(<<"Site copy">>, Context),
+            State#{maintenance => Ref};
+        false -> State
+    end,
     Parent = self(),
     Worker = z_proc:spawn_link_md(fun() ->
-        case Mode of
-            move ->
-                try backup_handover:freeze(Hash, Context)
-                catch error:Reason when Reason =:= multiple_site_nodes ->
-                    Parent ! {blocked, Reason},
-                    exit(normal)
-                end;
-            copy -> ok
+        try
+            case Paused of
+                #{maintenance := _} -> backup_handover:await_pause(Context);
+                #{mode := move} -> backup_handover:freeze(Hash, Context);
+                _ -> ok
+            end
+        catch error:multiple_site_nodes ->
+            Parent ! {blocked, multiple_site_nodes},
+            exit(normal)
         end,
         Locations = backup_config:filestore_locations(Context),
         Snapshot = jobs:run(mod_backup, fun() ->
@@ -100,7 +109,7 @@ handle_call({<<"status">>, Hash}, _, #{session := Hash, manifest := claimed, mod
         Parent ! {ready, maps:merge(Manifest, Bundles), Locations, Media, Identity}
     end),
     Timer = erlang:start_timer(timer:hours(4), self(), expire),
-    {reply, #{status => pending}, State#{worker => Worker, timer => Timer, manifest => pending}};
+    {reply, #{status => pending}, Paused#{worker => Worker, timer => Timer, manifest => pending}};
 handle_call({<<"finish">>, Hash}, _, #{session := Hash} = State) ->
     {stop, normal, #{status => done}, State};
 handle_call({<<"status">>, Hash}, _, #{session := Hash, manifest := {blocked, Reason}} = State) ->
@@ -138,8 +147,15 @@ describe(File, Context) ->
 handle_cast(_, State) ->
     {noreply, State}.
 
+handle_info({'DOWN', Ref, process, _, _}, #{maintenance := Ref} = State) ->
+    {stop, maintenance_lost, State};
 handle_info({timeout, Ref, expire}, #{timer := Ref} = State) ->
     {stop, normal, State};
+handle_info({blocked, Reason}, #{maintenance := Ref, context := C} = State) ->
+    %% A refused copy must not depend on the receiver sending finish.
+    ok = z_maintenance:release_temporary(C),
+    demonitor(Ref, [flush]),
+    {noreply, maps:remove(maintenance, State#{manifest => {blocked, Reason}})};
 handle_info({blocked, Reason}, State) ->
     {noreply, State#{manifest => {blocked, Reason}}};
 handle_info({ready, Manifest, Locations, Media, Identity}, State) ->

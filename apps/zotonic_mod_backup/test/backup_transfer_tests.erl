@@ -108,6 +108,8 @@ copy_test_() ->
             end,
             Read(true),
             lost_claim(),
+            copy_pause(expire),
+            copy_pause(kill),
             run_copy(normal),
             ?assertEqual(safety, receive A -> A after 1000 -> timeout end),
             ?assertEqual(restore, receive B -> B after 1000 -> timeout end),
@@ -120,7 +122,7 @@ copy_test_() ->
             ?assertEqual(1, meck:num_calls(backup_restore, restore_transfer, 5)),
             ?assertEqual(1, meck:num_calls(z_sites_manager, restart, 1)),
             Read(true),
-            run_copy(normal),
+            run_transfer(copy, normal, [allow_writes]),
             ?assertEqual(2, meck:num_calls(backup_create, safety_backup, 5)),
             ?assertEqual(2, meck:num_calls(backup_restore, restore_transfer, 5)),
             ?assertEqual(2, meck:num_calls(z_sites_manager, restart, 1)),
@@ -335,14 +337,57 @@ lost_claim() ->
     ?assertEqual(denied, backup_transfer_source:request(<<"database">>, Session, Source)),
     ok = gen_server:stop(Server).
 
-run_transfer(Mode, Expected) ->
+%% Hold an admitted task open so no snapshot can start. Losing the source
+%% session must release just its own hold, even on an untrappable exit.
+copy_pause(Exit) ->
+    C = #context{site=source},
+    Token = z_url:hex_encode_lc(crypto:strong_rand_bytes(32)),
+    Ticket = z_maintenance:run(task, fun() -> z_maintenance:delegate(task, C) end, C),
+    {ok, Server} = backup_transfer_source:start_link(Token, copy, C),
+    unlink(Server),
+    Ref = monitor(process, Server),
+    ?assertEqual(normal, z_maintenance:state(C)),
+    #{session := Session} = backup_transfer_source:request(<<"claim-copy-v2">>, Token, C),
+    ?assertEqual(normal, z_maintenance:state(C)),
+    #{status := pending} = backup_transfer_source:request(<<"status">>, Session, C),
+    #{path := Stage} = sys:get_state(Server),
+    ?assertEqual(draining, z_maintenance:state(C)),
+    ?assertEqual({error, maintenance}, z_maintenance:run(task, fun() -> error(started) end, C)),
+    case Exit of
+        expire ->
+            ok = z_maintenance:enter(#{mode => read_only}, C),
+            #{timer := Timer} = sys:get_state(Server),
+            Server ! {timeout, Timer, expire};
+        kill -> exit(Server, kill)
+    end,
+    receive {'DOWN', Ref, process, Server, _} -> ok after 1000 -> error(source_timeout) end,
+    ok = z_maintenance:callback(Ticket, true, fun() -> ok end, C),
+    case Exit of
+        expire ->
+            ?assertMatch(#{mode := read_only}, z_maintenance:hold(manual, C)),
+            ok = z_maintenance:leave(manual, C);
+        kill -> ok
+    end,
+    await_cleanup(Stage, C, 100).
+
+%% The maintenance and staging directory monitors run independently.
+await_cleanup(Stage, C, N) ->
+    case {z_maintenance:status(C), file:read_file_info(Stage)} of
+        {#{state := normal}, {error, enoent}} -> ok;
+        _ when N > 0 -> timer:sleep(10), await_cleanup(Stage, C, N-1);
+        Other -> error({cleanup_timeout, Other})
+    end.
+
+run_transfer(Mode, Expected) -> run_transfer(Mode, Expected, []).
+
+run_transfer(Mode, Expected, Policy) ->
     {SourceMode, Prefix, WrongClaim, WrongMode} = case Mode of
         copy -> {copy, <<>>, <<"claim-move-v4">>, move};
         _ -> {move, <<"move-">>, <<"claim-copy-v2">>, copy}
     end,
     Source = #context{site=source},
     Token = z_url:hex_encode_lc(crypto:strong_rand_bytes(32)),
-    {ok, Server} = backup_transfer_source:start_link(Token, SourceMode, Source),
+    {ok, Server} = backup_transfer_source:start_link(Token, SourceMode, Policy, Source),
     Ref = monitor(process, Server),
     ?assertEqual(denied, backup_transfer_source:request(WrongClaim, Token, Source)),
     ?assertEqual(denied, backup_transfer_source:request(<<"claim-copy-v2">>, <<"bad">>, Source)),
@@ -359,6 +404,11 @@ run_transfer(Mode, Expected) ->
         denied = backup_transfer_source:request(<<"database">>, Token, Source),
         Body = case Reply of
             {file, Path} ->
+                case {Mode, Policy} of
+                    {copy, []} -> ?assertEqual(read_only, z_maintenance:state(source));
+                    {copy, [allow_writes]} -> ?assertEqual(normal, z_maintenance:state(source));
+                    _ -> ok
+                end,
                 {ok, Data} = file:read_file(Path),
                 Bytes = case {Expected, Action} of
                     {transfer_failed, <<"media-1">>} -> binary:copy(<<"x">>, byte_size(Data));
@@ -391,7 +441,7 @@ run_transfer(Mode, Expected) ->
         %% Download and restore never transfer delivery ownership.
         assert_mail(source),
         case {Mode, Expected} of
-            {copy, _} -> ok;
+            {copy, _} -> ?assertMatch(#{state := normal}, z_maintenance:status(source));
             {_, normal} ->
                 ?assertEqual(read_only, z_maintenance:state(source)),
                 ?assertEqual(read_only, z_maintenance:state(destination)),
@@ -470,7 +520,19 @@ admin_transfer_test_() ->
         ?assertMatch({_, _}, binary:match(Html, <<"name=\"transfer_mode\"">>)),
         ?assertMatch({_, _}, binary:match(Html, <<"value=\"move_keep_storage\"">>)),
         ?assertMatch({_, _}, binary:match(Html, <<"name=\"transfer_link\"">>)),
-        ?assertMatch({_, _}, binary:match(Html, <<"name=\"confirm_site\"">>))
+        ?assertMatch({_, _}, binary:match(Html, <<"name=\"confirm_site\"">>)),
+        %% Only the Move dialog can authorize sharing security files.
+        Dialog = fun(Args) ->
+            Rendered = z_template:render("_dialog_backup_share.tpl", Args, Ctx),
+            {Body, _} = z_render:render_to_iolist(Rendered, Ctx),
+            iolist_to_binary(Body)
+        end,
+        Copy = Dialog([]),
+        Move = Dialog([{is_move, true}]),
+        ?assertMatch({_, _}, binary:match(Copy, <<"name=\"read_only\" value=\"1\" checked">>)),
+        ?assertEqual(nomatch, binary:match(Copy, <<"name=\"tls\"">>)),
+        ?assertMatch({_, _}, binary:match(Move, <<"name=\"tls\"">>)),
+        ?assertMatch({_, _}, binary:match(Move, <<"id=\"backup-move-share\"">>))
     end}.
 
 %% Use transaction-local fixtures. No writes to the sandbox site's tables.

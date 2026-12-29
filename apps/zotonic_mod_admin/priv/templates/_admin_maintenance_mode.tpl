@@ -4,6 +4,9 @@
     <h3 class="widget-header">{_ Maintenance mode _} <small>{{ status.state|escape }}</small></h3>
     <div class="widget-content">
         <p>{_ Read-only mode lets visitors browse while changes, scheduled tasks and outgoing email are paused. Offline mode also stops public page requests. _}</p>
+        {% if status.holds.temporary as temporary %}
+            <p>{{ temporary.reason|escape }} · {_ Temporary read-only mode ends automatically. _}</p>
+        {% endif %}
         {% if status.holds.manual as manual %}
             <p>{_ Manual maintenance _} · {{ manual.mode|escape }} · {{ manual.since|date:"Y-m-d H:i:s" }} {{ manual.reason|escape }}</p>
         {% endif %}

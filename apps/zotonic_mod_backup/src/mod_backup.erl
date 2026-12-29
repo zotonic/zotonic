@@ -176,8 +176,8 @@ Copy or move a site with a transfer link
 
 Use a single-use link between trusted servers with compatible code, matching PostgreSQL
 schema names and mod_backup running on both sites. Standby sites are excluded.
-Pause writes on both sites and isolate mail, scheduled jobs
-and integrations before copying production data to acceptance. Copies include users,
+Before copying production data to acceptance, isolate mail, scheduled jobs
+and integrations on the destination. Copies include users,
 identities and personal data. They are not anonymized.
 
 Choose **Copy** (the default) to refresh a separate installation. Choose **Move**
@@ -193,6 +193,17 @@ The operation is explicit even when the two environments are identical.
    prompt, check both hostnames and type the destination site name. Only accept a link
    from a trusted source. Importing a database executes SQL with the site's privileges.
 3. Check the restarted site, login, media and integrations before resuming traffic.
+
+By default the source pauses changes, scheduled tasks and outgoing mail when the
+destination requests the snapshot. Visitors can still browse. Zotonic waits for
+active operations to finish before taking the snapshot. The source resumes when
+the download ends or the source session fails. If the destination disconnects
+without sending a finish message, the pause can last until the four-hour session
+expires. Unused links never pause the source. Manual maintenance stays in place.
+
+To keep accepting writes, clear **Make this site read-only during the copy** or
+use `bin/zotonic backup garden share --allow-writes`. Media can then change or
+disappear during download.
 
 ### Move a site
 

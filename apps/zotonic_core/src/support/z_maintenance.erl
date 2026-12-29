@@ -22,7 +22,8 @@
 -behaviour(gen_server).
 -include_lib("zotonic_core/include/zotonic.hrl").
 -export([start_link/1, state/1, status/1, is_read_only/1, is_offline/1,
-         enter/2, leave/2, await_ready/2, run/3, database/3, restore/2, delegate/2, delegate/3, callback/4,
+         enter/2, leave/2, temporary_read_only/2, release_temporary/1, await_ready/2,
+         run/3, database/3, restore/2, delegate/2, delegate/3, callback/4,
          hold/2, change/4, cli/4]).
 -export([init/1, handle_call/3, handle_cast/2, handle_info/2, format_status/1]).
 
@@ -52,6 +53,22 @@ is_offline(C) -> state(C) =:= offline.
 status(C) -> call(status, C).
 
 hold(Key, C) -> call({hold, Key}, C).
+
+%% @doc Pause writes for the lifetime of the calling process. Only durable
+%% holds are saved when an operator changes manual maintenance meanwhile.
+%% The caller must stop its work if the maintenance server goes down.
+-spec temporary_read_only(Reason, Context) -> {ok, reference()} | {error, busy} when
+    Reason :: binary(), Context :: site_context().
+temporary_read_only(Reason, C) ->
+    case call({temporary, Reason}, C) of
+        {ok, Pid} -> {ok, monitor(process, Pid)};
+        Error -> Error
+    end.
+
+%% @doc End the caller's pause early, e.g. to report a refused operation.
+-spec release_temporary(Context) -> ok when Context :: site_context().
+release_temporary(C) ->
+    call(release_temporary, C).
 
 %% Compare-and-swap prevents a stale completion from releasing a newer move.
 -spec change(Key, Old, New, Context) -> result() when
@@ -243,6 +260,19 @@ handle_call({hold, Key}, _, #{holds := H} = S) ->
     {reply, maps:get(Key, H, undefined), S};
 handle_call(status, _, S) ->
     {reply, public_status(S), S};
+handle_call({temporary, _}, _, #{holds := #{temporary := _}} = S) ->
+    {reply, {error, busy}, S};
+handle_call({temporary, Reason}, {Owner, _}, #{holds := H} = S) ->
+    Ref = monitor(process, Owner),
+    Hold = #{mode => read_only, reason => Reason, since => erlang:system_time(second)},
+    H1 = H#{temporary => Hold},
+    Next = prepare(H, H1, S#{holds => H1, temporary => {Owner, Ref}}),
+    {reply, {ok, self()}, update(S, Next)};
+handle_call(release_temporary, {Owner, _}, #{temporary := {Owner, Ref}} = S) ->
+    demonitor(Ref, [flush]),
+    {reply, ok, drop_temporary(S)};
+handle_call(release_temporary, _, S) ->
+    {reply, ok, S};
 handle_call({change, Key, Old, New}, _, #{holds := H, path := Path} = S) ->
     case maps:get(Key, H, undefined) of
         Old ->
@@ -250,7 +280,7 @@ handle_call({change, Key, Old, New}, _, #{holds := H, path := Path} = S) ->
                 undefined -> maps:remove(Key, H);
                 _ -> H#{Key => New}
             end,
-            case save(Path, H1) of
+            case save(Path, maps:remove(temporary, H1)) of
                 ok ->
                     Next = prepare(H, H1, S#{holds => H1}),
                     {reply, ok, update(S, Next)};
@@ -265,9 +295,16 @@ handle_cast({done, Ref}, S) ->
 
 handle_info({prepared, Ref}, #{preparing := Ref} = S) ->
     {noreply, done(Ref, maps:remove(preparing, S))};
+handle_info({'DOWN', Ref, process, Owner, _}, #{temporary := {Owner, Ref}} = S) ->
+    {noreply, drop_temporary(S)};
 handle_info({'DOWN', Ref, process, _, _}, S) ->
     {noreply, done(Ref, S)};
 handle_info(_, S) -> {noreply, S}.
+
+drop_temporary(#{holds := H} = S) ->
+    H1 = maps:remove(temporary, H),
+    Next = prepare(H, H1, maps:remove(temporary, S#{holds => H1})),
+    update(S, Next).
 
 %% Never call observers from inside the admission server. An observer can
 %% query status or read the database. Failure keeps the barrier closed.

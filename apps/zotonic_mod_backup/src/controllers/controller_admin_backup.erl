@@ -100,6 +100,12 @@ event(#postback{message={handover, Args}}, Context) ->
     end;
 event(#postback{message=backup_share}, Context) ->
     share_link(copy, Context);
+event(#submit{message=backup_share}, Context) ->
+    Options = case z_context:get_q(<<"read_only">>, Context) of
+        <<"1">> -> [];
+        _ -> [allow_writes]
+    end,
+    share_link(copy, Options, Context);
 event(#postback{message=backup_share_move}, Context) ->
     share_link(move, Context);
 event(#submit{message=backup_share_move}, Context) ->
