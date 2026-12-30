@@ -5,6 +5,7 @@
 
 -include_lib("eunit/include/eunit.hrl").
 -include("../include/zotonic.hrl").
+-include_lib("epgsql/include/epgsql.hrl").
 
 alter_table_test() ->
     Context = z_context:new(zotonic_site_testsandbox),
@@ -210,4 +211,29 @@ transaction_notifications_test() ->
     after
         z_notifier:detach(Event, Context),
         z_notifier:notify_queue_flush(Context)
+    end.
+
+read_only_reconnect_test() ->
+    Context = z_context:new(zotonic_site_testsandbox),
+    {ok, Worker} = z_db_pgsql:pool_get_connection(Context),
+    Query = fun(Sql) -> z_db_pgsql:squery(Worker, Sql, 5000) end,
+    try
+        ok = z_db_pgsql:read_only_checkout(Worker),
+        ?assertMatch({ok, _, [{<<"on">>}]}, Query("SHOW transaction_read_only")),
+        Worker ! disconnect,
+        ?assertMatch({ok, _, [{<<"on">>}]}, Query("SHOW transaction_read_only")),
+        ?assertMatch({error, #error{codename = read_only_sql_transaction}},
+            Query("UPDATE config SET value = value WHERE false")),
+        Worker ! disconnect,
+        RawContext = Context#context{dbc = Worker},
+        {ok, Conn} = z_db_pgsql:get_raw_connection(RawContext),
+        try
+            ?assertMatch({ok, _, [{<<"on">>}]}, epgsql:squery(Conn, "SHOW transaction_read_only"))
+        after
+            ok = z_db_pgsql:release_raw_connection(RawContext)
+        end,
+        ok = gen_server:call(Worker, {pool_return_connection_check, self()}),
+        ?assertMatch({ok, _, [{<<"off">>}]}, Query("SHOW transaction_read_only"))
+    after
+        ok = z_db_pgsql:pool_return_connection(Worker, Context)
     end.

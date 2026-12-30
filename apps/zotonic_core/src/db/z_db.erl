@@ -512,14 +512,8 @@ with_connection(F, Context) ->
 read_only(none, F, _) -> F(none);
 read_only(C, F, Context) ->
     Driver = z_context:db_driver(Context),
-    {ok, [], []} = Driver:squery(C, "SET default_transaction_read_only = on", ?TIMEOUT),
-    try F(C)
-    after
-        case Driver:squery(C, "RESET default_transaction_read_only", ?TIMEOUT) of
-            {ok, [], []} -> ok;
-            _ -> exit(C, kill)
-        end
-    end.
+    ok = Driver:read_only_checkout(C),
+    F(C).
 
 with_connection(F, {error, nodatabase}, _Context) ->
     F(none);
