@@ -29,32 +29,33 @@ publish(Name, Backup, Context) ->
     case destination(Context) of
         {ok, Location, Pinned} ->
             try
+                Published = Backup#{
+                    <<"filestore_location">> => Location,
+                    <<"is_filestore_uploaded">> => true},
                 Update = fun(Data) ->
                     case maps:get(Name, Data, undefined) of
-                        Backup -> Data#{Name := Backup#{
-                            <<"filestore_location">> => Location,
-                            <<"is_filestore_uploaded">> => true}};
+                        Backup -> Data#{Name := Published};
                         _ -> throw(stale_backup)
                     end
                 end,
-                %% Reject a superseded generation before publishing any part,
-                %% before publishing its index and again under the index lock.
+                %% The local slot may already have been replaced. Only the
+                %% pinned remote index knows which generation is still live.
                 _ = Update(backup_create:read_admin_file(Context)),
-                lists:foreach(fun(Key) ->
-                    case maps:get(Key, Backup, undefined) of
-                        File when is_binary(File), File =/= <<>> ->
-                            upload(File, filename:join(backup_create:dir(Pinned), File), Pinned);
-                        _ -> ok
-                    end
-                end, [<<"database">>, <<"config_files">>, <<"files">>]),
-                Data = Update(backup_create:read_admin_file(Context)),
-                upload_index(Data, Location, Pinned),
+                Index = published_index(Pinned),
+                case next_entry(Published, maps:get(Name, Index, undefined)) of
+                    published -> ok; % The previous index PUT lost its acknowledgement.
+                    Remote ->
+                        upload_parts(Published, Remote, Index, Pinned),
+                        _ = Update(backup_create:read_admin_file(Context)),
+                        upload_index(Index#{Name => Remote}, Pinned)
+                end,
                 case backup_create:update_admin_file(Update, Context) of
                     {ok, _} -> ok;
                     Error -> Error
                 end
             catch
                 throw:stale_backup -> {error, stale_backup};
+                throw:invalid_index -> {error, invalid_index};
                 throw:upload_failed -> {error, upload_failed}
             end;
         Error -> Error
@@ -70,12 +71,75 @@ destination(Context) ->
         _ -> {error, no_credentials}
     end.
 
-upload_index(Data, Location, Context) ->
-    Index = maps:filter(fun(_, Entry) ->
-        not maps:is_key(<<"media_rollback">>, Entry)
-            andalso maps:get(<<"is_filestore_uploaded">>, Entry, false)
-            andalso maps:get(<<"filestore_location">>, Entry, <<"legacy">>) =:= Location
-    end, Data),
+%% Preserve the other published slots, including replacements still pending
+%% locally. Never guess which files are safe to overwrite on a failed GET.
+published_index(Context) ->
+    Local = z_tempfile:new(".json"),
+    try
+        case download_file(<<"backup.json">>, Local, Context) of
+            ok ->
+                case backup_create:read_json_file(Local) of
+                    {ok, Index} when is_map(Index) ->
+                        maps:filter(fun
+                            (_, #{<<"media_rollback">> := _}) -> false;
+                            (_, #{<<"database">> := Db}) when is_binary(Db) -> true;
+                            (_, _) -> throw(invalid_index)
+                        end, Index);
+                    _ -> throw(invalid_index)
+                end;
+            {error, enoent} -> #{};
+            {error, epath} ->
+                %% The FTP streaming API reports missing paths as epath.
+                case z_context:get(backup_filestore_root, Context) of
+                    {<<"ftp">>, _} -> #{};
+                    _ -> throw(upload_failed)
+                end;
+            _ -> throw(upload_failed)
+        end
+    after
+        file:delete(Local)
+    end.
+
+%% Existing filenames are generation A. B has the same archive and encryption
+%% extensions so older standbys can fetch it using the ordinary index fields.
+next_entry(Entry, undefined) -> Entry;
+next_entry(Entry, Previous) ->
+    Local = map_files(Previous, fun local_name/1),
+    case Local of
+        Entry -> published;
+        Previous -> map_files(Entry, fun alternate_name/1);
+        _ -> Entry
+    end.
+
+alternate_name(File) ->
+    re:replace(File, <<"\\.(sql|tar)\\.gz(\\.enc)?\\z">>, <<".b&">>, [{return, binary}]).
+
+local_name(File) ->
+    re:replace(File, <<"\\.b(?=\\.(sql|tar)\\.gz(\\.enc)?\\z)">>, <<>>, [{return, binary}]).
+
+map_files(Entry, Fun) ->
+    maps:map(fun
+        (Key, File) when is_binary(File), File =/= <<>>,
+                (Key =:= <<"database">> orelse Key =:= <<"config_files">> orelse Key =:= <<"files">>) ->
+            Fun(File);
+        (_, Value) -> Value
+    end, Entry).
+
+upload_parts(Local, Remote, Index, Context) ->
+    Live = lists:append([maps:values(E) || E <- maps:values(Index)]),
+    lists:foreach(fun(Key) ->
+        case maps:get(Key, Remote, undefined) of
+            File when is_binary(File), File =/= <<>> ->
+                %% Refuse even a malformed catalog that aliases two slots.
+                case lists:member(File, Live) of
+                    true -> throw(invalid_index);
+                    false -> upload(File, filename:join(backup_create:dir(Context), maps:get(Key, Local)), Context)
+                end;
+            _ -> ok
+        end
+    end, [<<"database">>, <<"config_files">>, <<"files">>]).
+
+upload_index(Index, Context) ->
     Local = z_tempfile:new(".json"),
     try
         ok = file:write_file(Local, z_json:encode(Index)),
@@ -135,19 +199,23 @@ stage(Context) ->
 
 stage_entry(#{<<"database">> := Db, <<"timestamp">> := Time} = Entry, Old, Dir, Context)
         when is_binary(Db), Db =/= <<>>, is_integer(Time), not is_map_key(<<"media_rollback">>, Entry) ->
+    LocalEntry = map_files(Entry, fun local_name/1),
     lists:foreach(fun({Key, HashKey}) ->
         case maps:get(Key, Entry, undefined) of
             File when is_binary(File), File =/= <<>> ->
                 true = valid_filename(File),
                 Hash = maps:get(HashKey, Entry),
                 true = is_binary(Hash) andalso byte_size(Hash) =:= 64,
-                Target = filename:join([backup_create:dir(Context), Dir, File]),
-                Previous = filename:join(backup_create:dir(Context), local_file(Old, File)),
+                Local = maps:get(Key, LocalEntry),
+                Target = filename:join([backup_create:dir(Context), Dir, Local]),
+                %% Never truncate a staged hard link through an aliased name.
+                {error, enoent} = file:read_link_info(Target),
+                Previous = filename:join(backup_create:dir(Context), local_file(Old, Local)),
                 Password = case backup_file_crypto:is_encrypted(File) of
                     true -> backup_config:encrypt_password(Context);
                     false -> undefined
                 end,
-                Reuse = maps:get(Key, Old, undefined) =:= File andalso
+                Reuse = maps:get(Key, Old, undefined) =:= Local andalso
                      maps:get(HashKey, Old, undefined) =:= Hash andalso
                      verified(Previous, Hash, Password),
                 case Reuse andalso file:make_link(Previous, Target) =:= ok of
@@ -160,7 +228,7 @@ stage_entry(#{<<"database">> := Db, <<"timestamp">> := Time} = Entry, Old, Dir, 
         end
     end, [{<<"database">>, <<"database_hash">>}, {<<"config_files">>, <<"config_files_hash">>},
           {<<"files">>, <<"files_hash">>}]),
-    Entry#{<<"standby_directory">> => Dir}.
+    LocalEntry#{<<"standby_directory">> => Dir}.
 
 valid_filename(File) ->
     re:run(File, <<"^[a-zA-Z0-9_.-]+\\.(sql|tar)\\.gz(\\.enc)?\\z">>, [{capture, none}]) =:= match.
@@ -174,7 +242,10 @@ verified(Path, Hash, Password) ->
     catch _:_ -> false end.
 
 fetch(File, Local, Context) ->
-    ok = z_notifier:first(#filestore_request{action = download,
+    ok = download_file(File, Local, Context).
+
+download_file(File, Local, Context) ->
+    z_notifier:first(#filestore_request{action = download,
         remote = <<"backup/", File/binary>>, local = Local}, Context).
 
 -spec local_file(map(), binary()) -> binary().

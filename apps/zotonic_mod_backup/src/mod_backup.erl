@@ -57,15 +57,14 @@ Database dumps have a two-hour timeout. Set `mod_backup.database_backup_timeout`
 positive number of seconds to override it. This setting also supports the
 `zotonic_mod_backup` application configuration and its configuration lock.
 
-It keeps
-the last 7 daily copies of the data and a weekly backup for the last 4 weeks, so you have always a backup to roll back to.
+Zotonic keeps six daily slots and five rotating weekly slots.
 
 The backups are stored under `backup` in the files directory of your site. Check in the admin under System > Status to
 see where the site files directory is located.
 
 The site’s media files are stored as a `<site-name>-N.tar.gz` file. The configuration is named
 `config-<site-name>-N.tar.gz`, while the database is stored compressed in a `<site-name>-N.sql.gz` file. N is the
-day number. Sunday (day 1) is stored as the weekly backup, which rotates over w1..w4.
+day number from Monday (1) through Saturday (6). Sunday rotates through weekly slots w0 to w4.
 
 It is possible to encrypt the backups by enabeling the Encrypt Backups option on the configuration page of the backup
 service. When you enable this for the first time, a password will be generated automatically. This password should be
@@ -125,6 +124,23 @@ modules, `mod_filestore` and `mod_backup` are started.
 
 If there is a working filestore configuration then the backup module will start polling for new backups uploaded to the
 filestore. Each publication uses one storage root even when the default changes.
+
+### Publishing offsite backups
+
+Each slot alternates between two fixed sets of remote files. The original filenames
+form set A. Set B adds `.b` before the archive extension, for example
+`garden-1.b.sql.gz` and `config-garden-1.b.tar.gz`. Encrypted files keep their
+`.enc` suffix. Existing backups need no conversion.
+
+The publisher needs read and upload access. It reads `backup/backup.json` to
+choose the inactive set and replaces the catalog only after all uploads succeed.
+A failed component upload leaves the published set intact. A standby that already
+read the previous catalog can finish until the next replacement of that same slot
+reuses its files. Use one publisher per backup directory and storage that replaces
+an individual object atomically. No delete permission is needed.
+
+### Standby verification
+
 The standby needs the original encryption password to verify encrypted backups.
 It verifies every component before switching its local index. Missing files, missing
 checksums or a wrong password leave the previous generation available. The standby
@@ -1231,9 +1247,8 @@ without_extension(Filename) ->
         Root -> without_extension(Root)
     end.
 
-%% @doc Return the base name of the backup files. We have 6 daily backups and 4
-%% weekly backups. The daily backups have the daynumber in them, the weekly backups
-%% use a week number (modulo 4) and are made on Sundays.
+%% @doc Use weekday numbers for Monday through Saturday and rotating
+%% weekly slots for Sundays.
 name(Context) ->
     {Date, _} = calendar:universal_time(),
     case calendar:day_of_the_week(Date) of

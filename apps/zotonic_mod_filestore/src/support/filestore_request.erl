@@ -253,6 +253,10 @@ download_stream(Mod, Cred, Location, LocalFile) ->
             {error, Rsn}
     end.
 
+%% WebDAV passes a bare reason to the callback, then returns {error, Reason}.
+%% Preserve the missing-object result when bootstrapping a backup catalog.
+download_cb(FD, enoent) ->
+    file:close(FD);
 download_cb(FD, {error, _}) ->
     file:close(FD);
 download_cb(_FD, stream_start) ->

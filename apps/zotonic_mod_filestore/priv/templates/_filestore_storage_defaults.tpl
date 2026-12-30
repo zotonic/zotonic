@@ -23,7 +23,7 @@
                     <select id="store-backup" name="backup" class="form-control">
                         {% include "_filestore_options.tpl" selected=stores.backup %}
                     </select>
-                    <p class="help-block">{_ Backups use the backup directory at this location. Allow uploads for publishing backups and reads for restoring them. _}</p>
+                    <p class="help-block">{_ Backups use the backup directory at this location. Publishing backups requires read and upload permissions. Restoring backups requires read permission. _}</p>
                 </div>
 
                 {% include "_filestore_policy.tpl" %}
