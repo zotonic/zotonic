@@ -23,7 +23,7 @@
 -include_lib("zotonic_core/include/zotonic.hrl").
 -export([start_link/1, state/1, status/1, is_read_only/1, is_offline/1,
          enter/2, leave/2, temporary_read_only/2, release_temporary/1, await_ready/2,
-         run/3, database/3, restore/2, delegate/2, delegate/3, callback/4,
+         run/3, database/3, restore/2, delegate/2, delegate/3, handoff/3, callback/4,
          hold/2, change/4, cli/4]).
 -export([init/1, handle_call/3, handle_cast/2, handle_info/2, format_status/1]).
 
@@ -229,6 +229,14 @@ delegate(Kind, Worker, SiteOrContext) ->
         _ -> undefined
     end.
 
+%% The submitting process owns the ticket until the queue returns a PID.
+%% A fast worker may already have completed its final callback.
+-spec handoff(Ticket, Worker, SiteOrContext) -> ok when
+    Ticket :: reference() | undefined, Worker :: pid(), SiteOrContext :: site_context().
+handoff(undefined, _, _) -> ok;
+handoff(Ref, Worker, SiteOrContext) when is_pid(Worker) ->
+    call({handoff, Ref, Worker}, SiteOrContext).
+
 callback(undefined, _, Fun, SiteOrContext) -> run(callback, Fun, SiteOrContext);
 callback(Ref, Final, Fun, SiteOrContext) ->
     case call({valid, Ref}, SiteOrContext) of
@@ -326,6 +334,15 @@ handle_call({delegate, Kind, Worker}, _, #{table := Table} = S) ->
     Ticket = {Ref, Kind, Worker},
     true = ets:insert(Table, Ticket),
     {reply, Ref, track_ticket(Ticket, S)};
+handle_call({handoff, Ref, Worker}, {Owner, _}, #{table := Table, monitors := Monitors} = S) ->
+    case ets:lookup(Table, Ref) of
+        [{Ref, Kind, Owner}] ->
+            Ticket = {Ref, Kind, Worker},
+            true = ets:insert(Table, Ticket),
+            demonitor(maps:get(Ref, Monitors), [flush]),
+            {reply, ok, track_ticket(Ticket, S)};
+        _ -> {reply, ok, S}
+    end;
 handle_call({valid, Ref}, _, #{active := Active} = S) ->
     {reply, maps:is_key(Ref, Active), S};
 handle_call({finish, Ref}, _, S) ->

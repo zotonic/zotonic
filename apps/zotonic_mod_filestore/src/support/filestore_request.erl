@@ -1,6 +1,6 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2022-2025 Marc Worrell
-%% @doc Synchronous low level routines for accessing the filestore.
+%% @doc Low level routines for accessing the filestore.
 %% @end
 
 %% Copyright 2022-2025 Marc Worrell
@@ -28,6 +28,7 @@
     do_download/2,
     do_delete/1,
 
+    queue/4,
     filezmod/1,
     is_matching_url/2,
 
@@ -37,6 +38,29 @@
 -include_lib("zotonic_core/include/zotonic.hrl").
 -include_lib("zotonic_core/include/zotonic_file.hrl").
 -include_lib("kernel/include/file.hrl").
+
+%% Filez queues are shared across sites. A duplicate ID returns the existing
+%% PID without registering a callback. Monitor it even in that case, and
+%% keep the submitter monitored until the queue has returned its worker.
+-spec queue(Kind, Id, Submit, Context) -> ok | {error, term()} when
+    Kind :: filestore_delete | filestore_download,
+    Id :: integer(),
+    Submit :: fun((tuple(), z:context()) -> {ok, term(), pid()} | {error, term()}),
+    Context :: z:context().
+queue(Kind, Id, Submit, Context) ->
+    Job = {mod_filestore, z_context:site(Context), Kind, Id},
+    Ticket = z_maintenance:delegate(Kind, self(), Context),
+    try
+        Async = z_context:set(maintenance_ticket, Ticket, Context),
+        case Submit(Job, Async) of
+            {ok, _, Worker} -> z_maintenance:handoff(Ticket, Worker, Context);
+            {error, _} = Error ->
+                z_maintenance:callback(Ticket, true, fun() -> Error end, Context)
+        end
+    catch Class:Reason:Stack ->
+        z_maintenance:callback(Ticket, true, fun() -> ok end, Context),
+        erlang:raise(Class, Reason, Stack)
+    end.
 
 upload(LocalFile, RemoteFile, undefined, Context) ->
     Mime = z_media_identify:guess_mime(LocalFile),

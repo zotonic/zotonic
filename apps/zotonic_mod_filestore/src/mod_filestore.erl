@@ -1242,12 +1242,13 @@ start_deleter_writable(#{
                     Mod = filestore_request:filezmod(CredService),
                     case m_filestore:claim_delete(Id, Context) of
                         true ->
-                            Ticket = z_maintenance:delegate(filestore_delete, Context),
-                            Async = z_context:set(maintenance_ticket, Ticket, ContextAsync),
-                            case Mod:queue_delete_id({?MODULE, delete, Id}, Cred, Location1,
-                                    {?MODULE, delete_ready, [Id, Path, Async]}) of
-                                {error, _} = Error -> delete_ready(Id, Path, Async, undefined, Error);
-                                _ -> ok
+                            Submit = fun(Job, Async) ->
+                                Mod:queue_delete_id(Job, Cred, Location1,
+                                    {?MODULE, delete_ready, [Id, Path, Async]})
+                            end,
+                            case filestore_request:queue(filestore_delete, Id, Submit, ContextAsync) of
+                                {error, _} = Error -> delete_ready_1(Id, Path, ContextAsync, undefined, Error);
+                                ok -> ok
                             end;
                         false -> ok % Cancelled before dispatch (e.g. identical CAFS reupload).
                     end;
@@ -1397,13 +1398,15 @@ start_downloader_claimed(#{
                     }),
                     download_publish(Id, Path, LocalPath, LocalPath, Context);
                 {error, _} ->
-                    Ticket = z_maintenance:delegate(filestore_download, Context),
-                    ContextAsync = z_context:set(maintenance_ticket, Ticket, z_context:prune_for_async(Context)),
+                    ContextAsync = z_context:prune_for_async(Context),
                     Mod = filestore_request:filezmod(CredService),
-                    case Mod:queue_stream_id({?MODULE, stream, Id}, Cred, Location1,
-                            {?MODULE, download_stream, [Id, Path, LocalPath, ContextAsync]}) of
-                        {error, Reason} -> download_stream(Id, Path, LocalPath, ContextAsync, {error, Reason});
-                        _ -> ok
+                    Submit = fun(Job, Async) ->
+                        Mod:queue_stream_id(Job, Cred, Location1,
+                            {?MODULE, download_stream, [Id, Path, LocalPath, Async]})
+                    end,
+                    case filestore_request:queue(filestore_download, Id, Submit, ContextAsync) of
+                        {error, Reason} -> download_stream_1(Id, Path, LocalPath, ContextAsync, {error, Reason});
+                        ok -> ok
                     end
             end;
         undefined ->
