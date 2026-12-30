@@ -217,7 +217,7 @@ unregister_operation(Table) ->
     catch error:badarg -> ok end.
 
 %% Extend an admitted operation until an asynchronous backend calls back.
-%% The reference is local to this supervisor generation.
+%% Tickets belong to the site supervisor, just like synchronous admissions.
 delegate(Kind, SiteOrContext) ->
     delegate(Kind, undefined, SiteOrContext).
 
@@ -260,9 +260,14 @@ restore(Fun, Context) ->
     scoped(Fun, {?MODULE, site(Context)}).
 
 init({Site, Table}) ->
-    S = (load(Site))#{table => Table},
+    Previous = state(Site),
     persistent_term:put({?MODULE, Site}, draining),
-    S1 = start_drain(S),
+    S = restore_tickets((load(Site))#{table => Table, monitors => #{}}),
+    %% A replacement server must repeat unfinished observer preparation.
+    S1 = case Previous of
+        draining -> prepare(#{}, maps:get(holds, S), S);
+        _ -> start_drain(S)
+    end,
     persistent_term:put({?MODULE, admission, Site}, {Table, self()}),
     persistent_term:put({?MODULE, Site}, effective(S1)),
     schedule_cleanup(),
@@ -293,17 +298,38 @@ decode(Bin) ->
 format_status(Status) ->
     maps:without([state, message, reason], Status).
 
-handle_call({delegate, Kind, Worker}, _, #{active := Active} = S) ->
-    Ref = case Worker of
-        undefined -> make_ref();
-        Pid when is_pid(Pid) -> monitor(process, Pid)
-    end,
-    {reply, Ref, S#{active => Active#{Ref => Kind}}};
+%% Keep ticket identities stable when the server restarts. Monitor
+%% references are local to the current server and are always rebuilt.
+restore_tickets(#{table := Table} = S) ->
+    lists:foldl(fun track_ticket/2, S, ets:match_object(Table, {'_', '_', '_'})).
+
+track_ticket({Ref, Kind, Worker}, #{active := Active, monitors := Monitors} = S) ->
+    S1 = S#{active => Active#{Ref => Kind}},
+    case Worker of
+        undefined -> S1;
+        Pid when is_pid(Pid) ->
+            Monitor = monitor(process, Pid, [{tag, {worker_down, Ref}}]),
+            S1#{monitors => Monitors#{Ref => Monitor}}
+    end.
+
+finish_ticket(Ref, #{table := Table, monitors := Monitors} = S) ->
+    ets:delete(Table, Ref),
+    case maps:take(Ref, Monitors) of
+        {Monitor, Rest} ->
+            demonitor(Monitor, [flush]),
+            done(Ref, S#{monitors => Rest});
+        error -> done(Ref, S)
+    end.
+
+handle_call({delegate, Kind, Worker}, _, #{table := Table} = S) ->
+    Ref = make_ref(),
+    Ticket = {Ref, Kind, Worker},
+    true = ets:insert(Table, Ticket),
+    {reply, Ref, track_ticket(Ticket, S)};
 handle_call({valid, Ref}, _, #{active := Active} = S) ->
     {reply, maps:is_key(Ref, Active), S};
 handle_call({finish, Ref}, _, S) ->
-    demonitor(Ref, [flush]),
-    {reply, ok, done(Ref, S)};
+    {reply, ok, finish_ticket(Ref, S)};
 handle_call({hold, Key}, _, #{holds := H} = S) ->
     {reply, maps:get(Key, H, undefined), S};
 handle_call(status, _, S) ->
@@ -351,8 +377,11 @@ handle_info({prepared, Ref}, #{preparing := Ref} = S) ->
     {noreply, done(Ref, maps:remove(preparing, S))};
 handle_info({'DOWN', Ref, process, Owner, _}, #{temporary := {Owner, Ref}} = S) ->
     {noreply, drop_temporary(S)};
-handle_info({'DOWN', Ref, process, _, _}, S) ->
-    {noreply, done(Ref, S)};
+handle_info({{worker_down, Ref}, Monitor, process, _, _}, #{monitors := Monitors} = S) ->
+    case maps:get(Ref, Monitors, undefined) of
+        Monitor -> {noreply, finish_ticket(Ref, S)};
+        _ -> {noreply, S}
+    end;
 handle_info(_, S) -> {noreply, S}.
 
 drop_temporary(#{holds := H} = S) ->
@@ -407,7 +436,7 @@ registrations(Table) ->
             true -> true;
             false -> ets:delete_object(Table, Row), false
         end
-    end, ets:tab2list(Table)).
+    end, ets:match_object(Table, {'_', '_'})).
 
 poll_observers(Parent, Ref, Context) ->
     case is_process_alive(Parent) andalso gen_server:call(Parent, {valid, Ref}) of

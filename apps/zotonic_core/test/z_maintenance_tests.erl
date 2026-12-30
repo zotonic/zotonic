@@ -238,3 +238,45 @@ check_restart(Server, Site) ->
     ok = z_maintenance:await_ready(2000, Site),
     Worker ! stop,
     ok = z_maintenance:leave(manual, Site).
+
+delegated_restart_test_() ->
+    z_test_support:isolated(fun() ->
+        Dir = filename:join(<<"/tmp">>, z_ids:id(24)),
+        ok = z_config:set(data_dir, Dir),
+        Site = maintenance_delegated,
+        Parent = self(),
+        try
+            {ok, Server} = z_maintenance:start_link(Site),
+            Worker = spawn_link(fun() ->
+                receive {start, Ticket} ->
+                    ok = z_maintenance:callback(Ticket, true, fun() ->
+                        Parent ! running,
+                        receive finish -> ok end
+                    end, Site),
+                    Parent ! finished
+                end
+            end),
+            Other = spawn(fun() -> receive stop -> ok end end),
+            {Email, Download} = z_maintenance:run(task, fun() ->
+                {z_maintenance:delegate(email, Worker, Site),
+                 z_maintenance:delegate(download, Other, Site)}
+            end, Site),
+            Worker ! {start, Email},
+            receive running -> ok after 1000 -> error(timeout) end,
+            ok = z_maintenance:enter(#{mode => read_only}, Site),
+            ok = gen_server:stop(Server),
+            {ok, _} = z_maintenance:start_link(Site),
+            ?assertMatch(#{state := draining, active_operations := #{email := 1, download := 1}},
+                z_maintenance:status(Site)),
+            ?assertEqual({error, timeout}, z_maintenance:await_ready(0, Site)),
+            Worker ! finish,
+            receive finished -> ok after 1000 -> error(timeout) end,
+            ?assertEqual(draining, z_maintenance:state(Site)),
+            exit(Other, kill),
+            ok = z_maintenance:await_ready(2000, Site),
+            ?assertEqual({error, stale_operation},
+                z_maintenance:callback(Download, true, fun() -> error(stale) end, Site))
+        after
+            file:del_dir_r(Dir)
+        end
+    end).
