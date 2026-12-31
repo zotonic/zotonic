@@ -139,7 +139,16 @@ read the previous catalog can finish until the next replacement of that same slo
 reuses its files. Use one publisher per backup directory and storage that replaces
 an individual object atomically. No delete permission is needed.
 
+FTP servers can report the same error for a missing catalog and a denied read.
+Publication stops on this ambiguous response. For a new, empty FTP backup
+directory, create `backup/backup.json` containing `{}` before the first upload.
+Never replace an existing catalog to resolve a read error.
+
 ### Standby verification
+
+Older catalogs can include pending uploads. Both the publisher and the standby
+skip entries explicitly marked `is_filestore_uploaded: false`. Entries without
+the flag remain eligible for verification.
 
 The standby needs the original encryption password to verify encrypted backups.
 It verifies every component before switching its local index. Missing files, missing

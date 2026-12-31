@@ -41,9 +41,11 @@ publish(Name, Backup, Context) ->
                 %% The local slot may already have been replaced. Only the
                 %% pinned remote index knows which generation is still live.
                 _ = Update(backup_create:read_admin_file(Context)),
-                Index = published_index(Pinned),
+                Catalog = published_index(Pinned),
+                Index = published_slots(Catalog),
                 case next_entry(Published, maps:get(Name, Index, undefined)) of
-                    published -> ok; % The previous index PUT lost its acknowledgement.
+                    published when Index =:= Catalog -> ok; % Lost acknowledgement.
+                    published -> upload_index(Index, Pinned);
                     Remote ->
                         upload_parts(Published, Remote, Index, Pinned),
                         _ = Update(backup_create:read_admin_file(Context)),
@@ -71,29 +73,28 @@ destination(Context) ->
         _ -> {error, no_credentials}
     end.
 
-%% Preserve the other published slots, including replacements still pending
-%% locally. Never guess which files are safe to overwrite on a failed GET.
+%% Legacy publishers copied the entire local catalog, including pending
+%% uploads. Older published slots can predate the upload flag altogether.
+published_slots(Index) ->
+    maps:filter(fun
+        (_, #{<<"media_rollback">> := _}) -> false;
+        (_, #{<<"is_filestore_uploaded">> := false}) -> false;
+        (_, #{<<"database">> := Db}) when is_binary(Db) -> true;
+        (_, _) -> throw(invalid_index)
+    end, Index).
+
+%% Never guess which files are safe to overwrite. FTP epath can also
+%% mean permission denied, even when the catalog exists.
 published_index(Context) ->
     Local = z_tempfile:new(".json"),
     try
         case download_file(<<"backup.json">>, Local, Context) of
             ok ->
                 case backup_create:read_json_file(Local) of
-                    {ok, Index} when is_map(Index) ->
-                        maps:filter(fun
-                            (_, #{<<"media_rollback">> := _}) -> false;
-                            (_, #{<<"database">> := Db}) when is_binary(Db) -> true;
-                            (_, _) -> throw(invalid_index)
-                        end, Index);
+                    {ok, Index} when is_map(Index) -> Index;
                     _ -> throw(invalid_index)
                 end;
             {error, enoent} -> #{};
-            {error, epath} ->
-                %% The FTP streaming API reports missing paths as epath.
-                case z_context:get(backup_filestore_root, Context) of
-                    {<<"ftp">>, _} -> #{};
-                    _ -> throw(upload_failed)
-                end;
             _ -> throw(upload_failed)
         end
     after
@@ -172,8 +173,9 @@ stage(Context) ->
         ok = file:change_mode(Path, 8#700),
         Index = filename:join(Path, <<"backup.json">>),
         fetch(<<"backup.json">>, Index, Context),
-        {ok, Remote} = backup_create:read_json_file(Index),
-        true = is_map(Remote) andalso map_size(Remote) > 0,
+        {ok, Catalog} = backup_create:read_json_file(Index),
+        Remote = published_slots(Catalog),
+        true = map_size(Remote) > 0,
         Current = backup_create:read_admin_file(Context),
         New = maps:map(fun(Name, Entry) ->
             Old = maps:get(Name, Current, #{}),

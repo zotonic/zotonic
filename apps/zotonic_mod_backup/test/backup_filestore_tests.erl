@@ -180,6 +180,15 @@ clean_standby(Encrypted, Dir) ->
     ?assertEqual({ok, <<"alternate">>}, Read(Staged)).
 
 rotation_test_() ->
+    with_storage(fun rotation/1).
+
+ftp_catalog_read_failure_test_() ->
+    with_storage(fun ftp_catalog_read_failure/1).
+
+legacy_catalog_test_() ->
+    with_storage(fun legacy_catalog/1).
+
+with_storage(Test) ->
     z_test_support:isolated({timeout, 45, fun() ->
         Root = filename:join(<<"/tmp">>, z_ids:id(24)),
         ok = file:make_dir(Root),
@@ -192,7 +201,7 @@ rotation_test_() ->
             meck:expect(z_notifier, first, fun storage/2),
             Source = #context{site = source},
             ok = file:make_dir(backup_create:dir(Source)),
-            rotation(Source)
+            Test(Source)
         after
             file:del_dir_r(Root)
         end
@@ -255,6 +264,52 @@ cold_standby(Expected) ->
     after
         file:del_dir_r(Dir)
     end.
+
+ftp_catalog_read_failure(Context) ->
+    meck:expect(z_notifier, first, fun
+        (#filestore_credentials_lookup{}, _) ->
+            {ok, #filestore_credentials{service = <<"ftp">>, service_url = <<"ftp://a.example">>,
+                location = <<"ftp://a.example/backup/backup.json">>, credentials = #{}}};
+        (Request, Ctx) -> storage(Request, Ctx)
+    end),
+    Mon = <<"site-1">>,
+    Index = {remote, <<"backup.json">>},
+    put(Index, <<"{}">>),
+    put(puts, []),
+    ok = backup_filestore:publish(Mon, slot(Mon, 1, Context), Context),
+    New = slot(Mon, 8, Context),
+    First = put(Index, {error, epath}),
+    put(puts, []),
+    ?assertEqual({error, upload_failed}, backup_filestore:publish(Mon, New, Context)),
+    ?assertEqual([], get(puts)),
+    ?assertEqual(New, maps:get(Mon, backup_create:read_admin_file(Context))),
+    put(Index, First),
+    cold_standby(#{Mon => 1}),
+    ok = backup_filestore:publish(Mon, New, Context),
+    cold_standby(#{Mon => 8}).
+
+legacy_catalog(Context) ->
+    Mon = <<"site-1">>,
+    Tue = <<"site-2">>,
+    Wed = <<"site-3">>,
+    Index = {remote, <<"backup.json">>},
+    put(puts, []),
+    ok = backup_filestore:publish(Mon, slot(Mon, 1, Context), Context),
+    #{Mon := Published} = z_json:decode(get(Index)),
+    Pending = slot(Tue, 2, Context),
+    put(Index, z_json:encode(#{Tue => Pending})),
+    Cold = #context{site = cold},
+    ok = file:make_dir(backup_create:dir(Cold)),
+    ?assertEqual({error, incomplete}, backup_filestore:download(Cold)),
+    ok = file:del_dir(backup_create:dir(Cold)),
+    Legacy = maps:remove(<<"is_filestore_uploaded">>, Published),
+    put(Index, z_json:encode(#{Mon => Legacy, Tue => Pending})),
+    cold_standby(#{Mon => 1}),
+    ok = backup_filestore:publish(Wed, slot(Wed, 3, Context), Context),
+    ?assertNot(maps:is_key(Tue, z_json:decode(get(Index)))),
+    cold_standby(#{Mon => 1, Wed => 3}),
+    ok = backup_filestore:publish(Tue, Pending, Context),
+    cold_standby(#{Mon => 1, Tue => 2, Wed => 3}).
 
 rotation(Context) ->
     Mon = <<"site-1">>,
