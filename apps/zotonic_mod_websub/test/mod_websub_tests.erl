@@ -145,3 +145,33 @@ subscription_error_test() ->
     ?assertEqual(nomatch, binary:match(Body, Unknown)),
     ?assertNotEqual(nomatch, binary:match(Body, <<"&lt;script&gt;">>)),
     ?assertNotEqual(nomatch, binary:match(Body, <<"Technical details">>)).
+
+backup_post_restore_test() ->
+    ok = z_sites_manager:await_startup(zotonic_site_testsandbox),
+    Context = z_context:new(zotonic_site_testsandbox),
+    ok = z_module_manager:upgrade_await(Context),
+    ?assertEqual({rollback, checked}, z_db:transaction(fun check_transfer/1, Context)).
+
+check_transfer(C) ->
+    Export = z_db:q1("insert into websub_export (local_rsc_id, callback_url, topic_url)
+        values (1, 'https://subscriber.test/copy', 'https://local.test/topic') returning id", C),
+    Import = z_db:q1("insert into websub_import (local_rsc_id, callback_url, topic_url,
+            source_uri, secret, callback_token)
+        values (1, 'https://local.test/copy', 'https://publisher.test/topic',
+            'https://publisher.test/id/1', 'test-secret', 'copy-token') returning id", C),
+    1 = z_db:q("insert into websub_push_queue (export_id, local_rsc_id, version)
+        values ($1, 1, 1)", [Export], C),
+    1 = z_db:q("insert into websub_import_queue (import_id, version) values ($1, 1)", [Import], C),
+    Counts = fun() ->
+        z_db:q_row("select
+            (select count(*) from websub_export where id = $1),
+            (select count(*) from websub_push_queue where export_id = $1),
+            (select count(*) from websub_import where id = $2),
+            (select count(*) from websub_import_queue where import_id = $2)", [Export, Import], C)
+    end,
+    Event = #backup_post_restore{source_environment = production, destination_environment = production},
+    z_notifier:map(Event, C),
+    ?assertEqual({1, 1, 1, 1}, Counts()),
+    z_notifier:map(Event#backup_post_restore{destination_environment = acceptance}, C),
+    ?assertEqual({0, 0, 0, 0}, Counts()),
+    {rollback, checked}.

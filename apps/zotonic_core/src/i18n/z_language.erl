@@ -157,11 +157,10 @@ available_translations(Context) ->
 % Store this in the depcache for quick(er) lookups.
 -spec acceptable_languages_map( z:context() ) -> #{ binary() => binary() }.
 acceptable_languages_map(Context) ->
-    z_depcache:memo(
+    m_config:memo(
         fun() -> acceptable_languages_map_1(Context) end,
         acceptable_languages_map,
         3600,
-        [config],
         Context).
 
 acceptable_languages_map_1(Context) ->
@@ -203,19 +202,9 @@ maybe_set(K, V, Map) ->
     Context :: z:context(),
     LanguageCodes :: [ language_code() ].
 enabled_languages(Context) ->
-    MemoKey = {'z_language$enabled_languages', z_context:site(Context)},
-    case z_memo:get(MemoKey) of
-        V when is_list(V) ->
-            V;
-        _ ->
-            ConfigLanguages = lists:filtermap(
-                fun
-                    ({Code, true}) -> {true, Code};
-                    ({_, _}) -> false
-                end,
-                language_config(Context)),
-            z_memo:set(MemoKey, ConfigLanguages)
-    end.
+    m_config:memo(
+        fun() -> [Code || {Code, Status} <- language_config(Context), Status =:= true] end,
+        {?MODULE, enabled_languages}, ?DAY, Context).
 
 %% @doc Get the list of configured languages that are editable. The list is
 %% in the order of configured priority, falls back to have
@@ -224,20 +213,9 @@ enabled_languages(Context) ->
     Context :: z:context(),
     LanguageCodes :: [ language_code() ].
 editable_languages(Context) ->
-    MemoKey = {'z_language$editable_languages', z_context:site(Context)},
-    case z_memo:get(MemoKey) of
-        V when is_list(V) ->
-            V;
-        _ ->
-            ConfigLanguages = lists:filtermap(
-                fun
-                    ({Code, true}) -> {true, Code};
-                    ({Code, editable}) -> {true, Code};
-                    ({_, _}) -> false
-                end,
-                language_config(Context)),
-            z_memo:set(MemoKey, ConfigLanguages)
-    end.
+    m_config:memo(
+        fun() -> [Code || {Code, Status} <- language_config(Context), Status =:= true orelse Status =:= editable] end,
+        {?MODULE, editable_languages}, ?DAY, Context).
 
 %% @doc Get the list of configured languages.
 -spec language_config(Context) -> LanguageConfigList when
@@ -270,8 +248,6 @@ set_language_config(LanguageStatusList, Context) ->
         DefaultB -> ok;
         _ -> m_config:set_value(i18n, language, Default, Context)
     end,
-    z_memo:delete({'z_language$enabled_languages', z_context:site(Context)}),
-    z_memo:delete({'z_language$editable_languages', z_context:site(Context)}),
     ok.
 
 first_enabled([]) ->

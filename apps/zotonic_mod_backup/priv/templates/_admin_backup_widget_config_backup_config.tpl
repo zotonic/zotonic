@@ -18,13 +18,13 @@
                     {% endif %}
                 </b>
             </p>
-            {% if is_filestore_enabled %}
+            {% if stores_media_remotely %}
                 <p class="help-block">
                 <i class="fa fa-info-circle"></i>
-                {_ Cloud file store is enabled. Backups of the database are uploaded to the cloud file store. Local files are copied to the cloud and not backed up locally. _}
+                {_ Media uses external storage. Back up those objects separately. The backup location is configured independently. _}
                 </p>
             {% endif %}
-        {% elseif is_filestore_enabled %}
+        {% elseif stores_media_remotely %}
             <div class="radio">
                 <label>
                     <input id="backup_daily0" name="backup_daily" type="radio" value="0" {% if not m.backup.daily_dump %}checked="checked"{% endif %}>
@@ -43,7 +43,7 @@
             </div>
             <p class="help-block">
             <i class="fa fa-info-circle"></i>
-            {_ Cloud file store is enabled. Backups of the database are uploaded to the cloud file store. Local files are copied to the cloud and not backed up locally. _}
+            {_ Media uses external storage. Back up those objects separately. The backup location is configured independently. _}
             </p>
         {% else %}
             <div class="radio">

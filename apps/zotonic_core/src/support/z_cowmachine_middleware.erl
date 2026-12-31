@@ -35,7 +35,62 @@
 %%      metadata for logger and set the relevant Context arguments.
 -spec execute(Req, Env) -> {ok, Req, Env} | {stop, Req}
     when Req::cowboy_req:req(), Env::cowboy_middleware:env().
-execute(Req, #{ cowmachine_controller := Controller, cowmachine_controller_options := ControllerOpts } = Env) ->
+execute(Req, #{cowmachine_context := C, cowmachine_controller := Controller} = Env) ->
+    case {z_maintenance:state(C), cowboy_req:method(Req), Controller} of
+        {normal, Method, _} when Method =:= <<"GET">>; Method =:= <<"HEAD">>; Method =:= <<"OPTIONS">> ->
+            request(Req, Env);
+        {normal, _, _} ->
+            case z_maintenance:run(http, fun() -> request(Req, Env) end, C) of
+                {error, maintenance} -> unavailable(Req);
+                Response -> Response
+            end;
+        {_, _, controller_backup_transfer} -> request(Req, Env);
+        {_, _, controller_mqtt_transport} -> request(Req, Env);
+        {_, _, controller_authentication} -> request(Req, Env);
+        {offline, <<"GET">>, controller_template} ->
+            case cowboy_req:path(Req) of
+                <<"/logon">> -> request(Req, Env);
+                _ -> maintenance_page(Req, C)
+            end;
+        {offline, <<"GET">>, controller_logon_done} -> request(Req, Env);
+        {offline, <<"GET">>, controller_lib} -> request(Req, Env);
+        {offline, <<"GET">>, controller_admin} ->
+            case cowboy_req:path(Req) of
+                <<"/admin/maintenance">> -> request(Req, Env);
+                _ -> maintenance_page(Req, C)
+            end;
+        {offline, <<"GET">>, _} -> maintenance_page(Req, C);
+        {offline, _, _} -> unavailable(Req);
+        {_, Method, _} when Method =:= <<"GET">>; Method =:= <<"HEAD">>; Method =:= <<"OPTIONS">> ->
+            request(Req, Env);
+        _ -> unavailable(Req)
+    end.
+
+%% Site templates may override the page. A restore can temporarily make
+%% even the template index unavailable, so keep a static fallback.
+maintenance_page(Req, Context) ->
+    Body = try
+        {ok, _} = z_module_indexer:find(template, <<"maintenance.tpl">>, Context),
+        {Html, _} = z_template:render_to_iolist("maintenance.tpl", [], Context),
+        iolist_to_binary(Html)
+    catch _:_ -> <<>>
+    end,
+    case Body of
+        <<>> -> unavailable(Req);
+        _ ->
+            {stop, cowboy_req:reply(503, #{
+                <<"retry-after">> => <<"60">>,
+                <<"cache-control">> => <<"no-store">>,
+                <<"content-type">> => <<"text/html; charset=utf-8">>
+            }, Body, Req)}
+    end.
+
+unavailable(Req) ->
+    Headers = #{<<"retry-after">> => <<"60">>, <<"cache-control">> => <<"no-store">>,
+                <<"content-type">> => <<"text/plain; charset=utf-8">>},
+    {stop, cowboy_req:reply(503, Headers, <<"Site under maintenance. Please try again later.">>, Req)}.
+
+request(Req, #{ cowmachine_controller := Controller, cowmachine_controller_options := ControllerOpts } = Env) ->
     Req1 = maybe_overrule_req_headers(Req),
     Context = maps:get(cowmachine_context, Env),
     exometer:update([zotonic, z_context:site(Context), http, requests], 1),

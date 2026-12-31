@@ -1,0 +1,33 @@
+.backup-transfer .widget-content {
+    overflow-wrap: anywhere;
+}
+
+.backup-transfer .widget-content > details {
+    border-top: 1px solid var(--z-admin-border);
+    padding-block: 0.75em;
+}
+
+.backup-transfer .widget-content > details:last-child {
+    padding-bottom: 0;
+}
+
+.backup-transfer details[open] > summary {
+    margin-bottom: 0.75em;
+}
+
+.backup-transfer details > p:last-child {
+    margin-bottom: 0;
+}
+
+#backup-pull legend {
+    font-size: inherit;
+    font-weight: bold;
+    margin-bottom: 0;
+    border: 0;
+}
+
+#backup-pull:has([name="transfer_mode"]:checked:not([value="copy"])) .backup-copy-options,
+#backup-pull:has([value="copy"]:checked) .backup-move-options,
+#backup-pull:has([name="transfer_mode"]:checked:not([value="move_keep_storage"])) .backup-keep-storage {
+    display: none;
+}

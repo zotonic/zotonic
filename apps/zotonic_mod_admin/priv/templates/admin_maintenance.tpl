@@ -7,6 +7,8 @@
 </div>
 {% include "_admin_system_navigation.tpl" %}
 {% include "_admin_status_update.tpl" %}
+{% include "_admin_maintenance_mode.tpl" %}
+{% if m.admin.maintenance.state == `normal` %}
 {% compose "_admin_maintenance_panel.tpl" title=_"Caches" %}
     {% block tools %}
         {% compose "_admin_maintenance_action.tpl" title=_"Site caches" description=_"Clear cached templates, dispatch rules and in-memory site data. The shared file index is also refreshed." %}
@@ -85,4 +87,5 @@
         {% endcompose %}
     </div>
 </details>
+{% endif %}
 {% endblock %}

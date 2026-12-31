@@ -153,6 +153,7 @@ fetch and parse errors. See `mod_import_feed` for import semantics and notificat
 -include_lib("zotonic_core/include/zotonic.hrl").
 
 -export([
+    pause_copied_feeds/1,
     record_feed_type/3, m_get/3, allowed/1, discover/2, preview/2, preview/3, save/3, pause/3, queue/3,
     get/2, list/1, items/3, can_select_user/1, validate_user/2, validate_connection/3, is_admin_user/2,
     error_message/2, delete_content/2, delete_feed/3, install/1, decode/1, fetch_resource/2
@@ -892,4 +893,16 @@ install(Context) ->
         )", Context),
     ok = m_import_feed_log:install(Context),
     z_db:flush(Context),
+    ok.
+
+%% @doc Release source worker leases. A pending refetch would bypass the pause.
+-spec pause_copied_feeds(Context) -> ok when Context :: z:context().
+pause_copied_feeds(Context) ->
+    case z_db:q1("select to_regclass('import_feed') is not null", Context) of
+        true ->
+            z_db:q("update import_feed
+                    set is_paused = true, refetch_deleted = false,
+                        lease_token = null, lease_until = null, modified = now()", Context);
+        false -> ok
+    end,
     ok.

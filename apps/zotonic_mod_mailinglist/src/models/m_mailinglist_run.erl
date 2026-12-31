@@ -143,6 +143,7 @@ and use any remaining path segments for further lookups.
 -include_lib("zotonic_core/include/zotonic.hrl").
 
 -export([
+    stop_copied_runs/1,
     m_get/3,
     content/3,
     create/6,
@@ -1427,4 +1428,25 @@ periodic_cleanup(Context) ->
         300000
     ),
     lists:foreach(fun({Id}) -> publish(Id, Context) end, Expired),
+    ok.
+
+%% @doc Stop copied work without sending notifications or altering delivery history.
+-spec stop_copied_runs(Context) -> ok when Context :: z:context().
+stop_copied_runs(Context) ->
+    %% Older schemas migrate these rows into runnable mailings on startup.
+    case z_db:q1("select to_regclass('mailinglist_scheduled') is not null", Context) of
+        true -> z_db:q("delete from mailinglist_scheduled", Context);
+        false -> ok
+    end,
+    case z_db:q1("select to_regclass('mailinglist_run') is not null", Context) of
+        true ->
+            z_db:q("update mailinglist_run
+                    set status = 'cancelled', finished = now(), modified = now()
+                    where status = 'scheduled'", Context),
+            z_db:q("update mailinglist_run
+                    set status = 'interrupted', modified = now(),
+                        error = 'Copied from another environment. Review before resuming.'
+                    where status in ('preparing', 'sending', 'retrying')", Context);
+        false -> ok
+    end,
     ok.

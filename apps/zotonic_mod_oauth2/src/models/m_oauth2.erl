@@ -50,6 +50,7 @@ Available Model API Paths
 -include_lib("zotonic_core/include/zotonic.hrl").
 
 -export([
+    disable_copied_apps/1,
     m_get/3,
 
     client/3,
@@ -1079,3 +1080,24 @@ install_oauth2_app_table(Context) ->
     [] = z_db:q(
         "CREATE INDEX IF NOT EXISTS fki_oauth2_app_client_credentials_user_id ON oauth2_app (client_credentials_user_id)",
         Context).
+
+%% @doc Invalidate issued tokens and rotate both secrets before an app can be re-enabled.
+-spec disable_copied_apps(Context) -> ok when Context :: z:context().
+disable_copied_apps(Context) ->
+    case z_db:q1("select to_regclass('oauth2_token') is not null", Context) of
+        true -> z_db:q("delete from oauth2_token", Context);
+        false -> ok
+    end,
+    case z_db:q1("select to_regclass('oauth2_app') is not null", Context) of
+        true ->
+            lists:foreach(
+                fun({Id}) ->
+                    1 = z_db:q("update oauth2_app
+                                set is_enabled = false, app_secret = $2, app_sign_secret = $3,
+                                    modified = now() where id = $1",
+                               [Id, z_ids:id(?APP_KEYLEN), z_ids:id(?APP_KEYLEN)], Context)
+                end,
+                z_db:q("select id from oauth2_app", Context));
+        false -> ok
+    end,
+    ok.

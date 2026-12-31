@@ -112,6 +112,7 @@ renewal, pending intent, callback rotation, and subscriber state persistence."/u
     update_export/6,
     subscriber_context/3,
     delete_export/3,
+    clear_copied_subscriptions/1,
 
     queue_push/3,
     next_queue_delay/1,
@@ -178,6 +179,22 @@ m_get([<<"status">>, Rsc | Rest], _Msg, Context) ->
     end;
 m_get(_, _, _) ->
     {error, unknown_path}.
+
+%% @doc Remove copied subscriptions locally, without sending unsubscribe requests
+%% on behalf of the source. Foreign keys cascade to both delivery queues.
+%% Check the transaction's search path, as the imported schema might have
+%% no WebSub tables even if the destination had them before the swap.
+-spec clear_copied_subscriptions(Context) -> ok when
+    Context :: z:context().
+clear_copied_subscriptions(Context) ->
+    lists:foreach(
+        fun(Table) ->
+            case z_db:q1("select to_regclass($1) is not null", [Table], Context) of
+                true -> z_db:q(["delete from ", Table], Context);
+                false -> ok
+            end
+        end,
+        [<<"websub_export">>, <<"websub_import">>]).
 
 %% Suggestions cover all failed rows of the selected type, independent of paging
 %% and other filters. Return only normalized hostnames, never callback capabilities.

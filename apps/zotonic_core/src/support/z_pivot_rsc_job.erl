@@ -120,7 +120,13 @@ tz_shift_all_day(_IsAllDay, Date, _Context) ->
 -spec pivot_job(RscIds, Context) -> ok when
     RscIds :: list( m_rsc:resource_id() ),
     Context :: z:context().
-pivot_job(PivotRscList, Context) ->
+pivot_job(Ids, Context) ->
+    case z_maintenance:run(pivot, fun() -> execute_pivot(Ids, Context) end, Context) of
+        {error, maintenance} -> z_pivot_rsc:pivot_job_done(error, Context);
+        Result -> Result
+    end.
+
+execute_pivot(PivotRscList, Context) ->
     z_context:logger_md(Context),
     ?LOG_DEBUG(#{
         text => <<"Pivot start">>,

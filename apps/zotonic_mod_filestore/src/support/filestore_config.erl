@@ -24,6 +24,8 @@
 
 -export([
     is_config_locked/0,
+    legacy_keys/0,
+    is_legacy_external/1,
     service/1,
     s3url/1,
     s3key/1,
@@ -33,6 +35,9 @@
     credentials/5,
     tls_options/1,
     is_upload_enabled/1,
+    upload_enabled/1,
+    is_upload_disabled_globally/0,
+    configured_delete_interval/1,
     is_read_only/1,
     is_local_keep/1,
     delete_interval/1
@@ -47,6 +52,33 @@
 %% global config.
 is_config_locked() ->
     z_convert:to_bool(get_app_config(is_config_locked)).
+
+-spec legacy_keys() -> [atom()].
+legacy_keys() ->
+    [service, s3url, s3key, s3secret, s3region].
+
+%% Conversion can only remove database settings. Never import credentials
+%% inherited from a server default or leave site-file settings behind.
+-spec is_legacy_external(z:context()) -> boolean().
+is_legacy_external(Context) ->
+    is_config_locked() orelse
+    lists:any(fun(Key) ->
+        not z_utils:is_empty(m_site:get(mod_filestore, Key, Context))
+    end, [locations_secret | legacy_keys()]) orelse
+    has_external_default(locations_secret) orelse
+    (legacy_fallback(Context) andalso lists:any(fun(Key) ->
+        has_external_default(Key) andalso site_value(Key, Context) =:= undefined
+    end, legacy_keys())).
+
+legacy_fallback(Context) ->
+    maps:get(<<"legacy_fallback">>, filestore_locations:settings(Context), true).
+
+%% The stock global configuration specifies "s3" even without a connection.
+%% It is identical to service/1's built-in fallback.
+has_external_default(service) ->
+    not lists:member(z_convert:to_binary(get_app_config(service)), [<<>>, <<"s3">>]);
+has_external_default(Key) ->
+    not z_utils:is_empty(get_app_config(Key)).
 
 %% @doc Get the service for the file storage. If the config is saved then this
 %% is determined by the protocol of the s3url.
@@ -128,18 +160,28 @@ tls_options(Context) ->
         undefined -> []
     end.
 
-%% @doc Check if the uploading files is enabled. If set then any newly
-%% uploaded or created (preview) files is queued for uploading to the
-%% remote filestore.
--spec is_upload_enabled(z:context()) -> boolean().
+%% @doc Automatic uploads follow the media destination and its permissions.
+-spec is_upload_enabled(Context) -> boolean() when Context :: z:context().
 is_upload_enabled(Context) ->
-    not is_read_only(Context) andalso get_boolean(is_upload_enabled, Context).
+    not is_read_only(Context) andalso upload_enabled(Context).
+
+-spec upload_enabled(z:context()) -> boolean().
+upload_enabled(Context) ->
+    not is_upload_disabled_globally() andalso filestore_locations:media_upload(Context).
+
+%% A server-wide pause must also apply to unlocked sites with their own settings.
+-spec is_upload_disabled_globally() -> boolean().
+is_upload_disabled_globally() ->
+    case get_app_config(is_upload_enabled) of
+        undefined -> false;
+        Value -> not z_convert:to_bool(Value)
+    end.
 
 %% @doc Read-only restrictions are additive: neither site settings nor database
 %% settings can override a global or site-file restriction, even when locked.
 -spec is_read_only(Context) -> boolean() when Context :: z:context().
 is_read_only(Context) ->
-    z_convert:to_bool(get_app_config(is_read_only))
+    z_maintenance:is_read_only(Context) orelse z_convert:to_bool(get_app_config(is_read_only))
         orelse z_convert:to_bool(m_site:get(mod_filestore, is_read_only, Context))
         orelse z_convert:to_bool(m_config:get_value(mod_filestore, is_read_only, Context)).
 
@@ -187,12 +229,21 @@ get_value(Key, Context) ->
         true ->
             get_app_config(Key, Context);
         false ->
-            case m_config:get_value(mod_filestore, Key, Context) of
-                undefined -> get_app_config(Key, Context);
-                % An explicitly empty region selects V2, even with a global region.
-                <<>> when Key =/= s3region -> get_app_config(Key, Context);
+            case site_value(Key, Context) of
+                undefined ->
+                    case lists:member(Key, legacy_keys()) andalso not legacy_fallback(Context) of
+                        true -> undefined;
+                        false -> get_app_config(Key, Context)
+                    end;
                 Config -> Config
             end
+    end.
+
+site_value(Key, Context) ->
+    case m_config:get_value(mod_filestore, Key, Context) of
+        % An explicitly empty region selects V2, even with a global region.
+        <<>> when Key =/= s3region -> undefined;
+        Value -> Value
     end.
 
 get_app_config(s3url, Context) ->

@@ -230,6 +230,9 @@ map_verb(delete) -> m_delete.
 model_call(Mod, m_get, Path, Msg, Context) ->
     Mod:m_get(binarize(Path), Msg, Context);
 model_call(Mod, Callback, Path, Msg, Context) ->
+    z_maintenance:run(model, fun() -> model_write(Mod, Callback, Path, Msg, Context) end, Context).
+
+model_write(Mod, Callback, Path, Msg, Context) ->
     try
         Mod:Callback(binarize(Path), Msg, Context)
     catch

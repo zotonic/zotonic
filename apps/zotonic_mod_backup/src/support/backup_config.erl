@@ -23,6 +23,10 @@
 -export([
     is_config_locked/0,
     is_filestore_enabled/1,
+    filestore_mode/1,
+    has_remote_media/1,
+    filestore_locations/1,
+    stores_media_remotely/1,
     allow_manual_backup/1,
     allow_backup_download/1,
     daily_dump/1,
@@ -55,11 +59,35 @@ is_config_locked() ->
 %% @doc Check if the cloud storage of (backup) files is enabled.
 -spec is_filestore_enabled(z:context()) -> boolean().
 is_filestore_enabled(Context) ->
-    TestPath = <<"backup/backup.json">>,
+    filestore_mode(Context) =/= disabled.
+
+-spec filestore_mode(z:context()) -> disabled | read_only | writable.
+filestore_mode(Context) ->
+    mode(<<"backup/backup.json">>, Context).
+
+%% Keep backup transfers independent of the installed storage provider.
+-spec filestore_locations(Context) -> [map()] | undefined when Context :: z:context().
+filestore_locations(Context) ->
+    z_notifier:first(backup_filestore_locations, Context).
+
+%% Backup storage and media storage are independent. Transfers also need
+%% to account for a read-only media location.
+-spec has_remote_media(z:context()) -> boolean().
+has_remote_media(Context) ->
+    mode(<<"archive/media">>, Context) =/= disabled.
+
+-spec stores_media_remotely(z:context()) -> boolean().
+stores_media_remotely(Context) ->
+    mode(<<"archive/media">>, Context) =:= writable.
+
+mode(TestPath, Context) ->
     case z_notifier:first(#filestore_credentials_lookup{ path = TestPath}, Context) of
-        {ok, #filestore_credentials{}} -> true;
-        {error, _} -> false;
-        undefined -> false
+        {ok, #filestore_credentials{credentials = #{is_read_only := true}}} -> read_only;
+        {ok, #filestore_credentials{credentials = #{allow_upload := false}}} -> read_only;
+        {ok, #filestore_credentials{credentials = #{media_upload := false}}} -> read_only;
+        {ok, #filestore_credentials{}} -> writable;
+        {error, _} -> disabled;
+        undefined -> disabled
     end.
 
 %% @doc Check if a daily backup needs to be made. If so it could include the files
@@ -69,7 +97,7 @@ is_filestore_enabled(Context) ->
 daily_dump(Context) ->
     case get_binary(daily_dump, Context) of
         <<"1">> ->
-            case is_filestore_enabled(Context) of
+            case stores_media_remotely(Context) of
                 true -> ?BACKUP_DB;
                 false -> ?BACKUP_ALL
             end;

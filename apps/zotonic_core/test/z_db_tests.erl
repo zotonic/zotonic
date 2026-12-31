@@ -5,6 +5,7 @@
 
 -include_lib("eunit/include/eunit.hrl").
 -include("../include/zotonic.hrl").
+-include_lib("epgsql/include/epgsql.hrl").
 
 alter_table_test() ->
     Context = z_context:new(zotonic_site_testsandbox),
@@ -150,7 +151,7 @@ disconnect_test() ->
 
     ok.
 
-%% Notifications belong to the outer transaction and must not escape a rollback.
+%% Notifications and cache invalidations belong to the outer transaction.
 transaction_notifications_test() ->
     Context = z_context:new(zotonic_site_testsandbox),
     Event = z_db_test_notification,
@@ -158,12 +159,16 @@ transaction_notifications_test() ->
     try
         lists:foreach(fun(Outcome) ->
             Ref = make_ref(),
+            ok = z_depcache:set(Ref, old, 60, Context),
             Result = z_db:transaction(fun(Tx) ->
+                ok = z_db:flush_on_commit(Ref, Tx),
                 z_notifier:notify({Event, Ref, notify}, Tx),
                 ok = z_db:transaction(fun(NestedTx) ->
+                    ok = z_db:flush_on_commit(Ref, NestedTx),
                     z_notifier:notify1({Event, Ref, notify1}, NestedTx),
                     ok
                 end, Tx),
+                ?assertEqual({ok, old}, z_depcache:get(Ref, Context)),
                 ?assertMatch([_, _], erlang:get(notify_queue)),
                 receive
                     {'$gen_cast', {{Event, Ref, _}, _}} -> error(premature_notification)
@@ -183,6 +188,7 @@ transaction_notifications_test() ->
             case Outcome of
                 commit ->
                     ?assertEqual(committed, Result),
+                    ?assertEqual(undefined, z_depcache:get(Ref, Context)),
                     lists:foreach(fun(Kind) ->
                         receive
                             {'$gen_cast', {{Event, Ref, Kind}, _}} -> ok
@@ -190,6 +196,8 @@ transaction_notifications_test() ->
                         end
                     end, [notify, notify1]);
                 _ ->
+                    ?assertEqual({ok, old}, z_depcache:get(Ref, Context)),
+                    ok = z_depcache:flush(Ref, Context),
                     case Outcome of
                         exception -> ?assertMatch({rollback, {cancelled, _}}, Result);
                         _ -> ?assertEqual({rollback, cancelled}, Result)
@@ -203,4 +211,29 @@ transaction_notifications_test() ->
     after
         z_notifier:detach(Event, Context),
         z_notifier:notify_queue_flush(Context)
+    end.
+
+read_only_reconnect_test() ->
+    Context = z_context:new(zotonic_site_testsandbox),
+    {ok, Worker} = z_db_pgsql:pool_get_connection(Context),
+    Query = fun(Sql) -> z_db_pgsql:squery(Worker, Sql, 5000) end,
+    try
+        ok = z_db_pgsql:read_only_checkout(Worker),
+        ?assertMatch({ok, _, [{<<"on">>}]}, Query("SHOW transaction_read_only")),
+        Worker ! disconnect,
+        ?assertMatch({ok, _, [{<<"on">>}]}, Query("SHOW transaction_read_only")),
+        ?assertMatch({error, #error{codename = read_only_sql_transaction}},
+            Query("UPDATE config SET value = value WHERE false")),
+        Worker ! disconnect,
+        RawContext = Context#context{dbc = Worker},
+        {ok, Conn} = z_db_pgsql:get_raw_connection(RawContext),
+        try
+            ?assertMatch({ok, _, [{<<"on">>}]}, epgsql:squery(Conn, "SHOW transaction_read_only"))
+        after
+            ok = z_db_pgsql:release_raw_connection(RawContext)
+        end,
+        ok = gen_server:call(Worker, {pool_return_connection_check, self()}),
+        ?assertMatch({ok, _, [{<<"off">>}]}, Query("SHOW transaction_read_only"))
+    after
+        ok = z_db_pgsql:pool_return_connection(Worker, Context)
     end.

@@ -748,3 +748,23 @@ pagination_poll() ->
         z_db:q("delete from import_feed where id=$1", [FeedId], C),
         m_rsc:delete(User, C)
     end.
+
+backup_post_restore_test() ->
+    Context = z_context:new(zotonic_site_testsandbox),
+    Result = z_db:transaction(fun(C) ->
+        z_db:q("set local search_path to pg_temp", C),
+        Same = #backup_post_restore{source_environment = acceptance, destination_environment = acceptance},
+        Copy = Same#backup_post_restore{destination_environment = production},
+        ok = mod_import_feed:observe_backup_post_restore(Copy, C),
+        z_db:q("create temp table import_feed (is_paused boolean, refetch_deleted boolean,
+                lease_token text, lease_until timestamptz, modified timestamptz)", C),
+        z_db:q("insert into import_feed values (false, true, 'lease', now(), now()),
+                (true, true, null, null, now())", C),
+        ok = mod_import_feed:observe_backup_post_restore(Same, C),
+        ?assertEqual(2, z_db:q1("select count(*) from import_feed where refetch_deleted", C)),
+        ok = mod_import_feed:observe_backup_post_restore(Copy, C),
+        ?assertEqual(2, z_db:q1("select count(*) from import_feed where is_paused
+                and not refetch_deleted and lease_token is null and lease_until is null", C)),
+        {rollback, checked}
+    end, Context),
+    ?assertEqual({rollback, checked}, Result).

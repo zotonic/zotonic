@@ -52,28 +52,22 @@ submit(Args, Context) ->
         [{email, <<"test@example.com">>} | Args]}}, Context).
 
 signup_render_test() ->
-    Context = integration_context(),
+    z_test_support:with_config_transaction(fun check_signup_render/1, integration_context()).
+
+check_signup_render(Context) ->
     Keys = [show_signup_name_first, show_signup_name_prefix, show_signup_name_last],
-    Original = [{K, m_config:get_value(mod_signup, K, Context)} || K <- Keys],
-    try
-        [m_config:set_value(mod_signup, K, true, Context) || K <- Keys],
-        Html = render([], Context),
-        ?assertNotEqual(nomatch, binary:match(Html, <<"name=\"name_first\"">>)),
-        ?assertNotEqual(nomatch, binary:match(Html, <<"name=\"name_surname\"">>)),
-        [m_config:set_value(mod_signup, K, false, Context) || K <- Keys],
-        Hidden = render([], Context),
-        ?assertEqual(nomatch, binary:match(Hidden, <<"name=\"name_first\"">>)),
-        ?assertEqual(nomatch, binary:match(Hidden, <<"name=\"name_surname\"">>)),
-        ?assertEqual(nomatch, binary:match(Hidden, <<"name=\"surprefix\"">>)),
-        Override = render([{show_signup_name_first, true}], Context),
-        ?assertNotEqual(nomatch, binary:match(Override, <<"name=\"name_first\"">>)),
-        ?assertEqual(nomatch, binary:match(Override, <<"name=\"name_surname\"">>))
-    after
-        lists:foreach(fun
-            ({K, undefined}) -> m_config:delete(mod_signup, K, Context);
-            ({K, Value}) -> m_config:set_value(mod_signup, K, Value, Context)
-        end, Original)
-    end.
+    [m_config:set_value(mod_signup, K, true, Context) || K <- Keys],
+    Html = render([], Context),
+    ?assertNotEqual(nomatch, binary:match(Html, <<"name=\"name_first\"">>)),
+    ?assertNotEqual(nomatch, binary:match(Html, <<"name=\"name_surname\"">>)),
+    [m_config:set_value(mod_signup, K, false, Context) || K <- Keys],
+    Hidden = render([], Context),
+    ?assertEqual(nomatch, binary:match(Hidden, <<"name=\"name_first\"">>)),
+    ?assertEqual(nomatch, binary:match(Hidden, <<"name=\"name_surname\"">>)),
+    ?assertEqual(nomatch, binary:match(Hidden, <<"name=\"surprefix\"">>)),
+    Override = render([{show_signup_name_first, true}], Context),
+    ?assertNotEqual(nomatch, binary:match(Override, <<"name=\"name_first\"">>)),
+    ?assertEqual(nomatch, binary:match(Override, <<"name=\"name_surname\"">>)).
 
 signup_title_test() ->
     Context = integration_context(),

@@ -1,6 +1,6 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2022-2025 Marc Worrell
-%% @doc Synchronous low level routines for accessing the filestore.
+%% @doc Low level routines for accessing the filestore.
 %% @end
 
 %% Copyright 2022-2025 Marc Worrell
@@ -28,6 +28,7 @@
     do_download/2,
     do_delete/1,
 
+    queue/4,
     filezmod/1,
     is_matching_url/2,
 
@@ -37,6 +38,29 @@
 -include_lib("zotonic_core/include/zotonic.hrl").
 -include_lib("zotonic_core/include/zotonic_file.hrl").
 -include_lib("kernel/include/file.hrl").
+
+%% Filez queues are shared across sites. A duplicate ID returns the existing
+%% PID without registering a callback. Monitor it even in that case, and
+%% keep the submitter monitored until the queue has returned its worker.
+-spec queue(Kind, Id, Submit, Context) -> ok | {error, term()} when
+    Kind :: filestore_delete | filestore_download,
+    Id :: integer(),
+    Submit :: fun((tuple(), z:context()) -> {ok, term(), pid()} | {error, term()}),
+    Context :: z:context().
+queue(Kind, Id, Submit, Context) ->
+    Job = {mod_filestore, z_context:site(Context), Kind, Id},
+    Ticket = z_maintenance:delegate(Kind, self(), Context),
+    try
+        Async = z_context:set(maintenance_ticket, Ticket, Context),
+        case Submit(Job, Async) of
+            {ok, _, Worker} -> z_maintenance:handoff(Ticket, Worker, Context);
+            {error, _} = Error ->
+                z_maintenance:callback(Ticket, true, fun() -> Error end, Context)
+        end
+    catch Class:Reason:Stack ->
+        z_maintenance:callback(Ticket, true, fun() -> ok end, Context),
+        erlang:raise(Class, Reason, Stack)
+    end.
 
 upload(LocalFile, RemoteFile, undefined, Context) ->
     Mime = z_media_identify:guess_mime(LocalFile),
@@ -115,6 +139,8 @@ handle_upload(Cred, LocalFile, Mime) ->
     Data :: ftpfilez:put_data(),
     Mime :: binary(),
     Result :: ftpfilez:sync_reply().
+do_upload(#filestore_credentials{credentials = #{allow_upload := false}}, _, _) ->
+    {error, read_only};
 do_upload(#filestore_credentials{credentials=#{is_read_only := true}}, _Data, _Mime) ->
     {error, read_only};
 do_upload(#filestore_credentials{service=Service, location=Location, credentials=Cred}, Data, undefined) ->
@@ -128,6 +154,8 @@ do_upload(#filestore_credentials{service=Service, location=Location, credentials
     CredLoc :: #filestore_credentials{},
     LocalFile :: file:filename_all(),
     Result :: ok | {error, term()}.
+do_download(#filestore_credentials{credentials = #{allow_read := false}}, _) ->
+    {error, eacces};
 do_download(#filestore_credentials{service=Service, location=Location, credentials=Cred}, LocalFile) ->
     Mod = filezmod(Service),
     download_stream(Mod, Cred, Location, LocalFile).
@@ -135,6 +163,8 @@ do_download(#filestore_credentials{service=Service, location=Location, credentia
 -spec do_delete(CredLoc) -> Result when
     CredLoc :: #filestore_credentials{},
     Result :: ftpfilez:sync_reply().
+do_delete(#filestore_credentials{credentials = #{allow_delete := false}}) ->
+    {error, read_only};
 do_delete(#filestore_credentials{credentials=#{is_read_only := true}}) ->
     {error, read_only};
 do_delete(
@@ -170,11 +200,7 @@ do_delete(
     ServiceUrl :: binary(),
     Location :: binary().
 is_matching_url(ServiceUrl, Location) ->
-    case binary:match(Location, ServiceUrl) of
-        {0, _} -> true;
-        {_, _} -> false;
-        nomatch -> false
-    end.
+    filestore_locations:matches(ServiceUrl, Location).
 
 -spec filezmod(binary()) -> module().
 filezmod(<<"s3">>) -> s3filez;
@@ -227,6 +253,10 @@ download_stream(Mod, Cred, Location, LocalFile) ->
             {error, Rsn}
     end.
 
+%% WebDAV passes a bare reason to the callback, then returns {error, Reason}.
+%% Preserve the missing-object result when bootstrapping a backup catalog.
+download_cb(FD, enoent) ->
+    file:close(FD);
 download_cb(FD, {error, _}) ->
     file:close(FD);
 download_cb(_FD, stream_start) ->

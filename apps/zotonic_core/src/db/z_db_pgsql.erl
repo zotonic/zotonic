@@ -50,6 +50,7 @@ Use a socket directory writable only by trusted users to prevent server spoofing
 %% z_db_worker callbacks
 -export([
     pool_return_connection/2,
+    read_only_checkout/1,
     pool_get_connection/1,
     is_connection_alive/1,
 
@@ -79,6 +80,7 @@ Use a socket directory writable only by trusted users to prevent server spoofing
 
 -record(state, {
     conn = undefined :: undefined | pid(),
+    read_only = undefined :: undefined | reference(),
     conn_args = undefined :: undefined | list(),
     busy_monitor = undefined :: undefined | reference(),
     busy_pid = undefined :: undefined | pid(),
@@ -167,6 +169,12 @@ is_connection_alive(Worker) ->
     Reason :: term().
 pool_get_connection(Context) ->
     z_db_pool:get_connection(Context).
+
+%% Protect the checkout even if the physical connection changes between
+%% queries. An abandoned checkout must discard its session.
+-spec read_only_checkout(Worker :: pid()) -> ok.
+read_only_checkout(Worker) ->
+    ok = gen_server:call(Worker, read_only_checkout).
 
 -spec pool_return_connection(Worker, Context) -> ok | {error, Reason} when
     Worker :: pid(),
@@ -387,6 +395,22 @@ handle_call(pause, From, #state{ busy_pid = _Pid } = State) ->
 handle_call(unpause, _From, State) ->
     {reply, ok, State#state{ is_paused = false, pause_waiting = undefined }};
 
+handle_call(read_only_checkout, {Owner, _}, #state{busy_pid = undefined, read_only = undefined} = State) ->
+    Monitor = monitor(process, Owner, [{tag, checkout_down}]),
+    Next = State#state{read_only = Monitor},
+    ok = protect_session(Next),
+    {reply, ok, Next, ?IDLE_TIMEOUT};
+
+handle_call({pool_return_connection_check, _}, _From,
+            #state{busy_pid = undefined, read_only = Monitor, conn = Conn} = State)
+        when is_reference(Monitor) ->
+    %% Terminate the worker on an uncertain reset, never check it back in.
+    case Conn of
+        undefined -> ok;
+        _ -> {ok, [], []} = epgsql:squery(Conn, "RESET default_transaction_read_only")
+    end,
+    demonitor(Monitor, [flush]),
+    {reply, ok, State#state{read_only = undefined}, ?IDLE_TIMEOUT};
 handle_call({pool_return_connection_check, _CallerPid}, _From, #state{ busy_pid = undefined } = State) ->
     {reply, ok, State};
 handle_call({pool_return_connection_check, CallerPid}, From, #state{
@@ -417,7 +441,9 @@ handle_call({fetch_conn, _Ref, _CallerPid, _Sql, _Params, _Timeout, _IsTracing} 
     case connect(Args, From) of
         {ok, Conn} ->
             erlang:monitor(process, Conn),
-            handle_call(Cmd, From, State#state{conn=Conn});
+            Next = State#state{conn=Conn},
+            ok = protect_session(Next),
+            handle_call(Cmd, From, Next);
         {error, _} = E ->
             {reply, E, State}
     end;
@@ -524,7 +550,9 @@ handle_call({get_raw_connection, CallerPid}, From, #state{ conn = undefined, con
     case connect(Args, From) of
         {ok, Conn} ->
             erlang:monitor(process, Conn),
-            handle_call({get_raw_connection, CallerPid}, From, State#state{conn=Conn});
+            Next = State#state{conn=Conn},
+            ok = protect_session(Next),
+            handle_call({get_raw_connection, CallerPid}, From, Next);
         {error, _} = E ->
             {reply, E, State}
     end;
@@ -563,6 +591,9 @@ handle_call(Message, _From, State) ->
 
 handle_cast(_Msg, State) ->
     {noreply, State, ?IDLE_TIMEOUT}.
+
+handle_info({checkout_down, Monitor, process, _, _}, #state{read_only = Monitor} = State) ->
+    {noreply, disconnect(State#state{read_only = undefined}), hibernate};
 
 handle_info(disconnect, #state{ conn = undefined } = State) ->
     {noreply, State};
@@ -730,6 +761,12 @@ cancel(#state{ conn = Conn, busy_pid = Pid, busy_ref = Ref } = State) when is_pi
 cancel(#state{ conn = undefined } = State) ->
     State.
 
+
+protect_session(#state{read_only = undefined}) -> ok;
+protect_session(#state{conn = undefined}) -> ok;
+protect_session(#state{conn = Conn}) ->
+    {ok, [], []} = epgsql:squery(Conn, "SET default_transaction_read_only = on"),
+    ok.
 
 %% @doc Cancel any running query and close the connection to the SQL server
 disconnect(#state{ conn = undefined } = State) ->

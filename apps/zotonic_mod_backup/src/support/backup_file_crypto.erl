@@ -20,7 +20,7 @@
 -module(backup_file_crypto).
 
 -export([
-    is_encrypted/1,
+    is_encrypted/1, with_plaintext/3,
     password_encrypt/2, password_encrypt/3,
     password_decrypt/2, password_decrypt/3
 ]).
@@ -40,6 +40,19 @@ is_encrypted(Filename) ->
         <<".enc">> -> true;
         ".enc" -> true;
         _ -> false
+    end.
+
+%% @doc Use a private, temporary plaintext during local transfer recovery.
+%% The caller supplies the password only when the file is encrypted.
+-spec with_plaintext(binary(), binary() | undefined, fun((binary()) -> T)) -> T.
+with_plaintext(File, undefined, Fun) -> Fun(File);
+with_plaintext(File, Password, Fun) ->
+    Tmp = <<File/binary, ".", (z_ids:id())/binary>>,
+    try
+        {ok, Tmp} = password_decrypt(File, Tmp, Password),
+        Fun(Tmp)
+    after
+        file:delete(Tmp)
     end.
 
 % @doc Encrypt file named Filename with a password. The output will be written to the file named InFile + ".enc".

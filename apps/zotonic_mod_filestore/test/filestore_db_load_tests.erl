@@ -40,6 +40,16 @@ busy_pool() ->
         ?assertEqual(1, meck:num_calls(m_cafs, queue_uploads, '_')),
         ?assertEqual(1, meck:num_calls(m_filestore, fetch_queue, '_')),
         ?assertEqual(1, meck:num_calls(m_filestore, fetch_move_to_local, '_')),
+        % A server pause also stops already scheduled workers. Downloads continue.
+        meck:expect(filestore_config, upload_enabled, fun(_) -> false end),
+        meck:expect(filestore_config, is_upload_enabled, fun(_) -> false end),
+        ?assertEqual(ok, mod_filestore:next_batch(10, Context)),
+        ?assertEqual({error, read_only}, filestore_uploader:upload_job(
+            1, <<"archive/test.jpg">>, {error, enoent}, #{}, Context)),
+        ?assertEqual(1, meck:num_calls(m_cafs, queue_uploads, '_')),
+        ?assertEqual(1, meck:num_calls(m_filestore, fetch_queue, '_')),
+        ?assertEqual(2, meck:num_calls(m_filestore, fetch_move_to_local, '_')),
+        ?assertEqual(0, meck:num_calls(m_filestore, dequeue, '_')),
         lists:foreach(fun(M) -> ?assert(meck:validate(M)) end, Modules)
     after
         lists:foreach(fun meck:unload/1, Modules)

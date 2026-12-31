@@ -2,7 +2,14 @@
 
 {% block title %} {_ Admin Backups _} {% endblock %}
 
+{% block head_extra %}
+    {% lib "css/admin-backup.css" %}
+{% endblock %}
+
 {% block content %}
+    {% if m.admin.maintenance.holds.transfer as transfer %}
+        {% include "_admin_backup_handover.tpl" transfer=transfer %}
+    {% endif %}
     {% with m.acl.is_admin as is_editable %}
         <div class="admin-header">
 
@@ -31,6 +38,9 @@
 
             <div class="col-lg-4 col-md-6">
                 {% if is_editable %}
+                    {% if backup_config.ok and m.backup.allow_manual_backup %}
+                        {% include "_admin_backup_transfer.tpl" %}
+                    {% endif %}
                     {% include "_admin_backup_widget_config_export_panel.tpl" %}
                     {% include "_admin_backup_widget_config_backup_config.tpl" %}
                 {% endif %}

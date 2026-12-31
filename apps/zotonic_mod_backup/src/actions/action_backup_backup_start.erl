@@ -1,5 +1,7 @@
 %% @author Marc Worrell <marc@worrell.nl>
 %% @copyright 2010 Marc Worrell
+%% @doc Start a manual site backup from a wired action.
+%% @end
 
 %% Copyright 2010 Marc Worrell
 %%
@@ -25,7 +27,9 @@ Action which starts a manual backup.
 The optional `is_full_backup` argument selects a full backup; it defaults to
 `false`. A full backup includes locally stored files from the site's archive
 directory in addition to the database and configuration covered by the normal
-backup. When filestore is enabled, those files are not copied into the backup.
+backup. When the media location accepts remote uploads
+and media uploads are enabled, a full backup omits the local archive. Back up
+the remote objects separately.
 
 ```django
 {% button text=\"Start full backup\" action={backup_start is_full_backup} %}
@@ -48,7 +52,7 @@ render_action(TriggerId, TargetId, Args, Context) ->
 	{PostbackMsgJS, Context}.
 
 
-%% @doc Download a backup.
+%% @doc Start the requested backup if manual backups are enabled.
 -spec event(Event, Context1) -> Context2 when
     Event :: #postback{},
     Context1 :: z:context(),

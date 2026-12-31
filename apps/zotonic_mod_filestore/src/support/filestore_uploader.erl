@@ -65,14 +65,21 @@ upload_job(QueueId, Path, {error, enoent}, MediaInfo, Context) ->
 upload_job_1(QueueId, Path, MediaInfo, Context) ->
     case filestore_config:is_read_only(Context) of
         true -> {error, read_only};
-        false -> upload_job_writable(QueueId, Path, MediaInfo, Context)
+        false -> z_maintenance:run(filestore_upload, fun() ->
+            upload_job_writable(QueueId, Path, MediaInfo, Context)
+        end, Context)
     end.
 
 upload_job_writable(QueueId, Path, MediaInfo, Context) ->
     % A queued sidejob can start after pool load has increased. Keep its queue
     % entry for the next batch if it cannot run now.
     z_db:run_if_low_load(fun() ->
-        upload_job_2(QueueId, Path, MediaInfo, Context)
+        %% The destination or global upload policy may have changed since
+        %% this job was scheduled. Leave the queue entry intact while paused.
+        case filestore_config:upload_enabled(Context) of
+            true -> upload_job_2(QueueId, Path, MediaInfo, Context);
+            false -> {error, read_only}
+        end
     end, Context).
 
 upload_job_2(QueueId, Path, MediaInfo, Context) ->
@@ -171,7 +178,8 @@ offload_existing(Entry, Path, Context) ->
     end.
 
 offload_existing_writable(Entry, Path, Context) ->
-    case m_filestore:is_download_ok(Entry) andalso not filestore_config:is_local_keep(Context) of
+    case m_filestore:is_download_ok(Entry) andalso not filestore_config:is_local_keep(Context)
+            andalso can_read_existing(Entry, Context) of
         false -> ok;
         true ->
             case m_cafs:path_hash(Path) of
@@ -190,6 +198,16 @@ offload_existing_writable(Entry, Path, Context) ->
     end.
 
 
+%% Keep the local copy if the registered root is unavailable or access was revoked.
+can_read_existing(#{service := Service, location := Url}, Context) ->
+    case z_notifier:first(#filestore_credentials_revlookup{service = Service, location = Url}, Context) of
+        {ok, #filestore_credentials{credentials = #{allow_read := false}}} -> false;
+        {ok, #filestore_credentials{}} -> true;
+        _ -> false
+    end.
+
+handle_upload(_, _, #filestore_credentials{credentials = #{allow_read := false}}, _) ->
+    retry_no_backoff;
 handle_upload(Path, Mime, Cred, Context) ->
     case filestore_config:is_read_only(Context) of
         true -> retry_no_backoff;

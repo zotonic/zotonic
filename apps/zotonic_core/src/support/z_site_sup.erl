@@ -66,6 +66,9 @@ init(Site) ->
     z_proc:spawn_link_md(fun() -> install_phase1(Site) end),
     z_sites_manager:set_site_status(Site, starting),
     {ok, {{one_for_all, 2, 1}, [
+        {z_maintenance,
+            {z_maintenance, start_link, [Site]},
+            permanent, 5000, worker, dynamic},
         {z_trans_server,
             {z_trans_server, start_link, [Site]},
             permanent, 5000, worker, dynamic},

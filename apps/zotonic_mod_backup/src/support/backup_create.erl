@@ -21,6 +21,8 @@
 
 -export([
     make_backup/4,
+    transfer_snapshot/3,
+    safety_backup/5,
 
     dir/1,
     pg_passfile/2,
@@ -39,6 +41,68 @@ make_backup(DT, Name, IsFullBackup, Context) ->
     Result = do_backup_process(Name, IsFullBackup, Context),
     Result1 = maybe_encrypt_files(Result, Context),
     register_backup_in_admin_file(DT, Name, Result1, Context).
+
+%% The SQL and media snapshot excludes security files. Move handles those separately.
+-spec transfer_snapshot(binary(), copy | move, z:context()) -> map().
+transfer_snapshot(Name, Mode, Context) ->
+    %% Copies can run on a live site. Export the same point-in-time view
+    %% to pg_dump and the query selecting originals and stored previews.
+    DbDump = os:find_executable(db_dump_cmd()),
+    true = is_list(DbDump),
+    #{database := _} = z_db:transaction(fun(C) ->
+        z_db:q("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY", C),
+        Snapshot = z_db:q1("select pg_export_snapshot()", C),
+        References = backup_transfer_media:references(C),
+        {ok, Database} = pg_dump(Name, DbDump, {Mode, Snapshot}, C),
+        #{database => Database, media => References}
+    end, Context).
+
+%% Prepare a complete generation before switching the index. A failed
+%% snapshot must leave the previous database and its media undo log paired.
+-spec safety_backup(binary(), [backup_transfer_media:incoming()], copy | move | move_keep_storage,
+                    list(), z:context()) -> ok.
+safety_backup(Name, Incoming, Mode, Keys, Context) ->
+    Generation = <<"rollback-", (z_ids:identifier(24))/binary>>,
+    Path = filename:join(dir(Context), Generation),
+    ok = file:make_dir(Path),
+    Previous = maps:get(Name, read_admin_file(Context), #{}),
+    try
+        ok = file:change_mode(Path, 8#700),
+        Base = filename:join(Generation, Name),
+        Security = backup_transfer_security:protect(Keys, Context),
+        {ok, Files} = do_backup_process(Base, false, Context),
+        {ok, Saved} = maybe_encrypt_files({ok, Files}, Context),
+        Password = case backup_file_crypto:is_encrypted(maps:get(database, Saved)) of
+            true -> backup_config:encrypt_password(Context);
+            false -> undefined
+        end,
+        Hash = backup_transfer_media:protect(Incoming, Path, Password, Context),
+        BaseRollback = #{<<"directory">> => Generation, <<"hash">> => Hash},
+        Rollback = case Mode of
+            copy -> BaseRollback;
+            _ ->
+                %% A renewal during the snapshot would invalidate the undo record.
+                Security = backup_transfer_security:protect(Keys, Context),
+                backup_recovery:protect_password(Password, BaseRollback#{<<"security">> => Security}, Context)
+        end,
+        {ok, _} = register_backup_in_admin_file(calendar:universal_time(), Name,
+            {ok, Saved#{media_rollback => Rollback}}, Context)
+    catch Class:Reason:Stack ->
+        file:del_dir_r(Path),
+        erlang:raise(Class, Reason, Stack)
+    end,
+    case Previous of
+        #{<<"media_rollback">> := #{<<"directory">> := Old}} ->
+            backup_transfer_media:discard(Old, Context);
+        #{<<"database">> := _} ->
+            % Retire the pre-upgrade safety backup only after the new index is live.
+            lists:foreach(fun(F) ->
+                maybe_delete_file(F, Context),
+                maybe_delete_file(<<F/binary, ".enc">>, Context)
+            end, [<<Name/binary, ".sql.gz">>, <<Name/binary, ".tar.gz">>,
+                  <<"config-", Name/binary, ".tar.gz">>]);
+        _ -> ok
+    end.
 
 %% @doc Return and ensure the backup directory
 dir(Context) ->
@@ -79,7 +143,7 @@ do_backup_process(Name, IsFullBackup, Context) ->
     end.
 
 do_backup_process_1(Name, IsFullBackup, Context) ->
-    IsFilesBackup = IsFullBackup andalso not backup_config:is_filestore_enabled(Context),
+    IsFilesBackup = IsFullBackup andalso not backup_config:stores_media_remotely(Context),
     case command_configuration() of
         {ok, Cmds} ->
             ?LOG_INFO(#{
@@ -187,9 +251,9 @@ maybe_encrypt_files({ok, Files}, Context) ->
                                                       FileOrHash;
                                                   false ->
                                                       FullName = filename:join(Dir, FileOrHash),
-                                                      {ok, FullNameEnc} = backup_file_crypto:password_encrypt(FullName, Password),
+                                                      {ok, _} = backup_file_crypto:password_encrypt(FullName, Password),
                                                       ok = file:delete(FullName),
-                                                      filename:basename(FullNameEnc)
+                                                      <<FileOrHash/binary, ".enc">>
                                               end
                                       end,
                                       Files),
@@ -216,8 +280,12 @@ is_hash(_) -> false.
 
 register_backup_in_admin_file(DT, Name, {ok, Files}, Context) ->
     F = fun(Data) ->
+        Extra = case maps:find(media_rollback, Files) of
+            {ok, Rollback} -> #{<<"media_rollback">> => Rollback};
+            error -> #{}
+        end,
         Data1 = Data#{
-            Name => #{
+            Name => Extra#{
                 <<"timestamp">> => z_datetime:datetime_to_timestamp(DT),
 
                 <<"database">> => maps:get(database, Files),
@@ -343,14 +411,19 @@ write_admin_file(Data, Context) ->
     JSON = z_json:encode(Data),
     case file:write_file(FilenameTmp, JSON) of
         ok ->
-            file:rename(FilenameTmp, Filename),
-            {ok, Data};
+            case file:rename(FilenameTmp, Filename) of
+                ok -> {ok, Data};
+                {error, _} = Error -> Error
+            end;
         {error, _} = Error ->
             Error
     end.
 
 %% @doc Dump the sql database into the backup directory.  The Name is the basename of the dump.
 pg_dump(Name, DbDump, Context) ->
+    pg_dump(Name, DbDump, normal, Context).
+
+pg_dump(Name, DbDump, Mode, Context) ->
     DbOpts = z_db_pool:get_database_options(Context),
     Host = z_db_pgsql:normalize_host(proplists:get_value(dbhost, DbOpts)),
     Port = proplists:get_value(dbport, DbOpts),
@@ -367,6 +440,18 @@ pg_dump(Name, DbDump, Context) ->
         " -h ", z_filelib:os_filename(Host),
         " -p ", z_convert:to_list(Port),
         " -w ",
+        case Mode of
+            normal -> [];
+            {Operation, Snapshot} ->
+                [" --no-owner --no-acl --snapshot=", z_filelib:os_filename(Snapshot),
+                 " ",
+                 case Operation of
+                     move -> [];
+                     copy ->
+                         " --exclude-table-data='*.config' --exclude-table-data='*.emailq' "
+                         " --exclude-table-data='*.pivot_task_queue' "
+                 end]
+        end,
         " --compress=7 "
         " --quote-all-identifiers ",
         " -f ", z_filelib:os_filename(TmpDumpFile), " ",
@@ -494,12 +579,25 @@ archive_config(Name, Context) ->
 
     %% Create the tarball.
     Dir = dir(Context),
-    ArchiveName = <<"config-", Name/binary,  ".tar.gz">>,
-    filename:join([Dir, ArchiveName]),
+    ConfigName = <<"config-", (filename:basename(Name))/binary, ".tar.gz">>,
+    ArchiveName = case filename:dirname(Name) of
+        <<".">> -> ConfigName;
+        Subdir -> filename:join(Subdir, ConfigName)
+    end,
     FileList = ConfigFileList ++ SecurityFileList,
 
     ConfigArchiveName = filename:join([Dir, ArchiveName]),
-    ok = erl_tar:create(ConfigArchiveName, FileList, [compressed]),
+    %% This archive includes private keys, including the pre-move keys in
+    %% a safety backup. Restrict access before writing any contents.
+    Tmp = <<ConfigArchiveName/binary, ".", (z_ids:id())/binary>>,
+    ok = file:write_file(Tmp, <<>>, [exclusive]),
+    try
+        ok = file:change_mode(Tmp, 8#600),
+        ok = erl_tar:create(Tmp, FileList, [compressed]),
+        ok = file:rename(Tmp, ConfigArchiveName)
+    after
+        file:delete(Tmp)
+    end,
 
     {ok, ArchiveName}.
 

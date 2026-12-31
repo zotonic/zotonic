@@ -95,21 +95,26 @@
     Object :: object(),
     Context :: z:context(),
     IsAllowed :: boolean().
-is_allowed(_Action, _Object, #context{ acl = admin }) ->
+is_allowed(Action, Object, Context) when ?is_update_action(Action) ->
+    not z_maintenance:is_read_only(Context) andalso allowed_action(Action, Object, Context);
+is_allowed(Action, Object, Context) ->
+    allowed_action(Action, Object, Context).
+
+allowed_action(_Action, _Object, #context{ acl = admin }) ->
     true;
-is_allowed(UpdateAction, _Object, #context{ acl_is_read_only = true }) when ?is_update_action(UpdateAction) ->
+allowed_action(UpdateAction, _Object, #context{ acl_is_read_only = true }) when ?is_update_action(UpdateAction) ->
     false;
-is_allowed(_Action, _Object, #context{ user_id=?ACL_ADMIN_USER_ID }) ->
+allowed_action(_Action, _Object, #context{ user_id=?ACL_ADMIN_USER_ID }) ->
     true;
-is_allowed(UpdateAction, _Object, #context{ user_id = undefined }) when ?is_update_action(UpdateAction) ->
+allowed_action(UpdateAction, _Object, #context{ user_id = undefined }) when ?is_update_action(UpdateAction) ->
     % Hard-wired disallow for anonymous users, use a separate user context for anonymous updates.
     false;
-is_allowed(use, mod_admin_config, #context{ user_id = undefined }) ->
+allowed_action(use, mod_admin_config, #context{ user_id = undefined }) ->
     % Prevent problems with mis-configured ACL.
     false;
-is_allowed(link, Object, Context) ->
+allowed_action(link, Object, Context) ->
     is_allowed(insert, #acl_edge{subject_id=Object, predicate=relation, object_id=Object}, Context);
-is_allowed(Action, Object, Context) ->
+allowed_action(Action, Object, Context) ->
     case maybe_allowed_memo(Action, Object, Context) of
         undefined -> false;
         true -> true;
@@ -123,22 +128,30 @@ is_allowed(Action, Object, Context) ->
     Object :: object(),
     Context :: z:context(),
     MaybeIsAllowed :: maybe_boolean().
-maybe_allowed(_Action, _Object, #context{ acl = admin }) ->
+maybe_allowed(Action, Object, Context) when ?is_update_action(Action) ->
+    case z_maintenance:is_read_only(Context) of
+        true -> false;
+        false -> maybe_allowed_1(Action, Object, Context)
+    end;
+maybe_allowed(Action, Object, Context) ->
+    maybe_allowed_1(Action, Object, Context).
+
+maybe_allowed_1(_Action, _Object, #context{ acl = admin }) ->
     % Sudo context
     true;
-maybe_allowed(UpdateAction, _Object, #context{ acl_is_read_only = true }) when ?is_update_action(UpdateAction) ->
+maybe_allowed_1(UpdateAction, _Object, #context{ acl_is_read_only = true }) when ?is_update_action(UpdateAction) ->
     % Read-only context - maybe from an OAuth token
     false;
-maybe_allowed(_Action, _Object, #context{user_id = ?ACL_ADMIN_USER_ID}) ->
+maybe_allowed_1(_Action, _Object, #context{user_id = ?ACL_ADMIN_USER_ID}) ->
     % Shortcut for the admin user
     true;
-maybe_allowed(UpdateAction, _Object, #context{ user_id = undefined }) when ?is_update_action(UpdateAction) ->
+maybe_allowed_1(UpdateAction, _Object, #context{ user_id = undefined }) when ?is_update_action(UpdateAction) ->
     % Hard-wired disallow for anonymous users, use a separate user context for anonymous updates.
     false;
-maybe_allowed(use, mod_admin_config, #context{ user_id = undefined }) ->
+maybe_allowed_1(use, mod_admin_config, #context{ user_id = undefined }) ->
     % Prevent problems with mis-configured ACL.
     false;
-maybe_allowed(Action, Object, Context) ->
+maybe_allowed_1(Action, Object, Context) ->
     maybe_allowed_memo(Action, Object, Context).
 
 maybe_allowed_memo(Action, Object, Context) ->
@@ -162,17 +175,25 @@ maybe_allowed_memo(Action, Object, Context) ->
     Property :: atom() | binary(),
     Context :: z:context(),
     IsAllowed :: true | false.
-is_allowed_prop(_Action, _Object, _Property, #context{ acl = admin }) ->
-    true;
-is_allowed_prop(UpdateAction, _Object, _Property, #context{ acl_is_read_only = true }) when ?is_update_action(UpdateAction) ->
-    false;
-is_allowed_prop(_Action, _Object, _Property, #context{ user_id = ?ACL_ADMIN_USER_ID }) ->
-    true;
-is_allowed_prop(UpdateAction, _Object, _Property, #context{ user_id = undefined }) when ?is_update_action(UpdateAction) ->
-    false;
-is_allowed_prop(Action, Object, Property, Context) when is_atom(Property) ->
-    is_allowed_prop(Action, Object, atom_to_binary(Property, utf8), Context);
+is_allowed_prop(Action, Object, Property, Context) when ?is_update_action(Action) ->
+    case z_maintenance:is_read_only(Context) of
+        true -> false;
+        false -> is_allowed_prop_1(Action, Object, Property, Context)
+    end;
 is_allowed_prop(Action, Object, Property, Context) ->
+    is_allowed_prop_1(Action, Object, Property, Context).
+
+is_allowed_prop_1(_Action, _Object, _Property, #context{ acl = admin }) ->
+    true;
+is_allowed_prop_1(UpdateAction, _Object, _Property, #context{ acl_is_read_only = true }) when ?is_update_action(UpdateAction) ->
+    false;
+is_allowed_prop_1(_Action, _Object, _Property, #context{ user_id = ?ACL_ADMIN_USER_ID }) ->
+    true;
+is_allowed_prop_1(UpdateAction, _Object, _Property, #context{ user_id = undefined }) when ?is_update_action(UpdateAction) ->
+    false;
+is_allowed_prop_1(Action, Object, Property, Context) when is_atom(Property) ->
+    is_allowed_prop(Action, Object, atom_to_binary(Property, utf8), Context);
+is_allowed_prop_1(Action, Object, Property, Context) ->
     case z_memo:get({rsc_prop_visible, Action, Object, Property}, Context) of
         IsAllowed when is_boolean(IsAllowed) ->
             IsAllowed;
@@ -344,11 +365,8 @@ user_groups(Context) ->
 %% This is an authorization option for the current z.auth cookie or
 %% bearer token.
 -spec is_read_only( z:context() ) -> boolean().
-is_read_only(#context{ acl = admin }) ->
-    % Sudo is never read only.
-    false;
-is_read_only(#context{ acl_is_read_only = IsReadOnly }) ->
-    IsReadOnly.
+is_read_only(#context{ acl = Acl, acl_is_read_only = Flag } = Context) ->
+    z_maintenance:is_read_only(Context) orelse (Acl =/= admin andalso Flag).
 
 %% @doc Set the current context to read only. Models can use this
 %% state to prevent updates to data.

@@ -23,6 +23,9 @@
       WorkerArgs :: proplists:proplist(),
       Reason     :: term().
 
+%% Protect this checkout, including any reconnects, until pool return.
+-callback read_only_checkout(Worker :: pid()) -> ok.
+
 -callback squery(Worker, Sql, Timeout) -> epgsql:reply(epgsql:squery_row()) when
       Worker :: pid(),
       Sql :: string(),

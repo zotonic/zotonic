@@ -35,6 +35,7 @@
     send/2,
     send/3,
     send_queued/3,
+    queue_barrier/0,
     poll/0,
 
     tempfile/0,
@@ -80,9 +81,7 @@
 -record(state, {smtp_relay, smtp_relay_opts, smtp_relay_tls_options, smtp_no_mx_lookups,
                 smtp_verp_as_from, smtp_bcc, override,
                 sending=[], delete_sent_after, poll_ref, smtp_max_senders}).
--record(email_queue, {id, retry_on=inc_timestamp(os:timestamp(), 1), retry=0,
-                      recipient, email, created=os:timestamp(), sent,
-                      pickled_context, last_error}).
+-include("z_email_queue.hrl").
 
 -record(email_sender, {id, sender_pid, domain, is_connected=false}).
 
@@ -142,6 +141,9 @@ send(#email{} = Email, Context) ->
     Context :: z:context(),
     Reason :: env_backup | sender_disabled | invalid_attachment.
 send(EmailId, #email{} = Email, Context) ->
+    z_maintenance:run(email_submission, fun() -> submit(EmailId, Email, Context) end, Context).
+
+submit(EmailId, Email, Context) ->
     case m_site:environment(Context) of
         backup ->
             {error, env_backup};
@@ -167,7 +169,10 @@ send(EmailId, #email{} = Email, Context) ->
 %% left untouched, including their retry and sent state.
 -spec send_queued(EmailId, Email, Context) -> {ok, binary()} | {error, term()} when
     EmailId :: binary(), Email :: #email{}, Context :: z:context().
-send_queued(Id, #email{to=To,cc=Cc,bcc=Bcc} = Email, Context)
+send_queued(Id, Email, Context) ->
+    z_maintenance:run(email_submission, fun() -> enqueue_mail(Id, Email, Context) end, Context).
+
+enqueue_mail(Id, #email{to=To,cc=Cc,bcc=Bcc} = Email, Context)
         when is_binary(Id), is_binary(To), To =/= <<>> ->
     case z_utils:is_empty(Cc) andalso z_utils:is_empty(Bcc) of
         false -> {error, multiple_recipients};
@@ -183,7 +188,7 @@ send_queued(Id, #email{to=To,cc=Cc,bcc=Bcc} = Email, Context)
                     end
             end
     end;
-send_queued(_, _, _) -> {error, invalid_recipient}.
+enqueue_mail(_, _, _) -> {error, invalid_recipient}.
 
 %% @doc Return the filename for a tempfile that can be used for the emailer
 tempfile() ->
@@ -288,6 +293,9 @@ init(_Args) ->
 %%                                      {noreply, State, Timeout} |
 %%                                      {stop, Reason, Reply, State} |
 %%                                      {stop, Reason, State}
+%% Barrier for asynchronous submissions accepted before maintenance.
+handle_call(queue_barrier, _, State) ->
+    {reply, ok, State};
 handle_call({enqueue,Id,#email{to=To}=Email,Pickled}, _From, State) ->
     Result = mnesia:transaction(fun() ->
         case mnesia:read(email_queue,Id,write) of
@@ -830,7 +838,7 @@ send_email(Id, Recipient, Email, Context, State) ->
                           pickled_context=z_context:pickle(Context)},
     QEmailTransFun = fun() -> mnesia:write(QEmail) end,
     {atomic, ok} = mnesia:transaction(QEmailTransFun),
-    case Email#email.queue orelse length(State#state.sending) > ?EMAIL_MAX_SENDING of
+    case z_maintenance:is_read_only(Context) orelse Email#email.queue orelse length(State#state.sending) > ?EMAIL_MAX_SENDING of
         true -> State;
         false -> spawn_send(Id, Recipient, Email, QEmail#email_queue.retry, Context, State)
     end.
@@ -986,13 +994,18 @@ spawn_send_checked(Id, Recipient, Email, RetryCt, Context, State) ->
             VERP = bounce_email(MessageId, Context),
             From = get_email_from(Email#email.from, VERP, State, Context),
             ContextCsp = z_context:set_csp_nonce(Context),
-            SenderPid = proc_lib:spawn_link(
-                fun() ->
-                    spawned_email_sender(
-                            Id, MessageId, Recipient, RecipientEmail, <<"<", VERP/binary, ">">>,
-                            From, State#state.smtp_bcc, Email, SmtpOpts, BccSmtpOpts,
-                            RetryCt, ContextCsp)
-                end),
+            %% Register the sender before releasing the dispatcher's admission.
+            Send = fun() ->
+                spawned_email_sender(Id, MessageId, Recipient, RecipientEmail,
+                    <<"<", VERP/binary, ">">>, From, State#state.smtp_bcc,
+                    Email, SmtpOpts, BccSmtpOpts, RetryCt, ContextCsp)
+            end,
+            SenderPid = proc_lib:spawn_link(fun() ->
+                receive
+                    {dispatch, Ticket} -> z_maintenance:callback(Ticket, true, Send, Context)
+                end
+            end),
+            SenderPid ! {dispatch, z_maintenance:delegate(email, SenderPid, Context)},
             {relay, Relay} = proplists:lookup(relay, SmtpOpts),
             State#state{
                     sending=[
@@ -2110,7 +2123,7 @@ send_next_batch(MaxListSize, StatusSites, State) ->
                         QEmail#email_queue.sent =:= undefined,
 
                         % 2. Not currently sending
-                        proplists:get_value(QEmail#email_queue.id, State#state.sending) =:= undefined,
+                        not lists:keymember(QEmail#email_queue.id, #email_sender.id, State#state.sending),
 
                         % 3. Eligible for retry
                         timer:now_diff(QEmail#email_queue.retry_on, Now) < 0,
@@ -2120,7 +2133,7 @@ send_next_batch(MaxListSize, StatusSites, State) ->
                             Context = z_context:depickle_site(QEmail#email_queue.pickled_context),
                             case m_site:environment(Context) of
                                 backup -> false;
-                                _Env -> maps:find(Context, StatusSites) =:= {ok, running}
+                                _Env -> maps:find(Context, StatusSites) =:= {ok, running} andalso not z_maintenance:is_read_only(Context)
                             end
                         end
             ]),
@@ -2137,13 +2150,16 @@ send_next_batch(MaxListSize, StatusSites, State) ->
             State2 = update_config(State),
             State3 = lists:foldl(
                 fun(QEmail, St) ->
-                    update_retry(QEmail),
-                    spawn_send( QEmail#email_queue.id,
-                                QEmail#email_queue.recipient,
-                                QEmail#email_queue.email,
-                                QEmail#email_queue.retry,
-                                z_context:depickle(QEmail#email_queue.pickled_context),
-                                St)
+                    Site = z_context:depickle_site(QEmail#email_queue.pickled_context),
+                    case z_maintenance:run(email_dispatch, fun() ->
+                        update_retry(QEmail),
+                        spawn_send(QEmail#email_queue.id, QEmail#email_queue.recipient,
+                            QEmail#email_queue.email, QEmail#email_queue.retry,
+                            z_context:depickle(QEmail#email_queue.pickled_context), St)
+                    end, Site) of
+                        {error, maintenance} -> St;
+                        Next -> Next
+                    end
                 end,
                 State2,
                 Ms),
@@ -2162,7 +2178,13 @@ send_next_batch(MaxListSize, StatusSites, State) ->
 
 %% @doc Fetch a new batch of queued e-mails. Deletes failed messages.
 poll_queued(State) ->
-    StatusSites = z_sites_manager:get_sites(),
+    %% Hold cleanup (including exhausted retries) as well as dispatch.
+    StatusSites = maps:map(fun(Site, Status) ->
+        case z_maintenance:is_read_only(Site) of
+            true -> paused;
+            false -> Status
+        end
+    end, z_sites_manager:get_sites()),
     delete_sent_messages(StatusSites, State),
     delete_failed_messages(StatusSites),
     send_next_batch(?EMAIL_MAX_SENDING - length(State#state.sending), StatusSites, State).
@@ -2285,3 +2307,8 @@ encode_attachment_test() ->
     Data = U#upload{tmpfile=undefined, data= <<"ok">>},
     ?assertMatch({<<"text">>, <<"plain">>, _, _, <<"ok">>}, encode_attachment(Data, #context{})).
 -endif.
+
+%% @doc Wait for previously submitted messages to reach Mnesia.
+-spec queue_barrier() -> ok.
+queue_barrier() ->
+    gen_server:call(?MODULE, queue_barrier, 30000).
