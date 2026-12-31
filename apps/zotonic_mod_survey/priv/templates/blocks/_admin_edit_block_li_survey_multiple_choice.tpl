@@ -32,6 +32,9 @@
         <textarea class="form-control" id="block-{{name}}-choices" name="blocks[].choices" rows="4">{{ blk.choices }}</textarea>
     </div>
 
+
+    <section class="survey-question-options-section">
+        <h4 class="survey-question-section-title">{_ Question options _}</h4>
     <div class="form-group view-expanded question-options">
         <div class="checkbox">
             <label>
@@ -40,6 +43,16 @@
             </label>
         </div>
 
+        {# The menu next to the question, so questions can be stacked. #}
+        <div class="checkbox">
+            <label>
+                {# An unticked box sends nothing and the old value would stay, so the hidden field always sends 1 or nothing. #}
+                <input type="hidden" name="blocks[].is_answers_beside" value="{% if blk.is_answers_beside|last|to_boolean %}1{% endif %}">
+                <input type="checkbox" class="nosubmit survey-answers-beside-check" {% if blk.is_answers_beside|last|to_boolean %}checked="checked"{% endif %}>
+                {_ Answers next to question _}
+            </label>
+        </div>
         {% include "blocks/_admin_survey_question_options.tpl" %}
     </div>
+    </section>
 {% endblock %}

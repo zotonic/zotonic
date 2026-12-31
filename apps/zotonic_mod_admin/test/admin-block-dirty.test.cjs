@@ -19,13 +19,15 @@ function fixture(t) {
         <a class="block-remove"></a><a class="block-up"></a><a class="block-down"></a></li>`;
     const dom = new JSDOM(`<form id="edit"><div id="edit-blocks-wrapper">
         <ul id="edit-blocks">${block('first')}${block('second')}</ul>
-        </div></form>`, { runScripts: 'outside-only' });
+        </div></form>${readFileSync(join(__dirname, '../priv/templates/_admin_undo.tpl'), 'utf8')}`, { runScripts: 'outside-only' });
     const w = dom.window;
     t.after(() => w.close());
     const load = path => w.eval(readFileSync(join(__dirname, '../../', path), 'utf8'));
     load('zotonic_mod_base/priv/lib/js/apps/jquery-latest.js');
     load('zotonic_mod_base/priv/lib/js/apps/jquery-ui-latest.min.js');
     load('zotonic_mod_base/priv/lib/js/modules/z.formdirty.js');
+    load('zotonic_mod_admin/priv/lib/js/admin-undo.js');
+    load('zotonic_mod_admin/priv/lib/js/admin-block-undo.js');
     w.$.fx.off = true;
     w.scrollBy = w.z_editor_save = w.z_editor_remove = w.z_editor_add =
         w.z_editor_init = w.z_admin_ensure_block_names = () => {};
@@ -71,8 +73,10 @@ for (const [id, direction] of [['first', 'down'], ['second', 'up']]) {
 test('dragging a block marks edits when sorting finishes', t => {
     const f = fixture(t);
     const list = f.w.$('#edit-blocks');
-    list.prepend(f.w.$('#second'));
-    list.sortable('option', 'stop').call(list[0], {}, {});
+    const ui = { item: f.w.$('#second') };
+    list.sortable('option', 'start').call(list[0], {}, ui);
+    list.prepend(ui.item);
+    list.sortable('option', 'stop').call(list[0], {}, ui);
     assert.equal(f.dirty(), true);
     assert.equal(f.changes(), 1);
 });
@@ -99,7 +103,7 @@ for (const disconnect of [false, true]) {
         assert.equal(f.w.$('#first input').val(), disconnect ? '' : '42');
         assert.equal(f.dirty(), true);
         assert.equal(f.changes(), 1);
-        assert.equal(notifications.length, 1);
-        assert.equal(notifications[0].args.z_target_id, 'page-preview');
+        assert.equal(notifications.length, disconnect ? 0 : 1);
+        if (!disconnect) assert.equal(notifications[0].args.z_target_id, 'page-preview');
     });
 }

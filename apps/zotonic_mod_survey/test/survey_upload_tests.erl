@@ -11,6 +11,7 @@ upload_feedback_test() ->
     Options = #{<<"type">> => <<"survey_page_options">>, <<"is_no_back">> => true},
     Upload = #{<<"type">> => <<"survey_upload">>},
     ?assert(mod_survey:page_has_feedback_view(1, [Question, Options, Upload])),
+    ?assert(mod_survey:page_has_feedback_view(1, [Question, Upload#{<<"is_disabled">> => true}, Options])),
     ?assertNot(mod_survey:page_has_feedback_view(1, [Question, Upload, Options])),
     ?assertNot(mod_survey:page_has_feedback_view(2,
         [Question, Options, Upload#{<<"is_required">> => true}, Question, Options])).
@@ -36,6 +37,7 @@ fields_test_() ->
         C = #context{},
         Q = #{<<"type">> => <<"survey_upload">>, <<"name">> => <<"file">>},
         Blocks = [Q, Q#{<<"name">> => <<"hidden">>, <<"is_editor_only">> => true},
+            Q#{<<"name">> => <<"disabled">>, <<"is_disabled">> => true, <<"is_required">> => true},
             Q#{<<"name">> => <<"photo">>, <<"is_image">> => true},
             Q#{<<"name">> => <<"text">>, <<"type">> => <<"survey_short_answer">>}],
         Fields = mod_survey:upload_fields(Blocks, false, C),

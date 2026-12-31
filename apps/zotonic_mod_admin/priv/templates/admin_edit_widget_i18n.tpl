@@ -28,7 +28,9 @@
 		<div class="tab-content widget-content nolang_before">{% block widget_content_nolang_before %}{% endblock %}</div>
 
 		<div class="tab-content widget-content">
-			{% for lang_code,lang in m.translation.language_list_editable %}
+			{# Pass widget_languages to only make fields for some languages. A language with is_template
+			   is inert, a script can use it to make the fields of another language. #}
+			{% for lang_code,lang in widget_languages|default:m.translation.language_list_editable %}
     			{# to define some helper vars that will be useful in widget_content: #}
     			{% with "$" ++ lang_code,
     					"(" ++ lang_code ++ ")",
@@ -37,9 +39,11 @@
     					lang_code_with_brackets,
     					lang_code_for_id
     			%}
+        			{% if lang.is_template %}<template class="edit-language-template" data-language="{{ lang_code }}">{% endif %}
         			<div id="{{ #prefix }}-{{ lang_code }}" class="tab-pane {% if lang_code == edit_language %}active{% endif %} edit-language-{{ lang_code }} {% block widget_i18n_tab_class %}{% endblock %}">
         				{% block widget_content %}{% endblock %}
         			</div>
+        			{% if lang.is_template %}</template>{% endif %}
     			{% endwith %}
 			{% endfor %}
 		</div>

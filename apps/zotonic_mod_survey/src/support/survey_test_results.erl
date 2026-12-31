@@ -21,6 +21,10 @@
 
 -export([
     calc_test_results/3,
+    submission/3,
+    rules/2,
+    score/3,
+    pass_percentage/2,
     max_points/2
 ]).
 
@@ -28,51 +32,142 @@
 
 -spec max_points(integer(), #context{}) -> integer().
 max_points(Id, Context) ->
-    case m_rsc:p(Id, <<"blocks">>, Context) of
-        [] ->
-            0;
-        Blocks when is_list(Blocks) ->
-            Total = lists:sum(lists:map(fun max_points_block/1, Blocks)),
-            true = is_integer(Total),
-            Total;
-        _ ->
-            0
-    end.
+    max_points(enabled_blocks(m_rsc:p(Id, <<"blocks">>, Context))).
+
+enabled_blocks(Blocks) when is_list(Blocks) ->
+    mod_survey:enabled_questions(Blocks, undefined);
+enabled_blocks(_) ->
+    [].
+
+max_points(Blocks) ->
+    Total = lists:sum([ max_points_block(B) || B <- Blocks ]),
+    true = is_integer(Total),
+    Total.
 
 -spec max_points_block(Block) -> integer() when
     Block :: map().
 max_points_block(#{ <<"is_test">> := true } = Block) ->
     Module = mod_survey:module_name(maps:get(<<"type">>, Block, undefined)),
-    Module:test_max_points(Block);
+    case code:ensure_loaded(Module) =:= {module, Module}
+        andalso erlang:function_exported(Module, test_max_points, 1)
+    of
+        true -> Module:test_max_points(Block);
+        false -> 0
+    end;
 max_points_block(_Block) ->
     0.
 
-%% @doc Check all questions if they are test questions an calculate the test result.
--spec calc_test_results(m_rsc:resource_id(), list( proplists:proplist() ), z:context()) -> {integer(), list()}.
-calc_test_results(SurveyId, Answers, Context) ->
-    case m_rsc:p_no_acl(SurveyId, blocks, Context) of
-        Blocks when is_list(Blocks)->
-            count_points(Answers, Blocks, 0, [], Context);
-        _ ->
-            count_points(Answers, [], 0, [], Context)
+%% @doc Store an explicit false for an unset threshold. Zero is a valid pass mark.
+-spec pass_percentage(SurveyId, Context) -> integer() | false when
+    SurveyId :: m_rsc:resource_id(),
+    Context :: z:context().
+pass_percentage(SurveyId, Context) ->
+    percentage(m_rsc:p_no_acl(SurveyId, survey_test_percentage, Context)).
+
+percentage(Value) ->
+    try z_convert:to_integer(Value) of
+        N when is_integer(N), N >= 0, N =< 100 -> N;
+        _ -> false
+    catch
+        error:badarg -> false
     end.
 
-count_points([], _Blocks, PtAcc, AsAcc, _Context) ->
+%% @doc Score and snapshot the same set of questions on insert and replacement.
+-spec submission(SurveyId, Answers, Context) -> map() when
+    SurveyId :: m_rsc:resource_id() | map(),
+    Answers :: list(),
+    Context :: z:context().
+submission(#{blocks := Blocks, max_points := Max, pass_percentage := Pass}, Answers, Context) ->
+    {Points, Scored} = count_points(Answers, Blocks, Context),
+    #{
+        <<"answers">> => Scored,
+        <<"points">> => Points,
+        <<"max_points">> => Max,
+        <<"pass_percentage">> => Pass
+    };
+submission(SurveyId, Answers, Context) ->
+    Rules = rules(m_rsc:p_no_acl(SurveyId, blocks, Context),
+                  m_rsc:p_no_acl(SurveyId, survey_test_percentage, Context)),
+    submission(Rules, Answers, Context).
+
+%% @doc Prepare the scoring rules once for a whole batch of submissions.
+-spec rules(Blocks, Percentage) -> map() when
+    Blocks :: [map()] | undefined,
+    Percentage :: integer() | binary() | undefined.
+rules(Blocks, Percentage) ->
+    Enabled = enabled_blocks(Blocks),
+    #{blocks => Enabled, max_points => max_points(Enabled), pass_percentage => percentage(Percentage)}.
+
+%% @doc Use exact integer comparisons for pass/fail, rounding only for display.
+-spec score(Points, Max, Pass) -> map() | undefined when
+    Points :: integer(), Max :: integer(), Pass :: integer() | false.
+score(Points, Max, Pass) when is_integer(Max), Max > 0, is_integer(Pass) ->
+    #{
+        <<"max_points">> => Max,
+        <<"pass_percentage">> => Pass,
+        <<"percentage">> => round(Points * 100 / Max),
+        <<"is_passed">> => Points * 100 >= Max * Pass
+    };
+score(_, _, _) ->
+    undefined.
+
+%% @doc Calculate the total and per-answer points.
+-spec calc_test_results(m_rsc:resource_id(), list(), z:context()) -> {integer(), list()}.
+calc_test_results(SurveyId, Answers, Context) ->
+    Blocks = enabled_blocks(m_rsc:p_no_acl(SurveyId, blocks, Context)),
+    count_points(Answers, Blocks, Context).
+
+count_points(Answers, Blocks, Context) ->
+    Matching = matching_points(Answers, Blocks, Context),
+    count_points(Answers, Blocks, Matching, 0, [], Context).
+
+%% @doc The items of a matching question are stored as separate answers, but are
+%% scored together.
+matching_points(Answers, Blocks, Context) ->
+    lists:foldl(
+        fun
+            (#{ <<"type">> := <<"survey_matching">>, <<"name">> := BlockName } = Block, Acc) ->
+                case z_convert:to_bool(maps:get(<<"is_test">>, Block, false)) of
+                    true ->
+                        Given = [
+                            {Name, proplists:get_value(answer, A)}
+                            || {Name, A} <- Answers,
+                               proplists:get_value(block, A) =:= BlockName
+                        ],
+                        maps:merge(Acc, survey_q_matching:test_points(Block, Given, Context));
+                    false ->
+                        Acc
+                end;
+            (_Block, Acc) ->
+                Acc
+        end,
+        #{},
+        Blocks).
+
+count_points([], _Blocks, _Matching, PtAcc, AsAcc, _Context) ->
     {PtAcc, lists:reverse(AsAcc)};
-count_points([{Name,A}|As], Blocks, PtAcc, AsAcc, Context) ->
+count_points([{Name,A0}|As], Blocks, Matching, PtAcc, AsAcc, Context) ->
+    %% Carried-forward answers may still contain annotations from an earlier score.
+    A = proplists:delete(points, proplists:delete(answer_points, A0)),
+    Block = find_block(proplists:get_value(block, A), Blocks),
     case proplists:get_value(fixed_points, A) of
-        N when is_integer(N) ->
-            count_points(As, Blocks, PtAcc+N, [{Name,A}|AsAcc], Context);
-        undefined ->
-            Block = find_block(proplists:get_value(block, A), Blocks),
+        N when is_integer(N), map_size(Block) > 0 ->
+            count_points(As, Blocks, Matching, PtAcc+N, [{Name,A}|AsAcc], Context);
+        _ ->
             case z_convert:to_bool(maps:get(<<"is_test">>, Block, false)) of
                 true ->
                     % Check if given answer is correct
                     Type = maps:get(<<"type">>, Block),
-                    {PtQ, AP} = question_points(Type, A, Block, Context),
-                    count_points(As, Blocks, PtAcc+PtQ, [{Name,AP}|AsAcc], Context);
+                    {PtQ, AP} = case Type of
+                        <<"survey_matching">> ->
+                            Points = maps:get(Name, Matching, 0),
+                            {Points, [ {points, Points} | A ]};
+                        _ ->
+                            question_points(Type, A, Block, Context)
+                    end,
+                    count_points(As, Blocks, Matching, PtAcc+PtQ, [{Name,AP}|AsAcc], Context);
                 false ->
-                    count_points(As, Blocks, PtAcc, [{Name,A}|AsAcc], Context)
+                    count_points(As, Blocks, Matching, PtAcc, [{Name,A}|AsAcc], Context)
             end
     end.
 
@@ -91,8 +186,10 @@ question_points(<<"survey_thurstone">>, A, #{ <<"is_test">> := true } = Block, C
         | A
     ],
     {SummedPoints, A1};
-question_points(<<"survey_matching">>, A, _Block, _Context) ->
-    {0, A};
+question_points(Type, A, Block, _Context)
+    when Type =:= <<"survey_short_answer">>; Type =:= <<"survey_long_answer">> ->
+    #{ <<"points">> := Points } = survey_test_words:test_result(Block, proplists:get_value(answer, A)),
+    {Points, [ {points, Points} | A ]};
 question_points(_Type, A, _Block, _Context) ->
     {0, A}.
 
@@ -102,10 +199,7 @@ points(<<"multi">>, IsNeg, QuestionOptions, Answered) ->
         fun(Q) ->
             Value = maps:get(<<"value">>, Q, undefined),
             IsCorrect = maps:get(<<"is_correct">>, Q, false),
-            Points = case z_convert:to_integer(maps:get(<<"points_int">>, Q, 1)) of
-                undefined -> 1;
-                Pts -> Pts
-            end,
+            Points = survey_q_thurstone:answer_points(Q),
             case lists:member(Value, Answered) of
                 true when IsCorrect -> {Value, Points};
                 true when IsNeg -> {Value, -Points};
@@ -121,10 +215,7 @@ points(_InputType, _IsNeg, QuestionOptions, Answered) ->
         fun(Q) ->
             Value = maps:get(<<"value">>, Q, undefined),
             IsCorrect = maps:get(<<"is_correct">>, Q, false),
-            Points = case z_convert:to_integer(maps:get(<<"points_int">>, Q, 1)) of
-                undefined -> 1;
-                Pts -> Pts
-            end,
+            Points = survey_q_thurstone:answer_points(Q),
             case lists:member(Value, Answered) of
                 true when IsCorrect -> {Value, Points};
                 true -> {Value, 0};
@@ -136,7 +227,8 @@ points(_InputType, _IsNeg, QuestionOptions, Answered) ->
 sum([]) -> 0;
 sum(L) -> lists:sum([Pt || {_,Pt} <- L]).
 
-make_list(B) when is_binary(B) -> B;
+make_list(undefined) -> [];
+make_list(B) when is_binary(B) -> [B];
 make_list(L) when is_list(L) -> L.
 
 find_block(_Name, []) ->

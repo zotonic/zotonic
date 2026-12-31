@@ -30,6 +30,12 @@ export function importHTML(html) {
         img.setAttribute('data-zmedia-opts', JSON.stringify(mediaOptions(match[2])));
         comment.replaceWith(img);
     }
+    // The schema keeps a table's caption as text in an attribute (see table-properties.js).
+    for (const caption of template.content.querySelectorAll('table > caption')) {
+        const text = caption.textContent.trim();
+        if (text) caption.parentElement.setAttribute('data-caption', text);
+        caption.remove();
+    }
     return template.innerHTML;
 }
 
@@ -41,6 +47,12 @@ export function exportHTML(editor) {
         const options = JSON.stringify(mediaOptions(img.getAttribute('data-zmedia-opts')))
             .replace(/-/g, '\\u002d');
         img.replaceWith(document.createComment(` z-media ${id} ${options} `));
+    }
+    for (const table of template.content.querySelectorAll('table[data-caption]')) {
+        const caption = document.createElement('caption');
+        caption.textContent = table.getAttribute('data-caption');
+        table.removeAttribute('data-caption');
+        table.prepend(caption);
     }
     return template.innerHTML;
 }
@@ -85,6 +97,19 @@ export function cleanPaste(html) {
             ...(code.parentElement?.localName === 'pre' ? code.parentElement.classList : [])];
         const language = classes.find(value => value.startsWith('language-') && value.length > 9);
         if (language) code.setAttribute('class', language);
+    }
+    // Pasted layout elements from web pages: a <div> of text becomes a paragraph,
+    // other layout wrappers are left out (their content stays).
+    for (const el of [...template.content.querySelectorAll('div, section, article, header, footer, nav, main')].reverse()) {
+        if (el.localName === 'div' && el.classList.contains('admonition')) continue;
+        const blocks = [...el.children].some(child => child.matches('address,article,aside,blockquote,dl,div,figure,footer,'
+            + 'h1,h2,h3,h4,h5,h6,header,hr,img,nav,ol,p,pre,section,table,ul,video,audio,main'));
+        if (el.localName === 'div' && !blocks) {
+            const paragraph = document.createElement('p');
+            for (const attr of el.attributes) paragraph.setAttribute(attr.name, attr.value);
+            paragraph.append(...el.childNodes);
+            el.replaceWith(paragraph);
+        } else el.replaceWith(...el.childNodes);
     }
     for (const el of template.content.querySelectorAll('[class], [style], [id]')) {
         const semanticClasses = ['div', 'aside'].includes(el.localName) && el.classList.contains('admonition')

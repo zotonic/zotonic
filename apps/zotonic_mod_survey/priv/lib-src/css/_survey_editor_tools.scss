@@ -1,0 +1,953 @@
+.survey-with-tools {
+    margin-top: 0.75rem;
+    display: grid;
+    grid-template-columns: minmax(0, min(360px, max(20rem, 28%))) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.survey-tools,
+.survey-question-column {
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid var(--z-admin-table-border);
+    border-radius: 8px;
+    background: var(--z-admin-surface);
+    color: var(--z-admin-text);
+}
+
+.survey-column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    border-bottom: 1px solid var(--z-admin-table-border);
+    h3 { margin: 0; font-size: 1.05em; font-weight: 600; }
+    > span { color: var(--z-admin-text-light); font-size: 0.85em; white-space: nowrap; }
+}
+
+.survey-tools {
+    position: sticky;
+    max-width: 360px;
+    top: var(--survey-outline-top, 1rem);
+    height: var(--survey-outline-height, 70dvh);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    .survey-column-header, .survey-outline-search { flex-shrink: 0; }
+    .survey-outline {
+        flex: 1 1 0;
+        min-height: 6rem;
+        overflow: auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
+        padding: 0 0.65rem 1rem;
+        ul { list-style: none; padding: 0; margin: 0; }
+        button {
+            display: block;
+            width: 100%;
+            border: 0;
+            text-align: start;
+            color: inherit;
+            background: transparent;
+            border-radius: 5px;
+            &:hover { background: var(--z-admin-surface-hover); }
+            &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: -2px; }
+            &.is-current { background: color-mix(in srgb, var(--bs-primary) 12%, var(--z-admin-surface)); }
+        }
+        .survey-outline-page { margin-top: 0.5rem; }
+        .survey-outline-page-button {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.65rem;
+            font-weight: 600;
+        }
+        .survey-outline-page-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.45rem 0.7rem;
+            border-radius: 5px;
+            // A small caret after "Page N", as in the main frame: down when open, right when closed.
+            &::after {
+                content: "\f0d7"; // fa-caret-down
+                width: 0.6em;
+                font: normal 0.85em/1 FontAwesome;
+                opacity: 0.6;
+            }
+        }
+        .survey-outline-page-button[aria-expanded="false"] .survey-outline-page-label::after { content: "\f0da"; } // fa-caret-right
+        .is-current .survey-outline-page-label { background: var(--bs-primary); color: var(--bs3-nav-pills-active-color, white); }
+        .survey-outline-page-count { margin-inline-start: auto; font-size: 0.8em; color: var(--z-admin-text-light); }
+        /* No line: the question names start where the line was (1.2rem minus the 0.8rem padding of the question button). */
+        .survey-outline-page > ul { margin-inline-start: 0.4rem; }
+        .survey-outline-question { padding: 0.6rem 0.8rem; margin: 0.2rem 0; }
+        .survey-outline-question.is-disabled {
+            color: var(--z-admin-text-light);
+            &:not(.is-current):not(:hover) { background: var(--z-admin-surface-muted); }
+            .survey-outline-name { font-weight: 400; }
+        }
+
+        .survey-outline-empty { padding: 0.6rem 0.8rem; color: var(--z-admin-text-light); font-size: 0.85em; }
+        .survey-outline-questions:has(> li:not(.survey-outline-empty)) > .survey-outline-empty { display: none; }
+        .survey-outline-name { display: block; font-size: 0.85em; font-weight: 600; overflow-wrap: anywhere; }
+        .survey-outline-question-row { position: relative; }
+        .survey-outline-question-row:has(.survey-outline-references) .survey-outline-name { padding-inline-end: 2rem; }
+        .survey-outline-question-row:has(.survey-outline-references > :nth-child(2)) .survey-outline-name { padding-inline-end: 4rem; }
+        .survey-outline-references {
+            position: absolute;
+            inset-inline-end: 0.3rem;
+            top: 0.5rem;
+            display: flex;
+            gap: 0.2rem;
+            button {
+                width: auto;
+                min-width: 1.6rem;
+                padding: 0.1rem 0.3rem;
+                border: 1px solid var(--z-admin-table-border);
+                background: var(--z-admin-surface);
+                color: var(--bs-primary);
+                font-size: 0.9em;
+                line-height: 1.2;
+            }
+        }
+        .survey-outline-title {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            overflow-wrap: anywhere;
+            margin-top: 0.2rem;
+            line-height: 1.4;
+            font-size: 0.85em;
+            // Black text, not bold, slightly lighter than the question name above it.
+            font-weight: 400;
+            color: color-mix(in srgb, var(--z-admin-text, #333) 82%, #fff);
+            &:empty { display: none; }
+        }
+    }
+    .survey-problems[hidden], .survey-rail-problems[hidden] { display: none !important; }
+    .survey-problems {
+        flex: 0 0 auto;
+        border-top: 1px solid var(--z-admin-table-border);
+        background: var(--z-admin-surface-muted);
+        summary { padding: 1rem; line-height: 2rem; cursor: pointer; font-weight: 600; }
+        // An alert icon before "Problems" and the number as an orange badge after it.
+        .survey-problems-icon { margin-right: 0.3rem; color: #e07b00; }
+        summary:has(.survey-problem-count[hidden]) .survey-problems-icon { color: var(--z-admin-text-light); }
+        .survey-problem-count {
+            display: inline-block;
+            min-width: 1.35rem;
+            height: 1.35rem;
+            margin-left: 0.3rem;
+            padding: 0 0.4rem;
+            border-radius: 0.7rem;
+            background: #e07b00;
+            color: #fff;
+            font-size: 0.75em;
+            font-weight: 700;
+            line-height: 1.35rem;
+            text-align: center;
+            vertical-align: 0.1em;
+            &[hidden] { display: none; }
+        }
+    }
+    .survey-problems-body {
+        // Reserve the header's height; only the content below it scrolls.
+        max-height: max(0px, calc(var(--survey-outline-height, 70dvh) * 0.45 - 4rem));
+        overflow: auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
+        padding: 0 1rem;
+    }
+    .survey-problem-list {
+        list-style: none;
+        padding: 0;
+        .btn { border: 0; background: transparent; padding: 0.4rem; width: 100%; text-align: start; white-space: normal; overflow-wrap: anywhere; }
+    }
+}
+
+.survey-question-column {
+    display: flex;
+    max-width: 1100px;
+    flex-direction: column;
+    > .survey-column-header, > .survey-add-actions { flex-shrink: 0; }
+    > .survey-add-actions { margin: 0; padding: 0.5rem 1rem; border-top: 1px solid var(--z-admin-table-border); }
+}
+
+.survey-question-scroll {
+    padding: 0 1.4rem 1.6rem;
+    // White; the question blocks have their own borders.
+    background: var(--z-admin-surface, #fff);
+    > ol.pages { padding: 0; margin: 0; }
+    > .survey-no-pages { margin: 1rem 0 0; color: var(--z-admin-text-light); font-size: 0.9em; }
+    > ol.pages:has(> li) + .survey-no-pages { display: none; }
+    .survey-no-questions { margin: 1rem 0; color: var(--z-admin-text-light); font-size: 0.9em; }
+    .question-list:has(> li) + .survey-no-questions { display: none; }
+    > ol.pages > li { padding-top: 0; margin-bottom: 1.5rem; }
+    .survey-page-header,
+    .survey-page-options {
+        margin-inline: -1.4rem;
+        padding-inline: 1.4rem;
+        border-radius: 0;
+    }
+    .jump-list {
+        margin-inline: -1.4rem;
+        .page-jump { border-radius: 0; }
+        .page-jump > .page-jump-details { padding-inline: 0.2rem 1.4rem; }
+    }
+    .survey-page-header + .questions > .question-list { padding-top: 0; }
+}
+
+.survey-destination-dialog {
+    .modal-dialog { margin-top: 16px; margin-bottom: 16px; }
+    .modal-content { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); }
+    .modal-header { flex-shrink: 0; }
+    .modal-body {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding-bottom: 0;
+        > :not(.survey-destination-options) { flex-shrink: 0; }
+    }
+    .survey-destination-footer {
+        display: flex;
+        justify-content: flex-end;
+        flex-shrink: 0;
+        margin: 0;
+        padding: 0.8rem 1.5rem;
+        &::before, &::after { display: none; }
+    }
+    .survey-destination-options {
+        min-height: 0;
+        overflow: auto;
+        margin: 1rem 0 0;
+        .btn {
+            display: block;
+            width: 100%;
+            margin-bottom: 0.3rem;
+            padding: 0.65rem 0.8rem;
+            text-align: start;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            border: 0;
+            background: transparent;
+            &:hover { background: var(--z-admin-surface-hover); }
+            &[aria-current="true"] { background: color-mix(in srgb, var(--bs-primary) 12%, var(--z-admin-surface)); }
+            &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: -2px; }
+        }
+        .btn.is-disabled {
+            color: var(--z-admin-text-light);
+            &:not([aria-current="true"]):not(:hover) { background: var(--z-admin-surface-muted); }
+            .survey-item-name { color: inherit; font-weight: 400; }
+        }
+        .survey-destination-actions {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.6rem;
+            padding-bottom: 0.4rem;
+            .btn {
+                height: 100%;
+                margin: 0;
+                padding: 0.9rem;
+                border: 1px solid var(--z-admin-table-border);
+                border-radius: 5px;
+                background: var(--z-admin-surface-muted);
+            }
+            @media (max-width: 480px) { grid-template-columns: 1fr; }
+        }
+        .survey-destination-page-heading {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin: 0.8rem 0 0.4rem;
+            padding: 0.5rem 0.7rem;
+            // Like the page bars in the editor: blue, with white "Page N".
+            border: 0;
+            border-radius: 4px;
+            background: var(--bs-primary);
+            color: #fff;
+            font-size: 1em;
+            font-weight: 600;
+        }
+        .survey-destination-warning {
+            display: block;
+            margin-top: 0.4rem;
+            padding: 0.3rem 0.5rem;
+            border-inline-start: 3px solid var(--bs-warning-border-subtle, #ffe69c);
+            background: var(--bs-warning-bg-subtle, #fff3cd);
+            color: var(--bs-warning-text-emphasis, #664d03);
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+        .survey-destination-questions { margin-inline-start: 1rem; padding-inline-start: 0.6rem; border-inline-start: 1px solid var(--z-admin-table-border); }
+    }
+}
+
+.survey-choose-destination { margin-top: 0.5rem; }
+.survey-field-message { overflow-wrap: anywhere; }
+#admin-survey-questions .page,
+#admin-survey-questions .block,
+#admin-survey-questions .page-jump { scroll-margin-top: 1rem; }
+#admin-survey-questions .survey-current { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+// The page options already sit inside the page's blue frame (left, bottom, right): no extra box.
+#admin-survey-questions .survey-page-options.survey-current { outline: 0; }
+
+.survey-with-tools.survey-compact {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    .survey-tools { position: static; --survey-outline-height: min(35dvh, 30rem); height: var(--survey-outline-height); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .survey-outline, .survey-question-scroll { scroll-behavior: auto; }
+}
+
+// Keep drop targets usable even for pages without questions.
+.survey-tools {
+    .survey-outline-reorder-help { flex-shrink: 0; margin: 0; padding: 0 1rem 0.6rem; font-size: 0.8em; }
+    .survey-outline-questions.ui-sortable { min-height: 2rem; }
+    .ui-sortable > li > .survey-outline-question,
+    .ui-sortable > li > .survey-outline-page-header > .survey-outline-page-button { cursor: grab; }
+    .ui-sortable-helper { background: var(--z-admin-surface); opacity: 0.9; cursor: grabbing; }
+    .survey-outline-placeholder { border: 2px dashed var(--bs-primary); border-radius: 5px; min-height: 2.4rem; }
+}
+
+.survey-tools {
+    .survey-outline-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        flex-shrink: 0;
+        padding: 0.75rem 0.75rem 0.65rem;
+        > .btn {
+            min-width: 0;
+            min-height: 28px;
+            margin: 0;
+            padding: 0.25rem 0.45rem;
+            border-radius: 4px;
+            font-size: 12px;
+            line-height: 1.4;
+            white-space: nowrap;
+        }
+    }
+    .survey-outline-page-header { display: flex; align-items: center; gap: 0.2rem; }
+    // A page's bar stays at the top of the outline while its questions scroll under it.
+    .survey-outline .survey-outline-page-header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--survey-outline-background, var(--z-admin-surface, #fff));
+    }
+    .survey-outline-page-button { min-width: 0; }
+    .survey-outline-questions[hidden] { display: none; }
+}
+
+.survey-add-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+    margin: 0.75rem 0 1.25rem;
+    padding: 0;
+}
+#admin-survey-questions .survey-add-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--bs-primary);
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--bs-primary) 8%, var(--z-admin-surface));
+    color: var(--z-admin-text);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    &::before { content: "+"; font-size: 1.2em; line-height: 1; }
+    &:hover { background: color-mix(in srgb, var(--bs-primary) 18%, var(--z-admin-surface)); }
+    &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 3px; }
+    &:active { background: color-mix(in srgb, var(--bs-primary) 25%, var(--z-admin-surface)); }
+}
+
+.survey-tools,
+.survey-destination-dialog {
+    .survey-item-name { display: block; color: var(--z-admin-text); font-weight: 600; }
+    .survey-item-caption { display: block; margin-top: 0.2rem; color: var(--z-admin-text-light); font-size: 0.9em; line-height: 1.4; }
+    .survey-problem-page { display: block; margin-bottom: 0.2rem; color: var(--z-admin-text-light); font-size: 0.8em; }
+    .survey-problem-detail { display: block; margin-top: 0.4rem; font-size: 0.9em; line-height: 1.4; }
+    .survey-problem-list > li { border-bottom: 1px solid var(--z-admin-table-border); padding: 0.4rem 0; }
+    .survey-problem-list .btn:hover { background: var(--z-admin-surface-hover); }
+}
+
+// Override the native dialog's Bootstrap maximum width.
+dialog.z-native-dialog.survey-flow-dialog > .modal-dialog {
+    width: calc(100% - 32px);
+    min-width: 0;
+    max-width: 1440px;
+    margin: 16px auto;
+}
+
+.survey-flow-dialog {
+    .modal-content { display: flex; flex-direction: column; height: calc(100dvh - 32px); }
+    .modal-body {
+        flex: 1;
+        overflow: auto;
+        min-height: 0;
+        padding-bottom: 0;
+    }
+    .modal-header, .survey-flow-footer { flex-shrink: 0; }
+    .survey-flow-footer { display: flex; justify-content: flex-end; margin: 0; padding: 0.8rem 1.5rem; }
+    .survey-flow-footer::before, .survey-flow-footer::after { display: none; }
+    .survey-flow-pages { border-inline-start: 2px solid var(--bs-primary); margin-inline-start: 1rem; padding-inline-start: 1.5rem; }
+    // Details view: the page boxes are as wide as the intro text at the top (or as a page needs,
+    // never wider than the dialog), so the destination buttons are not far away on wide screens.
+    .modal-body:has(> .survey-flow-pages:not([hidden])) {
+        display: grid;
+        grid-template-columns: minmax(0, max-content);
+        align-content: start;
+    }
+    .survey-flow-page {
+        position: relative;
+        margin: 0 0 1.5rem;
+        &:last-child { margin-bottom: 0; }
+        border: 1px solid var(--z-admin-table-border);
+        border-radius: 6px;
+        overflow-wrap: anywhere;
+        &::before { content: ""; position: absolute; inset-inline-start: -1.6rem; top: 2rem; width: 1.5rem; border-top: 2px solid var(--bs-primary); }
+        > header {
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+            padding: 0.7rem 1rem;
+            background: color-mix(in srgb, var(--bs-primary) 9%, var(--z-admin-surface));
+            h4 { margin: 0; font-size: 1em; font-weight: 600; }
+        }
+        > details { padding: 0.7rem 1rem; }
+        summary { cursor: pointer; color: var(--z-admin-text-light); }
+        details .btn { display: block; width: 100%; text-align: start; white-space: normal; margin-top: 0.4rem; }
+        > p { padding: 0 1rem; }
+        &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+    }
+    .survey-flow-routes {
+        list-style: none; padding: 0; margin: 0;
+        > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; padding: 0.8rem 1rem; border-top: 1px solid var(--z-admin-table-border); }
+        code { white-space: pre-wrap; color: var(--z-admin-text); background: var(--z-admin-surface-muted); }
+        .btn { max-width: 100%; text-align: start; white-space: normal; overflow-wrap: anywhere; }
+        p { margin: 0.4rem 0 0; font-size: 0.9em; }
+        .survey-flow-destination { justify-self: end; max-width: 22rem; }
+        @media (max-width: 600px) { > li { grid-template-columns: 1fr; gap: 0.5rem; } }
+    }
+    .survey-flow-warning { color: var(--bs-warning-text-emphasis, #664d03); background: var(--bs-warning-bg-subtle, #fff3cd); padding: 0.3rem 0.5rem; border-radius: 3px; }
+    .survey-flow-warning .survey-go-to-other { display: inline; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+    .survey-flow-shadowed { border-inline-start: 3px solid var(--bs-warning-border-subtle, #ffe69c); }
+    .survey-flow-disabled {
+        color: var(--z-admin-text-light);
+        background: var(--z-admin-surface-muted);
+        border-radius: 3px;
+        .survey-item-name { color: inherit; font-weight: 400; }
+    }
+    .survey-item-name { display: block; font-weight: 600; }
+    .survey-item-caption { display: block; font-size: 0.9em; color: var(--z-admin-text-light); }
+}
+
+.survey-flow-dialog {
+    .modal-header { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .modal-header .modal-title { margin: 0; }
+    .modal-header .close { order: 2; margin-left: auto; }
+    .survey-flow-view-controls, .survey-flow-graph-controls:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .survey-flow-graph-controls { margin-right: auto; font-size: 1rem; }
+    .survey-flow-view-controls [aria-pressed="true"] { color: #fff; background: var(--bs-primary); border-color: var(--bs-primary); }
+    .survey-flow-graph-canvas {
+        padding: 1rem;
+        border: 1px solid var(--z-admin-table-border);
+        border-radius: 6px;
+        background: #fff;
+        svg { display: block; max-width: none; margin: auto; }
+        .node[role="button"] { cursor: pointer; }
+        .node[role="button"]:hover polygon, .node[role="button"]:focus polygon,
+        .node[role="button"]:hover path, .node[role="button"]:focus path { stroke: #005a80; stroke-width: 3px; }
+    }
+    .survey-flow-graph-status:empty { display: none; }
+}
+
+
+.survey-disabled-label {
+    display: inline-block;
+    margin-inline-start: 0.4rem;
+    padding: 0.05rem 0.3rem;
+    border: 1px solid var(--z-admin-table-border);
+    border-radius: 3px;
+    background: var(--z-admin-surface);
+    color: var(--z-admin-text-light);
+    font-size: 0.85em;
+    font-weight: 500;
+}
+
+.survey-redirect-choices {
+    margin: 1rem 0;
+    legend { margin-bottom: 0.5rem; border: 0; font-size: 1em; font-weight: 600; }
+    label { display: flex; align-items: baseline; gap: 0.5rem; margin: 0.5rem 0; font-weight: normal; cursor: pointer; }
+    input[type="radio"] { position: static; flex-shrink: 0; margin: 0; }
+    span { overflow-wrap: anywhere; }
+    .survey-redirect-summary { display: block; }
+    .survey-redirect-summary:has(+ .survey-redirect-question-text) { font-size: 0.85em; color: var(--z-admin-text-light); }
+    .survey-redirect-question-text { display: block; margin-top: 0.15rem; color: var(--z-admin-text); }
+    .survey-delete-replacement {
+        display: none;
+        margin-inline-start: 1.5rem;
+        gap: 0.5rem;
+        grid-template-columns: minmax(0, 1fr) auto;
+        input.form-control { margin: 0; }
+        .survey-choose-destination { grid-column: 2; grid-row: 1; margin: 0; }
+        label { grid-column: 1 / -1; font-size: 0.9em; }
+    }
+    &:has(.survey-replacement-radio:checked) .survey-delete-replacement { display: grid; }
+}
+
+.survey-delete-question {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    border-inline-start: 3px solid var(--z-admin-table-border);
+    border-radius: 3px;
+    background: var(--z-admin-surface-muted);
+    overflow-wrap: anywhere;
+    strong { display: block; }
+    span { display: block; margin-top: 0.25rem; }
+}
+
+.survey-rename-choices {
+    margin: 0.75rem 0;
+    label { display: flex; align-items: baseline; gap: 0.5rem; margin: 0.5rem 0; font-weight: normal; cursor: pointer; }
+    input[type="checkbox"] { position: static; flex-shrink: 0; margin: 0; }
+}
+
+.survey-reference-list {
+    max-height: 60vh;
+    overflow: auto;
+    .btn { display: block; width: 100%; margin-bottom: 0.5rem; text-align: start; white-space: normal; }
+    .survey-item-name { display: block; }
+    .survey-item-caption { display: block; margin-top: 0.2rem; font-size: 0.9em; color: var(--z-admin-text-light); overflow-wrap: anywhere; }
+}
+
+// Outline search: a Material style search field (pill, leading search icon, trailing clear button),
+// opened by the search button next to Collapse.
+.survey-tools {
+    .survey-outline-controls > .survey-search-toggle { min-width: 28px; }
+    .survey-outline-controls > .survey-search-toggle.active {
+        color: #fff;
+        background: var(--bs-primary);
+        border-color: var(--bs-primary);
+    }
+    .survey-outline-search {
+        position: relative;
+        display: flex;
+        align-items: center;
+        margin: 0 0.75rem 0.65rem;
+        &[hidden] { display: none; }
+        .survey-outline-search-icon {
+            position: absolute;
+            left: 14px;
+            color: var(--z-admin-text-light, #777);
+            pointer-events: none;
+        }
+        input.form-control {
+            height: 40px;
+            margin: 0;
+            padding: 0 40px 0 40px;
+            border: 0;
+            border-radius: 20px;
+            background: var(--z-admin-surface-muted, #f1f1f1);
+            box-shadow: none;
+            font-size: 14px;
+            &:focus {
+                background: #fff;
+                box-shadow: 0 0 0 2px var(--bs-primary);
+                outline: 0;
+            }
+            &::-webkit-search-cancel-button { display: none; }
+        }
+        .survey-outline-search-close {
+            position: absolute;
+            right: 4px;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--z-admin-text-light, #777);
+            font-size: 20px;
+            line-height: 1;
+            &:hover { background: var(--z-admin-surface-hover, #e8e8e8); }
+            &:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: -2px; }
+        }
+    }
+}
+
+// Outline: page options under a page's questions (icon, plus the options and jumps that are set).
+.survey-tools .survey-outline {
+    .survey-outline-page > .survey-outline-options {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        width: auto;
+        max-width: calc(100% - 1.2rem);
+        // The gear sits centered on the questions' vertical line, right where it ends.
+        margin: 0 0 0.3rem calc(1.2rem - 8.5px);
+        padding: 0 0.8rem 0.3rem 0;
+        color: var(--z-admin-text-light);
+        font-size: 0.8em;
+        line-height: 1.4;
+        > .survey-outline-options-icon { flex: 0 0 18px; display: flex; height: 18px; }
+        // The conditions: normal weight, dark grey. Helvetica Neue on Windows has only one
+        // heavy-looking face, so a lighter system font comes first.
+        > .survey-outline-options-lines { padding-top: 1px; color: #444; font-family: "Segoe UI", Arial, sans-serif; font-weight: 400; }
+    }
+    .survey-outline-page > ul:has(+ .survey-outline-options) { margin-bottom: 0; padding-bottom: 0.2rem; }
+    .survey-outline-questions[hidden] + .survey-outline-options { display: none; }
+    .survey-outline-options-lines {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        > span { overflow-wrap: anywhere; }
+    }
+}
+
+// Rounded search bar (Material search bar): grey pill with a magnifier, no border.
+.survey-search-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 1rem;
+    border-radius: 22px;
+    background: #eef0f2;
+    transition: background-color 0.15s, box-shadow 0.15s;
+    &:hover { background: #e6e8eb; }
+    &:focus-within { background: #fff; box-shadow: 0 0 0 2px var(--bs-primary); }
+    .survey-search-bar-icon::before {
+        content: "\f002"; // fa-search
+        font: normal 15px/1 FontAwesome;
+        color: var(--z-admin-text-light);
+    }
+    input[type="search"] {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        margin-left: 0.75rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--z-admin-text);
+        font-size: 15px;
+        outline: none;
+        box-shadow: none;
+        &::placeholder { color: var(--z-admin-text-light); }
+    }
+}
+.survey-destination-dialog .survey-destination-help { margin: 0 0 0.75rem; }
+
+// "You are here" on the right of the chosen destination.
+.survey-destination-dialog .survey-destination-options .btn[aria-current="true"] {
+    position: relative;
+    padding-inline-end: 7.5rem;
+    .survey-destination-here {
+        position: absolute;
+        top: 50%;
+        right: 0.8rem;
+        transform: translateY(-50%);
+        color: var(--bs-primary);
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+}
+
+// A question with a warning: an alert icon at the right, next to its other icons.
+.survey-tools .survey-outline {
+    .survey-outline-references > .survey-outline-alert {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 1.2rem;
+        color: #e07b00;
+        font-size: 0.9em;
+        cursor: help;
+    }
+    .survey-outline-question-row:has(.survey-outline-references > :nth-child(3)) .survey-outline-name { padding-inline-end: 5.6rem; }
+}
+
+// The outline folds away; its icons move into the Questions bar and the questions take the room.
+.survey-tools .survey-outline-controls > .survey-outline-collapse {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #474747;
+    font-size: 18px;
+    &:hover, &:focus-visible { background: rgba(0, 0, 0, 0.08); }
+}
+.survey-tools .survey-column-header .survey-outline-count { margin-left: auto; }
+.survey-with-tools.survey-outline-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    > .survey-tools { display: none !important; }
+    // The Questions bar shows the outline's icons instead of its title.
+    .survey-question-column > .survey-column-header {
+        padding-block: 0.6rem;
+        > h3 { display: none; }
+    }
+}
+// The outline's icons in a row in the Questions bar, while the outline is folded away.
+.survey-outline-rail {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem;
+    margin-inline-start: -0.5rem;
+    &[hidden] { display: none; }
+    hr { width: 0; height: 22px; margin: 0 0.3rem; border: 0; border-inline-start: 1px solid var(--z-admin-table-border); }
+    button {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #474747;
+        font-size: 16px;
+        &:hover, &:focus-visible { background: rgba(0, 0, 0, 0.08); }
+    }
+    .survey-rail-open { font-size: 18px; }
+    // A phone has no outline, so no buttons that open it.
+    @media (max-width: 767.98px) {
+        .survey-rail-open, .survey-rail-open + hr, .survey-rail-problems { display: none; }
+    }
+    .survey-rail-search[aria-expanded="true"] { display: none; }
+    // Search through the questions, in the place of its button.
+    .survey-question-search {
+        display: flex;
+        flex: 0 1 24rem;
+        align-items: center;
+        min-width: 15rem;
+        padding: 0 2px 0 0.9rem;
+        border-radius: 17px;
+        background: var(--z-admin-surface-muted, #f1f1f1);
+        &[hidden] { display: none; }
+        &:focus-within { box-shadow: 0 0 0 2px var(--bs-primary); }
+        input.form-control {
+            flex: 1 1 0;
+            min-width: 0;
+            height: 34px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            font-size: 14px;
+            &:focus { outline: 0; }
+            &::-webkit-search-cancel-button { display: none; }
+        }
+        button { flex: none; width: 28px; height: 28px;
+            &:disabled { opacity: 0.35; background: transparent; } }
+        .survey-question-search-close { font-size: 20px; line-height: 1; }
+    }
+    .survey-question-search-count { padding: 0 0.4rem; color: var(--z-admin-text-light, #777); font-size: 12px; white-space: nowrap; }
+    // On a phone the search has its own line in the bar.
+    @media (max-width: 767.98px) {
+        .survey-question-search { order: 1; flex: 1 0 100%; }
+        // The other buttons fit on one line: Options only shows its icon.
+        .survey-rail-options > span:not(.fa) { display: none; }
+    }
+    // The same blue plus as next to Flow.
+    .survey-rail-add { background: var(--bs-primary, #0fa2db); color: #fff; font-size: 24px; font-weight: 300; line-height: 1;
+        &:hover, &:focus-visible { background: var(--bs-primary, #0fa2db); filter: brightness(0.92); } }
+    // Expand and Collapse show their word next to the icon, as a rounded pill.
+    :is(.survey-rail-expand, .survey-rail-collapse) {
+        gap: 0.3rem;
+        width: auto;
+        padding: 0 0.6rem;
+        border-radius: 17px;
+        font-size: 13px;
+        .fa { font-size: 14px; }
+    }
+    // The alert with its number as a small accent at its upper right, as on the outline's top line.
+    .survey-rail-problems {
+        justify-content: flex-start;
+        width: 40px;
+        padding-left: 9px;
+        border-radius: 17px;
+        color: #e07b00;
+    }
+    // Options sits on its own at the right end of the bar; grey while the options are hidden.
+    .survey-rail-options {
+        gap: 0.3rem;
+        width: auto;
+        margin-inline-start: auto;
+        padding: 0 0.6rem;
+        border-radius: 17px;
+        font-size: 13px;
+        .fa { font-size: 14px; }
+        &[aria-pressed="false"] { color: #999; }
+    }
+    .survey-rail-count {
+        position: absolute;
+        top: 0;
+        left: 20px;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 8px;
+        background: #e07b00;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 16px;
+        &[hidden] { display: none; }
+    }
+}
+
+// In the open outline the buttons take the top line and the title sits below them.
+.survey-tools {
+    > .survey-outline-controls { border-bottom: 1px solid var(--z-admin-table-border); }
+    > .survey-column-header { border-bottom: 0; padding-bottom: 0.2rem; }
+}
+// The problems alert with its number as a badge, right after Search; « stands alone at the right end.
+.survey-tools .survey-outline-controls {
+    flex-wrap: nowrap;
+    // The alert with its number as a small accent at its upper right; the button is wide enough
+    // that the number does not touch the next button.
+    > .survey-outline-problems {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        flex: none;
+        width: 40px;
+        height: 28px;
+        padding: 0 0 0 6px;
+        border: 0;
+        border-radius: 14px;
+        background: transparent;
+        color: #e07b00;
+        font-size: 16px;
+        &[hidden] { display: none; }
+        &:hover, &:focus-visible { background: rgba(0, 0, 0, 0.08); }
+        > .survey-outline-problem-count {
+            position: absolute;
+            top: -3px;
+            left: 17px;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            border-radius: 8px;
+            background: #e07b00;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 16px;
+            text-align: center;
+        }
+    }
+}
+.survey-tools .survey-outline-controls > .survey-outline-collapse { margin-inline-start: auto; }
+
+// The Questions bar only shows while the outline is folded away, to hold the outline's icons.
+.survey-with-tools:not(.survey-outline-collapsed) > .survey-question-column > .survey-column-header { display: none; }
+
+// The problems, just opened from an alert: a short yellow highlight that fades away.
+.survey-tools .survey-problems.survey-problems-flash { animation: survey-problems-flash 1.4s ease-out; }
+@keyframes survey-problems-flash {
+    0%, 25% { background-color: #fff3b0; } // then back to its own background
+}
+@media (prefers-reduced-motion: reduce) {
+    .survey-tools .survey-problems.survey-problems-flash { animation-duration: 0.01s; }
+}
+
+// A page's options area, just jumped to: a short yellow highlight that fades away.
+#admin-survey-questions .survey-flash { animation: survey-problems-flash 1.4s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+    #admin-survey-questions .survey-flash { animation-duration: 0.01s; }
+}
+
+// The destination page of a page jump, just jumped to: a yellow layer over the whole page that fades away.
+#admin-survey-questions .page.survey-page-flash { position: relative; }
+#admin-survey-questions .page.survey-page-flash::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: #fff3b0;
+    mix-blend-mode: multiply;
+    animation: survey-page-flash 3.2s ease-out forwards;
+}
+@keyframes survey-page-flash {
+    0%, 30% { opacity: 1; }
+    100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #admin-survey-questions .page.survey-page-flash::after { animation-duration: 0.01s; }
+}
+
+// A jump to Stop or Submit has nowhere to go: a small popover under its arrow says so.
+.survey-jump-notice {
+    position: fixed;
+    z-index: 1060;
+    max-width: 18rem;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    color: #333;
+    font-size: 13px;
+    line-height: 1.4;
+    box-shadow: 0 4px 14px #0002;
+}
+.survey-jump-notice::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: calc(var(--arrow-left, 50%) - 6px);
+    width: 10px;
+    height: 10px;
+    border-left: 1px solid #ddd;
+    border-top: 1px solid #ddd;
+    background: #fff;
+    transform: rotate(45deg);
+}
+
+// Survey flow: the other question with the same name, just reached with "Go to other".
+.survey-flow-flash { animation: survey-flow-flash 1.6s ease-out; }
+@keyframes survey-flow-flash {
+    0%, 30% { background-color: #fff3b0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .survey-flow-flash { animation-duration: 0.01s; }
+}
+
+// Survey flow: a page card just reached from the graph. A yellow layer over the whole card, header
+// included, that fades away (the same fade as a page jump's destination page).
+.survey-flow-card-flash { position: relative; }
+.survey-flow-card-flash::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    border-radius: inherit;
+    background: #fff3b0;
+    mix-blend-mode: multiply;
+    animation: survey-page-flash 1.6s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+    .survey-flow-card-flash::after { animation-duration: 0.01s; }
+}

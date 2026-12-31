@@ -6,13 +6,14 @@
                 <p class="help-block">{{ blk.explanation|linebreaksbr }}</p>
         {% endif %}
         {% with result.answers[blk.name].answer as ans %}
+        {% with blk.scale|to_integer|default:5 as scale %}
             <div class="controls">
                 <span>
                     {{ blk.disagree|default:_"Strongly Disagree" }}
                 </span>
                 &nbsp;
-                {% for a in [1,2,3,4,5] %}
-                    {% if ans == a %}<span>&#x25C9;</span>
+                {% for a in 1|range:scale %}
+                    {% if ans|to_integer == a %}<span>&#x25C9;</span>
                     {% else %}<span>&#x25EF;</span>
                     {% endif %}
                     &nbsp;
@@ -22,6 +23,7 @@
                 </span>
             </div>
         {% endwith %}
+        {% endwith %}
     </div>
 {% else %}
     {% with answers[blk.name] as value %}
@@ -30,18 +32,23 @@
         {% if blk.explanation %}
              <p class="help-block">{{ blk.explanation|linebreaksbr }}</p>
         {% endif %}
-        <div>
-            <label class="radio-inline">
+        {# First the words on both sides, wrapped as narrow as they can be; then the points spread over
+           the space between them, as large as that space allows. #}
+        <div class="survey-likert-line">
+            <span class="survey-likert-word survey-likert-word-start">
                 {{ blk.disagree|default:_"Strongly Disagree" }}
-            </label>
-            <label class="radio-inline"><input id="{{ #q1 }}" type="radio" name="{{blk.name}}" value="1" {% if value=="1" %}checked="checked"{% endif %} /> </label>
-            <label class="radio-inline"><input id="{{ #q2 }}" type="radio" name="{{blk.name}}" value="2" {% if value=="2" %}checked="checked"{% endif %} /> </label>
-            <label class="radio-inline"><input id="{{ #q3 }}" type="radio" name="{{blk.name}}" value="3" {% if value=="3" %}checked="checked"{% endif %} /> </label>
-            <label class="radio-inline"><input id="{{ #q4 }}" type="radio" name="{{blk.name}}" value="4" {% if value=="4" %}checked="checked"{% endif %} /> </label>
-            <label class="radio-inline"><input id="{{ #q5 }}" type="radio" name="{{blk.name}}" value="5" {% if value=="5" %}checked="checked"{% endif %} /> </label>
-            <label class="radio-inline">
+            </span>
+            {# 1 … the number of points (2 to 10, 5 when not set). #}
+            {% with blk.scale|to_integer|default:5 as scale %}
+            <span class="survey-likert-points" style="--survey-likert-n: {{ scale }}">
+            {% for a in 1|range:scale %}
+                <label class="survey-likert-point-choice"><input {% if a == 1 %}id="{{ #q1 }}"{% endif %} type="radio" name="{{blk.name}}" value="{{ a }}" {% if value|to_integer == a %}checked="checked"{% endif %} aria-label="{{ a }}" /></label>
+            {% endfor %}
+            </span>
+            {% endwith %}
+            <span class="survey-likert-word survey-likert-word-end">
                 {{ blk.agree|default:_"Strongly Agree" }}
-            </label>
+            </span>
         </div>
     </div>
     {% endwith %}

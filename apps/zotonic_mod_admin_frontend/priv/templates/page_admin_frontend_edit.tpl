@@ -100,6 +100,7 @@
 {% endblock %}
 
 {% block _js_include_extra %}
+    {% include "_admin_undo.tpl" %}
     {% include "_admin_frontend_menu.tpl" %}
 	{% lib
     	"js/modules/jquery.hotkeys.js"
@@ -114,6 +115,8 @@
 	    "js/modules/jquery.timepicker.min.js"
 
 	    "js/apps/admin-common.js"
+        "js/admin-undo.js"
+        "js/admin-edit-language-scroll.js"
 	    "js/modules/admin-frontend.js"
 	%}
 	{% lib

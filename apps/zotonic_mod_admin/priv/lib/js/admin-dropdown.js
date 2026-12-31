@@ -70,6 +70,39 @@
         if (item.top < bounds.top) menu.scrollTop -= bounds.top - item.top;
         else if (item.bottom > bounds.bottom) menu.scrollTop += item.bottom - bounds.bottom;
     });
+    // Type to jump: in an open role="menu" dropdown, typing (the start of) a label
+    // focuses the matching item. Repeating one letter steps through its matches.
+    let typed = '';
+    let typedAt = 0;
+
+    function normalize(text) {
+        return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .replace(/\s+/g, ' ').trim().toLowerCase();
+    }
+
+    document.addEventListener('keydown', event => {
+        if (event.key.length !== 1 || event.ctrlKey || event.altKey || event.metaKey
+            || event.isComposing || event.target.closest('input, textarea, select, [contenteditable]')) return;
+        const menu = event.target.closest('.open')?.querySelector(':scope > .dropdown-menu[role="menu"]');
+        if (!menu) return;
+        if (event.timeStamp - typedAt > 800) typed = '';
+        // A space only counts within a label, otherwise Bootstrap handles it.
+        if (event.key === ' ' && !typed) return;
+        event.preventDefault();
+        event.stopPropagation();
+        typed += event.key;
+        typedAt = event.timeStamp;
+
+        const letters = normalize(typed);
+        const isRepeat = [...letters].every(letter => letter === letters[0]);
+        const search = isRepeat ? letters[0] : letters;
+        const items = [...menu.querySelectorAll('li:not(.disabled) > a')]
+            .filter(item => item.getClientRects().length);
+        const current = items.indexOf(document.activeElement);
+        const start = isRepeat ? current + 1 : Math.max(current, 0);
+        items.slice(start).concat(items.slice(0, start))
+            .find(item => normalize(item.textContent).startsWith(search))?.focus();
+    }, true);
     window.addEventListener('resize', schedule);
     document.addEventListener('scroll', event => {
         // Scrolling inside the menu must not reset its geometry or scroll position.

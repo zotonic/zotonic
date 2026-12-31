@@ -28,7 +28,11 @@ $(function() {
         let resourceId;
         cotonic.ready.then(function() {
             cotonic.broker.subscribe("admin/preview/context", function(msg) {
-                if (resourceId !== msg.payload.id) editorPane.scrollTop = 0;
+                if (resourceId !== msg.payload.id) {
+                    editorPane.scrollTop = 0;
+                    // Pending operations belong to the form being left behind.
+                    window.zAdminUndo?.dismiss();
+                }
                 resourceId = msg.payload.id;
             });
         });

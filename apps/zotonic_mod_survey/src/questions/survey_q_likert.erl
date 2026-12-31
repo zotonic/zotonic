@@ -40,18 +40,37 @@ to_block(Q) ->
 
 answer(_SurveyId, Block, Answers, _Context) ->
     Name = maps:get(<<"name">>, Block, undefined),
+    Scale = scale(Block),
     case proplists:get_value(Name, Answers) of
-        N when is_integer(N), N >= 1, N =< 5 -> {ok, [{Name, N}]};
-        <<C>> when C >= $1, C =< $5 -> {ok, [{Name, C - $0}]};
-        undefined -> {error, missing}
+        undefined ->
+            {error, missing};
+        Value ->
+            case to_point(Value) of
+                N when is_integer(N), N >= 1, N =< Scale -> {ok, [{Name, N}]};
+                _ -> {error, missing}
+            end
+    end.
+
+%% @doc The number of points of the scale: 2 to 10, 5 when not set.
+-spec scale(map()) -> 2..10.
+scale(Block) ->
+    case to_point(maps:get(<<"scale">>, Block, undefined)) of
+        N when is_integer(N), N >= 2, N =< 10 -> N;
+        _ -> 5
+    end.
+
+to_point(N) when is_integer(N) -> N;
+to_point(undefined) -> undefined;
+to_point(V) ->
+    try z_convert:to_integer(V)
+    catch _:_ -> undefined
     end.
 
 prep_chart(_Block, [], _Context) ->
     undefined;
 prep_chart(Block, [{_, Vals}], Context) ->
-    Labels = [
-        5, 4, 3, 2, 1
-    ],
+    Scale = scale(Block),
+    Labels = lists:seq(Scale, 1, -1),
     Agree = case z_trans:lookup_fallback(maps:get(<<"agree">>, Block, <<>>), Context) of
         <<>> -> ?__("Strongly Agree", Context);
         Ag -> Ag
@@ -60,20 +79,17 @@ prep_chart(Block, [{_, Vals}], Context) ->
         <<>> -> ?__("Strongly Disagree", Context);
         DisAg -> DisAg
     end,
-    LabelsDisplay = [
-        iolist_to_binary([<<"5 ">>, z_trans:lookup_fallback(Agree, Context)]),
-        <<"4">>,
-        <<"3">>,
-        <<"2">>,
-        iolist_to_binary([<<"1 ">>, z_trans:lookup_fallback(DisAgree, Context)])
-    ],
-    LabelsPie = [
-        <<"5">>,
-        <<"4">>,
-        <<"3">>,
-        <<"2">>,
-        <<"1">>
-    ],
+    LabelsDisplay = lists:map(
+        fun
+            (N) when N =:= Scale ->
+                iolist_to_binary([integer_to_binary(N), <<" ">>, z_trans:lookup_fallback(Agree, Context)]);
+            (1) ->
+                iolist_to_binary([<<"1 ">>, z_trans:lookup_fallback(DisAgree, Context)]);
+            (N) ->
+                integer_to_binary(N)
+        end,
+        Labels),
+    LabelsPie = [ integer_to_binary(N) || N <- Labels ],
     Values = [ get_value(C, Vals, 0) || C <- Labels ],
     Sum = case lists:sum(Values) of 0 -> 1; N -> N end,
     Perc = [ round(V*100/Sum) || V <- Values ],
@@ -109,6 +125,21 @@ answer_stored_integer_test() ->
     ?assertEqual(
         {ok, [{<<"likert">>, 4}]},
         answer(undefined, Block, [{<<"likert">>, 4}], undefined)).
+
+answer_scale_10_test() ->
+    Block = #{<<"name">> => <<"likert">>, <<"scale">> => <<"10">>},
+    ?assertEqual(
+        {ok, [{<<"likert">>, 10}]},
+        answer(undefined, Block, [{<<"likert">>, <<"10">>}], undefined)),
+    ?assertEqual(
+        {error, missing},
+        answer(undefined, Block, [{<<"likert">>, <<"11">>}], undefined)).
+
+answer_default_scale_test() ->
+    Block = #{<<"name">> => <<"likert">>},
+    ?assertEqual(
+        {error, missing},
+        answer(undefined, Block, [{<<"likert">>, <<"6">>}], undefined)).
 
 answer_submitted_binary_test() ->
     Block = #{<<"name">> => <<"likert">>},

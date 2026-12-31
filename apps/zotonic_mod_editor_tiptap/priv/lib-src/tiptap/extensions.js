@@ -6,41 +6,18 @@ import { TableKit } from '@tiptap/extension-table';
 import TextAlign from '@tiptap/extension-text-align';
 import Subscript from '@tiptap/extension-subscript';
 import Superscript from '@tiptap/extension-superscript';
-import { Plugin, PluginKey, NodeSelection } from '@tiptap/pm/state';
+import { NodeSelection } from '@tiptap/pm/state';
+import { DialogSelection } from './selection.js';
 import { createElement, Settings2 } from 'lucide';
 import { mediaOptions, safeUrl } from './content.js';
 import { codeBlock } from './code-block.js';
 import { Aside, Admonition } from './aside.js';
+import { htmlElements } from './html-elements.js';
+import { ListStyle } from './list-style.js';
+import { TableAttributes, CaptionTableView } from './table-properties.js';
+import { Search } from './search.js';
 
-const bookmarkKey = new PluginKey('zotonicDialogSelection');
-
-// Map dialog selections through subsequent transactions instead of storing DOM ranges.
-export const DialogSelection = Extension.create({
-    name: 'zotonicDialogSelection',
-    addProseMirrorPlugins() {
-        return [new Plugin({
-            key: bookmarkKey,
-            state: {
-                init: () => null,
-                apply(tr, bookmark) {
-                    const value = tr.getMeta(bookmarkKey);
-                    return value !== undefined ? value : bookmark?.map(tr.mapping) || null;
-                }
-            }
-        })];
-    }
-});
-
-export function rememberSelection(editor) {
-    editor.view.dispatch(editor.state.tr.setMeta(bookmarkKey, editor.state.selection.getBookmark()));
-}
-
-export function restoreSelection(editor) {
-    const bookmark = bookmarkKey.getState(editor.state);
-    if (!bookmark) return;
-    editor.view.dispatch(editor.state.tr.setSelection(bookmark.resolve(editor.state.doc))
-        .setMeta(bookmarkKey, null));
-}
+export { DialogSelection, rememberSelection, restoreSelection } from './selection.js';
 
 const ZotonicAttributes = Extension.create({
     name: 'zotonicAttributes',
@@ -176,7 +153,7 @@ function zotonicMedia(previewUrl, openProperties, label) {
     });
 }
 
-export function extensions({ previewUrl, openProperties, mediaLabel, codeLanguages, label }) {
+export function extensions({ previewUrl, openProperties, mediaLabel, codeLanguages, label, openSearch }) {
     return [
         StarterKit.configure({
             trailingNode: false,
@@ -187,9 +164,12 @@ export function extensions({ previewUrl, openProperties, mediaLabel, codeLanguag
         codeBlock(codeLanguages, label),
         Aside, Admonition,
         SafeImage,
-        TableKit.configure({ table: { resizable: false } }),
+        TableKit.configure({ table: { resizable: false, View: CaptionTableView } }),
         TextAlign.configure({ types: ['heading', 'paragraph'] }),
         Subscript, Superscript, ZotonicAttributes, DialogSelection,
-        zotonicMedia(previewUrl, openProperties, mediaLabel)
+        zotonicMedia(previewUrl, openProperties, mediaLabel),
+        // Additions: HTML that older content uses, list styles, table attributes, find and replace.
+        ...htmlElements(), ListStyle, TableAttributes,
+        Search.configure({ open: openSearch })
     ];
 }

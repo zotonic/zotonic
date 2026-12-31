@@ -11,7 +11,7 @@
 
 {% block widget_content %}
     <p class="help-block">
-        {_ Hidden value, saved with the form but not shown to the person filling in the form. _}
+        {_ Hidden value, saved in the results but not shown in the form or in the feedback. If you choose "Hide from results", it is left out of the results too, also for earlier answers. _}
     </p>
     {% if id.is_editable %}
         <div class="form-group view-expanded">
@@ -24,5 +24,17 @@
 {% endblock %}
 
 {% block widget_content_nolang %}
+    <section class="survey-question-options-section">
+        <h4 class="survey-question-section-title">{_ Question options _}</h4>
+        <div class="form-group view-expanded question-options">
+            <div class="checkbox">
+                <label>
+                    <input type="checkbox" id="block-{{ name }}-is_hide_result" name="blocks[].is_hide_result" value="1" {% if blk.is_hide_result %}checked="checked"{% endif %}>
+                    {_ Hide from results _}
+                </label>
+            </div>
+            {% include "blocks/_admin_survey_question_disabled.tpl" %}
+        </div>
+    </section>
 {% endblock %}
 

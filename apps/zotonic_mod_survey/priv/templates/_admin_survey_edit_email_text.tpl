@@ -9,7 +9,7 @@
 	<fieldset class="admin-form">
 		<div class="form-item clearfix">
 			{% if id.is_editable %}
-				<textarea rows="10"
+				<textarea rows="18"
 				    id="email_text_html{{ lang_code_for_id }}"
 				    name="email_text_html{{ lang_code_with_dollar }}"
 				    class="input-block-level body tinymce-init"

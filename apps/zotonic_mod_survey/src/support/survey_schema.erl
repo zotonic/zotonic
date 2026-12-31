@@ -35,7 +35,11 @@
 manage_schema({upgrade, 2}, Context) ->
     % Replace all survey properties with blocks
     {Low, High} = m_category:get_range_by_name(survey, Context),
-    Ids = z_db:q("select id from rsc where pivot_category_nr >= $1 and pivot_category_nr <= $2", [Low, High], Context),
+    Ids = z_db:q("
+        select id
+        from rsc
+        where pivot_category_nr >= $1
+          and pivot_category_nr <= $2", [Low, High], Context),
     [
         survey_to_blocks(Id, Context) || {Id} <- Ids
     ],
@@ -127,6 +131,14 @@ install_schema_v2(Context) ->
             end,
             ensure_survey_answers_status_columns(Context)
     end,
+    %% Keep undo data separate from the results returned to respondents.
+    [] = z_db:q("
+        create table if not exists survey_score_revision (
+            answer_id bigint primary key references survey_answers(id) on delete cascade,
+            previous bytea not null,
+            modifier_id int references rsc(id) on delete set null,
+            created timestamp with time zone not null default current_timestamp
+        )", Context),
     case z_db:table_exists(survey_answers_saved, Context) of
         false ->
             [] = z_db:q("
@@ -161,16 +173,7 @@ install_schema_v2(Context) ->
             z_db:flush(Context),
             ok;
         true ->
-            case z_db:column(survey_answers_saved, persistent, Context) of
-                {ok, #column_def{ length = L2 }} when L2 < 64 ->
-                    [] = z_db:q("
-                        alter table survey_answers_saved
-                        alter column persistent type character varying(64)",
-                        Context),
-                    z_db:flush(Context);
-                _ ->
-                    ok
-            end
+            ok
     end.
 
 -spec ensure_survey_answers_status_columns(z:context()) -> ok.

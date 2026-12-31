@@ -12,11 +12,11 @@
                 <div>
                     <label for="{{ #match.index }}">{{ item|escape }}</label>
                     <select id="{{ #match.index }}" name="{{ nm }}"
-                            {% if blk.is_test_direct %}data-is-correct="{{ val|escape }}"{% endif %}
+                            {% if blk.is_test_direct %}data-is-correct="{{ props.correct_options[val]|escape }}"{% endif %}
                     >
                         <option></option>
-                        {% for v,opt in props.options %}
-                            <option value="{{ v|escape }}" {% if v == ans %}selected="selected"{% endif %}>{{ opt|escape }}</option>
+                        {% for v,opt in props.menu_options %}
+                            <option value="{{ v|escape }}" {% if v == ans or (props.options[ans]|is_defined and props.options[ans] == opt) %}selected="selected"{% endif %}>{{ opt|escape }}</option>
                         {% endfor %}
                     </select>
                 </div>

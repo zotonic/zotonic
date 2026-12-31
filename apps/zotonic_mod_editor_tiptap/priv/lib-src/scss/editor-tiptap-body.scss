@@ -11,7 +11,8 @@
     font-size: 16px;
     line-height: 1.6;
     color: var(--bs-body-color, #24282c);
-    background: var(--bs-body-bg, #fff);
+    // White like paper, also where the page background is grey (the admin); sites can set --z-tiptap-paper.
+    background: var(--z-tiptap-paper, #fff);
     text-align: start;
     letter-spacing: 0;
 

@@ -19,6 +19,7 @@
                    title="{_ Block name _}"
                    placeholder="{_ name _}"
                    autocomplete="off"
+                   data-1p-ignore="true"
             >
             &nbsp;
             {{ blk.type|to_binary|capfirst|replace:"_":" " }} {_ page block _}

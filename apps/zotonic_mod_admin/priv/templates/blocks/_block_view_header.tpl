@@ -1,1 +1,1 @@
-<h2 class="block-header" {% if blk.name %}id="{{ blk.name }}"{% endif %}>{{ blk.header }}</h2>
+{% with blk.header_level|to_integer as level %}{% with (level == 1 or level == 3 or level == 4)|if:level:2 as level %}<h{{ level }} class="block-header" {% if blk.name %}id="{{ blk.name }}"{% endif %}>{{ blk.header }}</h{{ level }}>{% endwith %}{% endwith %}

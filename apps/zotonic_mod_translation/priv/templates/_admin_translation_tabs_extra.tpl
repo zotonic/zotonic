@@ -3,7 +3,8 @@
     {% if top %}
         <li class="tab-action">
             <a href="#" role="button" id="language-add" aria-label="{_ Add a new language or change languages. _}" title="{_ Add a new language or change languages. _}">
-                <span class="fa fa-cog" aria-hidden="true"></span>
+                {# The Font Awesome 4 translate icon is unreadable at this size #}
+                <svg width="26" height="18" viewBox="0 0 35 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle" aria-hidden="true"><path d="M4 5h7M9 3v2c0 4.4-2.2 8-5 8M5 9c0 2.1 3 3.9 6.7 4M12 20l4-9 4 9M19.1 18h-6.2M29 4v8M25 8h8"/></svg>
             </a>
         </li>
     {% else %}

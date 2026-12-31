@@ -13,7 +13,9 @@
 
 {% block body %}
 	{% if not id.survey_is_autostart or id.survey_is_disabled %}
-		{{ id.body|show_media }}
+		<div class="body">
+			{{ id.body|show_media }}
+		</div>
 	{% endif %}
 {% endblock %}
 

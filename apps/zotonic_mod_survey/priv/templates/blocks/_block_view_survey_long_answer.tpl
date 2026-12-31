@@ -6,7 +6,11 @@
         {% if blk.explanation %}
                 <p class="help-block">{{ blk.explanation|linebreaksbr }}</p>
         {% endif %}
-        <blockquote>{{ result.answers[blk.name].answer|force_escape|linebreaksbr }}</blockquote>
+        {% if blk.is_test %}
+            {% include "blocks/_survey_words_result.tpl" answer=result.answers[blk.name].answer %}
+        {% else %}
+            <blockquote>{{ result.answers[blk.name].answer|force_escape|linebreaksbr }}</blockquote>
+        {% endif %}
     </div>
 {% else %}
     <div class="form-group survey-long-answer question-{{ nr }} {% if not blk.prompt %}noprompt{% endif %}">

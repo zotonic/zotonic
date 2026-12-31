@@ -147,6 +147,19 @@ question_1(<<"survey_thurstone">>, Answer, Block, Context) ->
         <<"answers">> => Answers,
         <<"question">> => qprops(Block)
     };
+question_1(Type, Answer, #{ <<"is_test">> := true } = Block, _Context)
+    when Type =:= <<"survey_short_answer">>; Type =:= <<"survey_long_answer">> ->
+    #{ <<"is_correct">> := IsCorrect } = survey_test_words:test_result(Block, Answer),
+    #{
+        <<"answers">> => [
+            #{
+                <<"value">> => escape_check(Answer),
+                <<"text">> => escape_check(Answer),
+                <<"is_correct">> => IsCorrect
+            }
+        ],
+        <<"question">> => qprops(Block)
+    };
 question_1(<<"survey_", _/binary>>, Answer, Block, _Context) ->
     #{
         <<"answers">> => [

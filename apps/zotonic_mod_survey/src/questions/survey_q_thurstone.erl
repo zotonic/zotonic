@@ -28,7 +28,8 @@
     prep_totals/3,
     to_block/1,
     is_multiple/1,
-    test_max_points/1
+    test_max_points/1,
+    answer_points/1
 ]).
 
 -include_lib("zotonic_mod_survey/include/survey.hrl").
@@ -222,14 +223,17 @@ test_max_points(Block) ->
     Block1 = filter_survey_prepare_thurstone:survey_prepare_thurstone(Block),
     erlang:max(0, max_points(is_multiple(Block), Block1)).
 
-max_points(true, #{ <<"answers">> := [] }) ->
-    0;
 max_points(true, #{ <<"answers">> := As }) ->
-    lists:sum(lists:map(fun max_points_answer/1, As));
+    lists:sum(lists:map(fun answer_points/1, As));
 max_points(false, #{ <<"answers">> := As }) ->
-    lists:max(lists:map(fun max_points_answer/1, As)).
+    %% A wrong single-choice option can never earn its configured points.
+    lists:max([0 | [ answer_points(A) || #{ <<"is_correct">> := true } = A <- As ]]).
 
-max_points_answer(#{ <<"points_int">> := Points }) when is_integer(Points) ->
-    Points;
-max_points_answer(_) ->
-    1.
+%% @doc Use the same option weight for the maximum and for earned points.
+-spec answer_points(Answer) -> integer() when
+    Answer :: map().
+answer_points(Answer) ->
+    case z_convert:to_integer(maps:get(<<"points_int">>, Answer, 1)) of
+        undefined -> 1;
+        Points -> Points
+    end.

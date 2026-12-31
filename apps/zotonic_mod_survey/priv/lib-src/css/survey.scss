@@ -83,3 +83,118 @@ form.z_form_invalid .alert.z_invalid {
 .do_survey_test_feedback.survey-test-wrong .survey-test-feedback-wrong {
     display: block;
 }
+
+// Text blocks in a survey: a width (Show as 25% … 75%) and a background color.
+.block-text-w25 { width: 25%; }
+.block-text-w33 { width: 33.333%; }
+.block-text-w50 { width: 50%; }
+.block-text-w66 { width: 66.666%; }
+.block-text-w75 { width: 75%; }
+@media (max-width: 600px) {
+    // On phones every text block is full width.
+    [class*="block-text-w"] { width: auto; }
+}
+.block-text-bg {
+    background-color: var(--block-text-bg);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    > :first-child { margin-top: 0; }
+    > :last-child { margin-bottom: 0; }
+}
+
+// Editors: allow skipping the required questions while testing, and a * after required questions.
+.survey-editor-skip {
+    margin: 1.5rem 0 1.2rem;
+    padding: 10px 14px;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    background: #f7f7f7;
+    font-size: 1.1em; // a bit smaller than the questions
+    line-height: 1.45;
+    .checkbox { margin: 0; }
+    .checkbox label { font-size: inherit; font-weight: 600; }
+    .help-block { margin: 4px 0 0 20px; font-size: inherit; color: #666; }
+}
+.survey-show-required .survey-question-required > .control-label::after {
+    content: " *";
+    color: #c00;
+}
+
+/* Survey blocks with a width (25% to 75%) sit next to each other; 24px between them. */
+.survey-blocks { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 24px; }
+.survey-block-cell { flex: 0 0 100%; min-width: 0; box-sizing: border-box; }
+.survey-block-cell.survey-block-w25 { flex-basis: calc(25% - 18px); }
+.survey-block-cell.survey-block-w33 { flex-basis: calc(33.333% - 16px); }
+.survey-block-cell.survey-block-w50 { flex-basis: calc(50% - 12px); }
+.survey-block-cell.survey-block-w66 { flex-basis: calc(66.666% - 8px); }
+.survey-block-cell.survey-block-w75 { flex-basis: calc(75% - 6px); }
+.survey-block-cell > [class*="block-text-w"] { width: auto; }
+.survey-block-cell.survey-block-bg { background-color: var(--survey-block-bg); padding: 12px 16px; border-radius: 6px; margin-bottom: 1rem; }
+@media (max-width: 600px) {
+    .survey-block-cell[class*="survey-block-w"] { flex-basis: 100%; }
+}
+
+/* Likert: the words wrap when needed, the points spread over the space between them. */
+.survey-likert-line { display: flex; align-items: center; gap: 12px; }
+.survey-likert-word { flex: 0 0 auto; width: min-content; max-width: 33%; overflow-wrap: normal; line-height: 1.25; }
+.survey-likert-word-end { text-align: right; }
+/* The points share the space between the words; each circle is as large as its share allows,
+   up to the size of the other answer circles (26px). */
+.survey-likert-points { flex: 1 1 auto; display: flex; min-width: 0; container-type: inline-size; }
+.survey-likert-point-choice { flex: 1 1 0; display: flex; justify-content: center; margin: 0; padding: 4px 0; cursor: pointer; }
+.survey-likert-point-choice input[type="radio"] { position: static; margin: 0; -webkit-appearance: none; appearance: none; flex: none; width: clamp(10px, calc(100cqw / var(--survey-likert-n, 5) - 4px), 26px); height: auto; aspect-ratio: 1; border: 2px solid #8a8a8a; border-radius: 50%; background: #fff; cursor: pointer; }
+.survey-likert-point-choice input[type="radio"]:hover { border-color: #0fa2db; }
+.survey-likert-point-choice input[type="radio"]:checked { border-color: #0fa2db; background: radial-gradient(circle, #0fa2db 0 42%, #fff 46%); }
+.survey-likert-point-choice input[type="radio"]:focus-visible { outline: 2px solid #0fa2db; outline-offset: 2px; }
+
+/* Multiple choice as a drop-down menu: only as wide as its longest answer. */
+.survey-thurstone.type-select select { width: auto; max-width: 100%; }
+/* The multiple choice drop-down menu: only as wide as its longest answer. */
+.survey-multiple-choice select.form-control { width: auto; max-width: 100%; }
+/* Answers next to question: the question on the left half, the answers on the right half, so questions stack;
+   an explanation goes under them. */
+.survey-answers-beside, .survey-answers-beside-cell > .form-group { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; }
+.survey-answers-beside > .control-label, .survey-answers-beside-cell > .form-group > .control-label { order: 1; flex: 0 0 calc(50% - 8px); min-width: 0; margin-bottom: 0; }
+/* The answer field (whatever is not the question or its explanation) takes the other half. */
+.survey-answers-beside > :not(.control-label):not(.help-block), .survey-answers-beside-cell > .form-group > :not(.control-label):not(.help-block) { order: 2; flex: 1 1 0; min-width: 0; margin-left: 0; }
+.survey-answers-beside select.form-control, .survey-answers-beside-cell > .form-group select.form-control { width: 100%; }
+.survey-answers-beside > .help-block, .survey-answers-beside-cell > .form-group > .help-block { order: 3; flex-basis: 100%; }
+/* Matching next to the question: every pair on its own row, the drop-down menus in line with each other.
+   With too little room for the pairs, they go under the question. */
+.survey-answers-beside-cell > .survey-matching { row-gap: 6px; }
+.survey-answers-beside-cell > .survey-matching > .control-label { flex-grow: 1; }
+.survey-answers-beside-cell > .form-group.survey-matching > .controls { flex-basis: max(16rem, calc(50% - 8px)); }
+.survey-answers-beside-cell > .survey-matching > .controls { display: grid; grid-template-columns: fit-content(50%) minmax(0, 1fr); gap: 6px 12px; align-items: baseline; }
+.survey-answers-beside-cell > .survey-matching > .controls > div { display: contents; }
+.survey-answers-beside-cell > .survey-matching > .controls label { grid-column: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.survey-answers-beside-cell > .survey-matching > .controls select { justify-self: start; max-width: 100%; }
+.survey-answers-beside-cell > .survey-matching > .controls .z_validation { grid-column: 2; margin: 0; }
+
+/* For editors: a small pen to the right of each question, to edit it. */
+.survey-block-cell { position: relative; }
+.survey-edit-block { position: absolute; top: 2px; right: -20px; display: flex; padding: 2px; color: #d4d4d4; line-height: 0; }
+.survey-edit-block:hover, .survey-edit-block:focus-visible { color: #888; }
+.survey-block-cell.survey-block-bg > .survey-edit-block { top: 8px; }
+/* The side panel came back to the question that was edited: a short yellow highlight. */
+@keyframes survey-block-return { 0%, 40% { box-shadow: 0 0 0 6px #fff3b0; background-color: #fff3b0; } 100% { box-shadow: 0 0 0 6px transparent; } }
+.survey-block-return { animation: survey-block-return 1.6s ease-out; }
+/* The country menu: never wider than about 3 to 4 times the word "Afghanistan". */
+.survey-country select.form-control { max-width: 20rem; }
+
+/* The pen at the right of the survey title, for editors: the title wraps to the left of it, the pen stays on the first line. */
+.survey-edit-title { float: right; display: flex; margin: 0.35em 0 0 10px; padding: 2px; color: #d4d4d4; line-height: 0; }
+.survey-edit-title:hover, .survey-edit-title:focus-visible { color: #888; }
+
+/* The date of a short answer: shown as "15 May 1965" over the date input of the browser. */
+.short-answer-date { position: relative; display: inline-block; max-width: 100%; }
+.short-answer-date.is-formatted { width: 12em; }
+.short-answer-date-text { display: none; }
+.short-answer-date.is-formatted > input { box-sizing: border-box; width: 100%; cursor: pointer; }
+.short-answer-date.is-formatted:not(.is-typing) > input { color: transparent; }
+.short-answer-date.is-formatted:not(.is-typing) > input::-webkit-datetime-edit { opacity: 0; }
+.short-answer-date.is-formatted:not(.is-typing) > .short-answer-date-text { position: absolute; inset-block: 0; inset-inline: 0.4em 1.8em; display: flex; align-items: center; overflow: hidden; white-space: nowrap; pointer-events: none; }
+.short-answer-date.is-empty > .short-answer-date-text { opacity: 0.7; }
+
+/* Yes/No and True/False: the space is after each answer, so they line up at the left when they wrap. */
+.form-group.survey-yesno .radio-inline, .form-group.survey-truefalse .radio-inline { margin-inline: 0 1em; }

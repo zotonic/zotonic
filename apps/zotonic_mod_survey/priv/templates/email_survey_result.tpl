@@ -37,17 +37,17 @@
 	{% endif %}
 {% endblock %}
 
-{% with id|survey_test_max_points as max_points %}
+{% with result.max_points|default_if_undefined:(id|survey_test_max_points) as max_points %}
 
 {% block test_result %}
-	{% if max_points and id.survey_test_percentage and result %}
-		{% with result.points >= max_points * (id.survey_test_percentage / 100) as is_passed %}
+	{% if result.score %}
+		{% with result.score.is_passed as is_passed %}
 		{# Inline styles and table layout keep the result summary compatible with email clients. #}
 		<table class="table" width="100%" cellspacing="0" cellpadding="0" style="width: 100%; border-collapse: collapse; margin: 24px 0; background-color: #f3f6fa; color: #243247; border: 1px solid #d8e1ec;">
 			<tr>
 				<td colspan="2" style="padding: 20px; border-top: 4px solid {% if is_passed %}#28734a{% else %}#a33a32{% endif %};">
 					<h2 style="margin: 0; font-size: 28px; line-height: 36px; color: {% if is_passed %}#28734a{% else %}#a33a32{% endif %};">
-						{{ (result.points / max_points * 100)|round }}% &ndash;
+						{{ result.score.percentage }}% &ndash;
 						{% if is_passed %}
 							{_ Passed _}
 						{% else %}
@@ -62,11 +62,11 @@
 			</tr>
 			<tr>
 				<th scope="row" style="text-align: left; padding: 12px 20px; vertical-align: top; border-top: 1px solid #d8e1ec; font-weight: normal;">{_ Needed for pass _}</th>
-				<td style="text-align: right; padding: 12px 20px; vertical-align: top; border-top: 1px solid #d8e1ec; font-weight: bold;">{{ id.survey_test_percentage }}%</td>
+				<td style="text-align: right; padding: 12px 20px; vertical-align: top; border-top: 1px solid #d8e1ec; font-weight: bold;">{{ result.score.pass_percentage }}%</td>
 			</tr>
 			<tr>
 				<th scope="row" style="text-align: left; padding: 12px 20px; vertical-align: top; border-top: 1px solid #d8e1ec; font-weight: normal;">{_ Your result _}</th>
-				<td style="text-align: right; padding: 12px 20px; vertical-align: top; border-top: 1px solid #d8e1ec; font-weight: bold;">{{ (result.points / max_points * 100)|round }}%</td>
+				<td style="text-align: right; padding: 12px 20px; vertical-align: top; border-top: 1px solid #d8e1ec; font-weight: bold;">{{ result.score.percentage }}%</td>
 			</tr>
 			<tr>
 				<th scope="row" style="text-align: left; padding: 12px 20px; vertical-align: top; border-top: 1px solid #d8e1ec; font-weight: normal;">{_ Submitted _}</th>
@@ -92,12 +92,7 @@
 	or include_editor_only_answers
 	or max_points == 0
 	or id.survey_show_results|default:0 /= 3
-	or (
-			id.survey_show_results|default:0 == 3
-		and id.survey_test_percentage
-		and result
-		and result.points >= max_points * (id.survey_test_percentage / 100)
-	)
+	or result.score.is_passed
 %}
 	{% with is_result_email
 			or not id.survey_email_answers
@@ -111,7 +106,7 @@
 		</tr>
 		{% if result %}
 			{% for blk in id.blocks %}
-			    {% if blk.is_hide_result %}
+			    {% if blk.is_hide_result or (blk.type == 'survey_hidden' and not is_result_email) %}
 			        {# Nothing #}
 			    {% elseif blk.type == 'header' %}
 					<tr>
@@ -159,7 +154,7 @@
 			{% for blk in id.blocks %}
 				{% with blk.name as name %}
 				{% with answers[name] as ans %}
-				    {% if blk.is_hide_result %}
+				    {% if blk.is_hide_result or (blk.type == 'survey_hidden' and not is_result_email) %}
 				        {# Nothing #}
 				    {% elseif blk.type == 'header' %}
 						<tr>

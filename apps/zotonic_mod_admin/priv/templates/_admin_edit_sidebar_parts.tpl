@@ -18,6 +18,12 @@
                 title="{_ Back to Content _}">
             <span class="fa fa-compress" aria-hidden="true"></span>
         </button>
+        {# Closes the connections column beside the content; the Connections tab opens it again. #}
+        <button type="button" class="edit-connections-close"
+                aria-label="{_ Close connections _}"
+                title="{_ Close connections _}">
+            <span aria-hidden="true">&times;</span>
+        </button>
     </h3>
     {% include "_admin_edit_content_page_connections.tpl" noheader editor_shortcuts %}
 </section>

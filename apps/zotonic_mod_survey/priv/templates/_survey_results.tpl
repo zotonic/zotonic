@@ -13,7 +13,7 @@
     {# Personal results #}
     {% include "_survey_results_user.tpl" %}
 
-{% elseif id.survey_show_results or m.survey.is_allowed_results_download[id] %}
+{% elseif m.survey.is_results_public[id] or m.survey.is_allowed_results_download[id] %}
 
 	{# Aggregated results #}
 
