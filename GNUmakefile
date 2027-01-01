@@ -21,7 +21,7 @@ PROXY_PORT := $(shell echo ${https_proxy} | awk -F ":" '{print $$3}')
 PROXY_ARGS := --proxy "$(PROXY_HOSTNAME)" "$(PROXY_PORT)"
 endif
 
-.PHONY: all upgrade-deps compile-core compile dev test update-cotonic update
+.PHONY: all upgrade-deps compile-core compile dev test test-zotonic-deps update-cotonic update
 
 # Default target - update sources and call all compile rules in succession
 all: compile-core compile
@@ -59,8 +59,11 @@ compile: $(REBAR)
 dev:
 	docker-compose run --rm --service-ports zotonic sh
 
-test: compile
+test: compile test-zotonic-deps
 	bin/zotonic runtests
+
+test-zotonic-deps: $(REBAR)
+	REBAR="$(abspath $(REBAR))" ./test/test-zotonic-deps.sh
 
 update:
 	@echo "Updating Zotonic from branch: " `git rev-parse --abbrev-ref HEAD`
